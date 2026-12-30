@@ -47,7 +47,7 @@ The rule passes when (a) and (b) hold in at least 99% of the kept fits, no kept 
 
 ## First run
 
-[first_run.txt](first_run.txt): 3,570 draws, 2,127 kept. **By the limits above the rule fails**: 82 kept fits are beyond .04 in (a) and 36 beyond .10. (b) and (c) hold.
+[first_run.txt](first_run.txt): 3,745 draws, 2,127 kept. **By the limits above the rule fails**: 82 kept fits are beyond .04 in (a) and 36 beyond .10. (b) and (c) hold.
 
 All of the 36 are in two laws, the cross term (up to .11) and the log ratio of rare events (up to .42). There the distance to the control is the same at every $\delta_0$, down to 3e-6 where $\tau$ is 4e-5. So it is not made by the lost part. The control solves one or three more equations than the near copy, on 400 clusters or on 3 to 7 events, and these move the whole fit, the row of the first score alone included. The control was the wrong yardstick for (a).
 
@@ -81,3 +81,13 @@ The law "cluster adds" was weaker than its name in both runs. Treatment was draw
 - One law more: **cluster adds, treated by cluster**.
 - (a), (b), (c), the 99% and the outer limits are those of the second run.
 - The first start of this run stopped before it gave any result, again at one outcome (76.3, lognormal) outside the bounds of 60. All continuous laws but the positive one now have the bounds ±1,000. Nothing else changed.
+
+**Result** ([third_run.txt](third_run.txt)): 4,410 draws, 1,952 kept with a lost part. **All limits hold.**
+
+- (a) No kept fit is beyond .04. The largest distance is .037, in "missing, wrong mechanism".
+- (b) Three kept fits are beyond 3%, all on the log ratio of rare events, and none beyond 5%. The largest is 3.3%.
+- (c) Coverage equals the control's in every law but "one arm", where one fit of 72 differs (.958 and .972).
+- 130 kept fits have a control of another rank. The near copy itself moves by at most .0025 there. Six have no fit at the smallest size.
+- "weights" keeps no fit from $\delta_0=$ 3e-5 on, so nothing is shown there.
+
+"rare events, log ratio" has 3 to 7 events in the quiet cell. Its fits lie up to .48 standard errors from the control at every $\delta_0$, because the control solves up to three more equations on so few events. Neither the rule nor these runs say which of the two is nearer to the truth there.

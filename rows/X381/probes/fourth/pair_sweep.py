@@ -4,7 +4,7 @@ Known law, both nuisances right, 1,200 rows, 3 folds.  z = s + eps * u(W) for a 
 argv: out.json draws
 
 The rule on the pair is off, so the table shows what it has to catch.  "error" is the reported error over that of the
-influence function at the truth."""
+influence function at the truth.  "left" and "lost" are the two parts of the rule, 0 at the full rank."""
 import sys, json, warnings, numpy as np
 from concurrent.futures import ProcessPoolExecutor as P
 from scipy.special import expit
@@ -36,32 +36,25 @@ def one(job):
     grid = np.arange(-20000, 20000) / 20000 + 1 / 40000
     t, r = expit(-.1 + .6*grid + .8*cell(grid)), expit(-.4 + .6*grid)
     run = hold(d.assign(S=b), scale, outcome_learner=LEARN, cross_fit=True, n_folds=3)
-    seen = []; make = ec._PairLoading
     for name, u in SHAPES.items():
         for eps in SIZES:
             z = s + eps * u(w); truth, sd = loss(.15 + .25*grid, eps * u(grid), scale, t, r)
-            targeted = []; solve = ec._target_scores
-            def spy(*a, **k): targeted.append(solve(*a, **k)); return targeted[-1]
-            pairs = []
-            def note(*a): pairs.append(make(*a)); return pairs[-1]
-            ec._target_scores, ec._PairLoading = spy, note
             try:
-                a = run(s, z); e = list(a.rows())[-1][-1]
-                left = ec._pair_outside(targeted[-1].pooled, np.ones(n), *pairs[-1].risk)
-                out.append([scale, n, i, name, eps, a.span["rank"], a.span["reduced"], a.span["out_of_span"], left,
+                LEFT[:] = [(0., 0.)]; a = run(s, z); e = list(a.rows())[-1][-1]; left, error = LEFT[-1]
+                out.append([scale, n, i, name, eps, a.span["rank"], a.span["reduced"], a.span["out_of_span"], left, error,
                     (e.psi - truth) / (sd / np.sqrt(n)), e.plugin_std_error / (sd / np.sqrt(n)), a.status])
-            except (ec.DataError, np.linalg.LinAlgError) as x: out.append([scale, n, i, name, eps, 0, 0, 0, np.nan, np.nan, np.nan, "failed " + str(x)[:60]])
-            finally: ec._target_scores, ec._PairLoading = solve, make
+            except (ec.DataError, np.linalg.LinAlgError) as x: out.append([scale, n, i, name, eps, 0, 0, 0, np.nan, np.nan, np.nan, np.nan, "failed " + str(x)[:60]])
     return out
 HOLDS = ec._pair_holds
-ec._pair_holds = lambda *a: True
+LEFT = []
+ec._pair_holds = lambda *a: LEFT.append(ec._pair_lost(*a)) or True
 LEARN = make_pipeline(FunctionTransformer(design), LogisticRegression(C=1e3, max_iter=500))
 if __name__ == "__main__":
     m = int(sys.argv[2])
     with P(4) as p: R = [x for y in p.map(one, [(i, s, 1200) for i in range(m) for s in ("difference", "log_ratio")]) for x in y]
     json.dump(R, open(sys.argv[1], "w"))
     import pandas as pd
-    d = pd.DataFrame(R, columns="scale n draw shape size rank reduced span left z se status".split()); d["miss"] = abs(d.z / d.se) > 1.96
+    d = pd.DataFrame(R, columns="scale n draw shape size rank reduced span left lost z se status".split()); d["off"] = (d.left > ec._PAIR_OUTSIDE_BOUND) | (d.lost > ec._PAIR_ERROR_BOUND); d["miss"] = abs(d.z / d.se) > 1.96
     g = d.groupby(["scale", "shape", "size"]).agg(ranks=("rank", lambda x: "/".join(str(int(v)) for v in sorted(set(x)))), left_min=("left", "min"),
-        left_max=("left", "max"), refused=("left", lambda x: (x > 1e-2).mean()), error=("se", "mean"), error_min=("se", "min"), misses=("miss", "mean"))
+        left_max=("left", "max"), lost_min=("lost", "min"), lost_max=("lost", "max"), refused=("off", "mean"), error=("se", "mean"), error_min=("se", "min"), misses=("miss", "mean"))
     print("failed", d.status.str.startswith("failed").sum()); print(g.to_string(float_format=lambda v: "%.2g" % v))

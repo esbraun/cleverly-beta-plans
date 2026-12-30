@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: plan rev 3 waits for an independent review of one rule, the refusal of a lost difference; statistical
+status: plan rev 4 waits for an independent review of one rule, the refusal of a lost difference; statistical
 owner: plan thread of X381 (claimed 2026-12-30)
-next: the review of that rule in [plan rev 3](plan.md) (section 2, "When the difference is lost") at cleverly-tmle `fcae02df`, then the build
-hold: no build, launch or merge until an independent review finds the blocker of [independent-plan-review-repeat.md](independent-plan-review-repeat.md) repaired
+next: the review of that rule in [plan rev 4](plan.md) (section 2, "When the difference is lost") at cleverly-tmle `fcae02df`, then the build
+hold: no build, launch or merge until an independent review finds the blocker of [independent-plan-read-rev3.md](independent-plan-read-rev3.md) repaired
 ---
 
 ## Log
@@ -27,3 +27,6 @@ hold: no build, launch or merge until an independent review finds the blocker of
 - 2026-12-30: the blocker that the second review found: for two scores about 1e-11 apart the fit drops the direction of their difference, and the paired interval is a sixth of its length and `supported`. Today's code has it too.
 - 2026-12-30: the majors that the second review found: the gate on ordinary fits did not say how it treats a change of rank; a value on a row of weight 0 switches off the check for a fitted curve; T8 passed a one-step in raw coordinates; the replay comparison kept committed values for missing draws.
 - 2026-12-30: [plan rev 3](plan.md). A comparison whose difference the fit has lost is refused, by two conditions that are read only when a direction was dropped. No registered draw and no ordinary fit meets it.
+- 2026-12-30: the [closing read of rev 3](independent-plan-read-rev3.md): not closed, 1 blocker, nothing else. The [check](independent-plan-read-rev3-check.md) confirms it.
+- 2026-12-30: the blocker that the closing read found: the refusal does not see where the noise is. With scores 1e-12 apart and noise a thousand times larger on some rows, 59 of 60 fits read `supported` and 52 miss.
+- 2026-12-30: [plan rev 4](plan.md). The refusal also reads the error that the lost part can leave, in standard errors of the row. It refuses every wrong fit of the closing read and none of 6,442 practical comparisons. If the next read finds this rule wrong too, there is no further round on it: `compare=` is refused for every pair whose gap is so small that a direction was dropped, by a plain threshold on the gap, and the finer rule gets a row of its own.

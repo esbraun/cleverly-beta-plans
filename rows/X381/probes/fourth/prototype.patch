@@ -1,7 +1,25 @@
 diff --git a/src/cleverly/effect_curves.py b/src/cleverly/effect_curves.py
-index 0bc25906..b16d340f 100644
+index 0bc25906..e79435c0 100644
 --- a/src/cleverly/effect_curves.py
 +++ b/src/cleverly/effect_curves.py
+@@ -20,7 +20,7 @@ one pooled fluctuation of the cross-fitted outcome regression of an ATE fit.
+ from __future__ import annotations
+ 
+ import math
+-from collections.abc import Mapping, Sequence
++from collections.abc import Callable, Mapping, Sequence
+ from dataclasses import dataclass, field, replace
+ from types import SimpleNamespace
+ from typing import TYPE_CHECKING, Any, ClassVar, Final, Literal, NamedTuple
+@@ -122,7 +122,7 @@ from .inference.multiplier import (
+     multiplier_critical_value,
+     replicate_critical_value,
+ )
+-from .inference.replicate import replicate_estimates
++from .inference.replicate import linearized_variance, replicate_estimates
+ from .inference.results import estimate_covariance
+ from .utils.frames import as_frame, backend_of, frame_from_dict, is_dataframe
+ 
 @@ -2048,13 +2048,72 @@ def _pseudo_outcomes(
  _WHAT: Final = "the score assessment"
  
@@ -194,12 +212,15 @@ index 0bc25906..b16d340f 100644
      # Each score has one risk pair, so at most one thin direction each.
      for dropped in range(1, len(scores) + 1):
          if shift <= _UNSOLVED or full - dropped < 1:
-@@ -2272,6 +2351,18 @@ def _alternate_log_ratio(
+@@ -2272,6 +2351,21 @@ def _alternate_log_ratio(
      return _TargetedScores(pooled, betas, span)
  
  
 +#: The largest part of the paired row's clever covariate that a fit may leave out.
 +_PAIR_OUTSIDE_BOUND: Final = 1e-2
++
++#: The largest error that the part left out may put into the paired row, in its standard errors.
++_PAIR_ERROR_BOUND: Final = 2e-2
 +
 +
 +class _PairLoading(NamedTuple):
@@ -213,7 +234,7 @@ index 0bc25906..b16d340f 100644
  class _ScoreLoading(NamedTuple):
      """What the risk difference and the calibration of one score read, by row.
  
-@@ -2370,8 +2461,8 @@ def _one_step_estimates(
+@@ -2370,8 +2464,8 @@ def _one_step_estimates(
      out: dict[str, dict[str, float]] = {}
      risks: dict[str, float] = {}
      for name in names:
@@ -224,7 +245,7 @@ index 0bc25906..b16d340f 100644
          if scale == "difference":
              risk = mean(s**2 - 2.0 * s * d)
              psi = risk + mean(d) ** 2
-@@ -2391,6 +2482,7 @@ def _one_step_estimates(
+@@ -2391,6 +2485,7 @@ def _one_step_estimates(
                  if np.max(np.abs(step)) < 1e-12:
                      break
          risks[name] = risk
@@ -232,7 +253,7 @@ index 0bc25906..b16d340f 100644
          out[name] = {
              "risk_difference": float(psi),
              "calibration[(intercept)]": float(beta[0]),
-@@ -2494,7 +2586,17 @@ def score_assessment(
+@@ -2494,7 +2589,17 @@ def score_assessment(
              f"the score column {names[0]!r} and the compare= column {names[1]!r} hold the same "
              "value on every row, so their risk difference is 0 with no spread"
          )
@@ -251,7 +272,7 @@ index 0bc25906..b16d340f 100644
      pooled = targeted.pooled
      raw = np.asarray(data.weights, dtype=float)
      w = raw / raw.mean()
-@@ -2513,18 +2615,20 @@ def score_assessment(
+@@ -2513,18 +2618,20 @@ def score_assessment(
      if scale == "difference":
          tau, dtilde = q_t - q_r, d_t - d_r
          ate = mean(tau)
@@ -275,7 +296,7 @@ index 0bc25906..b16d340f 100644
              omega = -2.0 * (s - ate)
              loadings.append(
                  _ScoreLoading(
-@@ -2552,17 +2656,19 @@ def score_assessment(
+@@ -2552,17 +2659,19 @@ def score_assessment(
          risk_c = mean(plug_in(constant))
          centred_c = augmented_loss(constant) - risk_c
          total = q_t + q_r
@@ -298,7 +319,7 @@ index 0bc25906..b16d340f 100644
              at_t, at_r = phi * (e - 1.0)[:, None], phi * e[:, None]
              at_c = float(np.logaddexp(0.0, -c)), float(np.logaddexp(0.0, c))
              loadings.append(
-@@ -2579,24 +2685,52 @@ def score_assessment(
+@@ -2579,24 +2688,71 @@ def score_assessment(
                  )
              )
      paired: tuple[str, float, FloatArray] | None = None
@@ -333,8 +354,27 @@ index 0bc25906..b16d340f 100644
 +        paired = (f"risk_difference[{names[0]} - {names[1]}]", psi, curve)
 +        pair_loading = _PairLoading((at_1, at_0), lost - psi, size)
 +        # Two scores that nearly agree can differ along a direction that the span dropped.
-+        dropped = targeted.span["rank"] < targeted.span["columns"]
-+        if dropped and not _pair_holds(pooled, data, w, at_1 / size, at_0 / size):
++        if targeted.span["rank"] < targeted.span["columns"]:
++
++            def error(values: FloatArray) -> float:
++                item = make_estimate(
++                    "lost",
++                    0.0,
++                    values,
++                    n=n,
++                    cluster=data.cluster,
++                    inference=inference,  # type: ignore[arg-type]
++                    reference_df=reference_df,
++                    rule_widened=False,
++                )
++                if data.replicates is None:
++                    return float(item.plugin_std_error)
++                return math.sqrt(linearized_variance(item, data.replicates))
++
++            held = _pair_holds(data, pooled, w, pair_loading, curve, error)
++        else:
++            held = True
++        if not held:
 +            raise DataError(
 +                f"the scores {names[0]!r} and {names[1]!r} are too close for one fit to tell them "
 +                "apart, so their risk difference has no valid interval; assess each without compare="
@@ -359,7 +399,7 @@ index 0bc25906..b16d340f 100644
      silent = _SilentScores(
          data,
          arm,
-@@ -2605,6 +2739,7 @@ def score_assessment(
+@@ -2605,6 +2761,7 @@ def score_assessment(
          arrays,
          loadings,
          scale,
@@ -367,7 +407,7 @@ index 0bc25906..b16d340f 100644
          # The configuration holds the resolved scale, which pads the observed range of an outcome
          # whose range was not declared.
          getattr(fit.estimator, "q_bounds", None),
-@@ -2620,7 +2755,9 @@ def score_assessment(
+@@ -2620,7 +2777,9 @@ def score_assessment(
          "missing": bool(not np.all(np.asarray(data.observed, dtype=bool))),
          "arms": len(tuple(fit.nuisance.arms)),
          "cross_fitted": bool(getattr(fit.config, "cross_fit", True)),
@@ -378,7 +418,7 @@ index 0bc25906..b16d340f 100644
          "replicate": data.replicates is not None,
          "truncated": not divides_by_declaration(data)
          and truncation_reason([(tuple(fit.config.g_bounds), False)], float(data.effective_n))
-@@ -2680,9 +2817,8 @@ def score_assessment(
+@@ -2680,9 +2839,8 @@ def score_assessment(
                  estimates[label] = estimate(label, psi, curve, paired_support)
              else:
                  # The risk of the first score less that of the second.
@@ -390,40 +430,53 @@ index 0bc25906..b16d340f 100644
                  estimates[label] = replace(
                      estimate(label, psi, own, paired_support),
                      deciding=(DecidingCombination(record.design, unit),),
-@@ -2784,6 +2920,32 @@ def score_assessment(
+@@ -2784,6 +2942,45 @@ def score_assessment(
      return replace(primary, compare=None if compared is None else names[1], compared=compared)
  
  
-+def _pair_outside(
-+    pooled: PooledFit, weights: FloatArray, at_t: FloatArray, at_r: FloatArray
-+) -> float:
-+    """The part of the paired row's clever covariate that the fluctuation left out, over its size."""
++def _pair_holds(*args: Any) -> bool:
++    outside, error = _pair_lost(*args)
++    return outside <= _PAIR_OUTSIDE_BOUND and error <= _PAIR_ERROR_BOUND
++
++
++def _pair_lost(
++    data: Any,
++    pooled: PooledFit,
++    weights: FloatArray,
++    pair: _PairLoading,
++    curve: FloatArray,
++    error: Callable[[FloatArray], float],
++) -> tuple[float, float]:
++    """What a fit that dropped a direction left out of the paired row, by two measures.
++
++    The first is the part of the row's clever covariate that lies outside the span, over its size.
++    The second is the largest error that part can leave in the estimate, over the standard error
++    of the row: its mean, which the fluctuation did not solve, and twice its own standard error.
++    """
 +    on = weights > 0.0
++    at_t, at_r = (np.where(on, part / pair.size, 0.0) for part in pair.risk)
 +    basis = np.vstack([pooled.numerators_t, pooled.numerators_r])
-+    loading = np.concatenate([np.where(on, at_t, 0.0), np.where(on, at_r, 0.0)])
++    loading = np.concatenate([at_t, at_r])
 +    left = loading - basis @ np.linalg.solve(basis.T @ basis, basis.T @ loading)
++    n = weights.size
++    lost_t, lost_r = left[:n], left[n:]
 +
-+    def size(values: FloatArray) -> float:
-+        n = weights.size
-+        clever = pooled.weight_t * values[:n] + pooled.weight_r * values[n:]
-+        return float(np.linalg.norm(weights * clever))
++    def size(one: FloatArray, two: FloatArray) -> float:
++        return float(np.linalg.norm(weights * (pooled.weight_t * one + pooled.weight_r * two)))
 +
-+    return size(left) / size(loading)
-+
-+
-+def _pair_holds(
-+    pooled: PooledFit, data: Any, weights: FloatArray, at_t: FloatArray, at_r: FloatArray
-+) -> bool:
-+    """Whether a fit that dropped a direction still targets the paired row and can bound its error."""
-+    if _pair_outside(pooled, weights, at_t, at_r) > _PAIR_OUTSIDE_BOUND:
-+        return False
-+    return _numerator_score_ratio(pooled, at_t[:, None], at_r[:, None], data) <= 1.0
++    lost = weights * (
++        pooled.weight_t * (pooled.y - pooled.q_t) * lost_t
++        + pooled.weight_r * (pooled.y - pooled.q_r) * lost_r
++    )
++    mean = float(np.mean(lost))
++    own = error(curve / pair.size)
++    return size(lost_t, lost_r) / size(at_t, at_r), (abs(mean) + 2.0 * error(lost - mean)) / own
 +
 +
  def _corrected_scores(
      fit: Any,
      data: Any,
-@@ -2791,6 +2953,7 @@ def _corrected_scores(
+@@ -2791,6 +2988,7 @@ def _corrected_scores(
      weights: FloatArray,
      loadings: Sequence[_ScoreLoading],
      arm: FloatArray,
@@ -431,7 +484,7 @@ index 0bc25906..b16d340f 100644
  ) -> Corrected:
      """The leverage-corrected curves of each score's risk difference and calibration.
  
-@@ -2823,6 +2986,10 @@ def _corrected_scores(
+@@ -2823,6 +3021,10 @@ def _corrected_scores(
          for k in (0, 1)
      )
      signs = np.concatenate([[1.0, item.sign, item.sign] for item in loadings])
@@ -442,7 +495,7 @@ index 0bc25906..b16d340f 100644
      loading = signs[:, None] * np.linalg.solve(metric, basis_t.T @ at_t + basis_r.T @ at_r).T
      observed = np.asarray(data.observed, dtype=bool)
      fitted = np.where(pooled.weight_t > 0.0, pooled.q_t, pooled.q_r)
-@@ -2844,7 +3011,8 @@ def _corrected_scores(
+@@ -2844,7 +3046,8 @@ def _corrected_scores(
              metric=metric / weights.size,
          )
      ]
@@ -452,7 +505,7 @@ index 0bc25906..b16d340f 100644
      unread: list[Unread] = []
      outcome = _score_outcomes(pooled, weights, loadings, arm, loading, observed)
      for index, item in enumerate(loadings):
-@@ -2867,14 +3035,24 @@ def _corrected_scores(
+@@ -2867,14 +3070,24 @@ def _corrected_scores(
          )
      # The plug-in terms of two scores are correlated, so they enter as one piece.
      plug_in = np.column_stack([item.plug_in for item in loadings])
@@ -481,7 +534,7 @@ index 0bc25906..b16d340f 100644
          )
      )
      return correct(
-@@ -2919,7 +3097,7 @@ def _score_outcomes(
+@@ -2919,7 +3132,7 @@ def _score_outcomes(
          pooled.numerators_t * pooled.weight_t[:, None]
          + pooled.numerators_r * pooled.weight_r[:, None]
      ) @ loading.T
@@ -490,7 +543,7 @@ index 0bc25906..b16d340f 100644
      rows = (weights > 0.0) & (inverse > 0.0) & observed
      parts = np.zeros(solved.shape)
      for index, item in enumerate(loadings):
-@@ -2988,6 +3166,7 @@ class _SilentScores:
+@@ -2988,6 +3201,7 @@ class _SilentScores:
      scores: Sequence[FloatArray]
      loadings: Sequence[_ScoreLoading]
      scale: str
@@ -498,7 +551,7 @@ index 0bc25906..b16d340f 100644
      bounds: tuple[float, float] | None = None
  
      @property
-@@ -3028,7 +3207,7 @@ class _SilentScores:
+@@ -3028,7 +3242,7 @@ class _SilentScores:
          """The coefficients, 0 or 1, of a score of two values that read a constant cell."""
          from .estimators.tmle import _coefficients_on_constant_cells
  
@@ -507,7 +560,7 @@ index 0bc25906..b16d340f 100644
          return _coefficients_on_constant_cells(
              self._outcome,
              self.arm,
-@@ -3063,8 +3242,9 @@ class _SilentScores:
+@@ -3063,8 +3277,9 @@ class _SilentScores:
          """The same of the difference of two risks, in which the constant cancels."""
          joint = np.column_stack(self.scores)
          cells = self._cells([joint, *(score[:, None] for score in self.scores)])
