@@ -35,3 +35,5 @@ Cross-fitting satisfies the Donsker gate, but no registered row covers a cross-f
 1. Whether (10) should be left out for arm means with declared probabilities, as X359 does for projections. The registered known-mechanism study is calibrated with cubic regressions, and there (10) also narrows the interval (spread 0.090 against 0.107), so the change has a price and moves registered cells.
 2. Whether the shift form of X359's plan, section 2, fits arm means.
 3. The same with an estimated mechanism, whose interval is shown for arm means.
+4. The form of X359's plan rev 4 (the ordinary TMLE minus one term of known mean zero, no equation (9) or (10)), with the index of `Q_r` clamped to its training range in the arm. A cubic reduction read at a site without one arm is extrapolated; for projections that cost up to 0.09 of coverage. Not measured for arm means.
+5. The label: the Donsker gate admits a spline reduction with any number of knots. For a projection, 100 steps at 1,000 rows read `supported` and cover 0.78 to 0.84. Not measured for arm means.

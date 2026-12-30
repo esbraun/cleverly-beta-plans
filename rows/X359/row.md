@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
-status: planning, checking the independent review of plan rev 3; branch `claude/project-thread-p3th42`
+status: plan rev 4 in review; branch `claude/project-thread-p3th42`
 owner: thread "Rank and plan unconverged DR-TMLE intervals"
-next: check each finding, then plan rev 4
-hold: no code until the blocker of independent-plan-review.md (a shifted target with no finite solution) is checked and closed
+next: a review of the changes of rev 4, then the independent repeat of its theory and study, before any code
+hold: no code until the independent repeat of plan rev 4 is checked
 ---
 
 ## Log
@@ -17,3 +17,5 @@ hold: no code until the blocker of independent-plan-review.md (a shifted target 
 - 2026-12-28: repeat review of rev 2: no blocker, 1 major (the guard in force did not reach the support key, so every declared projection would have lost `supported`), 4 minors. All fixed in rev 3.
 - 2026-12-29: from X313: `few_cluster_point_estimands` leaves `reruns-pending.md` with cleverly-tmle PR 1366 and gets a row in `recorded-before.md`. A change here that moves its `DRTMLE` projections adds its own change to that row, with a paired probe.
 - 2026-12-30: independent challenge of plan rev 3 at cleverly-tmle `3447345d2`: 1 blocker, 14 majors, 1 minor, not checked yet. On hold.
+- 2026-12-30: check of the challenge: every finding holds at least in part, none is a blocker, 8 majors, all found by the challenge: a term extrapolated to a site without an arm (1), a spline reduction that reads `supported` (6), a reference that a right build fails (9), learner refusals and paths left out of the code plan (11, 12), a control that can pass on a plain TMLE (13), the size (14), a few-cluster rerun that is not due (15).
+- 2026-12-30: plan rev 4: with declared probabilities the fit is the ordinary TMLE minus one term of known mean zero, with the index of its regression clamped. No second fluctuation.
