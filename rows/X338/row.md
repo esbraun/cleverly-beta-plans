@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: plan rev 10 ready for review, owner decision open
+status: plan rev 10 cleared by its reviewer, waits for the owner's decision on the lost intervals
 owner: local builds (plan)
-next: read the [amendment](plan.md) and [review check](independent-plan-review-check.md), decide whether to accept the interval losses
-hold: no library code until the owner has decided on the lost intervals and the reviewer has read the amendment
+next: the owner accepts or declines the losses ([plan](plan.md), first section). If accepted, build from rev 10 after X380
+hold: no library code until the owner has decided on the lost intervals
 ---
 
 ## Log
@@ -26,3 +26,4 @@ hold: no library code until the owner has decided on the lost intervals and the 
 - 2026-12-30: [plan](plan.md) rev 9 applies only the joint rule. [Stored draws](probes/joint.md) cover 600 intervals on a single ordinary law. [Sizing](probes/sizing.md) and the [reader inventory](probes/readers.md) are ready for challenge.
 - 2026-12-30: [independent challenge](independent-plan-review.md) of rev 9: amend, 1 blocker, 1 major, 6 minors, all found by the challenge. The joint rule alone stands. Blocker: a registered gate and a second design at the default bound lose 31% and 21% of a term's intervals, above the plan's own 1% stop. Major: the replay can be bounded by a mechanism-only screen.
 - 2026-12-30: [Rev 10](plan.md) answers all eight [checked findings](independent-plan-review-check.md). The owner decision and amendment reading remain open.
+- 2026-12-30: [reading of the amendment](independent-plan-review-repeat.md): implement once the owner accepts, 0 blockers, 0 majors, 2 minors. The reviewer added one sentence to section 5: a large loss in an ordinary design that the owner has not seen goes to the owner.
