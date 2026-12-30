@@ -37,3 +37,5 @@ Here the held jackknife is right and today's gets worse with more data. That is 
 **Recommendation:** keep the rule, write rev 3 with the changes above, and tell the user of the first kind the price. A refusal would take a right interval from the second kind, and from everyone away from a tie.
 
 Limits: these coverages come from formulas for fold means, not from library fits. The second design and the normal one are two examples, not a bound on the loss.
+
+**Later the same day:** `LTMLE` fits confirm both kinds of tie, with limits declared before the draws. The table is in 2a.3 of [plan](plan.md) rev 3.

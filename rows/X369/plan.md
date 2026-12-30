@@ -1,6 +1,6 @@
 # X369 Keep each fold's fitted policy in the jackknife refits
 
-Rev 2, 2026-12-30
+Rev 3, 2026-12-30
 
 Code at cleverly-tmle `3e2fe8ff`. `estimator.py`, `regimen.py` and `data.py` are in `src/cleverly/longitudinal/`, and `inference.md` is in `docs/technical-reference/`.
 
@@ -17,20 +17,26 @@ No source gives a jackknife for a fold-average target. Section 2 derives it from
 
 **The defect.** `LTMLE(cluster_variance="jackknife")` with a `FittedPolicy` at a categorical visit calls the user's fitting step again in every refit. The target is the mean under the policies that the full fit's folds got. A refit with another policy estimates another target, and the jackknife counts the gap between the targets as sampling error.
 
-**What ships.** Each refit keeps the policy that each fold of the full fit got. The nuisances and the targeting are refitted as before.
+**What ships.**
+1. Each refit keeps the policy that each fold of the full fit got. The nuisances and the targeting are refitted as before.
+2. A refit of `LTMLE` whose targeting did not converge counts as a failed refit. The interval is withheld with the shipped status `jackknife_refit_plugin`, and the shipped warning says why. This holds for static regimens too. Today such a refit enters the variance without a word.
+3. The support reason of a `FittedPolicy` at a categorical visit states the limit near a tie of two policies.
 
-**What a user sees.** The estimate, the influence-curve standard error, the reference and the label `experimental` stay. The jackknife standard error, its interval and its p-value change for a fitted regimen and for each contrast that reads one. The fitting step runs once per fold and not once per fold and left-out cluster. Nothing is refused that ran before, and there is no new option.
+**What a user sees.** The estimate, the influence-curve standard error and the reference stay. The jackknife standard error, its interval and its p-value change for a fitted regimen and for each contrast that reads one. The fitting step runs once per fold and not once per fold and left-out cluster. An interval that rested on a refit that did not converge is now withheld. No fit is refused that ran before, and there is no new option.
+
+**The label is `experimental`, today and after the fix**, for the mean, for each contrast and for both variances. No registered row lists a fitted policy at a categorical visit, and none lists `cluster_variance="jackknife"` (`_support.py:2878`, `:2954`). The library cannot see how a step chooses, so the stated limit is that of the worse case. This plan is no ground for a `supported` label.
 
 **How often it matters** (section 2a). It needs a refit whose policy differs from the full fit's in value. When one policy is clearly better (an effect of about three standard errors), no sample of 40 moved by a quarter. When two policies are equally good, 53% of 80 samples have a standard error more than 1.25 times the repaired one, and 10% more than twice. A fitted rule with a moving cut-off is touched slightly: 1% to 7% on average. The rank S2 stands: a shown standard error can be many times off without a word, on a rare combination of options.
 
-**The price, near a tie.** When the two best policies differ by less than about three standard errors of a cluster mean, neither the jackknife nor the influence curve gives a right interval, because the folds' choices do not settle (condition 2 of Theorem 1). Today's jackknife covers more there than the held one, because its standard error is 1.5 to 1.9 times the true spread and happens to outweigh the error it does not see: .941 against .903 at 100 clusters and an exact tie (table in 2a.3). The held one covers as the default interval does, or better. This row accepts that. The excess is no estimate of the missing part: it depends on the gap in value between the policies, and today's coverage at a tie falls too as clusters are added (.972, .941, .931 at 20, 100 and 300). The user guide says when to distrust both.
+**The price, near a tie.** The fix can lower coverage. When the step chooses on the outcome and two policies are about equally good, the folds' choices do not settle (condition 2 of Theorem 1), and the errors of the folds are tied to each other through the choice. No variance here estimates that part. Today's jackknife covers more there, because its standard error is on average 1.4 to 2.3 times the true spread. In two examples with 100 clusters and an exact tie, coverage goes from .942 to .903 and from .957 to .926, and in the second the default interval has .951. In `LTMLE` fits it goes from .960 to .893 (2a.3). When the choice reads something else, the held jackknife is right at the cut and today's standard error is many times too large, more so with more clusters. The row accepts the price: today's extra width is not an estimate of the missing part, and it does not go away where the held interval is right. The label, the support reason and the user guide state it.
 
 **Not in scope.**
 - The bootstrap and repeated splits on a fitted policy stay refused.
 - A learned regimen stays refused under the jackknife (`estimator.py:8117`). It gives no wrong number today, and its rule comes from the outcome regression that the refits replace.
 - The influence-curve variance, and the coverage of any interval when the best policy is tied: there the second condition of Theorem 1 fails, which `longitudinal-tmle.md`, "Fitted policies", already says.
 - The size of the jackknife on a fold-average target with few clusters per fold, or with clusters of very unequal weight. It is too wide in the examples of 2.3, on main too, for a step that always returns one policy.
-- A refit whose targeting did not converge. It counts without a warning, on main and for every regimen. That is [X393](../X393/scope.md).
+- Refits that did not converge on other routes: the jackknife of the point TMLE and the replicate refits. That is [X393](../X393/scope.md).
+- A fitted policy that returns doses. Its interval has the influence-curve variance and registered rows. Whether its support reason needs the sentence on ties is a question for the owner of those rows (9.5).
 
 ## 2. The rule and its theory
 
@@ -51,30 +57,36 @@ The second brace is $\psi(d_n^{-g})-\psi(d_n)$ plus a difference of two estimati
 
 ### 2.3 Why the held jackknife has the right limit
 
-$V$ is fixed and the number of clusters $J\to\infty$. Fold $v$ holds $m_v$ clusters.
+$V$ is fixed and the number of clusters $J\to\infty$. Fold $v$ holds $m_v$ clusters. Cluster $i$ has mass $w_i$ with mean $E w$, and lies in fold $u$.
+
+**The error.** Differentiate each fold's ratio and its training equations at the limits. With $A_i$ the weighted sum over cluster $i$ of the targeted regression and the weighted residuals, at the limit nuisances and the limit policy of fold $u$, and $\psi_u$ that fold's true value,
+
+$\hat\theta(P_n;d_n)-\psi(d_n)=\sum_i L_i+o_P(J^{-1/2})$, $\quad L_i=\frac1V\Big[\frac{A_i-\psi_u w_i}{m_u\,E w}+\sum_{v\ne u}\frac{B_v\,S_{v,i}}{J-m_v}\Big]$.
+
+$S_{v,i}$ is minus the inverse derivative of fold $v$'s training equations times the **population** score of cluster $i$. $B_v$ is the derivative of fold $v$'s targeted mean in its nuisance coefficients. $L_i$ has mean 0 over the population, and all limits in it are fixed numbers. The variance is $\sum_i E L_i^2$, with the products of the two parts and of the training parts of two folds. A cluster is held out in one fold and trains the others, so these products are not 0.
+
+**A deletion.** $\hat\theta^{-i}(d_n)-\hat\theta(d_n)=-\hat L_i+\rho_i$. $\hat L_i$ has the same two parts, with **fitted** quantities: $\hat A_i$ and the fitted fold value $\hat\psi_u$ over $T_u-w_i$, where $T_u$ is the fold's mass, and the training scores at the fitted equations. These sum to about 0 in each fold, as residuals do. They serve for the second moment only. They are not the error, whose sum would then vanish.
 
 **Conditions.**
-- (a) Clusters are independent. The mass of every fold and of its complement grows, and no cluster has a share that stays away from 0.
-- (b) Each nuisance is a smooth finite-dimensional model, its estimating equations are solved, and their derivative matrices have bounded inverses near the limit. The treatment chances stay away from 0 and the bounds on them are inactive. These are the conditions of the shipped jackknife.
-- (c) For each fold, the curve at $d_{n,v}$ converges in $L_2(P_0)$ to a limit (condition 2 of Theorem 1), and so does the derivative $B_v$ below.
-- (d) **The treatment and censoring models are correct.** The outcome regressions may be wrong.
-- (e) The remainder of the expansion of each deletion is small enough that the sum of its squares over the clusters is $o_P(J^{-1})$. For fixed policies this is the condition the shipped jackknife already uses. Holding adds that it is uniform over the policies the step returns, which (b) gives when its bounds hold for all of them.
+- (a) Clusters are independent and represent their population. The split does not read the outcomes, and each fold keeps a positive share of the clusters.
+- (b) *No few clusters decide.* $\sum_i L_i^2/\sum_i E L_i^2\to1$ in probability and the largest $L_i^2$ is a vanishing part of the sum, training parts included. For bounded cluster means and masses scaled to mean 1 it is enough that $\sum w_i^2=O(J)$ and $\max w_i^2/\sum w_i^2\to0$. A vanishing share of the mass is **not** enough: with one cluster of mass $\sqrt J$ the variance ratio goes to .625 or 2.5, by the value of that cluster ([mass.py](evidence-review/repeat/mass.py)).
+- (c) Each nuisance is a smooth finite-dimensional model. Its equations are solved, their derivatives have bounded inverses near the limit, and the bounds on the treatment chances are inactive.
+- (d) For each fold the policy settles: the cluster contributions at $d_{n,v}$ converge in mean square to those at a limit, and $B_v$ and $S_v$ converge (condition 2 of Theorem 1, with the nuisance part).
+- (e) The treatment and censoring models are correct. The outcome regressions may be wrong.
+- (f) The remainder of the full fit is $o_P(J^{-1/2})$, and $\sum_i\rho_i^2=o_P(J^{-1})$. Smoothness (c) gives this at a fixed policy. At chosen policies it must hold uniformly over those that the step returns, which is an assumption.
 
-**The expansion is joint.** Training rows and held-out rows both carry error, and a cluster that is held out in its own fold trains the others. For cluster $i$ in fold $u$ its contribution to $\hat\theta(P_n;d_n)-\psi(d_n)$ is
+**The steps.**
+1. *The outcome regressions leave $B_v S_v$.* Under (e) the mean of the doubly robust curve does not move with them to first order. They are the only nuisances whose fit reads the policy. The scores that stay belong to the treatment and censoring models and are the same for every policy. So no score is left that was chosen on its own rows. For a fixed policy (e) is stronger than needed.
+2. *The policy can be replaced by its limit.* Given fold $u$'s training rows, the held-out difference between the contributions at $d_{n,u}$ and at the limit, centred at its mean given those rows, has mean 0 and by (d) a vanishing second moment. With a positive share of the clusters in the fold, its average is $o_P(J^{-1/2})$.
+3. *The squares converge.* By (d), (f) and Cauchy-Schwarz, products included, $\sum_i\hat L_i^2$ and $\sum_i L_i^2$ agree to first order, and (b) gives $\sum_i E L_i^2$.
 
-$L_i=\frac1V\Big[\frac{D_u(i)}{m_u}+\sum_{v\ne u}\frac{B_v\,S_v(i)}{J-m_v}\Big]$,
+So $\hat\Sigma_J$ is to first order the variance of the error. The derivative of the policy's value is in neither, because the target moves with the policies. If the outcome regressions are correct too, $B_v=0$ and it is Theorem 1's variance. If they are wrong, the **default** variance differs from it to first order, since it leaves out the training part. In [q.py](evidence-review/q.py) at 100 clusters the true spread is .01399, the held standard error .01392, and the spread with known treatment chances .01588.
 
-with $D_u$ the cluster total of fold $u$'s curve at $d_{n,u}$ over the mean cluster mass, centred in the fold, $S_v$ the influence of a cluster on the nuisance coefficients that fold $v$'s training rows give, and $B_v$ the derivative of fold $v$'s targeted mean in them. The variance is $\sum_i E L_i^2$, **with the products** of $D_u$ and $S_v$ and of $S_v$ and $S_w$. Conditioning on the training rows alone would lose them.
+**What these conditions are.** All but (d) and the uniformity in (f) are what the shipped jackknife of a static regimen needs too, (b) included. The library checks none of them. Its learner rule (`cluster_jackknife.py:346`) admits model classes and cannot show that a model is right, that bounds are inactive or that a policy settles. The docs say so for both.
 
-1. *The outcome regressions leave $B_v S_v$.* Under (d) the mean of the doubly robust curve does not move with them to first order, wherever they converge. They are the only nuisances whose fit reads the policy (the pseudo-outcome does). What is left in $S_v$ are the scores of the treatment and censoring models, which are the same for every policy. So no average over training rows of a function chosen on those rows remains.
-2. *The policy can be replaced by its limit.* Given fold $u$'s training rows, $D_u(\cdot;d_{n,u})-D_u(\cdot;d_u^\ast)$, centred at its mean given those rows, has mean 0 on the held-out clusters and a second moment that goes to 0 by (c). Its average is $o_P(J^{-1/2})$. This needs no bound on the class of policies.
-3. *A deletion at held policies moves the estimate by $-L_i$* with $m_u-1$ and $J-m_v-1$ in the denominators, plus the remainder of (e). By 2 and Cauchy-Schwarz the sum of squares, products included, converges to the variance of the limit. The derivative of the policy's value is absent, as it is from the error, since the target is random and moves with the policies.
+**Not claimed.** (d) fails at a tie (2a.3). With a wrong treatment or censoring model, the training scores of the outcome regressions are chosen on the same rows, and that needs more.
 
-So $\hat\Sigma_J$ is to first order the variance of the error. If the outcome regressions are correct too, $B_v=0$ and it is Theorem 1's. The review computed an example with a wrong outcome model and an estimated treatment model ([q.py](evidence-review/q.py)): at 100 clusters the true spread is .01399 and the held standard error .01392, while the spread with known treatment chances is .01588. The nuisance term is needed, and holding keeps it.
-
-**Not claimed.** With a wrong treatment or censoring model, the training scores of the outcome regressions are chosen on the same rows. That needs more, such as a finite set of policies with a unique best one. The docs do not claim it. The influence-curve interval has no claim there either.
-
-**Finite samples.** For an average of independent, equally weighted clusters in equal folds, with no nuisance term, the expected jackknife variance is $(J-1)/(J-V)$ times the true one: 1.16 at $J=30$, $V=5$, or 1.08 for the standard error. This is an illustration for that case. It is no bound: with one heavy and one light cluster per fold (90 and 10 rows, $J=20$, $V=10$) the ratio of the standard errors is 2.88. Nor is it a guarantee of width for one sample or with nuisance terms. Main has the same arithmetic for a step that always returns one policy. Another factor would need its own derivation for the matrix that fitted and static regimens share, so this row changes none.
+**Finite samples.** For an average of independent, equally weighted clusters in equal folds, with no nuisance term, the expected jackknife variance is $(J-1)/(J-V)$ times the true one: 1.16 at $J=30$, $V=5$, or 1.08 for the standard error. This is an illustration for that case and no bound: with one cluster of 90 rows and one of 10 per fold ($J=20$, $V=10$) the ratio of the standard errors is 2.88. Main has the same arithmetic for a step that always returns one policy, so this row changes no factor.
 
 **The linear-remainder check** ([guide](../../guide/science.md#the-linear-remainder-check)). No reduced regression and no estimated index enters. The held policy is fixed given the training rows. The remainder of each fold is the product form of the sequential TMLE. The check passes.
 
@@ -82,7 +94,7 @@ So $\hat\Sigma_J$ is to first order the variance of the error. If the outcome re
 
 | option | why not |
 | --- | --- |
-| refuse, as the bootstrap does | it takes a right interval from every user of the combination. Holding is as simple, and section 2a shows that it is right |
+| refuse, as the bootstrap does | it takes a right interval from every user of the combination. Holding is as simple, and right away from a tie and at a cut that does not read the outcome (2a) |
 | report the influence-curve variance and say so | the user asked for the jackknife, and the matrix is shared with the other estimates of the fit |
 | hold the policy only where a refit would change it | the smooth part of the drift stays in |
 
@@ -113,12 +125,14 @@ Where the target settles, `held` is 1.07 to 1.10 times the SD at 30 clusters, ne
 | route | |
 | --- | --- |
 | `LTMLE`, cross-fitted, one or more fitted visits, one or more fitted regimens, end-of-study outcome | covered: T1 |
-| survival outcome and competing causes with the iterated mean; one baseline decision held over all visits; a visit with a vector of categories, where the step returns a joint policy | covered: T3 |
+| survival outcome, competing causes and an outcome measured at several visits, with the iterated mean; one baseline decision held over all visits; a visit with a vector of categories, where the step returns a joint policy | covered: T3 |
 | a contrast with a fixed regimen, the order of the regimens, `reference=` | covered: T2. A contrast on main is off as well: .297 against .122. A smooth contrast after the fit reads the same matrix |
 | weights, a cluster of weight 0 | covered: T3. A cluster of weight 0 gets no refit, as now |
 | `n_jobs` above 1 | covered: T3, equal in every bit |
 | `CausalStudy.estimate(..., cluster_variance="jackknife")` | covered: it builds the same `LTMLE`. T3 |
-| a refit that fails or withholds | unchanged: `jackknife_refit_plugin`. T5. A refit that did not converge counts, as on main ([X393](../X393/scope.md)) |
+| a refit that fails, or takes a status that says its point value is not the estimator's (`refit_withheld`, `cluster_jackknife.py:629`) | unchanged: `jackknife_refit_plugin`. T5 |
+| a refit whose targeting did not converge | new: a failed refit, for every regimen of the fit. T7. A full fit that did not converge keeps its own warning, and mostly loses the jackknife interval too, since its refits stop at the same limit |
+| `replicate_variance=` or `replicates=` beside the jackknife | refused as on main, before the check of the folds (`estimator.py:8015`) |
 | a split with one cluster of positive weight in a fold | refused as on main, but after the policies are resolved (`estimator.py:9917`), so the step has run once per fold. Unchanged |
 | the preflight of the band-rank placebo (`estimator.py:8822`, from `src/cleverly/validation/refute.py:6021`) | resolves the policies on other data, outside any jackknife: untouched |
 | the preview (`_planned_fits`) | unchanged code. Its count of calls of the fitting step (`estimator.py:10347`) leaves out the jackknife today, and becomes right. T6 |
@@ -134,28 +148,51 @@ Where the target settles, `held` is 1.07 to 1.10 times the SD at 30 clusters, ne
 
 **3. Which input would break the rule?** ([routes.py](probes/routes.py), on [main](probes/output-routes-main.txt) and [held](probes/output-routes-held.txt))
 
-- *Two policies that are equally good, or nearly.* Condition (c) of 2.3 fails. [ties.py](probes/ties.py) takes the review's design: one normal mean per arm and cluster, five folds, the arm with the larger training mean, 4,000 samples a row (2,000 at 300 clusters). Each cell gives the mean standard error over the true spread, and the coverage of the 95% interval.
+- *A choice on the outcome between policies that are about equally good.* Condition (d) fails. Two designs, by formulas for the fold means. Each cell is the coverage of the 95% interval, and for the jackknives also the mean standard error over the true spread.
 
-  | clusters | effect × √clusters | influence curve | jackknife of main | `held` |
+  | design | clusters | effect | default | jackknife of main | `held` |
+  | --- | ---: | --- | --- | --- | --- |
+  | normal: one mean per arm and cluster ([cv3.py](evidence-review/repeat/cv3.py), 100,000 samples) | 30 | 0 | .871 | .964, 1.64 | .926, 0.88 |
+  | | 30 | 2/√J | .904 | .972, 1.47 | .944, 0.98 |
+  | | 30 | 4/√J | .928 | .970, 1.14 | .961, 1.06 |
+  | | 100 | 0 | .886 | .942, 1.74 | .903, 0.84 |
+  | | 100 | 2/√J | .917 | .957, 1.50 | .929, 0.93 |
+  | | 100 | 4/√J | .941 | .958, 1.10 | .950, 1.01 |
+  | | 300 | 0 ([ties.py](probes/ties.py), 2,000 samples) | .897 | .931, 1.93 | .903, 0.82 |
+  | strong covariate only in the treatment model ([projection.py](evidence-review/repeat/projection.py), 20,000 samples) | 30 | 0 | .942 | .978, 1.95 | .950, 0.95 |
+  | | 100 | 0 | .951 | .957, 2.25 | .926, 0.88 |
+  | | 100 | .03 | .988 | .968, 1.26 | .959, 1.02 |
+
+  Main covers more than `held` at a tie, by about four points at 100 clusters in the first design and three in the second. The default covers less than `held` in the first design and more in the second, where its variance leaves out the estimated treatment model and is too large. No order of the three holds in general. The two designs are examples, not a bound on the loss. In the normal design the loss is gone from an effect of about 4/√J to 6/√J.
+- *A step that sits at its cut and does not choose on the outcome.* [own_choice.py](probes/own_choice.py), by formulas, 4,000 samples a row: the choice reads a cluster covariate.
+
+  | clusters | difference in value | default | jackknife of main, largest SE over spread | `held` |
   | ---: | ---: | --- | --- | --- |
-  | 20 | 0 | 0.69 (0.839) | 1.61 (0.972) | 0.90 (0.935) |
-  | 20 | 2 | 0.78 (0.884) | 1.46 (0.974) | 1.01 (0.953) |
-  | 20 | 4 | 0.83 (0.905) | 1.16 (0.976) | 1.08 (0.967) |
-  | 20 | 6 | 0.87 (0.913) | 1.13 (0.970) | 1.13 (0.969) |
-  | 100 | 0 | 0.80 (0.882) | 1.74 (0.941) | 0.83 (0.903) |
-  | 100 | 2 | 0.89 (0.913) | 1.54 (0.961) | 0.94 (0.928) |
-  | 100 | 4 | 0.96 (0.936) | 1.08 (0.953) | 1.00 (0.946) |
-  | 100 | 6 | 0.96 (0.933) | 1.01 (0.946) | 1.00 (0.945) |
-  | 300 | 0 | 0.81 (0.896) | 1.93 (0.931) | 0.82 (0.903) |
-  | 300 | 2 | 0.92 (0.924) | 1.53 (0.951) | 0.94 (0.928) |
-  | 300 | 4 | 1.00 (0.949) | 1.12 (0.958) | 1.01 (0.952) |
-  | 300 | 6 | 0.98 (0.940) | 0.99 (0.944) | 0.99 (0.944) |
+  | 30 | 0 | .936 | .986, 1.68, largest 6 | .964, 1.08 |
+  | 30 | .5 | .935 | .987, 2.10, largest 11 | .966, 1.07 |
+  | 100 | 0 | .946 | .976, 1.88, largest 14 | .954, 1.03 |
+  | 100 | .5 | .946 | .980, 3.29, largest 22 | .955, 1.03 |
+  | 300 | 0 | .951 | .971, 2.05, largest 16 | .954, 1.02 |
+  | 300 | .5 | .948 | .974, 5.42, largest 42 | .953, 1.01 |
 
-  `held` never covers less than the influence curve by more than noise. It is right from an effect of about 3 to 4, and so is main's from about 6. Below that, main's standard error is up to 1.9 times the spread, for a coverage of .93 to .98.
+- *The same with `LTMLE` itself.* Laws, sample sizes, seeds, limits and a stop rule were [declared](probes/library-ties-declared.md) and pushed before the draws. Every limit is met: at a cut that does not read the outcome the held jackknife covers .959 at 30 clusters (1,000 samples) and .958 at 100 (600), with a standard error of 1.05 and 1.06 times the spread and no failed refit ([output](probes/output-library-ties.txt), [samples](probes/library-ties)).
+
+  | law | clusters | default | jackknife of main, largest SE over spread | `held` |
+  | --- | ---: | --- | --- | --- |
+  | choice on a covariate, equal values | 30 | .922 | .985, 1.53, largest 5 | .959, 1.05 |
+  | | 100 | .947 | .970, 1.69, largest 5 | .958, 1.06 |
+  | choice on a covariate, values .5 apart | 30 | .922 | .990, 2.60, largest 10 | .959, 1.05 |
+  | | 100 | .947 | .970, 4.08, largest 18 | .958, 1.06 |
+  | the same, and the covariate changes the effect | 30 | .908 | .970, 2.46, largest 10 | .954, 1.04 |
+  | | 100 | .940 | .970, 3.70, largest 16 | .943, 1.02 |
+  | choice on the outcome, equal values | 30 | .868 | .965, 1.42 | .924, 0.92 |
+  | | 100 | .877 | .960, 1.40 | .893, 0.86 |
+
+  The first two laws use the same samples, and an additive effect moves the estimate and its target alike. So their equal numbers are one check and not two. The third law had 500 and 300 samples and no limit, the fourth the same. Main has 200 and 100 samples a row, so its coverages carry an error of .01 to .02. The last law confirms the price with real fits: .893 at 100 clusters, where main has .960 (error .018 and .020).
 - *A returned policy that holds one value per row of the data.* It cannot be evaluated on fewer rows. Each refit raises and the interval is withheld with a warning, as on main. It is never silently wrong.
 - *A step whose answer depends on when it is called* (random, or a counter). Today each refit draws another policy. With the rule the first answer stands.
 
-**4. What ends the row?** T1 has two sides that share no holding code. If they differ, or if T4 moves a fit whose step always returns one policy, first look for an error of index in the build. If a correct build still differs, stop with no change. If the second round shows that the limit of 2.3 is wrong under its conditions, the row refuses the combination instead, with the bootstrap's reason, and Eric is asked first because an interval goes.
+**4. What ends the row?** T1 has two sides that share no holding code. If they differ, or if T4 moves a fit whose step always returns one policy, first look for an error of index in the build. If a correct build still differs, stop with no change. If the read of rev 3 finds that the limit of 2.3 is wrong under its conditions, the row is parked and Eric decides between a refusal, with the bootstrap's reason, and today's behaviour.
 
 ## 3. Code
 
@@ -164,7 +201,9 @@ Where the target settles, `held` is 1.07 to 1.10 times the SD at 30 clusters, ne
    `refitter._held_policies = tuple(tuple(part.regimen.plan for part in plan.fold_plans) for plan in plans)`. A regimen with no fitted visit has no `fold_plans` and gives `()`. `refit` copies the refitter, so the attribute reaches the refit with no change to its signature. Only the nodes are kept, not the plans, whose arrays have the full fit's rows.
 3. `resolve_tuned_plans` (`regimen.py:1527`) takes `held=None` and passes `held[index]` to `_resolve_tuned_plan` (`regimen.py:1653`). At a fitted visit (`regimen.py:1748`), when `held` is not `None`: `by_fold[k][time] = held[k][time - 1]` for each fold, and `fit_policy` is not called. The held policy already has its name `"<name> [fold k]"` and passed R75-6. Tuned caps ignore `held`: none can reach it.
 4. The call at `estimator.py:9846` passes `self._held_policies`. The calls at `:8863` (the preflight of the band-rank placebo) and `:9211` (further splits) do not: neither can run in a jackknife refit.
-5. Docstrings: `_jackknife`, `resolve_tuned_plans`, the module docstring of `cluster_jackknife.py` ("every nuisance is refitted and the targeting is redone, and a fitted policy stays as each fold of the full fit got it"), `fitted.py` ("The fit calls it once per outer fold"), and `cluster_variance` of `LTMLE` (`estimator.py:13280`).
+5. In `_jackknife`, after the refit (`estimator.py:8336`): `if not result.converged: return code, None, "the targeting did not converge"`. The warning says "raised, did not converge, or withheld an estimate". The two texts of `jackknife_refit_plugin` (`_inference_status.py:2058`, `inference.md:1803`) name the case. The full fit's public `result.converged` has the same definition, one flag for the whole fit. So with several regimens one that did not converge withholds the others too. That is the careful side, and `failures` names the cluster. Trial: [converge.patch](probes/converge.patch).
+6. `_support.py`: a constant `POLICY_TIE` beside `CLUSTER_POPULATION`, in `_APART_CONDITIONS`, and a function beside `_cluster_condition` that returns it for an interval whose key has `fitted_policy` and a categorical treatment. It never sets a label. It is printed as a note of its own, like the condition on the clusters. The key exists, so no other code learns of it. Text: "The policy was chosen on the training rows of each fold. If two policies are about equally good, the folds can choose different ones, and the interval then covers less than it says: 87% to 95% instead of 95% in simulations with 30 and 100 clusters."
+7. Docstrings: `_jackknife`, `resolve_tuned_plans`, the module docstring of `cluster_jackknife.py` ("every nuisance is refitted and the targeting is redone, and a fitted policy stays as each fold of the full fit got it"), `fitted.py` ("The fit calls it once per outer fold"), and `cluster_variance` of `LTMLE` (`estimator.py:13280`).
 
 Folds keep their number in a refit (`refit_folds`, `cluster_jackknife.py`), so fold $k$'s policy meets fold $k$. The regimens keep their order, so a position identifies one.
 
@@ -174,20 +213,22 @@ In `tests/unit/test_cluster_jackknife.py`, class `TestAFittedPolicy`. The steps 
 
 | test | what it checks | what makes it fail |
 | --- | --- | --- |
-| T1 independent refits | two fitted regimens, both visits fitted. Each refit value equals, in every bit, a refit **made by hand on the path that holds nothing**: for each cluster a new `LTMLE` with the influence-curve variance and steps that return the script from its start, `refit` on the kept rows with `refit_folds`. The matrix is the formula on these values | four mutations of the holding code alone, each run in the test: fold 1's policy everywhere, folds reversed, visits swapped, the other regimen's policies. [oracle.py](probes/oracle.py) is the test as a script: equal with `held.patch`, and each mutation breaks it ([output](probes/output-oracle.txt)) |
+| T1 independent refits | two fitted regimens, both visits fitted. Each refit value equals, in every bit, a refit **made by hand on the path that holds nothing**: for each cluster a new `LTMLE` with the influence-curve variance and steps that return the script from its start, `refit` on the kept rows with `refit_folds`. The matrix is the formula on these values. The split of each hand refit is `folds.assignment[keep]`, asserted, so an error in `refit_folds` cannot hide on both sides | four mutations of the holding code alone, each run in the test: fold 1's policy everywhere, folds reversed, visits swapped, the other regimen's policies. [oracle.py](probes/oracle.py) is the test as a script: equal with `held.patch`, and each mutation breaks it ([output](probes/output-oracle.txt)) |
 | T2 contrast | a fitted and a fixed regimen, and two fitted ones: the contrast has the variance of the matrix, in both orders of the regimens and with each as reference; the fixed regimen's refit values equal those of its fit alone; a smooth contrast after the fit agrees | regimens matched in the wrong order |
-| T3 routes | weights with one cluster at 0; a survival outcome at two horizons; two competing causes; one held baseline decision; a vector of categories with a joint policy; `n_jobs=2`; a study. Each against refits by hand as in T1, except `n_jobs=2` and the study, which are compared with the serial fit | as T1 |
+| T3 routes | weights with one cluster at 0; a survival outcome at two horizons; two competing causes; an outcome measured at two visits; one held baseline decision; a vector of categories with a joint policy; `n_jobs=2`; a study. Each against refits by hand as in T1, except `n_jobs=2` and the study, which are compared with the serial fit | as T1 |
 | T4 nothing else moves | a step that always returns one policy: refit values equal, in every bit, refits by hand that call the step. The test of the static refits that is there today stays. Once, for the PR, the build compares a static and a constant-step fit with main, each with itself, bit by bit | a change to the shipped refits |
 | T5 edges | a returned policy with one value per row: `jackknife_refit_plugin` and the warning. `result.estimator._held_policies` is `None`, also after `loads(dumps(result))`, and its `refit` calls the step once per fold | the attribute left on the user's estimator |
 | T6 calls | a step runs $V$ times per fitted visit and regimen, and the preview's `fitted policy` row says so | the step called in a refit |
+| T7 refits that did not converge | a fit with `step_bound=.1, max_iter=5` whose full fit converges and some refits do not (seed 375 of [convergence.py](evidence-review/repeat/convergence.py) has 10 of 20): the interval is withheld, the clusters in `failures` are those whose hand refit has `converged == False`, and the warning names them. A static regimen in a fit made to do the same. A fit whose refits all converge keeps its numbers | the flag ignored, or a cluster named wrongly |
+| T8 label | a fitted policy at a categorical visit reads `experimental` with the sentence on ties, under both variances and for a contrast. A static regimen and a policy that returns doses do not have the sentence | the condition dropped, or put on a fit without a choice |
 
 T1 is exact, so a rounding change of a library cannot break it: both sides run the same arithmetic. No exact-law test is added. The covariance is a sum over refits, and T1 pins each refit.
 
 ## 5. Studies
 
-**No new study.** The jackknife has no support row and stays `experimental`, and the row makes no claim that needs one. The page cites the tests and no coverage.
+**No new study.** The jackknife has no support row and stays `experimental`, and the row makes no claim that needs one. The page cites the tests, and states the coverages of 2a.3 as examples of the limit.
 
-**Registered studies on the changed path: none.** No study under `tests/studies` uses a `FittedPolicy` or a fold-average target with `cluster_variance="jackknife"` (a search for both words in one file finds only the shared `descriptions.py`). `few-cluster-floor-ltmle` and its cross-fitted form fit static regimens: unaffected, T4 pins it. `mtp-tuning-extensions` fits a `FittedPolicy` at a dose, with the influence curve: unaffected. CPU-hours: 0.
+**Registered studies on the changed path: none.** No study under `tests/studies` uses a `FittedPolicy` or a fold-average target with `cluster_variance="jackknife"` (a search for both words in one file finds only the shared `descriptions.py`). `few_cluster_floor_ltmle` has the jackknife of a static regimen as its arm C. Holding does not touch it, T4 pins it. The rule on convergence could: in the first 6 draws of each of its 26 cells all 2,808 refits converged ([floor_flags.py](probes/floor_flags.py)). So its result stands with a line in `tests/canonical/recorded-before.md`, as does that of `few_cluster_floor_tmle` if its in-sample `LTMLE` cells have the arm. The build repeats the count there. `mtp-tuning-extensions` fits a `FittedPolicy` at a dose, with the influence curve: unaffected. CPU-hours: 0.
 
 ## 6. Plots and assessment
 
@@ -195,9 +236,9 @@ No result class, method, engine, target, estimand or support-key value is added.
 
 ## 7. Docs
 
-- `inference.md`, "Cluster jackknife": after "with that cluster removed", one sentence that a `FittedPolicy` stays as each fold of the full fit got it, because the target is the average at those policies. A short paragraph with conditions (a) to (e) of 2.3 and what is not claimed, and that near a tie of the two best policies both variances leave out an error, with the coverage of 2a.3. No factor and no promise of width. In the table of conditions, "moves its target with the refit" stays true for the rows it names. `tests/unit/test_cluster_jackknife.py` is already cited there.
+- `inference.md`, "Cluster jackknife": after "with that cluster removed", one sentence that a `FittedPolicy` stays as each fold of the full fit got it, because the target is the average at those policies. A short paragraph with conditions (a) to (f) of 2.3, that the library checks none of them, that (b) holds for static regimens too, and what is not claimed. Then the limit near a tie with both designs of 2a.3, and that the default's variance can differ to first order when the outcome model is wrong. No factor and no promise of width. One sentence that a refit whose targeting did not converge withholds the interval. Three wordings the review found loose: "no vector" in the table of conditions is about point fits, a learned regimen is not a fitted policy, and the check of the split comes after the policies are resolved, not "before any learner". In the table of conditions, "moves its target with the refit" stays true for the rows it names. `tests/unit/test_cluster_jackknife.py` is already cited there.
 - `longitudinal-tmle.md`, "Fitted policies": one sentence with a link to that section.
-- `docs/user-guide/longitudinal-plans.md`, "Choose a policy from the data": one sentence: with `cluster_variance="jackknife"` the refits keep each fold's policy and do not call `fit` again. And a short warning beside it, for every interval of a fitted policy: when two choices are about equally good, the folds may pick different ones, and the interval can miss the true value more often than it says. Advice: compare the fixed policies directly, in one fit with a contrast.
+- `docs/user-guide/longitudinal-plans.md`, "Choose a policy from the data": one sentence: with `cluster_variance="jackknife"` the refits keep each fold's policy and do not call `fit` again. And a short warning beside it: when the step picks what looks best and two choices are about equally good, the folds may pick different ones, and the 95% interval can cover less than 90% (87% to 95% in our simulations with 30 and 100 clusters). Advice: treat such an interval as too narrow. To learn which fixed policy is better, compare the fixed policies in one fit. That is another question, not a repair of this interval.
 - `scope-and-refusals.md`: no change, since nothing is refused.
 - `docs/roadmap.md`: no entry exists for the row.
 
@@ -219,5 +260,6 @@ The change is about 20 lines in functions that none of them edits, so it can mer
 
 1. *Hold or refuse?* Hold (2.4).
 2. *Give the fold-average target its own small-sample factor?* No (2.3, end). Main has the same width for a constant step.
-3. *Keep today's extra width near a tie, or refuse there?* No. The extra width is no estimate of the missing error, and a refusal would need a test of the tie that no source gives. The default interval of the same fit has the same limit and is shown.
+3. *Keep today's extra width near a tie, or refuse there?* No (section 1, 2a.3). A refusal would need a test of the tie that no source gives, and the library cannot see what a step reads. A user in the worse case has the label, the note and the guide.
 4. *Let the bootstrap hold the policies too?* A new feature, not this row.
+5. *Does the sentence on ties belong on fitted policies that return doses?* Not in this row. Their rows are registered, and the study of those rows did not look for a tie. To be asked where those rows are kept.
