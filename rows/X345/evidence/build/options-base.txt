@@ -1,0 +1,33 @@
+base src\cleverly\__init__.py
+10000 pass 2 bootstrap
+10001 pass 2 bootstrap
+10010 pass 2 bootstrap
+10011 pass 2 
+10100 pass 2 bootstrap
+10101 pass 2 
+10110 pass 2 
+10111 pass 2 
+11000 pass 6 bootstrap
+11001 pass 6 
+11010 pass 6 
+11011 pass 6 
+11100 pass 6 
+11101 pass 6 
+11110 pass 6 
+11111 pass 6 bootstrap
+00000 pass 2 bootstrap
+00001 pass 2 bootstrap
+00010 pass 2 bootstrap
+00011 pass 2 
+00100 pass 2 bootstrap
+00101 pass 2 
+00110 pass 2 
+00111 pass 2 
+01000 pass 6 bootstrap
+01001 pass 6 
+01010 pass 6 
+01011 pass 6 
+01100 pass 6 
+01101 pass 6 
+01110 pass 6 
+01111 pass 6 bootstrap

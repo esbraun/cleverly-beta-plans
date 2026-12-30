@@ -2,8 +2,8 @@
 
 Rev 1, 2026-12-30
 
-> **Do not build this rule.** Its test on fresh designs, declared before the draws were read, failed clauses 1 and 2 ([confirmation.md](confirmation.md)).
-> By section 2a.4 the row stops with this rule. What follows is kept as the record of the two causes and of what was tried.
+> **Do not build this rule, nor the second one.** This rule failed its declared test ([confirmation.md](confirmation.md)). A second one, which puts the capped variance back and withholds over 10%, failed
+> its own test on other designs ([confirmation-2.md](confirmation-2.md)). What follows is kept as the record of the two causes and of what was tried. A fresh planner writes the next plan.
 
 Code is cited at cleverly-tmle `3447345d`. `pl:` is `src/cleverly/inference/_projection_leverage.py`.
 The prototype of the whole rule is [proto.py](probes/proto.py). Numbers come from [probes/](probes/README.md).

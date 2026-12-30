@@ -1,0 +1,18 @@
+ship False influence_curve 0.007208040489198882 True
+['risk_regimen[stay @ t=2]'] (1, 1)
+['ate_regimen[stay vs never @ t=2]'] (1, 1)
+ship False influence_curve 0.007208040489198882 True
+['risk_regimen[stay @ t=2]'] (1, 1)
+['ate_regimen[stay vs never @ t=2]'] (1, 1)
+new True influence_curve 0.007426579707361478 False
+['risk_regimen[stay @ t=2]'] add a boundary-node variance: the boundary-node supplement bounds the
+['ate_regimen[stay vs never @ t=2]'] add a boundary-node variance: the boundary-node supplement bo
+new True influence_curve 0.007426579707361478 False
+['risk_regimen[stay @ t=2]'] add a boundary-node variance: the boundary-node supplement bounds the
+['ate_regimen[stay vs never @ t=2]'] add a boundary-node variance: the boundary-node supplement bo
+one ship [('risk_regimen[q @ t=1]', 0.1025, 0.01107, True), ('risk_regimen[q @ t=2]', 0.1904, 0.01433, True)] []
+one new [('risk_regimen[q @ t=1]', 0.1025, 0.01107, True), ('risk_regimen[q @ t=2]', 0.1904, 0.01433, True)] [('risk_regimen[q @ t=1]', 1, 0, 1, np.float64(0.0), 0.0), ('risk_regimen[q @ t=2]', 1, 0, 1, np.float64(0.0), 0.0)]
+zero ship [('risk_regimen[q @ t=1]', 0.1025, 0.01107, False), ('risk_regimen[q @ t=2]', 0.1904, 0.01433, False)] []
+zero new [('risk_regimen[q @ t=1]', 0.1025, 0.01107, False), ('risk_regimen[q @ t=2]', 0.1904, 0.01433, False)] []
+empty ship [('risk_regimen[q @ t=1]', 0.1024, 0.01106, False), ('risk_regimen[q @ t=2]', 0.1902, 0.01432, False)] []
+empty new [('risk_regimen[q @ t=1]', 0.1024, 0.01106, False), ('risk_regimen[q @ t=2]', 0.1902, 0.01432, False)] []
