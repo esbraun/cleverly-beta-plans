@@ -89,21 +89,14 @@ same declared exclusions, preserving the step keys and streams
 Timed draw zero on a simple random sample of 96 of the 4,738 configurations, seed 380.
 All 96 ran the guarded fit through `few_cluster_longitudinal_msm.py:230-275`,
 including draw and reading, in 27.0625 CPU seconds versus 12.5454 at pilot rates.
-Multiplying each rate by 2.1572 and by 8,000 gives **2,873 CPU-h** before early stops.
-The ratio includes hardware, draw and reading costs. It does not measure guard overhead
-alone. Reserve 3,200 CPU-h including primary, assembly and slack, counted once with X54.
-This is a planning estimate. Repeat timing on the study host before distributing work.
+Early stopping in the two runs used 681 CPU-hours (390 and 291).
+Expect about 700 and reserve 850 once, sharing X385's queue after X380, X353
+and X385 reach one main. The owner decides on the twelve designs left at 40
+(552 hours). Five remeasured designs took 81 and continuous designs 48.
+Retain the registered looks, controls, exclusions and seeds.
 
-A whole key can cost 33.50 CPU-h. Keep the keys under five hours intact. For the 200
-larger keys split the work by fit configuration with identical underlying draw streams.
-Maximum configuration 4.44 CPU-h. Pack largest first, first bin with room up to five CPU-h.
-578 serial shards, up to four per four-core host, five hours projected plus three hours
-headroom. Stream one configuration's draws and moments at a time. Require the runner
-smoke to verify peak memory below 3 GiB per process, with 2 GiB left on a 14 GiB host.
-Check joins of split keys against an unsplit pilot including lost fits and all arms.
-No changes to looks, multiplicity, controls, exclusions or seeds. If smoke overruns,
-repack before launch, using look boundaries for a single long configuration.
-This checkout does not contain the second rerun's runner state. No shard was launched.
+X310 separately registers the two-fold study. Record its BlipProjection cells
+as predating the change once present.
 
 ## Registry disposition
 

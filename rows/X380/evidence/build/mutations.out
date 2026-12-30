@@ -1,0 +1,44 @@
+T1 reverse root detected AssertionError
+T1 cross term detected AssertionError
+T1 linear detected AssertionError
+T1 X detected AssertionError
+T2 diagonal detected AssertionError
+T2 sign detected AssertionError
+T2 square detected AssertionError
+T2 singular detected AssertionError
+T2 range detected AssertionError
+T3 factor detected AssertionError
+T3 n detected AssertionError
+T3 units detected AssertionError
+T4 last detected AssertionError
+T4 point only detected AssertionError
+T5 additions detected AssertionError
+T5 offset detected AssertionError
+T6 T detected AssertionError
+T6 rematch detected AssertionError
+T6 refitted detected AssertionError
+T7 pooling detected AssertionError
+T8 stale detected AssertionError
+T8 inclusive detected AssertionError
+T8 label detected AssertionError
+T9 buffer detected AssertionError
+T9 copy detected AssertionError
+T9 rows detected AssertionError
+T4 omit cause detected AssertionError
+T4 separate cause detected AssertionError
+T5 free detected AssertionError
+T5 loading detected AssertionError
+T5 mask detected AssertionError
+T6 means detected AssertionError
+T3 independent folds detected AssertionError
+T4 stale reference detected AssertionError
+T5 subset detected Failed
+T7 coefficients first detected AssertionError
+T7 reload detected Failed
+T8 manufacture detected AssertionError
+T8 mask detected AssertionError
+T4 changed estimate detected AssertionError
+T6 B means detected AssertionError
+T9 short replicate workspace detected AssertionError
+T3 change with units detected AssertionError
+T5 offset piece detected AssertionError

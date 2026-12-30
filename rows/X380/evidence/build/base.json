@@ -1,0 +1,310 @@
+{
+ "mean": [
+  16,
+  1,
+  0,
+  "9181eb09795aabd9df16a86f93756420aef0ec9515c82eeecff55779302e4c96",
+  "cc0b8ad4a1f73dc03b21504b08d8e896d14c78ce560df1686118933734ed5d22"
+ ],
+ "mean, binary, logit": [
+  16,
+  1,
+  0,
+  "86505ee6abcd26c554ec45d620166f3c4966dcc0d7ea258e693eb0ee1e3b4c64",
+  "1a0615fe544db355dd626746ada2d52a672eb2e9f518b4e534f484cfa5b6fdd0"
+ ],
+ "mean, log": [
+  16,
+  1,
+  0,
+  "857480049326996deb857829a98acce5209a24c8a08ef6993d0c11c10b9f90a7",
+  "6f1cdef9c84dbfa6705ab1d83e31d6fc89bcaa054fca8ed87911f10f7e5a615b"
+ ],
+ "mean, weights and projection weights": [
+  16,
+  1,
+  0,
+  "b4a33431cafe210c84b05febb94c33be5dd75be72f058662f0520bdd7d943ae1",
+  "9901a24de697d0209fe796c36091ffee54122d2ee55dd989c8b471fc38ef16bb"
+ ],
+ "mean, folds": [
+  8,
+  1,
+  0,
+  "e1981d142ab92a00c76c9c054fc818de224f9f99efe69f05a79bb93f24822280",
+  "8b9eed562a37b596304e8e0bc8bf214fdbfcc19d1772a8ea91b1e01aebbbb53e"
+ ],
+ "risk": [
+  16,
+  1,
+  0,
+  "f7caf30910de61106517275c39c2005825709ef6d025a55706f7ff66d2b1f93e",
+  "1c7c4ca81b82f208c4b2fbe9857d53c8c9a9da35d211be34bd3bb5b5d17ee95b"
+ ],
+ "risk, two causes": [
+  32,
+  2,
+  0,
+  "10f8836ff7f43fa6edfb1ed68d424d68850ec78958d617b7c1fbc6930b68f760",
+  "a76abde789443cac0f80f5123a77abacc9b371587e185cfbb713ed192e5234f0"
+ ],
+ "sdr": [
+  16,
+  1,
+  0,
+  "8f572ef09832f9aed11cbac31b4c06f02f0231d266fd5ee73299e3cd7ba916bb",
+  "08f2ad5bdcbd18573be12257ac3b7fc20c463e21df1fbb275ad69c224c9dbfa2"
+ ],
+ "sdr, folds": [
+  8,
+  1,
+  0,
+  "faac6671daad5d7c6cec83d0467d7383c91ed25fb44b1c6511cbf85e4e4d112f",
+  "56eb33d2349b43bdf1964a5ab59e9422f3e60cc52d4cfe5a94f2d78d71f771ce"
+ ],
+ "hazard, one node": [
+  16,
+  1,
+  0,
+  "622bf7ae61830eaae1191bac88e69b3e83586190e70843aac720e7f9aa69487d",
+  "0aef697c7f76da6987868a6034db87b95de42bd86d8eadfdaf643a41029f4185"
+ ],
+ "hazard, one node, two causes": [
+  32,
+  1,
+  0,
+  "d00b540f2556291998f3feb8a29d3ac30c651dd64111466659763491b52679bd",
+  "46f4161743d6fdf156926bf7e0a4ad7399af62f8cd1e059c21512b8ee24582db"
+ ],
+ "hazard, one node, trimmed": [
+  12,
+  1,
+  0,
+  "ecc667bce48ca9f6ef28b3aacf5dc6349a1903464e026092fe6173c0bb0140be",
+  "8754b1daaa5aada237c59382054ba1f090bc2aef1a7f68deee73be24c9d47752"
+ ],
+ "hazard, two nodes": [
+  16,
+  1,
+  0,
+  "d584cd7cc012442fb36b87716877b55d21d27f152812e7262b1794c2ff2b00f4",
+  "5abdd1409fc43fe3be44e9edd6b3411bbb8205c1075c883194811085567baee0"
+ ],
+ "hazard, two nodes, two causes": [
+  32,
+  1,
+  0,
+  "f19724512ceaa56a4c3c6af85c9c49562e35f051422c62ec9904b8089b91f7a8",
+  "96188fbe389122d5fc9f4816c868f59d302892f12ad3fcfccbaca48a1bc690e4"
+ ],
+ "hazard, two nodes, trimmed": [
+  24,
+  1,
+  0,
+  "9bea2f7c47230367f5e4aa50c5b00f70531d4ae3f3f26f512ce883a12f9028cd",
+  "a64bf545a301c839f4cfcf28b40e1e44115996e92df478504da645a251886a20"
+ ],
+ "hazard, folds": [
+  8,
+  1,
+  0,
+  "129c017c87f4ce279c38066af0e4cf46a133c04e42c5df3aa5300649159d0f01",
+  "8436ee72eedb5a5d400e8cf782a389154b6735ff7e97c63373afc0effa8aef7f"
+ ],
+ "point difference": [
+  16,
+  1,
+  0,
+  "1d54465e424687aa07273dc572de99c0f87b99729b789246d3e181610d1cef2e",
+  "f2c3f19d86086e8d8ffed1a09c44159cb00c1fd390ccda76f0fd04babb3f5504"
+ ],
+ "point difference, linear": [
+  16,
+  1,
+  0,
+  "325b9677e153e41782a14a033181854d6e4040aa85887706ecc872aad3b1669c",
+  "af36dbb149c3c8bb05e36a9ed7145a2d33d066cb852144860e95c2332dcee27a"
+ ],
+ "point difference, folds": [
+  38,
+  1,
+  0,
+  "fe2a5f438882722255523411221f250e0520ddcac17bf01eca5946df02400e4e",
+  "4d12f26f03a656f8a04f8c9ac273bfe251b7af81f11cb6bb440fb2e3168806cd"
+ ],
+ "point difference, strata": [
+  61,
+  3,
+  0,
+  "226d79fd0cbf6983c32f76d35eb99b7031ba939c290ddea72a9c4fffaca79f15",
+  "37bdc883d408aa8bc7faeaeba58fbfafe2ca62e8e3f2b171f7d2a960bc674da1"
+ ],
+ "point log ratio": [
+  16,
+  1,
+  0,
+  "d157c361b09dcecdda2ffc68061220c11d5d7daf672de2331b807ac7a38b107f",
+  "b579046d180264a546af46afed9d5ec5e210058e7fae2d6a46e5d25bd465b630"
+ ],
+ "point working model": [
+  20,
+  1,
+  0,
+  "d75dfbc1d75c81b258fdec2c7fd3eacff8a4ade09ad69a7bdc42c6734239e057",
+  "37ee27a04708bd1aa12f4334408af540219d04fcb3a0cfe5f9b61bc963dea5a7"
+ ],
+ "point working model, log link": [
+  20,
+  1,
+  0,
+  "3764068d252a123cf29e4098a26a369bbac564ae2e99f3cab0b0abb104aaffb4",
+  "261cbfa033171327540257ad9719449fb6087d2669fa3ce10a498a69084628fa"
+ ],
+ "point arm means, weighted form": [
+  10,
+  1,
+  0,
+  "9fccc5abef4556c7684c3e07df40fe569ddd1fd73e6db7e15e1656827d3986b8",
+  "1eef972a6b5c58718b43afcac9a8b27febbb3d57f827e06cc745ed2e40b8a47b"
+ ],
+ "point working model, strata": [
+  76,
+  3,
+  0,
+  "b5a39cb88f445080d8eb5068f1dbc65b6248cdb98fe66a7449540efa1e47dfb5",
+  "801e4600966c7fb99df897f366d2c9d3935a4b1640b40e6ae1728868763378ef"
+ ],
+ "rep linearized": [
+  42,
+  1,
+  0,
+  "f49659d6812d82db11c5eb099e316d3ea63f1b4e2d1929424988ab54c4dcbd31",
+  "6eb14ccabd33f98f953208be1de35c92a853f52d62e72c8863e3e28e42db9b9c"
+ ],
+ "rep refit": [
+  1488,
+  41,
+  0,
+  "f52dfb96476af9a600ebafa79d0416214c4d7ed3a08f3c14acb6b7ea0c8ae1f1",
+  "2e487ee115f5b75ef4fe70765c103442f8949634130afb2ede5e5e57cad64d79"
+ ],
+ "rep jackknife": [
+  1482,
+  41,
+  0,
+  "1da9feb86cd8a7f122791ab8d0a9680ee7593fc87329d8e63ddbde57b5a74f92",
+  "48f19cbee5f5fffca637a306fc6abb88dcf520fd505f867b177670076d3d4139"
+ ],
+ "conditional rows": [
+  14,
+  1,
+  0,
+  "b32d6b17228e07847d8f411142d28c8a49899501cd1ea6f7b3f43bdc50fe1572",
+  "c26f948976e8e4d3aa40e5db3195b1b2408af8b3a45f31688e4b6fe349c0fa92"
+ ],
+ "conditional clusters": [
+  19,
+  1,
+  0,
+  "ec010e54b78e97ee5b98e7772b7dc1b44fa24a42fd83dbfaacedc018e0899eb6",
+  "fb9ace8b92235928ac234bc887c1166254c9eede2f48fa747dedf2a9dffe3a4b"
+ ],
+ "conditional rows, three splits": [
+  43,
+  3,
+  0,
+  "32ddb7eca35de1d829198830265c4fcd7cc74a945eac731ab987835543dde822",
+  "f1c0dea888380536c1e544b3d135b0370618b9f4480c2e225f9df91d33751268"
+ ],
+ "conditional clusters, three splits": [
+  58,
+  3,
+  0,
+  "a246b5a6dfd1aec7f3b629b0e229af093f067f6bc30e6330663fc989fedba29e",
+  "b2025710be15c030384636b6fbefc5a314c086e7a2bd4292bde435109eed9abc"
+ ],
+ "dose": [
+  12,
+  1,
+  0,
+  "3e1bb03bd8a2dd9faad86f7ea49eff955d140ad241b380b11d57ec77a3b0245b",
+  "cb4348ac2f6f140e62fd62968dac3626aff7bf0d967ecbc16e6a7b2d74420fd8"
+ ],
+ "arm": [
+  59,
+  0,
+  0,
+  "00fec2a99de92ec4064f4cb7526d0c0e1cc1d7016db6c745e8076d325c8145dc",
+  "e2d05e3223e811ad97de69e7e8a237d297f9aa517faaac7031fd69304f38c351"
+ ],
+ "structural": [
+  9,
+  0,
+  0,
+  "f32d5af4f6d65f48b77c3d97cc529ce56157f8764f0f08683390d02090c1aa17",
+  "616ed8b587ff0eb852ac2b9279ba2fffd781236dbb1fffff100599643f02d33d"
+ ],
+ "ipsi": [
+  4,
+  1,
+  0,
+  "d7d521abb80c7a76c2358ce380e5847a1489c566f7682ece50681796d7b54897",
+  "e28283e5adbfdf4762e85e59b1297b6f45c5e7f9146681f80d1bd05ac59d27f9"
+ ],
+ "blip": [
+  35,
+  4,
+  0,
+  "5e9985f46ec8293cd4e1e54eaf8f8c2a332a445d45d8abd5ce55318d868de022",
+  "1543e1c6245f52ab1f184ead4cc99f424b03eeb704d3391943aa83da70a6e192"
+ ],
+ "score": [
+  39,
+  1,
+  0,
+  "49362f98f31d1e8ad8c4bfe1c1caad28678e7f845b87e1fc9ab6955e7e225bf1",
+  "d1528fe3200c8eece6ee73d9c0aa242ee600df4675a3881e29d56fdcb0b3c58d"
+ ],
+ "dr": [
+  8,
+  1,
+  0,
+  "e5d13c13bcd5bc1a40110651fb4df0d1837cffc8c699f18d14781f47d1b8b1ac",
+  "818970f5f00ea832b56246d3e4babac9a99a76dfa2a6273aa70438084a1ff002"
+ ],
+ "cde": [
+  11,
+  1,
+  0,
+  "13b1f611f257af7cb86a44c1a7391f52cbdb7594205b25898b82e6637ee44502",
+  "01c5567716c0b7b3fba1541794fbeb9a27c7eaf9466a479431b37196545fd6e2"
+ ],
+ "227": [
+  53,
+  4,
+  2,
+  "0496bf57f9d125e6ebf0ab20e5595c9b9096d5611f738abc3f4f9ddf77332971",
+  "b396cf189d4a3b493bb3e648e21fa896188dc86321956aacbaa09056ebefe67e"
+ ],
+ "33547": [
+  36,
+  1,
+  1,
+  "3b42392569bbb50681adc6b02746461fe466a5f8796e3756d13408a155e28c9e",
+  "f1e5b2eb158f5ca8daee7611734075110f4e37c3de7dfc7197c2c8e3d1b2de48"
+ ],
+ "5193": [
+  33,
+  1,
+  1,
+  "ad5cb93622d58870fa04a7ddee4928bfec381abad0e7074dec2d0355a77e43a9",
+  "6c5d6f21d6a0cb407a012125f931b99d5bb8a432989769d83e79a81303c86057"
+ ],
+ "33467": [
+  36,
+  1,
+  1,
+  "83ce18d0ecdb9914387664802f930e1cdc3b5dcc8301f443aaf88d48ea3cfab8",
+  "1c00d127aa2319add7f74a31faedb934b2cb634bec7754cfc90f615feee475e2"
+ ]
+}
