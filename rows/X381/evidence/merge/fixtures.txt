@@ -1,0 +1,39 @@
+tmle/src/cleverly/__init__.py
+21 1e-05 supported {'columns': 8.0, 'rank': 5.0, 'out_of_span': 6.199307900171222e-10, 'score_norm': 2.1741867565575982e-17, 'reduced': 1.0}
+dropped 21 1e-05 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 6.199307900171222e-10, 'score_norm': 2.1741867565575982e-17, 'reduced': 1.0}
+21 3e-06 supported {'columns': 8.0, 'rank': 5.0, 'out_of_span': 1.8598054999963194e-10, 'score_norm': 2.0585385248258112e-17, 'reduced': 1.0}
+dropped 21 3e-06 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 1.8598054999963194e-10, 'score_norm': 2.0585385248258112e-17, 'reduced': 1.0}
+21 0.0001 supported {'columns': 8.0, 'rank': 5.0, 'out_of_span': 6.198736079943261e-09, 'score_norm': 2.0816681711721685e-17, 'reduced': 1.0}
+dropped 21 0.0001 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 6.198736079943261e-09, 'score_norm': 2.0816681711721685e-17, 'reduced': 1.0}
+dropped 21 6e-06 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 3.7195998162139186e-10, 'score_norm': 2.7292982688701764e-17, 'reduced': 1.0}
+dropped 21 2e-05 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 1.2398489012443628e-09, 'score_norm': 1.0639637319324418e-17, 'reduced': 1.0}
+dropped 21 3e-05 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 1.859754343973929e-09, 'score_norm': 4.070817756958907e-17, 'reduced': 1.0}
+26 1e-05 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 2.1176251233095947e-15, 'score_norm': 2.2204460492503132e-17, 'reduced': 0.0}
+26 3e-06 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.2190453349570795e-15, 'score_norm': 4.163336342344337e-17, 'reduced': 0.0}
+26 0.0001 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.3105614317575329e-15, 'score_norm': 4.49871621436652e-17, 'reduced': 0.0}
+7 1e-05 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.1366837368564334e-15, 'score_norm': 3.5248655845994867e-14, 'reduced': 0.0}
+7 3e-06 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.2245223635376256e-15, 'score_norm': 3.529329606344334e-14, 'reduced': 0.0}
+7 0.0001 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.6798805853604064e-15, 'score_norm': 3.526762215599888e-14, 'reduced': 0.0}
+0 1e-05 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.0553563630215324e-15, 'score_norm': 4.672327339842279e-14, 'reduced': 0.0}
+0 3e-06 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.0453690781267518e-15, 'score_norm': 4.6705694867199554e-14, 'reduced': 0.0}
+0 0.0001 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 9.62822465842766e-16, 'score_norm': 4.676028083257696e-14, 'reduced': 0.0}
+7 1e-05 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.1366837368564334e-15, 'score_norm': 3.5248655845994867e-14, 'reduced': 0.0}
+7 3e-06 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.2245223635376256e-15, 'score_norm': 3.529329606344334e-14, 'reduced': 0.0}
+7 0.0001 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.6798805853604064e-15, 'score_norm': 3.526762215599888e-14, 'reduced': 0.0}
+21 1e-05 supported {'columns': 8.0, 'rank': 5.0, 'out_of_span': 6.199307900171222e-10, 'score_norm': 2.1741867565575982e-17, 'reduced': 1.0}
+dropped 21 1e-05 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 6.199307900171222e-10, 'score_norm': 2.1741867565575982e-17, 'reduced': 1.0}
+21 3e-06 supported {'columns': 8.0, 'rank': 5.0, 'out_of_span': 1.8598054999963194e-10, 'score_norm': 2.0585385248258112e-17, 'reduced': 1.0}
+dropped 21 3e-06 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 1.8598054999963194e-10, 'score_norm': 2.0585385248258112e-17, 'reduced': 1.0}
+21 0.0001 supported {'columns': 8.0, 'rank': 5.0, 'out_of_span': 6.198736079943261e-09, 'score_norm': 2.0816681711721685e-17, 'reduced': 1.0}
+dropped 21 0.0001 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 6.198736079943261e-09, 'score_norm': 2.0816681711721685e-17, 'reduced': 1.0}
+dropped 21 6e-06 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 3.7195998162139186e-10, 'score_norm': 2.7292982688701764e-17, 'reduced': 1.0}
+dropped 21 2e-05 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 1.2398489012443628e-09, 'score_norm': 1.0639637319324418e-17, 'reduced': 1.0}
+dropped 21 3e-05 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 1.859754343973929e-09, 'score_norm': 4.070817756958907e-17, 'reduced': 1.0}
+26 1e-05 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 2.1176251233095947e-15, 'score_norm': 2.2204460492503132e-17, 'reduced': 0.0}
+26 3e-06 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.2190453349570795e-15, 'score_norm': 4.163336342344337e-17, 'reduced': 0.0}
+26 0.0001 supported {'columns': 8.0, 'rank': 6.0, 'out_of_span': 1.3105614317575329e-15, 'score_norm': 4.49871621436652e-17, 'reduced': 0.0}
+dropped 36 3e-06 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 2.27335692521564e-10, 'score_norm': 4.533410683886056e-17, 'reduced': 1.0}
+dropped 36 2e-06 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 1.51557048585338e-10, 'score_norm': 5.828670879282072e-17, 'reduced': 1.0}
+dropped 42 1e-05 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 9.803309064518832e-10, 'score_norm': 6.198745220823791e-17, 'reduced': 1.0}
+late fails 42 1e-05 DataError
+peaks 161

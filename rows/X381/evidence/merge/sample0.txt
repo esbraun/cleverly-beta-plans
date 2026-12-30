@@ -1,0 +1,22 @@
+tmle/src/cleverly/__init__.py
+src\cleverly\__init__.py
+39a913a68fbfbc774792aa91610c96fb19d4ab43882ef4aa7bfb8b45c88eb6d0
+paired_2k 0 50 18.1 32.1
+paired_2k 100 100 36.6 50.4
+paired_trial_2k 0 150 52.0 65.7
+paired_trial_2k 100 200 67.3 80.7
+paired_cont_2k 0 250 82.9 96.3
+paired_cont_2k 100 300 98.6 111.9
+equal_cont_2k 0 350 113.3 126.5
+equal_cont_2k 100 400 127.1 140.2
+power_cont_2k 0 450 140.3 153.3
+power_cont_2k 100 500 153.6 166.4
+single_crr_4k 0 550 175.0 187.6
+single_crr_4k 100 600 195.8 208.2
+paired_crr_4k 0 650 223.4 235.6
+paired_crr_4k 100 700 250.6 262.5
+paired_dr_4k 0 750 264.3 276.0
+paired_dr_4k 100 800 278.0 289.6
+paired_crr_dr_4k 0 850 298.5 309.9
+paired_crr_dr_4k 100 900 317.3 328.5
+guard calls, active [900, 0]
