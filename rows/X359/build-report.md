@@ -1,34 +1,38 @@
 # X359 build report
 
-## Open question
+## Open questions
 
-**Should section 2a.4 gate the new implementation after section 8 steps 1–3, with BASE serving as a negative control?** The requested pre-code gate failed. I stopped before changing the library. BASE still calls the alternation. The references compute the proposed estimators. This result establishes a difference on BASE and says nothing about whether a new build would pass.
+**How should section 2a.4 judge a curve when equivalent codings of the reference itself differ by more than 1e-8 SE?** The estimated fit on `strata`, seed [0, 1000], missed the largest-row limit at **3.1866e-8 SE**. The point passed. The reference changed by 3.8221e-8 SE between centered and original basis columns after mapping both back to the same coefficients. Both tilts solved. I retained the supplied comparison and stopped. The build is incomplete.
 
-Reproduce from the workspace in PowerShell with the supplied environment.
+**Does the additional 300-row draw count when the reference tilt fails?** On `two`, seed [0, 300], both solvers reported `bounds_pinned`. The reference score was 0.0019083. The supplied script includes this draw in its verdict. Seed [1, 300] independently exercises raw probabilities outside the bounds and passes. I kept both.
+
+Reproduce from the workspace in PowerShell. The first script writes the gate results. The second isolates the tilt in memory and restores the reference function.
 
 ```powershell
-& ./plans/rows/X359/evidence/build/check.ps1
+$env:PYTHONDONTWRITEBYTECODE = "1"
+$env:PYTHONPATH = "$pwd/tmle/src;$pwd/tmle"
+$env:OPENBLAS_NUM_THREADS = $env:MKL_NUM_THREADS = $env:OMP_NUM_THREADS = "1"
+$b = "plans/rows/X359/evidence/build"
+& ./env/Scripts/python.exe "$b/compare.py"
+& ./env/Scripts/python.exe "$b/stages.py"
 ```
 
-## Reference result
+## Reference gate and departures
 
-The limit was **1e-8 SE**. Each row below covers five draws of each of `trial`, `strata`, `score`, `two` and `strong`, with binary outcomes, cubic reductions, 1,000 rows and seeds `[s, 1000]` for `s = 0…4`. A failure means at least one coefficient exceeded the limit.
+I used rev 5. The local plans HEAD was `b9e69df53128378303a51e003154ed4b3851a0ff`. Only the earlier report and build evidence differed under X359 from the requested revision. I used BASE as the negative control and applied the stop after implementing the two forms and guard routing. No threshold, seed, law, floor or gate was changed.
 
-| Fit | Point failures | Curve failures | Max point gap in SE | Max row gap in SE | Max RMS gap divided by √n in SE |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Ordinary control | 0/25 | 0/25 | 4.39e-11 | 6.58e-10 | 2.71e-12 |
-| Declared, both guards | 25/25 | 25/25 | 1.1773 | 299.74 | 0.5213 |
-| Estimated, both guards | 25/25 | 25/25 | 2.3817 | 2316.38 | 3.9820 |
+The supplied script uses `ref9.new` for estimated probabilities, `addform.Cof` with nearest indices for declared probabilities, and the initial arrays of each fit. It compares first-order curves before leverage, dividing each discrepancy by the reference column's sample SD over √n. Each primary group has five binary draws per law with cubic regressions, seeds [0…4, 1000]. The extra group uses [0…4, 300].
 
-On `two`, seed 0, the declared point gaps were 0.3054, 0.4584 and 0.0346 SE. The estimated gaps were 0.1783, 0.8731 and 0.5630 SE. Two rows hit the bound after the tilt and the reference score was 1.49e-16. On `trial`, seed 0, no row hit the bound and the estimated point still missed by up to 0.1873 SE. All 25 primary reference tilts converged.
+| Group | Point failures | Curve failures | Max point gap in SE | Max row gap in SE |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary control | 0/25 | 0/25 | 4.39e-11 | 6.58e-10 |
+| Declared | 0/25 | 0/25 | 4.41e-11 | 6.54e-10 |
+| Estimated primary | 0/25 | 1/25 | 7.75e-11 | 3.19e-8 |
+| Estimated extra | 1/5 | 1/5 | 2.44e-7 | 3.82e-5 |
 
-No primary draw started outside the bounds. Five extra estimated draws of `two` at 300 rows used seeds `[s, 300]` for the same five values of `s`. Seed 1 had three raw probabilities outside, 21 at the bound after targeting, a reference score of 1.52e-14 and a point gap of 0.8768 SE. Seeds 0 and 2 returned a false convergence flag with scores of 1.91e-3 and 2.61e-12 respectively. Neither is needed for the finding. The run recorded 112 warnings across fits, of types `ConvergenceWarning` and `FutureWarning`.
+The earlier BASE comparison failed all 25 primary guarded draws of each form for both point and curve. The new fit passes the active-bound case `two` [0, 1000] and the interior case `trial` [0, 1000]. There were 110 FutureWarnings.
 
-## Reference choices and departures
-
-- I followed the explicit pre-code stop. Section 4 also lists this comparison as a build test. No section 8 implementation step ran.
-- `evidence-check/ref9.py` implements only the estimated form. I captured `D` and `Mi` at the return of `new` and applied its coefficient map and outcome scale to the curve. For declared probabilities I used `evidence/addform.py` with its nearest-index option `n` and the section 2 formula. The ordinary control sets the correction to zero.
-- I used the initial arm predictions, propensity and outcome scaling from each library fit and `tests.conftest._first_order_curves`. The denominator was each reference curve's sample SD divided by √n. The table gives both the largest absolute row discrepancy and the RMS discrepancy divided by √n, each in those units. I did not compare leverage-adjusted standard errors. The ordinary point result is of the same order as the review's 3.5e-11 SE check.
+On the failing primary draw the first targeted predictions agreed within 3.34e-16. The cubic predictions after undoing centering differed by up to 2.65e-10. Both tilts kept five directions. Their maximum scores on the span were 4.35e-17 and 1.69e-17. The tilted probabilities differed by 1.80e-10. A logit round trip of the initial predictions moved the reference curve by 1.05e-7 SE. Replaying the library tilt reproduced its probabilities exactly on all three diagnostic draws. Holding that tilt fixed reduced the primary and extra curve gaps to 1.12e-9 and 3.59e-12 SE. This diagnostic isolates sensitivity to the tilt and cannot substitute for the failed independent comparison. I found no build defect explaining the miss.
 
 ## Section 3 on BASE
 
@@ -52,22 +56,50 @@ Plan rev 5 at `c230462fe465b1a89f5050e283d5214860186e1c` cites library `3e2fe8ff
 
 **X345 and status order.** The precedence table did not change. Withheld statuses win over shown ones. Among the relevant statuses, reduced regression precedes estimated weights, then constant arm, then separation. `bounded_status` preserves an existing withholding and checks a constant cell before range. X345 extended the check to continuous outcomes, uses positive-weight scored rows and a tolerance of eight machine epsilons times the outcome scale, and tracks which arms a coefficient reads. The checks at `tmle.py` 11921–12029 include the saturated modifier scan at 12956. `_score_equations` at 1508 filters constant-cell scores before `score_verdict_support`. `_support.score_reason` now reports the largest absolute ratio and its name.
 
-**X366.** The branch advanced during inspection. Commit `0a4e337e2` is separate from BASE. It adds fold checks in `_repeat_draws` and `_retarget_detailed` before group bounds, changes the fold report, `_submodel` and `_average_over_folds`, and tracks weightless bootstrap failures in `_run_draws`, `BootstrapResult` and `derived_bootstrap`. DRTMLE already refuses fold targeting and CV evaluation at `drtmle.py` 1074. Its foldwise reduced learners are a separate route. No X366 status change applies on BASE.
+**X366.** Commit `0a4e337e2` is separate from BASE. It adds fold checks in `_repeat_draws` and `_retarget_detailed` before group bounds, changes the fold report, `_submodel` and `_average_over_folds`, and tracks weightless bootstrap failures in `_run_draws`, `BootstrapResult` and `derived_bootstrap`. DRTMLE already refuses fold targeting and CV evaluation at `drtmle.py` 1074. Its foldwise reduced learners are a separate route. No X366 status change applies on BASE.
 
-## Files and commands
+## Files changed
 
-Only `plans/rows/X359/build-report.md` and the following files under `plans/rows/X359/evidence/build/` were written. No shared function, test, support label or library file changed. No commit or push.
+Under `tmle/src/cleverly` the shared edits are in `estimators/tmle.py` (`_uses_corrections`, `_fit_single`, `_retarget_detailed`, `_solve`, `_solve_reduction`, `_solve_rows`, `_estimates_for`, `correction_parts`), `inference/influence.py` (`reduced_correction_parts`, `effect_modification_coefficients`) and `_support.py` (`_in_sample_learners`, `point_key`). No edit to `inference/bootstrap.py`, `inference/results.py` or the projection study page.
 
-| Command | Output and last line |
+- Solver and fit changes cover `estimators/drtmle.py`, `estimators/iptw.py`, `estimators/reduced.py`, `estimators/targeting.py`, new `fluctuation/_span.py` and `targets/base.py`.
+- Routing and labels cover `_support_families/_projection.py`, `effect_modification.py`, `inference/replicate.py` and `sensitivity/positivity.py`. The continuous support row remains unlicensed. Declared probabilities leave out equation (10). A wrong declaration is not repaired.
+- Reporting changes cover `_summary/vocabulary.py`, `estimators/_method_summary.py`, `validation/_fit_record.py`, `validation/_learner_assessment.py`, `validation/_score_summary.py`, `validation/drtmle.py` and `validation/score.py`.
+- Under `plans/rows/X359` I updated `build-report.md`, saved the prior comparison as `evidence/build/comparison-base.txt`, refreshed `evidence/build/comparison.txt` and added `evidence/build/stages.py` and `stages.txt`. The earlier mapping and comparison scripts remain in place. No commit or push.
+
+## Section 4 and bit-for-bit checks
+
+Only the reference comparison ran. The stop came before test edits. No mutation was applied and no shared test changed.
+
+| Check | Mutation or comparison | Result |
+| --- | --- | --- |
+| Reference | Omit C from both outputs, reverse one arm, change outcome scale | Unmutated results above. Mutations unrun |
+| Wrong nonzero reduction on an exact law | Omit C separately from point and curve | Unrun |
+| Ordinary targeting and residual | Stopping, step bound and iterate choices | Unrun |
+| Nearest index and recoding | Predict directly, clip index to range, clip values to targets | Unrun |
+| Collinear columns | Remove span step | Unrun |
+| Logit stability | Restore alternation | Unrun |
+| Equation (10) | Compare guards, folds, weights, summaries and estimated scores | Unrun |
+| Index | 0.25 against 0.20 and 0.30 | Unrun |
+| Learners and labels | Slot refusals, counts, tree, spline and cubic | Unrun |
+| Correction checks | Signed 0.02 identity and collinear scores | Unrun |
+| Routes | Leave-two-out floor, bounds, refits, replays, saved results and sensitivity | Unrun |
+| Unaffected fits | BASE estimates, standard errors and intervals bit for bit | Unrun |
+
+The ordinary control is a tolerance check only. No bit-for-bit claim follows. The code remains provisional, including guard records, status and support behavior on untested paths. Section 7 documentation and docstrings, study checks, joint control mutation, smokes, planted shift, runner brief, test selection, memory and reviewed-function checks, static tier, lint, mypy and paired pytest runs were not reached. No pilot, full probe or declared run took place. No absent study file affected the gate.
+
+## Commands and last lines
+
+| Command | Last line or outcome |
 | --- | --- |
-| `git -C plans rev-parse HEAD` | `c230462fe465b1a89f5050e283d5214860186e1c` |
-| `git -C base rev-parse HEAD` and `git -C tmle rev-parse HEAD` | `fcae02df915bfdb07c1e94d8c87d6d709453331f` |
-| `& ./plans/rows/X359/evidence/build/check.ps1` | Source-only diff and searches in `sites.txt`, last line `src/cleverly/fluctuation/reduced.py`. Invokes `compare.py` with `env/Scripts/python.exe`. Import verified as `tmle/src/cleverly/__init__.py`, Python 3.13.7, NumPy 2.5.5. `comparison.txt` ends in `STOP`, exit 1. |
-| `& ./plans/rows/X359/evidence/build/overlap.ps1` | `x366.txt` ends in `@@ -2523,0 +2524 @@ def derived_bootstrap(` |
-| `git -C tmle status --short --untracked-files=no` | No tracked changes. Git warned that the global ignore file was inaccessible. |
+| `git -C tmle rev-parse HEAD` and `git -C base rev-parse HEAD` | `fcae02df915bfdb07c1e94d8c87d6d709453331f` |
+| `git -C plans diff --name-only c230462f HEAD -- rows/X359` | `rows/X359/evidence/build/x366.txt` |
+| `git -C tmle rev-parse codex/x366` | `0a4e337e240c900744cf2e361f07414d3922598d` |
+| Source-only `git diff -U0 3e2fe8ff7 HEAD -- src/cleverly` and site searches | Mapping above, earlier `sites.txt` ends in `src/cleverly/fluctuation/reduced.py` |
+| From tmle, `python -m ruff format (git diff --name-only -- src) src/cleverly/fluctuation/_span.py` | `11 files reformatted, 9 files left unchanged` |
+| `compare.py` with the supplied interpreter, twice | Both ended in `STOP`, exit 1 |
+| `stages.py` with the supplied interpreter | `roundtrip Q build vs reference 3.921543000187159e-12 7.041972645589817e-10` |
+| `git -C tmle diff --check -- src` | No output |
+| `git -C tmle status --short -- src` | `?? src/cleverly/fluctuation/_span.py`. Git warned it could not read the global ignore file |
 
-## Checks not reached
-
-Only the section 4 reference comparison ran. No mutation was applied. The stop preceded the joint omission, arm sign and outcome scale mutations, the exact-law point-only and curve-only omissions, both nearest-index alternatives, target clipping, removal of the span step and the alternation mutation. The ordinary control does not establish bit-for-bit equivalence of targeting or unaffected estimates, standard errors and intervals.
-
-No guard, learner, label, identity, route, replay, saved-result, memory or reviewed-function tests ran. No static tier, Ruff, mypy, BASE test comparison, documentation build, study checks, control mutation, smoke, planted shift or runner brief followed the stop. No pilot, full probe or declared run took place. No absent study file affected the pre-code comparison.
+Both numerical scripts verified `tmle/src/cleverly/__init__.py`. The comparison recorded Python 3.13.7 and NumPy 2.5.5.
