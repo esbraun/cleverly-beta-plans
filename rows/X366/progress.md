@@ -19,3 +19,4 @@ One dated entry per step, newest last.
 - 2026-12-30: the independent review landed with its check. Both blockers and all majors reproduce.
 - 2026-12-30: plan rev 2 with an updated trial patch. Two null controls (1,392 fits) lost or moved no finite number.
 - 2026-12-30: second review landed with its check; plan rev 3 and the trial patch without R7.
+- 2026-12-30: Implemented rev 3 on codex/x366. The [weight list](evidence/build/weights.txt) has positive minima for all sampled designs. The [null controls](evidence/build/compare.txt) lost or moved no finite number. See the [build report](build-report.md) for the review comparisons, test results and open questions.
