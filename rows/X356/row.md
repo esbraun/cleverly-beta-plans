@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [A doubly robust projection depends on the coding of its basis](scope.md)
-status: plan rev 5, both review rounds closed, a comparison of its text with the review is under way; the build waits for the merge of X359
+status: plan rev 5 final, waits for the merge of X359
 owner: thread "Plan coding-invariant DR-TMLE targeting"
-next: the comparison of [plan](plan.md) rev 5 with the second review, then the build once X359 has merged
+next: the build from [plan](plan.md) rev 5 once X359 has merged, starting with its two witnesses on main; then the independent review of the change
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: the comparison of [plan](plan.md) rev 5 with the second review, then the b
 - 2026-12-30: still needed after X359: with declared probabilities the slope spreads up to 2.5 times as much under trees, and 3.5 times under boosting, when the modifier has the mean and SD of body temperature in °F. Plan rev 4 drops the canonical axes and the record mapping: only the targets of the reduced regressions change. Lands after X359.
 - 2026-12-30: second and last round of the [independent review](independent-plan-review-repeat.md): 1 blocker, 4 majors, 3 minors, [all confirmed](independent-plan-review-repeat-check.md), all found by the review. Plan rev 5 keeps the rule and narrows the promise.
 - 2026-12-30: corrects the entry above on spreads: the runs of one law used a tenth of the stated SD. At °F trees spread 1.3 to 2.3 times as much, boosting about 1.1 times, and the default Super Learner hardly moves. The rank falls to S3 once X359 has merged.
+- 2026-12-30: plan rev 5 compared line by line with the second review: every finding has its place. The plan is final.
