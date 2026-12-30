@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [A validation fold of weight 0 breaks the fold report of an ordinary fit](scope.md)
-status: plan in progress; statistical
+status: [plan](plan.md) rev 1 waiting for independent review; statistical
 owner: X366 plan thread
-next: write the plan that settles which folds the average covers when one has no weight
+next: independent challenge of the plan, then its check
 ---
 
 ## Log
@@ -12,3 +12,4 @@ next: write the plan that settles which folds the average covers when one has no
 - 2026-12-29: claimed in batch N.
 - 2026-12-29: ranked S2 and taken out of batch N. With `cv_evaluation=True` the reported ATE, its standard error and its interval are NaN under the status `influence_curve`, and ATT and ATC stop with `ZeroDivisionError` in both modes ([the plan of batch N](https://github.com/esbraun/cleverly-beta-plans/blob/63bd14e092a4d46af44beb8e0366fd2ab3738ef6/rows/X363/batch-n-plan.md), [probe](probes/n366.py)).
 - 2026-12-30: claimed for the plan phase.
+- 2026-12-30: plan rev 1. A fit whose estimate is a fold average is refused before any learner when a fold has no weight; a fold report beside a pooled estimate is omitted with a warning. The probes found the same `nan` for the natural-course mean alone and in uncounted bootstrap replicates, and crashes in learned rules, ATT and C-TMLE selection; the plan covers them all. No study.
