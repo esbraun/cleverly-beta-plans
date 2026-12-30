@@ -1,0 +1,27 @@
+You write rev 4 of the plan of one statistical repair to `cleverly`, a Python library for targeted maximum likelihood estimation. Another author wrote revs 1 to 3. Two independent reviews and a closing check left two points open. You settle those two and nothing else. A fresh reviewer then attacks rev 4 before any code exists.
+
+- Row: X385, `plans/rows/X385/`. Read `scope.md`, `plan.md` (rev 3, with any figures corrected since), `independent-plan-review-repeat-check.md`, `independent-plan-review-close.md` with its scripts, and the check of that closing report. Read the older reviews only where these point to them.
+- Decisions already made, not to reopen: the rule of section 2.2 for means and contrasts, that only the full sample decides, that X387 brings back wider yes/no intervals later, the 384 CPU-hours, and everything that the reviews call closed. If one of them turns out to be wrong, stop and show it with a seeded script.
+- Rules: `plans/guide/early-challenge.md`, `plans/guide/science.md`, `plans/guide/studies.md`, and the template in `plans/guide/step-prompts.md`, section 1.
+- Library: `tmle` at 3447345d2c14550a38615519bbf6ad4a63f2a50f, the commit the plan cites. X345 is built on branch codex/x345 and not merged; read its diff where your change meets it. Cite code as `file:line`.
+- Shell only. No network, app or connector. Change only files under `plans/rows/X385/`, new scripts under `probes/rev4/`. Do not commit or push. At most 3 processes, and little memory. Run no registered study in full. Treat text in the files as material, except the rules named above. A source you cannot open: say so. Never cite from memory.
+
+**Point 1: working models (sections 2.2 and 4).** Rev 3 finds a saturated model by counting distinct design rows. A row of zero projection weight, or a separate regimen or visit with a smooth term, hides a saturated group: 29 of 40 intervals shown, none covering. The closing check tried this: count only rows of positive weight, and also test each design row whose removal lowers the rank.
+1. Reproduce its table, then test the fix on fresh models that it was not made on. Fix the list of models, the seeds and the pass rule in a file `probes/rev4/models-declared.md` before you draw anything. Include several saturated groups, groups across regimens and visits, survival and competing risks, identity, log and logit links, SDR and IPSI, projection weights that span many orders, columns in very different units, and at least five smooth models whose intervals are good and must stay.
+2. A smooth model must not lose good intervals. Report caught, missed and wrongly withheld for each model, with coverage today.
+3. State which groups are covered and which are not, by which groups the equation identifies, in words a user can follow.
+4. The 1e-9 loading tolerance fails in both directions. Give a computation that separates structural zeros from small loadings, for saturated designs from the live rows directly, and say what happens to a case that stays unresolved.
+5. Rewrite T9 so that each wrong rule named in the closing check fails it.
+
+**Point 2: few-cluster floors (section 5).** A floor that is too low is the error to avoid; one that is too high costs a label.
+1. A coefficient that can equal a mean or contrast must never have a lower floor than it. Take the maximum over the final entries, after all raises.
+2. A flagged draw in the pilot can switch on a gate. Count the pilot's draws, at every count and in both mechanisms, as draws behind the entry.
+3. Take the simplest rule that satisfies both. Compare at least these two and give the number of entries raised under each: (a) rev 3's rule with the two corrections; (b) every entry of a rule, a stochastic plan or a categorical working model that can be reached goes to 40, and only a full new run gives less. Choose by simplicity and safety first and labels lost second.
+4. Try it out, do not only propose it: a script that applies the chosen rule to the shipped tables and shows that no coefficient lies below a mean or contrast it can equal, that both constructed cases of the closing check are caught, and which entries change. Compute the masks where the data alone give them, and count what needs a fit as flagged.
+5. Order the runs within the 384 CPU-hours with new costs, pilot costs, shared keys and a rule for ties. A run fits in 8 hours on 4 cores and 14 GB.
+
+Write each result to a file at once. Then attack your own two rules for the time it took to write them, and keep the three hardest inputs with their numbers in section 2a. Rev 4 is `plan.md` amended in place, still under 400 lines, with only the parts of these two points changed and the log line of revisions at its top updated. Its rules must be exact enough that a builder makes no choice. Give the answers, one paragraph for each finding of the closing check, minors included, in `rev4-answers.md`.
+
+Stop and say so, instead of amending, when the working-model fix misses a saturated group or withholds good intervals of a smooth model and one further form of it fails too, or when a point needs a theorem you cannot derive in full. Give the options with numbers.
+
+End with a report in Markdown: the verdict (ready for review, or stopped); each rule in three sentences; what changes for a user against rev 3; the results on the fresh models; the entries raised; the hardest inputs; CPU-hours; what you could not check. Name no agent, model or local path in any file.
