@@ -1,0 +1,20 @@
+src/cleverly/__init__.py
+always vs never (2,) 8
+level rmst_regimen[always vs never @ t=2] 1.858529022626858 0.03890551154540918 (1.7822756211977488, 1.9347824240559672) experimental influence_curve
+difference rmst_regimen[always vs never @ t=2] 0.05786230579221974 0.07580895597606778 (-0.07760433992096294, 0.2274673716300496) experimental influence_curve
+stored rmst_regimen[always vs never @ t=2] 0.05786230579221974 0.07580895597606778 (-0.07760433992096294, 0.2274673716300496) experimental influence_curve
+level rmtl_regimen[always vs never @ t=2] 0.141470977373142 0.03890551154540918 (0.06521757594403274, 0.21772437880225123) experimental influence_curve
+difference rmtl_regimen[always vs never @ t=2] -0.05786230579221974 0.07580895597606778 (-0.2274673716300496, 0.07760433992096294) experimental influence_curve
+stored rmtl_regimen[always vs never @ t=2] -0.05786230579221974 0.07580895597606778 (-0.2274673716300496, 0.07760433992096294) experimental influence_curve
+switch vs usual (2,) 10
+level rmst_regimen[switch vs usual @ t=2] 1.858529022626858 0.03890551154540918 (1.7822756211977488, 1.9347824240559672) experimental influence_curve
+difference rmst_regimen[always vs never @ t=2] 0.05786230579221974 0.07580895597606778 (-0.07760433992096294, 0.2274673716300496) experimental influence_curve
+stored rmst_regimen[switch vs usual @ t=2] 1.858529022626858 0.03890551154540918 (1.7822756211977488, 1.9347824240559672) experimental influence_curve
+level rmtl_regimen[switch vs usual @ t=2] 0.141470977373142 0.03890551154540918 (0.06521757594403274, 0.21772437880225123) experimental influence_curve
+difference rmtl_regimen[always vs never @ t=2] -0.05786230579221974 0.07580895597606778 (-0.2274673716300496, 0.07760433992096294) experimental influence_curve
+stored rmtl_regimen[switch vs usual @ t=2] 0.141470977373142 0.03890551154540918 (0.06521757594403274, 0.21772437880225123) experimental influence_curve
+always vs never () 0
+level rmst_regimen[always vs never @ t=2] 1.858529022626858 0.03890551154540918 (1.7822756211977488, 1.9347824240559672) experimental influence_curve
+difference rmst_regimen[always vs never @ t=2] 0.05786230579221974 0.07580895597606778 (-0.07760433992096294, 0.2274673716300496) experimental influence_curve
+level rmtl_regimen[always vs never @ t=2] 0.141470977373142 0.03890551154540918 (0.06521757594403274, 0.21772437880225123) experimental influence_curve
+difference rmtl_regimen[always vs never @ t=2] -0.05786230579221974 0.07580895597606778 (-0.2274673716300496, 0.07760433992096294) experimental influence_curve
