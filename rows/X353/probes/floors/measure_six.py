@@ -14,12 +14,14 @@ X353_RECORD names the folder of the committed record, for a checkout that does n
 run in `union/`, and neither is read for the other.
 
 What a reading trusts. `run.json` names the commit and the versions, and each finished pilot and property key carries a seal: its
-stamp and the digest of its files. `run` refuses a folder of another commit, version or stream. `read` needs the commit of the
-brief, builds the gates again from both pilots, and replays each key from its moments before it takes a verdict."""
+stamp, the draws of each fit and the digest of its files. One process draws a whole key: it reads no checkpoint, it checks the
+replicates of every row that it draws, and it runs the checks of the reading before it seals. `run` refuses a folder of another
+commit, version or stream. `read` needs the commit of the brief, builds the gates again from both pilots, and replays each key
+from its moments before it takes a verdict. It refuses `--frozen`, because a verdict needs both pilots."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ[v] = "1"
-import argparse, dataclasses, hashlib, json, shutil, time, warnings
+import argparse, contextlib, dataclasses, hashlib, json, shutil, time, warnings
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -70,12 +72,77 @@ def digests(here):
     return {name: hashlib.sha256((here / name).read_bytes()).hexdigest() for name in SEALED if (here / name).exists()}
 
 
-def seal(here, stamp):
-    (here / SEAL).write_text(json.dumps({"stamp": stamp, "files": digests(here)}, indent=1))
+def write(path, value):
+    """`value` as JSON in one rename, so that a stop never leaves half a file under the final name."""
+    partial = path.with_suffix(".partial")
+    partial.write_text(json.dumps(value, indent=1))
+    partial.replace(path)
+
+
+def seal(here, stamp, draws):
+    write(here / SEAL, {"stamp": stamp, "draws": draws, "files": digests(here)})
+
+
+def check_draws(rows, lost, fits, first, last):
+    """Refuse rows in which some estimate does not hold each of the draws `first` to `last` - 1 once, kept or lost. The study
+    keeps counts and sums of the replicates alone, which other draws can match."""
+    want = list(range(first, last))
+    gone = {}
+    for record in lost:
+        gone.setdefault((record["fit"], record["estimand"] or ""), []).append(int(record["replicate"]))
+    for fit in fits:
+        if not set(gone.get((fit, ""), [])) <= set(want):
+            raise ValueError(f"{fit}: a lost draw outside {first} to {last - 1}")
+    seen = set()
+    for cell, kept in (rows.groupby("cell")["replicate"] if len(rows) else ()):
+        fit, _, estimand = cell.split("__")[0].split("-", 2)
+        seen.add(fit)
+        if sorted([*kept, *gone.get((fit, ""), []), *gone.get((fit, estimand), [])]) != want:
+            raise ValueError(f"{cell}: the rows do not hold the draws {first} to {last - 1} once each")
+    for fit in set(fits) - seen:
+        if sorted(gone.get((fit, ""), [])) != want:
+            raise ValueError(f"{fit}: draws are neither kept nor lost")
+    if other := seen - set(fits):
+        raise ValueError(f"rows of other fits: {sorted(other)}")
+
+
+@contextlib.contextmanager
+def watched(stream):
+    """Check each block of draws as the study makes it, and give the ranges that each fit drew from `stream`."""
+    whole, drawn = S.key_rows, {}
+
+    def key_rows(key, **kw):
+        if kw["stream"] != stream:
+            raise ValueError(f"{key} draws from {kw['stream']}, not from {stream}")
+        rows = whole(key, **kw)
+        fits = kw.get("fits") or SPEC.fits_of(S.law.DESIGNS_BY_NAME[key[0]], key[2])
+        first, last = kw.get("first", 0), kw["replicates"]
+        check_draws(rows, rows.attrs["lost"], fits, first, last)
+        for fit in fits:
+            drawn.setdefault(fit, []).append([first, last])
+        return rows
+
+    S.key_rows = key_rows
+    try:
+        yield drawn
+    finally:
+        S.key_rows = whole
+
+
+def check_ranges(here, draws):
+    """Refuse a key whose fits did not draw 0 up to the count of `key.csv`, range after range."""
+    ran = pd.read_csv(here / "key.csv").set_index("fit")["replicates"].to_dict()
+    if set(draws) != set(ran):
+        raise ValueError(f"{here}: the checked draws are of {sorted(draws)}, the key of {sorted(ran)}")
+    for fit, ranges in draws.items():
+        ends = [0, *(last for _, last in ranges)]
+        if [first for first, _ in ranges] != ends[:-1] or ends[-1] != ran[fit]:
+            raise ValueError(f"{here}: {fit} drew {ranges}, and the key counts {ran[fit]}")
 
 
 def restart(here, scratch):
-    """Drop what an unsealed key left behind. Nothing says which stream or commit wrote it, so the key is drawn again."""
+    """Drop what an unsealed key left behind, its checkpoints too. Nothing ties their contents to a stream or a commit, so the
+    key is drawn again from its first draw. The draws are seeded by replicate, so the result is the same."""
     label = here.name
     for path in (here, scratch / label, *scratch.glob(f"{label}.*")):
         if path.is_dir():
@@ -98,6 +165,7 @@ def check_seal(here, stamp):
         raise ValueError(f"{here} has the stamp of another run: {found['stamp']}")
     if found["files"] != digests(here):
         raise ValueError(f"{here} holds other files than the run sealed")
+    check_ranges(here, found.get("draws") or {})
 
 
 def fixed_code(folder, commit=None):
@@ -112,7 +180,7 @@ def fixed_code(folder, commit=None):
     if "+changes" in code["commit"]:
         raise ValueError("the checkout has changes")
     if not path.exists():
-        path.write_text(json.dumps(code, indent=1))
+        write(path, code)
     if json.loads(path.read_text()) != code:
         raise ValueError(f"the folder was written by {path.read_text()}, and this is {code}")
     return code
@@ -143,9 +211,11 @@ def _pilot_key(key, stream, latent, folder, code):
     everything = {k: 1.0 for k in S.keys(SPEC)}
     order = S.pack(everything, len(everything))
     at = next(i for i, chosen in enumerate(order) if chosen == [key])
-    S.run_shard(stream=stream, replicates=S.PILOT_REPLICATES, shard=at, shards=len(everything), costs=everything,
-                output=folder / stream, scratch=folder / f"{stream}-scratch", spec=SPEC, latent=latent)
-    seal(here, pilot_stamp(key, stream, latent, code))
+    with watched(stream) as draws:
+        S.run_shard(stream=stream, replicates=S.PILOT_REPLICATES, shard=at, shards=len(everything), costs=everything,
+                    output=folder / stream, scratch=folder / f"{stream}-scratch", spec=SPEC, latent=latent)
+    reconcile(here, key)
+    seal(here, pilot_stamp(key, stream, latent, code), draws)
     return label
 
 
@@ -290,10 +360,11 @@ def _property_key(key, table, folder, code):
     if (here / SEAL).exists():
         check_seal(here, key_stamp(key, gates, code))
         return label
-    if (here / "done").exists():
-        restart(here, folder / "scratch")
-    K.run_key(key, spec=SPEC, output=here, scratch=folder / "scratch" / label, gates=gates)
-    seal(here, key_stamp(key, gates, code))
+    restart(here, folder / "scratch")
+    with watched(K.stream_of(key)) as draws:
+        K.run_key(key, spec=SPEC, output=here, scratch=folder / "scratch" / label, gates=gates)
+    check_key(here, key, gates, code)
+    seal(here, key_stamp(key, gates, code), draws)
     return label
 
 
@@ -340,6 +411,8 @@ def reconcile_looks(here, key, files, gates):
     ids, blocks = ["present", "rid1", "rid2"], files.moments
     if other := set(blocks.block) - set(range(len(seq.LOOKS) + 1)):
         raise ValueError(f"{here}: unknown blocks {sorted(other)}")
+    if "cell" not in blocks:  # every draw of the key was lost
+        blocks = pd.DataFrame(columns=["cell", "block", *ids])
     ran = files.timing.set_index("fit")["replicates"]
     declared = {K.stem_of(fit, name, e.name, sizes, clusters): e.name for fit in ran.index for e in SPEC.estimands(name)}
     for index, look in enumerate(seq.LOOKS):
@@ -355,11 +428,9 @@ def reconcile_looks(here, key, files, gates):
                     raise ValueError(f"{cell}: the {look} look does not hold the first {look} draws")
 
 
-def looks_of(folder, table, key, code):
-    """The looks of one finished key. Its seal and stamp are checked, and its decisions are replayed from its moments."""
-    gates, here = K.gates_of(table, SPEC), folder / "keys" / S.key_label(key)
+def check_key(here, key, gates, code):
+    """The looks of one finished key, once its stamp fits and its moments give its decisions."""
     stamp = key_stamp(key, gates, code)
-    check_seal(here, stamp)
     if json.loads((here / K.STATE).read_text()).get("stamp") != json.loads(json.dumps(stamp)):
         raise ValueError(f"{here}: the study's own state has another stamp")
     files = K.key_files(here)
@@ -377,6 +448,13 @@ def looks_of(folder, table, key, code):
     return files.looks
 
 
+def looks_of(folder, table, key, code):
+    """The looks of one finished key, its seal checked first."""
+    gates, here = K.gates_of(table, SPEC), folder / "keys" / S.key_label(key)
+    check_seal(here, key_stamp(key, gates, code))
+    return check_key(here, key, gates, code)
+
+
 def verdicts(folder, table, keys, code):
     """Every look of `keys`, and the terminal look of each cell."""
     frames = [looks_of(folder, table, key, code) for key in keys]
@@ -386,6 +464,8 @@ def verdicts(folder, table, keys, code):
 
 def read(a):
     """Every entry's verdict. A key that never ran leaves its cells missing; a key that does not check stops the reading."""
+    if a.frozen:
+        raise ValueError("a verdict needs both pilots, and --frozen leaves the fresh one out")
     if not a.commit:
         raise ValueError("a reading needs --commit, the commit of the brief")
     code = fixed_code(a.output, a.commit)
@@ -424,7 +504,8 @@ def same_looks(new, old, held):
     both = new.index.intersection(old.index)
     new, old = new.loc[both], old.loc[both]
     bounds = sorted(c for c in old if c.endswith(("_bound", "_point", "_kurtosis")))
-    if missing := [c for c in (*bounds, "decision", "lost") if c not in new]:
+    new = new.reindex(columns=new.columns.union(bounds))  # a bound that no look of these keys has reads as empty
+    if missing := [c for c in ("decision", "lost") if c not in new]:
         return [*out, f"columns are missing: {missing}"]
     for c in ("decision", "lost"):
         if n := int((new[c] != old[c]).sum()):

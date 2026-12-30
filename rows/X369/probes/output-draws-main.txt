@@ -1,0 +1,20 @@
+fitted jackknife one a 1 -0.2433 0.15737 Support(label='experimental', reason='This estimate was built outside a classified fit.', 
+fitted jackknife one b 1 -0.21665 0.2557 
+fitted jackknife one c 1 -0.04465 0.20949 
+fitted jackknife three folds KeyError 'q, fold average'
+fitted jackknife two seeds KeyError 'q, fold average'
+fitted influence_curve one a 1 -0.2433 0.09979 Support(label='experimental', reason='This estimate was built outside a classified fit.', 
+fitted influence_curve one b 1 -0.21665 0.07785 
+fitted influence_curve one c 1 -0.04465 0.09453 
+fitted influence_curve three folds KeyError 'q, fold average'
+fitted influence_curve two seeds KeyError 'q, fold average'
+static jackknife one a 1 -0.09273 0.12103 Support(label='experimental', reason='This estimate was built outside a classified fit.', 
+static jackknife one b 1 -0.04848 0.10647 
+static jackknife one c 1 -0.05081 0.10599 
+static jackknife three folds 3 -0.05081 0.12103 
+static jackknife two seeds 2 -0.05141 0.11377 
+static influence_curve one a 1 -0.09273 0.10291 Support(label='experimental', reason='This estimate was built outside a classified fit.', 
+static influence_curve one b 1 -0.04848 0.10039 
+static influence_curve one c 1 -0.05081 0.09886 
+static influence_curve three folds 3 -0.05081 0.10042 
+static influence_curve two seeds 2 -0.05141 0.1024 

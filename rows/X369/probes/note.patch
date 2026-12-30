@@ -1,0 +1,160 @@
+--- a/src/cleverly/_summary/_estimates.py
++++ b/src/cleverly/_summary/_estimates.py
+@@ -32,6 +32,7 @@
+ )
+ from .._support import (
+     CLUSTER_POPULATION,
++    POLICY_TIE,
+     RULE_CONDITIONS,
+     UNCLASSIFIED,
+     UNDECLARED_BOUNDS,
+@@ -786,7 +787,7 @@
+     population = cluster_population_note(dict(items))
+     if population is not None:
+         notes.append(population)
+-    for text, code in RULE_CONDITIONS.items():
++    for text, code in {POLICY_TIE: "policy_tie", **RULE_CONDITIONS}.items():
+         ruled = [
+             name
+             for name, estimate in items
+--- a/src/cleverly/_summary/vocabulary.py
++++ b/src/cleverly/_summary/vocabulary.py
+@@ -467,6 +467,7 @@
+         "experimental": "note",
+         "outcome_assumption": "note",
+         "cluster_population": "note",
++        "policy_tie": "warning",
+         "one_sided_rule": "warning",
+         "one_treatment_rule": "note",
+         "in_sample_flexible": "warning",
+--- a/src/cleverly/_support.py
++++ b/src/cleverly/_support.py
+@@ -467,6 +467,11 @@
+     "cannot show, or drawn too few times. The interval can then miss the population effect, "
+     "however many rows each cluster has."
+ )
++POLICY_TIE: Final = (
++    "The policy was chosen on the training rows of each fold. If the choice is between policies "
++    "that are about equally good, the folds can choose different ones, and the interval can cover "
++    "less than it says. In simulated examples a 95% interval covered as little as 87%."
++)
+ RULE_SELECTION: Final = (
+     "In at least one sample split, the rule learned from this sample gives at most 5% of the rows, "
+     "by weight, another treatment than its most common one. If the sample led to such a rule by "
+@@ -487,7 +492,7 @@
+ #: replicate design is none of them: its design, not a cluster sample, defines its population.
+ _CLUSTERED_TIERS: Final[frozenset[str]] = frozenset({"clustered", "t", "below_floor"})
+ #: The conditions that never set a label, so a caveat always states them apart.
+-_APART_CONDITIONS: Final = (CLUSTER_POPULATION, *RULE_CONDITIONS)
++_APART_CONDITIONS: Final = (CLUSTER_POPULATION, POLICY_TIE, *RULE_CONDITIONS)
+ _OUTCOME_CONDITIONS: Final = {
+     ("gaussian", "unbounded"): UNDECLARED_BOUNDS,
+     ("binomial",): BINARY_ASSUMPTION,
+@@ -575,6 +580,11 @@
+     return _with_condition(support, CLUSTER_POPULATION)
+ 
+ 
++def with_policy_tie(support: Support) -> Support:
++    """``support`` with the condition on a policy chosen among near equals stated once."""
++    return _with_condition(support, POLICY_TIE)
++
++
+ def rule_conditions(reason: str) -> tuple[str, ...]:
+     """The members of :data:`RULE_CONDITIONS` that a support reason carries."""
+     return tuple(text for text in RULE_CONDITIONS if text in reason)
+--- a/src/cleverly/inference/_summaries.py
++++ b/src/cleverly/inference/_summaries.py
+@@ -35,6 +35,7 @@
+     BINARY_ASSUMPTION,
+     BOUNDS_ASSUMPTION,
+     CLUSTER_POPULATION,
++    POLICY_TIE,
+     RULE_CONDITIONS,
+     RULE_ONE_TREATMENT,
+     RULE_SELECTION,
+@@ -233,6 +234,7 @@
+     BOUNDS_ASSUMPTION: "true bounds",
+     UNDECLARED_BOUNDS: "rare costs",
+     CLUSTER_POPULATION: "see cluster note",
++    POLICY_TIE: "see policy note",
+     RULE_SELECTION: "one-sided rule",
+     RULE_ONE_TREATMENT: "one treatment for all",
+ }
+@@ -607,6 +609,8 @@
+         notes.append(note("outcome_assumption", " ".join(conditions)))
+     if CLUSTER_POPULATION in summary.support.reason:
+         notes.append(note("cluster_population", CLUSTER_POPULATION))
++    if POLICY_TIE in summary.support.reason:
++        notes.append(note("policy_tie", POLICY_TIE))
+     notes += [
+         note(c, text) for text, c in RULE_CONDITIONS.items() if text in summary.support.reason
+     ]
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -129,6 +129,7 @@
+ )
+ from .._summary._learners import learner_name
+ from .._support import (
++    with_policy_tie,
+     UNCLASSIFIED,
+     Classification,
+     Kind,
+@@ -504,6 +505,7 @@
+ from .policy_variance import natural_levels, policy_weighted_variance
+ from .pooled_hazards import check_hazard_pooling, refuse_pooled_designs
+ from .ratio_trim import check_ratio_trim, trim_ratios
++from ..interventions.fitted import FittedPolicy
+ from .regimen import (
+     Plan,
+     Regimen,
+@@ -9424,6 +9426,23 @@
+                 [outcome.reported.contributors for outcome in outcomes],
+                 classification,
+             )
++        chosen = {
++            plan.regimen.label
++            for regimen, plan in zip(regimens, plans, strict=True)
++            if any(
++                isinstance(node, FittedPolicy) and not prepared.is_continuous_node(time)
++                for time, node in enumerate(getattr(regimen, "plan", ()), start=1)
++            )
++        }
++        if chosen:
++            read = outcomes[0].reported.contributors
++            estimates = {
++                name: replace(item, support=with_policy_tie(item.support))
++                if item.supplies_inference
++                and any(fit.regimen.label in chosen for fit in read.get(name, ()))
++                else item
++                for name, item in estimates.items()
++            }
+         # After the last step that stamps a label, and before the bands combine the labels.
+         row = None if classification is None else classification.row
+         targets: dict[str, Target] = {}
+@@ -9836,6 +9855,12 @@
+             # A tuned cap is fitted before any learner, on each outer fold's training rows as
+             # well as on every row at risk, so the split is drawn first (X40 part (e)).
+             draws = self._draws(prepared)
++            if len(draws) > 1 and declares_fold_average(regimens):
++                raise CapabilityError(
++                    "several supplied splits are not combined with target='fold_average'",
++                    reason=RefusalReason.DIFFERENT_ESTIMAND,
++                    alternative="Pass one split.",
++                )
+             tuned_folds = draws[0][0]
+             fold_average, labels = _check_tuned_declarations(regimens, prepared, tuned_folds)
+             if fold_average:
+@@ -9931,6 +9956,13 @@
+             # The jackknife holds the drawn split fixed, after the fold count was reduced to
+             # the cluster count, so every fold must keep a positive-mass cluster after any one
+             # removal. The check reads the drawn labels, before any learner.
++            if len(draws) > 1:
++                raise CapabilityError.from_refusal(
++                    jackknife_learner_refusal(
++                        "a repeated split, whose median over splits no leave-one-out refit reproduces",
++                        "jackknife",
++                    )
++                )
+             for folds, _ in draws:
+                 if folds.is_single:
+                     continue

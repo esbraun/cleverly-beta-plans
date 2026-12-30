@@ -20,5 +20,5 @@ With one row per arm in each of 20 folds and constant regressions the interval c
 **Questions for the plan.**
 
 1. The factor with one block of equations a fold, for unequal weights, clusters, ATT, ATC and ratios.
-2. When an arm has a single row in a fold, X397's rule (withhold when over 1% of the variance is lost, on a scale that is not shrunk) is the first to try.
+2. When an arm has a single row in a fold, X397's rule (withhold when over 1% of the variance is lost, on a scale that is not shrunk) was [parked](../X397/independent-plan-review-check.md): the scale cannot be read from so few residuals, and the lost part is sometimes replaced by noise in the other term. Start from the full variance instead.
 3. Confirm by a scan of the support rows that no `supported` row covers a fold-targeted arm estimate. If one does, this is more urgent.

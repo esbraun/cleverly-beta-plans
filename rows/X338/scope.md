@@ -2,9 +2,9 @@
 
 Fix, S2. Opened on 2026-12-25 from the review of X54's S-l3 record. Checked against cleverly-tmle `9d282be4` and `482e8188` (X319).
 
-## Proposal for revision 10
+## Decision for revision 10
 
-The owner has yet to accept the lost intervals. If declined, ship only the documented limit. If accepted, the [plan](plan.md) applies the joint rule to each coefficient. Withhold for cumulative clipping when its own ratio is below .95 and its reach is at least .65. Undefined reach leaves the ratio alone. The plan-level automatic sparse-weight trigger stays out of this decision. Existing floor eligibility and sparse labels stand. The original report below describes the opening revision, before X340 and the first S-l3 registration.
+The owner accepted the lost intervals on 2026-12-30. The [plan](plan.md) applies the joint rule to each coefficient. Withhold for cumulative clipping when its own ratio is below .95 and its reach is at least .65. Undefined reach leaves the ratio alone. The plan-level automatic sparse-weight trigger stays out of this decision. Existing floor eligibility and sparse labels stand. The original report below describes the opening revision, before X340 and the first S-l3 registration.
 
 ## Finding at opening
 
