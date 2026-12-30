@@ -7,11 +7,9 @@ Changes since rev 9
 - Keep the joint rule and both cuts. Add five build probes, the cluster and zero-weight limits, contrast counts and the distinct roles of E1 and Mix.
 - Screen registered draws by mechanism, cap the audit at 100 CPU-hours and order the shared changes before one X54 run. See the [review check](independent-plan-review-check.md).
 
-## Owner decision required before any code
+## Owner decision
 
-**Open.** Accept losing the intervals in section 1? I recommend yes for consistency with the joint rule on the plans. Sections 1–9 implement yes after the answer and review of this amendment.
-**If no**, close with a documented limit only. In the limits of the three method pages and the user guide in section 7, publish the two losses as hypothetical, including the paired coverage and contrast counts. Say “Working-model, blip and inner coefficients can still show intervals when cumulative clipping leaves out first-order variation. A plan contrast can be withheld on the same data. Check overlap and sensitivity to the bound before relying on the interval.”
-Keep all labels, statuses, warnings, tests and study readers unchanged. Ship no library or study code, run docs checks and leave X54 to the other merged changes.
+**Accepted** (Eric, 2026-12-30, decision card). The intervals in section 1 may be lost at the default bound, for consistency with the joint rule on the plans, and the method pages state the losses. Sections 1–9 apply. A large loss in another ordinary design goes back to the owner (section 5).
 
 ## 0. Sources read
 
@@ -349,11 +347,11 @@ No new result class, fitted method, engine, target family, estimand, option, sup
 
 ## 8. Order and dependencies
 
-1. Read the [review](independent-plan-review.md) and [check](independent-plan-review-check.md) and obtain the owner's answer before any code. Repeat the challenge on a rule change. An unresolved blocker after round two stops amendments.
+1. Read the [review](independent-plan-review.md) and [check](independent-plan-review-check.md) before any code. Repeat the challenge on a rule change. An unresolved blocker after round two stops amendments.
 2. X380 lands first unless it closes without a rule. Rebase X338 on the combined base including X353 and X385 if merged, waiting for neither. Recheck anchors, status precedence and reader inventory. Freeze that base, implement sections 2–4 and the study driver, run build probes and targeted unit, static, type, lint, docs and full fast checks in a complete checkout.
 3. Independent review of the finished change before study launch, with the additional fresh review required by the early-challenge guide when applicable. Resolve defects, repeat review for changes to rule, evidence or public behaviour. Pilot, design review, declaration, run, registration and docs review in that order.
    Finish the registered audit before release. Land X338, then run X54's pending regeneration once on the combined code.
 
 ## 9. Open questions
 
-Will the owner accept the losses? Recommend yes, subject to the ordinary stop and evidence gates. Can the pilot support all conditional gates? Require measured predictive risk, especially C4, E1 and inner Q. Which registered verdicts move? Keep them provisional through the capped audit and decide X54 on the combined keys. Keep the cuts and hard cells fixed.
+Can the pilot support all conditional gates? Require measured predictive risk, especially C4, E1 and inner Q. Which registered verdicts move? Keep them provisional through the capped audit and decide X54 on the combined keys. Keep the cuts and hard cells fixed.
