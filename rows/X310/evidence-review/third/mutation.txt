@@ -1,0 +1,20 @@
+test_the_public_retarget_of_one_draw_meets_the_floor (2,) fixed pass
+test_the_public_retarget_of_one_draw_meets_the_floor (2,) removed Failed outcomes.py:162 DID NOT RAISE MethodConfigurationError
+test_the_public_retarget_of_one_draw_meets_the_floor (3,) fixed pass
+test_the_public_retarget_of_one_draw_meets_the_floor (3,) removed Failed outcomes.py:162 DID NOT RAISE MethodConfigurationError
+test_the_public_retarget_of_one_draw_meets_the_floor (4,) fixed pass
+test_the_public_retarget_of_one_draw_meets_the_floor (4,) removed Failed outcomes.py:162 DID NOT RAISE MethodConfigurationError
+test_the_public_retarget_of_one_draw_reads_the_label_of_one_split () fixed pass
+test_the_public_retarget_of_one_draw_reads_the_label_of_one_split () removed AssertionError test_few_folds.py:284 
+test_the_overfit_gap_of_a_refit_on_given_splits_is_the_gap_of_the_fit ({'n_folds': 5},) fixed pass
+test_the_overfit_gap_of_a_refit_on_given_splits_is_the_gap_of_the_fit ({'n_folds': 5},) removed AssertionError test_few_folds.py:299 
+test_the_overfit_gap_of_a_refit_on_given_splits_is_the_gap_of_the_fit ({'n_folds': 2, 'repeats': 3},) fixed pass
+test_the_overfit_gap_of_a_refit_on_given_splits_is_the_gap_of_the_fit ({'n_folds': 2, 'repeats': 3},) removed AssertionError test_few_folds.py:298 
+test_the_replays_of_a_longitudinal_fit_on_given_splits_keep_them (5, 1) fixed pass
+test_the_replays_of_a_longitudinal_fit_on_given_splits_keep_them (5, 1) removed AssertionError test_simulated_confounding_longitudinal.py:715 
+test_the_replays_of_a_longitudinal_fit_on_given_splits_keep_them (2, 3) fixed pass
+test_the_replays_of_a_longitudinal_fit_on_given_splits_keep_them (2, 3) removed MethodConfigurationError crossfit.py:1633 frozen_seeds holds 3 seeds, of which only 1 are distinct: a repeated seed draws the same split and t
+test_the_structural_model_check_runs_on_a_repeated_two_fold_fit () fixed pass
+test_the_structural_model_check_runs_on_a_repeated_two_fold_fit () removed AssertionError test_few_folds.py:267 
+test_the_page_states_the_probe_of_the_blip_standard_error () fixed pass
+test_the_page_states_the_probe_of_the_blip_standard_error () removed AssertionError test_two_fold_package.py:364 
