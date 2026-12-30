@@ -1,0 +1,19 @@
+errors 0 []
+-4.5 ey1 truth 0.0202 clean 46 cover 1.000 default 1.000 median SE ratio 1.00
+-4.5 ey1 truth 0.0202 silent 53 cover 1.000 default 1.000 median SE ratio 1.00
+-4.5 ey1 truth 0.0202 full open 140 cover 0.900 default 0.943 median SE ratio 1.00
+-4.5 ey0 truth 0.0124 clean 46 cover 0.957 default 0.957 median SE ratio 1.00
+-4.5 ey0 truth 0.0124 silent 53 cover 1.000 default 1.000 median SE ratio 1.00
+-4.5 ey0 truth 0.0124 full open 75 cover 0.880 default 0.973 median SE ratio 0.56
+-4.5 ate truth 0.0078 clean 46 cover 1.000 default 1.000 median SE ratio 1.00
+-4.5 ate truth 0.0078 silent 53 cover 0.962 default 0.981 median SE ratio 1.00
+-4.5 ate truth 0.0078 full open 144 cover 0.854 default 0.889 median SE ratio 0.87
+-4.0 ey1 truth 0.0328 clean 186 cover 0.968 default 0.968 median SE ratio 1.00
+-4.0 ey1 truth 0.0328 silent 34 cover 0.853 default 0.853 median SE ratio 1.00
+-4.0 ey1 truth 0.0328 full open 30 cover 0.867 default 0.900 median SE ratio 1.00
+-4.0 ey0 truth 0.0202 clean 186 cover 0.989 default 0.989 median SE ratio 1.00
+-4.0 ey0 truth 0.0202 silent 34 cover 0.971 default 0.971 median SE ratio 1.00
+-4.0 ey0 truth 0.0202 full open 22 cover 0.455 default 0.727 median SE ratio 0.70
+-4.0 ate truth 0.0126 clean 186 cover 0.978 default 0.978 median SE ratio 1.00
+-4.0 ate truth 0.0126 silent 34 cover 0.971 default 0.971 median SE ratio 1.00
+-4.0 ate truth 0.0126 full open 29 cover 0.793 default 0.828 median SE ratio 0.92

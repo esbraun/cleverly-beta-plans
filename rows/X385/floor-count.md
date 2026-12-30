@@ -2,7 +2,7 @@
 
 **Rule (b) defaults 281 entries to 40 against the frozen `3447345d` lookup.** After X353 only entries still below 40 rise. The list, lower limits and order stay fixed. A floor changes the few-cluster label for a count between today's floor inclusive and 40 exclusive. It does not remove the interval. A precautionary 40 says the new rule has no measurement supporting a lower floor. It is not a measured failure. The separate constant-level test can remove an interval.
 
-**Floor budget.** The proposed cap is **800 CPU-hours** across all shards. **Until the owner agrees, 384 CPU-hours stay in force.** Record the owner's answer in [row.md](row.md). The frozen queue covers 14 of 43 study and design combinations. Its estimate stays at 342.25 CPU-hours, including 81.27 for pilots. All 43 would cost about 3,336 CPU-hours including 419 for pilots. The remaining 29 cost about 2,994. The build can proceed with the default labels.
+**Floor budget.** The cap is **800 CPU-hours** across all shards, up from 384 (the owner's choice of 2026-12-30, [row.md](row.md)). The frozen queue covers 14 of 43 study and design combinations. Its estimate stays at 342.25 CPU-hours, including 81.27 for pilots. All 43 would cost about 3,336 CPU-hours including 419 for pilots. The remaining 29 cost about 2,994. The build can proceed with the default labels.
 
 | outcome | entries | queued | CPU-hours queued | CPU-hours all |
 | --- | ---: | ---: | ---: | ---: |
@@ -77,6 +77,6 @@ Stop each shard at seven wall hours to save its checkpoints, with a hard limit o
 
 At `3447345d` the split was checked on two keys in each study. Six draws in one call gave bit-for-bit identical rows to two calls for draws 0–2 and 3–5.
 
-Sum actual CPU time across all floor shards, including setup, merges and restarts. Stop at the cap in force (384 CPU-hours, or 800 once the owner agrees). If the cap binds, drop whole combinations from rank 14 back toward rank 1. Dropped and incomplete combinations stay at 40.
+Sum actual CPU time across all floor shards, including setup, merges and restarts. Stop at the cap of 800 CPU-hours. If the cap binds, drop whole combinations from rank 14 back toward rank 1. Dropped and incomplete combinations stay at 40.
 
 To reproduce the old counts in a copy at `3447345d`, run `masks.py`, then `floors.py`, `attack_floors.py` and `gates.py` in [probes/rev4](probes/rev4/) from the workspace root, with the library source and root first on the import path and one numerical thread. The mask ledger resumes by key. The two timing scripts are for sensitivity only. Keep the frozen factors and order. New results get their own record. The reused prefix, possible new tails and outcome-dependent costs preclude independent confirmation or reusing the original error guarantees.

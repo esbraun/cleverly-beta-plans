@@ -1,17 +1,6 @@
-import sys,importlib.abc,subprocess,json
+import json
 from pathlib import Path
-rev=sys.argv[1]
-if rev!='head':
-    class Source(importlib.abc.MetaPathFinder,importlib.abc.Loader):
-        def find_spec(self,name,*a):
-            if name in changed:return importlib.util.spec_from_loader(name,self)
-        def exec_module(self,m):
-            f=changed[m.__name__]
-            m.__file__=str(Path('tmle')/f)
-            exec(compile(git('show',rev+':'+f),f,'exec'),vars(m))
-    def git(*args):return subprocess.check_output(['git','-C','tmle',*args]).decode()
-    changed={f[4:-3].replace('/','.'):f for f in git('diff','--name-only',rev,'ad1c3101','--','src').splitlines()}
-    sys.meta_path.insert(0,Source())
+from revision import rev
 import numpy as np,pandas as pd
 from tests.unit.test_boundary_node_variance import _fit,_frame
 from tests.unit.test_boundary_node_mass import LTMLE,CellMeans,logistic,LinearRegression,DynamicRegimen,drawn,share_of,quiet

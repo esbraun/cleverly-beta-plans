@@ -2,6 +2,8 @@
 
 Rev 1, 2026-12-30
 
+> **Parked on 2026-12-30. Do not build this.** The independent review found a blocker and seven majors, all [confirmed](independent-plan-review-check.md). What is left is documentation ([scope](scope.md#what-is-left)).
+
 Base: cleverly-tmle `2e70534f`. Paths are relative to `src/cleverly`. `PL` is `inference/_projection_leverage.py`. "Projection" means a coefficient of `msm=` or `effect_modification=`.
 
 ## 0. Sources

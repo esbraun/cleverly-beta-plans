@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: plan rev 10 cleared by its reviewer, waits for the owner's decision on the lost intervals
-owner: local builds (plan)
-next: the owner accepts or declines the losses ([plan](plan.md), first section). If accepted, build from rev 10 after X380
-hold: no library code until the owner has decided on the lost intervals
+status: built and reviewed (cleverly-tmle PR 1377), the registered audit and the study are left
+owner: local builds (build)
+next: registered audit ([brief](audit-brief.md)) and build probes, then pilot, design review and run of the study
+hold: no merge until the registered audit and the study have passed
 ---
 
 ## Log
@@ -27,3 +27,7 @@ hold: no library code until the owner has decided on the lost intervals
 - 2026-12-30: [independent challenge](independent-plan-review.md) of rev 9: amend, 1 blocker, 1 major, 6 minors, all found by the challenge. The joint rule alone stands. Blocker: a registered gate and a second design at the default bound lose 31% and 21% of a term's intervals, above the plan's own 1% stop. Major: the replay can be bounded by a mechanism-only screen.
 - 2026-12-30: [Rev 10](plan.md) answers all eight [checked findings](independent-plan-review-check.md). The owner decision and amendment reading remain open.
 - 2026-12-30: [reading of the amendment](independent-plan-review-repeat.md): implement once the owner accepts, 0 blockers, 0 majors, 2 minors. The reviewer added one sentence to section 5: a large loss in an ordinary design that the owner has not seen goes to the owner.
+- 2026-12-30: Eric accepts the lost intervals at the default bound (decision card, 17:17Z). The hold is lifted. X380 is merged.
+- 2026-12-30: built from rev 10 ([report](build-report.md)). All 472 compared points, curves and spreads equal main, and 60 mutations fail their checks. The build probes run next, C4 first. One question for the review: the order of the estimated-weight status, which no admitted coefficient reaches.
+- 2026-12-30: [review of the finished change](independent-review.md): the change is right, 0 blockers, 1 major (six planted faults passed the tests), 2 minors, all repaired by the reviewer in tests and in the audit script. The open question is settled: a truncation refusal wins over the estimated-weight status, which shows its interval.
+- 2026-12-30: C4's build probe: reference 1,917 of 2,000, all caught, the interval at the bound 1,679. C4 keeps its size ([review](independent-review.md#c4-from-the-build-probes)).

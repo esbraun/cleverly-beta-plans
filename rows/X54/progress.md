@@ -1,11 +1,11 @@
 # X54 progress
 
-## Current state (2026-12-28, thread "Register X54 S-l3 minimum cluster counts")
+## Current state (2026-12-30, thread "Register X54 S-l3 minimum cluster counts")
 
-- Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). S-l2 (#1318) and S-l3 (#1324) merged too. The rerun of S-l3's low counts waits for [X380](../X380/scope.md).
+- Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). S-l2 (#1318) and S-l3 (#1324) merged too. X380 merged (cleverly-tmle #1371); the last rerun of S-l3 waits for X353 and X385 and covers the two continuous designs only ([decision](rerun-l3-cost.md#decision)).
 - cleverly-tmle `claude/x54-l3-rerun-register` (`f5dd80ad`, not merged) holds the first rerun in the record, a record check of every lost fit, a stamp for several reruns, and main up to `15be3f69`. Main keeps the raised entries of #1324 until it merges.
 - The outputs of the second rerun are on plans branches `claude/x54-l3-rerun2-V0` to `-V7` (code `3bfad3c2`), those of the first on `claude/x54-l3-rerun-W0` to `-W7`.
-- After X380: refit the first draws of every rerun configuration (`diag/l3-rerun2/probe.py` and `compare.py`). At `15be3f69`, 10 draws of 4,680 configurations hid no interval and moved no estimate by over 0.02 standard errors, so only the jumps matter. Rerun in full the cross-fitted cells that lose fits, and any other cell whose standard errors the fix moves. Then add both reruns and the new one with `add_rerun`, regenerate the primary, repeat both reviews, and open the PR.
+- After X385 merges: take main into that branch. Write the gates and brief for the two continuous designs, as `diag/l3-rerun2/gates.py` does. Set the entries of the twelve unmeasured designs to 40, and take the five queued designs from X385's run. Check what the two finished reruns still support on that code (`diag/l3-rerun2/probe.py` and `compare.py`), because X380 and X385 change intervals. Then add the runs, regenerate the primary, repeat both reviews, and open the PR.
 - Plan rev 7.3: sequential looks (5.8), budgets S-l2 1,770 and S-l3 3,200 CPU-h, and the step-6
   declarations in 5.9 (estimated mechanism learners, continuous designs on the estimated
   configuration and in S-l3, unfollowed regimens, declared pairs, unreadable cells, pilot

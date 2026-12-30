@@ -1,5 +1,6 @@
 # X359 plan: the doubly robust projection without its alternation
 
+Rev 7, 2026-12-30, after the [review of the finished change](independent-review.md): the tilt's `Q_r` is trained and read at `ḡ`, the bounded probability that divides it, in the rows and in each slab. Read at the raw `ĝ` it leaves the span on the rows outside the bounds, and (9) often has no solution there. This replaces "trained and read at the raw `ĝ`" in sections 2, 2a.4 and 3.4.
 Rev 6, 2026-12-30. Specify numerical zeros before column scaling, retain both existing refusals and sharpen the condition for shared coefficients. Both the measure in 2a.4 and the numerical zero rule were settled after seeing numbers.
 
 Rev 5, 2026-12-30, after the second round of the [independent review](independent-plan-review-repeat.md) and its [check](independent-plan-review-repeat-check.md) (no blocker, 2 confirmed majors). The estimator of rev 4 is unchanged.

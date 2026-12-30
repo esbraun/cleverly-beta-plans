@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: the flag is built and reviewed ([review](build-review-flag.md)): no blocker, 1 major (the label of `AdaptiveIPTW` policy contrasts) and 4 minors in repair. Hold set.
-- Branches: `codex/x334` in cleverly-tmle, at `61b1a14a`, with main merged at `5207cf10`. The run and registration at `f850083a` on `claude/project-thread-8cr0rq` read a rule that no longer ships.
-- Open PRs: cleverly-tmle 1361, red by the hold and by two doc waivers that its body now holds.
-- Running jobs: none. The scan of the registered contrasts is complete.
-- Open decisions: none. On 2026-12-29 Eric chose form A ([forms](registered-reading.md#what-the-simplest-safe-forms-would-cost)) and accepted the limit 1.3 although its test on fresh draws failed ([plan](plan.md#how-the-limit-of-the-flag-was-set-and-tested)).
-- Next step: check the repair, review the design of the three declarations, then run them ([order](plan.md#8-order-of-work)).
+- State: the flag is built, reviewed ([review](build-review-flag.md)) and repaired at `d88a7dde`. The study designs are [reviewed a second time](design-review-2.md): repair, then clear. Hold set until the studies are read.
+- Branches: `codex/x334` in cleverly-tmle, at `d88a7dde`. The declarations are at `b1acab7d`, the pilots on the plans branch `codex/x334-pilots` at `20f63fd3`.
+- Open PRs: cleverly-tmle 1361. Red: the hold, one test (a property module must read `x334_gates`) and one docs link, which the [review patch](evidence-review/repair-d1-review.patch) repairs.
+- Running jobs: none.
+- Open decisions: none.
+- Next step: the repair of the declarations, their clearance here, the three runs, `recorded-before.md`, the merge.
 
 ## Plan review passes
 
@@ -28,3 +28,12 @@ Moved from the log of row.md, 2026-12-29.
 - 2026-12-28: plan rev 11 answers three questions of the build: which chance to be observed orders the units and what to do where a fit has none at the other level, the one repeated-split route that records its two means (the mean over splits of a learned rule), and when the groups with a low r are decided. The first two define cases that rev 10 left open, so the review of the finished change reads them.
 - 2026-12-28: plan rev 12 defines the groups for separable effects, which rev 11 left open: one group per cause's hazard, level and sign, and one trial per unit and visit. The labels stay. Lowest coverage .9395 on the rerun laws, against .442 with nothing added. The review of the finished change reads this definition too.
 - 2026-12-28: plan rev 13 sets the fold weights in the record of a fold-average policy: the estimate's own. The build at `e33d5e535` differs, and its added variance is too small there. The repair is under way. The review reads rev 11 to 13.
+
+## Build log
+
+Moved from the log of row.md, 2026-12-30.
+
+- 2026-12-28: plan rev 11 to 13 answer questions of the build: the chance to be observed, separable effects and fold weights ([detail](progress.md#plan-revisions-during-the-build)).
+- 2026-12-29: full CI at `e33d5e535` found 17 failing tests, seven tutorials with moved limits and a docs error. All repaired, PR 1361 at `5e7583586` with main merged in; the fold weights of rev 13 are in. Open: the rule for direct Riesz fits (RZ01, RZ02), which keep main's label and add nothing until it is settled ([report](build-report-ci-2.md)).
+- 2026-12-29: plan rev 14 answers the last question of the build. Arm differences from a direct Riesz fit share no row, so they keep MOVER and their label. Above r of .3 the rule holds with the size of the representer. The build at `5e7583586` keeps no record for them, and needs one for that case.
+- 2026-12-29: claimed for plan rev 16.

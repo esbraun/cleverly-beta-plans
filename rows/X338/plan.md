@@ -7,11 +7,9 @@ Changes since rev 9
 - Keep the joint rule and both cuts. Add five build probes, the cluster and zero-weight limits, contrast counts and the distinct roles of E1 and Mix.
 - Screen registered draws by mechanism, cap the audit at 100 CPU-hours and order the shared changes before one X54 run. See the [review check](independent-plan-review-check.md).
 
-## Owner decision required before any code
+## Owner decision
 
-**Open.** Accept losing the intervals in section 1? I recommend yes for consistency with the joint rule on the plans. Sections 1–9 implement yes after the answer and review of this amendment.
-**If no**, close with a documented limit only. In the limits of the three method pages and the user guide in section 7, publish the two losses as hypothetical, including the paired coverage and contrast counts. Say “Working-model, blip and inner coefficients can still show intervals when cumulative clipping leaves out first-order variation. A plan contrast can be withheld on the same data. Check overlap and sensitivity to the bound before relying on the interval.”
-Keep all labels, statuses, warnings, tests and study readers unchanged. Ship no library or study code, run docs checks and leave X54 to the other merged changes.
+**Accepted** (Eric, 2026-12-30, decision card). The intervals in section 1 may be lost at the default bound, for consistency with the joint rule on the plans, and the method pages state the losses. Sections 1–9 apply. A large loss in another ordinary design goes back to the owner (section 5).
 
 ## 0. Sources read
 
@@ -311,7 +309,7 @@ Checkpoint IDs and stop dispatch before 7 h with time for the measured longest f
 **Few-event gate.** In `tests/studies/working_model_few_events.py:323`, have `before()` return None for `truncated_cumulative_plugin` before resetting inference. Count it as `withheld_before` and continue the original attempt stream. Test truncation alone, combined refusal and a few-event-only loss through `replicate_of` and `gate_table` (395,508).
 Keep the upper limit at 1% on the first 2,000 eligible “today” fits per term (historical 0/2,000 each). Publish the truncation numerator, denominator and share beside the gate on originally public attempts before replacement. Also report first-attempt losses separately so retries cannot hide the cost. This gate measures the few-event rule independently of the ordinary stop.
 
-**X54 already pending, fix 7.** `tests/canonical/reruns-pending.md:30`, [X54 progress](../X54/progress.md) lines 5–8, [X380 scope](../X380/scope.md). Follow the order in section 8. Join actual W/V `key.csv` files as `../X54/diag/l3-rerun2/probe.py:23–29` by design, sizes, J and fit.
+**X54 already pending, fix 7.** `tests/canonical/reruns-pending.md:30`, [X54 progress](../X54/progress.md) lines 5–8, X380 scope (closed, cleverly-tmle #1371). Follow the order in section 8. Join actual W/V `key.csv` files as `../X54/diag/l3-rerun2/probe.py:23–29` by design, sizes, J and fit.
 Deduplicate the 4,680 reported rerun configurations and join the original table, including keys outside those batches. Positive allocations 1,842 + 2,896 = 4,738 (2,577 estimated, 2,161 known) are not that list. Cannot identify the 58 difference locally.
 
 - Touch every estimated configuration, all three links, both fit families, all counts and size patterns including continuous shifts. Check the known categorical keys too. `tests/studies/few_cluster_longitudinal_msm.py:43–78,220,300` and `few_cluster_longitudinal_designs.py:69,233–251`.
@@ -349,11 +347,11 @@ No new result class, fitted method, engine, target family, estimand, option, sup
 
 ## 8. Order and dependencies
 
-1. Read the [review](independent-plan-review.md) and [check](independent-plan-review-check.md) and obtain the owner's answer before any code. Repeat the challenge on a rule change. An unresolved blocker after round two stops amendments.
+1. Read the [review](independent-plan-review.md) and [check](independent-plan-review-check.md) before any code. Repeat the challenge on a rule change. An unresolved blocker after round two stops amendments.
 2. X380 lands first unless it closes without a rule. Rebase X338 on the combined base including X353 and X385 if merged, waiting for neither. Recheck anchors, status precedence and reader inventory. Freeze that base, implement sections 2–4 and the study driver, run build probes and targeted unit, static, type, lint, docs and full fast checks in a complete checkout.
 3. Independent review of the finished change before study launch, with the additional fresh review required by the early-challenge guide when applicable. Resolve defects, repeat review for changes to rule, evidence or public behaviour. Pilot, design review, declaration, run, registration and docs review in that order.
    Finish the registered audit before release. Land X338, then run X54's pending regeneration once on the combined code.
 
 ## 9. Open questions
 
-Will the owner accept the losses? Recommend yes, subject to the ordinary stop and evidence gates. Can the pilot support all conditional gates? Require measured predictive risk, especially C4, E1 and inner Q. Which registered verdicts move? Keep them provisional through the capped audit and decide X54 on the combined keys. Keep the cuts and hard cells fixed.
+Can the pilot support all conditional gates? Require measured predictive risk, especially C4, E1 and inner Q. Which registered verdicts move? Keep them provisional through the capped audit and decide X54 on the combined keys. Keep the cuts and hard cells fixed.

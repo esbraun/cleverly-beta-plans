@@ -2,12 +2,11 @@
 
 ## Current state
 
-- State: stopped before plan on the 1% decision test.
-- Branches: none.
-- Open PRs: none.
+- State: two plans stopped by review. [Scope](scope.md) lists what a fresh plan must solve.
+- Open PRs: cleverly-tmle #1375, the documented limit.
 - Running jobs: none.
-- Open decisions: how to handle declared stopping rules in refit variance.
-- Next step: test the rule of [evidence.md](evidence.md), section 7.
+- Open decisions: none.
+- Next step: a fresh plan, by a new owner.
 
 ## Log
 
@@ -16,3 +15,8 @@ One dated entry per step, newest last.
 - 2026-12-30: row opened.
 - 2026-12-30: reproduced all three routes, measured defaults and compared with solved refits and exact roots. Stopped on collateral interval loss. No study classification yet.
 - 2026-12-30: tested the score split. All 16 sample_size children pass with SE 4.34% short. Stop triggered. X369 paired records project 16 saved fixed-arm intervals.
+- 2026-12-30: rule 4 derived. On the exact witness it gives the exact SE under all three stopping rules. Laws and limits [declared](probes/declared-settle.md) before any other draw. Smoke only with seeds 1, 2 and 40999.
+- 2026-12-30: D1 to D5 run (CPU 1.9 hours), all limits met ([output](probes/output-settle.txt)). Added after: working models, the parts of the rule removed one at a time, and the default fits beside the pinned ones. Plan rev 1.
+- 2026-12-30: review findings run again and confirmed. Small rule [declared](probes/declared-small.md), 4,800 fits, then 2,000 more that were not declared (`small2.py`). Raw draws in `probes/settle/draws-small.tar.xz`. Verdict: documented limit.
+- 2026-12-30: PR 1375's review found the failing case. `bound.py` (declared, 4,800 samples), `alpha.py`, `excluded.py` (both not declared), `refit_rule.py` (declared, 1,800 samples). Plan rev 2. Draws of `bound.py` in `probes/settle/draws-bound.tar.xz`.
+- 2026-12-30: second review checked, all scripts run again. Docs text corrected and read in a fresh context.

@@ -1,4 +1,0 @@
-5 ran Estimate gap -0.10 SE (in sample 0.06721, cross-fitted 0.07369). In-sample to out-of-fold risk ratio: propensity 0.994, outcome 0.978.
-5 ran Estimate gap +0.00 SE (in sample 0.07369, cross-fitted 0.07369). In-sample to out-of-fold risk ratio: propensity 1.000, outcome 1.000.
-2 ran Estimate gap +0.28 SE (in sample 0.06721, cross-fitted 0.0495). In-sample to out-of-fold risk ratio: propensity 0.985, outcome 0.898.
-2 failed The in-sample refit failed: DataError: frozen_folds must hold one split of the refit's rows per repeat; got 3 split(s) for 1 repeat(s)

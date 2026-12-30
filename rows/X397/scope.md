@@ -22,3 +22,14 @@ One row per arm in every fold came up in 27 of 10,000 random five-fold splits wi
 1. Which measure of the residual information left in each fold, in the directions of the score, separates the first two lines from the last two?
 2. Does a fold-targeted fit **without** any weightless fold have the same too small variance when its folds are this thin? If it does, that is the more important half of this row.
 3. Is the gain worth a new rule, or is a true reason in the text enough?
+
+## What is left
+
+Decided on 2026-12-30, after the [independent review](independent-plan-review.md) of [plan rev 1](plan.md) and its [check](independent-plan-review-check.md): no change of any interval. Documentation only, which is the plan of this row now.
+
+1. **`msm-projections.md`, near line 578.** Say that no check covers a fold with few rows for each term of the model. When every validation fold has about as many rows as its update fits terms, the residuals vanish and the interval can be far too narrow. With one row per arm in each of 20 folds, a 95% interval covers .84 ([mc.py](evidence-review/mc.py), 20,000 draws, uniform errors, constant effect). Advise `targeting_scheme="pooled"`, the default, or fewer folds.
+2. **The same page and `cv-tmle.md`, lines 203 and 497.** Give the true reason why a weightless fold withholds the interval: the variance check reads that fold as one it cannot assess. It does not mean that few rows decide the estimate.
+3. **The text of `few_deciding_units_plugin`** (`_inference_status.py:1668`, short and long form, and the status table of `inference.md`). Add the cause: a validation fold holds no row of positive weight. Text only, no status changes.
+4. **`inference.md`, "Leverage of a projection coefficient".** Say that the lost share is read on the scale of the fitted residuals, so it is understated when few residual degrees of freedom are left.
+
+Done when the pages say this, the docs review is clean and no result changes.

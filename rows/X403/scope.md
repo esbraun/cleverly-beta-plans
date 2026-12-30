@@ -1,6 +1,6 @@
 # X403: the interval that one split of a repeated fit shows
 
-Opened on 2026-12-30 from X310's [repeat reviews](../X310/independent-review-3.md), section 3. It predates X310 and holds at every fold count. No page recommends these intervals; a user must select one split to see them.
+Opened on 2026-12-30 from X310's repeat reviews ([closed row](../../archive/closed/2026-12-30-X310.md), `independent-review-3.md`, section 3). It predates X310 and holds at every fold count. No page recommends these intervals; a user must select one split to see them.
 
 **What is wrong.** A fit with `repeats=R` reports the median over its splits, and the records of the single splits are public, each with an ordinary interval and p-value.
 

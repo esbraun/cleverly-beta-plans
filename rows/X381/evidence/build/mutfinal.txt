@@ -1,0 +1,32 @@
+tmle\src\cleverly\__init__.py
+nocentre TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t2_a_change_of_unit_or_level_on_the_difference_scale[False-level] E   assert (0.0021508248...6458155338811) == approx((0.190...64 ± 6.6e-08))
+noscale TESTS_FAILED FAILED tests/unit/test_score_assessment_tmle.py::test_t1_the_exact_law_in_every_unit[1e-12-difference] E   assert -0.07878595769607846 == -0.18571428571428553 ± 1.0e-08
+intercept TESTS_FAILED FAILED tests/unit/test_score_assessment_tmle.py::test_t1_the_exact_law_in_every_unit[1e-12-difference] E   assert 0.2416666666666669 == 0.3066666666666666 ± 1.0e-08
+curveback TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t2_a_change_of_unit_or_level_on_the_difference_scale[False-unit] E   assert (0.1904270546...700521765e-14) == approx((0.190...53 ± 2.8e-11))
+deciding TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t2_a_change_of_unit_or_level_on_the_difference_scale[False-unit] E   assert np.float64(1....286395933e-21) == 1093.14532863...4 ± 0.00109315
+swapped TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t6_two_scores_in_reciprocal_units E   assert (0.0049347949...930419606e-21) == approx((0.004...05 ± 4.3e-09))
+nomask TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t4_the_order_of_the_rows_changes_nothing_beside_rows_of_no_weight E   cleverly.exceptions.DataError: the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk di
+nofill TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t4_rows_of_no_weight_take_no_part[difference] E   assert (0.2792198474...4416056924027) == approx((0.279...99 ± 3.6e-11))
+riskraw TESTS_FAILED FAILED tests/unit/test_score_assessment_tmle.py::test_t3_the_log_ratio_fit_keeps_its_rank_and_its_error E   assert (4.0 == 5)
+softplus TESTS_FAILED FAILED tests/unit/test_score_assessment_tmle.py::test_t3_the_log_ratio_fit_keeps_its_rank_and_its_error E   AssertionError: 
+lastrank TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t11_a_rank_that_moves_between_rounds_settles[1e-05-26] E   cleverly.exceptions.DataError: the score assessment's log-ratio fluctuation and its calibration projection did not s
+label TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t11_a_rank_that_moves_between_rounds_settles[1e-05-21] E   AssertionError: assert ('experimental' == 'supported'
+zero_limit TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t11_a_rank_that_moves_between_rounds_settles[1e-05-21] E   AssertionError: assert ('experimental' == 'supported'
+pairloss TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t10_the_paired_row_of_two_small_scores[difference] E   cleverly.exceptions.DataError: the losses of the scores 'S' and 'Z' differ by the same amount on every row, so their
+pairsize TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t10_the_paired_row_of_two_small_scores[difference] E   assert np.float64(2....253591141e+18) == 288.23062535911396 ± 2.9e-04
+paircurve TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t10_the_paired_row_of_two_small_scores[difference] E   assert 125.00328903800536 == 0.07941378060296979 ± 7.9e-08
+eight TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t5_refusals_at_their_edges[difference-0] E   Failed: DID NOT RAISE DataError
+bound TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t5_refusals_at_their_edges[difference-0] E   Failed: DID NOT RAISE DataError
+twocolumns TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t13_a_score_in_another_unit_leaves_the_rows_of_the_other_alone[1000000000000.0] E   assert (0.011637194969563336 == 0.011637194969563336 ± 1.2e-10
+nopeaks TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t13_an_interval_is_not_withheld_for_the_size_of_the_other_score E   assert (True and False)
+oldbound TESTS_FAILED FAILED tests/unit/test_score_assessment_tmle.py::test_t14_a_registered_draw_that_drops_two_directions_still_settles E   cleverly.exceptions.DataError: the score assessment's log-ratio fluctuation and its calibration projection did not s
+onestepraw TESTS_FAILED FAILED tests/unit/test_score_assessment_tmle.py::test_t8_the_substitution_equals_the_one_step[difference-0.0001-1.0] E   assert np.float64(0.003988641369687684) < 1e-08
+pairline TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t15_a_lost_part_without_residuals_is_refused E   Failed: DID NOT RAISE DataError
+lostline TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t15_a_small_lost_part_that_carries_an_error_is_refused[noise-0] E   Failed: DID NOT RAISE DataError
+lostmean TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t15_a_small_lost_part_that_carries_an_error_is_refused[wrong-0] E   Failed: DID NOT RAISE DataError
+lostnoise TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t15_a_small_lost_part_that_carries_an_error_is_refused[cluster-2] E   Failed: DID NOT RAISE DataError
+lostrows TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t15_a_small_lost_part_that_carries_an_error_is_refused[cluster-2] E   Failed: DID NOT RAISE DataError
+lostdesign TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t15_a_small_lost_part_that_carries_an_error_is_refused[replicates-1] E   Failed: DID NOT RAISE DataError
+curveallrows TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_t16_a_fitted_curve_is_recognised_on_the_rows_that_have_a_weight E   Failed: DID NOT RAISE CapabilityError
+silent TESTS_FAILED FAILED tests/unit/test_score_silent_cells.py::test_a_constant_cell_of_a_binary_score[0] E   AssertionError: assert {'risk_differ..._cell_plugin'} == {'risk_differ..._cell_plugin'}
+ordinary TESTS_FAILED FAILED tests/unit/test_score_assessment_tmle.py::test_first_draw_of_each_score_group_matches_the_recorded_estimates E   AssertionError: ('interval_calibration', 'paired_2k_S_calibration_intercept__correctly_specified')

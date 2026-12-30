@@ -1,8 +1,0 @@
-5 [3] original True -2.0859275377499777 -2.0859275379291664 None
-RefutationTest(random_common_cause, mean=-2.07, sd=0.0252, no pass or fail)
-5 [3] original True -2.118645223093628 -2.0859275379291664 None
-RefutationTest(random_common_cause, mean=-2.07, sd=0.0252, no pass or fail)
-2 [1576890651, 755404144, 607385081] original True -2.0783623958412543 -2.078362396221116 None
-RefutationTest(random_common_cause, mean=-2.06, sd=0.0271, no pass or fail)
-2 [3, 3, 3] original False -2.094253513765074 None ReplicationFailure(replicate=1, seed=3, error_type='MethodConfigurationError', message='frozen_seeds holds 3 seeds, of which only 1 are distinct: a repeated seed draws the same split and the same learner seeds, so the fit would combine one split more than once. Pass distinct seeds, one per split.', call='')
-frozen_seeds holds 3 seeds, of which only 1 are distinct: a repeated seed draws the same split and the same learner seeds, so the fit would combine one split more than once. Pass distinct seeds, one per split.

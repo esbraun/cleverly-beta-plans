@@ -71,3 +71,9 @@ Let `t_r` be the estimate of refit `r`, `s_r` the mean of its targeting equation
 So one number per estimate, `sqrt(V(s)) / sqrt(V(t))`, bounds the relative error that all short solves together put into its standard error, to first order. The rule to test: withhold the estimate's interval when it is above .01, and say how many refits stopped short. It is one number per estimate, so an estimate that does not use a short solve keeps its interval. It needs no reading of flags or of stopping rules, and it does not depend on the unit.
 
 Read but not run. To be checked first: the witness of section 6 (it must be above .043 there and near 0 in the unbounded `scaled_var` fit), the 11.1% case of section 4, the five fits of section 5, and whether every route still holds `s_r` for each estimate when the variance is formed. Second order: a refit far from its root, where `s_r` is not the change. A separated refit whose estimate does not exist is another matter and keeps its present status. If the bound proves too strict, `V(t + s)` itself is the next candidate for the test.
+
+## 8. What came of it, 2026-12-30
+
+The bound of section 7 was not adopted. It withholds an interval that can be repaired. [Plan rev 1](plan-rev1.md) solves the refits instead, and keeps sections 1 to 6 as its evidence.
+
+**Corrected later the same day.** Plan rev 1 is dropped. Sections 1 to 6 compare main's standard error with that of a solved fit, which is the wrong measure for a limited one. [The check of the review](independent-plan-review-check.md) has the right measure, and [plan rev 2](plan.md) the rule that came of it.
