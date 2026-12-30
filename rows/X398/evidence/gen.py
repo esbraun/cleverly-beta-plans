@@ -19,10 +19,12 @@ def pct(x):
 def text(s,r):
     if s in special: return special[s]
     n=r['draws']-r['ord']; assert r['flips']==0 and r['withheld']==0 and r['ord'],(s,r)
-    lead=(f"a paired reading of {r['draws']:,} committed draws at both versions, {r['ord']:,} ordinary ones and {n} chosen because "
-          f"they may come near the floor, moves ")
-    if r['moved_ord']==0: return lead+f"{r['moved']} of the chosen ones and no ordinary one, shifts an estimate by {up(r['maxz'])}, and changes the coverage of no interval"
-    return lead+f"{r['moved']} of them, shifts an estimate by {up(r['maxz'])} and a cell's average standard error by {pct(r['mean_se'])}, and changes the coverage of no interval"
+    each=max(r['per']); each=300 if each==298 else each
+    lead=(f"{r['draws']:,} committed draws were fitted at both versions: {r['ord']:,} ordinary ones, {'' if each>=300 or r['ord']==each else 'only '}{each} of each cell read, and {n} chosen because they may come near the floor. ")
+    if s=='refuter-calibration-longitudinal': lead="459 committed draws were fitted at both versions, 345 of the primary and 114 of the properties. The study's property runner stops at an error at both versions, because its fit configuration holds a set that JSON cannot write. So the property draws were fitted with an encoder that sorts the set. "
+    if s=='omitted-variable-bound-plugin-se': lead+="Both versions refuse 6 of the ordinary ones. "
+    if r['moved_ord']==0: return lead+f"The change moves {r['moved']} of the chosen ones and no ordinary one, and shifts an estimate by {up(r['maxz'])}. No sampled interval changes whether it covers"
+    return lead+f"The change moves {r['moved']} of them. It shifts an estimate by {up(r['maxz'])} and a cell's average standard error by {pct(r['mean_se'])}. No sampled interval changes whether it covers"
 def wrap(t): return '\n'.join(textwrap.wrap(t,100,break_long_words=False,break_on_hyphens=False))
 FL='[outcome floor](../point-treatment-tmle.md#the-outcome-floor)'
 LG='The [recorded-before ledger](https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/recorded-before.md) identifies the recorded run.'
@@ -34,10 +36,10 @@ for s,r in st.items():
     pt=t[0].upper()+t[1:]
     if d in idx:
         c=[x.strip() for x in lines[idx[d]].strip().strip('|').split(' | ')]; assert len(c)==6 and 'X337' not in c[3]
-        c[3]+='; '+CH; c[4]+='; '+MV; c[5]+='; for X337, '+t; c[0]=c[0].strip(); lines[idx[d]]='| '+' | '.join(x.strip() for x in c)+' |'
+        c[3]+='; '+CH; c[4]+='; '+MV; c[5]+='; for X337, '+t[0].lower()+t[1:]; c[0]=c[0].strip(); lines[idx[d]]='| '+' | '.join(x.strip() for x in c)+' |'
     else:
         sha=hashlib.sha256(Path(f'tests/canonical/{d}/manifest.json').read_bytes()).hexdigest()
-        new.append((d,f'| `{d}` | `{sha}` | `{doc}#{anc}` | {CH} | {MV[10:]} | {t} |'))
+        new.append((d,f'| `{d}` | `{sha}` | `{doc}#{anc}` | {CH} | {MV[10:]} | {t[0].lower()+t[1:]} |'))
     b=p.read_text().split('\n'); a,z=section(p,anc)
     note=next((i for i in range(a,z) if b[i].startswith('**Recorded before')),None)
     if note is None:

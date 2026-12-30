@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: change finished, waiting for independent review.
+- State: reviewed and repaired; cleverly-tmle PR 1376 waits for CI.
 - Branches: `claude/project-thread-6rtcm8` in both repos.
 - Open PRs: the plans PR that opens the row.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: independent review of the cleverly-tmle branch, its PR, then close the row.
+- Next step: merge PR 1376 when CI is green, then close the row.
 - Agreed: this row adds X337 to the ledger row of `few-cluster-longitudinal-designs`. X353 changes only its own part of that row and measures the 177 static floors in full.
 
 ## Findings
@@ -82,12 +82,29 @@ JSON encoder that sorts a set. [X405](../X405/scope.md) owns it, and the runners
 versions. `hte3_ep`: two draws of each of its 16 cells, and 21 of `C6`, whose predictions come within 1e-6 of an end, give the same curve at all 20,000 points. The three refuter studies: no draw of `refuter-sampled` (475) or
 `refuter-calibration-band` (63) comes nearer than .01 to an end.
 
-**Not settled.** The slowest studies (`ep-crr`,
+**A withheld interval with no prediction near an end.** The review named this gap: the change also asks whether the targeting score has a finite solution. 661 draws that the near rule had
+left out, those with a missing number and a sample of those with no reading, were fitted before the merge too. None moved.
+
+**Not settled.** Only 40 near draws a study were paired for `learned-rule-arms` in the wide reading, beside its 900 ordinary ones. The slowest studies (`ep-crr`,
 `ep-outcome-types`, `learned-rule-ep`, `learned-rule-ep-declared`) have at most 25 ordinary draws a cell, some three, so a change that touches a few percent of their draws could be missed. In every
 study read, a change in fewer than about 1 in 50 draws of a cell can be missed too. 53 `structural-nested-mean` draws of cross-fits with 2 folds are refused at both versions.
 
 **A lesson.** Extreme draws did not show the `strata`, `levels` and `fold_targeting` cells; ordinary draws did. A screen must show that it fitted the cells a gate or floor rests on, on
 ordinary draws too.
+
+## Answers to the independent review
+
+The [review](independent-review.md) read `049eac1e`: 0 blockers, 5 major, 2 minor. All seven hold and are repaired in PR 1376.
+
+| finding | answer |
+| --- | --- |
+| 1, learned-rule fold covariance | The page calls the coverage of the shown intervals a projection, says that the runner cannot complete, and that a rerun must declare how it reads a withheld interval. The flags are in [learned-rule-withheld.csv](evidence/learned-rule-withheld.csv) |
+| 3, interior predictions | Stated as an observation in the ledger, with the reason it is no proof; 661 more pairs |
+| 4, unsettled evidence | A paragraph in the ledger; the workaround on the refuter page, whose count was also too high (459, not 612); the 25 draws on the `mtp-policy-variance` page |
+| 5, test | Compares the full set, without a generator and with one that raises |
+| 6, selector | Bias equivalence, 1.0 percent |
+| 6, working models | Five counts named |
+| 7, writing | Shorter sentences; coverage is of the sampled intervals |
 
 ## Log
 
@@ -99,3 +116,4 @@ One dated entry per step, newest last.
 - 2026-12-30: the working-model study read; 97 of 127 other studies fitted at the merge.
 - 2026-12-30: up to 300 ordinary draws of each near cell, and a wider reading of every study, running in the cloud session (scratch only).
 - 2026-12-30: all readings done; the ledger rows and page notes are on the branch in cleverly-tmle, waiting for independent review.
+- 2026-12-30: independent review answered; cleverly-tmle PR 1376 opened.
