@@ -1,6 +1,6 @@
 You read a repair of the scripts that audit registered simulation studies of `cleverly`, a Python library for targeted maximum likelihood estimation. A first reading found 3 blockers, 4 majors and 1 minor. Another model repaired them. The audit runs on: its first side keeps the first script, its second side takes the repaired one.
 
-- Plans repository at 13e0e659a31da7302678e045b7433b7a7237b9a6: `git diff 01631bea35 13e0e659a3 -- rows/X338/evidence/build/registered_audit.py rows/X338/evidence/build/audit_checkpoint.py` (find 01631bea by its full hash with `git log` if the short one is not known) and the new `rows/X338/evidence/build/audit_status.py`.
+- Plans repository at 13e0e659a31da7302678e045b7433b7a7237b9a6: `git diff 01631beaf306f1cf680f522e67bd0ba617463581 13e0e659a3 -- rows/X338/evidence/build/registered_audit.py rows/X338/evidence/build/audit_checkpoint.py` (find 01631bea by its full hash with `git log` if the short one is not known) and the new `rows/X338/evidence/build/audit_status.py`.
 - The findings: `rows/X338/audit-script-reading.md`; what was done: `rows/X338/audit-script-answers.md`; how it is run: `rows/X338/audit-brief.md`.
 - Library: cleverly-tmle at d897047f9064b7bdec73b36e6ebba5ccb385a5bb, for the study modules the script calls.
 - Work in `/dev/shm/review`; other folders may be read-only. Keep ONE shell session open. Both repositories are public and need no sign-in:
