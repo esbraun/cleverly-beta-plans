@@ -1,0 +1,125 @@
+src\cleverly\__init__.py
+FFFFFFFFFFFFFFFF                                                         [100%]
+================================== FAILURES ===================================
+______________________ test_incremental_blocks[labels0] _______________________
+tests\unit\test_parameter_owners.py:48: in test_incremental_blocks
+    _early(model(labels), data, "ey_med_ipsi[natural]" if "natural" in labels else "ey_med_ipsi[x|natural mediator]")
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+______________________ test_incremental_blocks[labels1] _______________________
+tests\unit\test_parameter_owners.py:48: in test_incremental_blocks
+    _early(model(labels), data, "ey_med_ipsi[natural]" if "natural" in labels else "ey_med_ipsi[x|natural mediator]")
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+______________________ test_incremental_blocks[labels2] _______________________
+tests\unit\test_parameter_owners.py:48: in test_incremental_blocks
+    _early(model(labels), data, "ey_med_ipsi[natural]" if "natural" in labels else "ey_med_ipsi[x|natural mediator]")
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+______________________ test_incremental_blocks[labels3] _______________________
+tests\unit\test_parameter_owners.py:48: in test_incremental_blocks
+    _early(model(labels), data, "ey_med_ipsi[natural]" if "natural" in labels else "ey_med_ipsi[x|natural mediator]")
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+____________________ test_blip_nodes[StructuralNestedMean] ____________________
+tests\unit\test_parameter_owners.py:63: in test_blip_nodes
+    _early(engine,df,"A:b:c:intercept",treatment=("A","A:b"),outcome="Y",baseline=("X",))
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+_______________________ test_blip_nodes[BlipProjection] _______________________
+tests\unit\test_parameter_owners.py:63: in test_blip_nodes
+    _early(engine,df,"A:b:c:intercept",treatment=("A","A:b"),outcome="Y",baseline=("X",))
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+_____________________ test_stratum_aliases[AdaptiveIPTW] ______________________
+tests\unit\test_parameter_owners.py:88: in test_stratum_aliases
+    _early(model("a][S=1"),f,"ey_regime[a][S=1]",**cols)
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+_________________________ test_stratum_aliases[TMLE] __________________________
+tests\unit\test_parameter_owners.py:88: in test_stratum_aliases
+    _early(model("a][S=1"),f,"ey_regime[a][S=1]",**cols)
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+_________________________ test_exact_time_rows[b, c] __________________________
+tests\unit\test_parameter_owners.py:100: in test_exact_time_rows
+    _early(engine,exact._sample(),"cif_regimen[a, b, c" if cause=="b, c" else "rmtl_regimen[a, b vs a, c", time="time",event="event",treatment="Z",baseline=["X3"])
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+_______________________ test_exact_time_rows[b vs a, c] _______________________
+tests\unit\test_parameter_owners.py:100: in test_exact_time_rows
+    _early(engine,exact._sample(),"cif_regimen[a, b, c" if cause=="b, c" else "rmtl_regimen[a, b vs a, c", time="time",event="event",treatment="Z",baseline=["X3"])
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+_______________________________ test_panel_rows _______________________________
+tests\unit\test_parameter_owners.py:110: in test_panel_rows
+    _early(model("a, b"),df,"cif_regimen[a, b, c",**panel.CT_COLUMNS)
+tests\unit\test_parameter_owners.py:25: in _early
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+____________________________ test_clustered_owners ____________________________
+tests\unit\test_parameter_owners.py:130: in test_clustered_owners
+    assert _codes_read(name,fit.data,{},fit.config.reference_arm)==(i,ref)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _codes_read() takes 3 positional arguments but 4 were given
+__________________ test_policy_component_names[False-False] ___________________
+tests\unit\test_point_tuned_caps.py:1173: in test_policy_component_names
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+___________________ test_policy_component_names[False-True] ___________________
+tests\unit\test_point_tuned_caps.py:1173: in test_policy_component_names
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+___________________ test_policy_component_names[True-False] ___________________
+tests\unit\test_point_tuned_caps.py:1173: in test_policy_component_names
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+___________________ test_policy_component_names[True-True] ____________________
+tests\unit\test_point_tuned_caps.py:1173: in test_policy_component_names
+    with pytest.raises(DataError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DataError
+================================ lean checkout ================================
+15313 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ===========================
+FAILED tests/unit/test_parameter_owners.py::test_incremental_blocks[labels0]
+FAILED tests/unit/test_parameter_owners.py::test_incremental_blocks[labels1]
+FAILED tests/unit/test_parameter_owners.py::test_incremental_blocks[labels2]
+FAILED tests/unit/test_parameter_owners.py::test_incremental_blocks[labels3]
+FAILED tests/unit/test_parameter_owners.py::test_blip_nodes[StructuralNestedMean]
+FAILED tests/unit/test_parameter_owners.py::test_blip_nodes[BlipProjection]
+FAILED tests/unit/test_parameter_owners.py::test_stratum_aliases[AdaptiveIPTW]
+FAILED tests/unit/test_parameter_owners.py::test_stratum_aliases[TMLE] - Fail...
+FAILED tests/unit/test_parameter_owners.py::test_exact_time_rows[b, c] - Fail...
+FAILED tests/unit/test_parameter_owners.py::test_exact_time_rows[b vs a, c]
+FAILED tests/unit/test_parameter_owners.py::test_panel_rows - Failed: DID NOT...
+FAILED tests/unit/test_parameter_owners.py::test_clustered_owners - TypeError...
+FAILED tests/unit/test_point_tuned_caps.py::test_policy_component_names[False-False]
+FAILED tests/unit/test_point_tuned_caps.py::test_policy_component_names[False-True]
+FAILED tests/unit/test_point_tuned_caps.py::test_policy_component_names[True-False]
+FAILED tests/unit/test_point_tuned_caps.py::test_policy_component_names[True-True]
+16 failed, 63 deselected in 8.01s
