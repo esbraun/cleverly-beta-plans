@@ -1,6 +1,6 @@
 # X402: the interval of a fold-targeted arm estimate when folds are thin
 
-Rev 1, 2026-12-30
+Rev 1, 2026-12-30. Rejected: limit 3 was missed, see [the review](independent-plan-review.md)
 
 Row: [row.md](row.md), scope: [scope.md](scope.md). Library read and run at `ef521ad4`. Limits, written and pushed before the final draws: [limits.md](limits.md) (plans `fafb9c18`). Results: [final-test.txt](final-test.txt), [hard-inputs.txt](hard-inputs.txt), [trial-att.txt](trial-att.txt).
 
