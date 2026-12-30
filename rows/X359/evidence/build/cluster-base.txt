@@ -1,0 +1,5 @@
+base/src/cleverly/__init__.py
+21 tasks
+equal10 20 2 CPU seconds 4.125
+equal10 30 2 CPU seconds 4.78125
+equal10 39 2 CPU seconds 6.796875

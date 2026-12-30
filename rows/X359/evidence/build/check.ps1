@@ -20,10 +20,10 @@ $lines = @(
     git -C base rev-parse HEAD
     git -C tmle branch --show-current
     git -C tmle rev-parse HEAD codex/x366
-    git -C tmle diff -U0 3e2fe8ff7 HEAD -- $files | Select-String '^(diff --git|@@)' | ForEach-Object { $_.Line }
+    git -C tmle diff -U0 3e2fe8ff7 fcae02df9 -- $files | Select-String '^(diff --git|@@)' | ForEach-Object { $_.Line }
     foreach ($file in $files) {
         $file
-        Select-String -Path "tmle/$file" -Pattern 'def (_solve\(|_solve_rows|_solve_reduction|_reduction\(|_estimates_for|_uses_corrections|_foldwise|_inference_status|_nuisances|_plan_extras|_fit_reduced|_refuse_classifier_regression_slots|_reduction_configuration_refusal|_in_sample_learners|_term_rows|group_clipping|fit_reduced|_replace_families|bounded_gr1|reduced_correction_parts|correction_parts|effect_modification_coefficients|solve_with_reduction|outcome_carry|slabs_of|bounded_status|precedent_status|projection_refusal|_check_drtmle|_validate_drtmle_settings|_reduction_submodel|_fixed_basis_transforms|_score_equations|score_verdict_support)|class (ReducedSet|ReducedFit|ReductionFluctuation)|GUARD_SENTENCES|needs_reduction\(|TargetContext\(|effect_modification_coefficients\(|solved_corrections|g_bounds_for\(|corrections=corrections|fluctuation.reduction is not None|kept_roles =|estimator._foldwise|DRTMLE_CURVE_TOOLS_REFUSAL' | ForEach-Object { "$($_.LineNumber) $($_.Line.Trim())" }
+        Select-String -Path "base/$file" -Pattern 'def (_solve\(|_solve_rows|_solve_reduction|_reduction\(|_estimates_for|_uses_corrections|_foldwise|_inference_status|_nuisances|_plan_extras|_fit_reduced|_refuse_classifier_regression_slots|_reduction_configuration_refusal|_in_sample_learners|_term_rows|group_clipping|fit_reduced|_replace_families|bounded_gr1|reduced_correction_parts|correction_parts|effect_modification_coefficients|solve_with_reduction|outcome_carry|slabs_of|bounded_status|precedent_status|projection_refusal|_check_drtmle|_validate_drtmle_settings|_reduction_submodel|_fixed_basis_transforms|_score_equations|score_verdict_support)|class (ReducedSet|ReducedFit|ReductionFluctuation)|GUARD_SENTENCES|needs_reduction\(|TargetContext\(|effect_modification_coefficients\(|solved_corrections|g_bounds_for\(|corrections=corrections|fluctuation.reduction is not None|kept_roles =|estimator._foldwise|DRTMLE_CURVE_TOOLS_REFUSAL' | ForEach-Object { "$($_.LineNumber) $($_.Line.Trim())" }
     }
 )
 [IO.File]::WriteAllText("$PSScriptRoot/sites.txt", ($lines -join "`n") + "`n")

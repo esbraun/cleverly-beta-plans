@@ -1,7 +1,7 @@
-c230462fe465b1a89f5050e283d5214860186e1c
+9b4238dfe1211a47b09829e2f46e2d6b77cd3051
 fcae02df915bfdb07c1e94d8c87d6d709453331f
 codex/x359
-fcae02df915bfdb07c1e94d8c87d6d709453331f
+aa4adcf4928e3daf0674aa5a57b833546a05390b
 0a4e337e240c900744cf2e361f07414d3922598d
 diff --git a/src/cleverly/_inference_status.py b/src/cleverly/_inference_status.py
 @@ -1189 +1189 @@ NO_CONSTANT_ARM_BANDS: Final[str] = (

@@ -1,0 +1,9 @@
+tmle/src/cleverly/__init__.py
+-0.02 0.0 {'bias_end': np.float64(0.048800555550197286), 'width': np.float64(1.0), 'bias_upper': np.float64(0.048800555550197286), 'width_upper': np.float64(1.0), 'bias_pass': np.True_, 'width_pass': np.True_}
+-0.02 -0.25 {'bias_end': np.float64(0.29880055555019724), 'width': np.float64(1.0), 'bias_upper': np.float64(0.3248689257489181), 'width_upper': np.float64(1.0000000000000002), 'bias_pass': np.False_, 'width_pass': np.True_}
+0.02 0.0 {'bias_end': np.float64(0.048800555550197286), 'width': np.float64(1.0), 'bias_upper': np.float64(0.048800555550197286), 'width_upper': np.float64(1.0), 'bias_pass': np.True_, 'width_pass': np.True_}
+0.02 0.25 {'bias_end': np.float64(0.29880055555019724), 'width': np.float64(1.0), 'bias_upper': np.float64(0.3248689257489181), 'width_upper': np.float64(1.0000000000000002), 'bias_pass': np.False_, 'width_pass': np.True_}
+21 tasks
+equal10 20 2 CPU seconds 0.71875
+equal10 30 2 CPU seconds 0.3125
+equal10 39 2 CPU seconds 0.328125

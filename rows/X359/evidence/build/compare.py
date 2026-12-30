@@ -8,7 +8,8 @@ import cleverly
 here = Path(__file__).resolve().parent
 root = here.parents[4]
 module = Path(cleverly.__file__).resolve().relative_to(root)
-assert module == Path("tmle/src/cleverly/__init__.py")
+base = "base" in sys.argv
+assert module == Path(("base" if base else "tmle")+"/src/cleverly/__init__.py")
 print(module.as_posix(), flush=True)
 sys.path.extend([str(here.parent), str(here.parents[1] / "evidence-check")])
 
@@ -88,34 +89,54 @@ def check(law, seed, mode, n=1000):
     gaps = np.abs(point-b)/se
     error = (curve-D)/se
     assert np.isfinite(error).all() and np.isfinite(gaps).all()
+    tilt = r.fluctuations["effect_modification"].mechanism
     return (mode,law,n,seed,*gaps,np.max(abs(error)),
             np.max(np.sqrt(np.mean(error**2,axis=0)/n)),
-            *(info.get(key,"-") for key in ("clip0","atbound","conv","score","mean")))
+            *(info.get(key,"-") for key in ("clip0","atbound","conv","score","mean")), "-" if tilt is None else tilt.converged)
 
 with _first_order_curves(), warnings.catch_warnings(record=True) as caught:
-    rows = [check(law,seed,mode) for mode in ("ordinary","declared","estimated")
-            for law in ("trial","strata","score","two","strong") for seed in range(5)]
-    if not any(row[9] for row in rows if row[0]=="estimated"):
-        rows.extend(check("two",seed,"estimated",300) for seed in range(5))
+    rows = []
+    for mode in ("ordinary","declared","estimated"):
+        cases = [(law,1000) for law in ("trial","strata","score","two","strong")]
+        if mode=="estimated":
+            cases.append(("two",300))
+        for law,n in cases:
+            count = seed = 0
+            while count < 5:
+                row = check(law,seed,mode,n)
+                rows.append(row)
+                count += int(bool(row[11]))
+                seed += 1
 
-with (here/"comparison.txt").open("w",encoding="utf-8",newline="\n") as out:
+with (here/("comparison-base.txt" if base else "comparison.txt")).open("w",encoding="utf-8",newline="\n") as out:
     def report(*items):
         print(*items,file=out)
         print(*items)
     report(module.as_posix(),sys.version.split()[0],"numpy",np.__version__)
-    report("mode law n seed point0_SE point1_SE point2_SE max_row_SE rms_over_sqrt_n_SE raw_outside tilted_at_bound converged score mean_over_sd")
+    report("mode law n seed point0_SE point1_SE point2_SE max_row_SE rms_over_sqrt_n_SE raw_outside tilted_at_bound converged score mean_over_sd library_tilt")
     for row in rows:
         print(*row,file=out)
     report("warnings",len(caught),sorted({type(w.message).__name__ for w in caught}))
-    for mode in ("ordinary","declared","estimated"):
-        group = [r for r in rows if r[0]==mode]
+    rejected = [r for r in rows if not r[11]]
+    for r in rejected:
+        report("excluded",*r)
+    for mode,n in [("ordinary",1000),("declared",1000),("estimated",1000),("estimated",300)]:
+        group = [r for r in rows if r[0]==mode and r[2]==n and r[11]]
         report(mode,len(group),"point failures",sum(max(r[4:7])>1e-8 for r in group),
-               "curve failures",sum(r[7]>1e-8 for r in group),
+               "curve failures",sum(r[8]>1e-8 for r in group),
                "max point, row, normalized RMS",max(max(r[4:7]) for r in group),
                max(r[7] for r in group),max(r[8] for r in group))
+    group = [r for r in rows if r[0]=="estimated" and r[11]]
     report("estimated reference raw outside, tilted at bound, interior, max score",
            sum(r[9]>0 for r in group),sum(r[10]>0 for r in group),
            sum(r[10]==0 for r in group),max(r[12] for r in group))
-    failed = any(max(r[4:8])>1e-8 for r in rows if r[0]!="ordinary")
+    assert any(r[9] for r in group) and any(r[10] for r in group) and any(not r[10] for r in group)
+    main = [r for r in rows if r[0]!="ordinary" and r[2]==1000 and r[11]]
+    if base:
+        failed = not all(max(r[4:7])>1e-8 and r[8]>1e-8 for r in main)
+        report("negative control",len(main))
+    else:
+        failed = any(max(*r[4:7],r[8])>1e-8 for r in rows if r[11])
+        failed |= any(r[-1] != False for r in rejected) or any(not r[-1] for r in group)
     report("STOP" if failed else "PASS")
 sys.exit(int(failed))

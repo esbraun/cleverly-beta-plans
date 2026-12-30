@@ -2,104 +2,115 @@
 
 ## Open questions
 
-**How should section 2a.4 judge a curve when equivalent codings of the reference itself differ by more than 1e-8 SE?** The estimated fit on `strata`, seed [0, 1000], missed the largest-row limit at **3.1866e-8 SE**. The point passed. The reference changed by 3.8221e-8 SE between centered and original basis columns after mapping both back to the same coefficients. Both tilts solved. I retained the supplied comparison and stopped. The build is incomplete.
+**How should the span step handle a fitted column that is zero in the law but nonzero in floating point?** Four existing tests pass on BASE and fail here. This build is **not ready to merge**. Section 2 and `ref9.py` scale each nonzero column to unit RMS before the relative 1e-9 cutoff. On the exact outcome law the four tilt columns peak between 6.96e-16 and 1.84e-15. Scaling retains three directions and moves the mechanism by 0.05. On the exact mechanism law the joint fit retains six directions, four from roundoff in (10). Supplying only the analytically known zeros in a diagnostic restores all four tests. I left the rule and exact assertions intact. A numerical zero rule needs a decision.
 
-**Does the additional 300-row draw count when the reference tilt fails?** On `two`, seed [0, 300], both solvers reported `bounds_pinned`. The reference score was 0.0019083. The supplied script includes this draw in its verdict. Seed [1, 300] independently exercises raw probabilities outside the bounds and passes. I kept both.
+In `tests/unit/test_drtmle_projection.py` the oracle plug-in SE is 0.0408402321 versus 0.0408415670. The largest curve gaps are 0.22115024 on the outcome law, 0.35063752 with Q alone and 0.50701443 on the three-arm law. Both sets of six three-arm scores pass.
 
-Reproduce from the workspace in PowerShell. The first script writes the gate results. The second isolates the tilt in memory and restores the reference function.
+**Should section 2a.2 expand two existing refusals?** Both trees refuse `simulated_confounding` for a projection coefficient and `cluster_variance="jackknife"` for this DR fit. I preserved these refusals. Replicate-weight JK1 works separately. The omitted-variable bound works with `assume_consistent_mechanism=True`.
+
+Run this from the workspace to reproduce both questions.
 
 ```powershell
-$env:PYTHONDONTWRITEBYTECODE = "1"
-$env:PYTHONPATH = "$pwd/tmle/src;$pwd/tmle"
-$env:OPENBLAS_NUM_THREADS = $env:MKL_NUM_THREADS = $env:OMP_NUM_THREADS = "1"
-$b = "plans/rows/X359/evidence/build"
-& ./env/Scripts/python.exe "$b/compare.py"
-& ./env/Scripts/python.exe "$b/stages.py"
+$env:PYTHONDONTWRITEBYTECODE="1"
+$env:OPENBLAS_NUM_THREADS=$env:MKL_NUM_THREADS=$env:OMP_NUM_THREADS="1"
+$b="plans/rows/X359/evidence/build"
+foreach ($t in "base","tmle") {
+  $env:PYTHONPATH="$pwd/$t/src;$pwd/$t"
+  & env/Scripts/python.exe "$b/routes.py" $t
+}
+& env/Scripts/python.exe "$b/exact.py"
 ```
 
-## Reference gate and departures
+## Reference gate
 
-I used rev 5. The local plans HEAD was `b9e69df53128378303a51e003154ed4b3851a0ff`. Only the earlier report and build evidence differed under X359 from the requested revision. I used BASE as the negative control and applied the stop after implementing the two forms and guard routing. No threshold, seed, law, floor or gate was changed.
+The decision of 2026-12-30 came **after the numbers were seen**. The limit stays 1e-8. Each point gap uses the reference SE. Each column's RMS row gap uses its reference SD. The largest single row in SE units remains visible and does not decide. The reference starts at the library's initial arrays. Only converged reference draws count.
 
-The supplied script uses `ref9.new` for estimated probabilities, `addform.Cof` with nearest indices for declared probabilities, and the initial arrays of each fit. It compares first-order curves before leverage, dividing each discrepancy by the reference column's sample SD over √n. Each primary group has five binary draws per law with cubic regressions, seeds [0…4, 1000]. The extra group uses [0…4, 300].
+| Form | Draws | Max point | Max RMS | Max row |
+|---|---:|---:|---:|---:|
+| Ordinary | 25 | 4.39e-11 | 2.71e-12 | 6.58e-10 |
+| Declared | 25 | 4.41e-11 | 2.71e-12 | 6.54e-10 |
+| Estimated | 25 | 7.75e-11 | 8.02e-11 | 3.19e-8 |
+| Estimated two, 300 rows | 5 | 1.22e-12 | 6.83e-12 | 2.02e-9 |
 
-| Group | Point failures | Curve failures | Max point gap in SE | Max row gap in SE |
-| --- | ---: | ---: | ---: | ---: |
-| Ordinary control | 0/25 | 0/25 | 4.39e-11 | 6.58e-10 |
-| Declared | 0/25 | 0/25 | 4.41e-11 | 6.54e-10 |
-| Estimated primary | 0/25 | 1/25 | 7.75e-11 | 3.19e-8 |
-| Estimated extra | 1/5 | 1/5 | 2.44e-7 | 3.82e-5 |
+All counted draws passed. The main laws were trial, strata, score, two and strong, 1,000 rows, seeds 0–4. For two at 300 rows both tilt solvers reported failure on seeds 0, 2, 5 and 6. Seeds 1, 3, 4, 7 and 8 counted. One raw fit exceeded the bounds, ten tilts reached a bound and twenty stayed interior. The largest reference score was 8.27e-13. BASE failed **both measures on all 50 guarded main draws**.
 
-The earlier BASE comparison failed all 25 primary guarded draws of each form for both point and curve. The new fit passes the active-bound case `two` [0, 1000] and the interior case `trial` [0, 1000]. There were 110 FutureWarnings.
-
-On the failing primary draw the first targeted predictions agreed within 3.34e-16. The cubic predictions after undoing centering differed by up to 2.65e-10. Both tilts kept five directions. Their maximum scores on the span were 4.35e-17 and 1.69e-17. The tilted probabilities differed by 1.80e-10. A logit round trip of the initial predictions moved the reference curve by 1.05e-7 SE. Replaying the library tilt reproduced its probabilities exactly on all three diagnostic draws. Holding that tilt fixed reduced the primary and extra curve gaps to 1.12e-9 and 3.59e-12 SE. This diagnostic isolates sensitivity to the tilt and cannot substitute for the failed independent comparison. I found no build defect explaining the miss.
+On strata seed 0 the 48-digit bounded solve reached score 9.53e-36. Largest probability gaps were 5.22e-10 for the library and 3.43e-10 for the double reference. Largest curve gaps were 9.40e-8 and 6.22e-8 SE respectively. The library was farther away. Projecting each fitted design onto the analytic rational span of the cubics before solving reduced the probability gaps to 8.16e-15 and 9.44e-16. This isolates roundoff in the fitted column spaces. The production solve still uses the specified fitted columns.
 
 ## Section 3 on BASE
 
-Plan rev 5 at `c230462fe465b1a89f5050e283d5214860186e1c` cites library `3e2fe8ff7`. Both library worktrees were at `fcae02df915bfdb07c1e94d8c87d6d709453331f`. The working branch was `codex/x359`. Paths below are under `src/cleverly`. Locations without an arrow retain their earlier meaning and location unless noted.
+Plan rev 5 at `c230462f` cites `3e2fe8ff7`. I checked the mapping against BASE `fcae02df915bfdb07c1e94d8c87d6d709453331f`. The build continues `aa4adcf4` on `codex/x359`. Plans are at `9b4238df`. Locations below are under `src/cleverly`. The underlying roles stayed the same except as noted.
 
-| Item | BASE location and meaning |
-| --- | --- |
-| 3.1 | In `estimators/tmle.py`, `_retarget_detailed` resolves group bounds at 10062 → 10143 and dispatches at 10081 → 10162. `_solve` 11031 → 11118, `_solve_rows` 11349 → 11436. Same dispatch and ordinary solve. `_solve_reduction` is at 11294. `estimators/drtmle.py` has the refit closure in `_reduction` at 1441. `estimators/targeting.py` has `_Companion.slabs_of` at 1738 and `outcome_carry` at 1803. |
-| 3.2 | `estimators/reduced.py` has `fit_reduced` at 471, column dispatch at 1005, foldwise, pooled and slab predictions at 1167, 1252 and 1320. No nearest-index rule. |
-| 3.3 | `inference/influence.py` has `effect_modification_coefficients` at 7253 → 7272. Corrections still enter only the curve. In `estimators/tmle.py`, `_estimates_for` at 11743 constructs `TargetContext` at 11849 and passes corrections at 11781 → 11867. The call in `targets/base.py` moves 665 → 667. X345 added `outcome_arms` and changed downstream cell checks. |
-| 3.4 | `estimators/targeting.py` has `needs_reduction` at 1560, `_reduction_submodel` at 1977 with the raw-basis override, `solve_with_reduction` at 1994 and the initial floor at 2286. The projection still alternates. `fluctuation/mechanism.py` has `solve_bounded_mechanism` at 644. |
-| 3.5 | `fluctuation/_span.py` and `solve_projection_once` are proposed additions. `fluctuation/reduced.py` has `reduced_mechanism_covariate` at 206. No change to the original score columns or rank checks. |
-| 3.6 | `estimators/targeting.py` has `ReductionFluctuation` at 1421. Mechanism, trace and exit still describe the alternation. The three proposed fields are absent. |
-| 3.7 | `estimators/reduced.py` has `_replace_families` at 158, `ReducedSet` at 187, `__post_init__` at 237, `bounded_gr1` at 286 and full and slab construction at 875, 901 and 923. It still requires all three arrays. |
-| 3.8 | `estimators/tmle.py` has `correction_parts` at 12575, near the plan's 12486 anchor. `inference/influence.py` has `reduced_correction_parts` at 6444 → 6463. Same reported mechanism for divisor and residual. |
-| 3.9 | `validation/drtmle.py` has `correction_check` at 638 and `_term_rows` at 887. `validation/score.py` reads reductions at 775, 852, 914 and 1126 and builds correction rows around 1149. `validation/_score_summary.py` at 581 and 605, `_summary/vocabulary.py` at 1511 and `estimators/_method_summary.py` at 720–825 still describe solved or unsolved terms. X345 changed the subsequent support verdict. |
-| 3.10 families | In `estimators/drtmle.py`, `_plan_extras` 1247, `_fit_reduced` 1601 with resolution at 1627 and `kept_roles` at 1641, `_fit_reduced_at` 1660 and `_refuse_classifier_regression_slots` 1882 retain the old families. `_support.py` has `_in_sample_learners` at 2286 and `_fixed_basis_transforms` at 2131. |
-| 3.10 guard | `estimators/drtmle.py` still uses the declared guard in `_uses_corrections` 839, `_inference_status` 842, `_foldwise` 905, refusals 914 and 931, `_reduction_configuration_refusal` 938, `_nuisances` 1093 and `_reduction` 1441. The corresponding hooks are in `estimators/tmle.py` 2552 and `estimators/iptw.py` 1082. The flag at 5593 feeds `assessment.py` 1523 and 1824, `sensitivity/positivity.py` 1478 and `sensitivity/_tilt_targeting.py` 423. |
-| 3.10 labels and records | `_support.py` 2888–2892 reads the declared guard and fold mode. `_support_families/_build.py` 75–77 retains the arm-mean default and `_projection.py` 405 and 415 hold the two existing rows. `ReducedFit` and `describe` are at 254 and 308, guard text and note at `estimators/_method_summary.py` 720–729, `GUARD_SENTENCES` at 4367, `validation/_fit_record.py` 493, `validation/_learner_assessment.py` 477–479 and `effect_modification.py` 280. `group_clipping` at 1233 checks the record at 1262. `inference/replicate.py` 560 and `validation/score.py` 1126 still branch on record presence. |
-| 3.11 | `estimators/drtmle.py` has `projection_refusal` at 457, class documentation at 532, settings validation at 1010 and `_check_drtmle` at 1743. Existing refusal order remains ratio, bivariate, missing outcomes, strata, then one-step or evaluation. The proposed option refusals are absent. |
+| Item | BASE locations and meaning |
+|---|---|
+| 1 | `estimators/tmle.py` bounds 10062 → 10143, dispatch 10081 → 10162, solve 11031 → 11118, row solve 11349 → 11436, reduction 11294. Refit in `drtmle.py` 1441, slabs and carry in `targeting.py` 1738 and 1803. |
+| 2 | `estimators/reduced.py` 471, 1005, 1167, 1252, 1320. Fold, pooled and slab predictions had no nearest-index rule. |
+| 3 | `inference/influence.py` 7253 → 7272, `tmle.py` 11743, 11849 and 11781 → 11867, `targets/base.py` 665 → 667. Curve correction only. X345 added outcome arms. |
+| 4–5 | `targeting.py` 1560, 1977, 1994, 2286 still alternated with the raw basis. `fluctuation/mechanism.py` 644 and `fluctuation/reduced.py` 206 supply the bounded solver and covariate. Span and one-pass solver are new. |
+| 6–7 | `targeting.py` 1421 held the old trace. `reduced.py` 158, 187, 237, 286, 875, 901, 923 required all arrays. |
+| 8 | `tmle.py` 12486 → 12575, `inference/influence.py` 6444 → 6463. Divisor and residual used the same reported mechanism. |
+| 9 | `validation/drtmle.py` 638, 887, `score.py` 775, 852, 914, 1126, 1149, `_score_summary.py` 581, 605, `_summary/vocabulary.py` 1511, 4367 and `estimators/_method_summary.py` 720–825 read solved or unsolved terms. |
+| 10 | `drtmle.py` 254, 308, 839–938, 1093, 1247, 1441, 1601–1660, 1882 read declared guard or all families. Hooks in `tmle.py` 2552, 5593 and `iptw.py` 1082 feed assessment 1523/1824, positivity 1478 and tilt targeting 423. |
+| 10 readers | `_support.py` 2131, 2286, 2888–92, `_support_families/_build.py` 75–77 and `_projection.py` 405/415. Fit and learner records 493 and 477–79, effect modification 280. Positivity 1233/1262, replicate 560 and score 1126 tested record presence. |
+| 11 | `drtmle.py` 457, 532, 1010, 1743. Existing order was ratio, bivariate, missingness, strata, then one-step or evaluation. Both new option refusals were absent. |
 
-**X345 and status order.** The precedence table did not change. Withheld statuses win over shown ones. Among the relevant statuses, reduced regression precedes estimated weights, then constant arm, then separation. `bounded_status` preserves an existing withholding and checks a constant cell before range. X345 extended the check to continuous outcomes, uses positive-weight scored rows and a tolerance of eight machine epsilons times the outcome scale, and tracks which arms a coefficient reads. The checks at `tmle.py` 11921–12029 include the saturated modifier scan at 12956. `_score_equations` at 1508 filters constant-cell scores before `score_verdict_support`. `_support.score_reason` now reports the largest absolute ratio and its name.
+X345 extended constant-cell checks to continuous outcomes and positive-weight scored rows, including the saturated scan at 12956 and checks at 11921–12029. Score filtering at 1508 precedes support. Status precedence stayed reduced regression, estimated weights, constant arm, separation. Existing withholding survives bounded-status checks. X366 at `0a4e337e2` is separate. Its repeat and retarget fold checks precede group bounds. Its fold reporting, submodel, fold averaging and weightless bootstrap changes overlap the surrounding code. DR fold targeting and CV evaluation already refuse at 1074. Foldwise reductions remain separate.
 
-**X366.** Commit `0a4e337e2` is separate from BASE. It adds fold checks in `_repeat_draws` and `_retarget_detailed` before group bounds, changes the fold report, `_submodel` and `_average_over_folds`, and tracks weightless bootstrap failures in `_run_draws`, `BootstrapResult` and `derived_bootstrap`. DRTMLE already refuses fold targeting and CV evaluation at `drtmle.py` 1074. Its foldwise reduced learners are a separate route. No X366 status change applies on BASE.
+## Implementation and departures
 
-## Files changed
+Guarded difference projections change. Declared probabilities use ordinary targeting, nearest-index outcome reductions and subtraction from both point and curve. A wrong declaration is not repaired. Estimated probabilities use one bounded tilt, the initial bounded divisor and a joint outcome solve. Their guarded interval remains withheld. The declared default and Q share the existing binary label, g alone follows the empty guard. In-sample splines lose support as directed. The continuous row stays experimental pending evidence.
 
-Under `tmle/src/cleverly` the shared edits are in `estimators/tmle.py` (`_uses_corrections`, `_fit_single`, `_retarget_detailed`, `_solve`, `_solve_reduction`, `_solve_rows`, `_estimates_for`, `correction_parts`), `inference/influence.py` (`reduced_correction_parts`, `effect_modification_coefficients`) and `_support.py` (`_in_sample_learners`, `point_key`). No edit to `inference/bootstrap.py`, `inference/results.py` or the projection study page.
+I followed the requested local study order and limits where they differ from section 8. No full pilot, probe, declaration or study ran. The study page flags historical results. Side-by-side new numbers, the continuous support row and the recorded-before endorsement await passing runs. The new limit assertion remains red until its two 200,000-row fits exist. I retained the historical bounds separately. The Riesz solve needed the shared carry argument to keep existing fits working. The two refusal conflicts and four numerical regressions remain as described above.
 
-- Solver and fit changes cover `estimators/drtmle.py`, `estimators/iptw.py`, `estimators/reduced.py`, `estimators/targeting.py`, new `fluctuation/_span.py` and `targets/base.py`.
-- Routing and labels cover `_support_families/_projection.py`, `effect_modification.py`, `inference/replicate.py` and `sensitivity/positivity.py`. The continuous support row remains unlicensed. Declared probabilities leave out equation (10). A wrong declaration is not repaired.
-- Reporting changes cover `_summary/vocabulary.py`, `estimators/_method_summary.py`, `validation/_fit_record.py`, `validation/_learner_assessment.py`, `validation/_score_summary.py`, `validation/drtmle.py` and `validation/score.py`.
-- Under `plans/rows/X359` I updated `build-report.md`, saved the prior comparison as `evidence/build/comparison-base.txt`, refreshed `evidence/build/comparison.txt` and added `evidence/build/stages.py` and `stages.txt`. The earlier mapping and comparison scripts remain in place. No commit or push.
+## Section 4 and mutations
 
-## Section 4 and bit-for-bit checks
+All 66 new tests passed. Each named mutation was installed in memory, failed its test and was restored.
 
-Only the reference comparison ran. The stop came before test edits. No mutation was applied and no shared test changed.
+| Check | Result |
+|---|---|
+| Declared continuous reference | Joint omission, wrong arm sign and wrong outcome units each failed the point check. |
+| Wrong nonzero reduction | Exact truth and cellwise derivative passed. Point-only and curve-only omission each failed. |
+| Ordinary targeting | All 12 stopping, step and iterate combinations matched. Mean equals the (8) residual, below 1e-10 SE at default. |
+| Nearest site and recoding | Distances 0.29 and 0.14, moves below one SE. Direct and range-clipped reads failed respectively. Target clipping failed cubic recoding. Linear and cubic passed below 1e-8 SE. Weightless sites were excluded. |
+| Estimated reference | Pivoted QR checked linear, cubic, constant and three-value indices. Original scores and correction checks passed. Removing the span failed rank. Restoring alternation failed the 1e-12 logit perturbation. Both forms passed all guards. |
+| Guards and learners | Exact guard pairs, summaries, folds, estimated weights, slot refusals, tree, spline and cubic labels passed. Two-fold defaults refused where required. Count was 12 outcome reductions. |
+| Index and records | The denominator example gave 0.25. The signed identity gave 0.02. Equation (10) was absent when declared and initially nonzero when estimated. |
+| Routes | Hand-computed leave-two-out predictions with a floor hit, cuts on retarget, repeats, JK1, refutation and sensitivity checks passed subject to the refusals above. Across 32 combinations, bootstrap, save/load, retarget and truncation checks passed. Strata and missing outcomes refused before replay for all eight guard/mechanism pairs. |
+| Unaffected fits | `bits.py` matched all 121 records byte for byte, including hexadecimal points, plugin SEs, supplied SEs and intervals, and statuses. Covered arm means at both orders and every guard, strata, missingness, empty-guard projections and ordinary TMLE. |
 
-| Check | Mutation or comparison | Result |
-| --- | --- | --- |
-| Reference | Omit C from both outputs, reverse one arm, change outcome scale | Unmutated results above. Mutations unrun |
-| Wrong nonzero reduction on an exact law | Omit C separately from point and curve | Unrun |
-| Ordinary targeting and residual | Stopping, step bound and iterate choices | Unrun |
-| Nearest index and recoding | Predict directly, clip index to range, clip values to targets | Unrun |
-| Collinear columns | Remove span step | Unrun |
-| Logit stability | Restore alternation | Unrun |
-| Equation (10) | Compare guards, folds, weights, summaries and estimated scores | Unrun |
-| Index | 0.25 against 0.20 and 0.30 | Unrun |
-| Learners and labels | Slot refusals, counts, tree, spline and cubic | Unrun |
-| Correction checks | Signed 0.02 identity and collinear scores | Unrun |
-| Routes | Leave-two-out floor, bounds, refits, replays, saved results and sensitivity | Unrun |
-| Unaffected fits | BASE estimates, standard errors and intervals bit for bit | Unrun |
+Shared tests in `test_drtmle_projection.py` now check unchanged declared probabilities, the correction vector and finite witness, diagnostic and identity rows and six scores per extra equation. The basis and fold-rank tests drop raw-column exceptions. In unchanged `test_projection_deciding_outputs.py` the correction SD fractions were 0.01586, 0.01069 and 0.00154 against 0.35. The design tests distinguish sizing history from current fits and check the new group, streams, control and sizing.
 
-The ordinary control is a tolerance check only. No bit-for-bit claim follows. The code remains provisional, including guard records, status and support behavior on untested paths. Section 7 documentation and docstrings, study checks, joint control mutation, smokes, planted shift, runner brief, test selection, memory and reviewed-function checks, static tier, lint, mypy and paired pytest runs were not reached. No pilot, full probe or declared run took place. No absent study file affected the gate.
+## Studies
+
+The joint omission made the guarded point ordinary and its SE equal the control. A unit-ratio control failed the registered gate. The sizing example reproduced 5,600 draws and 0.987 joint probability. This is a planning check. The 10,000 distinct pilot seeds were enumerated without fitting them. Two draws per group and finite probe mode were smoke only. The few-cluster script lists 21 tasks. Two equal10 draws at each count ran on both trees. The synthetic paired reader passed both coefficients. A planted shift of either sign moved the bias reading from 0.04880 to 0.29880 with upper end 0.32487, failing 0.25.
+
+`scratch/runner-brief.md` gives exact commands, streams, four-core shards and the pre-draw rule. Projection seeds are 20261531/20261532 and cluster seeds 20261130/20261131. Stop if a whole pilot 99% ratio interval is outside [0.95, 1.05]. Use the three positive arms alone, max(5,600, X32a size), stop above 17,600 or without a solution, require joint probability at least 0.90. Preserve existing sizes and gates. Extend flagged paired cells to 2,000 and stop on persistent failure. Timed estimates in CPU hours are 0.304 pilot, 1.176–1.541 declaration, 0.0775 finite probes, 0.024 extrapolated large limits and 4.26 paired screen. The 14 GB and eight-hour limits were not verified at scale.
+
+## Files changed relative to BASE
+
+- Shared `src/cleverly/estimators/tmle.py` functions are `_uses_corrections`, `_fit_single`, `_retarget_detailed`, `_solve`, `_solve_reduction`, `_solve_rows`, `_estimates_for`, `correction_parts`. In `inference/influence.py` they are `reduced_correction_parts` and `effect_modification_coefficients`. In `_support.py` they are `_in_sample_learners` and `point_key`. No bootstrap or results module edit. The shared projection study page changed only in prose.
+- Other `src/cleverly` files are `_summary/vocabulary.py`, `_support_families/_projection.py`, `effect_modification.py`, `estimators/{_method_summary,drtmle,iptw,reduced,targeting}.py`, `fluctuation/{_span,reduced}.py`, `inference/replicate.py`, `riesz/engine.py`, `sensitivity/positivity.py`, `targets/base.py`, `validation/{_fit_record,_learner_assessment,_score_summary,drtmle,score}.py`.
+- Tests cover `tests/unit/test_{drtmle_projection,drtmle_projection_once,projection_basis,projection_fold_rank,projection_methods_design}.py`, `tests/diagnostics/x359_projection/{__init__,run}.py`, `tests/canonical/projection_methods/first_run.py` and `tests/studies/projection_methods` with suffixes `.py`, `_limit.py`, `_limit.csv`, `_pilot.py`, `_properties.py`, `_probes.parquet`, `_smoke.csv`.
+- Under `docs/technical-reference` the Markdown pages are conditional-effects, evidence, index, inference, nuisance-learners, point-treatment-tmle, replicate-weights, scope-and-refusals, dr-tmle/{diagnostics,index,supported-estimands,targeting,theorem} and method-evidence/{few-cluster-point-estimands,projection-methods,validation-grid}. Under `docs/user-guide` they are assessment, conditional-effects, methods-learners, refutation, sensitivity and settings.
+- `plans/rows/X359/build-report.md`, scripts, outputs and lists under `plans/rows/X359/evidence/build/`, and `scratch/runner-brief.md`. BASE stayed clean. No commit or push.
 
 ## Commands and last lines
 
-| Command | Last line or outcome |
-| --- | --- |
-| `git -C tmle rev-parse HEAD` and `git -C base rev-parse HEAD` | `fcae02df915bfdb07c1e94d8c87d6d709453331f` |
-| `git -C plans diff --name-only c230462f HEAD -- rows/X359` | `rows/X359/evidence/build/x366.txt` |
-| `git -C tmle rev-parse codex/x366` | `0a4e337e240c900744cf2e361f07414d3922598d` |
-| Source-only `git diff -U0 3e2fe8ff7 HEAD -- src/cleverly` and site searches | Mapping above, earlier `sites.txt` ends in `src/cleverly/fluctuation/reduced.py` |
-| From tmle, `python -m ruff format (git diff --name-only -- src) src/cleverly/fluctuation/_span.py` | `11 files reformatted, 9 files left unchanged` |
-| `compare.py` with the supplied interpreter, twice | Both ended in `STOP`, exit 1 |
-| `stages.py` with the supplied interpreter | `roundtrip Q build vs reference 3.921543000187159e-12 7.041972645589817e-10` |
-| `git -C tmle diff --check -- src` | No output |
-| `git -C tmle status --short -- src` | `?? src/cleverly/fluctuation/_span.py`. Git warned it could not read the global ignore file |
+Used the supplied interpreter, each tree's src and root first, import checks, bytecode off, single numerical threads and fresh temp directories. The final source search found 897 candidates, 167 near the routes and 52 selected. Per the size limit I ran BASE on failures only. Counts below overlap. Lists and failing IDs are in `evidence/build/`, including `results.txt`.
 
-Both numerical scripts verified `tmle/src/cleverly/__init__.py`. The comparison recorded Python 3.13.7 and NumPy 2.5.5.
+| Command or selection | Last result |
+|---|---|
+| `check.ps1`, `compare.py base`, `precision.py` | PASS, negative control 50 PASS, projected reference gap 9.44e-16 |
+| `mutate.py`, `bits.py base`, `bits.py tmle` | Alternation assertion failed as intended, 121 estimates, bitwise equal |
+| `CLEVERLY_TEST_TIER=static pytest -q -n 2 --dist loadgroup tests/unit` | 15 failed, 12,111 passed, 1 skipped. BASE repeated all 15 failures. |
+| `pytest -q` projection, deciding outputs, basis and fold rank | Initially 9 failed, 320 passed. Four exact failures remain. |
+| `pytest -q -n 2 --dist loadgroup` on `batch.txt` | 10 failed, 3,155 passed. BASE failure selection 3 failed, 11 passed. Repair selection 19 passed. |
+| Design checks, joint mutation, `smoke.py`, `probe_smoke.py`, `cluster.py`, `reader.py` | Initially 6 failed, 52 passed. Joint test passed. Smoke readings above. Final pilot subset 11 passed, 1 pending declaration skipped. |
+| Focused projection, design and reduction rerun | 5 failed, 243 passed. Final new file plus multi-arm test 1 failed, 66 passed. |
+| `ruff check .`, `ruff format --check .`, `mypy` | All checks passed, 4,046 already formatted, no issues in 413 source files. |
+| `python -m tests.docs_impact --worktree --body-file ../scratch/body.md`, `docs.py` | PASS. Prose scanned 22 pages with advisories. Offline Sphinx stopped at missing `myst_nb`. |
+
+**Environment failures and unverified work.** BASE reproduced 13 Bash startup failures in `test_ci_scope_sites.py`. Missing `tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz` blocked two red-cell ledger checks. Missing `tests/canonical/ctmle_sequences/r_folds.csv.gz` blocked the registered-label check and two support-row cases on both trees. The full suite, `test_method_evidence.py`, full studies and rendered documentation remain unchecked. The smoke data cannot establish coverage or authorize a label.
+
+Docs-waiver: docs/technical-reference/adaptive-iptw.md: The internal correction hook accepts data. Adaptive IPTW keeps its existing equation and interface.
+Docs-waiver: docs/technical-reference/riesz-tmle.md: The internal solve accepts the shared carry argument. The Riesz method and public settings are unchanged.
+Docs-waiver: docs/user-guide/capabilities.md: The existing conditional contrast and DR-TMLE entries link to the updated pages. No new estimand or interface is available.
