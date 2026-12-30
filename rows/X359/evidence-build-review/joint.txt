@@ -1,0 +1,25 @@
+dr_glm (intercept) 5000 ratio 1.1616 +- 0.0111 k 0.677 bias [-0.027  0.014] cov 0.9794
+dr_glm W1 5000 ratio 1.0005 +- 0.0101 k 0.713 bias [0.009 0.014] cov 0.9492
+growth (intercept) 2400 1000 [-0.834  0.024] [-1.53   0.047] 0.696
+growth W1 2400 1000 [-0.545  0.022] [-0.862  0.037] 0.317
+dr_both (intercept) -0.019 0.026 0.9999999713041471
+dr_both W1 -0.014 0.026 0.9999999882567325
+                                        cell        group                   arm  replicates  se_ratio  se_ratio_se  coverage  covered  standardized_bias
+0  dr_known_4k_intercept__dr_known_intercept  dr_known_4k  __dr_known_intercept       10000  0.982498     0.006853    0.9429     9429           0.003843
+1             dr_known_4k_W1__dr_known_slope  dr_known_4k      __dr_known_slope       10000  0.991915     0.006673    0.9463     9463           0.022601
+dr_glm (intercept)  1.0000
+dr_glm W1           1.0000
+growth (intercept)  1.0000
+growth W1           0.9977
+dr_both bias        1.0000
+dr_known arms       0.9930
+primary coverage    1.0000
+bias rows           1.0000
+three arms          0.9648
+product 0.9558305946392621 one minus misses 0.9554869472186943
+diag 2000 (intercept) 8000 1.0035 +- 0.0077 cov 0.9502
+diag 2000 V 8000 0.9735 +- 0.0084 cov 0.9418
+diag 2000 W 8000 0.968 +- 0.0082 cov 0.9352
+diag 16000 (intercept) 6000 1.0001 +- 0.009 cov 0.9512
+diag 16000 V 6000 0.9893 +- 0.0094 cov 0.9455
+diag 16000 W 6000 0.989 +- 0.0097 cov 0.947
