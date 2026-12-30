@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Stop the leverage correction from inflating a working-model standard error where one cluster nearly decides a coefficient](scope.md)
-status: free; statistical, two rules failed their declared tests
-owner: none
-next: a new plan by a fresh planner ([start here](progress.md)); S-l3 of X54 still waits for a fix
+status: third plan being written, after two rules failed their declared tests
+owner: local builds (plan)
+next: a new rule with its declared test on fresh designs ([start here](progress.md)); S-l3 of X54 waits for the fix
 ---
 
 ## Log
@@ -12,3 +12,4 @@ next: a new plan by a fresh planner ([start here](progress.md)); S-l3 of X54 sti
 - 2026-12-29: claimed for the plan.
 - 2026-12-30: the first rule failed its declared test on fresh designs: up to 4.9% of shown intervals withheld (limit 1%), coverage down by up to .0058 (limit .005).
 - 2026-12-30: the second rule failed its declared test on eight other designs: coverage down by up to .0065 (limit .005), up to 1.32% withheld (limit 1%), errors up to 54 times the median (limit 10). Freed for a fresh planner.
+- 2026-12-30: claimed for the third plan. The four limits stay. A third failure stops the row.
