@@ -1,0 +1,405 @@
+src/cleverly\_model_scope.py:134:def cluster_shares(
+src/cleverly\targeting_curves.py:288:def _shares(
+src/cleverly\targeting_curves.py:302:def block_weights(
+src/cleverly\targeting_curves.py:334:        ``("autoc", 1.0)``, ``("qini", 1.0)`` and ``("group_effect", edge)``.
+src/cleverly\targeting_curves.py:344:            _shares(m, a, total, q, tie_rule)
+src/cleverly\targeting_curves.py:355:        out[("group_effect", edge)] = (member[edge] - member[previous]) / (edge - previous)
+src/cleverly\targeting_curves.py:412:    weights = block_weights(m, grid, edges, tie_rule=tie_rule)
+src/cleverly\targeting_curves.py:425:    weights = block_weights(m, grid)
+src/cleverly\targeting_curves.py:742:            fixed_weights = block_weights(
+src/cleverly\targeting_curves.py:747:            fixed_shares = {q: _shares(full_m, b - full_m, b[-1:], q, tie_rule) for q in cuts}
+src/cleverly\targeting_curves.py:809:                    else block_weights(
+src/cleverly\targeting_curves.py:857:        out[("group_effect", edge)] = (gain[edge] - gain[previous]) / (edge - previous)
+src/cleverly\targeting_curves.py:1490:                share = _shares(m, before, total, q, "average")[layout.block_of_row]
+src/cleverly\targeting_curves.py:1500:            upper = _shares(m, before, total, edge, "average")
+src/cleverly\targeting_curves.py:1580:        share = _shares(m, a, total, q, "average")
+src/cleverly\targeting_curves.py:1928:        weights = block_weights(m, grid, edges)
+src/cleverly\targeting_curves.py:1937:            group_weight = weights[("group_effect", edge)]
+src/cleverly\targeting_curves.py:1938:            mean_score = float(np.sum(group_weight * sums_score) / np.sum(group_weight * m))
+src/cleverly\targeting_curves.py:1943:                estimate=values[("group_effect", edge)],
+src/cleverly\targeting_curves.py:1944:                draws=draws[("group_effect", edge)],
+src/cleverly\validation\longitudinal.py:884:def _assigned_shares(assigned: FloatArray, levels: Sequence[object]) -> str:
+src/cleverly\validation\longitudinal.py:932:def _policy_shares(density: FloatArray, levels: Sequence[object], categorical: bool) -> float | str:
+src/cleverly\validation\longitudinal.py:1025:                assignment = _policy_shares(density, levels, categorical)
+src/cleverly\validation\longitudinal.py:1027:                assignment = _assigned_shares(assigned, levels)
+src/cleverly\interventions\learned.py:1660:                f"{source} {self._shares('by fold')}"
+src/cleverly\interventions\learned.py:1668:            f"{self._shares('by fold over every split')}"
+src/cleverly\interventions\learned.py:1671:    def _shares(self, over: str) -> str:
+src/cleverly\interventions\learned.py:1722:                f"{self._shares(over)}{self._describe_level()}{self._replay_composition()} The "
+src/cleverly\interventions\learned.py:1754:            f"{self._shares(over)}"
+src/cleverly\interventions\learned.py:1875:            f"2015, Section 6). {learned} {self._shares('')}"
+src/cleverly\longitudinal\_structural_leverage.py:330:def largest_shares(leverage: Leverage) -> tuple[float, ...]:
+src/cleverly\validation\refute.py:2889:def _held_shares(uncensored: Any) -> tuple[float, ...]:
+src/cleverly\validation\refute.py:2997:        shares=_held_shares(data.uncensored),
+src/cleverly\validation\refute.py:3160:        shares=_held_shares(_recoded_uncensored(data)),
+src/cleverly\effect_curves.py:635:            share = design.silent_shares(combined)
+src/cleverly\inference\_projection_leverage.py:726:    def unseen_shares(self, coefficients: FloatArray, working: UnitVariances) -> FloatArray:
+src/cleverly\inference\_projection_leverage.py:839:    def unestimable_shares(self, coefficients: FloatArray) -> FloatArray:
+src/cleverly\inference\_projection_leverage.py:856:            out = np.maximum(out, self.form.unseen_shares(a, self.units))
+src/cleverly\inference\_projection_leverage.py:861:    def silent_shares(self, coefficients: FloatArray) -> FloatArray:
+src/cleverly\inference\_projection_leverage.py:889:        gone = self.unestimable_shares(coefficients) > UNESTIMABLE_SHARE
+src/cleverly\inference\_projection_leverage.py:950:        return float(self.design.silent_shares(self.coefficients)[0])
+src/cleverly\inference\_projection_leverage.py:1549:    shares = _centring_shares(cluster, centring, int(cluster.max()) + 1)
+src/cleverly\estimators\_estimand_kinds.py:96:def _regime_shares(label: str, data: Any, regimes: Any) -> tuple[float, float] | None:
+src/cleverly\estimators\_estimand_kinds.py:126:    shares = _regime_shares(label, data, regimes)
+src/cleverly\estimators\_estimand_kinds.py:345:    shares = cluster_shares(design, weights, data.cluster, observation)
+src/cleverly\estimators\_estimand_kinds.py:506:        shares = _regime_shares(first, data, regimes)
+src/cleverly\inference\cluster.py:245:def _centring_shares(cluster: IntArray, centring: FloatArray | None, n_clusters: int) -> FloatArray:
+src/cleverly\inference\cluster.py:270:def _equal_shares(shares: FloatArray) -> bool:
+src/cleverly\inference\cluster.py:306:    shares = _centring_shares(cluster, centring, n_clusters)
+src/cleverly\inference\cluster.py:494:    if _equal_shares(shares):
+src/cleverly\inference\cluster.py:1424:    if all(_equal_shares(shares) for _, shares, _ in columns):
+src/cleverly\inference\cluster.py:1471:        elif _equal_shares(shares):
+src/cleverly\longitudinal\hazard_backward.py:1277:            for sub, j, share in clipped_shares(panel.initial.hazards, inputs, panel_floor)
+src/cleverly\longitudinal\hazard.py:5349:def clipped_shares(
+src/cleverly\longitudinal\hazard.py:5459:                share_clipped=clipped_shares(hazards, inputs, record.outcome_floor),
+src/cleverly\longitudinal\_estimand_kinds.py:253:        shares = cluster_shares(model.design, model.weights, data.cluster, data.weights)
+src/cleverly\longitudinal\structural.py:846:    shares = _centring_shares(codes, centring, int(codes.max()) + 1)
+src/cleverly\longitudinal\structural.py:2538:        shares = largest_shares(_leverage(stage, data.weights, data.cluster))
+src/cleverly\sensitivity\_positivity_summary.py:323:def _shares() -> dict[str, str]:
+src/cleverly\sensitivity\_positivity_summary.py:330:    return vocabulary.OVERLAP_RESULTS[tier].format(**_shares())
+src/cleverly\_model_scope.py:73:    rows = np.asarray(observation_weights, dtype=float) > 0
+src/cleverly\utils\bounds.py:293:        keep = (share * w * c) > 0.0
+src/cleverly\utils\bounds.py:400:        return np.asarray(np.cumsum(values.sum(axis=0))[last], dtype=float)
+src/cleverly\utils\bounds.py:417:            below = np.cumsum((scored & (q[..., j] < cap)).any(axis=0))[last] > 0
+src/cleverly\utils\bounds.py:418:            above = np.cumsum((scored & (q[..., j] > 1.0 - cap)).any(axis=0))[last] > 0
+src/cleverly\interventions\_rule_learners.py:25:   :math:`W` for ``loss="blip"``, with the rule :math:`1\{\hat b_v(w) > 0\}`, or a
+src/cleverly\interventions\_rule_learners.py:33:   the rule :math:`1\{\hat\theta_v(V) > 0\}`.  A sieve size chosen by cross-validation is
+src/cleverly\interventions\_rule_learners.py:580:    width = float(np.diff(nuisance.scaler.unscale_levels(np.array([0.0, 1.0])))[0])
+src/cleverly\_support.py:5042:        abs(float(row.score)) / float(row.threshold) if float(row.threshold) > 0 else float("inf")
+src/cleverly\interventions\tuning.py:314:    cumulative = np.cumsum(np.asarray(weights, dtype=float)[order])
+src/cleverly\sensitivity\_balance_time_bands.py:337:        cuts = np.flatnonzero(np.diff(exposure.strata[read])) + 1
+src/cleverly\sensitivity\_balance_time_bands.py:677:    cumulative = np.cumsum(stratum.law, axis=1)
+src/cleverly\utils\parallel.py:92:                    if value != "max" and int(period) > 0:
+src/cleverly\utils\parallel.py:97:                if value_text and period_text and int(value_text) > 0 and int(period_text) > 0:
+src/cleverly\sensitivity\_summaries.py:464:    excludes = (bounds.lower - null) * (bounds.upper - null) > 0
+src/cleverly\sensitivity\_summaries.py:1406:    sizes = [abs(float(s)) for s in spreads if _finite(s) and float(s) > 0]
+src/cleverly\interventions\policy.py:2952:    total = np.cumsum(np.r_[0.0, padded])
+src/cleverly\interventions\policy.py:2953:    seen = np.cumsum(np.r_[0.0, present])
+src/cleverly\sensitivity\_balance_bands.py:706:    cumulative = np.cumsum(lay.score, axis=1)
+src/cleverly\msm.py:315:    if not np.all(np.isfinite(m)) or np.any(np.diff(m) <= 0.0):
+src/cleverly\msm.py:831:            len(doses) < 2 or not np.all(np.isfinite(doses)) or np.any(np.diff(doses) <= 0.0)
+src/cleverly\sensitivity\balance.py:579:        weighted_data=bool(np.ptp(base) > 0.0),
+src/cleverly\sensitivity\balance.py:873:        if not float(threshold) > 0.0:
+src/cleverly\sensitivity\balance.py:897:    if not float(threshold) > 0.0:
+src/cleverly\sensitivity\balance.py:1033:        weighted_data=bool(np.ptp(base) > 0.0),
+src/cleverly\targets\builtin.py:143:        "positivity *for the regime*: g(a | W) > 0 wherever the regime assigns arm a "
+src/cleverly\targets\builtin.py:341:    "positivity for each known regime: g0(a | W) > 0 wherever the regime assigns arm a "
+src/cleverly\targets\builtin.py:488:        "positivity *for the assigned dose*: g(d(a, w) | w) > 0 wherever g(a | w) > 0, so "
+src/cleverly\targets\builtin.py:505:        "assigned dose*: P(Delta = 1 | A = d(a, w), W = w) > 0, not only at the dose "
+src/cleverly\targets\builtin.py:535:        "positivity for the treated arm wherever the tilt keeps it: g(1 | w) > 0 where the "
+src/cleverly\targets\builtin.py:536:        "risk ratio is below one, and g(0 | w) > 0 where it is above one",
+src/cleverly\sensitivity\_simulated_confounding_survival.py:136:    cumulative = np.cumsum(probabilities, axis=1)
+src/cleverly\sensitivity\_simulated_confounding_survival.py:386:    fired = events.sum(axis=2) > 0.0
+src/cleverly\interventions\learned.py:21::math:`\mathbb 1\{\bar Q_{nv}(1, w) - \bar Q_{nv}(0, w) > 0\}`, and at more than two arms
+src/cleverly\interventions\learned.py:149:        f"1{{Qbar_v(1, W) - Qbar_v(0, W) > 0}}, {_TIE}. Under weights= the regression is the "
+src/cleverly\interventions\learned.py:153:        "the rule 1{b_v(W) > 0} of the declared learner b_v, a regression of "
+src/cleverly\interventions\learned.py:162:        "the rule 1{theta_v(V) > 0} of the EP curve theta_v of the blip given the declared "
+src/cleverly\interventions\learned.py:394:      two arms it is ``1{Qbar_v(1, w) - Qbar_v(0, w) > 0}``.  It needs no learner beyond
+src/cleverly\interventions\joint_density.py:1276:            reach = hit & (np.nan_to_num(overlap) > 0.0)
+src/cleverly\targeting_curves.py:236:    changes = np.flatnonzero(np.diff(ordered) != 0.0) + 1
+src/cleverly\targeting_curves.py:240:    block_sorted = np.cumsum(block_sorted)
+src/cleverly\targeting_curves.py:337:    b = np.cumsum(m, axis=-1)
+src/cleverly\targeting_curves.py:746:            b = np.cumsum(full_m)
+src/cleverly\targeting_curves.py:836:    upper = np.cumsum(m, axis=1)
+src/cleverly\targeting_curves.py:837:    running = np.cumsum(sums, axis=1)
+src/cleverly\targeting_curves.py:1331:    if int(estimator.n_bootstrap) > 0:
+src/cleverly\targeting_curves.py:1485:        cumulative = np.cumsum(m)
+src/cleverly\targeting_curves.py:1501:            if constant((upper - lower)[layout.block_of_row] > 0):
+src/cleverly\targeting_curves.py:1574:    counts = np.diff(np.append(layout.starts, order.size)).astype(float)
+src/cleverly\targeting_curves.py:1575:    b = np.cumsum(m)
+src/cleverly\targeting_curves.py:1623:    counts = np.diff(np.append(layout.starts, layout.order.size))
+src/cleverly\interventions\fitted.py:90:    ...     return Shift(0.5 if frame["Y"].mean() > 0 else 1.0, cap=None)
+src/cleverly\sensitivity\omitted_variable.py:4097:        if side * (point_end - limit) > 0.0:
+src/cleverly\sensitivity\missingness.py:1785:    steps = np.diff(coarse)
+src/cleverly\sensitivity\missingness.py:1787:        slopes = np.diff(values) / steps
+src/cleverly\sensitivity\missingness.py:1788:        seconds = 2.0 * np.abs(np.diff(slopes)) / (steps[:-1] + steps[1:])
+src/cleverly\sensitivity\missingness.py:1826:    widths = np.diff(coarse)
+src/cleverly\sensitivity\missingness.py:1828:        secants = np.abs(np.diff(deviations)) / widths
+src/cleverly\learners\screeners.py:401:    nonzero = np.abs(path) > 0.0
+src/cleverly\sensitivity\balance_time.py:952:    cuts = np.flatnonzero(np.diff(exposure.strata[read])) + 1
+src/cleverly\sensitivity\balance_time.py:1188:        and np.asarray(mechanism.treatment_observed[node - 1]).shape[1] > 0
+src/cleverly\sensitivity\balance_time.py:1772:        weighted_data=bool(np.ptp(np.asarray(data.weights, dtype=float)) > 0.0),
+src/cleverly\learners\pooled_hazard.py:429:        return np.asarray(self.classes_)[(self.decision_function(X) > 0.0).astype(int)]
+src/cleverly\learners\pooled_hazard.py:441:        at_risk = np.bincount(reach, weights=s, minlength=k)[::-1].cumsum()[::-1]
+src/cleverly\learners\pooled_hazard.py:494:        at_risk = np.bincount(reach, weights=s, minlength=k)[::-1].cumsum()[::-1]
+src/cleverly\learners\library.py:504:        if from_catboost and categorical is not None and np.size(categorical) > 0:
+src/cleverly\sensitivity\_simulated_confounding_continuous.py:145:        return np.cumsum(self.jumps)
+src/cleverly\sensitivity\_simulated_confounding_continuous.py:248:    gap = np.diff(np.unique(time))
+src/cleverly\sensitivity\_simulated_confounding_continuous.py:456:        cumulative = np.cumsum(weights, axis=0)
+src/cleverly\sensitivity\_simulated_confounding_continuous.py:461:        cumulative[:, overflow] = np.cumsum(large, axis=0)
+src/cleverly\sensitivity\_simulated_confounding_continuous.py:511:        prefix = np.cumsum(jumps)
+src/cleverly\sensitivity\_simulated_confounding_continuous.py:534:    cumulative = np.cumsum(probs)
+src/cleverly\sensitivity\_mechanism_stack.py:417:    if rows.size and np.all(np.diff(rows) > 0):
+src/cleverly\sensitivity\_positivity_summary.py:281:        if _weighted_rows(load) > 0:
+src/cleverly\validation\_weight_survival.py:338:    share = mass / mass.sum() if mass.sum() > 0 else np.zeros(count)
+src/cleverly\validation\_weight_survival.py:390:        before_bins = np.cumsum(steps.count, axis=1) - steps.count
+src/cleverly\validation\_weight_survival.py:394:        heads = offsets[:-1][steps.count.sum(axis=1) > 0]
+src/cleverly\validation\_weight_survival.py:396:        increment = np.diff(log_omega, prepend=0.0)
+src/cleverly\validation\_weight_survival.py:398:        rows_with = np.flatnonzero(steps.count.sum(axis=1) > 0)
+src/cleverly\validation\_weight_survival.py:400:        level = np.cumsum(increment)
+src/cleverly\inference\cluster.py:1301:        if not float(size.sum()) > 0.0:
+src/cleverly\inference\cluster.py:1660:        else np.asarray(weights, dtype=float).reshape(-1) > 0.0
+src/cleverly\inference\cluster.py:1747:        else np.asarray(weights, dtype=float).reshape(-1) > 0.0
+src/cleverly\inference\cluster.py:1922:    if not float(squares.sum()) > 0.0:
+src/cleverly\inference\cluster.py:1979:    if not multi.any() or not float(expected.sum()) > 0.0:
+src/cleverly\inference\cluster.py:2417:        keep &= np.asarray(weights, dtype=float).reshape(-1) > 0.0
+src/cleverly\inference\cluster.py:2713:        keep = keep & (np.asarray(weights, dtype=float).reshape(-1) > 0.0)
+src/cleverly\learners\density.py:639:    widths = np.diff(edges)
+src/cleverly\learners\density.py:679:    return np.asarray(np.bincount(index, minlength=e.size - 1) > 0, dtype=bool)
+src/cleverly\learners\density.py:847:        secant = np.diff(knot, axis=1) * work_gap
+src/cleverly\learners\density.py:863:    secant = np.where(link, np.diff(knot, axis=1) / gap, 0.0)
+src/cleverly\learners\density.py:879:    segment = np.cumsum(~has_left, axis=1) - 1
+src/cleverly\learners\density.py:1114:        if np.any(np.diff(e) <= 0.0):
+src/cleverly\learners\density.py:1159:        return np.asarray(np.diff(self.edges), dtype=float)
+src/cleverly\learners\density.py:1546:    before = np.cumsum(nonzero, axis=1) - nonzero
+src/cleverly\learners\density.py:1549:    np.cumsum(counts, out=indptr[1:])
+src/cleverly\learners\density.py:1627:    offsets = np.repeat(np.cumsum(counts) - counts, counts)
+src/cleverly\learners\density.py:1695:    log_survival = np.cumsum(np.log1p(-hazards), axis=1)
+src/cleverly\learners\density.py:1797:    if grid.ndim != 1 or grid.size < 3 or np.any(np.diff(grid) <= 0.0):
+src/cleverly\learners\density.py:2598:        offsets = np.repeat(np.cumsum(counts) - counts, counts)
+src/cleverly\validation\_weight_longitudinal.py:362:    cumulative = np.cumsum(p, axis=1)[:, :-1]
+src/cleverly\inference\_silent_outcomes.py:149:    ends = np.cumsum(np.bincount(codes))
+src/cleverly\inference\_silent_outcomes.py:205:    step = np.diff(known) > _ONE_VALUE * float(np.max(np.abs(known)))
+src/cleverly\inference\_silent_outcomes.py:206:    merged = np.concatenate([[0], np.cumsum(step)])
+src/cleverly\inference\_silent_outcomes.py:515:    held = np.cumsum(sizes**2)
+src/cleverly\longitudinal\_summary.py:946:            and float(estimate.std_error) > 0.0
+src/cleverly\validation\_weight_cl.py:240:    share = mass / mass.sum() if mass.sum() > 0 else np.zeros(count)
+src/cleverly\validation\_weight_cl.py:285:        increment = np.diff(log_omega, prepend=0.0)
+src/cleverly\validation\_weight_cl.py:288:        level = np.cumsum(increment)
+src/cleverly\validation\_weight_cl.py:289:        before_bins = np.cumsum(pairs, axis=1) - pairs
+src/cleverly\dose_response.py:321:        if any(not math.isfinite(d) for d in doses) or np.any(np.diff(doses) <= 0.0):
+src/cleverly\dose_response.py:713:    below = np.cumsum(ordered[::-1])[::-1] - ordered
+src/cleverly\inference\_projection_leverage.py:1208:            residual, lambda rows: (score(rows) > 0.0).astype(float), weights, block=block
+src/cleverly\inference\_projection_leverage.py:1704:            member = np.repeat(np.arange(starts.size), np.diff(np.append(starts, rows.size)))
+src/cleverly\fluctuation\_stacked.py:78:    return np.cumsum(values, axis=1)[:, -1]
+src/cleverly\inference\_joint_reference.py:190:        place = np.cumsum(drawn) - 1
+src/cleverly\validation\_structural_refute.py:301:        count = int(np.count_nonzero(np.asarray(data.outcome, dtype=float) > 0.5))
+src/cleverly\longitudinal\_structural_leverage.py:146:        first = np.concatenate([[0], np.cumsum(counts)[:-1]])
+src/cleverly\longitudinal\_structural_leverage.py:215:    node = np.repeat(np.arange(leverage.n_times), np.diff(leverage.offsets))
+src/cleverly\longitudinal\_structural_leverage.py:277:    node = np.repeat(np.arange(times), np.diff(leverage.offsets))
+src/cleverly\longitudinal\_structural_leverage.py:325:        read = np.diagonal(variance, axis1=1, axis2=2) > 0.0
+src/cleverly\survival\_censoring_steps.py:144:    event = np.asarray(D) > 0
+src/cleverly\survival\_censoring_steps.py:295:        event = np.asarray(D) > 0
+src/cleverly\survival\_censoring_steps.py:388:            self.offsets = np.concatenate([[0], np.cumsum(self.kept_steps)]).astype(np.int64)
+src/cleverly\survival\_censoring_steps.py:432:        has = self.count[lo:hi].reshape(-1) > 0
+src/cleverly\survival\_censoring_steps.py:515:    cumulative = np.cumsum(counts)
+src/cleverly\datasets\two_decisions.py:574:            target = np.where(np.nan_to_num(blip) > 0.0, predicted[1], predicted[0])
+src/cleverly\datasets\two_decisions.py:579:        first_rule = (branch[:, 1] - branch[:, 0] > 0.0).astype(int)
+src/cleverly\datasets\two_decisions.py:581:        rules = np.column_stack([first_rule, (np.nan_to_num(chosen) > 0.0).astype(int)])
+src/cleverly\datasets\two_decisions.py:601:        rule[alone] = (arms[1.0] - arms[0.0] > 0.0).astype(float)
+src/cleverly\fluctuation\one_step.py:563:    if share_pinned(floor, current.observed[mask]) > 0.01:
+src/cleverly\validation\_reassignment_test.py:338:    usable = len(values) >= _MINIMUM_BAND_DRAWS and float(np.std(scaled, ddof=1)) > 0.0
+src/cleverly\sensitivity\_second_order.py:644:            self.unit_of_row[self.order] = np.cumsum(np.r_[0, change.astype(int)])
+src/cleverly\sensitivity\_second_order.py:723:        return np.repeat(values, np.diff(np.r_[starts, size]), axis=0)
+src/cleverly\sensitivity\_second_order.py:826:        if null is not None and np.size(null) > 0:
+src/cleverly\inference\policy.py:111:        if not np.all(np.isfinite(block)) or not np.all(np.diag(block) > 0.0):
+src/cleverly\survival\longitudinal.py:1482:            departed = np.cumsum(~follow)
+src/cleverly\survival\longitudinal.py:1485:                np.diff(np.r_[unit_start, V]),
+src/cleverly\survival\longitudinal.py:1739:        observed_position = np.cumsum(~follow) - 1
+src/cleverly\survival\engine.py:1935:        gap = np.diff(np.unique(T))
+src/cleverly\validation\_point_generated.py:881:        members = tuple(np.split(order, np.cumsum(counts)[:-1]))
+src/cleverly\validation\_point_generated.py:1080:        cumulative = np.cumsum(self.probabilities[:, ::-1], axis=1)
+src/cleverly\inference\influence.py:1878:    scored = np.asarray(observed, dtype=bool) & (np.asarray(weights) > 0)
+src/cleverly\inference\influence.py:1935:        keep &= np.asarray(weights, dtype=float).reshape(-1) > 0.0
+src/cleverly\inference\influence.py:2279:        return bool(np.all(np.isfinite(parts)) and float(np.sum(parts)) > 0.0)
+src/cleverly\inference\multiplier.py:1749:        if float(_band_std_error(estimate)) > 0.0 and not (low < float(estimate.psi) < high):
+src/cleverly\longitudinal\_omission.py:123:    return float(np.dot(mass, np.cumsum(size[::-1])[::-1]))
+src/cleverly\validation\_longitudinal_summary.py:279:    if worst is not None and (worst.share_at_risk_below_bound or 0.0) > 0.05:
+src/cleverly\survival\cox.py:241:    cum = np.concatenate([np.cumsum(values[::-1], axis=0)[::-1], np.zeros((1, *values.shape[1:]))])
+src/cleverly\survival\cox.py:273:        np.cumsum(backward, out=backward)
+src/cleverly\survival\cox.py:425:    high = np.cumsum(step)
+src/cleverly\survival\cox.py:429:    return high, np.cumsum(error)
+src/cleverly\survival\cox.py:888:        cum = np.concatenate([[0.0], np.cumsum(self.baseline_jumps_)])
+src/cleverly\survival\cox.py:1083:            cum = np.concatenate([[0.0], np.cumsum(jumps)])
+src/cleverly\validation\refute.py:2658:        dose = np.cumsum(codes, axis=1)
+src/cleverly\validation\refute.py:2885:        doses.append(np.cumsum(arms)[reached])
+src/cleverly\validation\refute.py:3051:        dose = np.cumsum(codes, axis=1)
+src/cleverly\validation\refute.py:3061:            edges = np.cumsum(probabilities, axis=1)
+src/cleverly\validation\refute.py:6207:    The exact null needs ``K(a) > 0`` for each regimen the fit evaluates (X82 plan 5.1.2).
+src/cleverly\validation\_density_checks.py:563:    offsets = np.cumsum([0, *heights])
+src/cleverly\validation\_density_checks.py:1287:        counted = np.cumsum(above | tie) if stop_on_ties else np.cumsum(above)
+src/cleverly\validation\_density_checks.py:1441:    cumulative = np.cumsum(p, axis=1)
+src/cleverly\validation\_longitudinal_plasmode.py:381:                edges = np.cumsum(probabilities, axis=1)
+src/cleverly\longitudinal\_memory_guard.py:3371:    fitted = (censored.sum(axis=0) > 0) & (censored.sum(axis=0) < at_risk)
+src/cleverly\study.py:3222:    if level is not None and (isinstance(level, (list, tuple, set, dict)) or np.ndim(level) > 0):
+src/cleverly\study.py:4983:        f"positivity: P({scope.treatment} = a | W) > 0 almost surely for every "
+src/cleverly\study.py:5005:        f"P({scope.treatment} = {scope.reference!r} | W) > 0 wherever "
+src/cleverly\study.py:5006:        f"P({scope.treatment} = a | W) > 0, for every comparison arm a",
+src/cleverly\study.py:5007:        f"for b in {{a, {scope.reference!r}}} wherever P({scope.treatment} = a | W) > 0",
+src/cleverly\study.py:5015:        f"P({scope.treatment} = a | W) > 0 wherever "
+src/cleverly\study.py:5016:        f"P({scope.treatment} = {scope.reference!r} | W) > 0, for every comparison arm a",
+src/cleverly\study.py:5018:        f"P({scope.treatment} = {scope.reference!r} | W) > 0",
+src/cleverly\study.py:5026:        f"{scope.reference!r} | W) > 0 almost surely",
+src/cleverly\study.py:5159:            f"P({design.treatment_name} = a) > 0 for every comparison arm a"
+src/cleverly\study.py:5164:            f"P({design.treatment_name} = {scope.reference!r}) > 0"
+src/cleverly\study.py:5363:                    f"P({design.intermediate} = {shown} | {design.treatment_name} = b, W) > 0 "
+src/cleverly\study.py:5376:            f"P({design.intermediate} = {shown} | {design.treatment_name} = b, W) > 0 "
+src/cleverly\study.py:5412:                f"{design.treatment_name}, W) > 0 almost surely"
+src/cleverly\study.py:5418:                f"{design.treatment_name}, W) > 0 almost surely, for the natural-course term"
+src/cleverly\study.py:5423:                f"{reference!r}, W) > 0 almost surely"
+src/cleverly\study.py:5428:                f"{design.treatment_name} = d(a, W), W) > 0 almost surely wherever a declared "
+src/cleverly\study.py:5434:                f"{design.treatment_name} = b, W) > 0 almost surely for both compared arms b"
+src/cleverly\study.py:5440:                f"{design.treatment_name} = b, W) > 0 {cells}"
+src/cleverly\study.py:5445:                f"{design.treatment_name} = a, W) > 0 almost surely wherever the target "
+src/cleverly\study.py:5470:            f"composite positivity: P({design.treatment_name} = a, {recorded}{response} | W) > 0 "
+src/cleverly\study.py:5929:        (int(estimator.n_bootstrap) > 0, SCORE_BOOTSTRAP_REFUSAL),
+src/cleverly\study.py:6233:            "trial support: P(S = 1 | W) > 0 wherever the pooled covariates fall, so the "
+src/cleverly\validation\nuisance.py:1763:    cumulative = np.cumsum(w_sorted)
+src/cleverly\validation\_learner_longitudinal.py:521:        np.asarray(data.weights, dtype=float) > 0
+src/cleverly\validation\_learner_longitudinal.py:949:    cumulative = np.cumsum(p, axis=1)
+src/cleverly\survival\_longitudinal_targeting.py:247:    cumulative = np.cumsum(nu, axis=-1)
+src/cleverly\validation\_learner_families.py:746:        np.ptp(np.asarray(data.weights, dtype=float)) > 0
+src/cleverly\validation\_learner_families.py:897:    return bool(result.cross_fitted) and not np.ptp(weights) > 0
+src/cleverly\survival\_longitudinal_stream.py:150:    out = np.diff(np.concatenate([np.zeros((cumulative.shape[0], 1)), cumulative], 1), axis=1)
+src/cleverly\validation\_learner_cost.py:426:        if price.record is not None and _library_fits(price.record) > 0
+src/cleverly\survival\_longitudinal_nuisance.py:213:    gap = np.diff(times)
+src/cleverly\survival\_longitudinal_nuisance.py:779:        spent = np.cumsum(labels.sum(axis=2), axis=1)
+src/cleverly\longitudinal\_estimand_kinds.py:217:        rows = np.asarray(data.weights, dtype=float) > 0
+src/cleverly\validation\_learner_assessment.py:413:            ax.bar(edges[:-1], shares_, width=np.diff(edges), align="edge", edgecolor="white")
+src/cleverly\survival\_chunked.py:542:    own_index = (np.asarray(problem.at_risk) > 0).sum(axis=1) - 1
+src/cleverly\survival\_chunked.py:757:                revs = np.cumsum(own[:, ::-1], axis=1)[:, ::-1]  # W, (J, M)
+src/cleverly\survival\_chunked.py:787:                    total = np.cumsum(x[:, ::-1], axis=1)[:, ::-1]
+src/cleverly\survival\_chunked.py:1233:    return np.diff(np.concatenate([np.zeros((cumulative.shape[0], 1)), cumulative], axis=1), axis=1)
+src/cleverly\survival\_longitudinal_data.py:344:        boundaries = np.flatnonzero(np.diff(unit_of_row)) + 1
+src/cleverly\survival\_longitudinal_data.py:376:        if W.shape[1] and np.any(np.ptp(W, axis=0) > 0):
+src/cleverly\survival\_longitudinal_data.py:406:        boundaries = np.flatnonzero(np.diff(unit_of_row)) + 1
+src/cleverly\survival\_longitudinal_data.py:409:        index = np.arange(unit_of_row.size) - np.repeat(heads, np.diff(np.r_[heads, starts.size]))
+src/cleverly\survival\_longitudinal_data.py:519:        index = np.arange(unit.size) - np.repeat(unit_heads, np.diff(np.r_[unit_heads, unit.size]))
+src/cleverly\survival\_step_runs.py:397:            self.offsets = np.concatenate([[0], np.cumsum(self.steps)]).astype(np.int64)
+src/cleverly\survival\_step_runs.py:448:            within = np.arange(value.size) - np.repeat(np.cumsum(counts) - counts, counts)
+src/cleverly\survival\_targeting.py:205:    np.cumsum(incidence, axis=-1, out=incidence)
+src/cleverly\survival\_targeting.py:217:    out[..., :-1] = np.cumsum(x[..., :0:-1], axis=-1)[..., ::-1]
+src/cleverly\survival\_targeting.py:458:        np.cumsum(ratio[:, :-1], axis=1, out=ratio_before[:, 1:])
+src/cleverly\survival\_targeting.py:468:            cum_own = np.cumsum(increment, axis=1)
+src/cleverly\survival\_targeting.py:554:        own = np.cumsum(own[:, ::-1], axis=1)[:, ::-1]  # W(u)
+src/cleverly\survival\_targeting.py:824:    tail = np.cumsum(problem.target_weights[:, ::-1], axis=1)[:, ::-1]  # (Q, M)
+src/cleverly\learners\_l1_logistic.py:350:        and bool(np.all(np.diff(values) < 0.0))
+src/cleverly\longitudinal\frequency.py:235:    group = np.cumsum(start) - 1
+src/cleverly\longitudinal\msm.py:1301:                ends = data.event_by(node.time) > 0.0
+src/cleverly\longitudinal\msm.py:1411:            shows = shows | (np.asarray(data.event_by(time), dtype=float) > 0.0)[:, None]
+src/cleverly\longitudinal\hazard_backward.py:612:    spent = np.cumsum(pseudo.sum(axis=-1), axis=1)
+src/cleverly\longitudinal\collaborative.py:1139:            place = np.cumsum(fit.active) - 1
+src/cleverly\longitudinal\_baseline_memory.py:345:    factors = len(levels) + n_times * (len(data.censoring_names) > 0)
+src/cleverly\learners\torch\_core.py:340:    positive = every if weights is None else every[np.asarray(weights) > 0]
+src/cleverly\learners\torch\_core.py:1025:    if not float(train_weights.sum()) > 0.0:
+src/cleverly\longitudinal\blip.py:2869:                    ): float(np.min(cell.cumulative[cell.cumulative > 0.0]))
+src/cleverly\longitudinal\blip.py:2870:                    if np.any(cell.cumulative > 0.0)
+src/cleverly\longitudinal\learned.py:17:   \bar Q_{v,K}(H_K, \mathbf a_{K-1}, 0) > 0\}`;
+src/cleverly\longitudinal\learned.py:729:    return np.where(np.nan_to_num(blip, nan=0.0) > 0.0, 1.0, 0.0)
+src/cleverly\learners\torch\transformer.py:1232:        if not float(weights[index].sum()) > 0.0:
+src/cleverly\learners\torch\transformer.py:1623:            had_event = event[:, t - 1] > 0.5
+src/cleverly\longitudinal\hazard.py:621:    seen = np.cumsum(cases, axis=2)
+src/cleverly\longitudinal\hazard.py:1290:    np.cumsum(incidence, axis=1, out=incidence)
+src/cleverly\longitudinal\hazard.py:3103:    present = (np.bincount(index, minlength=size) > 0).reshape(n_times, n_cells)
+src/cleverly\longitudinal\hazard.py:3258:        running_j = np.cumsum(
+src/cleverly\longitudinal\hazard.py:3261:        running = np.cumsum(inverse * ratio, axis=1)
+src/cleverly\longitudinal\hazard.py:3329:        return np.asarray(np.cumsum(mass, axis=1)[:, [t - 1 for t in horizons]].T, dtype=float)
+src/cleverly\longitudinal\hazard.py:3336:        total += np.cumsum(np.where(alive, 0.0, mass), axis=1)
+src/cleverly\longitudinal\hazard.py:3362:        running_j = np.cumsum(
+src/cleverly\longitudinal\hazard.py:3366:        running = np.cumsum(carried * ratio, axis=1)
+src/cleverly\longitudinal\hazard.py:3615:    tail = np.flip(np.cumsum(np.flip(by_node, axis=3), axis=3), axis=3)
+src/cleverly\longitudinal\hazard.py:3626:            expected = np.flip(np.cumsum(np.flip(weighted, axis=1), axis=1), axis=1)
+src/cleverly\longitudinal\hazard.py:4049:    if eta.size and np.mean((eta <= low) | (eta >= high)) > 0.01:
+src/cleverly\longitudinal\hazard.py:4842:            read = np.asarray(self.model.weights[:, cell], dtype=float) > 0.0
+src/cleverly\longitudinal\hazard.py:4848:            [np.asarray(data.event_by(time), dtype=float) > 0.0 for time in range(1, times + 1)]
+src/cleverly\longitudinal\hazard.py:5331:        if np.all(np.diff(array[row]) >= 0.0):
+src/cleverly\longitudinal\hazard.py:5416:                else np.flatnonzero(np.any(np.delete(bounds.lower[: k + 1], j, axis=1) > 0, axis=1))
+src/cleverly\longitudinal\data.py:4687:        or not np.all(np.diff(values) > 0.0)
+src/cleverly\longitudinal\joint.py:628:            target = np.where(data.event_by(time) > 0.5, 1.0, _FILLER)
+src/cleverly\longitudinal\structural.py:693:        return [0, *np.cumsum(self.sizes).tolist()]
+src/cleverly\longitudinal\structural.py:4131:    held = np.cumsum(share.ravel()[order]) / share.sum()
+src/cleverly\longitudinal\gformula.py:1882:    cumulative = np.cumsum(probabilities, axis=1)
+src/cleverly\longitudinal\gformula.py:2284:        incidence = np.cumsum(survival[:, :n_times, None] * hazards, axis=1)
+src/cleverly\learners\_cost.py:607:            if bb + cc + sum(mm) > 0
+src/cleverly\datasets\treatment_rules.py:351:    fitted = np.asarray(result.nuisance.regimes.values[:, 1, 0], dtype=float) > 0.5
+src/cleverly\datasets\treatment_rules.py:367:        if np.any((blip(model, covariates[test]) > 0.0) != fitted[test]):
+src/cleverly\datasets\treatment_rules.py:372:            return (blip(model, rows) > 0.0).astype(float)
+src/cleverly\_summary\vocabulary.py:1078:    "recording positivity: P({Y} recorded | {A}, W) > 0 almost surely",
+src/cleverly\_summary\vocabulary.py:1084:    "recording positivity: P({A} = a and {A} recorded | W) > 0 almost surely for every arm a",
+src/cleverly\_summary\vocabulary.py:1089:    "intermediate positivity: P({Z} = {z} | {A} = a, W) > 0 almost surely for every arm a "
+src/cleverly\longitudinal\ratio_trim.py:162:        positive = self.cumulative > 0.0
+src/cleverly\longitudinal\regimen.py:1009:        node :math:`q_t(A_t \mid H_t) > 0`, and at a modified treatment policy node every
+src/cleverly\longitudinal\regimen.py:1030:                columns.append(_node_numerator(self, data, time) > 0.0)
+src/cleverly\longitudinal\panel.py:403:    first = np.flatnonzero(np.diff(codes, prepend=-1))
+src/cleverly\longitudinal\separable.py:629:                np.cumsum(before * lam_d, axis=1),
+src/cleverly\longitudinal\separable.py:630:                np.cumsum(before * (h_y * (1.0 - lam_d)), axis=1),
+src/cleverly\longitudinal\separable.py:1402:    positive = (np.asarray(data.weights, dtype=float) > 0.0)[:, None, None]
+src/cleverly\datasets\synthetic.py:632:    return 0.6 * w[:, 0] - 0.4 * w[:, 1] ** 2 + 0.5 * w[:, 1] * w[:, 2] + 0.3 * (w[:, 3] > 0)
+src/cleverly\datasets\synthetic.py:661:        effect = 2.0 + 0.7 * w[:, 0] - 0.5 * (w[:, 1] > 0)
+src/cleverly\datasets\synthetic.py:735:        effect = 0.9 + 0.4 * np.tanh(w[:, 0]) - 0.3 * (w[:, 1] > 0)
+src/cleverly\datasets\synthetic.py:834:    the inequalities being strict exactly because :math:`\operatorname{Cov}(\tau, g) > 0`.
+src/cleverly\datasets\synthetic.py:1731:        thresholds = np.cumsum(probabilities, axis=1)
+src/cleverly\datasets\longitudinal.py:140:    return (np.asarray(l2) > 0.0).astype(float)
+src/cleverly\datasets\longitudinal.py:491:    keep_probability = np.where(column_array(source, "W1") > 0.0, low, high)
+src/cleverly\datasets\heart_failure.py:260:    cumulative = np.cumsum(dose_probabilities(older, prior), axis=1)
+src/cleverly\datasets\survival_point.py:328:            or np.any(np.diff(values) <= 0.0)
+src/cleverly\datasets\survival_point.py:474:    cumulative = np.cumsum(probabilities, axis=1)
+src/cleverly\plotting\_confounding.py:1033:    ratio = str(result.scale) == "ratio" and min(estimates) > 0.0
+src/cleverly\plotting\_confounding.py:1179:    spacing = [np.diff(values) for values in (x_values, y_values) if len(values) > 2]
+src/cleverly\assessment.py:2304:    >>> len(report.items) > 0
+src/cleverly\assessment.py:6638:            if unsupported is not None and int(unsupported) > 0:
+src/cleverly\assessment.py:6641:            if capped is not None and float(capped) > 0.05:
+src/cleverly\plotting\_overlap.py:94:            width=np.diff(edges),
+src/cleverly\datasets\schedules.py:272:    level = (rng.random(n)[:, None] > np.cumsum(probabilities, axis=1)).sum(axis=1)
+src/cleverly\plotting\_curves.py:2423:    cuts = np.flatnonzero(np.diff(marked.astype(int))) + 1
+src/cleverly\plotting\_curves.py:2791:    return bool(np.ptp(np.asarray(weights, dtype=float)) > 0.0)
+src/cleverly\fluctuation\iterative.py:1411:        and (float(np.linalg.norm(score)) if state is None else state.norm) > 0.0
+src/cleverly\fluctuation\iterative.py:1558:    if share_pinned(floor, current.observed[mask]) > 0.01:
+src/cleverly\datasets\offers.py:394:            index = (draw_offer[:, None] > np.cumsum(probabilities, axis=1)).sum(axis=1)
+src/cleverly\data\replicates.py:633:    positive = np.asarray(weights, dtype=float).reshape(-1) > 0.0
+src/cleverly\data\replicates.py:784:    positive = np.asarray(weights, dtype=float).reshape(-1) > 0.0
+src/cleverly\data\known_mechanism.py:359:    return bool(values.size and np.ptp(values) > 0.0)
+src/cleverly\plotting\_diagnostics.py:90:    top = float(np.nanmax(counts)) if counts.size and np.nanmax(counts) > 0 else 1.0
+src/cleverly\plotting\_diagnostics.py:1765:    share = np.concatenate([[0.0], np.cumsum(squares) / total])
+src/cleverly\estimators\base.py:821:    >>> len(result.validate().items) > 0
+src/cleverly\estimators\base.py:1861:        >>> len(report.items) > 0
+src/cleverly\estimators\atmle_result.py:90:    The effect averaged over every row is defined only where ``P(S = 1 | W) > 0`` (assumption
+src/cleverly\estimators\_oat_stack.py:230:        offsets = np.cumsum([0] + [size for _, size in sizes])
+src/cleverly\estimators\two_phase.py:1338:    keep = [j for j in range(design.shape[1]) if np.ptp(design[free, j]) > 0.0]
+src/cleverly\estimators\atmle.py:655:        if values.size > 1 and np.any(np.diff(values) >= 0.0):
+src/cleverly\estimators\_nuisance.py:2745:    arms it is ``1`` exactly where :math:`\bar Q(1, w) - \bar Q(0, w) > 0`.
+src/cleverly\estimators\_nuisance.py:4608:    keep = np.asarray(data.weights, dtype=float) > 0.0
+src/cleverly\estimators\tmle.py:6039:                    text = RULE_SELECTION if max(shares) > 0.0 else RULE_ONE_TREATMENT
+src/cleverly\estimators\tmle.py:8697:            required="tilt" if known else "ordinary" if np.ptp(data.weights) > 0 else None,
+src/cleverly\estimators\tmle.py:8875:        rows = np.asarray(data.weights, dtype=float) > 0.0
+src/cleverly\estimators\tmle.py:8958:        rows = np.asarray(data.observed, dtype=bool) & (np.asarray(data.weights) > 0.0)
+src/cleverly\estimators\tmle.py:11927:            keep = (np.asarray(weights) > 0.0) & (scored if index is None else scored[index])
+src/cleverly\estimators\tmle.py:12778:    scored = np.asarray(context.observed, dtype=bool) & (np.asarray(context.weights) > 0.0)
+src/cleverly\estimators\_strata.py:4:finite partition ``S`` of the adjustment columns with ``P(S = s) > 0``.  Every target group
+src/cleverly\estimators\_strata.py:257:            if float(np.sum(weights[cell])) > 0.0:
+src/cleverly\estimators\iptw.py:1103:            and len(names) > 0
+src/cleverly\estimators\_propensity_calibration.py:169:    starts = np.flatnonzero(np.r_[True, np.diff(s) != 0.0])
+src/cleverly\estimators\ep.py:275:    seen = np.asarray(observed, dtype=float) > 0.5
+src/cleverly\estimators\ctmle.py:520:    return len(covariate_names) > 0 and sorted(candidates[0]) == sorted(covariate_names)
+src/cleverly\estimators\ctmle.py:1393:    return tuple(int(k) + 1 for k in np.flatnonzero(np.diff(risk) > tolerance))
+src/cleverly\estimators\ctmle.py:1639:        return bool(np.all(np.diff(self.treatment_risk) <= 0.0))
+src/cleverly\estimators\ctmle.py:6225:        and bool(np.all(np.bincount(codes, minlength=n_folds) > 0))
+src/cleverly\estimators\reduced.py:1212:    def one_value(rows: IntArray) -> float | None:
+src/cleverly\estimators\reduced.py:1228:        value = one_value(rows)
+src/cleverly\estimators\tmle.py:1517:    cells = constant_outcome_cells(
+src/cleverly\estimators\tmle.py:1687:    constant = constant_arm_rows(result.data, scored)
+src/cleverly\estimators\tmle.py:11969:                                    for arm in constant_outcome_cells(
+src/cleverly\estimators\tmle.py:12098:        return _coefficients_on_constant_cells(
+src/cleverly\estimators\tmle.py:12957:def _coefficients_on_constant_cells(
+src/cleverly\estimators\tmle.py:13106:        if one_value(outcome[cell], scale):
+src/cleverly\estimators\atmle_result.py:834:    cells = constant_outcome_cells(
+src/cleverly\effect_curves.py:3025:        return bool(constant_outcome_cells(self._outcome, self.arm, informs))
+src/cleverly\effect_curves.py:3032:        return _coefficients_on_constant_cells(
+src/cleverly\estimators\mediation.py:1395:        cells = constant_outcome_cells(
+src/cleverly\estimators\mediation.py:1453:        cells = constant_outcome_cells(
+src/cleverly\estimators\_outcome_floor.py:130:        constant=constant_arm_rows(data, scored),
+src/cleverly\estimators\_outcome_floor.py:134:def constant_arm_rows(data: CausalData, scored: BoolArray) -> BoolArray | None:
+src/cleverly\estimators\_outcome_floor.py:155:    cells = constant_outcome_cells(
+src/cleverly\inference\influence.py:1871:def one_value(values: FloatArray, scale: float) -> bool:
+src/cleverly\inference\influence.py:1882:def constant_outcome_cells(
+src/cleverly\inference\influence.py:1927:    >>> sorted(constant_outcome_cells(outcome, treatment, np.ones(6, dtype=bool)))
+src/cleverly\inference\influence.py:1943:        if one_value(np.asarray(values, dtype=float), scale):
+src/cleverly\longitudinal\gformula.py:2620:                if one_value(values, float(np.max(np.abs(values), initial=0.0)))
+src/cleverly\longitudinal\sequential.py:5276:    return one_value(outcome[scored], float(np.max(np.abs(outcome[observed]), initial=0.0)))
+src/cleverly\targeting_curves.py:1464:            if not values.size or one_value(values, scale):
+src/cleverly\sensitivity\marginal.py:621:    constant = constant_outcome_cells(
+src/cleverly\estimators\iptw.py:2014:        cells = constant_outcome_cells(context.scaled, context.treatment, keep, scale=scale)
+src/cleverly\estimators\_nuisance.py:1518:    def one_value(rows: IntArray) -> float | None:
+src/cleverly\estimators\_nuisance.py:1532:        value = one_value(rows)
+src/cleverly\estimators\_nuisance.py:1662:        if constant_folds is not None and one_value(trains[fold][mask[trains[fold]]]) is not None:

@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Withhold the interval of an estimate that reads a treatment arm whose cost never varies](scope.md)
-status: independent review done at cleverly-tmle `9318aa3d`: merge after fixes; repair asked for
+status: reviewed and repaired at cleverly-tmle `904a210b`; merges when CI is green
 owner: local builds, until the review thread takes the row to its merge
-next: one repair run on the 3 findings of the [review](independent-review.md) and the CI failures, then the reviewer checks it
-hold: no launch and no merge until the reviewer has checked the repair of the independent review
+next: merge cleverly-tmle PR 1368 and close the row
 ---
 
 ## Log
@@ -26,3 +25,4 @@ hold: no launch and no merge until the reviewer has checked the repair of the in
 - 2026-12-29: steps 1 and 2 of plan section 5 are done as far as a lean checkout allows ([count](study-count.md)): no hit in 2,198,157 registered draws of 71 studies, so no gate is known to change. Three studies were not counted and 13 have gaps, listed there. They stay unresolved in the PR. Claimed for the build.
 - 2026-12-30: built by plan rev 8 on `codex/x345` ([report](build-report-rev-8.md)). Two questions for the review: the diagnostic standard error of a withheld ATT (T1), and simulated confounding of an ATT without an interval (T18). Full CI runs on the pull request.
 - 2026-12-30: the [independent review](independent-review.md) of the finished change at `9318aa3d` found 0 blockers, 1 major and 2 minors. Major: rounding in a weighted targeting curve gives a group the rows above it, so its interval is shown beside a constant arm in 10 of 20 fits. Both questions of the build are answered: no change.
+- 2026-12-30: the [repair](repair-report.md) at `904a210b` was checked by the reviewer: all 3 findings are fixed. Hold cleared.
