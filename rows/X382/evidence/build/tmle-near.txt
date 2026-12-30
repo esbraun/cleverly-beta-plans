@@ -1,0 +1,22 @@
+checked import tmle/src/cleverly/__init__.py
+additional files 84
+E   Max absolute difference among violations: 1.33059203e-10
+E   Max relative difference among violations: 1.62612535e-09
+FileNotFoundError: tests/canonical/npcausal_incremental/replicates.parquet
+FileNotFoundError: tests/canonical/npcausal_stratified_incremental/replicates.parquet
+FileNotFoundError: tests/canonical/ltmle/replicates.parquet
+SKIPPED [1] tests\unit\test_longitudinal_memory_guard_joint.py:35: could not import 'torch': No module named 'torch'
+SKIPPED [1] tests\unit\_torch_support.py:25: could not import 'torch': No module named 'torch'
+FAILED tests/unit/test_hazard_walk_blocks.py::test_the_one_block_fits_are_the_golden_fits
+FAILED tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_unstratified_study_rows_come_back[0]
+FAILED tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_unstratified_study_rows_come_back[1]
+FAILED tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_unstratified_study_rows_come_back[2]
+FAILED tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_unstratified_study_rows_come_back[3]
+FAILED tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_unstratified_study_rows_come_back[4]
+FAILED tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_stratified_study_rows_come_back[0]
+FAILED tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_stratified_study_rows_come_back[1]
+FAILED tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_stratified_study_rows_come_back[2]
+FAILED tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_stratified_study_rows_come_back[3]
+FAILED tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_stratified_study_rows_come_back[4]
+FAILED tests/unit/test_ltmle_bootstrap.py::TestTheReplicates::test_the_fit_matches_a_committed_canonical_row
+12 failed, 4296 passed, 2 skipped, 7354 warnings in 2581.78s (0:43:01)

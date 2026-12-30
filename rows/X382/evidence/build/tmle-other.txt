@@ -1,0 +1,39 @@
+controls 25
+attack cases 36
+all controls bit-identical
+both regimens affected LTMLE 3.046729535327586e-13
+both regimens affected SDR 0.0
+both regimens affected IPW 0.0
+both regimens affected G-comp 0.0
+same refusal every weighted follower fails at visit 1 LTMLE
+same refusal every weighted follower fails at visit 1 SDR
+same refusal every weighted follower fails at visit 1 IPW
+same refusal every weighted follower fails at visit 1 G-comp
+12 clusters, one without weight LTMLE 3.042011087472929e-13
+12 clusters, one without weight SDR 0.0
+12 clusters, one without weight IPW 0.0
+12 clusters, one without weight G-comp 0.0
+50 clusters LTMLE 3.0214719615173635e-13
+50 clusters SDR 0.0
+50 clusters IPW 0.0
+50 clusters G-comp 0.0
+weights 1e-300 LTMLE 3.0214719615173635e-13
+weights 1e-300 SDR 0.0
+weights 1e-300 IPW 0.0
+weights 1e-300 G-comp 0.0
+one follower of weight 1e-12 LTMLE 3.018973959711957e-13
+one follower of weight 1e-12 SDR 0.0
+one follower of weight 1e-12 IPW 0.0
+one follower of weight 1e-12 G-comp 0.0
+both horizons LTMLE 3.0214719615173635e-13
+both horizons SDR 0.0
+both horizons IPW 0.0
+both horizons G-comp 0.0
+competing cause at visit 2 LTMLE 3.0214719615173635e-13
+competing cause at visit 2 SDR 0.0
+competing cause at visit 2 IPW 0.0
+competing cause at visit 2 G-comp 0.0
+weighted end-of-study, one visit LTMLE 3.7903014060702844e-13
+weighted end-of-study, one visit SDR 0.0
+weighted end-of-study, one visit IPW 0.0
+weighted end-of-study, one visit G-comp 0.0

@@ -1,0 +1,3 @@
+working-model replays 56
+working-model columns 40 [['msm_regimen[intercept]', 0.3283656598863153, 'influence_curve', 'experimental', True], ['msm_regimen[a]', -0.12583479568878203, 'replicate_refit_plugin', 'experimental', False]]
+97 status matches, max coefficient change 0.0

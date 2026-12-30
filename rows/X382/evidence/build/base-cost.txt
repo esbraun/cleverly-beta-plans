@@ -1,0 +1,9 @@
+('LTMLE', 'OLS', 1, 'same status', True) 20
+('LTMLE', 'OLS', 4, '(\'LongitudinalError\', "a cross-fitted longitudinal fit of a ', '(\'LongitudinalError\', "a cross-fitted longitudinal fit of a ') 20
+('SDR', 'OLS', 1, 'same status', True) 20
+('SDR', 'OLS', 4, '(\'LongitudinalError\', "a cross-fitted longitudinal fit of a ', '(\'LongitudinalError\', "a cross-fitted longitudinal fit of a ') 20
+('LTMLE', 'tree', 1, 'same status', True) 20
+('LTMLE', 'tree', 4, '(\'LongitudinalError\', "a cross-fitted longitudinal fit of a ', '(\'LongitudinalError\', "a cross-fitted longitudinal fit of a ') 20
+('SDR', 'tree', 1, 'same status', True) 20
+('SDR', 'tree', 4, '(\'LongitudinalError\', "a cross-fitted longitudinal fit of a ', '(\'LongitudinalError\', "a cross-fitted longitudinal fit of a ') 20
+max coefficient shift 0
