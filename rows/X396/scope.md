@@ -21,3 +21,11 @@ The Monte Carlo error is .014. The fault is not one of the median: one split has
 2. Which residual and weight enter the record under `form="targeted"` and `form="one_step"`? The reduced regression adds a second part to the curve.
 3. Which other estimators report a contrast of two policies without a record? List them by a scan of the support rows and not by hand. `G41.ltmle_repeated_classifier` was not checked.
 4. The repeated fit needs X384's answer as well.
+
+## Decided on 2026-12-30
+
+X334 takes the label: these contrasts read `experimental` there before its merge ([review](../X334/build-review-flag.md), finding 5). This row keeps the interval, and `supported` comes back with it. With the label in place the finding is no longer a `supported` interval that misses.
+
+- **Question 1:** the interval does not go into X334. The rule adds a sound part at two of three laws ([aiptw_rule.py](evidence/aiptw_rule.py), 400 fits each, 4,000 rows): .980 from .828 at the law above and .978 from .902 where S has a small part with a high risk. With a risk of .3 in S the normal interval covers .918 without the part and .920 with it, so the skew-widened t must be tried too.
+- **Question 2 is open.** That trial reads the residual from each policy's weighted mean and has no predictions, so the third set of cuts is empty.
+- **Question 3:** a scan of the 215 support rows that can hold two policies finds no other `supported` route without a record, beside medians. Eight rows could not be read ([list](../X334/build-review-flag.md)). `G41.ltmle_repeated_classifier` has a continuous outcome, which the rule does not cover.

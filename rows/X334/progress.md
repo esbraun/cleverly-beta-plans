@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: the flag is built and reviewed ([review](build-review-flag.md)): no blocker, no major, 4 minors in repair. Hold set.
+- State: the flag is built and reviewed ([review](build-review-flag.md)): no blocker, 1 major (the label of `AdaptiveIPTW` policy contrasts) and 4 minors in repair. Hold set.
 - Branches: `codex/x334` in cleverly-tmle, at `61b1a14a`, with main merged at `5207cf10`. The run and registration at `f850083a` on `claude/project-thread-8cr0rq` read a rule that no longer ships.
 - Open PRs: cleverly-tmle 1361, red by the hold and by two doc waivers that its body now holds.
 - Running jobs: none. The scan of the registered contrasts is complete.
