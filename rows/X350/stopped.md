@@ -1,6 +1,6 @@
 # X350: the plan stopped at its own limit
 
-2026-12-30, cleverly-tmle `3896fb6b`. There is no plan yet, and no review is asked for. Limits and result: [limits.md](limits.md). One more test may run if an independent reader agrees with [limits-2.md](limits-2.md). That page corrects the account of the cause below: a converged fit without weights did not repeat itself either.
+2026-12-30, cleverly-tmle `3896fb6b`. There is no plan. The row closes with a documented limit: the first test missed B1, and the [independent reader](independent-limits-reading.md) said no to the second test, which was never run. Limits and result: [limits.md](limits.md). [limits-2.md](limits-2.md) corrects the account of the cause below: a converged fit without weights did not repeat itself either.
 
 ## The fault
 
@@ -19,7 +19,7 @@ Each reported risk of a full regimen records what a follower adds to it who fail
 
 B1 said that no reported number may move by more than 1e-9 between main and the prototype. In 8 of 60 hazard fits one did. The other six limits hold.
 
-**What the miss means**, found afterwards ([diagnose.out](probes/diagnose.out)). This is a diagnosis, not a second test. On the same 60 samples main differs from itself in 10 fits, by up to .0085 standard errors, and from the prototype in 9 fits, by up to the same .0085. No status or label moved. All these samples are full and have weights. The likely reason is that the hazard walk has no solution there and stops at its step limit, so rounding decides the last digits; that part is not tested. The prototype touches no fitted number. So the limit was probably wrong, not the rule. I wrote the limit from a pilot of 8 fits, where main repeated itself to 1e-16. That is my reading of my own miss, and the limits allow neither an amendment nor a second draw.
+**What the miss means**, found afterwards ([diagnose.out](probes/diagnose.out)). This is a diagnosis, not a second test. On the same 60 samples main differs from itself in 10 fits, by up to .0085 standard errors, and from the prototype in 9 fits, by up to the same .0085. No status or label moved. All these samples are full and have weights. The likely reason is that the hazard walk has no solution there and stops at its step limit, so rounding decides the last digits; that part is not tested. The prototype touches no fitted number. So the limit was probably wrong, not the rule. (Corrected by the reading: the limit was right; the test's outcome tree had no seed.) I wrote the limit from a pilot of 8 fits, where main repeated itself to 1e-16. That is my reading of my own miss, and the limits allow neither an amendment nor a second draw.
 
 **A finding of its own:** main's hazard fit does not repeat itself to better than .0085 standard errors in such samples.
 
