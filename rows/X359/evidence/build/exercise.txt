@@ -1,0 +1,52 @@
+tmle/src/cleverly/__init__.py
+cate_projection[(intercept)] 0.015856003137715766
+cate_projection[V] 0.0106852299481126
+cate_projection[X] 0.0015364087284151211
+ok True ('Q', 'g') 0 ['influence_curve', 'influence_curve', 'influence_curve']
+ok True ('Q', 'g') 1 ['influence_curve', 'influence_curve', 'influence_curve']
+ok True ('Q', 'g') 2 ['sparse_arm_plugin', 'sparse_arm_plugin', 'sparse_arm_plugin']
+ok True ('Q', 'g') 3 ['estimated_weight_plugin', 'estimated_weight_plugin', 'estimated_weight_plugin']
+strata True ('Q', 'g') CapabilityError DRTMLE fits a projection without strata=. The stratified projection fluctuation has no reduced regressions per stratum a
+missing True ('Q', 'g') CapabilityError DRTMLE fits a projection on complete outcomes and treatments only. The randomized missing-outcome and composite routes w
+ok True ('Q',) 0 ['influence_curve', 'influence_curve', 'influence_curve']
+ok True ('Q',) 1 ['influence_curve', 'influence_curve', 'influence_curve']
+ok True ('Q',) 2 ['sparse_arm_plugin', 'sparse_arm_plugin', 'sparse_arm_plugin']
+ok True ('Q',) 3 ['estimated_weight_plugin', 'estimated_weight_plugin', 'estimated_weight_plugin']
+strata True ('Q',) CapabilityError DRTMLE fits a projection without strata=. The stratified projection fluctuation has no reduced regressions per stratum a
+missing True ('Q',) CapabilityError DRTMLE fits a projection on complete outcomes and treatments only. The randomized missing-outcome and composite routes w
+ok True ('g',) 0 ['influence_curve', 'influence_curve', 'influence_curve']
+ok True ('g',) 1 ['influence_curve', 'influence_curve', 'influence_curve']
+ok True ('g',) 2 ['sparse_arm_plugin', 'sparse_arm_plugin', 'sparse_arm_plugin']
+ok True ('g',) 3 ['sparse_arm_plugin', 'sparse_arm_plugin', 'sparse_arm_plugin']
+strata True ('g',) CapabilityError DRTMLE fits a projection without strata=. The stratified projection fluctuation has no reduced regressions per stratum a
+missing True ('g',) CapabilityError DRTMLE fits a projection on complete outcomes and treatments only. The randomized missing-outcome and composite routes w
+ok True () 0 ['influence_curve', 'influence_curve', 'influence_curve']
+ok True () 1 ['influence_curve', 'influence_curve', 'influence_curve']
+ok True () 2 ['sparse_arm_plugin', 'sparse_arm_plugin', 'sparse_arm_plugin']
+ok True () 3 ['sparse_arm_plugin', 'sparse_arm_plugin', 'sparse_arm_plugin']
+strata True () CapabilityError DRTMLE fits a projection without strata=. The stratified projection fluctuation has no reduced regressions per stratum a
+missing True () CapabilityError DRTMLE fits a projection on complete outcomes and treatments only. The randomized missing-outcome and composite routes w
+ok False ('Q', 'g') 0 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+ok False ('Q', 'g') 1 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+ok False ('Q', 'g') 2 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+ok False ('Q', 'g') 3 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+strata False ('Q', 'g') CapabilityError DRTMLE fits a projection without strata=. The stratified projection fluctuation has no reduced regressions per stratum a
+missing False ('Q', 'g') CapabilityError DRTMLE fits a projection on complete outcomes and treatments only. The randomized missing-outcome and composite routes w
+ok False ('Q',) 0 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+ok False ('Q',) 1 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+ok False ('Q',) 2 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+ok False ('Q',) 3 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+strata False ('Q',) CapabilityError DRTMLE fits a projection without strata=. The stratified projection fluctuation has no reduced regressions per stratum a
+missing False ('Q',) CapabilityError DRTMLE fits a projection on complete outcomes and treatments only. The randomized missing-outcome and composite routes w
+ok False ('g',) 0 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+ok False ('g',) 1 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+ok False ('g',) 2 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+ok False ('g',) 3 ['reduced_regression_plugin', 'reduced_regression_plugin', 'reduced_regression_plugin']
+strata False ('g',) CapabilityError DRTMLE fits a projection without strata=. The stratified projection fluctuation has no reduced regressions per stratum a
+missing False ('g',) CapabilityError DRTMLE fits a projection on complete outcomes and treatments only. The randomized missing-outcome and composite routes w
+ok False () 0 ['influence_curve', 'influence_curve', 'influence_curve']
+ok False () 1 ['influence_curve', 'influence_curve', 'influence_curve']
+ok False () 2 ['sparse_arm_plugin', 'sparse_arm_plugin', 'sparse_arm_plugin']
+ok False () 3 ['sparse_arm_plugin', 'sparse_arm_plugin', 'sparse_arm_plugin']
+strata False () CapabilityError DRTMLE fits a projection without strata=. The stratified projection fluctuation has no reduced regressions per stratum a
+missing False () CapabilityError DRTMLE fits a projection on complete outcomes and treatments only. The randomized missing-outcome and composite routes w

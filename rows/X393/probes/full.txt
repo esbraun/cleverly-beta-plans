@@ -1,0 +1,27 @@
+J {}
+0.038226755704547755 (-0.2190064781405841, 0.2954599895496796) experimental True False No registered study covers this configuration. Nearest row: T02.binary (canonical-cvtmle), differing on dependence, opti ['OutcomeTailWarning']
+[]
+J {'step_bound': 1e-05, 'max_iter': 1}
+0.04509119485206892 (-0.2681010953497048, 0.3582834850538426) experimental False True No registered study covers this configuration. Nearest row: T02.binary (canonical-cvtmle), differing on dependence, opti ['ConvergenceWarning', 'ConvergenceWarning', 'ConvergenceWarning', 'OutcomeTailWarning']
+[(0, 0.03039801718, 0.030820505608873363, True), (1, 0.004308349576, 0.008686503622320346, True), (2, 0.024058451885, 0.02419190686070846, True), (3, 0.028138308937, 0.028673764384361217, True), (4, 0.009176552373, 0.01656685078939092, True), (5, 0.018470726571, 0.03237758100573831, True), (6, 0.015594546132, 0.015633464654110626, True), (7, 0.02247124421, 0.026267199869960053, True), (8, 0.023728165678, 0.04332878471174283, True), (9, 0.005199487538, 0.005172869468596349, True)]
+J {'step_bound': 0.1, 'max_iter': 5}
+0.0382267557334357 (-0.2190065835106767, 0.2954600949775481) experimental True False No registered study covers this configuration. Nearest row: T02.binary (canonical-cvtmle), differing on dependence, opti ['OutcomeTailWarning']
+[(1, 4.9352e-08, 4.9716616270758765e-08, False), (2, 1.661e-09, 1.6645258060776768e-09, False), (3, 2.4e-10, 2.420925743824082e-10, False), (4, 9.2485e-08, 9.383637020990124e-08, False), (5, 7.8501e-08, 7.864471628741635e-08, False), (6, 2.6997e-08, 2.727165033800105e-08, False), (7, 6.96e-10, 6.98964768779891e-10, False), (8, 2.42e-10, 2.5031035269209823e-10, False)]
+R {}
+0.004303562123544991 (-0.18612938889275912, 0.1947365131398491) experimental True False No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on dependence, option ['OutcomeTailWarning']
+[]
+R {'step_bound': 1e-05, 'max_iter': 1}
+0.0025139304272978613 (-0.16801741351632932, 0.17304527437092504) experimental False True No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on dependence, option ['ConvergenceWarning', 'ConvergenceWarning', 'ConvergenceWarning', 'OutcomeTailWarning']
+[(0, 0.002616442019, 0.004977669993783828, True), (1, 0.007624627016, 0.015220242717833376, True), (2, 0.001934782413, 0.0038354242987089894, True), (3, 0.006151686527, 0.012091809821255895, True), (4, 0.004190301713, 0.008337985189612863, True), (5, 0.003817221477, 0.007613912704810088, True), (6, 0.005860333836, 0.011699529937879639, True), (7, 0.005630906579, 0.011240955721864588, True), (8, 0.002465031062, 0.004857292250717893, True), (9, 0.004397319206, 0.00877945339819286, True), (10, 0.006624855511, 0.01323914465668844, True), (11, 0.002639505935, 0.005272325903396158, True), (12, 0.005784189766, 0.011285075847832471, True), (13, 0.002970950498, 0.005667881507773009, True), (14, 0.001472388462, 0.002884516620049993, True), (15, 0.003889748077, 0.0077712859493355045, True)]
+R {'step_bound': 0.1, 'max_iter': 5}
+0.004303562120789861 (-0.18612938958741018, 0.1947365138289899) experimental True False No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on dependence, option ['OutcomeTailWarning']
+[(0, 7.55e-10, 7.545297067701461e-10, False), (12, 1.41e-10, 1.4109183127386516e-10, False)]
+L {}
+0.5243375017657435 (0.4320542906465699, 0.6166207128849169) experimental True False No registered study covers this configuration. Nearest row: G06 (clustered-few-cluster-tmle), differing on dependence, o []
+[]
+L {'step_bound': 1e-05, 'max_iter': 1}
+0.524094633873436 (0.43167495982000553, 0.6165143079268665) experimental False False No registered study covers this configuration. Nearest row: G06 (clustered-few-cluster-tmle), differing on dependence, o ['ConvergenceWarning']
+[(0, 0.000187115393, 0.00018695828192508146, False), (1, 0.000265972899, 0.0002654668923080361, False), (2, 5.4111191e-05, 5.4061972600466524e-05, False), (3, 0.000613035356, 0.0006122967517777633, False), (4, 0.000239358847, 0.00023895049402123948, False), (5, 0.000511946721, 0.0005107486607355439, False), (6, 0.000357726858, 0.00035709031464145613, False), (7, 0.000879471664, 0.0008778211209904852, False), (8, 0.000188202016, 0.0001880851108716497, False), (9, 0.000215260195, 0.00021489843313634015, False), (10, 0.000416026776, 0.0004156950031225598, False), (11, 0.000103508996, 0.00010337964744590033, False), (12, 0.000345463183, 0.0003448000466462514, False), (13, 0.000186178993, 0.0001860714286592541, False), (14, 0.000149175735, 0.00014896394982441414, False), (15, 9.4361731e-05, 9.426347291065507e-05, False)]
+L {'step_bound': 0.002, 'max_iter': 1}
+0.5243375017657435 (0.4318469270267452, 0.6168280765047417) experimental True False No registered study covers this configuration. Nearest row: G06 (clustered-few-cluster-tmle), differing on dependence, o []
+[(3, 0.00012540516, 0.0001252540679548192, False), (5, 1.6603693e-05, 1.6564837069088512e-05, False), (7, 0.000393314796, 0.0003925766454624391, False)]

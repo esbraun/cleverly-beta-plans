@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
-status: waiting for independent review (plan rev 3 @ `a28057039`)
-owner: thread "Rank and plan unconverged DR-TMLE intervals"
-next: the independent challenge of plan rev 3, before any code
+status: built by plan rev 6, waiting for independent review of the finished change
+owner: independent review of the build
+next: independent review of branch `codex/x359`, with the paired screen, the limit fits and the pilot of the [runner brief](evidence/build/runner-brief.md) beside it; then the declared study and the merge
+hold: the finished change waits for its independent review and its study
 ---
 
 ## Log
@@ -15,3 +16,9 @@ next: the independent challenge of plan rev 3, before any code
 - 2026-12-28: plan review of rev 1: no blocker, 3 majors, 9 minors. The majors: the study's own first-run check would stop the rerun; an in-sample `Q_r` that follows single rows undercovers and the condition was not stated; four readers would say that equation (10) was solved or refuse the record. All fixed in rev 2.
 - 2026-12-28: repeat review of rev 2: no blocker, 1 major (the guard in force did not reach the support key, so every declared projection would have lost `supported`), 4 minors. All fixed in rev 3.
 - 2026-12-29: from X313: `few_cluster_point_estimands` leaves `reruns-pending.md` with cleverly-tmle PR 1366 and gets a row in `recorded-before.md`. A change here that moves its `DRTMLE` projections adds its own change to that row, with a paired probe.
+- 2026-12-30: independent challenge of plan rev 3 at cleverly-tmle `3447345d2`: 1 blocker, 14 majors, 1 minor, not checked yet. On hold.
+- 2026-12-30: check of the challenge: every finding holds at least in part, none is a blocker, 8 majors, all found by the challenge: a term extrapolated to a site without an arm (1), a spline reduction that reads `supported` (6), a reference that a right build fails (9), learner refusals and paths left out of the code plan (11, 12), a control that can pass on a plain TMLE (13), the size (14), a few-cluster rerun that is not due (15).
+- 2026-12-30: plan rev 4: with declared probabilities the fit is the ordinary TMLE minus one term of known mean zero, with its regression read only at indices where it was fitted. No second fluctuation.
+- 2026-12-30: review of rev 4: no blocker, 1 major (clipping the index still extrapolates inside its range; now the nearest training index), 8 minors. All fixed in rev 4, with every number of 2a run again.
+- 2026-12-30: second and last round of the independent review: no blocker. Its check confirmed 2 majors, both found by the review: the few-cluster probe never read the study's bias gate, and the joint solve left the third arm's scores unsolved. Both fixed in rev 5, with 7 minors and a nit. The estimator did not change.
+- 2026-12-30: [built](build-report.md) at `fba5e8fa`. Rev 6 settles two things after numbers were seen, for the review to judge: the reference check reads the root mean square of the curve gap, and a fitted column below 1e-12 of its natural size counts as zero. Before the second, rounding noise became directions and four exact-law tests failed.

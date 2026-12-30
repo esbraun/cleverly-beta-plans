@@ -1,0 +1,13 @@
+silent (0.08713535916488536, 0.0006736299824353572, 0.00216344204362253)
+the scores 'S' and 'Z' are too close for one fit to tell the
+wrong (0.006997666794670204, 0.07988760231627921, 0.014414530861159321)
+the scores 'S' and 'Z' are too close for one fit to tell the
+noise (0.008746477497756288, 0.022251775096223923, 0.35638906660777253)
+the scores 'S' and 'Z' are too close for one fit to tell the
+cluster (0.005311801118786151, 0.002945003946965245, 0.03443484651979719)
+the scores 'S' and 'Z' are too close for one fit to tell the
+replicates (0.0022060781275118476, 6.471870042143494e-05, 0.03177273757061336)
+the scores 'S' and 'Z' are too close for one fit to tell the
+small (1.9498491121725853e-06, 5.021012262794436e-06, 8.044403486615082e-05)
+kept
+Counter({'dropped': 250, ('pred', 'ok'): 100, ('round', 'ok'): 100, ('binary', 'ok'): 100, ('recal', 'ok'): 100, ('sameSplit', 'ok'): 100})

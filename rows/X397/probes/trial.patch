@@ -1,0 +1,174 @@
+--- a/src/cleverly/inference/_projection_leverage.py	2026-12-30 14:04:21.191319090 +0000
++++ b/src/cleverly/inference/_projection_leverage.py	2026-12-30 14:19:32.598076989 +0000
+@@ -350,6 +350,8 @@
+     fold: IntArray | None = None
+     solves: bool = True
+     offset: FloatArray | None = None
++    outcome: bool = False
++    equal: bool = False
+ 
+ 
+ class UnitVariances:
+@@ -790,6 +792,8 @@
+     linearized: FloatArray | None = field(default=None, repr=False, compare=False)
+     outcomes: tuple[OutcomeRows, ...] = field(default=(), repr=False, compare=False)
+     variance: FloatArray | None = field(default=None, repr=False, compare=False)
++    unscaled: tuple = field(default=(), repr=False, compare=False)
++    scale_gap: FloatArray | None = field(default=None, repr=False, compare=False)
+ 
+     @property
+     def row_floor(self) -> float:
+@@ -849,9 +853,15 @@
+         out = np.zeros(a.shape[0])
+         if self.lost:
+             total = self.units.quadratic(a).sum(axis=0)
++            if self.scale_gap is not None:
++                total = total + np.einsum("mp,pq,mq->m", a, self.scale_gap, a)
+             safe = np.where(total > 0.0, total, 1.0)
+             for form in self.lost:
+                 out = np.maximum(out, np.einsum("mp,pq,mq->m", a, form, a) / safe)
++        for own, whole in self.unscaled:
++            top = np.einsum("mp,pq,mq->m", a, own, a)
++            base = np.einsum("mp,pq,mq->m", a, whole, a)
++            out = np.maximum(out, top / np.where(base > 0.0, base, 1.0))
+         if self.form is not None:
+             out = np.maximum(out, self.form.unseen_shares(a, self.units))
+         for entry in self.unread:
+@@ -1046,6 +1056,16 @@
+     return float(DecidingDesign(units, units).deciding_dfs(np.ones((1, 1)))[0])
+ 
+ 
++def _weighted_blocks(block, weights):
++    if block is None:
++        return None
++    on = np.asarray(weights, dtype=float).reshape(-1) > 0.0
++    out = np.zeros(block.size, dtype=np.int64)
++    if on.any():
++        out[on] = np.unique(block[on], return_inverse=True)[1].reshape(-1)
++    return out
++
++
+ @dataclass(frozen=True)
+ class PointLeverage:
+     """How a point fit solved its fluctuation, which the pull of its residual reads.
+@@ -1149,7 +1169,9 @@
+             pooled_covariance(r, active, score, spread=spread, unit=self.binary),
+             loading,
+             metric=metric,
+-            fold=self.block,
++            fold=_weighted_blocks(self.block, weights),
++            outcome=True,
++            equal=self.linear and self.binary,
+             solves=solves,
+         )
+ 
+@@ -1624,8 +1646,19 @@
+             maps = np.broadcast_to(np.eye(size), square.shape)
+             laws.append(FormBlock(units, maps, square, np.zeros_like(square)))
+ 
++    unscaled = []
++    gap = np.zeros((size, size))
++    whole_own_lost, whole_taken_lost = own_lost, taken_lost
+     for piece in pieces:
+         count, residuals, terms = _shape(piece)
++        point = piece.solves and residuals == 1 and piece.fold is not False and hasattr(piece, 'outcome') and piece.outcome
++        sigma2 = 1.0
++        if point:
++            sigma2 = float(piece.covariance.matrix[0, 0])
++            piece = replace(piece, covariance=PooledCovariance(np.eye(1), piece.covariance.spread))
++        own_lost, taken_lost = np.zeros((size, size)), np.zeros((size, size))
++        unit_total = np.zeros((size, size))
++        mass = left = left2 = 0.0
+         loading = inverse @ np.asarray(piece.loading, dtype=float)
+         solved: list[_Solved] = []
+         if piece.solves:
+@@ -1656,6 +1689,20 @@
+                 units = units // blocks
+             score, root, pull, design = _piece_block(piece, rows)
+             factors = root @ loading.T
++            if point:
++                unit_total += np.einsum('irp,irq->pq', factors, factors)
++                rf = np.zeros(rows.size, dtype=int) if piece.fold is None else piece.fold[rows]
++                al = design[:, 0] * _take(piece.pull, rows); sc = design[:, 0] * _take(piece.score, rows)
++                sp = np.sum(root[:, 0] ** 2, axis=1); nn = np.sum(sc ** 2, axis=1); on = (nn > 0) & (sp > 0)
++                va = np.where(on, sp / np.where(on, nn, 1.0), 1.0)
++                for code in np.unique(rf[on]).tolist():
++                    at = np.flatnonzero(on & (rf == code)); one = solved[code]
++                    d = al[at] @ one.white.T; u = sc[at] @ one.white.T
++                    phi = np.clip(1.0 - 2.0 * np.sum(d * u, axis=1) + np.einsum('ip,pq,iq->i', d, one.total, d) / va[at], 0, None)
++                    phi = np.where(phi < ZERO_VARIANCE, 0.0, phi)
++                    ww = _take(piece.score, rows)[at, 0]
++                    mass += ww.sum(); left += (ww * phi).sum(); left2 += (ww**2 * phi).sum()
++                factors = factors * math.sqrt(sigma2)
+             by_row.add_factors(place[rows], factors, first)
+             if not piece.solves:
+                 free[place[rows]] += score @ loading.T
+@@ -1692,7 +1739,7 @@
+                         has & ~alone, 1.0 / np.sqrt(np.where(alone, 1.0, fitted)), 0.0
+                     )
+                     if np.any(alone):
+-                        z = factors[at[alone], 0]
++                        z = (root[at[alone]] @ loading.T)[:, 0]
+                         own_lost += z.T @ z
+                         taken_lost += z.T @ z
+                 curve[place[rows]] += (factor[:, None] * score) @ loading.T
+@@ -1700,7 +1747,7 @@
+             spread_g = np.add.reduceat(np.swapaxes(root, 1, 2) @ root, starts, axis=0)
+             pull_g = np.add.reduceat(pull, starts, axis=0)
+             if own_codes is not None:
+-                by_unit.add(units, loading @ spread_g @ loading.T)
++                by_unit.add(units, sigma2 * loading @ spread_g @ loading.T)
+             member = np.repeat(np.arange(starts.size), np.diff(np.append(starts, rows.size)))
+             for code in np.unique(fold).tolist():
+                 at = np.flatnonzero(fold == code)
+@@ -1715,7 +1762,7 @@
+                 matrices, own, taken = _unit_roots(*law, one.total)
+                 back = loading @ one.back
+                 if replicates is not None:
+-                    solved_laws[code].append(FormBlock(units[at], back @ matrices, *law))
++                    solved_laws[code].append(FormBlock(units[at], back @ matrices, sigma2 * law[0], law[1]))
+                 own_lost += back @ own @ back.T
+                 taken_lost += back @ taken @ back.T
+                 maps = back @ matrices @ one.white
+@@ -1730,6 +1777,32 @@
+             for held in solved_laws
+             if held
+         )
++        if point and piece.equal and codes is None:
++            d0 = _take(piece.design, np.arange(count))[:, 0]; w0 = _take(piece.score, np.arange(count))[:, 0]
++            pf = np.zeros(count, dtype=int) if piece.fold is None else piece.fold
++            u0 = d0 * w0[:, None]; al0 = d0 * _take(piece.pull, np.arange(count))[:, 0][:, None]
++            z0 = u0 @ loading.T; res = _take(piece.residual, np.arange(count))[:, 0]
++            act = np.sum(u0**2, axis=1) > 0; own_lost = np.zeros((size, size)); taken_lost = own_lost.copy()
++            mass = left = left2 = 0.0
++            for code in np.unique(pf[act]):
++                at = act & (pf == code); inv = np.linalg.pinv(al0[at].T @ u0[at])
++                d1 = al0[at] @ inv; tot = u0[at].T @ u0[at]
++                ph = 1 - 2 * np.sum(d1 * u0[at], axis=1) + np.einsum('ip,pq,iq->i', d1, tot, d1) / np.sum(u0[at]**2, axis=1) * 1.0
++                ph = np.where(ph < 1e-10, 0.0, ph); z1 = z0[at][ph == 0]; own_lost = own_lost + z1.T @ z1
++                mass += w0[at].sum(); left += (w0[at] * ph).sum(); left2 += (w0[at]**2 * ph).sum()
++            taken_lost = own_lost.copy(); unit_total = z0[act].T @ z0[act]
++            sigma2 = float(np.sum(w0 * res**2) / w0.sum())
++        if point:
++            nu = left**2 / left2 if left2 > 0 else 0.0
++            if nu < 3.0 - 1e-6:
++                unscaled += [(own_lost, unit_total), (taken_lost, unit_total)]
++                scale = sigma2
++            else:
++                scale = sigma2 * mass / left
++            own_lost = own_lost * scale; taken_lost = taken_lost * scale
++            gap += (scale - sigma2) * unit_total
++        whole_own_lost = whole_own_lost + own_lost; whole_taken_lost = whole_taken_lost + taken_lost
++    own_lost, taken_lost = whole_own_lost, whole_taken_lost
+     if codes is not None and replicates is None:
+         curve *= _centring_factor(codes, centring)[:, None]
+     curve += free
+@@ -1750,7 +1823,7 @@
+         assert codes is not None
+         form = ReplicateForm(ReplicateForm.factor(replicates, codes), laws, by_unit)
+         curve = curve @ form.change.T
+-    record = DecidingDesign(by_unit, by_row, lost, tuple(missed), cross_fitted, form)
++    record = DecidingDesign(by_unit, by_row, lost, tuple(missed), cross_fitted, form, unscaled=tuple(unscaled), scale_gap=gap)
+     # A cause of which no two rows of a node share a value has no silent row in any combination.
+     repeated = {block.cause for block in outcomes if block.repeats}
+     kept = tuple(block.mapped(inverse) for block in outcomes if block.cause in repeated)

@@ -2,7 +2,7 @@
 title: Let the fast longitudinal bootstrap run when a panel has fewer than ten distinct rows
 status: free
 owner: none
-next: fix, with [dedup.py](../X345/evidence-review/dedup.py) as the failing case
+next: fix, with [dedup.py](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/evidence-review/dedup.py) as the failing case
 ---
 
 ## Log

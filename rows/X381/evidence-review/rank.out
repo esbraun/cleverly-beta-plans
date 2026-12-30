@@ -1,0 +1,11 @@
+21 0 supported 5.0 -0.960169 0.970769
+21 1 experimental 5.0 -0.960169 0.970769
+21 2 supported 5.0 -0.960169 0.970769
+21 3 experimental 5.0 -0.960169 0.970769
+26 0 supported 5.0 0.985355 0.982474
+26 1 the score assessment's log-ratio fluctuation and its calibration projection did not settle: the calibrated sco
+26 2 supported 5.0 0.985355 0.982474
+26 3 experimental 5.0 0.985355 0.982474
+1e-05 [[30, 0, 0], [28, 1, 1], [30, 0, 0], [28, 2, 0]]
+0.01 [[28, 2, 0], [28, 2, 0], [28, 2, 0], [28, 2, 0]]
+done

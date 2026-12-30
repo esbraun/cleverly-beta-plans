@@ -1,0 +1,11 @@
+beside a fixed plan | calls 100 | {'ey_regimen[q, fold average]': (0.322, 0.1294, 0.2636), 'ey_regimen[fixed]': (0.3518, 0.1338, 0.1242), 'ate_regimen[fixed vs q, fold average]': (0.0298, 0.1272, 0.2969)}
+order swapped | calls 100 | {'ey_regimen[fixed]': (0.3518, 0.1338, 0.1242), 'ey_regimen[q, fold average]': (0.322, 0.1294, 0.2636), 'ate_regimen[fixed vs q, fold average]': (0.0298, 0.1272, 0.2969)}
+fitted at both visits | calls 200 | {'ey_regimen[q, fold average]': (0.3326, 0.1562, 0.2337)}
+weights, one cluster of weight 0 | calls 96 | {'ey_regimen[q, fold average]': (0.3363, 0.1245, 0.254), 'ey_regimen[fixed]': (0.3372, 0.1121, 0.0987), 'ate_regimen[fixed vs q, fold average]': (0.0009, 0.1153, 0.261)}
+n_jobs=2 | calls 4 | {'ey_regimen[q, fold average]': (0.322, 0.1294, 0.2636), 'ey_regimen[fixed]': (0.3518, 0.1338, 0.1242), 'ate_regimen[fixed vs q, fold average]': (0.0298, 0.1272, 0.2969)}
+mapping | calls 100 | {'ey_regimen[q, fold average]': (0.322, 0.1294, 0.2636), 'ey_regimen[fixed]': (0.3518, 0.1338, 0.1242), 'ate_regimen[fixed vs q, fold average]': (0.0298, 0.1272, 0.2969)}
+a policy that holds one value per row of the data | calls 0 | {'ey_regimen[q, fold average]': (0.3657, 0.1344, 'jackknife_refit_plugin')}
+one cluster has the only level 2 | LongitudinalError treatment node 'A2' is missing level(s) [2] in training fold 3; every treatment-mechanism training set must contain every observed level. The split reads no tre
+oracle | this version 0.2636036682017266 | each fold's policy by hand 0.13096250984561228 | equal False
+RieszLTMLE twin | CapabilityError this policy is outside the Riesz engine's initial catalog: a longitudinal node, an atom-valued piece, a tuned cap, a vector dose, a randomized policy or a categorical label map has no Riesz adapter, a
+survival outcome | calls 100 | {'risk_regimen[q, fold average @ t=1]': (0.1458, 0.0208, 0.0239), 'risk_regimen[q, fold average @ t=2]': (0.3177, 0.0349, 0.0402)}

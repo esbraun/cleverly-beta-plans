@@ -1,0 +1,16 @@
+24000 32320 32320 0
+zero treated pilot [475, 540, 1010, 1142, 1253, 1329, 1657, 1880]
+loss gate 0.0024564991789349645 0.012081526257286297 0.9999999961044703 0.9605923875317713 0.9976440286453241
+light joint 1.0
+rare joint 0.9991
+rare_mid joint 0.99995
+rare_high joint 0.99831
+rare_low joint 0.99998
+rare_zero joint 0.96069
+unequal joint 1.0
+swapped joint 1.0
+static_late joint 1.0
+weakest [('rare_zero loss', np.float64(0.96069)), ('rare_high loss', np.float64(0.99831)), ('rare loss', np.float64(0.9991)), ('rare_mid binomial', np.float64(0.99995)), ('rare_low loss', np.float64(0.99998)), ('light loss', np.float64(1.0)), ('light coverage', np.float64(1.0))]
+Margins(confidence_level=0.99, alpha=0.05, bootstrap_replicates=10000, standardized_bias=0.25, coverage_floor=0.9, over_coverage_ceiling=0.99, se_ratio_sanity=(0.8, 1.2), calibration_se_ratio=(0.93, 1.07), calibration_coverage=(0.92, 0.98), type_i_margin=0.05, paired_difference=0.15, rmse_noninferiority=1.1, coverage_noninferiority=-0.025, calibration_noninferiority=0.05) primary loss & coverage 0.99982
+pilot test passed
+pilot test also passes ignoring losses

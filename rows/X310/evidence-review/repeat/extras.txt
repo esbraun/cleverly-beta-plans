@@ -1,0 +1,25 @@
+gap ran Estimate gap -0.10 SE (in sample 0.06721, cross-fitted 0.07369). In-sample to out-of-fold risk ratio: propensity 0.994, outcome 0.978. 
+measurement 0.0 The declared measurement error changes the target, toward the confounded contrast. The draws describe how far the estimate moves under that error, and the report states no verdict. None
+measurement None
+subset RefutationTest(subset, mean=0.109, sd=0.0095, no pass or fail)
+gap ran Estimate gap +0.00 SE (in sample 0.07369, cross-fitted 0.07369). In-sample to out-of-fold risk ratio: propensity 1.000, outcome 1.000. 
+measurement 0.0 The declared measurement error changes the target, toward the confounded contrast. The draws describe how far the estimate moves under that error, and the report states no verdict. None
+measurement None
+subset RefutationTest(subset, mean=0.109, sd=0.0095, no pass or fail)
+(5, 1) None
+gap ran Estimate gap +0.28 SE (in sample 0.06721, cross-fitted 0.0495). In-sample to out-of-fold risk ratio: propensity 0.985, outcome 0.898. 
+measurement 0.0 The declared measurement error changes the target, toward the confounded contrast. The draws describe how far the estimate moves under that error, and the report states no verdict. None
+measurement None
+subset RefutationTest(subset, mean=0.0828, sd=0.0231, no pass or fail)
+gap failed The in-sample refit failed: DataError: frozen_folds must hold one split of the refit's rows per repeat; got 3 split(s) for 1 repeat(s) 
+measurement 0.0 The declared measurement error changes the target, toward the confounded contrast. The draws describe how far the estimate moves under that error, and the report states no verdict. None
+measurement None
+subset RefutationTest(subset, mean=0.0828, sd=0.0231, no pass or fail)
+(2, 3) None
+plan MethodConfigurationError TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+plan MethodConfigurationError TMLE cross-fits one split of 3 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+plan MethodConfigurationError TMLE cross-fits one split of 4 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+pooled ((0.06727015095297229, 0.06114674234121834, (-0.05284382815435122, 0.18452563276377792), 0.2730459452496309), 'Support(label=\'experimental\', reason="This is the pooled report of a fit whose result')
+builtins MethodConfigurationError the fit cross-fits one split of 4 folds. A split with few folds adds variance that the influence-curve standard error and the Satterthwaite degrees of freed
+cleverly.learners.crossfit MethodConfigurationError the fit cross-fits one split of 4 folds. A split with few folds adds variance that the influence-curve standard error and the Satterthwaite degrees of freed
+cleverly.longitudinal.structural ((0.05749007235897448, 0.06183369309107327, (-0.06378997086641834, 0.17877011558436728), 0.35263377667301504), 'Support(label=\'experimental\', reason="No registered study covers this configuration. ')

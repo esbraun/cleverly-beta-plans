@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: waiting for independent review of plan rev 6, commit `78f36550` (short repeat: B1, B3, M1, E1 only)
-owner: thread "Plan fix for event-free thin nodes [X353]"
-next: the short repeat of the challenge, then the implementation (after X337)
+status: waiting for the repeat of the independent review of the finished change (cleverly-tmle branch `claude/project-thread-qe7h19`)
+owner: build thread (claude/project-thread-qe7h19)
+next: the repeat of the independent review, which reads the repairs, then the runs of the six floors and of the study ([progress](progress.md))
+hold: no launch and no merge until the repeat of the independent review clears the repairs
 ---
 
 ## Log
@@ -21,3 +22,15 @@ next: the short repeat of the challenge, then the implementation (after X337)
 - 2026-12-28: [Independent challenge](independent-plan-review.md) of rev 5 and its [check](independent-plan-review-check.md): 0 blockers, 5 majors, 4 minors. The challenge of the plan found four of the majors: the cuts count rows where clusters count (B1), empty paths newly refuse the covariance matrix and leave the band (B3), no gated cell shows what static plans gain (M1), and a wrong order of the cuts passes every check (M2). The check found the fifth: a valid fit with weight-0 rows crashes (E1). No hold. A short repeat is due.
 - 2026-12-28: Plan rev 6 (`78f36550`) answers the challenge: cuts by cluster total, the covariance and band refusal stated and tested, a gated static cell `static_late` with its pilot, a test against the order by inverse chance, and shipped cells kept where only weight-0 rows take a level. Waits for the short repeat.
 - 2026-12-29: X347 landed first (`354385f6`), not after this row as section 8 of the plan assumes. This row's build therefore sets the new `mass` field on the cells that `_limit_cells` in `longitudinal/hazard.py` makes.
+- 2026-12-30: [Second round](independent-plan-review-repeat.md) of the challenge on rev 6 and its [check](independent-plan-review-repeat-check.md): 1 blocker, 3 majors, 2 minors, all confirmed, found by the challenge of the plan. The blocker: the wider standard error lifted a withheld status of the unseen-history rule. The majors: the cells of X347 lack the new fields, the argument for clusters claimed too much, and no gate saw an interval that is far too wide.
+- 2026-12-30: Plan rev 7 (`5d2f32c7`), final. The unseen-history rule keeps today's variance, the cell without a follower is gone because X355 covers it, and the study has a ceiling on width. A fresh check that wrote neither side finds the blocker and the majors closed; its 9 minors are in the text. This replaces the entry of 2026-12-29: `_limit_cells` does not change.
+- 2026-12-30: claimed for the build.
+- 2026-12-30: Library change and tests pushed. No flagged fit in the studies not yet replayed, and `boundary-node-ltmle` stands after a refit of its primary at both versions ([progress](progress.md)).
+- 2026-12-30: [Implementation review](implementation-review.md): 1 blocker, 1 major, 7 minors. The blocker is in the plan: `few-cluster-longitudinal-designs` has a gate on the upper end of the SE ratio, so its floors can turn. The stop rule of section 2a.4 is met. Plan rev 8 adds section 5a: replay every entry that the change can reach and raise those that turn.
+- 2026-12-30: [Independent review](independent-review-5a.md) of section 5a: 2 blockers and 7 smaller findings, all confirmed ([check](independent-review-5a-check.md)). A screen of 100 draws cannot stand for the rule, and X337 changed the fits since the run.
+- 2026-12-30: Plan rev 10 narrows section 5a. An end-of-study interval cannot move, and no survival or competing-risk estimate reads `supported` below 40 clusters. So the 200 curve entries read 40, marked as not measured, no supported label is lost, and the measurement follows after the merge.
+- 2026-12-30: [Second review](independent-review-5a-2.md) of section 5a: 4 blockers, 4 majors, all confirmed ([check](independent-review-5a-2-check.md)). An end-of-study interval can move, and the measuring tool could not certify a floor. Plan rev 11: 358 floors read 40, not verified for this version, and the six with a supported label are measured in full before the merge. One that is not cleared reads 40 as well.
+- 2026-12-30: `outcome-floor-targeting` refitted where its intervals move: no gate turns.
+- 2026-12-30: the finished change asks for its independent review, with the design of the study and the tool for the six floors. Held until the review is checked.
+- 2026-12-30: [Independent review](independent-review.md) of the finished change: 7 blockers, 5 majors, 3 minors, all but one confirmed ([check](independent-review-check.md)). The change, the study and the tool for the six floors are repaired (cleverly-tmle `ad1c3101`, plan rev 12). Two rules changed: cells without a weight at the plan are cut by the row's own clever weight, and an estimate that reads an event-free cell is `experimental` under `G45`, `G62` and `G63`. Held until the repeat clears the repairs.
+- 2026-12-30: [Second independent review](independent-review-2.md), unfinished: the study may start (1 minor), the tool has 2 majors, repaired ([check](independent-review-2-check.md)). The verdict on the change is still due.

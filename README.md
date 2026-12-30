@@ -39,7 +39,7 @@ their step does not use.
 | How does a row move from plan to merge? Who does what? How do I close a row? | [guide/process.md](guide/process.md) |
 | Which reviews does a statistical row need, and when? | [guide/early-challenge.md](guide/early-challenge.md) |
 | How do I design, review, brief, run or read a study? What do I do with a red cell? | [guide/studies.md](guide/studies.md) |
-| Where should Python studies run? How do I use the Google VM fallback? | [Placement](guide/studies.md#where-a-study-runs) and [VM instructions](guide/study-vm.md) |
+| Where should Python studies run? How do I use the Google VMs? | [Placement](guide/studies.md#where-a-study-runs) and [VM instructions](guide/study-vm.md) |
 | Is this extension allowed? Which estimator form? How do I cite? | [guide/science.md](guide/science.md) |
 | Why does this command fail here? What are the machine limits and traps? | [guide/environment.md](guide/environment.md) |
 | How do I check out either repo without filling the disk? | [Checkouts and disk space](guide/environment.md#checkouts-and-disk-space) |

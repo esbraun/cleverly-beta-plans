@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan final, build not started. The merge was stopped by a blocker in the rule ([registered-reading.md](registered-reading.md)). Hold set.
-- Branches: `codex/x334` in cleverly-tmle, at `d68f6ab2`. `claude/project-thread-8cr0rq` holds the study run and its registration on top.
-- Open PRs: cleverly-tmle 1361. It conflicts with main, and its CI is red at `d68f6ab2`: the hold, the docs check (pages to update or waive in the body), and the missing return type of the study driver. The last is fixed at `f850083a` on the second branch.
+- State: the flag is built and reviewed ([review](build-review-flag.md)): no blocker, 1 major (the label of `AdaptiveIPTW` policy contrasts) and 4 minors in repair. Hold set.
+- Branches: `codex/x334` in cleverly-tmle, at `61b1a14a`, with main merged at `5207cf10`. The run and registration at `f850083a` on `claude/project-thread-8cr0rq` read a rule that no longer ships.
+- Open PRs: cleverly-tmle 1361, red by the hold and by two doc waivers that its body now holds.
 - Running jobs: none. The scan of the registered contrasts is complete.
 - Open decisions: none. On 2026-12-29 Eric chose form A ([forms](registered-reading.md#what-the-simplest-safe-forms-would-cost)) and accepted the limit 1.3 although its test on fresh draws failed ([plan](plan.md#how-the-limit-of-the-flag-was-set-and-tested)).
-- Next step: the plan (rev 19) is final. Build from `codex/x334` with main merged first, declare the three studies, review, run ([order](plan.md#8-order-of-work)).
+- Next step: check the repair, review the design of the three declarations, then run them ([order](plan.md#8-order-of-work)).
 
 ## Plan review passes
 

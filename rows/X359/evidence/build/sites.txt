@@ -1,0 +1,178 @@
+9b4238dfe1211a47b09829e2f46e2d6b77cd3051
+fcae02df915bfdb07c1e94d8c87d6d709453331f
+codex/x359
+aa4adcf4928e3daf0674aa5a57b833546a05390b
+0a4e337e240c900744cf2e361f07414d3922598d
+diff --git a/src/cleverly/_inference_status.py b/src/cleverly/_inference_status.py
+@@ -1189 +1189 @@ NO_CONSTANT_ARM_BANDS: Final[str] = (
+@@ -1987 +1987 @@ STATUS_RECORDS: Mapping[str, StatusRecord] = MappingProxyType(
+@@ -1989,3 +1989,4 @@ STATUS_RECORDS: Mapping[str, StatusRecord] = MappingProxyType(
+@@ -2201 +2202 @@ STATUS_RECORDS: Mapping[str, StatusRecord] = MappingProxyType(
+@@ -2208 +2209,2 @@ STATUS_RECORDS: Mapping[str, StatusRecord] = MappingProxyType(
+@@ -2233 +2235,6 @@ STATUS_RECORDS: Mapping[str, StatusRecord] = MappingProxyType(
+diff --git a/src/cleverly/_support.py b/src/cleverly/_support.py
+@@ -5049 +5049 @@ def score_reason(check: Any) -> str | None:
+@@ -5066 +5066,2 @@ def score_reason(check: Any) -> str | None:
+diff --git a/src/cleverly/estimators/iptw.py b/src/cleverly/estimators/iptw.py
+@@ -90,0 +91,2 @@ from ..inference.influence import (
+@@ -92,0 +95 @@ from ..inference.influence import (
+@@ -114 +117 @@ from .reduced import _reduced_column
+@@ -2003 +2006,3 @@ class AdaptiveIPTW(TMLE):
+@@ -2006,0 +2012,16 @@ class AdaptiveIPTW(TMLE):
+@@ -2009 +2030,6 @@ class AdaptiveIPTW(TMLE):
+@@ -2045 +2071 @@ class AdaptiveIPTW(TMLE):
+@@ -2056 +2082,6 @@ class AdaptiveIPTW(TMLE):
+@@ -2067,0 +2099 @@ class AdaptiveIPTW(TMLE):
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+@@ -283,0 +284 @@ from ..inference.influence import (
+@@ -286,0 +288 @@ from ..inference.influence import (
+@@ -1505,0 +1508,86 @@ def _fit_defaults() -> dict[str, Any]:
+@@ -1514,3 +1602,2 @@ def score_verdict_support(
+@@ -1542,6 +1628,0 @@ def score_verdict_support(
+@@ -1549,0 +1631 @@ def score_verdict_support(
+@@ -1552,2 +1634 @@ def score_verdict_support(
+@@ -1582 +1663 @@ def _separated_outside_constant_arms(result: TMLEResult) -> bool:
+@@ -10187,0 +10269 @@ class TMLE:
+@@ -10230,0 +10313 @@ class TMLE:
+@@ -10256,0 +10340 @@ class TMLE:
+@@ -10272,0 +10357 @@ class TMLE:
+@@ -10876,0 +10962 @@ class TMLE:
+@@ -10890,0 +10977 @@ class TMLE:
+@@ -11672,0 +11760 @@ class TMLE:
+@@ -11677,4 +11765,2 @@ class TMLE:
+@@ -11835,7 +11921,2 @@ class TMLE:
+@@ -11843 +11924,3 @@ class TMLE:
+@@ -11877 +11960 @@ class TMLE:
+@@ -11890 +11973,2 @@ class TMLE:
+@@ -11898 +11982 @@ class TMLE:
+@@ -11904 +11988,5 @@ class TMLE:
+@@ -11913 +12001,2 @@ class TMLE:
+@@ -11966,0 +12056,2 @@ class TMLE:
+@@ -11985,0 +12077,4 @@ class TMLE:
+@@ -11999 +12094 @@ class TMLE:
+@@ -12009,0 +12105 @@ class TMLE:
+@@ -12133,0 +12230 @@ class TMLE:
+@@ -12183,0 +12281 @@ class TMLE:
+@@ -12866,0 +12965 @@ def _coefficients_on_constant_cells(
+@@ -12900,0 +13000,2 @@ def _coefficients_on_constant_cells(
+@@ -12924 +13025,6 @@ def _coefficients_on_constant_cells(
+@@ -12930,0 +13037,2 @@ def _coefficients_on_constant_cells(
+@@ -12936 +13044 @@ def _coefficients_on_constant_cells(
+@@ -12947 +13055 @@ def _coefficients_on_constant_cells(
+@@ -12970,0 +13079 @@ def _pattern_has_constant_cell(
+@@ -12985,0 +13095,2 @@ def _pattern_has_constant_cell(
+@@ -12994 +13105 @@ def _pattern_has_constant_cell(
+diff --git a/src/cleverly/inference/influence.py b/src/cleverly/inference/influence.py
+@@ -1870,0 +1871,11 @@ def curve_acceleration(curve: FloatArray, *, rows: Any = None, centered: bool =
+@@ -1877,0 +1889 @@ def constant_outcome_cells(
+@@ -1882,0 +1895,2 @@ def constant_outcome_cells(
+@@ -1896,0 +1911,3 @@ def constant_outcome_cells(
+@@ -1920,0 +1938,2 @@ def constant_outcome_cells(
+@@ -1924 +1943 @@ def constant_outcome_cells(
+diff --git a/src/cleverly/targets/base.py b/src/cleverly/targets/base.py
+@@ -585,0 +586,2 @@ class TargetContext:
+src/cleverly/estimators/tmle.py
+1508 def _score_equations(result: TMLEResult, check: Any) -> Any:
+1594 def score_verdict_support(
+2204 def _inference_status(self, data: CausalData) -> InferenceStatus:
+2552 def _uses_corrections(self) -> bool:
+3597 def _plan_extras(
+5337 pair = g_bounds_for(group, mean, conditional)
+5593 solved_corrections=self._uses_corrections(),
+9492 def _nuisances(
+9659 pair = g_bounds_for(group, config.g_bounds, config.g_bounds_conditional)
+10143 bounds = g_bounds_for(group, mean_bounds, conditional_bounds)
+10162 elif needs_reduction(nuisance, group):
+11118 def _solve(
+11226 def _reduction(self, data: CausalData, nuisance: NuisanceEstimates) -> ReductionSpec | None:
+11294 def _solve_reduction(
+11436 def _solve_rows(
+11743 def _estimates_for(
+11849 context = TargetContext(
+11867 corrections=corrections,
+12575 def correction_parts(
+src/cleverly/estimators/drtmle.py
+254 class ReducedFit:
+457 def projection_refusal(estimator: Any, data: Any) -> Refusal | None:
+839 def _uses_corrections(self) -> bool:
+842 def _inference_status(self, data: CausalData) -> InferenceStatus:
+905 def _foldwise(self) -> bool:
+938 def _reduction_configuration_refusal(
+1010 def _validate_drtmle_settings(self) -> None:
+1093 def _nuisances(
+1247 def _plan_extras(
+1441 def _reduction(self, data: CausalData, nuisance: NuisanceEstimates) -> ReductionSpec | None:
+1601 def _fit_reduced(
+1641 kept_roles = {
+1660 def _fit_reduced_at(
+1743 def _check_drtmle(self, data: CausalData, conditions: list[Refusal] | None = None) -> None:
+1882 def _refuse_classifier_regression_slots(self, route: str) -> None:
+src/cleverly/estimators/targeting.py
+1421 class ReductionFluctuation:
+1560 def needs_reduction(nuisance: NuisanceEstimates, group: TargetGroup) -> bool:
+1738 def slabs_of(
+1803 def outcome_carry(
+1977 def _reduction_submodel(
+1994 def solve_with_reduction(
+2239 def outcome_carry() -> tuple[CarryItem, ...]:
+src/cleverly/estimators/reduced.py
+158 def _replace_families(base: ReducedSet, fresh: dict[ReducedFamily, FloatArray]) -> ReducedSet:
+187 class ReducedSet:
+286 def bounded_gr1(self, bounds: tuple[float, float]) -> FloatArray:
+471 def fit_reduced(
+1167 def _foldwise_column(
+src/cleverly/estimators/iptw.py
+1082 def _uses_corrections(self) -> bool:
+1126 def _inference_status(
+1260 def _nuisances(
+1319 def _plan_extras(
+src/cleverly/inference/influence.py
+330 def bounded_status(
+6463 def reduced_correction_parts(
+7272 def effect_modification_coefficients(
+src/cleverly/inference/replicate.py
+560 if fluctuation is None or not fluctuation.converged or fluctuation.reduction is not None:
+src/cleverly/targets/base.py
+667 return effect_modification_coefficients(
+src/cleverly/_support.py
+2131 def _fixed_basis_transforms() -> tuple[type, ...]:
+2286 def _in_sample_learners(estimator: Any, data: Any) -> list[Any]:
+2892 options["reduced_crossfit"] = "foldwise" if estimator._foldwise() else "pooled"
+5422 (g_bounds_for(group, mean, conditional), group in CONDITIONAL_GROUPS) for group in groups
+src/cleverly/_support_families/_build.py
+src/cleverly/_support_families/_projection.py
+src/cleverly/_inference_status.py
+2705 def precedent_status(statuses: Iterable[str]) -> InferenceStatus:
+src/cleverly/validation/score.py
+852 fluctuation.reduction is not None
+856 corrections=corrections,
+914 and fluctuation.reduction is not None
+1126 or fluctuation.reduction is not None
+src/cleverly/validation/drtmle.py
+887 def _term_rows(
+src/cleverly/validation/_fit_record.py
+src/cleverly/validation/_learner_assessment.py
+src/cleverly/validation/_score_summary.py
+src/cleverly/_summary/vocabulary.py
+4367 GUARD_SENTENCES: Final[Mapping[str, str]] = MappingProxyType(
+src/cleverly/estimators/_method_summary.py
+729 return note("guard_scope", " ".join(vocabulary.GUARD_SENTENCES.get(g, g) for g in fit.guard))
+src/cleverly/effect_modification.py
+54 "DRTMLE_CURVE_TOOLS_REFUSAL",
+280 DRTMLE_CURVE_TOOLS_REFUSAL = Refusal(
+305 return DRTMLE_CURVE_TOOLS_REFUSAL
+src/cleverly/assessment.py
+1523 if fit is not None and not getattr(fit, "solved_corrections", False):
+1824 and not getattr(result, "solved_corrections", False)
+src/cleverly/sensitivity/positivity.py
+1095 bounds = g_bounds_for(group, result.config.g_bounds, result.config.g_bounds_conditional)
+1233 def group_clipping(
+1259 pair = g_bounds_for(group, result.config.g_bounds, result.config.g_bounds_conditional)
+1262 fluctuation.reduction is not None or fluctuation.mechanism is not None
+1478 return method == "drtmle" and bool(getattr(result, "solved_corrections", False))
+1964 return g_bounds_for(group, result.config.g_bounds, result.config.g_bounds_conditional)
+src/cleverly/sensitivity/_tilt_targeting.py
+423 if name == "DRTMLE" or getattr(result, "solved_corrections", False):
+536 bounds = g_bounds_for(group, config.g_bounds, config.g_bounds_conditional)
+src/cleverly/fluctuation/mechanism.py
+src/cleverly/fluctuation/reduced.py

@@ -1,11 +1,11 @@
-# Draft body of the cleverly-tmle pull request
-
-Fill in the places in brackets when briefs 6 and 7 are read. Drop a waiver that `python -m tests.docs_impact --worktree --body-file <this body>` no longer needs.
+<!-- claude-projects-attribution: {"github_login":"esbraun"} -->
+_Requested by **Eric** · [project thread](https://claude.ai/code/project/chan_013CscbJrJhves7imeu355zq?thread=cmsg_013CscbJrJhves7imeu355zqYGsM8BEn44nwaW5QL28BPp)_
 
 ## What this changes
 
-One cross-fitted split of two to four folds is refused in `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI`. In the two-fold study at n = 500, two-fold intervals of the last three covered less often
-than ten-fold ones, those of `TMLE` were not shown to cover as often, and five folds passed for all four. [`BlipProjection` and the repeated fits: readings of briefs 6 and 7.]
+One cross-fitted split of two to four folds is refused in `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI`. In the two-fold study at n = 500, two-fold intervals of all four covered less often
+than ten-fold ones in one of two cells, and five folds passed for all four. `BlipProjection` keeps running: five folds pass, and two folds end undetermined after every declared draw, which gives no
+ground to refuse them and none to extend their support. The page, a roadmap item and the stored rows say so.
 
 Support labels carry the fold count that the study behind them measured, and cover that count and every larger one. `five-fold-cvtmle` is registered, so the default point-treatment
 `TMLE` reads `supported` from five folds.
@@ -15,9 +15,13 @@ Read "One split of two folds" in `docs/technical-reference/cv-tmle.md` first. It
 Fits that ran before and are refused now: every one-split fit of the four estimators at two to four folds, including the two-fold configurations of `separable-effects` and `eliminated-competing-events`
 and the three-fold configuration of `point-shift-learned-density`. The same fits at five folds or more keep their label.
 
+Row: X310
+
 ## Evidence
 
-[CI counts.] Registered here: `five-fold-cvtmle`. The two-fold study is a decision study and has no registry record: `tests/unit/test_two_fold_package.py` reads its committed rows. No other study was rerun.
+Registered here: `five-fold-cvtmle`. The two-fold study is a decision study and has no registry record or manifest: `tests/unit/test_two_fold_package.py` recomputes its excess, shift and coverage at two and five folds from the committed rows (round 1 for all five
+estimators, round 2 for `TMLE` at its present standard error). No other study was rerun. The standard errors of `BlipProjection` changed after its run; `tests/canonical/recorded-before.md` says by how
+much, and five folds still pass.
 
 Shared-test edits:
 
@@ -25,8 +29,9 @@ Shared-test edits:
 - `tests/unit/summary_fixtures/` and the tests that read them: longitudinal, model, learner and setup fixtures fit five folds, and the two-cluster score comparison fits in sample. `tests/unit/test_longitudinal_learned_regimen.py` fits five folds.
 - `tests/studies/evidence/band_rerun.py`: `five-fold-cvtmle` joins the studies registered after the band flip (`POST_FLIP`).
 - `tests/tiers.py`, `tests/docs_map.py`, `tests/studies/evidence/{study_imports,registry,descriptions}.py`, `tests/studies/support_cases.py`: entries for the new modules and study.
-- `tests/studies/fold_floor.py`: the older studies that fitted two or three folds can run again.
+- `tests/studies/fold_floor.py`: the older studies that fitted two to four folds, two few-cluster studies among them, can run again.
 - Fold counts raised to those of the study behind the label, signatures with `n_folds`, and message text: see `git diff --stat tests/unit`. No study threshold changed.
+- Tests that main added since fit five folds too. Three that work out each fold by hand join `tests/few-fold-modules.txt`.
 - Tutorials now fit five folds, and their pinned numbers moved with them. In `interventions`, the screen's joint cell now moves the estimate as far as the flip alone, so that check reads
   "small beside the flip" instead of "negative and small".
 
@@ -46,13 +51,33 @@ Docs-waiver: docs/user-guide/capabilities.md: the Riesz estimators are exempt an
 Docs-waiver: docs/user-guide/estimands.md: every example there already fits five folds or ten
 Docs-waiver: docs/user-guide/plots.md: only a label's fold count changed, no plot did
 Docs-waiver: docs/user-guide/policies.md: every example there already fits five folds or more
+Docs-waiver: docs/user-guide/sensitivity.md: its replays keep their numbers, and only a refusal that stopped one is gone
 Docs-waiver: docs/user-guide/survival-fitting.md: no example there cross-fits with few folds
 Docs-waiver: docs/user-guide/survival.md: the drift-corrected estimator is exempt and unchanged
 
-A public `retarget` now refuses nuisances of another fold count, and a repeated `frozen_seeds` entry is refused.
+A public `retarget` now refuses nuisances of another fold count, and a repeated `frozen_seeds` entry is refused. On a fit that combines several splits it labels one draw as one split, and refuses a
+draw of two to four folds. `check_model().ltmle` is `None` where its split has two to four folds.
+
+Two faults of refits on given splits are fixed on the way: the overfit check compared such a `TMLE` fit with itself, and the longitudinal replays (`simulated_confounding`, `random_common_cause` and their
+previews) redrew the splits from the seeds.
 
 ## Departures to state
 
 - `SurvivalCTMLE` and `SurvivalDRTMLE` still run at two to four folds. They inherit `LTMLE`'s one-split standard error, and no study measured them there. Their labels read experimental, and the page
   says so.
 - Five clusters in all still leave training subsets of four for the curve checks. Those refits run, because they read held-out predictions and no interval.
+
+## Checks
+
+- [x] `ruff check .` and `ruff format --check .` pass
+- [x] `mypy` passes
+- [ ] `pytest -q -n auto --dist loadgroup`: CI runs it. The static tier and the modules this change touches passed before the push
+- [x] `python -m tests.docs_impact` passes: every affected page is updated, or waived above with a reason
+- [x] the strict documentation build passes
+- [ ] `python -m build`, strict Twine validation, archive checks, and clean install checks: left to CI
+- [x] the committed rows of `five-fold-cvtmle` match the hashes in its manifest
+- [x] `docs/roadmap.md` is updated: F47 is a new item with a topic row
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01Ln1E4buXcmhM8KNNP9H3if

@@ -1,7 +1,7 @@
-# Google VM fallback for Python studies
+# Google VMs for Python studies
 
-Use [Where a study runs](studies.md#where-a-study-runs) before choosing compute. Try Codex
-Cloud or Claude Cloud first. The row thread records why those cannot take the work, the
+Use [Where a study runs](studies.md#where-a-study-runs) before choosing compute. A study
+comes here when that reaches its result soonest. Every brief gives the
 measured rate, the expected time to a pushed result and the budget for **all** shards.
 The coordinator assigns a run-only runner with private access. A VM supplies CPUs, never a
 replacement for design review, a runner, checkpoint pushes or registration. Copy the relevant
@@ -45,8 +45,7 @@ the brief to the coordinator for an equipped runner. Keep public CI offline.
 ## Cost policy
 
 The aim is the most study work per dollar while staying under USD 50 a month. Google is used
-only when [Where a study runs](studies.md#where-a-study-runs) sends a study here: Claude Cloud
-would take too long and the local queue cannot finish it sooner.
+only when [Where a study runs](studies.md#where-a-study-runs) sends a study here.
 
 - **Spot only.** Spot capacity costs about a third of on-demand. Never launch on-demand VMs.
   Spot prices can change, so the operator re-prices the machine type from the billing catalog

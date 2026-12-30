@@ -1,17 +1,20 @@
 # X385: one constant treatment level under a regimen that mixes levels
 
-Split from [X345](../X345/plan.md) on 2026-12-29, after the [independent challenge](../X345/independent-plan-review.md) of its plan rev 6.
+Split from [X345](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/plan.md) on 2026-12-29, after the [independent challenge](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/independent-plan-review.md) of its plan rev 6.
 
 **What is wrong.** A dynamic, incremental, stochastic or shifted regimen reads several treatment levels at the last visit. When all rows of one level have the same outcome, their part of the variance is missing from the standard error, and the interval is shown. In simulations with such a level:
 
 | outcome | today's interval covers | source |
 | --- | --- | --- |
-| a cost with a rare large value | 0 of 930, 0 of 1,023 and 0 of 4,022 draws | [levels_sim.py](probes/levels_sim.py), [rounded.py](../X345/evidence-review/rounded.py) |
-| yes/no, a sparse high-risk group of four followers | .62 and .66 | [binary.py](../X345/evidence-review/binary.py) |
-| yes/no, half or 30% of the rows treated | .61 to .87 | levels_sim.py |
-| yes/no, a tenth or less treated | .93 to .95 | levels_sim.py |
+| a cost with a rare large value | 0 of 930, 0 of 1,023 and 0 of 4,022 draws | [levels_sim.py](probes/levels_sim.py), [rounded.py](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/evidence-review/rounded.py) |
+| yes/no, a sparse high-risk group of four followers | .62 and .66 | [binary.py](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/evidence-review/binary.py) |
+| yes/no, most other laws | .86 to 1.00, most of them above .93 | [price.py](probes/rev2/results.md) |
 
 These laws were chosen to have such levels. They say nothing about how often a user meets one.
+
+The last line was corrected on 2026-12-30. It first gave 1.96 standard errors in place of the interval shown.
+
+**Also found by the plan** (2026-12-30): the hazard fit of `LTMLE` and a treatment rule at one visit in `TMLE` have the same gap, and the level can be one of an earlier visit. The plan covers all three.
 
 **Severity.** S1: the cost case shows an interval that never covers.
 
@@ -21,7 +24,7 @@ These laws were chosen to have such levels. They say nothing about how often a u
 - [studies.md](studies.md) and [probes/results.md](probes/results.md): the count of studies under that rule. The counts of constant levels stand. The counts of withheld estimates must be made again.
 - X345 ships the check of a whole node, for every outcome. This row extends its function.
 
-**What the challenge settled.** Each point was run again and holds ([answers](../X345/independent-plan-review-check.md)).
+**What the challenge settled.** Each point was run again and holds ([answers](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/independent-plan-review-check.md)).
 
 1. The share takes the variance of a level from the other rows. Nothing says that the levels have like risks. With .25 in place of that borrowed variance for a level without a supplement, both failing yes/no laws are withheld.
 2. No exception for a level of one or two units of a cost. Two equal rounded costs occur often, and their interval covers in none of 4,022 draws. Withholding every such level also hides intervals that cover: about .94 for a normal outcome with one row in the level. The plan must say so, or ask for a range that the user declares as true.

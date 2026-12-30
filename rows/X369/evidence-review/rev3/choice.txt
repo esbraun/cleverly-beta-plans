@@ -1,0 +1,4 @@
+100 1 main held diff held-agree held-diff widen25% widen-all25% SE/SD main held [0.9277  0.87285 0.4702  0.90949 0.83156 0.9226  0.9566  1.92536 0.73029]
+100 0 main held diff held-agree held-diff widen25% widen-all25% SE/SD main held [0.97755 0.95055 0.4688  0.95124 0.94977 0.9676  0.98535 2.29753 1.01268]
+300 1 main held diff held-agree held-diff widen25% widen-all25% SE/SD main held [0.9108  0.86845 0.46895 0.90745 0.82429 0.9209  0.95665 2.03417 0.72202]
+300 0 main held diff held-agree held-diff widen25% widen-all25% SE/SD main held [0.97305 0.9492  0.46975 0.94804 0.95051 0.9669  0.98735 2.59314 1.00796]

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "plans/rows/X310/evidence-review/third/repeat.py", line 9, in <module>
+    try: exec(compile(file.read_bytes(),file.name,'exec'),dict(__file__=str(base/file.name),__name__='__main__'))
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "check.py", line 4, in <module>
+AttributeError: 'NoneType' object has no attribute 'repeats'
