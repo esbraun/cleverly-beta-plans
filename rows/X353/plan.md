@@ -1,6 +1,6 @@
 # X353 plan: bound the hidden error of a node with few followers and no event
 
-Rev 7, 2026-12-30. Four plan reviews ([first](plan-review.md), [second](plan-review-2.md), [third](plan-review-3.md), [fourth](plan-review-4.md)) and the [independent challenge](independent-plan-review.md) with its [second round](independent-plan-review-repeat.md) are answered. The last section of each review, and of the checks ([first](independent-plan-review-check.md), [second](independent-plan-review-repeat-check.md)), says how.
+Rev 8, 2026-12-30. Rev 7 with section 5a added during the build: the few-cluster floors. Four plan reviews ([first](plan-review.md), [second](plan-review-2.md), [third](plan-review-3.md), [fourth](plan-review-4.md)) and the [independent challenge](independent-plan-review.md) with its [second round](independent-plan-review-repeat.md) are answered. The last section of each review, and of the checks ([first](independent-plan-review-check.md), [second](independent-plan-review-repeat-check.md)), says how.
 
 Code is cited at cleverly-tmle `3447345d` (main). `hazard`, `sequential` and `estimator` are the modules of `src/cleverly/longitudinal/`, and `node_variance` is `src/cleverly/inference/node_variance.py`. Numbers are in [probes/results.md](probes/results.md).
 
@@ -171,7 +171,7 @@ Coverage of one, two and three units, and of all estimates, on the law of the fi
    - Very small cells in which the units left at a late node depend on earlier events. With one unit coverage stays at .80 on the law with a policy share of .05, where the error of the earlier nodes dominates.
    - Three rows and hazards of .5 and .3: .891 in the emulator, from few events.
    - A mean above 1/2 on the logit scale, where the upper side is shorter: at a rest of .8 the lowest coverage is .894, the same as on the plain scale.
-4. **What ends the row?** The study's gate on flagged draws fails on a law of section 5 although the implementation is right. Then a new plan decides whether to withhold the intervals of such cells. The row also stops if a registered study's gated verdict would turn (section 5).
+4. **What ends the row?** The study's gate on flagged draws fails on a law of section 5 although the implementation is right. Then a new plan decides whether to withhold the intervals of such cells. The row also stops if a registered study's gated verdict would turn (section 5). This rule was met during the build: section 5a.
 
 ## 3. Code
 
@@ -251,13 +251,40 @@ The existing tests that rebuild the shipped formula (`_loading` and its callers,
 | `hazard-msm`, `separable-effects`, the subject arm of `survival-dr-tmle` | unaffected | they never ask for a supplement |
 | `hazard-time-varying` and its multinode form | unaffected | later covariates are outside the reach |
 | `survival-node-bounds`, `option-ratio-trim-hazard` | unaffected | a constant node is a lost replicate, or only the point estimate is read |
-| `few-cluster-longitudinal-designs` | stands | 16 of its 30 designs are survival or competing-risk curves on the iterated path, and cells with one to six clusters occur. In 40 replayed samples of each of six designs with 7 to 40 clusters, 2% to 14% of the estimates are flagged. With the cluster cuts their standard error grows by 1.1 to 1.4 times in the median and up to 3.8. The positive cells gate a lower end of coverage and bias. Coverage can only rise. The control reads the row-wise standard error over the clustered one of the same fit, which can only fall. So no passing cell turns, and no shipped floor rises. A floor could be lower with the new rule; that is not claimed without a new run. A row in `recorded-before.md` says so |
+| `few-cluster-longitudinal-designs` | replayed, floors raised where they turn | rev 7 said that it stands because its gates read lower ends only. That was wrong: section 5a |
 | `point-survival`, its policies and cross-fitted forms, `ltmle-survival` and `ltmle-competing` cross-fitted | unaffected | 6 to 8 replayed samples of each scenario: no flagged cell |
 | `few-cluster-floor-cross-fitted-ltmle`, `few-cluster-arm-means-cross-fitted-ltmle`, `few-cluster-cross-fitted-longitudinal-tmle`, `clustered-crossfit-ltmle`, `cluster-mass-concentration` | stands | they read a yes/no outcome at the end of two nodes with 40 rows a cluster. A cell exists only when all followers have one value. Their positive cells gate the lower end of coverage and bias, as in the study above |
 | working models (`few-cluster-longitudinal-msm`, `ltmle-msm` and others) | unaffected | outside the reach of the supplement |
 | `option-stopping-ltmle`, the long-horizon studies, `replicate-weight-ltmle`, the thin-projection studies, `longitudinal-calibration` | not replayed | step 1 of the implementation counts their flagged fits, before any other code. A lower leg can only rise. A flagged row with an upper leg, or a flagged sample that the study counts as lost, comes back to this plan |
 
 `boundary-node-ltmle` gets a **Recorded before** note with the numbers above.
+
+## 5a. The few-cluster floors (rev 8)
+
+**The stop rule was met.** Section 2a.4 stops the row if a registered study's gated verdict would turn. The implementation review ([finding 1](implementation-review.md)) shows that this is likely for `few-cluster-longitudinal-designs`. Its second control clause reads the upper bound of the shipped interval's SE ratio against 1.20, and a wider interval can fail it. In a probe with fresh draws of `k3_l2_none_competing` some passing cells project above 1.20 at 7, 9 and 11 clusters. `ate_regimen[adverse vs never, death @ t=3]` at 11 clusters goes from 1.09 (bound 1.12) to 1.21 (bound 1.24), and 11 is the shipped floor of its kind.
+
+**Why the row goes on.** The clause guards against intervals that are too wide, and the shipped interval on the same draws is too short where a cell with few units hides an event. The point estimates do not move, and no coverage gate can turn by a wider interval. What can turn is the count of clusters from which an estimate carries no few-cluster label. That count is a table entry, and the study has a precedent: X340 replayed its draws and raised three entries. The gate of 1.20 stays as registered. No threshold, seed or design changes.
+
+**What is replayed.** Every entry of `LONGITUDINAL_ESTIMAND_FLOORS` for a mean or a contrast that ships below 40 on a yes/no outcome: 364 of the 448 keys, on all 30 designs, end-of-study designs included. Entries at 40 cannot rise. Working-model entries are outside the reach of the supplement. For each key every gated cell at or above its shipped floor is read: both size laws, the step keys, both mechanisms, every count to 39.
+
+**Step A, the screen.** Each fit configuration is refitted on the run's first 100 draws (its own seeds) with the shipped code. For each estimate the standard error is read twice off one fit: as shipped, and with `decision_variance`, which is the former form. Let $g$ be the ratio of the two means, and $U_g$ the larger of
+
+- its upper bound at z = 3.29, by the delta method for a paired ratio;
+- $1 + p_U (a - 1)$, where $p_U$ is the exact one-sided .0005 upper limit of the share of flagged draws, and $a$ is the ratio of the means over the flagged draws of the same family, design and kind at all replayed counts. This part covers a cell with few or no flagged draws among the 100. A kind without any flagged draw takes the $a$ of its design, and a design without any takes the largest $a$ of all.
+
+A cell is settled when the committed SE ratio's upper 99% end at the run's last look, times $U_g$, is at most 1.20, and no draw that the former interval covers is missed by the new one. Every other passing cell goes to step B. A cell that fails today stays red.
+
+**Step B, the reading.** The configurations of these cells run again by the study's own code (`run_key`, `resolution_gates`), on the run's draws from replicate 0, with its five looks and its `decide`. Each cell gets the verdict of the registered rule under the shipped code.
+
+**How a floor rises.** The new verdicts replace the old ones, and the study's own `routes` computes the floors: the smallest count from which every later count passes. An entry that comes out higher ships at that value, by `ENTRY_RAISES`. No entry is lowered. A raise is shipped, not judged: no cell is excused for being close.
+
+**Stop.** The row stops and reports if a cell of step B fails a lower-end clause (coverage, bias, the paired ratio of the row-level SE, or lost fits), or if an entry comes out at 40, that is with no passing count left.
+
+**Record.** The page lists each raised entry with its measured and shipped floor and the SE ratio that decides it. `recorded-before.md` names the clause and the replay. The committed artifacts of the study do not change. The replay's scripts and tables stay in `probes/floors/`.
+
+**Neighbour.** [X385](../X385/scope.md) plans to raise the rule and stochastic entries, for another reason. This replay does not lean on it: it reads those entries too. The larger of two raises ships when both have landed.
+
+**Cost.** Step A is 3,721 configurations, 28 CPU-hours by the run's own timing. Step B depends on step A: a configuration costs .1 to 3 CPU-hours.
 
 ## 6. Plots and assessment
 
