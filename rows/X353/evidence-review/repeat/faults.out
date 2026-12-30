@@ -1,0 +1,31 @@
+keys 76 72 88 [68, 88, 108, 144, 324, 144]
+empty fresh refused ValueError
+cached without steps refused ValueError
+cached licences refused ValueError
+flags deletion ['1 cells are in one table only']
+committed missing entire step laws 70 [68, 88, 72, 144, 288, 144]
+still covers ladders True
+pin committed step pairs refused AssertionError
+sound pilot 24
+200 refused ValueError
+missing moments refused ValueError
+fresh paired ratio 0.5499415126107099
+pilot stream refused ValueError
+unsealed step relabelled scaled 24 paired ratio 0.9898947226992777
+require seal before resume refused ValueError
+('k1_l2_none_end', 'equal40', 12)
+target ltmle_in_sample_known-k1_l2_none_end-ate_regimen[always vs never]__equal40__j12 [[1000, 'open', 0.8935241406199267, 1.1525561265520883, 0.5523218157934411, -0.12567674778801788, 0.12034845417308204, 0.00985219429941789, 1.5014944952462412], [2000, 'open', 0.42163702685592014, 1.0785300125203379, 0.5516368256587233, -0.06915841618429347, 0.10480767246519015, 0.004938290506271109, 1.5003836686700864], [3000, 'fail', 0.6052986524694806, 1.0569680726377684, 0.5513277261470988, -0.06061869087914488, 0.08142402570052819, 0.003294909269922223, 1.5000319589021907]] {'ltmle_in_sample_known': 8000, 'ltmle_in_sample_estimated': 1000}
+sound key 12
+deleted refused ValueError
+duplicate refused ValueError
+foreign refused ValueError
+false pass refused ValueError
+changed bound refused ValueError
+short moments refused ValueError
+wrong state refused ValueError
+compare deleted ["1 looks of the record were not read, e.g. [('ltmle_in_sample_estimated-k1_l2_none_end-ate_regimen[always vs never]__equal40__j12', 1000)]"]
+compare NaN ["C2_pass_bound: 12 looks differ, e.g. ('ltmle_in_sample_estimated-k1_l2_none_end-ate_regimen[always vs never]__equal40__j12', np.int64(1000))"]
+target ltmle_in_sample_known-k1_l2_none_end-ate_regimen[always vs never]__equal40__j12 [[1000, 'open', 0.8935241406199267, 1.1525561265520883, 0.5523218157934411, -0.12567674778801788, 0.12034845417308204, 0.00985219429941789, 1.5014944952462412], [2000, 'pass', 0.9402145455861289, 1.0855738332747544, 0.5516260642216482, -0.090333495012852, 0.08363259363663164, 0.004938290506271109, 1.5004101981692581]] {'ltmle_in_sample_known': 8000, 'ltmle_in_sample_estimated': 1000}
+reordered accepted 11
+registered vs accepted fail pass
+prefix check refused AssertionError
