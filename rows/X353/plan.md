@@ -272,17 +272,26 @@ The existing tests that rebuild the shipped formula (`_loading` and its callers,
 - its upper bound at z = 3.29, by the delta method for a paired ratio;
 - $1 + p_U (a - 1)$, where $p_U$ is the exact one-sided .0005 upper limit of the share of flagged draws, and $a$ is the ratio of the means over the flagged draws of the same family, design and kind at all replayed counts. This part covers a cell with few or no flagged draws among the 100. A kind without any flagged draw takes the $a$ of its design, and a design without any takes the largest $a$ of all.
 
-A cell is settled when the committed SE ratio's upper 99% end at the run's last look, times $U_g$, is at most 1.20, and no draw that the former interval covers is missed by the new one. Every other passing cell goes to step B. A cell that fails today stays red.
+A cell is settled when the committed SE ratio's upper 99% end at the run's last look, times $U_g$, is at most 1.20, and no draw that the former interval covers is missed by the new one. Every other passing cell is *at risk*. A cell that fails today stays red. The former interval is built by the package on the same fits, with the binomial part of the loadings alone.
 
-**Step B, the reading.** The configurations of these cells run again by the study's own code (`run_key`, `resolution_gates`), on the run's draws from replicate 0, with its five looks and its `decide`. Each cell gets the verdict of the registered rule under the shipped code.
+**Two groups of entries.** Step A reads all of them, because one fit holds every estimate. What follows differs:
+
+| entries | what a cell at risk leads to |
+| --- | --- |
+| *static*: the four kinds of static plans, and the two policy kinds of the continuous designs | step B |
+| *shared* with [X385](../X385/scope.md): `rule_contrast`, `rule_mean`, `stochastic_contrast`, `stochastic_mean` | no step B. The entry rises to the first count above its highest cell at risk, or to 40 when that is the last count. X385 measures these entries once, with both changes in |
+
+A shared entry that rises has no measurement at the counts it leaves, so its estimates read the few-cluster label there. This keeps the condition between the two merges: no shared entry goes on without that label at a count where the screen or its margin says that the gate could fail. This row lands first.
+
+**Step B, the reading.** The configurations of the static cells at risk run again by the study's own code (`run_key`, `resolution_gates`), on the run's draws from replicate 0, with its five looks and its `decide`. Each cell gets the verdict of the registered rule under the shipped code.
 
 **How a floor rises.** The new verdicts replace the old ones, and the study's own `routes` computes the floors: the smallest count from which every later count passes. An entry that comes out higher ships at that value, by `ENTRY_RAISES`. No entry is lowered. A raise is shipped, not judged: no cell is excused for being close.
 
-**Stop.** The row stops and reports if a cell of step B fails a lower-end clause (coverage, bias, the paired ratio of the row-level SE, or lost fits), or if an entry comes out at 40, that is with no passing count left.
+**Stop.** The row stops and reports if a cell of step B fails a lower-end clause (coverage, bias, the paired ratio of the row-level SE, or lost fits), or if a static entry comes out at 40, that is with no passing count left. A shared entry may reach 40: that is the label for no measurement.
 
-**Record.** The page lists each raised entry with its measured and shipped floor and the SE ratio that decides it. `recorded-before.md` names the clause and the replay. The committed artifacts of the study do not change. The replay's scripts and tables stay in `probes/floors/`.
+**Record.** The page lists each raised entry with its measured and shipped floor, whether a reading or the screen raised it, and the SE ratio or the projected bound that decides it. `recorded-before.md` names the clause and the replay. The committed artifacts of the study do not change. The replay's scripts and tables stay in `probes/floors/`.
 
-**Neighbour.** [X385](../X385/scope.md) plans to raise the rule and stochastic entries, for another reason. This replay does not lean on it: it reads those entries too. The larger of two raises ships when both have landed.
+**Neighbour.** [X385](../X385/scope.md) plans to raise 281 entries of rules, stochastic plans and working models to 40 for another reason, 187 of them among these 364, and to measure a part of them again. Its list and its order of landing can still change, so this row does not lean on it. The larger of two raises ships when both have landed. X385 gets the list of entries that rise here.
 
 **Cost.** Step A is 3,721 configurations, 28 CPU-hours by the run's own timing. Step B depends on step A: a configuration costs .1 to 3 CPU-hours.
 

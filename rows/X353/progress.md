@@ -40,3 +40,4 @@ One dated entry per step, newest last.
 - 2026-12-30: count of flagged fits done, none found. Library change `f0ef35a8` and its tests `af7ba8c3` pushed.
 - 2026-12-30: `boundary-node-ltmle` refitted at both versions: it stands. Study modules written; the pilot runs.
 - 2026-12-30: pilot of the study with the shipped code done: every gate passes, joint chance .92. `rare_mid` gets 4,000 fits instead of 2,400, because it alone is below .98. Implementation review in; plan rev 8 adds section 5a.
+- 2026-12-30: section 5a changed before any replay: step B reads the static entries only; a shared entry of X385 rises where the screen leaves it at risk. The screen script (`probes/floors/screen.py`) reproduces the committed standard errors on 9 configurations tried for timing.
