@@ -259,41 +259,38 @@ The existing tests that rebuild the shipped formula (`_loading` and its callers,
 
 `boundary-node-ltmle` gets a **Recorded before** note with the numbers above.
 
-## 5a. The few-cluster floors (rev 8)
+## 5a. The few-cluster floors (rev 9)
 
-**The stop rule was met.** Section 2a.4 stops the row if a registered study's gated verdict would turn. The implementation review ([finding 1](implementation-review.md)) shows that this is likely for `few-cluster-longitudinal-designs`. Its second control clause reads the upper bound of the shipped interval's SE ratio against 1.20, and a wider interval can fail it. In a probe with fresh draws of `k3_l2_none_competing` some passing cells project above 1.20 at 7, 9 and 11 clusters. `ate_regimen[adverse vs never, death @ t=3]` at 11 clusters goes from 1.09 (bound 1.12) to 1.21 (bound 1.24), and 11 is the shipped floor of its kind.
+**The stop rule was met.** Section 2a.4 stops the row if a registered study's gated verdict would turn. The implementation review ([finding 1](implementation-review.md)) shows that this is likely for `few-cluster-longitudinal-designs`. Its second control clause reads the upper bound of the shipped interval's SE ratio against 1.20, and a wider interval can fail it.
 
-**Why the row goes on.** The clause guards against intervals that are too wide, and the shipped interval on the same draws is too short where a cell with few units hides an event. The point estimates do not move, and no coverage gate can turn by a wider interval. What can turn is the count of clusters from which an estimate carries no few-cluster label. That count is a table entry, and the study has a precedent: X340 replayed its draws and raised three entries. The gate of 1.20 stays as registered. No threshold, seed or design changes.
+**Why the row goes on.** The clause guards against intervals that are too wide. The interval that ships today is too short where a cell with few units hides an event. The point estimates do not move. What can turn is the count of clusters from which an estimate carries no few-cluster label. The gate of 1.20 stays as registered. No threshold, seed, look or law changes.
 
-**What is replayed.** Every entry of `LONGITUDINAL_ESTIMAND_FLOORS` for a mean or a contrast that ships below 40 on a yes/no outcome: 364 of the 448 keys, on all 30 designs, end-of-study designs included. Entries at 40 cannot rise. Working-model entries are outside the reach of the supplement. For each key every gated cell at or above its shipped floor is read: both size laws, the step keys, both mechanisms, every count to 39.
+**Why rev 8 is replaced.** It cleared a cell from 100 draws and a margin. The [independent review](independent-review-5a.md) built a cell that passes such a screen and fails the registered rule, and showed that replayed fits no longer equal the run's. Both findings hold. The cause of the second is X337 (merge `15be3f69`): the outcome limit of targeting follows the observed outcomes. At the run's commit, and on today's code with the old limit, all compared estimates are equal ([iso.py](probes/floors/iso.py)). A floor has to hold for the library that ships, so it is measured there and not derived from the old sums. The runs of the screen were stopped, and their results were never read.
 
-**Step A, the screen.** Each fit configuration is refitted on the run's first 100 draws (its own seeds) with the shipped code. For each estimate the standard error is read twice off one fit: as shipped, and with `decision_variance`, which is the former form. Let $g$ be the ratio of the two means, and $U_g$ the larger of
+**Two groups of entries.** `LONGITUDINAL_ESTIMAND_FLOORS` has 364 entries below 40 for a mean or a contrast on a yes/no outcome, on 28 designs.
 
-- its upper bound at z = 3.29, by the delta method for a paired ratio;
-- $1 + p_U (a - 1)$, where $p_U$ is the exact one-sided .0005 upper limit of the share of flagged draws, and $a$ is the ratio of the means over the flagged draws of the same family, design and kind at all replayed counts. This part covers a cell with few or no flagged draws among the 100. A kind without any flagged draw takes the $a$ of its design, and a design without any takes the largest $a$ of all.
-
-A cell is settled when the committed SE ratio's upper 99% end at the run's last look, times $U_g$, is at most 1.20, and no draw that the former interval covers is missed by the new one. Every other passing cell is *at risk*. A cell that fails today stays red. The former interval is built by the package on the same fits, with the binomial part of the loadings alone.
-
-**Two groups of entries.** Step A reads all of them, because one fit holds every estimate. What follows differs:
-
-| entries | what a cell at risk leads to |
+| entries | what happens |
 | --- | --- |
-| *static*: the four kinds of static plans, and the two policy kinds of the continuous designs | step B |
-| *shared* with [X385](../X385/scope.md): `rule_contrast`, `rule_mean`, `stochastic_contrast`, `stochastic_mean` | no step B. The entry rises to the first count above its highest cell at risk, or to 40 when that is the last count. X385 measures these entries once, with both changes in |
+| 187 *shared* with [X385](../X385/scope.md): `rule_contrast`, `rule_mean`, `stochastic_contrast`, `stochastic_mean` | they read 40, marked as not measured on the shipped code. X385 raises the same 187 and measures them with both changes in. Its reading may replace this 40, also by a lower number |
+| 177 *static*: the four kinds of static plans (169), and the two policy kinds of the continuous designs (8) | measured in full, as below |
 
-A shared entry that rises has no measurement at the counts it leaves, so its estimates read the few-cluster label there. This keeps the condition between the two merges: no shared entry goes on without that label at a count where the screen or its margin says that the gate could fail. This row lands first.
+**The measurement.** [`measure.py`](probes/floors/measure.py) runs the study's own driver (`run_key`) on the commit that is to be merged, on the run's streams from draw 0, with its five looks, its gates and its `decide`. It covers every key at or above the lowest static entry of its design: 1,001 keys with both size laws, the step keys and both mechanisms. Two things are narrowed. The dynamic plans leave the fit, which changes no other estimate (`test_estimates_do_not_read_other_regimens`). No cell at or above its entry is deferred, so each one gets a verdict of its own. No old sum enters a verdict.
 
-**Step B, the reading.** The configurations of the static cells at risk run again by the study's own code (`run_key`, `resolution_gates`), on the run's draws from replicate 0, with its five looks and its `decide`. Each cell gets the verdict of the registered rule under the shipped code.
+*Check of the tool.* On a one-visit and a two-visit end-of-study key, no change since the run reaches the first 100 draws, and the tool gives the committed sums with a difference of 0.
 
-**How a floor rises.** The new verdicts replace the old ones, and the study's own `routes` computes the floors: the smallest count from which every later count passes. An entry that comes out higher ships at that value, by `ENTRY_RAISES`. No entry is lowered. A raise is shipped, not judged: no cell is excused for being close.
+**How a floor rises.** The entry becomes the first ladder count above the highest count with a failed cell, and 40 when that count is the last. It never falls below today's entry. The equal contrasts of a rule and a static plan at an early visit keep their two labels: each key speaks for itself, and the page says so.
 
-**Stop.** The row stops and reports if a cell of step B fails a lower-end clause (coverage, bias, the paired ratio of the row-level SE, or lost fits), or if a static entry comes out at 40, that is with no passing count left. A shared entry may reach 40: that is the label for no measurement.
+**The licence of the first control clause.** The run's pilot decided before the run where that clause gates, and those gates stay. A wider standard error could give a new pilot more licences. So each estimate without one is read a second time with the clause, if its pilot ratio times the old over the new mean standard error is at most .70 at every measured count. For any other estimate one count stays above .70, and no new pilot could license it. The higher of the two floors ships.
 
-**Record.** The page lists each raised entry with its measured and shipped floor, whether a reading or the screen raised it, and the SE ratio or the projected bound that decides it. `recorded-before.md` names the clause and the replay. The committed artifacts of the study do not change. The replay's scripts and tables stay in `probes/floors/`.
+**What inherits.** `_model_floor` takes its maximum over the final entries, raises included. An identity coefficient is never below a mean or contrast of its design. On one yes/no visit all three links take the higher of the always and never means, in both families.
 
-**Neighbour.** [X385](../X385/scope.md) plans to raise 281 entries of rules, stochastic plans and working models to 40 for another reason, 187 of them among these 364, and to measure a part of them again. Its list and its order of landing can still change, so this row does not lean on it. The larger of two raises ships when both have landed. X385 gets the list of entries that rise here.
+**The rest.** Raises go in `ENTRY_RAISES`, with a mark for the 187 that no one has measured. The page lists each measured raise with its count and the clause that failed. The committed artifacts of the study stay. `recorded-before.md` names X337 beside X340, X355 and this row. [X398](../X398/scope.md) reads what X337 moved elsewhere, and takes this measurement for the 177 entries.
 
-**Cost.** Step A is 3,721 configurations, 28 CPU-hours by the run's own timing. Step B depends on step A: a configuration costs .1 to 3 CPU-hours.
+**Stop.** The row stops and reports if a cell that passed in the run fails a lower-end clause (coverage, bias, the ratio of the row-level SE, or lost fits). For width alone, 40 is allowed and the page says why.
+
+**Decision.** A raised entry takes a supported label from users below that count. No raise ships before the owner of the project has decided on the 187 and on the measured ones.
+
+**Cost.** About 840 CPU-hours: 1,548 for the same configurations by the run's own timing, times .54, the measured share of the time without the dynamic plans. A cheaper way exists and is not used: [`splice.py`](probes/floors/splice.py) and [`settle.py`](probes/floors/settle.py) refit only the draws that this change can touch and put them into the committed sums. It is exact (28,166 refitted estimates equal the run's) and costs 245 CPU-hours, but it answers for the library before X337.
 
 ## 6. Plots and assessment
 

@@ -3,7 +3,8 @@ committed run. Run in the cleverly-tmle checkout with PYTHONPATH=. (each configu
 
 A draw is refitted only when some static plan has a node at which its followers all hold one value (`possible`).
 The refit uses the outcome limit of the run, and gives both standard errors off one fit: as shipped, and with the
-binomial part alone, which is what the run recorded."""
+binomial part alone, which is what the run recorded. Draws past the run's last look have no committed sums: `--extend`
+fits all of them (`full`)."""
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[v] = "1"
@@ -89,7 +90,7 @@ def configurations():
     return sorted(out, reverse=True)
 
 
-def one(fit, name, sizes, clusters, first, last, path=None, every=False):
+def one(fit, name, sizes, clusters, first, last, path=None, every=False, full=False):
     """The static estimates of draws ``first`` to ``last - 1`` whose standard error X353 changes (or ``every`` one)."""
     warnings.simplefilter("ignore")
     key, d, start = (name, sizes, clusters), law.DESIGNS_BY_NAME[name], time.process_time()
@@ -100,7 +101,7 @@ def one(fit, name, sizes, clusters, first, last, path=None, every=False):
     arms = [arm for arm, _ in S.ARMS]
     for i in range(first, last):
         frame = frame_of(key, i)
-        hit = set(possible(d, frame))
+        hit = set(static) if full else set(possible(d, frame))
         counts["scanned"] += 1
         if not hit:
             continue
@@ -118,7 +119,7 @@ def one(fit, name, sizes, clusters, first, last, path=None, every=False):
                     est = result.estimates.get(e.name)
                     est = S.compose(result, e) if est is None else est
                     was = est if est.node is None else before(e, str(e.versus) if e.versus else e.regimen)
-                    if not every and float(was.plugin_std_error) == float(est.plugin_std_error):
+                    if not (every or full) and float(was.plugin_std_error) == float(est.plugin_std_error):
                         continue
                     new, old = (S.readings(x, clusters) for x in (est, was))
                     a, b = new[arms[0]], old[arms[0]]
@@ -151,7 +152,7 @@ def audit(cells):
 
 def check(configs, draws, jobs):
     """Every estimate that X353 can touch, against the audit rows of the run."""
-    got = Parallel(jobs)(delayed(one)(*c[1:5], 0, draws, None, True) for c in configs)
+    got = Parallel(jobs)(delayed(one)(*c[1:5], 0, draws, None, True, True) for c in configs)
     print("CPU", round(sum(c["cpu"] for _, c in got)), {k: sum(c[k] for _, c in got) for k in ("scanned", "fitted", "lost")})
     mine = pd.concat([g for g, _ in got], ignore_index=True)
     ref = audit(sorted(set(mine.cell)))
@@ -172,6 +173,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--output", type=Path); p.add_argument("--shard", default="1/1"); p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--check", type=int, default=0, help="compare this many draws with the audit rows"); p.add_argument("--limit", type=int)
+    p.add_argument("--extend", type=Path, help="table fit,design,sizes,clusters,first,last of looks that the run did not reach")
     a = p.parse_args()
     i, k = map(int, a.shard.split("/"))
     todo = configurations()[i - 1 :: k]
@@ -185,6 +187,11 @@ def main():
             path = a.output / f"{fit}-{name}-{sizes}-{clusters}-{first}.parquet"
             if not path.exists():
                 jobs.append(delayed(one)(fit, name, sizes, clusters, first, min(first + 1000, draws), path))
+    if a.extend:
+        more = [r for r in pd.read_csv(a.extend).itertuples()][i - 1 :: k]
+        jobs = [delayed(one)(r.fit, r.design, r.sizes, r.clusters, first, min(first + 250, r.last), path, False, True)
+                for r in more for first in range(r.first, r.last, 250)
+                if not (path := a.output / f"{r.fit}-{r.design}-{r.sizes}-{r.clusters}-{first}-full.parquet").exists()]
     start = time.time()
     print(len(jobs), "parts", flush=True)
     for n, done in enumerate(Parallel(a.jobs, return_as="generator_unordered")(jobs), 1):
