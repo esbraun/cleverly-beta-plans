@@ -29,7 +29,17 @@ Row: X353
 
 ## Evidence
 
-STUDY_RESULT
+New study `thin-node-supplement` ([evidence page](docs/technical-reference/method-evidence/thin-node-supplement.md)):
+29,800 samples of 2,000 rows on twelve laws. All 37 gates, declared before the run, pass. In samples where a
+visit shows no event, the interval covers 0.95 to 1.00 at the gated visit. The former variance covers 0.01 to
+0.85 there on the six laws that show the defect. No interval that was withheld is shown again.
+
+The page also reports where the interval still covers too rarely: 0.73 to 0.88 with a wrong hazard model and few
+treated rows, or by an earlier visit with one or two people. Where the treated truly have no event, the interval
+is 11 times as long as with the hazard known. Such estimates stay `experimental`.
+
+The property check (`tests/canonical/property_differential.py`) reads the 35 cells that the gates of this study
+use, not all 86. The other cells carry no verdict, and all of them together took hours.
 
 Recorded studies that stand, each with a row in `tests/canonical/recorded-before.md`:
 `boundary-node-ltmle` (all 1,000 primary draws refitted at both versions),
