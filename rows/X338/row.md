@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: plan rev 10 ready to build
-owner: local builds (plan)
-next: build from [plan](plan.md) rev 10 on cleverly-tmle main, which holds X380 (PR 1371). The builder first reads the reviewer's sentence in section 5 ([reading](independent-plan-review-repeat.md))
+status: built (cleverly-tmle 4b3b7f7f, branch codex/x338), waits for the review of the change
+owner: local builds (build)
+next: independent review of the change ([build report](build-report.md)), then the registered audit (cap 100 CPU-hours), pilot and design review of the study
+hold: no merge until the finished change is reviewed and the registered audit and the study have passed
 ---
 
 ## Log
@@ -27,3 +28,4 @@ next: build from [plan](plan.md) rev 10 on cleverly-tmle main, which holds X380 
 - 2026-12-30: [Rev 10](plan.md) answers all eight [checked findings](independent-plan-review-check.md). The owner decision and amendment reading remain open.
 - 2026-12-30: [reading of the amendment](independent-plan-review-repeat.md): implement once the owner accepts, 0 blockers, 0 majors, 2 minors. The reviewer added one sentence to section 5: a large loss in an ordinary design that the owner has not seen goes to the owner.
 - 2026-12-30: Eric accepts the lost intervals at the default bound (decision card, 17:17Z). The hold is lifted. X380 is merged.
+- 2026-12-30: built from rev 10 ([report](build-report.md)). All 472 compared points, curves and spreads equal main, and 60 mutations fail their checks. The build probes run next, C4 first. One question for the review: the order of the estimated-weight status, which no admitted coefficient reaches.
