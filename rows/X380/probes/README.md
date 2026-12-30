@@ -27,3 +27,4 @@ The second rule:
 | `confirm2.sh` | its declared test ([confirmation-2.md](../confirmation-2.md)) |
 | `why2.py` | what the failures of that test share, after the reading |
 | `repl2.py` | the second rule on a replicate-weight design against the linearized clustered error |
+| `shown.py`, `label.py` | whether the oversized errors come with an interval, and what the user reads beside one |

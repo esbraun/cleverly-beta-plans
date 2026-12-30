@@ -24,3 +24,4 @@ One dated entry per step, newest last.
 - 2026-12-30: its test on six fresh designs failed clauses 1 and 2. The rule is not to be built.
 - 2026-12-30: the coordinator, not Eric, chose to plan a second rule. Its test was declared and pushed before its draws (`38c2d798`).
 - 2026-12-30: the second rule failed clauses 1, 2 and 3. The row stops with it and waits for a fresh planner.
+- 2026-12-30: scope corrected with the size on main and the reason why the severity stays S2.
