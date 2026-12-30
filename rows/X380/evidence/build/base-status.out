@@ -1,0 +1,7 @@
+['QuasiBinomialSeparationWarning']
+msm_regimen[1] 0x1.23eb9c9dbf721p-1 1.5853690540403955 True sparse_arm_plugin experimental 1
+msm_regimen[s] -0x1.20919f1d38088p-3 0.29497959510120064 True sparse_arm_plugin experimental 1
+msm_regimen[r] -0x1.24bba3dcf356bp-3 1.8842615735000892 True sparse_arm_plugin experimental 1
+msm_regimen[q] -0x1.82d293e8ad802p-4 0.4862082385415777 True sparse_arm_plugin experimental 1
+msm_regimen[W1_s] 0x1.0feafcc7e716fp-3 0.02803739253954006 True sparse_arm_plugin experimental 1
+msm_regimen[t] 0x1.b48ac8c9b1c32p-5 0.7691324023922723 True sparse_arm_plugin experimental 1
