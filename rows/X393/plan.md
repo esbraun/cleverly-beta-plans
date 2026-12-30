@@ -43,6 +43,8 @@ The rule stands by its declared reading. The other arm loses nothing. The hazard
 
 **Intervals that are right and go.** The contrast of the two arms reads the held refit too, and its interval was sound: 334 contrasts taken on the iterated mean, coverage .95 to .98 in the four groups of 38 or more. The held arm has little weight in it. The rule takes them all the same, as every failed refit does today. How much the arm weighs in the contrast is not known from the fit's settings, and a threshold on it would be a new constant without a source. All of these fits declared a bound that some refits break.
 
+**Fitted policies.** X369 drew them ([results](../X369/probes/results.md), item 13): 12 clusters, node bound .03, two designs. The rule takes all 437 silent intervals of the fitted policy, and as groups they were sound: coverage .955 (245) and .990 (192). In 168 of these samples the fit without the bound shows an interval, so those are a real loss. In the first design coverage falls with the number of refits the bound excludes: 1.000 with one (167), .887 with two or three (71), 4 of 7 with more. The fixed plan of the same samples covers .581 (93) and .885 (191). The rule stays the same for both kinds of plan, and this is its largest cost. A limit on the number of excluded refits was seen only after the draws, so it is no basis for a rule.
+
 ## 2a. The four questions
 
 1. *Can it work at all?* Yes, section 2.
@@ -53,7 +55,7 @@ The rule stands by its declared reading. The other arm loses nothing. The hazard
 | iterated mean, `LTMLE`, jackknife | covered, T1 |
 | iterated mean, replicate refits (JK1, BRR, Fay) | covered, T2. Same recursion and same status path; not drawn |
 | hazard, iterative and one-step, held and backward engines | covered, T3. A regimen is affected if a cell it reads at or before its horizon is excluded, for any cause, since a risk reads the hazards of all causes. Backward and competing risks not drawn |
-| cross-fitted and fold-targeted nodes | covered, T1 with two folds; `failure` of a joined fold solve must be read per fold |
+| cross-fitted and fold-targeted nodes | covered, T1 with two folds; T1 has a node that only a later fold excludes. The shipped joined solve hides that (section 3, item 0) |
 | policy, dynamic and fitted regimens | the cells the plan can draw (`inputs.excluded` against the plan's support). X369's held policies use the same path |
 | working models (`msm=`) | refused with `node_bounds=` (R-i3) |
 | `SDR`, `IPSI`, sequential baselines | refuse `node_bounds=` (R-i4) |
@@ -66,6 +68,7 @@ The rule stands by its declared reading. The other arm loses nothing. The hazard
 
 ## 3. The code
 
+0. **A shipped fault to repair first**, found by [X369](../X369/probes/results.md) (item 13) and confirmed by reading. `_fluctuate_by_fold` (`longitudinal/sequential.py`, `combined = replace(solves[0], ...)`) keeps the `failure` of the first fold only, and `FoldFluctuation` has no `failure`. If only a later fold is excluded, the step says `converged=False` and `failure=None`, and a mark that reads `failure` misses it (179 of 437 samples there). So `FoldFluctuation` gets `failure`, filled from each solve, and the joined `failure` is the first one of any fold that is not `None`. This changes the record and the text of a warning, no number.
 1. `longitudinal/estimator.py:7174`, beside `_separated`: `_bound_excluded(fit)`, true if a step has a fluctuation, or a fold of one, with `failure == "bound_excludes_data"`, or if `fit.hazard_bound_excluded`.
 2. `RegimenFit` gets `hazard_bound_excluded: bool = False`, set where `hazard_limit_excluded` is set (`hazard.py:5987`, `hazard_backward.py:1803`): any excluded cell with node at or before the horizon and a level that the plan's support holds.
 3. `_parameter_status` (7145) reads it only in a refit. The two refit loops (`_jackknife` 8323, `_replicate_refit` 8198) set a private attribute on their `refitter` copy, and the fit passes it on to the five calls of `_parameter_status`. The refit's estimate then takes `separated_score_plugin`, `refit_withheld` (`inference/cluster_jackknife.py:628`) counts it, and the full estimate takes the shipped status. No public option and no new status.
@@ -75,7 +78,7 @@ The rule stands by its declared reading. The other arm loses nothing. The hazard
 
 | test | fails if |
 | --- | --- |
-| T1 jackknife of law D, one seed whose full fit converges and some refits are excluded, both asserted: the arm and the contrast are withheld, `failed_refits` equals the clusters found by hand refits, the other arm equals the fit without the rule | the mark is dropped, or reaches the other arm |
+| T1 jackknife of law D, one seed whose full fit converges and some refits are excluded, both asserted, in sample and with two folds where only the second fold is excluded: the arm and the contrast are withheld, `failed_refits` equals the clusters found by hand refits, the other arm equals the fit without the rule | the mark is dropped, or reaches the other arm |
 | T2 the same with `replicate_variance="refit"`, JK1 and one BRR design | one loop only |
 | T3 hazard with an excluded cell at node 2: horizon 2 withheld, horizon 1 kept; the backward engine; a competing cause | the horizon or the arm is not read |
 | T4 a full fit with an excluded node and the influence-curve variance keeps its interval, and a jackknife fit with a wide bound equals the fit without the rule in every bit | the mark leaks |
@@ -91,8 +94,8 @@ PR 1375 (draft) has the first text, which is wrong on one point: it says that su
 
 ## 7. Limits of the evidence
 
-One law with one bound for the iterated mean, one for hazards, 8 and 20 clusters. Bounds from above, two or more bounded nodes, BRR and Fay were not drawn. The rule for them rests on section 1: a refit without a step sits at the bound. A probability near an upper bound is the mirror image.
+One law with one bound for the iterated mean, one for hazards, 8 and 20 clusters, fixed plans; X369 adds two designs with fitted policies. Bounds from above, two or more bounded nodes, BRR and Fay were not drawn. The rule for them rests on section 1: a refit without a step sits at the bound. A probability near an upper bound is the mirror image.
 
 ## 8. X369
 
-X369's item 3.5 and T7 withhold on every flag. That takes the sound capped walks above. This rule replaces them on the `LTMLE` jackknife: leave 3.5 and T7 out, and X393 covers the case that does harm. Neither build waits for the other.
+X369's item 3.5 and T7 withheld on every flag, which takes the sound capped walks above. Its rev 6 drops them, after its own declared check found no unsound group for fitted policies. This rule covers the `LTMLE` jackknife too. Neither build waits for the other.
