@@ -5,7 +5,6 @@ status: built by plan rev 6, waiting for independent review of the finished chan
 owner: independent review of the build
 next: independent review of branch `codex/x359`, with the paired screen, the limit fits and the pilot of the [runner brief](evidence/build/runner-brief.md) beside it; then the declared study and the merge
 hold: the finished change waits for its independent review and its study
-hold: no code until rev 5 is compared with independent-plan-review-repeat.md
 ---
 
 ## Log
