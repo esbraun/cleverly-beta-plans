@@ -7,7 +7,8 @@
 - Open PRs: the plans PR that opens the row.
 - Running jobs: paired fits in the row's cloud session (scratch only).
 - Open decisions: none.
-- Next step: finish the paired readings, then the cleverly-tmle PR with the ledger rows.
+- Next step: finish the reading of the reachable studies ([reach.py](evidence/reach.py), [cmp.py](evidence/cmp.py)), then the cleverly-tmle PR with the ledger rows.
+- Agreed: this row adds X337 to the ledger row of `few-cluster-longitudinal-designs`. X353 changes only its own part of that row and measures the 177 static floors in full.
 
 ## Findings
 
@@ -17,9 +18,22 @@ property phase runs through `run_shard`. The screen wrote that down in the study
 missed cells reads `property-replicates.parquet`, which this study does not have either, so it stayed empty. `few-cluster-point-estimands` and
 `few-cluster-longitudinal-msm` have the same shape.
 
+**`few-cluster-longitudinal-designs` moved.** The first 10 committed draws of all 30 designs, both size laws and 6, 8, 12, 20 and 39 clusters, fitted at `0bee25ff` and
+at the merge `15be3f69` with the same packages ([fc.py](evidence/fc.py), [reading](evidence/fcan.out)). All 320,760 matched committed rows are equal before the
+merge ([basecheck.py](evidence/basecheck.py)). After it 126,688 of 409,526 estimates differ, by up to .51. At or above the shipped floors 14% of the estimates move, 17 of 180,528
+intervals change whether they cover (net 5 fewer), none is newly withheld, and the mean standard error of each floor entry stays within .15%.
+
+**Floors left uncovered.** Of the 470 shipped entries below 40, X385 puts 281 at 40 and X353 measures the 177 static ones. Left: the 12 coefficients of the continuous
+designs in `few-cluster-longitudinal-msm`.
+
+**How the other studies are read.** `reach.py` ranks the committed draws of each cell by estimate and standard error and fits the extremes at the merge, recording how near any
+prediction in targeting comes to 0 or 1. The old limit acts only below .0005. Draws that come below .002, and five others a study, are fitted before the merge too. So far no draw that
+stays above .0005 moved.
+
 ## Log
 
 One dated entry per step, newest last.
 
 - 2026-12-30: row opened.
 - 2026-12-30: cause of the miss found in the screen's archive (`claude/project-thread-shyx50-ckpt` at `38318610`).
+- 2026-12-30: the paired reading of the designs study is done; X353, X385 and the independent-review thread are told.
