@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: [plan](plan.md) rev 6, final. Ready to build.
-- Branches: none in cleverly-tmle. The trial of the rule is [held.patch](probes/held.patch), against `3e2fe8ff`.
+- State: [plan](plan.md) rev 6, final. Being built.
+- Branches: `claude/project-thread-bt78xb` in cleverly-tmle (the build). The trial of the rule is [held.patch](probes/held.patch), against `3e2fe8ff`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
@@ -25,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-30: hold set for item 3.5 and T7. Check for fitted policies declared, not run.
 - 2026-12-30: the declared check ran: no unsound group, so item 3.5 and T7 go. Plan rev 6. New probes: `open_refits.py`, `read_open_refits.py`, `open_refits_bound.py`. The joined fold solve hides the failure of a later fold, passed on to X393.
 - 2026-12-30: read of rev 6 checked. Limits of the check stated in the plan, this page brought up to date. Hold lifted.
+- 2026-12-30: build started from main `efd57bf0`.
