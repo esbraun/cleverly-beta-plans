@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: plan being revised for the reach of X340
+status: waiting for independent review of plan rev 9
 owner: local builds (plan)
-next: rev 9 of the plan, then its independent review, then the implementation
+next: independent challenge of rev 9 before library code
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: rev 9 of the plan, then its independent review, then the implementation
 - 2026-12-25: [seventh review](plan-review-7.md): no blocker or major. Rev 8 answers its 3 minors and 1 nit. The plan phase is done.
 - 2026-12-28: X340 is merged. An estimate is withheld when its ratio is under .95 **and** its omission reach is at least .65, so a coefficient needs a reach too or uses the ratio alone (`inf`). See `docs/technical-reference/longitudinal-tmle.md` in cleverly-tmle.
 - 2026-12-30: claimed for the revision of the plan.
+- 2026-12-30: [plan](plan.md) rev 9 applies only the joint rule. [Stored draws](probes/joint.md) show no loss among 600 ordinary intervals. [Sizing](probes/sizing.md) and the [reader inventory](probes/readers.md) are ready for challenge.

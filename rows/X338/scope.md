@@ -2,7 +2,11 @@
 
 Fix, S2. Opened on 2026-12-25 from the review of X54's S-l3 record. Checked against cleverly-tmle `9d282be4` and `482e8188` (X319).
 
-## Finding
+## Decision for revision 9
+
+The [plan](plan.md) applies the joint rule to each coefficient. Withhold for cumulative clipping when its own ratio is below .95 and its reach is at least .65. Undefined reach leaves the ratio alone. The plan-level automatic sparse-weight trigger stays out of this decision. Existing floor eligibility and sparse labels stand. The original report below describes the opening revision, before X340 and the first S-l3 registration.
+
+## Finding at opening
 
 An `LTMLE` or `SDR` plan mean withholds its interval when the cumulative bound (`g_bounds=`) clips more than 5% of a visit's scored rows, because the standard error then leaves out a first-order term. A coefficient of `msm=` never reads that rule. On the same data, a coefficient that is by construction the contrast of two plans shows an interval that the contrast itself withholds.
 
@@ -24,6 +28,6 @@ The interval misses by a wide margin, and the library already holds that no inte
 
 ## Acceptance criteria
 
-- A coefficient that reads a plan whose bound clips takes the status that the plan's mean takes, for `LTMLE`, `SDR` and `BlipProjection`, on every route that builds or replays an estimate.
-- A coefficient that reads no such plan keeps its interval.
-- A declared study gates both, with today's interval as its failing control.
+- Evaluate each working-model, blip and inner coefficient on every supported fit and replay. Retain its point and diagnostics. Preserve other status rules.
+- A coefficient can keep an interval where a contrast for the same number loses it. On the rare-plan screen the joint rule catches 118 of 120 always terms. State both limits on the method page.
+- Stop above 1% new loss of ordinary intervals or supported labels. Gate coverage on the shown draws and demonstrate the defect on the withheld draws of the declared harmful laws.
