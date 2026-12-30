@@ -21,7 +21,7 @@
 1. At an iterated-mean node that does not draw, the weight at the plan takes the cumulative numerator through the node before it. A mutation test covers it.
 2. A hazard cell at a follower limit that `_limit_cells` keeps from the shipped list gets no order and no mass either.
 3. The mass reads each horizon's own reported state.
-4. The study: `primary` also runs as a reported property cell with 1,000 fits, so that all its horizons are published (27,000 fits in all). The driver judges the unseen-history rule again on every draw, not on the first 200. The controls are named `binomial`, `one_cut` and `share_cuts`.
+4. The study: `primary` also runs as a reported property cell with 1,000 fits, so that all its horizons are published (28,600 fits in all). The driver judges the unseen-history rule again on every draw, not on the first 200. The controls are named `binomial`, `one_cut` and `share_cuts`.
 
 ## Log
 
@@ -41,3 +41,4 @@ One dated entry per step, newest last.
 - 2026-12-30: `boundary-node-ltmle` refitted at both versions: it stands. Study modules written; the pilot runs.
 - 2026-12-30: pilot of the study with the shipped code done: every gate passes, joint chance .92. `rare_mid` gets 4,000 fits instead of 2,400, because it alone is below .98. Implementation review in; plan rev 8 adds section 5a.
 - 2026-12-30: section 5a changed before any replay: step B reads the static entries only; a shared entry of X385 rises where the screen leaves it at risk. The screen script (`probes/floors/screen.py`) reproduces the committed standard errors on 9 configurations tried for timing.
+- 2026-12-30: findings of the implementation review fixed (`1cc8ce36`), 1,367 targeted tests pass. With 4,000 fits for `rare_mid` the pilot gives the study a joint chance of .96. A raise in `ENTRY_RAISES` now also lifts the identity working-model entry (`06f4f26a`), as the review of X385 asked; section 5a gets that sentence together with the findings of its own review. The smoke of the study (two shards of 40 draws and their merge, 520 fits, 0.39 CPU-seconds a fit) found one defect, a sample size named twice, fixed after it. The brief of the run is [study-brief.md](study-brief.md).
