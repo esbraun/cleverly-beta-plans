@@ -50,3 +50,16 @@ The study code follows section 5 of the plan: laws, seeds, gates, counts and the
 1. The [registered audit](audit-brief.md), about 33 CPU-hours, cap 100.
 2. The build probes, C4 first, then the pilot, the design review, the declaration and the run.
 3. An independent read of `92defa41`, as it is code by the reviewer.
+
+## C4 from the build probes
+
+2,000 fresh pairs, no failed fit (branch `claude/x338-probes`, `ff46dab4`). All 2,000 were caught.
+
+| `never`, same draws | covers |
+| --- | ---: |
+| small-bound reference | 1,917 of 2,000 (.9585) |
+| interval at the .12 bound, withheld by the rule | 1,679 of 2,000 (.8395) |
+
+The reference stood at 2,215 of 2,360 (.939) before the build, three standard errors lower. I checked whether the study fits something else (`c4law.py`). It does not: the truths are equal, both routes give the same numbers to the last bit on 400 shared samples, and the two generators agree within two standard errors on every mean and on the size of the standard error. So the gap is chance, and the counts add up to 4,132 of 4,360 (.948).
+
+**C4 keeps its 6,000 rows and its pilot of 6,000 pairs.** The pilot needs 5,613 reference hits. From the pooled counts it reaches them with a chance above .99, and still .96 at the low end of their 95% interval (.941).
