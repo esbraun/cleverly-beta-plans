@@ -99,3 +99,5 @@ One dated entry per step, newest last.
 - 2026-12-27: brief 7 read.
 - 2026-12-27: the page reports the repeated fits of all four estimators, with their three limits. The refusal stays as built: two or more distinct splits run, and the message names five folds. Left: brief 6,
   then the full read, the package of round 1, the roadmap item, a last merge of main and the PR.
+- 2026-12-30: brief 6 and the whole of round 1 read ([reading](readings/round-1.md)). No runs are left. The Google snapshots of brief 6 can go; the five checkpoint branches
+  `claude/x310-*-ckpt` stay until round 1 is packed. The refitted `blip:cs` rows are in the project folder `x310-blip-probe`.

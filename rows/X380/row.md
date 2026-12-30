@@ -14,3 +14,4 @@ next: a new rule with its declared test on fresh designs ([start here](progress.
 - 2026-12-30: the second rule failed its declared test on eight other designs: coverage down by up to .0065 (limit .005), up to 1.32% withheld (limit 1%), errors up to 54 times the median (limit 10). Freed for a fresh planner.
 - 2026-12-30: the scope now gives the real size on main: up to 5.4% of fits show an error over 10 times its median. Severity stays S2: the intervals are too wide and read `experimental`.
 - 2026-12-30: claimed for the third plan. The four limits stay. A third failure stops the row.
+- 2026-12-30: X310 finds the defect on 500 independent rows without clusters, in `BlipProjection`: 0.2% of fits, errors up to 24,000 times the earlier ones ([counts](blip-evidence.md)).
