@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: independent review of plan rev 5: the rule is ready to build, two edits to section 5 (studies) are still due
-owner: free for the session that makes the two edits
-next: put the two fixes of the [review of rev 5](independent-plan-review-rev5.md) into section 5, then the reviewer compares the text. The gate list of the replay can be made now. The build waits until X345 and X353 are merged
-hold: no build until section 5 has the fixes of finding 1 and 2 of [independent-plan-review-rev5.md](independent-plan-review-rev5.md) and the reviewer has compared the text
+status: plan rev 5 amended for both findings in section 5. The rule is cleared
+owner: free
+next: reviewer compares the amended text with the [review of rev 5](independent-plan-review-rev5.md). The replay gate list can be made now
+hold: no build until the text comparison and both X345 and X353 merges
 ---
 
 ## Log
