@@ -1,0 +1,16 @@
+2009 events [3.0, 4.0] gap 0.3655660523534637
+near [5.0, 8.0, 'supported', 'supported', True, -2.8808006333826265e-05, 0.00034984326216472056, np.float64(-2.8807732289510318e-05), [(3.047974419612811e-05, 0.0003678528314049039)]]
+wide [8.0, 8.0, 'supported', 'supported', True, -0.0001538234465241976, 0.00034197770658828743, np.float64(-0.00015371342040520716), []]
+single [5.0, 5.0, 'supported', 'supported', True, 0.33872123193932513, 6.447069555739679, np.float64(-2.8807732289605165e-05), []]
+zeroNear [5.0, 8.0, 'supported', 'supported', True, -2.8792368566108295e-05, 0.00034984326655128405, np.float64(-2.8792366563357015e-05), [(3.005923054162174e-05, 0.00021120322530733272)]]
+zeroWide [6.0, 8.0, 'supported', 'supported', True, -0.00015336496068077575, 0.0003418900002505085, np.float64(-0.0001532549392564546), [(3.511512738371248e-13, 5.074312569857611e-13)]]
+larger [5.0, 8.0, 'supported', 'supported', True, -2.8945903012391572e-05, 0.0003498432235103538, np.float64(-2.8946023824483795e-05), [(5.90794958372275e-05, 0.002206884516173893)]]
+interval (-7.144882004106826e-14, 6.568721877430302e-14) support Support(label='supported', reason='Validation studies measure this configuration: score-assessment (paired_crr_4k).', evidence=('score-assessment',), row=None, limits=('The studies fit declared parametric or spline nuisances; the default learner library is not measured.', 'Sample size 2,000 for the intervals on the difference scale (4,000 for the c
+2014 events [3.0, 5.0] gap 0.47922753863044487
+near [5.0, 8.0, 'supported', 'supported', True, -0.000687273077398848, 0.0005206208376076773, np.float64(-0.0006872732035982347), [(0.0014918851927755144, 0.018800797544504647)]]
+wide [8.0, 8.0, 'experimental', 'supported', True, -0.0009430241928824331, 0.000533673662023849, np.float64(-0.0009427564173664169), []]
+single [5.0, 5.0, 'supported', 'supported', True, -5.560735968641677, 5.054271249099649, np.float64(-0.0006872732035968221), []]
+zeroNear [5.0, 8.0, 'supported', 'supported', True, -0.0006872799703965435, 0.0005206207985006716, np.float64(-0.0006872799766822753), [(0.0014919065219820972, 0.018768012901742806)]]
+zeroWide [6.0, 8.0, 'experimental', 'supported', True, -0.0009427451654234432, 0.0005336039852412957, np.float64(-0.0009424774219761096), [(2.5375217491272438e-12, 6.161699223290641e-13)]]
+larger [5.0, 8.0, 'supported', 'supported', True, -0.0006872122936919118, 0.0005206211824888126, np.float64(-0.0006872122458418839), [(0.0014925484252169634, 0.019123149801555266)]]
+interval (-1.7076711687109717e-13, 3.331250139132755e-14) support Support(label='supported', reason='Validation studies measure this configuration: score-assessment (paired_crr_4k).', evidence=('score-assessment',), row=None, limits=('The studies fit declared parametric or spline nuisances; the default learner library is not measured.', 'Sample size 2,000 for the intervals on the difference scale (4,000 for the c

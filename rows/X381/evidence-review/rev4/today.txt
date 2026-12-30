@@ -1,0 +1,16 @@
+2009 events [3.0, 4.0] gap 0.3653970128503018
+near [5.0, 8.0, 'supported', 'supported', True, -2.886579864025407e-05, 0.00034983017401214083, None, []]
+wide [8.0, 8.0, 'supported', 'supported', True, -0.00015382343027114942, 0.0003419777043500046, None, []]
+single [5.0, 5.0, 'supported', 'supported', True, 0.33872123194861126, 6.447069555681386, None, []]
+zeroNear [5.0, 8.0, 'supported', 'supported', True, -2.886579864025407e-05, 0.00034982964734563577, None, []]
+zeroWide [6.0, 8.0, 'supported', 'supported', True, -0.0001533649469087628, 0.0003418899984116897, None, []]
+larger [5.0, 8.0, 'supported', 'supported', True, -2.9976021664879227e-05, 0.00034982946708995256, None, []]
+interval (-7.1452034040943e-14, 6.567887431289219e-14) support Support(label='supported', reason='Validation studies measure this configuration: score-assessment (paired_crr_4k).', evidence=('score-assessment',), row=None, limits=('The studies fit declared parametric or spline nuisances; the default learner library is not measured.', 'Sample size 2,000 for the intervals on the difference scale (4,000 for the c
+2014 events [3.0, 5.0] gap 0.47827174590657
+near [5.0, 8.0, 'supported', 'supported', True, -0.0006877831637552845, 0.000521004987635087, None, []]
+wide [8.0, 8.0, 'experimental', 'supported', True, -0.0009430241975638687, 0.0005336736614553127, None, []]
+single [5.0, 5.0, 'supported', 'supported', True, -5.560735968647616, 5.054271249100096, None, []]
+zeroNear [5.0, 8.0, 'supported', 'supported', True, -0.0006872280522429719, 0.0005210046843039677, None, []]
+zeroWide [6.0, 8.0, 'experimental', 'supported', True, -0.0009427451634347328, 0.0005336039844329297, None, []]
+larger [5.0, 8.0, 'supported', 'supported', True, -0.0006866729407306593, 0.0005210048198091464, None, []]
+interval (-1.7089341752857912e-13, 3.333678477752222e-14) support Support(label='supported', reason='Validation studies measure this configuration: score-assessment (paired_crr_4k).', evidence=('score-assessment',), row=None, limits=('The studies fit declared parametric or spline nuisances; the default learner library is not measured.', 'Sample size 2,000 for the intervals on the difference scale (4,000 for the c

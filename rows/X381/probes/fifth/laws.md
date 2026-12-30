@@ -84,10 +84,10 @@ The law "cluster adds" was weaker than its name in both runs. Treatment was draw
 
 **Result** ([third_run.txt](third_run.txt)): 4,410 draws, 1,952 kept with a lost part. **All limits hold.**
 
-- (a) No kept fit is beyond .04. The largest distance is .037, in "missing, wrong mechanism".
+- (a) No fit of the 1,816 that can be read is beyond .04. The largest change of the distance is .037, in "missing, wrong mechanism".
 - (b) Three kept fits are beyond 3%, all on the log ratio of rare events, and none beyond 5%. The largest is 3.3%.
 - (c) Coverage equals the control's in every law but "one arm", where one fit of 72 differs (.958 and .972).
 - 130 kept fits have a control of another rank. The near copy itself moves by at most .0025 there. Six have no fit at the smallest size.
 - "weights" keeps no fit from $\delta_0=$ 3e-5 on, so nothing is shown there.
 
-"rare events, log ratio" has 3 to 7 events in the quiet cell. Its fits lie up to .48 standard errors from the control at every $\delta_0$, because the control solves up to three more equations on so few events. Neither the rule nor these runs say which of the two is nearer to the truth there.
+"rare events, log ratio" has 0 to 8 events in the quiet cell. Its fits lie up to .48 standard errors from the control at every $\delta_0$, because the control solves up to three more equations on so few events. The five largest distances: .48 with 8 events (seed 2014), .37 with 7 (2009), .35 with 5 (2010), .27 with 5 (2038) and .23 with 7 (2012). These are distances, not the changes of (a). Neither the rule nor these runs say which of the two is nearer to the truth there.
