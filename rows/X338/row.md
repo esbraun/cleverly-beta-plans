@@ -3,7 +3,7 @@ priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
 status: built and reviewed (cleverly-tmle PR 1377), the registered audit and the study are left
 owner: local builds (build)
-next: registered audit ([brief](audit-brief.md)) and build probes, then pilot, design review and run of the study
+next: finish the registered audit ([brief](audit-brief.md)), repair the study after its [design review](design-review.md), then pilot, declaration and run
 hold: no merge until the registered audit and the study have passed
 ---
 
@@ -31,3 +31,5 @@ hold: no merge until the registered audit and the study have passed
 - 2026-12-30: built from rev 10 ([report](build-report.md)). All 472 compared points, curves and spreads equal main, and 60 mutations fail their checks. The build probes run next, C4 first. One question for the review: the order of the estimated-weight status, which no admitted coefficient reaches.
 - 2026-12-30: [review of the finished change](independent-review.md): the change is right, 0 blockers, 1 major (six planted faults passed the tests), 2 minors, all repaired by the reviewer in tests and in the audit script. The open question is settled: a truncation refusal wins over the estimated-weight status, which shows its interval.
 - 2026-12-30: C4's build probe: reference 1,917 of 2,000, all caught, the interval at the bound 1,679. C4 keeps its size ([review](independent-review.md#c4-from-the-build-probes)).
+- 2026-12-30: [review of the study's design](design-review.md): queue after fixes, 2 blockers, 6 should-fix. The declared run would pass with .994, but its pilot would stop it in three of four cases, and no code judges a run.
+- 2026-12-30: [independent reading of the audit script](audit-script-reading.md): 3 blockers, 4 majors, all in the checkpoints, the forecast and one request key. All [repaired](audit-script-answers.md). The running audit goes on, because no restore was made and the base side had not started.
