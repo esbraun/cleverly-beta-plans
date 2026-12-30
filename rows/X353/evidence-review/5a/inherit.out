@@ -1,0 +1,5 @@
+initial [5, 8, 8]
+x385 Counter({'rule': 95, 'msm': 94, 'stochastic': 92})
+entry only [30, 8, 8]
+after resolving before inheritance [30, 30, 30]
+example X353 ships 30, X385 routed 12 -> 30 X353 precautionary 40, X385 routed 12 -> 40
