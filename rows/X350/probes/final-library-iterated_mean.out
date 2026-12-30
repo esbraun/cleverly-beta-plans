@@ -1,0 +1,25 @@
+   400  fits
+   118  fits full=False, causes seen 2+
+     1  fits full=True, causes seen 0-1
+   281  fits full=True, causes seen 2+
+   282  full: 1-2
+   252  full: 1-2 shown by main
+   252  full: 1-2 shown by prototype
+   282  full: S
+   252  full: S shown by main
+   282  full: T
+   252  full: T shown by main
+   282  full: dT
+   242  full: dT shown by main
+   282  full: drmst
+   228  full: drmst shown by main
+   192  full: last visit
+   158  full: last visit shown by main
+   158  full: last visit shown by prototype
+   282  full: logT
+   252  full: logT shown by main
+   282  full: rmst
+   241  full: rmst shown by main
+   281  full: seen
+   254  full: seen shown by main
+cases: []

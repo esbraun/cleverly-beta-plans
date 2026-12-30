@@ -21,3 +21,7 @@
 "Stops" means: no amendment of the limit and no second draw. The row then goes back with the numbers. A crash of a script is repaired and the same seeds run again; nothing else is.
 
 **Price, reported without a limit.** The coverage of the intervals that the rule takes away although they often cover: the difference of two totals and the restricted mean. That choice is Eric's.
+
+## Result, 2026-12-30: B1 is missed, the plan stops
+
+The test ran once ([final-closed.out](probes/final-closed.out), [iterated mean](probes/final-library-iterated_mean.out), [hazard](probes/final-library-hazard.out)). A1, A2, A3, B2, B3 and B4 hold. **B1 is missed:** in 8 of the 60 hazard fits a reported number differs by more than 1e-9 between main and the prototype. In the 400 fits by the iterated mean none does.
