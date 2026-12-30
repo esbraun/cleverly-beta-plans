@@ -1,4 +1,0 @@
-src\cleverly\__init__.py
-constant_arm_cell_plugin 5.016406697055218 0.19594057732180897
-influence_curve 5.016406697055218 0.19660817651218823
-constant_arm_cell_plugin 4 0 5.016406697055218

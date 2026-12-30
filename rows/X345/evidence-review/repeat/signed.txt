@@ -1,2 +1,0 @@
-Targeting did not solve the score equation for mean (D*_Q)[1], mean (D*_g)[1]: the largest score is 2 times its threshold
-(7.0, 'mean (D*_Q)[1]')

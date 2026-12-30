@@ -1,9 +1,0 @@
-cost0 ate constant_arm_cell_plugin 4.964 0.1754 experimental
-cost0 ey1 influence_curve 4.964 0.1758 experimental
-cost0 ey0 constant_arm_cell_plugin 0.0 0.0 experimental
-cost5 ate constant_arm_cell_plugin 0.182 0.1674 experimental
-cost5 ey1 influence_curve 5.182 0.1678 experimental
-cost5 ey0 constant_arm_cell_plugin 5.0 0.0 experimental
-binary ate constant_arm_cell_plugin 0.295 0.0206 experimental
-binary ey1 influence_curve 0.295 0.0206 experimental
-binary ey0 constant_arm_cell_plugin 0.0 0.0 experimental
