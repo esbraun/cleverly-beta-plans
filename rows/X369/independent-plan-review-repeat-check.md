@@ -19,7 +19,7 @@ The [first check](independent-plan-review-check.md) said that the held jackknife
 
 Yes, but not for each such user. There are two kinds of tie.
 
-**The step chooses on the outcome, and the policies are about equally good.** The user loses coverage: .942 to .903 at 100 clusters in the normal design, .957 to .926 in the second, and the default is better than the held one in the second. Main's extra width does buy coverage here. It is not a method: its average standard error is 1.7 to 2.3 times the spread, and its coverage is .931 at 300 clusters ([ties.py](probes/ties.py)). Both the default and the held one leave out the error that the unsettled choice adds.
+**The step chooses on the outcome, and the policies are about equally good.** The user loses coverage: .942 to .903 at 100 clusters in the normal design, .957 to .926 in the second, and the default is better than the held one in the second. Main's extra width does buy coverage here. It is not a method: its average standard error is 1.6 to 2.3 times the spread, and its coverage is .931 at 300 clusters ([ties.py](probes/ties.py)). Both the default and the held one leave out the error that the unsettled choice adds.
 
 **The step sits at its cut for another reason**, such as a cost, a covariate or a capacity. This was not measured before. [own_choice.py](probes/own_choice.py): the choice reads a cluster covariate, and the arms differ in value by the gap. 4,000 samples a row.
 
