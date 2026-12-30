@@ -14,7 +14,7 @@ The count: on the difference scale 3, or 2 when one score is a linear function o
 The log keeps that fallback for the case that the rule of rev 4 itself is wrong. The blocker is in the shortcut that the review added to it: on every input of the reading, the rule at 0d8a2302 gives the right refusal. A plain threshold in its place would also have a cost on both sides:
 
 - above it nothing would judge a lost direction with uneven noise, such as S against -S plus 1e-11 of another term;
-- any threshold above 1e-8 refuses pairs a constant apart that the plan counts as ordinary (2a.4), and those stay `supported` today.
+- below it, it would also refuse pairs a constant apart whose lost part the finer rule shows to be harmless, and that the plan counts as ordinary (2a.4).
 
 So a threshold on the gap is used where the finer rule has nothing to read, and only there.
 
@@ -31,4 +31,4 @@ Two edits to the scripts, which patch lines of the old code: the switch that the
 
 Beside them, 36 fits of redundant pairs in identical clusters, continuous and binary, give the status, rank and slope of main in each, two refusals that main makes too included ([redundant.py](evidence-review/build/redundant.py)).
 
-Nine new test cases. Seven mutations each fail at least one: no check of the directions, no limit on the gap, a loose linear test, no floor on the standard error, the old shortcut, no count for a score of two values, no count for a linear pair.
+Twelve new test cases. Seven mutations each fail at least one: no check of the directions, no limit on the gap, a loose linear test, no floor on the standard error, the old shortcut, no count for a score of two values, no count for a linear pair.
