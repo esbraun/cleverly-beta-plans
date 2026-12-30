@@ -15,7 +15,9 @@ These prices cover complete new floor runs only. Regenerate pilots and looks fro
 
 ## Separate replay cost
 
-Before results, inventory gates by possible dependence on the rule, including indirect and uncertain reads ([section 5](plan.md#5-studies)). For fixed streams let F be the unique flagged fits across affected studies and G the union of all fits feeding gates at risk. Budget two fits per member of F and one per member of G outside F before code when unaffected fits can be shared, plus any other fits needed to establish support. For example, 31 flagged fits in a single 1,000-fit gate would require 1,031 fits with sharing. Count by fit configuration and draw, once across shared cells. Price each pass at measured CPU seconds on the pinned main divided by 3,600, including readers and summaries. Allow separately for divergent stopping paths, finished-code verification and any extra baseline fits for the label checks. No total is known before that inventory and timing. None of this draws on the 384 floor hours.
+Exclude the three floor studies. The nine one-visit raises in [section 5](plan.md#5-studies) add no run. Count once per fit configuration and draw across shared cells. Use all registered draws for known masks without fitting. For fit-dependent class B masks count up to the first 400 draws per cell. Add two fits per flagged class A draw for equality. Check both adverse verdicts on committed class B rows. At .1 to 1.1 CPU-seconds per fit, divide total seconds by 3,600. The review estimates up to 493,000 screening fits and under five CPU-hours of pairs. Stop at **160 CPU-hours** for this work, separate from the 384 floor hours.
+
+Only a gate that could turn gets a full fit. Price both complete streams on frozen main, including readers, summaries and each side's stopping path. Report the price for a separate decision before starting. This fit is outside the 160 hours. Allow separately for finished-code verification and extra baseline fits for label checks.
 
 ## Entries
 

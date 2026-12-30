@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: independent review of plan rev 5: the rule is ready to build, two edits to section 5 (studies) are still due
-owner: free for the session that makes the two edits
-next: put the two fixes of the [review of rev 5](independent-plan-review-rev5.md) into section 5, then the reviewer compares the text. The gate list of the replay can be made now. The build waits until X345 and X353 are merged
-hold: no build until section 5 has the fixes of finding 1 and 2 of [independent-plan-review-rev5.md](independent-plan-review-rev5.md) and the reviewer has compared the text
+status: plan rev 5 final, independent review closed. Waits for X345 and X353 to merge
+owner: free
+next: make the gate list of the replay from the declarations at `3447345d` (section 5). Build after both merges
+hold: no build until X345 and X353 are merged
 ---
 
 ## Log
@@ -22,3 +22,4 @@ hold: no build until section 5 has the fixes of finding 1 and 2 of [independent-
 - 2026-12-30: the [independent review](independent-plan-review-rev4.md) of rev 4 finds 1 blocker, 1 major and 4 minors. The blocker: with a centred or scaled group code the exact arithmetic misses 21 of 21 intervals that all fail. A floating-point form catches them. The major: the floor steps do not fit with X353, which lands first.
 - 2026-12-30: the old few-cluster draws come out equal, and X337 changed the fits ([check](draws-check.md)). The replay of section 5 must compare two fits on one library. X337 left no record for `few-cluster-longitudinal-designs`.
 - 2026-12-30: [plan rev 5](plan.md) answers the review of rev 4 ([answers](rev5-answers.md)). The [independent review](independent-plan-review-rev5.md) closes both findings and the minors. It finds 2 majors in section 5: nine floors of one-visit fits are missing, and the replay is far too wide. With the fix the replay costs at most 160 CPU-hours.
+- 2026-12-30: section 5 has both fixes of the review of rev 5, the reviewer compared the text and lifted the review's hold. Only the merges of X345 and X353 hold the build.
