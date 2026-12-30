@@ -1,0 +1,291 @@
+140 failed, 16576 passed, 5 skipped, 1 xfailed, 44656 warnings, 17 errors in 2698.65s (0:44:58)
+ERROR tests/unit/test_few_cluster_adaptive_design.py::test_no_cell_is_raised_to_4800
+ERROR tests/unit/test_few_cluster_adaptive_design.py::test_no_stacked_departure_from_the_parametric_baseline
+ERROR tests/unit/test_few_cluster_adaptive_design.py::test_the_committed_pilot_holds_every_declared_key
+ERROR tests/unit/test_few_cluster_adaptive_design.py::test_the_predicted_pass_probabilities_are_the_pilot_s
+ERROR tests/unit/test_few_cluster_adaptive_design.py::test_the_predicted_reds
+ERROR tests/unit/test_few_cluster_adaptive_design.py::test_the_primary_count_is_the_arm_pooled_rule
+ERROR tests/unit/test_few_cluster_adaptive_design.py::test_the_projected_budget
+ERROR tests/unit/test_few_cluster_adaptive_design.py::test_the_ten_cluster_deficit_is_shared_with_the_glm_arm
+ERROR tests/unit/test_few_cluster_floor_design.py::test_the_committed_runs_reproduce_the_shipped_floors
+ERROR tests/unit/test_interval_audit.py::test_every_declared_bounded_mean_row_is_audited[composite-missing-drtmle]
+ERROR tests/unit/test_interval_audit.py::test_every_declared_bounded_mean_row_is_audited[stratified-drtmle-foldwise]
+ERROR tests/unit/test_interval_audit.py::test_every_record_joins_a_committed_row[composite-missing-drtmle]
+ERROR tests/unit/test_interval_audit.py::test_every_record_joins_a_committed_row[stratified-drtmle-foldwise]
+ERROR tests/unit/test_interval_audit.py::test_the_audit_rule_is_the_package_interval[composite-missing-drtmle]
+ERROR tests/unit/test_interval_audit.py::test_the_audit_rule_is_the_package_interval[stratified-drtmle-foldwise]
+ERROR tests/unit/test_interval_audit.py::test_the_shipped_columns_are_recomputed_exactly[composite-missing-drtmle]
+ERROR tests/unit/test_interval_audit.py::test_the_shipped_columns_are_recomputed_exactly[stratified-drtmle-foldwise]
+FAILED tests/unit/test_band_t_reference_design.py::test_the_held_out_counts_are_the_committed_reading@band_t_reference_design
+FAILED tests/unit/test_band_t_reference_design.py::test_the_main_result_table_is_the_committed_reading@band_t_reference_design
+FAILED tests/unit/test_conditional_contrast.py::test_a_singular_heterogeneity_covariance_is_refused_by_name
+FAILED tests/unit/test_few_cluster_adaptive_design.py::test_registered_with_its_declared_run
+FAILED tests/unit/test_interval_audit.py::test_each_non_interval_family_is_skipped_and_named
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[band-t-reference-held-out]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[band-t-reference]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[blip-projection-ladder]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[blip-projection]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[calibration-columns]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[calibration-slope-warning]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-ctmle-oat]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-ctmle-selector]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-ctmle-sequences]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-cvtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-drtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-multi-arm-ctmle-oat]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-multi-arm-ctmle-selector]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-stratified-drtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[case-control-known-prevalence-small]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[case-control-known-prevalence]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[clustered-arm-reference]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[clustered-in-sample-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[clustered-site-composition]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[clustered-unequal-cvtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[composite-missing-drtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[composite-tmle-targets]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[conditional-projection]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ctmle-derivative]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ctmle-oat-per-arm-parametric-crossfit]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ctmle-oat-per-arm-parametric-extensions]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ctmle-oat-per-arm-parametric]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ctmle-oat-per-arm-strata-missing]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ctmle-oat-per-arm]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[cumulative-bound-omission]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[cumulative-bound-rate]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[dose-response-near-floor]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[dose-response-npcausal]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[dose-response]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[drtmle-foldwise-n1500]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[drtmle-foldwise]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[drtmle-one-wrong]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ep-assessment]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ep-cate]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ep-crr]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[evalue-limit-coverage]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[few-cluster-adaptive-learners]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[few-cluster-arm-means]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[few-cluster-floor-stacked]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[few-cluster-floor-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[few-cluster-fold-variance]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[few-cluster-longitudinal-designs]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[few-cluster-longitudinal-msm]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[few-cluster-point-estimands]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[fold-evaluated-cvtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[fold-evaluated-strata]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[fold-targeted-cvtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[full-refit-bootstrap-and-derived-contrasts]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[in-sample-design-width-clusters]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[in-sample-design-width-events]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[in-sample-design-width]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[inverse-weight-calibration-families]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[inverse-weight-calibration]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[isotonic-binding]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[known-mechanism-sample-weights]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[known-node-mechanisms]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[known-treatment-mechanism-drtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-arms]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-compositions]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-contrast-comparators]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-contrast]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-cvtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-ep-declared]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-ep]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-fold-covariance]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-in-sample]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-learners]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-optimal-compositions]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-optimal-regret]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-optimal-value]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-ovb-limits]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-split-mean]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-stacked]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-strata]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-weighted-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learner-assessment-dose]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learner-assessment-families]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learner-assessment-point]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learner-assessment-reassignment]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[long-horizon-sdr]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[mar-attributable-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[mar-drtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[mar-natural-course-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[mar-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[marginal-bound-limit-coverage]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[multi-arm-drtmle-foldwise]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[multi-arm-mar-drtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[omitted-variable-bound-se]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[option-markov-order]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[option-outcome-by-arm]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[option-patience]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[option-ratio-trim]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[option-stopping-point]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[option-treatment-adjustment]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ovb-limit-coverage]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ovb-limit-default-level]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ovb-limit-plain]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[point-shift-learned-density]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[projection-compositions]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[projection-evidence]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[projection-methods]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[projection-thin-cells]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[refuter-calibration-band]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[refuter-calibration-point]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[refuter-sampled]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[replicate-thin-projections]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[riesz-direct]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[riesz-point]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[riesz-regimen]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[riesz-weak-overlap]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[separable-effects]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[snmm-clustered-thin]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[snmm-few-rows]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[snmm-near-floor]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[stacked-mar-arm-indexed-cvtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[stacked-mar-natural-course-cvtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[stratified-drtmle-foldwise]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[structural-nested-mean]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[two-phase-tmle-small]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[two-phase-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[variable-importance]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[weighted-tmle]
+FAILED tests/unit/test_interval_audit.py::test_regenerated_point_stopping_intervals
+FAILED tests/unit/test_interval_audit.py::test_the_quoted_composite_numbers
+FAILED tests/unit/test_interval_audit.py::test_the_quoted_stratified_drtmle_foldwise_numbers
+FAILED tests/unit/test_interval_audit.py::test_the_screen_margin_reproduces_the_committed_widened_coverage[option-stopping-point]
+FAILED tests/unit/test_ovb_limit_default_level_design.py::test_the_expected_coverage_follows_a_shift@ovb_limit_default_level_design
+FAILED tests/unit/test_ovb_limit_default_level_design.py::test_the_expected_coverage_is_the_stored_one@ovb_limit_default_level_design
+FAILED tests/unit/test_ovb_limit_default_level_design.py::test_the_run_passes_with_probability_at_least_90_percent@ovb_limit_default_level_design
+FAILED tests/unit/test_x59_smoke.py::test_the_identity_gate_refits_the_committed_rows[sdr-sdr_binary_k3]
+study paths
+tests/canonical/asymmetric-refit/canonical-ltmle-crossfit/settle.csv
+tests/canonical/band_t_reference/property-replicates.parquet
+tests/canonical/band_t_reference/t-band-replicates.csv
+tests/canonical/band_t_reference_held_out/property-replicates.parquet
+tests/canonical/band_t_reference_held_out/t-band-replicates.csv
+tests/canonical/blip_projection/property-replicates.parquet
+tests/canonical/blip_projection_ladder/property-replicates.parquet
+tests/canonical/calibration_columns/property-replicates.parquet
+tests/canonical/calibration_slope_warning/property-replicates.parquet
+tests/canonical/case_control_known_prevalence/property-replicates.parquet
+tests/canonical/case_control_known_prevalence_small/property-replicates.parquet
+tests/canonical/clustered_arm_reference/property-replicates.part-001.parquet
+tests/canonical/clustered_in_sample_tmle/property-replicates.parquet
+tests/canonical/clustered_site_composition/property-replicates.parquet
+tests/canonical/clustered_unequal_cvtmle/property-replicates.parquet
+tests/canonical/composite_tmle_targets/property-replicates.parquet
+tests/canonical/conditional_projection/property-replicates.parquet
+tests/canonical/ctmle3_oat/property-replicates.parquet
+tests/canonical/ctmle_derivative/dr-pilot-replicates.csv
+tests/canonical/ctmle_oat_per_arm_parametric/property-replicates.parquet
+tests/canonical/ctmle_oat_per_arm_parametric_crossfit/property-replicates.parquet
+tests/canonical/ctmle_oat_per_arm_parametric_extensions/property-replicates.parquet
+tests/canonical/ctmle_selector/property-replicates.parquet
+tests/canonical/ctmle_sequences/property-replicates.parquet
+tests/canonical/cumulative_bound_omission/property-replicates.parquet
+tests/canonical/cumulative_bound_rate/property-replicates.parquet
+tests/canonical/cvtmle_fold/property-replicates.parquet
+tests/canonical/dose_response/property-replicates.parquet
+tests/canonical/dose_response_near_floor/property-replicates.parquet
+tests/canonical/dose_response_npcausal/property-replicates.parquet
+tests/canonical/drtmle/property-replicates.parquet
+tests/canonical/drtmle_composite/interval-audit.parquet
+tests/canonical/drtmle_foldwise/property-replicates.parquet
+tests/canonical/drtmle_foldwise_n1500/property-replicates.parquet
+tests/canonical/drtmle_mar/property-replicates.parquet
+tests/canonical/drtmle_mar_multi_arm/property-replicates.parquet
+tests/canonical/drtmle_oat_per_arm/property-replicates.parquet
+tests/canonical/drtmle_oat_per_arm_strata_missing/property-replicates.parquet
+tests/canonical/drtmle_one_wrong/property-replicates.parquet
+tests/canonical/drtmle_stratified/property-replicates.parquet
+tests/canonical/ep_assessment/property-replicates.parquet
+tests/canonical/ep_cate/property-replicates.parquet
+tests/canonical/ep_crr/property-replicates.parquet
+tests/canonical/evalue_limit_coverage/property-replicates.parquet
+tests/canonical/few_cluster_adaptive_learners/pilot.csv.gz
+tests/canonical/few_cluster_adaptive_learners/property-replicates.parquet
+tests/canonical/few_cluster_arm_means/pilot-raw-log.csv.gz
+tests/canonical/few_cluster_floor_stacked/pilot-raw-log.csv.gz
+tests/canonical/few_cluster_floor_tmle/pilot-raw-log.csv.gz
+tests/canonical/few_cluster_fold_variance/pilot.csv.gz
+tests/canonical/few_cluster_longitudinal_designs/pilot-cells.csv.gz
+tests/canonical/few_cluster_longitudinal_msm/pilot-cells.csv.gz
+tests/canonical/few_cluster_point_estimands/pilot-cells.csv.gz
+tests/canonical/fold_evaluated_strata/property-replicates.parquet
+tests/canonical/full_refit_bootstrap/property-replicates.parquet
+tests/canonical/in_sample_design_width/property-replicates.parquet
+tests/canonical/in_sample_design_width_clusters/property-replicates.parquet
+tests/canonical/in_sample_design_width_events/property-replicates.parquet
+tests/canonical/inverse_weight_calibration/property-replicates.parquet
+tests/canonical/inverse_weight_calibration_families/property-replicates.parquet
+tests/canonical/isotonic_binding/property-replicates.parquet
+tests/canonical/known_mechanism_drtmle/property-replicates.parquet
+tests/canonical/known_node_mechanisms/property-replicates.parquet
+tests/canonical/known_sample_weights/property-replicates.parquet
+tests/canonical/learned_rule_arms/harness.csv.gz
+tests/canonical/learned_rule_compositions/harness.csv.gz
+tests/canonical/learned_rule_contrast/harness.csv.gz
+tests/canonical/learned_rule_contrast_comparators/harness.csv.gz
+tests/canonical/learned_rule_cvtmle/harness.csv.gz
+tests/canonical/learned_rule_ep/harness.csv.gz
+tests/canonical/learned_rule_ep_declared/property-replicates.parquet
+tests/canonical/learned_rule_fold_covariance/harness.csv.gz
+tests/canonical/learned_rule_in_sample/harness.csv.gz
+tests/canonical/learned_rule_learners/harness.csv.gz
+tests/canonical/learned_rule_optimal_compositions/harness.csv.gz
+tests/canonical/learned_rule_optimal_regret/harness.csv.gz
+tests/canonical/learned_rule_optimal_value/harness.csv.gz
+tests/canonical/learned_rule_ovb_limits/harness.csv.gz
+tests/canonical/learned_rule_split_mean/harness.csv.gz
+tests/canonical/learned_rule_stacked/harness.csv.gz
+tests/canonical/learned_rule_strata/property-replicates.parquet
+tests/canonical/learner_assessment_dose/property-replicates.parquet
+tests/canonical/learner_assessment_families/pilot/pilot-replicates.csv
+tests/canonical/learner_assessment_point/property-replicates.parquet
+tests/canonical/learner_assessment_reassignment/property-replicates.parquet
+tests/canonical/long_horizon_sdr/parity-replicates.csv
+tests/canonical/long_horizon_sdr/replicates.parquet
+tests/canonical/marginal_bound_limit_coverage/property-replicates.parquet
+tests/canonical/multi_arm_ctmle3_oat/property-replicates.parquet
+tests/canonical/multi_arm_ctmle_selector/property-replicates.parquet
+tests/canonical/multi_arm_drtmle_foldwise/property-replicates.parquet
+tests/canonical/omitted_variable_bound/property-replicates.parquet
+tests/canonical/option_markov_order/property-replicates.parquet
+tests/canonical/option_outcome_by_arm/property-replicates.parquet
+tests/canonical/option_patience/property-replicates.parquet
+tests/canonical/option_ratio_trim/property-replicates.parquet
+tests/canonical/option_stopping_point/property-replicates.parquet
+tests/canonical/option_treatment_adjustment/property-replicates.parquet
+tests/canonical/ovb_limit_coverage/property-replicates.parquet
+tests/canonical/ovb_limit_default_level/property-replicates.parquet
+tests/canonical/ovb_limit_plain/property-replicates.parquet
+tests/canonical/point_shift_learned_density/harness.csv.gz
+tests/canonical/projection_compositions/property-replicates.parquet
+tests/canonical/projection_evidence/property-replicates.parquet
+tests/canonical/projection_methods/property-replicates.parquet
+tests/canonical/projection_thin_cells/property-replicates.part-001.parquet
+tests/canonical/refuter_calibration_band/property-replicates.parquet
+tests/canonical/refuter_calibration_point/property-replicates.parquet
+tests/canonical/refuter_sampled/property-replicates.parquet
+tests/canonical/replicate_thin_projections/property-replicates.part-001.parquet
+tests/canonical/riesz_direct/property-replicates.parquet
+tests/canonical/riesz_point/property-replicates.parquet
+tests/canonical/riesz_regimen/property-replicates.parquet
+tests/canonical/riesz_weak_overlap/property-replicates.parquet
+tests/canonical/separable_effects/property-replicates.parquet
+tests/canonical/snmm_clustered_thin/property-replicates.parquet
+tests/canonical/snmm_few_rows/property-replicates.parquet
+tests/canonical/snmm_near_floor/property-replicates.parquet
+tests/canonical/stratified_drtmle_foldwise/interval-audit.parquet
+tests/canonical/structural_nested_mean_study/econml-markov-replicates.csv.gz
+tests/canonical/tmle3_cvtmle/property-replicates.parquet
+tests/canonical/tmle_learned_weighted/property-replicates.parquet
+tests/canonical/tmle_mar/property-replicates.parquet
+tests/canonical/tmle_mar_arm_indexed_cvtmle/property-replicates.parquet
+tests/canonical/tmle_mar_attributable/property-replicates.parquet
+tests/canonical/tmle_mar_natural_course/property-replicates.parquet
+tests/canonical/tmle_mar_natural_course_cvtmle/property-replicates.parquet
+tests/canonical/tmle_weighted/property-replicates.parquet
+tests/canonical/two_phase_tmle/harness.csv.gz
+tests/canonical/two_phase_tmle_small/harness.csv.gz
+tests/canonical/variable_importance/property-replicates.parquet
+tests/canonical/zepid_cvtmle/property-replicates.parquet
