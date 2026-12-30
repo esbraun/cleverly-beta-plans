@@ -30,3 +30,15 @@ Two ways were open: the exact change in the interval, or withholding. The plan w
 ## An error of my own on the way
 
 The first run formed the treatment chance as the stored product over the bounded chance to be observed. In a stratum without responders that gives .012 for .4, and the hidden mass is lost: .78 to .85 of the bounds covered at the two laws with gamma of 1 and -1. The plan already keeps the two chances apart, and T12 now names this trap.
+
+## The comparison of rev 11
+
+The [comparison](independent-plan-compare-rev11.md) finds all five amendments in the plan and no wrong result in the new table. All of its corrections are right, and plan rev 12 takes them.
+
+- They are taken in its words, but for joining sentences and the points below.
+- The .68 miss rate is left out, as it offers. Its counts were never saved.
+- It asks for an outcome when `tilt_few` shows no bound and does not name one. Rev 12 says that the cell fails.
+- The registered study that withholding reaches is named: `missingness_tilt_inference`.
+- The label counts of the closing read stay beside its new sentence on labels.
+
+No rule, limit, law or gate changes, and no new number is added.
