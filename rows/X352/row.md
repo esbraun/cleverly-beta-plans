@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: waiting for independent review of plan rev 10, its two blockers and the tilted bounds alone (plan commit `@@HASH@@`)
+status: waiting for independent review of plan rev 10, its two blockers and the tilted bounds alone (plan commit `11b4980b8db1`)
 owner: thread "Plan fix for ratios of similar policies [X352]"
 next: the fresh read of the two blockers and of section 2, "Tilted bounds"; then the code once X334 is on main
 hold: no code until a fresh independent read closes the two blockers of [independent-plan-review-repeat.md](independent-plan-review-repeat.md) (slopes of the mediation differences; `par` and `paf` with missing outcomes) in plan rev 10
