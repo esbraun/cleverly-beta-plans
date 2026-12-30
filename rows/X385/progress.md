@@ -6,7 +6,7 @@
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: plan section 9, question 1 (a wider yes/no interval as a later row).
+- Open decisions: none. The coordinator chose the fix now and X387 after it; Eric can change that until the build merges.
 - Next step: check the challenge's findings by running its scripts, then rev 2.
 
 ## Log

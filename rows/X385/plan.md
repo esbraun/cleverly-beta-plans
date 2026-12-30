@@ -38,7 +38,7 @@ No paper was read. Section 2 is arithmetic on the plug-in variance and claims no
 | events over 12 visits, a tenth treated, hazard .03, n = 1,000 | .23 to .41 by horizon | mean .89 to .97, contrast .86 to .98 |
 | a normal outcome with one row in the level | .20 | .936 |
 
-Section 2.3 says why no refined rule replaces it here. Question 1 of section 9 asks whether a wider interval should follow.
+Section 2.3 says why no refined rule replaces it here. [X387](../X387/scope.md) is the later row for a wider interval (section 9, question 1).
 
 **Out of scope**
 
@@ -230,5 +230,5 @@ X334 and X327 touch `_inference_status.py` and the longitudinal texts. First rea
 
 | question | recommended answer |
 | --- | --- |
-| 1. Should a yes/no outcome keep a wider interval in place of none? | Not in this row. The largest variance that a level without an event can hide has a closed form for any risks and weights ([widen.py](probes/rev1/widen.py)): the risks that remain possible satisfy $\prod(1-p_i)\ge\alpha/2$, and with equal weights the bound is the shipped $\hat h_U(1-\hat h_U)$. It makes the standard error 11% longer with a tenth treated and covers .973 there. It still covers .124 in the stress law of six rows with large weights. It needs a registered study and the handling of contrasts, so it is a feature row of its own after this fix. Eric decides whether to open it |
+| 1. Should a yes/no outcome keep a wider interval in place of none? | Not in this row. The largest variance that a level without an event can hide has a closed form for any risks and weights ([widen.py](probes/rev1/widen.py)): the risks that remain possible satisfy $\prod(1-p_i)\ge\alpha/2$, and with equal weights the bound is the shipped $\hat h_U(1-\hat h_U)$. It makes the standard error 11% longer with a tenth treated and covers .973 there. It still covers .124 in the stress law of six rows with large weights. It needs a registered study and the handling of contrasts, so it is a row of its own after this fix, [X387](../X387/scope.md). The coordinator chose this on 2026-12-30, not Eric, who can change it until the build merges |
 | 2. Should the level rule for one visit be a row of its own? | No. It is the same defect and the same rule, and a one-visit `LTMLE` and `TMLE` must not disagree |
