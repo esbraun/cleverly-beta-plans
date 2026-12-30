@@ -1,0 +1,7 @@
+    8 0.05 ey_regimen[one] shown  200 cover 0.865 | taken  124 cover 0.782 unbounded 1.000 | kept   76 cover 1.000
+    8 0.05 ey_regimen[zero shown  200 cover 0.940 | taken    0 cover   -   unbounded   -   | kept  200 cover 0.940
+    8 0.05 ate_regimen[one shown  200 cover 0.950 | taken  124 cover 0.976 unbounded 0.981 | kept   76 cover 0.908
+    8 0.10 ey_regimen[one] shown  200 cover 0.870 | taken   33 cover 0.242 unbounded 0.667 | kept  167 cover 0.994
+    8 0.10 ey_regimen[zero shown  200 cover 0.940 | taken    0 cover   -   unbounded   -   | kept  200 cover 0.940
+    8 0.10 ate_regimen[one shown  200 cover 0.920 | taken   33 cover 0.818 unbounded 0.800 | kept  167 cover 0.940
+   20 0.05 ey_regimen[one] shown  200 cover 0.735 | taken   72 cover 0.333 unbounded 0.819 | kept  128 cover 0.961
