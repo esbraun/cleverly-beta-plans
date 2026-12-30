@@ -1,0 +1,119 @@
+parent 5 ('experimental', None, 0.06901634601932172, 0.06205064288452133) No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on splitting. Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule ou
+single 0 ('experimental', None, 0.070379235399737, 0.0625944928306526) No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on splitting. Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cann
+actual True ('supported', 'T02.binary', 0.070379235399737, 0.062038647845595284)
+with plan ('experimental', None, 0.070379235399737, 0.062038647845595284)
+single retarget ('experimental', None, 0.070379235399737, 0.062038647845595284)
+actual False ('supported', 'T02.binary', 0.070379235399737, 0.062038647845595284)
+with plan ('experimental', None, 0.070379235399737, 0.062038647845595284)
+single retarget ('experimental', None, 0.070379235399737, 0.062038647845595284)
+single 1 ('experimental', None, 0.06901634601932172, 0.06176779200666346) No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on splitting. Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cann
+actual True ('supported', 'T02.binary', 0.06901634601932172, 0.06121576876001462)
+with plan ('experimental', None, 0.06901634601932172, 0.06121576876001462)
+single retarget ('experimental', None, 0.06901634601932172, 0.06121576876001462)
+actual False ('supported', 'T02.binary', 0.06901634601932172, 0.06121576876001462)
+with plan ('experimental', None, 0.06901634601932172, 0.06121576876001462)
+single retarget ('experimental', None, 0.06901634601932172, 0.06121576876001462)
+single 2 ('experimental', None, 0.06414355814686756, 0.061855482144542055) No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on splitting. Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cann
+actual True ('supported', 'T02.binary', 0.06414355814686756, 0.06129331159485031)
+with plan ('experimental', None, 0.06414355814686756, 0.06129331159485031)
+single retarget ('experimental', None, 0.06414355814686756, 0.06129331159485031)
+actual False ('supported', 'T02.binary', 0.06414355814686756, 0.06129331159485031)
+with plan ('experimental', None, 0.06414355814686756, 0.06129331159485031)
+single retarget ('experimental', None, 0.06414355814686756, 0.06129331159485031)
+record                                 Estimate: ate
+==============================================================================
+Estimand:  ate                          Reference:    MOVER (range-logit arms)
+Scale:     difference                   Rows:                              240
+==============================================================================
+      estimate   std. error            95% CI    p-value   support
+------------------------------------------------------------------------------
+ate      0.070        0.062   [-0.052, 0.189]     0.2586   experimental
+==============================================================================
+Notes:
+[1] No validation study covers this kind of fit, so cleverly marks ate
+    experimental. The numbers are computed as for a validated fit; read the
+    interval with more caution. The full summary gives the reason.
+[2] ate: Binary inference applies only if the population outcome can take only
+    0 and 1. Observed zeros and ones cannot rule out unseen costs. If other
+    values are possible, do not rely on this interval or its support label.
+[3] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+
+Settings
+--------
+The interval is at the 95% level; the p-value tests the null value 0.
+Why ate is experimental: No validation study covers this kind of fit. The
+  nearest validated kind of fit differs in how the sample is split for the
+  models.
+parent 10 ('experimental', None, 0.06968554275010241, 0.06205909267282465) No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on splitting. Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule ou
+single 0 ('experimental', None, 0.07180915228115992, 0.06200750639630607) No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on splitting. Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cann
+actual True ('supported', 'T02.binary', 0.07180915228115992, 0.06147011411316704)
+with plan ('experimental', None, 0.07180915228115992, 0.06147011411316704)
+single retarget ('experimental', None, 0.07180915228115992, 0.06147011411316704)
+actual False ('supported', 'T02.binary', 0.07180915228115992, 0.06147011411316704)
+with plan ('experimental', None, 0.07180915228115992, 0.06147011411316704)
+single retarget ('experimental', None, 0.07180915228115992, 0.06147011411316704)
+single 1 ('experimental', None, 0.06968554275010241, 0.06181668190437814) No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on splitting. Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cann
+actual True ('supported', 'T02.binary', 0.06968554275010241, 0.06126913714927916)
+with plan ('experimental', None, 0.06968554275010241, 0.06126913714927916)
+single retarget ('experimental', None, 0.06968554275010241, 0.06126913714927916)
+actual False ('supported', 'T02.binary', 0.06968554275010241, 0.06126913714927916)
+with plan ('experimental', None, 0.06968554275010241, 0.06126913714927916)
+single retarget ('experimental', None, 0.06968554275010241, 0.06126913714927916)
+single 2 ('experimental', None, 0.062397026931747424, 0.061734822341355876) No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on splitting. Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cann
+actual True ('supported', 'T02.binary', 0.062397026931747424, 0.061185400946975325)
+with plan ('experimental', None, 0.062397026931747424, 0.061185400946975325)
+single retarget ('experimental', None, 0.062397026931747424, 0.061185400946975325)
+actual False ('supported', 'T02.binary', 0.062397026931747424, 0.061185400946975325)
+with plan ('experimental', None, 0.062397026931747424, 0.061185400946975325)
+single retarget ('experimental', None, 0.062397026931747424, 0.061185400946975325)
+record                                 Estimate: ate
+==============================================================================
+Estimand:  ate                          Reference:    MOVER (range-logit arms)
+Scale:     difference                   Rows:                              240
+==============================================================================
+      estimate   std. error            95% CI    p-value   support
+------------------------------------------------------------------------------
+ate      0.072        0.061   [-0.049, 0.190]     0.2447   experimental
+==============================================================================
+Notes:
+[1] No validation study covers this kind of fit, so cleverly marks ate
+    experimental. The numbers are computed as for a validated fit; read the
+    interval with more caution. The full summary gives the reason.
+[2] ate: Binary inference applies only if the population outcome can take only
+    0 and 1. Observed zeros and ones cannot rule out unseen costs. If other
+    values are possible, do not rely on this interval or its support label.
+[3] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+
+Settings
+--------
+The interval is at the 95% level; the p-value tests the null value 0.
+Why ate is experimental: No validation study covers this kind of fit. The
+  nearest validated kind of fit differs in how the sample is split for the
+  models.
+                                Estimate: ate
+==============================================================================
+Estimand:  ate                          Reference:    MOVER (range-logit arms)
+Scale:     difference                   Rows:                              240
+==============================================================================
+      estimate   std. error            95% CI    p-value
+------------------------------------------------------------------------------
+ate      0.060        0.063   [-0.063, 0.180]     0.3392
+==============================================================================
+Notes:
+[1] ate: Binary inference applies only if the population outcome can take only
+    0 and 1. Observed zeros and ones cannot rule out unseen costs. If other
+    values are possible, do not rely on this interval or its support label.
+[2] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+
+Settings
+--------
+The interval is at the 95% level; the p-value tests the null value 0.

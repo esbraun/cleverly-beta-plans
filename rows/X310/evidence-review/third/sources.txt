@@ -1,0 +1,864 @@
+adaptive_iptw canonical_adaptive_iptw.py 82 N_FOLDS = 10
+adaptive_iptw canonical_adaptive_iptw.py 83 M_FOLDS = 5
+adaptive_iptw canonical_adaptive_iptw.py 361 folds: int | None = N_FOLDS
+adaptive_iptw canonical_adaptive_iptw.py 373 n_folds": folds
+adaptive_iptw canonical_adaptive_iptw.py 396 folds=None if insample else N_FOLDS
+adaptive_iptw canonical_adaptive_iptw.py 450 folds: the correct multinomial fit
+adaptive_iptw canonical_adaptive_iptw.py 459 folds=M_FOLDS
+adaptive_iptw canonical_adaptive_iptw.py 512 folds: the known mechanism
+adaptive_iptw canonical_adaptive_iptw.py 582 folds=None
+adaptive_iptw canonical_adaptive_iptw.py 607 folds=N_FOLDS if cross else None
+adaptive_iptw canonical_adaptive_iptw.py 1099 n_folds": {"default": N_FOLDS
+adaptive_iptw canonical_adaptive_iptw.py 1100 folds": "the package's random partition
+adaptive_iptw_regime_missing_crossfit adaptive_iptw_regime_missing_crossfit.py 363 n_folds": gate.N_FOLDS
+adaptive_iptw_regime_missing_crossfit adaptive_iptw_regime_missing_crossfit.py 364 folds": "the package's random partition
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 82 N_FOLDS = 10
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 83 M_FOLDS = 5
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 361 folds: int | None = N_FOLDS
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 373 n_folds": folds
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 396 folds=None if insample else N_FOLDS
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 450 folds: the correct multinomial fit
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 459 folds=M_FOLDS
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 512 folds: the known mechanism
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 582 folds=None
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 607 folds=N_FOLDS if cross else None
+adaptive_iptw_regime_missing_crossfit canonical_adaptive_iptw.py 1099 n_folds": {"default": N_FOLDS
+adaptive_iptw_repeats adaptive_iptw_repeats.py 10 repeats=5``: each draw fits and
+adaptive_iptw_repeats adaptive_iptw_repeats.py 22 repeats=5``.  Twenty
+adaptive_iptw_repeats adaptive_iptw_repeats.py 99 REPEATS = 5
+adaptive_iptw_repeats adaptive_iptw_repeats.py 220 repeats: int = REPEATS
+adaptive_iptw_repeats adaptive_iptw_repeats.py 228 repeats=repeats
+adaptive_iptw_repeats adaptive_iptw_repeats.py 247 repeats=REPEATS
+adaptive_iptw_repeats adaptive_iptw_repeats.py 491 repeats": REPEATS
+adaptive_iptw_repeats adaptive_iptw_repeats.py 499 n_folds": gate.N_FOLDS
+adaptive_iptw_repeats adaptive_iptw_repeats.py 500 folds": "the package's random partition
+adaptive_iptw_repeats adaptive_iptw_repeats_properties.py 11 repeats=5``: the
+adaptive_iptw_repeats adaptive_iptw_repeats_properties.py 192 repeats=1`` fit at the first seed the five-draw plan spawn
+adaptive_iptw_repeats adaptive_iptw_repeats_properties.py 200 n_folds=gate.N_FOLDS
+adaptive_iptw_repeats adaptive_iptw_repeats_properties.py 200 repeats=study.REPEATS
+adaptive_iptw_repeats adaptive_iptw_repeats_properties.py 204 repeats=1
+adaptive_iptw_repeats canonical_adaptive_iptw.py 82 N_FOLDS = 10
+adaptive_iptw_repeats canonical_adaptive_iptw.py 83 M_FOLDS = 5
+adaptive_iptw_repeats canonical_adaptive_iptw.py 361 folds: int | None = N_FOLDS
+adaptive_iptw_repeats canonical_adaptive_iptw.py 373 n_folds": folds
+adaptive_iptw_repeats canonical_adaptive_iptw.py 396 folds=None if insample else N_FOLDS
+adaptive_iptw_repeats canonical_adaptive_iptw.py 450 folds: the correct multinomial fit
+adaptive_iptw_repeats canonical_adaptive_iptw.py 459 folds=M_FOLDS
+adaptive_iptw_repeats canonical_adaptive_iptw.py 512 folds: the known mechanism
+adaptive_iptw_repeats canonical_adaptive_iptw.py 582 folds=None
+adaptive_iptw_repeats canonical_adaptive_iptw.py 607 folds=N_FOLDS if cross else None
+adaptive_iptw_repeats canonical_adaptive_iptw.py 1099 n_folds": {"default": N_FOLDS
+band_t_reference band_t_reference_properties.py 247 n_folds=1
+band_t_reference band_t_reference_properties.py 248 learner_folds=2
+band_t_reference canonical_categorical_ltmle.py 77 n_folds": 1
+band_t_reference canonical_categorical_ltmle.py 78 learner_folds": 2
+band_t_reference canonical_categorical_ltmle_crossfit.py 85 n_folds": common.N_FOLDS
+blip_projection blip_projection.py 43 folds: 5 coefficients + 1 joint Wald
+blip_projection blip_projection.py 44 n_folds=1``: 5 + 1
+blip_projection blip_projection.py 54 folds: 5 + 1
+blip_projection blip_projection.py 133 N_FOLDS = 10
+blip_projection blip_projection.py 173 LEARNED_FOLDS = 5
+blip_projection blip_projection.py 513 n_folds=LEARNED_FOLDS
+blip_projection blip_projection.py 815 learned_folds": LEARNED_FOLDS
+blip_projection blip_projection.py 965 n_folds: int = N_FOLDS
+blip_projection blip_projection.py 976 n_folds=1
+blip_projection blip_projection.py 1036 n_folds=fit.n_folds
+blip_projection blip_projection.py 1052 n_folds": LEARNED_FOLDS if fit.learners == "learned" else fi
+blip_projection blip_projection.py 1554 n_folds": N_FOLDS
+blip_projection blip_projection.py 1565 LEARNED_FOLDS={LEARNED_FOLDS
+blip_projection blip_projection.py 1827 LEARNED_FOLDS = args.n_folds
+blip_projection blip_projection_properties.py 841 learned_folds": study.LEARNED_FOLDS
+categorical_ltmle_crossfit canonical_categorical_ltmle_crossfit.py 85 n_folds": common.N_FOLDS
+categorical_ltmle_crossfit canonical_categorical_ltmle_crossfit.py 86 learner_folds": 2
+categorical_ltmle_crossfit categorical_longitudinal_common.py 26 N_FOLDS = 5
+categorical_ltmle_crossfit categorical_longitudinal_common.py 250 n_folds=N_FOLDS if use_cross_fit else 1
+categorical_ltmle_crossfit categorical_longitudinal_common.py 251 learner_folds=2
+categorical_ltmle_crossfit categorical_longitudinal_common.py 404 folds: Any
+categorical_ltmle_crossfit canonical_ltmle.py 254 n_folds=1
+ctmle3_oat canonical_ctmle_oat.py 4 stratify_folds="none"`` is still passed
+ctmle3_oat canonical_ctmle_oat.py 105 stratify_folds": STRATIFY_FOLDS
+ctmle3_oat canonical_ctmle_oat.py 111 folds": (
+ctmle3_oat canonical_ctmle_oat.py 153 stratify_folds=STRATIFY_FOLDS
+ctmle3_oat ctmle_oat_properties.py 11 stratify_folds="none"``.  ``strategy="oat"`` draws no
+ctmle3_oat ctmle_oat_properties.py 191 n_folds=5
+ctmle3_oat bounded_cv_laws.py 371 FOLD_POLICY_FOLDS = 10
+ctmle3_oat bounded_cv_laws.py 1043 stratify_folds=``
+ctmle3_oat bounded_cv_laws.py 1130 n_folds=FOLD_POLICY_FOLDS
+ctmle3_oat canonical_cvtmle.py 10 stratify_folds="none"`` and
+ctmle3_oat canonical_cvtmle.py 47 N_FOLDS = 10
+ctmle3_oat canonical_cvtmle.py 60 STRATIFY_FOLDS = "none"
+ctmle3_oat canonical_cvtmle.py 134 n_folds": N_FOLDS
+ctmle3_oat canonical_cvtmle.py 144 folds": "identical unstratified ten-fold assignments suppl
+ctmle3_oat canonical_cvtmle.py 171 n_folds: int
+ctmle3_oat canonical_cvtmle.py 172 repeats: int = 1
+ctmle3_oat canonical_cvtmle.py 182 repeats=1`` is the estimator's own
+ctmle3_oat canonical_cvtmle.py 208 n_folds=n_folds
+ctmle3_oat canonical_cvtmle.py 209 repeats=repeats
+ctmle3_oat canonical_cvtmle.py 231 stratify_folds="none"`` is a keyword the caller passes
+ctmle3_oat canonical_cvtmle.py 269 n_folds=N_FOLDS
+tmle3_cvtmle canonical_cvtmle.py 10 stratify_folds="none"`` and
+tmle3_cvtmle canonical_cvtmle.py 47 N_FOLDS = 10
+tmle3_cvtmle canonical_cvtmle.py 60 STRATIFY_FOLDS = "none"
+tmle3_cvtmle canonical_cvtmle.py 134 n_folds": N_FOLDS
+tmle3_cvtmle canonical_cvtmle.py 139 stratify_folds": STRATIFY_FOLDS
+tmle3_cvtmle canonical_cvtmle.py 144 folds": "identical unstratified ten-fold assignments suppl
+tmle3_cvtmle canonical_cvtmle.py 171 n_folds: int
+tmle3_cvtmle canonical_cvtmle.py 172 repeats: int = 1
+tmle3_cvtmle canonical_cvtmle.py 182 repeats=1`` is the estimator's own
+tmle3_cvtmle canonical_cvtmle.py 208 n_folds=n_folds
+tmle3_cvtmle canonical_cvtmle.py 209 repeats=repeats
+tmle3_cvtmle canonical_cvtmle.py 216 stratify_folds=STRATIFY_FOLDS
+tmle3_cvtmle canonical_cvtmle.py 231 stratify_folds="none"`` is a keyword the caller passes
+tmle3_cvtmle canonical_cvtmle.py 269 n_folds=N_FOLDS
+tmle3_cvtmle bounded_cv_laws.py 371 FOLD_POLICY_FOLDS = 10
+tmle3_cvtmle bounded_cv_laws.py 1043 stratify_folds=``
+tmle3_cvtmle bounded_cv_laws.py 1130 n_folds=FOLD_POLICY_FOLDS
+tmle3_cvtmle cvtmle_properties.py 84 n_folds: int = 10
+tmle3_cvtmle cvtmle_properties.py 97 repeats=repeats if not control else 1
+tmle3_cvtmle cvtmle_properties.py 121 repeats: int
+tmle3_cvtmle cvtmle_properties.py 163 repeats == 1:
+drtmle canonical_drtmle.py 48 N_FOLDS = 10
+drtmle canonical_drtmle.py 53 STRATIFY_FOLDS = "none"
+drtmle canonical_drtmle.py 163 n_folds": N_FOLDS
+drtmle canonical_drtmle.py 177 stratify_folds": STRATIFY_FOLDS
+drtmle canonical_drtmle.py 179 folds": (
+drtmle canonical_drtmle.py 235 folds = Folds(self._assignment.copy(
+drtmle canonical_drtmle.py 318 folds = fixed_folds(n
+drtmle canonical_drtmle.py 375 n_folds=N_FOLDS
+drtmle canonical_drtmle.py 376 stratify_folds=STRATIFY_FOLDS
+lmtp_ltmle_competing_crossfit canonical_ltmle_competing_crossfit.py 88 n_folds=5
+lmtp_ltmle_competing_crossfit ltmle_competing_crossfit_properties.py 82 n_folds=5 if cross_fit else 1
+lmtp_ltmle_competing_crossfit ltmle_competing_crossfit_properties.py 83 learner_folds=5
+lmtp_ltmle_competing_crossfit canonical_ltmle_competing.py 164 outer_folds": 5 if crossfit else 1
+lmtp_ltmle_competing_crossfit canonical_ltmle_competing.py 165 learner_folds": 2
+lmtp_ltmle_competing_crossfit canonical_ltmle_competing.py 273 n_folds: int = 1
+lmtp_ltmle_competing_crossfit canonical_ltmle_competing.py 281 n_folds=n_folds
+lmtp_ltmle_competing_crossfit canonical_ltmle_competing.py 282 learner_folds=2
+lmtp_ltmle_competing_crossfit ltmle_competing_properties.py 243 folds: Folds
+lmtp_ltmle_competing_crossfit ltmle_competing_properties.py 245 n_folds == 1 else ~evaluated
+lmtp_ltmle_competing_crossfit canonical_ltmle_crossfit.py 164 outer_folds": 5
+lmtp_ltmle canonical_ltmle_crossfit.py 164 outer_folds": 5
+lmtp_ltmle canonical_ltmle_crossfit.py 165 learner_folds": 2
+lmtp_ltmle canonical_ltmle_crossfit.py 209 n_folds=5
+lmtp_ltmle canonical_ltmle_crossfit.py 210 learner_folds=2
+lmtp_ltmle canonical_ltmle.py 254 n_folds=1
+lmtp_ltmle ltmle_crossfit_properties.py 236 n_folds=1 if configuration == "overfit_control" else 5
+lmtp_ltmle ltmle_crossfit_properties.py 237 learner_folds=5
+lmtp_ltmle ltmle_crossfit_properties.py 311 n_folds=5 if cross_fit else 1
+lmtp_ltmle ltmle_crossfit_properties.py 345 folds: Folds
+lmtp_ltmle_survival canonical_ltmle_survival_crossfit.py 173 outer_folds": 5
+lmtp_ltmle_survival canonical_ltmle_survival_crossfit.py 174 learner_folds": 2
+lmtp_ltmle_survival canonical_ltmle_survival_crossfit.py 229 n_folds=5
+lmtp_ltmle_survival canonical_ltmle_survival_crossfit.py 230 learner_folds=2
+lmtp_ltmle_survival ltmle_survival_crossfit_properties.py 236 n_folds=1 if configuration == "overfit_control" else 5
+lmtp_ltmle_survival ltmle_survival_crossfit_properties.py 237 learner_folds=5
+lmtp_ltmle_survival ltmle_survival_crossfit_properties.py 262 n_folds=5 if cross_fit else 1
+lmtp_ltmle_survival ltmle_survival_crossfit_properties.py 289 folds: Folds
+lmtp_ltmle_survival ltmle_survival_crossfit_properties.py 353 n_folds=1
+multi_arm_drtmle canonical_multi_arm_drtmle.py 38 N_FOLDS = 5
+multi_arm_drtmle canonical_multi_arm_drtmle.py 43 STRATIFY_FOLDS = "none"
+multi_arm_drtmle canonical_multi_arm_drtmle.py 149 n_folds": N_FOLDS
+multi_arm_drtmle canonical_multi_arm_drtmle.py 157 stratify_folds": STRATIFY_FOLDS
+multi_arm_drtmle canonical_multi_arm_drtmle.py 159 folds": (
+multi_arm_drtmle canonical_multi_arm_drtmle.py 178 folds = Folds(self._assignment.copy(
+multi_arm_drtmle canonical_multi_arm_drtmle.py 280 n_folds=N_FOLDS
+multi_arm_drtmle canonical_multi_arm_drtmle.py 281 stratify_folds=STRATIFY_FOLDS
+multi_arm_drtmle multi_arm_drtmle_properties.py 4 stratify_folds="none"`` rather than supplying a vector.  The law 
+multi_arm_drtmle multi_arm_drtmle_properties.py 8 stratify_folds="none"`` like every other cell
+multi_arm_drtmle multi_arm_drtmle_properties.py 226 n_folds": 5
+multi_arm_drtmle multi_arm_properties.py 378 stratify_folds="none"``
+drtmle_stratified canonical_stratified_drtmle.py 55 N_FOLDS = 10
+drtmle_stratified canonical_stratified_drtmle.py 194 n_folds": N_FOLDS
+drtmle_stratified canonical_stratified_drtmle.py 203 folds": (
+drtmle_stratified canonical_stratified_drtmle.py 303 n_folds=N_FOLDS
+drtmle_stratified canonical_stratified_drtmle.py 304 stratify_folds="none"
+drtmle_stratified canonical_drtmle.py 53 STRATIFY_FOLDS = "none"
+drtmle_stratified canonical_drtmle.py 177 stratify_folds": STRATIFY_FOLDS
+drtmle_stratified canonical_drtmle.py 235 folds = Folds(self._assignment.copy(
+drtmle_stratified canonical_drtmle.py 318 folds = fixed_folds(n
+drtmle_stratified canonical_drtmle.py 376 stratify_folds=STRATIFY_FOLDS
+npcausal_stratified_incremental stratified_incremental_msm_properties.py 211 NATURAL_COURSE_FOLDS = 10
+npcausal_stratified_incremental stratified_incremental_msm_properties.py 598 n_folds=NATURAL_COURSE_FOLDS
+tmle3_stratified stratified_tmle_properties.py 16 n_folds=10``
+categorical_incremental canonical_categorical_incremental.py 220 n_folds": {scenario: folds for scenario
+categorical_incremental canonical_categorical_incremental.py 233 folds = SCENARIOS[scenario]
+categorical_incremental canonical_categorical_incremental.py 236 n_folds=folds
+categorical_incremental categorical_incremental_properties.py 497 n_folds=common.N_FOLDS
+categorical_incremental categorical_incremental_properties.py 507 n_folds=1
+categorical_incremental categorical_incremental_common.py 41 N_FOLDS = 5
+categorical_incremental categorical_incremental_common.py 149 n_folds=N_FOLDS
+categorical_incremental categorical_incremental_common.py 256 n_folds: int
+categorical_incremental categorical_incremental_common.py 282 n_folds=n_folds
+categorical_incremental categorical_incremental_common.py 283 learner_folds=2
+lmtp_clustered_ltmle clustered_crossfit_ltmle.py 92 N_FOLDS = 5
+lmtp_clustered_ltmle clustered_crossfit_ltmle.py 93 LEARNER_FOLDS = 2
+lmtp_clustered_ltmle clustered_crossfit_ltmle.py 172 outer_folds": N_FOLDS
+lmtp_clustered_ltmle clustered_crossfit_ltmle.py 173 folds": (
+lmtp_clustered_ltmle clustered_crossfit_ltmle.py 177 learner_folds": LEARNER_FOLDS
+lmtp_clustered_ltmle clustered_crossfit_ltmle.py 219 n_folds=N_FOLDS
+lmtp_clustered_ltmle clustered_crossfit_ltmle.py 220 learner_folds=LEARNER_FOLDS
+lmtp_clustered_ltmle clustered_crossfit_ltmle_properties.py 163 n_folds=5
+lmtp_clustered_ltmle clustered_crossfit_ltmle_properties.py 164 learner_folds=2
+lmtp_clustered_ltmle canonical_ltmle_crossfit.py 164 outer_folds": 5
+lmtp_clustered_ltmle canonical_ltmle_crossfit.py 165 learner_folds": 2
+ltmle_few_cluster clustered_few_cluster_tmle.py 124 N_FOLDS = 5
+ltmle_few_cluster clustered_few_cluster_tmle.py 296 n_folds": 1
+ltmle_few_cluster clustered_few_cluster_properties.py 222 folds = fold_count(fit
+ltmle_few_cluster clustered_few_cluster_properties.py 224 n_folds=folds
+ltmle_few_cluster clustered_unequal_cvtmle.py 88 STRATIFY_FOLDS = "none"
+ltmle_few_cluster clustered_unequal_cvtmle.py 163 n_folds": N_FOLDS
+ltmle_few_cluster clustered_unequal_cvtmle.py 164 folds": (
+ltmle_few_cluster clustered_unequal_cvtmle.py 173 stratify_folds": STRATIFY_FOLDS
+ltmle_few_cluster canonical_ltmle.py 254 n_folds=1
+lmtp_clustered_tmle canonical_clustered_tmle.py 34 N_FOLDS = 5
+lmtp_clustered_tmle canonical_clustered_tmle.py 43 STRATIFY_FOLDS = "none"
+lmtp_clustered_tmle canonical_clustered_tmle.py 97 n_folds": N_FOLDS
+lmtp_clustered_tmle canonical_clustered_tmle.py 98 folds": (
+lmtp_clustered_tmle canonical_clustered_tmle.py 109 stratify_folds": STRATIFY_FOLDS
+lmtp_clustered_tmle canonical_clustered_tmle.py 165 folds = random_partition(n
+lmtp_clustered_tmle canonical_clustered_tmle.py 219 n_folds=N_FOLDS
+lmtp_clustered_tmle canonical_clustered_tmle.py 221 stratify_folds=STRATIFY_FOLDS
+clustered_unequal_cvtmle clustered_unequal_cvtmle.py 83 N_FOLDS = 5
+clustered_unequal_cvtmle clustered_unequal_cvtmle.py 88 STRATIFY_FOLDS = "none"
+clustered_unequal_cvtmle clustered_unequal_cvtmle.py 163 n_folds": N_FOLDS
+clustered_unequal_cvtmle clustered_unequal_cvtmle.py 164 folds": (
+clustered_unequal_cvtmle clustered_unequal_cvtmle.py 173 stratify_folds": STRATIFY_FOLDS
+clustered_unequal_cvtmle clustered_unequal_properties.py 81 COVARIATE_FOLDS = 10
+clustered_unequal_cvtmle clustered_unequal_properties.py 225 n_folds=COVARIATE_FOLDS
+clustered_unequal_cvtmle clustered_unequal_properties.py 227 stratify_folds="none"
+clustered_unequal_cvtmle canonical_cvtmle.py 10 stratify_folds="none"`` and
+clustered_unequal_cvtmle canonical_cvtmle.py 47 N_FOLDS = 10
+clustered_unequal_cvtmle canonical_cvtmle.py 144 folds": "identical unstratified ten-fold assignments suppl
+clustered_unequal_cvtmle canonical_cvtmle.py 171 n_folds: int
+clustered_unequal_cvtmle canonical_cvtmle.py 172 repeats: int = 1
+clustered_unequal_cvtmle canonical_cvtmle.py 182 repeats=1`` is the estimator's own
+clustered_unequal_cvtmle canonical_cvtmle.py 208 n_folds=n_folds
+clustered_unequal_cvtmle canonical_cvtmle.py 209 repeats=repeats
+clustered_unequal_cvtmle canonical_cvtmle.py 216 stratify_folds=STRATIFY_FOLDS
+clustered_unequal_cvtmle canonical_cvtmle.py 231 stratify_folds="none"`` is a keyword the caller passes
+clustered_unequal_cvtmle canonical_cvtmle.py 269 n_folds=N_FOLDS
+clustered_unequal_cvtmle canonical_drtmle.py 235 folds = Folds(self._assignment.copy(
+clustered_unequal_cvtmle canonical_drtmle.py 318 folds = fixed_folds(n
+conditional_projection conditional_projection.py 430 folds : int or None
+conditional_projection conditional_projection.py 445 folds: int | None = None
+conditional_projection conditional_projection.py 483 folds=5
+conditional_projection conditional_projection.py 685 n_folds=5
+lmtp_ltmle_msm canonical_crossfit_longitudinal_msm.py 3 folds: quasi-binomial node
+lmtp_ltmle_msm canonical_crossfit_longitudinal_msm.py 74 N_FOLDS = 5
+lmtp_ltmle_msm canonical_crossfit_longitudinal_msm.py 75 LEARNER_FOLDS = 2
+lmtp_ltmle_msm canonical_crossfit_longitudinal_msm.py 166 outer_folds": N_FOLDS
+lmtp_ltmle_msm canonical_crossfit_longitudinal_msm.py 167 folds": "random_partition from n and random_state=0; R lmt
+lmtp_ltmle_msm canonical_crossfit_longitudinal_msm.py 168 learner_folds": LEARNER_FOLDS
+lmtp_ltmle_msm canonical_crossfit_longitudinal_msm.py 188 n_folds: int = N_FOLDS
+lmtp_ltmle_msm canonical_crossfit_longitudinal_msm.py 197 n_folds=n_folds
+lmtp_ltmle_msm canonical_crossfit_longitudinal_msm.py 198 learner_folds=LEARNER_FOLDS
+lmtp_ltmle_msm canonical_longitudinal_msm.py 192 n_folds=1
+lmtp_ltmle_msm canonical_ltmle_crossfit.py 164 outer_folds": 5
+lmtp_ltmle_msm canonical_ltmle_crossfit.py 165 learner_folds": 2
+lmtp_ltmle_msm canonical_ltmle_crossfit.py 209 n_folds=5
+lmtp_ltmle_msm canonical_ltmle_crossfit.py 210 learner_folds=2
+lmtp_ltmle_msm crossfit_longitudinal_msm_properties.py 329 n_folds=N_FOLDS if cross_fit else 1
+lmtp_ltmle_msm crossfit_longitudinal_msm_properties.py 330 learner_folds=5
+ctmle_derivative canonical_ctmle_derivative.py 24 learner_folds=10``; R runs ``cv.glmnet(nfolds = 10
+ctmle_derivative canonical_ctmle_derivative.py 94 STRATIFY_FOLDS = "none"
+ctmle_derivative canonical_ctmle_derivative.py 99 LEARNER_FOLDS = 10
+ctmle_derivative canonical_ctmle_derivative.py 206 nfolds = 10
+ctmle_derivative canonical_ctmle_derivative.py 220 learner_folds": LEARNER_FOLDS
+ctmle_derivative canonical_ctmle_derivative.py 221 stratify_folds": STRATIFY_FOLDS
+ctmle_derivative canonical_ctmle_derivative.py 285 learner_folds=LEARNER_FOLDS
+ctmle_derivative canonical_ctmle_derivative.py 290 n_folds=5
+ctmle_derivative canonical_ctmle_derivative.py 296 stratify_folds=STRATIFY_FOLDS
+drtmle_oat_per_arm canonical_ctmle_oat_per_arm.py 110 STRATIFY_FOLDS = "none"
+drtmle_oat_per_arm canonical_ctmle_oat_per_arm.py 278 cvFolds = 1
+drtmle_oat_per_arm canonical_ctmle_oat_per_arm.py 321 stratify_folds": STRATIFY_FOLDS
+drtmle_oat_per_arm canonical_ctmle_oat_per_arm.py 378 stratify_folds=STRATIFY_FOLDS
+drtmle_oat_per_arm ctmle_oat_per_arm_properties.py 15 repeats=3``
+drtmle_oat_per_arm ctmle_oat_per_arm_properties.py 365 repeats = 3 if cell.cell.startswith("binary_repeats"
+drtmle_oat_per_arm ctmle_oat_per_arm_properties.py 371 n_folds=5
+drtmle_oat_per_arm ctmle_oat_per_arm_properties.py 372 repeats=repeats
+drtmle_oat_per_arm cvtmle_properties.py 83 repeats: int = 1
+drtmle_oat_per_arm cvtmle_properties.py 84 n_folds: int = 10
+drtmle_oat_per_arm cvtmle_properties.py 96 n_folds=n_folds
+drtmle_oat_per_arm cvtmle_properties.py 97 repeats=repeats if not control else 1
+drtmle_oat_per_arm cvtmle_properties.py 121 repeats: int
+drtmle_oat_per_arm cvtmle_properties.py 122 n_folds: int
+drtmle_oat_per_arm cvtmle_properties.py 163 repeats == 1:
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 3 n_folds=5
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 9 repeats=3`` the reported estimate is the
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 59 repeats=3`` the median carries the precedent parameter sta
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 120 FOLDS = 5
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 121 REPEATS = 3
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 138 repeats": 10_800
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 168 repeats : int
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 177 repeats: int = 1
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 232 repeats=REPEATS
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 401 repeats": "repeats"
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 468 n_folds": FOLDS
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 469 repeats": REPEATS
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 645 n_folds=FOLDS
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 646 repeats=fit.repeats
+ctmle_oat_per_arm_parametric_crossfit canonical_ctmle_oat_per_arm_parametric_crossfit.py 664 repeats=3`` the median reports the precedent parameter sta
+ctmle_oat_per_arm_parametric_crossfit ctmle_oat_per_arm_parametric_crossfit_properties.py 18 repeats=3``
+ctmle_oat_per_arm_parametric_extensions canonical_ctmle_oat_per_arm_parametric_extensions.py 134 FOLDS = 5
+ctmle_oat_per_arm_parametric_extensions canonical_ctmle_oat_per_arm_parametric_extensions.py 692 repeats": 1
+ctmle_oat_per_arm_parametric_extensions canonical_ctmle_oat_per_arm_parametric_extensions.py 922 n_folds=FOLDS
+ctmle_oat_per_arm_parametric_extensions canonical_ctmle_oat_per_arm_parametric_extensions.py 923 repeats=1
+drtmle_oat_per_arm_strata_missing canonical_ctmle_oat_per_arm_strata_missing.py 75 STRATIFY_FOLDS = "none"
+drtmle_oat_per_arm_strata_missing canonical_ctmle_oat_per_arm_strata_missing.py 240 cvFolds = 1
+drtmle_oat_per_arm_strata_missing canonical_ctmle_oat_per_arm_strata_missing.py 336 stratify_folds": STRATIFY_FOLDS
+drtmle_oat_per_arm_strata_missing canonical_ctmle_oat_per_arm_strata_missing.py 410 n_folds=5
+drtmle_oat_per_arm_strata_missing canonical_ctmle_oat_per_arm_strata_missing.py 416 stratify_folds=STRATIFY_FOLDS
+drtmle_oat_per_arm_strata_missing oat_per_arm_extension_laws.py 124 FOLDS = 5
+deep_ltmle_stack deep_ltmle_stack.py 89 N_FOLDS = base.N_FOLDS
+deep_ltmle_stack deep_ltmle_stack.py 251 outer_folds": N_FOLDS
+deep_ltmle_stack deep_ltmle_stack.py 427 n_folds=N_FOLDS
+deep_ltmle_stack deep_ltmle_crossfit.py 40 n_folds=5
+deep_ltmle_stack deep_ltmle_crossfit.py 94 N_FOLDS = 5
+deep_ltmle_stack deep_ltmle_crossfit.py 439 folds: Any
+deep_ltmle_stack deep_ltmle_crossfit.py 476 folds=kwargs["folds"]
+default_bands canonical_categorical_ltmle.py 77 n_folds": 1
+default_bands canonical_categorical_ltmle.py 78 learner_folds": 2
+default_bands canonical_categorical_ltmle_crossfit.py 85 n_folds": common.N_FOLDS
+default_bands canonical_clustered_tmle.py 34 N_FOLDS = 5
+default_bands canonical_clustered_tmle.py 43 STRATIFY_FOLDS = "none"
+default_bands canonical_clustered_tmle.py 97 n_folds": N_FOLDS
+default_bands canonical_clustered_tmle.py 98 folds": (
+default_bands canonical_clustered_tmle.py 109 stratify_folds": STRATIFY_FOLDS
+default_bands canonical_clustered_tmle.py 165 folds = random_partition(n
+default_bands canonical_clustered_tmle.py 219 n_folds=N_FOLDS
+default_bands canonical_clustered_tmle.py 221 stratify_folds=STRATIFY_FOLDS
+default_bands canonical_cvtmle.py 10 stratify_folds="none"`` and
+default_bands canonical_cvtmle.py 47 N_FOLDS = 10
+default_bands canonical_cvtmle.py 144 folds": "identical unstratified ten-fold assignments suppl
+default_bands canonical_cvtmle.py 171 n_folds: int
+default_bands canonical_cvtmle.py 172 repeats: int = 1
+default_bands canonical_cvtmle.py 182 repeats=1`` is the estimator's own
+default_bands canonical_cvtmle.py 208 n_folds=n_folds
+default_bands canonical_cvtmle.py 209 repeats=repeats
+default_bands canonical_cvtmle.py 231 stratify_folds="none"`` is a keyword the caller passes
+drtmle_foldwise drtmle_foldwise.py 137 n_folds : int
+drtmle_foldwise drtmle_foldwise.py 148 n_folds: int = canonical.N_FOLDS
+drtmle_foldwise drtmle_foldwise.py 200 n_folds=fit.n_folds
+drtmle_foldwise drtmle_foldwise.py 201 stratify_folds=canonical.STRATIFY_FOLDS
+drtmle_foldwise drtmle_foldwise.py 353 n_folds": canonical.N_FOLDS
+drtmle_foldwise drtmle_foldwise.py 361 stratify_folds": canonical.STRATIFY_FOLDS
+drtmle_foldwise drtmle_foldwise.py 362 folds": (
+drtmle_foldwise drtmle_foldwise_properties.py 14 n_folds=5``                    0.078 +/- 0.041 P
+drtmle_foldwise drtmle_foldwise_properties.py 666 n_folds=5
+drtmle_foldwise canonical_drtmle.py 48 N_FOLDS = 10
+drtmle_foldwise canonical_drtmle.py 53 STRATIFY_FOLDS = "none"
+drtmle_foldwise canonical_drtmle.py 163 n_folds": N_FOLDS
+drtmle_foldwise canonical_drtmle.py 177 stratify_folds": STRATIFY_FOLDS
+drtmle_foldwise canonical_drtmle.py 235 folds = Folds(self._assignment.copy(
+drtmle_foldwise canonical_drtmle.py 318 folds = fixed_folds(n
+drtmle_foldwise canonical_drtmle.py 375 n_folds=N_FOLDS
+drtmle_foldwise canonical_drtmle.py 376 stratify_folds=STRATIFY_FOLDS
+drtmle_foldwise canonical_multi_arm_drtmle.py 38 N_FOLDS = 5
+drtmle_foldwise canonical_stratified_drtmle.py 304 stratify_folds="none"
+drtmle_foldwise_n1500 drtmle_foldwise.py 137 n_folds : int
+drtmle_foldwise_n1500 drtmle_foldwise.py 148 n_folds: int = canonical.N_FOLDS
+drtmle_foldwise_n1500 drtmle_foldwise.py 200 n_folds=fit.n_folds
+drtmle_foldwise_n1500 drtmle_foldwise.py 201 stratify_folds=canonical.STRATIFY_FOLDS
+drtmle_foldwise_n1500 drtmle_foldwise.py 353 n_folds": canonical.N_FOLDS
+drtmle_foldwise_n1500 drtmle_foldwise.py 361 stratify_folds": canonical.STRATIFY_FOLDS
+drtmle_foldwise_n1500 drtmle_foldwise.py 362 folds": (
+drtmle_foldwise_n1500 canonical_drtmle.py 48 N_FOLDS = 10
+drtmle_foldwise_n1500 canonical_drtmle.py 53 STRATIFY_FOLDS = "none"
+drtmle_foldwise_n1500 canonical_drtmle.py 163 n_folds": N_FOLDS
+drtmle_foldwise_n1500 canonical_drtmle.py 177 stratify_folds": STRATIFY_FOLDS
+drtmle_foldwise_n1500 canonical_drtmle.py 235 folds = Folds(self._assignment.copy(
+drtmle_foldwise_n1500 canonical_drtmle.py 318 folds = fixed_folds(n
+drtmle_foldwise_n1500 canonical_drtmle.py 375 n_folds=N_FOLDS
+drtmle_foldwise_n1500 canonical_drtmle.py 376 stratify_folds=STRATIFY_FOLDS
+eliminated_competing_events eliminated_competing_events.py 247 folds = SCENARIOS[scenario]
+eliminated_competing_events eliminated_competing_events.py 249 n_folds": folds
+eliminated_competing_events eliminated_competing_events.py 273 n_folds=1
+few_cluster_crossfit_ltmle few_cluster_crossfit_ltmle.py 166 outer_folds": 5
+few_cluster_crossfit_ltmle few_cluster_crossfit_ltmle.py 167 folds": "grouped random_partition folds from the cluster l
+few_cluster_crossfit_ltmle clustered_crossfit_ltmle.py 92 N_FOLDS = 5
+few_cluster_crossfit_ltmle clustered_crossfit_ltmle.py 93 LEARNER_FOLDS = 2
+few_cluster_crossfit_ltmle clustered_crossfit_ltmle.py 172 outer_folds": N_FOLDS
+few_cluster_crossfit_ltmle clustered_crossfit_ltmle.py 173 folds": (
+few_cluster_crossfit_ltmle clustered_crossfit_ltmle.py 177 learner_folds": LEARNER_FOLDS
+few_cluster_crossfit_ltmle clustered_crossfit_ltmle.py 219 n_folds=N_FOLDS
+few_cluster_crossfit_ltmle clustered_crossfit_ltmle.py 220 learner_folds=LEARNER_FOLDS
+few_cluster_crossfit_ltmle canonical_ltmle_crossfit.py 165 learner_folds": 2
+few_cluster_crossfit_ltmle canonical_ltmle_crossfit.py 209 n_folds=5
+few_cluster_crossfit_ltmle canonical_ltmle_crossfit.py 210 learner_folds=2
+five_fold_cvtmle bounded_cv_laws.py 371 FOLD_POLICY_FOLDS = 10
+five_fold_cvtmle bounded_cv_laws.py 1043 stratify_folds=``
+five_fold_cvtmle bounded_cv_laws.py 1130 n_folds=FOLD_POLICY_FOLDS
+five_fold_cvtmle canonical_cvtmle.py 10 stratify_folds="none"`` and
+five_fold_cvtmle canonical_cvtmle.py 47 N_FOLDS = 10
+five_fold_cvtmle canonical_cvtmle.py 60 STRATIFY_FOLDS = "none"
+five_fold_cvtmle canonical_cvtmle.py 134 n_folds": N_FOLDS
+five_fold_cvtmle canonical_cvtmle.py 139 stratify_folds": STRATIFY_FOLDS
+five_fold_cvtmle canonical_cvtmle.py 144 folds": "identical unstratified ten-fold assignments suppl
+five_fold_cvtmle canonical_cvtmle.py 171 n_folds: int
+five_fold_cvtmle canonical_cvtmle.py 172 repeats: int = 1
+five_fold_cvtmle canonical_cvtmle.py 182 repeats=1`` is the estimator's own
+five_fold_cvtmle canonical_cvtmle.py 208 n_folds=n_folds
+five_fold_cvtmle canonical_cvtmle.py 209 repeats=repeats
+five_fold_cvtmle canonical_cvtmle.py 216 stratify_folds=STRATIFY_FOLDS
+five_fold_cvtmle canonical_cvtmle.py 231 stratify_folds="none"`` is a keyword the caller passes
+five_fold_cvtmle canonical_cvtmle.py 269 n_folds=N_FOLDS
+five_fold_cvtmle cvtmle_properties.py 84 n_folds: int = 10
+five_fold_cvtmle cvtmle_properties.py 97 repeats=repeats if not control else 1
+five_fold_cvtmle cvtmle_properties.py 121 repeats: int
+five_fold_cvtmle cvtmle_properties.py 163 repeats == 1:
+cvtmle_fold fold_evaluated_cvtmle.py 95 n_folds": N_FOLDS
+cvtmle_fold fold_evaluated_cvtmle.py 100 stratify_folds": STRATIFY_FOLDS
+cvtmle_fold fold_evaluated_cvtmle.py 105 folds": "unstratified ten-fold assignments drawn from the 
+cvtmle_fold fold_evaluated_cvtmle.py 134 n_folds=N_FOLDS
+cvtmle_fold canonical_cvtmle.py 10 stratify_folds="none"`` and
+cvtmle_fold canonical_cvtmle.py 47 N_FOLDS = 10
+cvtmle_fold canonical_cvtmle.py 60 STRATIFY_FOLDS = "none"
+cvtmle_fold canonical_cvtmle.py 144 folds": "identical unstratified ten-fold assignments suppl
+cvtmle_fold canonical_cvtmle.py 171 n_folds: int
+cvtmle_fold canonical_cvtmle.py 172 repeats: int = 1
+cvtmle_fold canonical_cvtmle.py 182 repeats=1`` is the estimator's own
+cvtmle_fold canonical_cvtmle.py 208 n_folds=n_folds
+cvtmle_fold canonical_cvtmle.py 209 repeats=repeats
+cvtmle_fold canonical_cvtmle.py 216 stratify_folds=STRATIFY_FOLDS
+cvtmle_fold canonical_cvtmle.py 231 stratify_folds="none"`` is a keyword the caller passes
+cvtmle_fold bounded_cv_laws.py 371 FOLD_POLICY_FOLDS = 10
+cvtmle_fold bounded_cv_laws.py 1043 stratify_folds=``
+cvtmle_fold bounded_cv_laws.py 1130 n_folds=FOLD_POLICY_FOLDS
+fold_evaluated_strata fold_evaluated_strata.py 3 n_folds=5
+fold_evaluated_strata fold_evaluated_strata.py 5 repeats=1``: with ``q_bounds=(0
+fold_evaluated_strata fold_evaluated_strata.py 224 repeats=1"
+fold_evaluated_strata _fold_evaluated_strata_law.py 72 N_FOLDS = 5
+fold_evaluated_strata _fold_evaluated_strata_law.py 427 n_folds: int = N_FOLDS
+fold_evaluated_strata _fold_evaluated_strata_law.py 440 n_folds=n_folds
+fold_evaluated_strata _fold_evaluated_strata_law.py 602 folds = fold_index(result
+fold_evaluated_strata _fold_evaluated_strata_law.py 605 folds == fold
+fold_evaluated_strata _fold_evaluated_strata_law.py 699 folds = [np.asarray(test
+fold_evaluated_strata _fold_evaluated_strata_law.py 713 folds: Iterable[Any]
+fold_evaluated_strata _learned_rule_law.py 66 N_FOLDS = 10
+fold_evaluated_strata _learned_rule_law.py 329 n_folds=N_FOLDS
+fold_evaluated_strata _learned_rule_law.py 593 folds = len(values
+zepid_cvtmle fold_targeted_cvtmle.py 40 N_FOLDS = 2
+zepid_cvtmle fold_targeted_cvtmle.py 107 n_folds": N_FOLDS
+zepid_cvtmle fold_targeted_cvtmle.py 109 repeats": 1
+zepid_cvtmle fold_targeted_cvtmle.py 114 stratify_folds": STRATIFY_FOLDS
+zepid_cvtmle fold_targeted_cvtmle.py 116 folds": (
+zepid_cvtmle fold_targeted_cvtmle.py 139 folds = Folds(self._assignment.copy(
+zepid_cvtmle fold_targeted_cvtmle.py 190 n_folds=N_FOLDS
+zepid_cvtmle canonical_cvtmle.py 10 stratify_folds="none"`` and
+zepid_cvtmle canonical_cvtmle.py 47 N_FOLDS = 10
+zepid_cvtmle canonical_cvtmle.py 60 STRATIFY_FOLDS = "none"
+zepid_cvtmle canonical_cvtmle.py 144 folds": "identical unstratified ten-fold assignments suppl
+zepid_cvtmle canonical_cvtmle.py 171 n_folds: int
+zepid_cvtmle canonical_cvtmle.py 172 repeats: int = 1
+zepid_cvtmle canonical_cvtmle.py 182 repeats=1`` is the estimator's own
+zepid_cvtmle canonical_cvtmle.py 208 n_folds=n_folds
+zepid_cvtmle canonical_cvtmle.py 209 repeats=repeats
+zepid_cvtmle canonical_cvtmle.py 216 stratify_folds=STRATIFY_FOLDS
+zepid_cvtmle canonical_cvtmle.py 231 stratify_folds="none"`` is a keyword the caller passes
+zepid_cvtmle bounded_cv_laws.py 371 FOLD_POLICY_FOLDS = 10
+zepid_cvtmle bounded_cv_laws.py 1043 stratify_folds=``
+zepid_cvtmle bounded_cv_laws.py 1130 n_folds=FOLD_POLICY_FOLDS
+full_refit_bootstrap canonical_full_refit_bootstrap.py 71 folds": 1
+full_refit_bootstrap canonical_full_refit_bootstrap.py 79 folds": 5
+full_refit_bootstrap canonical_full_refit_bootstrap.py 290 n_folds: int = 1
+full_refit_bootstrap canonical_full_refit_bootstrap.py 299 n_folds=n_folds
+full_refit_bootstrap full_refit_bootstrap_properties.py 304 n_folds=spec["folds"]
+full_refit_bootstrap canonical_ltmle.py 254 n_folds=1
+hazard_mtp canonical_hazard_mtp.py 441 folds = FITS[fit_label]
+hazard_mtp canonical_hazard_mtp.py 449 n_folds=folds
+hazard_mtp hazard_mtp_properties.py 269 folds = FITS[label]
+hazard_time_varying canonical_hazard_time_varying.py 516 folds = FITS[fit_label]
+hazard_time_varying canonical_hazard_time_varying.py 520 n_folds=folds
+hazard_time_varying hazard_time_varying_properties.py 251 folds = FITS[label]
+hazard_time_varying_multinode canonical_hazard_time_varying_multinode.py 394 n_folds=FITS[fit_label]
+hazard_time_varying_multinode hazard_time_varying_multinode_properties.py 307 n_folds=FITS[label]
+hazard_time_varying_multinode canonical_hazard_time_varying.py 516 folds = FITS[fit_label]
+hazard_time_varying_multinode canonical_hazard_time_varying.py 520 n_folds=folds
+hazard_time_varying_multinode hazard_time_varying_properties.py 251 folds = FITS[label]
+known_sample_weights canonical_known_sample_weights.py 171 ltmle_folds": law.LW_FOLDS
+known_sample_weights known_sample_weights_law.py 107 N_FOLDS = 5
+known_sample_weights known_sample_weights_law.py 493 n_folds=N_FOLDS
+known_sample_weights known_sample_weights_law.py 613 LW_FOLDS = 5
+known_sample_weights known_sample_weights_law.py 824 n_folds=LW_FOLDS
+known_score_att known_score_att_law.py 67 N_FOLDS = 5
+known_mechanism canonical_known_mechanism.py 298 n_folds": 5
+learned_rule_intermediate learned_rule_intermediate.py 3 n_folds=10
+learned_rule_intermediate learned_rule_intermediate.py 208 repeats=1"
+learned_rule_intermediate _learned_rule_intermediate_law.py 86 N_FOLDS = base.N_FOLDS
+learned_rule_intermediate _learned_rule_intermediate_law.py 210 n_folds=N_FOLDS
+learned_rule_intermediate _learned_rule_intermediate_law.py 382 folds: list[np.ndarray]
+learned_rule_intermediate _learned_rule_intermediate_law.py 409 folds = [np.asarray(test
+learned_rule_intermediate _learned_rule_intermediate_law.py 449 folds = list(first.nuisance.folds
+learned_rule_intermediate _learned_rule_law.py 66 N_FOLDS = 10
+learned_rule_intermediate _learned_rule_law.py 593 folds = len(values
+long_horizon_categorical_ltmle canonical_long_horizon_categorical_ltmle.py 185 N_FOLDS = 5
+long_horizon_categorical_ltmle canonical_long_horizon_categorical_ltmle.py 226 n_folds=N_FOLDS
+long_horizon_categorical_ltmle canonical_long_horizon_categorical_ltmle.py 457 n_folds": {scenario.name: scenario.n_folds for scenario in S
+long_horizon_sdr canonical_long_horizon_sdr.py 167 N_FOLDS = 5
+long_horizon_sdr canonical_long_horizon_sdr.py 191 n_folds=N_FOLDS
+long_horizon_sdr canonical_long_horizon_sdr.py 439 n_folds": {scenario.name: scenario.n_folds for scenario in S
+long_horizon_sdr long_horizon_properties.py 374 n_folds=1
+long_horizon_sdr long_horizon_properties.py 616 n_folds=config.n_folds
+npcausal_longitudinal_incremental canonical_longitudinal_incremental.py 112 FOLDS = {"ipsi_folds_2": 2
+npcausal_longitudinal_incremental canonical_longitudinal_incremental.py 215 moved_folds": 1
+npcausal_longitudinal_incremental canonical_longitudinal_incremental.py 226 n_folds": dict(FOLDS
+npcausal_longitudinal_incremental canonical_longitudinal_incremental.py 240 n_folds: int | None = None
+npcausal_longitudinal_incremental canonical_longitudinal_incremental.py 242 folds = FOLDS[scenario] if n_folds is None else n_folds
+npcausal_longitudinal_incremental canonical_longitudinal_incremental.py 243 n_folds=folds
+npcausal_longitudinal_incremental canonical_longitudinal_incremental.py 307 folds: np.ndarray
+npcausal_longitudinal_incremental canonical_longitudinal_incremental.py 310 folds = np.asarray(folds
+npcausal_longitudinal_incremental canonical_longitudinal_incremental.py 312 folds = np.roll(folds
+npcausal_longitudinal_incremental longitudinal_incremental_common.py 208 n_folds: int
+npcausal_longitudinal_incremental longitudinal_incremental_common.py 234 n_folds": n_folds
+npcausal_longitudinal_incremental longitudinal_incremental_common.py 235 learner_folds": 2
+npcausal_longitudinal_incremental longitudinal_incremental_common.py 392 n_folds == 1 else n * (n_folds - 1
+npcausal_longitudinal_incremental longitudinal_incremental_common.py 415 n_folds=n_folds
+npcausal_longitudinal_incremental longitudinal_incremental_properties.py 134 N_FOLDS = 5
+npcausal_longitudinal_incremental longitudinal_incremental_properties.py 506 n_folds=1
+longitudinal_incremental_dropout canonical_longitudinal_incremental_dropout.py 177 n_folds": {scenario: folds for scenario
+longitudinal_incremental_dropout canonical_longitudinal_incremental_dropout.py 189 folds = SCENARIOS[scenario]
+longitudinal_incremental_dropout canonical_longitudinal_incremental_dropout.py 190 n_folds=folds
+longitudinal_incremental_dropout longitudinal_incremental_common.py 208 n_folds: int
+longitudinal_incremental_dropout longitudinal_incremental_common.py 234 n_folds": n_folds
+longitudinal_incremental_dropout longitudinal_incremental_common.py 235 learner_folds": 2
+longitudinal_incremental_dropout longitudinal_incremental_common.py 392 n_folds == 1 else n * (n_folds - 1
+longitudinal_incremental_dropout longitudinal_incremental_common.py 415 n_folds=n_folds
+longitudinal_incremental_dropout longitudinal_incremental_dropout_properties.py 110 N_FOLDS = 5
+longitudinal_incremental_dropout longitudinal_incremental_dropout_properties.py 481 n_folds=1
+longitudinal_mtp canonical_longitudinal_mtp.py 182 N_FOLDS = 5
+longitudinal_mtp canonical_longitudinal_mtp.py 183 LEARNER_FOLDS = 2
+longitudinal_mtp canonical_longitudinal_mtp.py 345 n_folds": {CONTINUOUS: 1
+longitudinal_mtp canonical_longitudinal_mtp.py 346 learner_folds": LEARNER_FOLDS
+longitudinal_mtp canonical_longitudinal_mtp.py 395 n_folds: int | None = None
+longitudinal_mtp canonical_longitudinal_mtp.py 404 folds = n_folds if n_folds is not None else (N_FOLDS if sc
+longitudinal_mtp canonical_longitudinal_mtp.py 413 n_folds=folds
+longitudinal_mtp canonical_longitudinal_mtp.py 414 learner_folds=LEARNER_FOLDS
+longitudinal_mtp longitudinal_mtp_properties.py 309 n_folds=1
+longitudinal_mtp longitudinal_mtp_properties.py 799 n_folds=5
+longitudinal_mtp canonical_categorical_ltmle.py 77 n_folds": 1
+longitudinal_mtp canonical_categorical_ltmle.py 78 learner_folds": 2
+longitudinal_repeated_crossfit canonical_longitudinal_msm.py 192 n_folds=1
+longitudinal_repeated_crossfit canonical_ltmle_crossfit.py 164 outer_folds": 5
+longitudinal_repeated_crossfit canonical_ltmle_crossfit.py 165 learner_folds": 2
+longitudinal_repeated_crossfit canonical_ltmle_crossfit.py 209 n_folds=5
+longitudinal_repeated_crossfit canonical_ltmle_crossfit.py 210 learner_folds=2
+longitudinal_repeated_crossfit longitudinal_incremental_common.py 208 n_folds: int
+longitudinal_repeated_crossfit longitudinal_incremental_common.py 234 n_folds": n_folds
+longitudinal_repeated_crossfit longitudinal_incremental_common.py 392 n_folds == 1 else n * (n_folds - 1
+longitudinal_repeated_crossfit longitudinal_incremental_common.py 415 n_folds=n_folds
+ipsi_repeated canonical_ipsi_repeated.py 93 SCENARIO_FOLDS = {"repeated_folds_5": 5
+ipsi_repeated canonical_ipsi_repeated.py 328 folds: int
+ipsi_repeated canonical_ipsi_repeated.py 337 n_folds=folds
+ipsi_repeated canonical_ipsi_repeated.py 352 scenario_folds": dict(SCENARIO_FOLDS
+ipsi_repeated canonical_ipsi_repeated.py 381 folds=SCENARIO_FOLDS[scenario]
+ipsi_repeated canonical_ltmle.py 254 n_folds=1
+ipsi_repeated canonical_ltmle_repeated.py 21 n_folds = 1``
+ipsi_repeated ipsi_repeated_properties.py 210 FOLDS = 5
+ipsi_repeated ipsi_repeated_properties.py 334 folds = FOLDS if configuration in {"crossfit"
+sdr_repeated canonical_categorical_ltmle.py 77 n_folds": 1
+sdr_repeated canonical_categorical_ltmle.py 78 learner_folds": 2
+sdr_repeated canonical_ltmle.py 254 n_folds=1
+sdr_repeated canonical_ltmle_repeated.py 21 n_folds = 1``
+sdr_repeated canonical_sdr_repeated.py 182 SCENARIO_FOLDS = {"repeated_folds_1": 1
+sdr_repeated canonical_sdr_repeated.py 442 folds: int
+sdr_repeated canonical_sdr_repeated.py 451 n_folds=folds
+sdr_repeated canonical_sdr_repeated.py 464 scenario_folds": dict(SCENARIO_FOLDS
+sdr_repeated canonical_sdr_repeated.py 643 folds=SCENARIO_FOLDS[scenario]
+sdr_repeated categorical_longitudinal_common.py 26 N_FOLDS = 5
+sdr_repeated categorical_longitudinal_common.py 250 n_folds=N_FOLDS if use_cross_fit else 1
+sdr_repeated categorical_longitudinal_common.py 251 learner_folds=2
+sdr_repeated categorical_longitudinal_common.py 404 folds: Any
+longitudinal_sdr canonical_longitudinal_sdr.py 165 N_FOLDS = 5
+longitudinal_sdr canonical_longitudinal_sdr.py 166 LEARNER_FOLDS = 2
+longitudinal_sdr canonical_longitudinal_sdr.py 404 n_folds": dict(N_FOLDS_OF
+longitudinal_sdr canonical_longitudinal_sdr.py 405 learner_folds": LEARNER_FOLDS
+longitudinal_sdr canonical_longitudinal_sdr.py 432 n_folds: int | None = None
+longitudinal_sdr canonical_longitudinal_sdr.py 434 folds = N_FOLDS_OF[scenario] if n_folds is None else n_fol
+longitudinal_sdr canonical_longitudinal_sdr.py 439 n_folds": folds
+longitudinal_sdr longitudinal_sdr_properties.py 417 n_folds": N_FOLDS
+longitudinal_sdr longitudinal_sdr_properties.py 669 n_folds: int
+longitudinal_sdr longitudinal_sdr_properties.py 691 n_folds=n_folds
+longitudinal_sdr longitudinal_sdr_properties.py 710 folds = np.unique(assignment
+longitudinal_sdr longitudinal_sdr_properties.py 1103 n_folds=N_FOLDS
+longitudinal_sdr longitudinal_sdr_properties.py 1109 n_folds=1
+longitudinal_sdr canonical_crossfit_longitudinal_msm.py 3 folds: quasi-binomial node
+longitudinal_sdr canonical_crossfit_longitudinal_msm.py 166 outer_folds": N_FOLDS
+longitudinal_sdr canonical_crossfit_longitudinal_msm.py 167 folds": "random_partition from n and random_state=0; R lmt
+longitudinal_sdr canonical_crossfit_longitudinal_msm.py 188 n_folds: int = N_FOLDS
+longitudinal_sdr canonical_crossfit_longitudinal_msm.py 198 learner_folds=LEARNER_FOLDS
+longitudinal_sdr canonical_ltmle_competing.py 164 outer_folds": 5 if crossfit else 1
+longitudinal_sdr canonical_ltmle_competing.py 165 learner_folds": 2
+longitudinal_sdr canonical_ltmle_competing.py 273 n_folds: int = 1
+longitudinal_sdr canonical_ltmle_competing.py 282 learner_folds=2
+tmle_mar_attributable canonical_mar_attributable.py 63 N_FOLDS = 10
+tmle_mar_attributable canonical_mar_attributable.py 629 n_folds=N_FOLDS
+tmle_mar_attributable canonical_mar_attributable.py 629 repeats=1
+tmle_mar_attributable canonical_mar_attributable.py 629 stratify_folds="none"
+mtp_pricing canonical_mtp_pricing.py 309 n_folds: int = 1
+mtp_pricing canonical_mtp_pricing.py 325 n_folds": n_folds
+mtp_pricing mtp_pricing_properties.py 24 folds: the shipped unit folds
+mtp_pricing mtp_pricing_properties.py 124 CROSSFIT_FOLDS = 5
+mtp_pricing mtp_pricing_properties.py 364 folds: Any
+mtp_pricing mtp_pricing_properties.py 465 n_folds=folds
+mtp_pricing mtp_pricing_properties.py 487 n_folds=CROSSFIT_FOLDS
+mtp_pricing canonical_ltmle.py 254 n_folds=1
+mtp_pricing_censored canonical_mtp_pricing_censored.py 282 n_folds: int = 1
+mtp_pricing_censored canonical_mtp_pricing_censored.py 299 n_folds": n_folds
+mtp_pricing_censored mtp_pricing_censored_properties.py 100 CROSSFIT_FOLDS = 5
+mtp_pricing_censored mtp_pricing_censored_properties.py 221 n_folds=CROSSFIT_FOLDS
+mtp_pricing_censored mtp_pricing_censored_properties.py 232 n_folds": CROSSFIT_FOLDS
+mtp_pricing_censored mtp_pricing_properties.py 24 folds: the shipped unit folds
+mtp_pricing_censored mtp_pricing_properties.py 364 folds: Any
+mtp_pricing_censored mtp_pricing_properties.py 465 n_folds=folds
+mtp_tuning canonical_mtp_tuning.py 246 n_folds: int = 1
+mtp_tuning canonical_mtp_tuning.py 263 n_folds": n_folds
+mtp_tuning mtp_tuning_properties.py 78 FOLDS = 5
+mtp_tuning mtp_tuning_properties.py 136 n_folds=folds
+mtp_tuning canonical_categorical_ltmle.py 77 n_folds": 1
+mtp_tuning canonical_categorical_ltmle.py 78 learner_folds": 2
+mtp_tuning_extensions canonical_mtp_tuning_extensions.py 29 repeats=3``
+mtp_tuning_extensions canonical_mtp_tuning_extensions.py 122 FOLDS = 5
+mtp_tuning_extensions canonical_mtp_tuning_extensions.py 170 folds : int
+mtp_tuning_extensions canonical_mtp_tuning_extensions.py 182 folds: int
+mtp_tuning_extensions canonical_mtp_tuning_extensions.py 523 n_folds": cell.folds
+mtp_tuning_extensions canonical_mtp_tuning.py 246 n_folds: int = 1
+mtp_tuning_extensions canonical_mtp_tuning.py 263 n_folds": n_folds
+mtp_tuning_extensions mtp_tuning_properties.py 136 n_folds=folds
+multi_arm_drtmle_foldwise multi_arm_drtmle_foldwise.py 217 folds": (
+multi_arm_drtmle_foldwise canonical_multi_arm_drtmle.py 38 N_FOLDS = 5
+multi_arm_drtmle_foldwise canonical_multi_arm_drtmle.py 43 STRATIFY_FOLDS = "none"
+multi_arm_drtmle_foldwise canonical_multi_arm_drtmle.py 149 n_folds": N_FOLDS
+multi_arm_drtmle_foldwise canonical_multi_arm_drtmle.py 157 stratify_folds": STRATIFY_FOLDS
+multi_arm_drtmle_foldwise canonical_multi_arm_drtmle.py 178 folds = Folds(self._assignment.copy(
+multi_arm_drtmle_foldwise canonical_multi_arm_drtmle.py 280 n_folds=N_FOLDS
+multi_arm_drtmle_foldwise canonical_multi_arm_drtmle.py 281 stratify_folds=STRATIFY_FOLDS
+multi_arm_drtmle_foldwise drtmle_foldwise.py 137 n_folds : int
+multi_arm_drtmle_foldwise drtmle_foldwise.py 148 n_folds: int = canonical.N_FOLDS
+multi_arm_drtmle_foldwise drtmle_foldwise.py 200 n_folds=fit.n_folds
+multi_arm_drtmle_foldwise drtmle_foldwise.py 201 stratify_folds=canonical.STRATIFY_FOLDS
+multi_arm_drtmle_foldwise drtmle_foldwise.py 353 n_folds": canonical.N_FOLDS
+multi_arm_drtmle_foldwise drtmle_foldwise.py 361 stratify_folds": canonical.STRATIFY_FOLDS
+option_outcome_by_arm _option_by_arm_law.py 73 N_FOLDS = 5
+option_ratio_trim canonical_option_ratio_trim.py 134 n_folds": {"in_sample": 1
+option_ratio_trim _option_trim_law.py 69 N_FOLDS = 5
+option_ratio_trim _option_trim_law.py 399 n_folds": N_FOLDS if setting.cross_fit else 1
+option_ratio_trim_hazard canonical_option_ratio_trim_hazard.py 185 n_folds": {"in_sample": 1
+option_ratio_trim_hazard _option_trim_hazard_law.py 72 N_FOLDS = 5
+option_ratio_trim_hazard _option_trim_hazard_law.py 468 n_folds": N_FOLDS if setting.cross_fit else 1
+point_mtp_tuning canonical_point_mtp_tuning.py 290 folds = 5 if cell == "fitted" else 2
+point_mtp_tuning canonical_point_mtp_tuning.py 301 n_folds": folds
+point_mtp_tuning mtp_tuning_properties.py 78 FOLDS = 5
+point_mtp_tuning mtp_tuning_properties.py 136 n_folds=folds
+point_mtp_tuning canonical_mtp_tuning.py 246 n_folds: int = 1
+point_mtp_tuning canonical_mtp_tuning.py 263 n_folds": n_folds
+point_shift_learned_density point_shift_learned_density.py 231 n_folds={law.N_FOLDS
+point_shift_learned_density _point_shift_learned_density_law.py 114 N_FOLDS = 3
+point_shift_learned_density _point_shift_learned_density_law.py 174 n_folds": N_FOLDS
+point_survival_curve_crossfit canonical_ltmle.py 254 n_folds=1
+point_survival_curve_crossfit canonical_point_survival_curve_crossfit.py 52 N_FOLDS = 5
+point_survival_curve_crossfit canonical_point_survival_curve_crossfit.py 132 n_folds": N_FOLDS
+point_survival_curve_crossfit canonical_point_survival_curve_crossfit.py 155 n_folds=N_FOLDS
+point_survival_crossfit canonical_ltmle.py 254 n_folds=1
+point_survival_crossfit canonical_point_survival_crossfit.py 3 folds: each fold runs an
+point_survival_crossfit canonical_point_survival_crossfit.py 49 N_FOLDS = 5
+point_survival_crossfit canonical_point_survival_crossfit.py 134 n_folds": N_FOLDS
+point_survival_crossfit canonical_point_survival_crossfit.py 156 n_folds=N_FOLDS
+projection_compositions projection_compositions.py 7 repeats=3`` by the median rule
+projection_compositions projection_compositions.py 291 repeats : int
+projection_compositions projection_compositions.py 306 folds : int or None
+projection_compositions projection_compositions.py 321 repeats: int = 1
+projection_compositions projection_compositions.py 328 folds: int | None = None
+projection_compositions projection_compositions.py 452 repeats=3
+projection_compositions projection_compositions.py 852 repeats == 1 else f'
+projection_compositions projection_compositions.py 852 repeats={group.repeats
+projection_compositions projection_compositions_properties.py 17 repeats=3`` fit on
+projection_compositions conditional_projection.py 483 folds=5
+projection_compositions conditional_projection.py 685 n_folds=5
+projection_evidence projection_evidence.py 93 CDE_FOLDS = 5
+projection_evidence projection_evidence.py 154 repeats : int
+projection_evidence projection_evidence.py 171 repeats: int = 1
+projection_evidence projection_evidence.py 298 repeats=3
+projection_evidence projection_evidence.py 544 n_folds": CDE_FOLDS
+projection_evidence projection_evidence.py 886 repeats == 1 else f'
+projection_evidence projection_evidence.py 886 repeats={group.repeats
+projection_evidence conditional_projection.py 430 folds : int or None
+projection_evidence conditional_projection.py 445 folds: int | None = None
+projection_evidence conditional_projection.py 483 folds=5
+projection_evidence conditional_projection.py 685 n_folds=5
+projection_thin_cells projection_thin_cells_law.py 49 N_FOLDS: Final[int] = 5
+projection_thin_cells projection_thin_cells_law.py 296 n_folds: int = N_FOLDS
+projection_thin_cells projection_thin_cells_law.py 324 n_folds=n_folds
+projection_thin_cells projection_thin_cells_law.py 357 n_folds": N_FOLDS
+projection_thin_cells projection_thin_cells_law.py 408 n_folds=1
+projection_thin_cells snmm_near_floor.py 482 n_folds=N_FOLDS
+projection_thin_cells snmm_near_floor.py 832 n_folds={N_FOLDS
+projection_thin_cells snmm_cell_floor.py 90 n_folds = 2`` the training-fold check refuses clumped splits
+projection_thin_cells snmm_cell_floor.py 217 n_folds = 2``; the
+projection_thin_cells snmm_cell_floor.py 594 n_folds: int
+projection_thin_cells snmm_cell_floor.py 750 n_folds=1``
+projection_thin_cells snmm_cell_floor.py 759 _MIN_SINGLE_SPLIT_FOLDS = min(floor
+projection_thin_cells snmm_cell_floor.py 763 _MIN_SINGLE_SPLIT_FOLDS = floor
+projection_thin_cells snmm_cell_floor.py 784 n_folds=arm.n_folds
+repeated_crossfit repeated_crossfit.py 36 N_FOLDS = 5
+repeated_crossfit repeated_crossfit.py 37 REPEATS = 3
+repeated_crossfit repeated_crossfit.py 98 n_folds": N_FOLDS
+repeated_crossfit repeated_crossfit.py 99 repeats": REPEATS
+repeated_crossfit repeated_crossfit.py 104 stratify_folds": STRATIFY_FOLDS
+repeated_crossfit repeated_crossfit.py 109 folds": "unstratified five-fold assignments drawn from the
+repeated_crossfit repeated_crossfit.py 148 n_folds=N_FOLDS
+repeated_crossfit repeated_crossfit.py 149 repeats=REPEATS
+repeated_crossfit repeated_crossfit_properties.py 10 repeats=1`` refits at the first and the second fold
+repeated_crossfit repeated_crossfit_properties.py 160 repeats: int
+repeated_crossfit repeated_crossfit_properties.py 166 repeats=repeats
+repeated_crossfit repeated_crossfit_properties.py 181 repeats=1
+repeated_crossfit canonical_cvtmle.py 10 stratify_folds="none"`` and
+repeated_crossfit canonical_cvtmle.py 47 N_FOLDS = 10
+repeated_crossfit canonical_cvtmle.py 60 STRATIFY_FOLDS = "none"
+repeated_crossfit canonical_cvtmle.py 144 folds": "identical unstratified ten-fold assignments suppl
+repeated_crossfit canonical_cvtmle.py 171 n_folds: int
+repeated_crossfit canonical_cvtmle.py 172 repeats: int = 1
+repeated_crossfit canonical_cvtmle.py 182 repeats=1`` is the estimator's own
+repeated_crossfit canonical_cvtmle.py 208 n_folds=n_folds
+repeated_crossfit canonical_cvtmle.py 216 stratify_folds=STRATIFY_FOLDS
+repeated_crossfit canonical_cvtmle.py 231 stratify_folds="none"`` is a keyword the caller passes
+replicate_weight_tmle replicate_weight_tmle.py 21 n_folds=5`` with ``strata=`` declared
+replicate_weight_tmle replicate_weight_tmle.py 347 n_folds=5
+replicate_weight_tmle replicate_weight_tmle.py 1932 n_folds=5 reduced to min(5
+replicate_weight_tmle replicate_weight_tmle.py 1944 folds": cell.folds if cell.config == "B" else None
+riesz_direct riesz_direct.py 239 n_folds=10
+riesz_direct riesz_study_tools.py 64 N_FOLDS: Final[int] = 10
+riesz_direct riesz_study_tools.py 343 n_folds": N_FOLDS
+riesz_direct riesz_study_tools.py 376 n_folds=N_FOLDS
+riesz_direct riesz_study_tools.py 526 folds = len(direct.dictionaries
+riesz_point riesz_point.py 251 n_folds=10
+riesz_point riesz_study_tools.py 64 N_FOLDS: Final[int] = 10
+riesz_point riesz_study_tools.py 343 n_folds": N_FOLDS
+riesz_point riesz_study_tools.py 376 n_folds=N_FOLDS
+riesz_point riesz_study_tools.py 526 folds = len(direct.dictionaries
+riesz_regimen riesz_regimen.py 327 n_folds": tools.N_FOLDS
+riesz_regimen riesz_regimen.py 577 n_folds=10
+riesz_regimen riesz_study_tools.py 64 N_FOLDS: Final[int] = 10
+riesz_regimen riesz_study_tools.py 343 n_folds": N_FOLDS
+riesz_regimen riesz_study_tools.py 376 n_folds=N_FOLDS
+riesz_regimen riesz_study_tools.py 526 folds = len(direct.dictionaries
+riesz_weak_overlap riesz_weak_overlap.py 169 n_folds=10
+riesz_weak_overlap riesz_study_tools.py 64 N_FOLDS: Final[int] = 10
+riesz_weak_overlap riesz_study_tools.py 343 n_folds": N_FOLDS
+riesz_weak_overlap riesz_study_tools.py 376 n_folds=N_FOLDS
+riesz_weak_overlap riesz_study_tools.py 526 folds = len(direct.dictionaries
+separable_effects separable_effects.py 184 n_folds": SCENARIOS[scenario]
+separable_effects canonical_point_survival_hazard.py 235 n_folds=1
+snmm_clustered_thin snmm_clustered_thin.py 117 N_FOLDS: Final[int] = 5
+snmm_clustered_thin snmm_clustered_thin.py 373 n_folds: int = N_FOLDS
+snmm_clustered_thin snmm_clustered_thin.py 379 n_folds=n_folds
+snmm_clustered_thin snmm_clustered_thin.py 672 n_folds={N_FOLDS
+snmm_clustered_thin snmm_near_floor.py 482 n_folds=N_FOLDS
+snmm_clustered_thin snmm_cell_floor.py 90 n_folds = 2`` the training-fold check refuses clumped splits
+snmm_clustered_thin snmm_cell_floor.py 217 n_folds = 2``; the
+snmm_clustered_thin snmm_cell_floor.py 594 n_folds: int
+snmm_clustered_thin snmm_cell_floor.py 750 n_folds=1``
+snmm_clustered_thin snmm_cell_floor.py 759 _MIN_SINGLE_SPLIT_FOLDS = min(floor
+snmm_clustered_thin snmm_cell_floor.py 763 _MIN_SINGLE_SPLIT_FOLDS = floor
+snmm_clustered_thin snmm_cell_floor.py 784 n_folds=arm.n_folds
+snmm_clustered_thin known_sample_weights_law.py 107 N_FOLDS = 5
+snmm_clustered_thin known_sample_weights_law.py 613 LW_FOLDS = 5
+snmm_clustered_thin known_sample_weights_law.py 824 n_folds=LW_FOLDS
+tmle_mar_arm_indexed_cvtmle canonical_mar_arm_indexed_cvtmle.py 41 N_FOLDS = 10
+tmle_mar_arm_indexed_cvtmle canonical_mar_arm_indexed_cvtmle.py 189 n_folds": N_FOLDS
+tmle_mar_arm_indexed_cvtmle canonical_mar_arm_indexed_cvtmle.py 190 repeats": 1
+tmle_mar_arm_indexed_cvtmle canonical_mar_arm_indexed_cvtmle.py 191 stratify_folds": "none"
+tmle_mar_arm_indexed_cvtmle canonical_mar_arm_indexed_cvtmle.py 291 n_folds=N_FOLDS
+tmle_mar_arm_indexed_cvtmle canonical_mar_arm_indexed_cvtmle.py 292 repeats=1
+tmle_mar_natural_course_cvtmle canonical_mar_natural_course_cvtmle.py 120 n_folds": 10
+tmle_mar_natural_course_cvtmle canonical_mar_natural_course_cvtmle.py 121 repeats": 1
+tmle_mar_natural_course_cvtmle canonical_mar_natural_course_cvtmle.py 122 stratify_folds": "none"
+tmle_mar_natural_course_cvtmle canonical_mar_natural_course_cvtmle.py 191 n_folds=10
+tmle_mar_natural_course_cvtmle canonical_mar_natural_course_cvtmle.py 192 repeats=1
+stochastic_categorical_ltmle canonical_stochastic_categorical_ltmle.py 13 learner_folds=2`` has no
+stochastic_categorical_ltmle canonical_stochastic_categorical_ltmle.py 100 LEARNER_FOLDS = 2
+stochastic_categorical_ltmle canonical_stochastic_categorical_ltmle.py 205 n_folds": 1
+stochastic_categorical_ltmle canonical_stochastic_categorical_ltmle.py 206 learner_folds": LEARNER_FOLDS
+stochastic_categorical_ltmle canonical_stochastic_categorical_ltmle.py 251 n_folds: int = 1
+stochastic_categorical_ltmle canonical_stochastic_categorical_ltmle.py 264 n_folds=n_folds
+stochastic_categorical_ltmle canonical_stochastic_categorical_ltmle.py 265 learner_folds=LEARNER_FOLDS
+stochastic_categorical_ltmle stochastic_categorical_ltmle_properties.py 308 n_folds=1
+stochastic_categorical_ltmle stochastic_categorical_ltmle_properties.py 375 learner_folds=2
+stochastic_categorical_ltmle stochastic_categorical_ltmle_properties.py 822 n_folds=categorical.N_FOLDS
+stochastic_categorical_ltmle categorical_longitudinal_common.py 26 N_FOLDS = 5
+stochastic_categorical_ltmle categorical_longitudinal_common.py 250 n_folds=N_FOLDS if use_cross_fit else 1
+stochastic_categorical_ltmle categorical_longitudinal_common.py 404 folds: Any
+stochastic_categorical_ltmle canonical_categorical_ltmle.py 78 learner_folds": 2
+stratified_drtmle_foldwise stratified_drtmle_foldwise.py 353 folds": (
+stratified_drtmle_foldwise canonical_stratified_drtmle.py 55 N_FOLDS = 10
+stratified_drtmle_foldwise canonical_stratified_drtmle.py 194 n_folds": N_FOLDS
+stratified_drtmle_foldwise canonical_stratified_drtmle.py 303 n_folds=N_FOLDS
+stratified_drtmle_foldwise canonical_stratified_drtmle.py 304 stratify_folds="none"
+structural_nested_mean_study canonical_structural_nested_mean.py 201 DEFAULT_FOLDS = 10
+structural_nested_mean_study canonical_structural_nested_mean.py 202 FOLDS: dict[str
+structural_nested_mean_study canonical_structural_nested_mean.py 372 folds: int | None = None
+structural_nested_mean_study canonical_structural_nested_mean.py 376 repeats: int = 1
+structural_nested_mean_study canonical_structural_nested_mean.py 394 n_folds=(FOLDS.get(name
+structural_nested_mean_study canonical_structural_nested_mean.py 397 repeats=repeats
+structural_nested_mean_study canonical_structural_nested_mean.py 844 n_folds": {"default": DEFAULT_FOLDS
+structural_nested_mean_study canonical_structural_nested_mean.py 847 n_splits": CHECK_SPLITS
+structural_nested_mean_study canonical_structural_nested_mean.py 943 folds = random_partition(
+structural_nested_mean_study structural_nested_mean_properties.py 201 folds : int or None
+structural_nested_mean_study structural_nested_mean_properties.py 281 n_folds=1
+structural_nested_mean_study structural_nested_mean_properties.py 415 folds=spec.folds
+structural_nested_mean_study structural_nested_mean_properties.py 418 n_splits=study.CHECK_SPLITS
+structural_nested_mean_repeated structural_nested_mean_repeated.py 5 n_folds=2
+structural_nested_mean_repeated structural_nested_mean_repeated.py 5 repeats=11``: eleven
+structural_nested_mean_repeated structural_nested_mean_repeated.py 116 OUTER_FOLDS = 2
+structural_nested_mean_repeated structural_nested_mean_repeated.py 117 REPEATS = 11
+structural_nested_mean_repeated structural_nested_mean_repeated.py 119 FIVE_FOLDS = 5
+structural_nested_mean_repeated structural_nested_mean_repeated.py 121 BASE_FOLDS = base.DEFAULT_FOLDS
+structural_nested_mean_repeated structural_nested_mean_repeated.py 227 outer_folds": OUTER_FOLDS
+structural_nested_mean_repeated structural_nested_mean_repeated.py 228 repeats": REPEATS
+structural_nested_mean_repeated structural_nested_mean_repeated.py 269 folds: int = OUTER_FOLDS
+structural_nested_mean_repeated structural_nested_mean_repeated.py 270 repeats: int = REPEATS
+structural_nested_mean_repeated structural_nested_mean_repeated.py 275 folds=5
+structural_nested_mean_repeated structural_nested_mean_repeated.py 275 repeats=1``
+structural_nested_mean_repeated structural_nested_mean_repeated.py 276 folds=10
+structural_nested_mean_repeated structural_nested_mean_repeated.py 276 repeats=1`` the base study's own fit.
+structural_nested_mean_repeated structural_nested_mean_repeated.py 278 folds=folds
+structural_nested_mean_repeated structural_nested_mean_repeated.py 278 repeats=repeats
+structural_nested_mean_repeated structural_nested_mean_repeated.py 281 folds: int
+structural_nested_mean_repeated structural_nested_mean_repeated.py 281 repeats: int
+structural_nested_mean_repeated structural_nested_mean_repeated.py 304 n_folds": OUTER_FOLDS
+structural_nested_mean_repeated structural_nested_mean_repeated.py 305 n_folds": FIVE_FOLDS
+structural_nested_mean_repeated structural_nested_mean_repeated.py 305 repeats": 1
+structural_nested_mean_repeated structural_nested_mean_repeated.py 423 folds=OUTER_FOLDS
+structural_nested_mean_repeated structural_nested_mean_repeated.py 423 repeats=REPEATS
+structural_nested_mean_repeated structural_nested_mean_repeated_properties.py 301 folds=spec.folds
+structural_nested_mean_repeated structural_nested_mean_repeated_properties.py 301 repeats=spec.repeats
+structural_nested_mean_repeated structural_nested_mean_repeated_run.py 201 repeats = ARMS[arm]
+structural_nested_mean_repeated canonical_structural_nested_mean.py 201 DEFAULT_FOLDS = 10
+structural_nested_mean_repeated canonical_structural_nested_mean.py 202 FOLDS: dict[str
+structural_nested_mean_repeated canonical_structural_nested_mean.py 372 folds: int | None = None
+structural_nested_mean_repeated canonical_structural_nested_mean.py 376 repeats: int = 1
+structural_nested_mean_repeated canonical_structural_nested_mean.py 394 n_folds=(FOLDS.get(name
+structural_nested_mean_repeated canonical_structural_nested_mean.py 844 n_folds": {"default": DEFAULT_FOLDS
+structural_nested_mean_repeated canonical_structural_nested_mean.py 847 n_splits": CHECK_SPLITS
+structural_nested_mean_repeated canonical_structural_nested_mean.py 943 folds = random_partition(
+structural_nested_mean_repeated structural_nested_mean_properties.py 201 folds : int or None
+structural_nested_mean_repeated structural_nested_mean_properties.py 281 n_folds=1
+structural_nested_mean_repeated structural_nested_mean_properties.py 418 n_splits=study.CHECK_SPLITS
+survival_ctmle survival_ctmle.py 46 n_folds=2``
+survival_ctmle survival_ctmle.py 157 n_folds": 2
+survival_ctmle survival_ctmle.py 348 selection_folds=5
+survival_ctmle survival_ctmle.py 445 n_folds": int(settings.get("n_folds"
+survival_ctmle stratified_incremental_msm_properties.py 211 NATURAL_COURSE_FOLDS = 10
+survival_ctmle stratified_incremental_msm_properties.py 598 n_folds=NATURAL_COURSE_FOLDS
+survival_dr_tmle survival_dr_tmle.py 77 N_FOLDS = 10
+survival_dr_tmle survival_dr_tmle.py 153 n_folds": N_FOLDS
+survival_dr_tmle survival_dr_tmle_properties.py 32 n_folds=1``
+survival_dr_tmle survival_dr_tmle_properties.py 195 n_folds": 1
+survival_dr_tmle stratified_incremental_msm_properties.py 211 NATURAL_COURSE_FOLDS = 10
+survival_dr_tmle stratified_incremental_msm_properties.py 598 n_folds=NATURAL_COURSE_FOLDS
+weighted_lmtp_ltmle canonical_weighted_ltmle_crossfit.py 102 outer_folds": 5
+weighted_lmtp_ltmle canonical_weighted_ltmle_crossfit.py 103 learner_folds": 2
+weighted_lmtp_ltmle weighted_longitudinal_common.py 114 n_folds=5 if cross_fit else 1
+weighted_lmtp_ltmle weighted_longitudinal_common.py 115 learner_folds=2 if cross_fit else 5
+weighted_lmtp_ltmle weighted_longitudinal_properties_common.py 265 folds: Any
+weighted_lmtp_ltmle weighted_longitudinal_properties_common.py 399 folds=result.folds
+weighted_lmtp_ltmle canonical_ltmle.py 254 n_folds=1
