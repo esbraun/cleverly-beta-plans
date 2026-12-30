@@ -1,0 +1,7 @@
+tmle
+True p 0 2
+True fixed 0 2
+True q 0 2
+False p 0 2
+False fixed 0 2
+False q 0 2
