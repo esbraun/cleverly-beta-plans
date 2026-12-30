@@ -93,30 +93,24 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
 
 The row thread chooses the machine when writing the brief. Put the placement, measured rate,
 estimated time to a pushed result and any fallback reason at the top. Include queue, setup,
-checkpoint and merge time. Compare feasible options within the following order.
+checkpoint and merge time. Compare the three places.
 
-**Rows built on the local machine use Google first** (Eric, 2026-12-30): their Python studies, pilots and
-long smokes go to Google Compute Engine by the [VM guide](study-vm.md), never to the laptop, which the
-builds need. When the launcher refuses the wave because of the monthly cap, or Google cannot start it within
-24 hours, the run goes to cloud runners by step 1 below instead. The cap stays, and going over it needs Eric.
-All other rows follow the order below.
+**Take the place that reaches a pushed result soonest** (Eric, 2026-12-30: use cloud runners and local compute
+as well as Google). When two finish within two hours of each other, take the earlier in this list, because Google
+costs money. This holds for every row, wherever it was built.
 
-1. **Codex Cloud or Claude Cloud first for Python.** Use the available service with the earlier
-   reliable finish. Shard long runs where the driver supports it. Cloud is **too long** when
-   its estimate to a pushed result exceeds 24 hours, or when any runner's share would exceed
-   24 hours even with four runners.
-2. **Local Study queue** when cloud is too long and the local estimate finishes no more than
-   12 hours after the Google estimate. Local compute costs nothing, so it wins near-ties.
-   Keep the laptop available for work that needs it, and leave started assignments in place.
-3. **Google Compute Engine (Spot)** when cloud is too long and local would finish more than
-   12 hours later, or the laptop is needed. Use the [VM guide](study-vm.md) and its
-   [cost policy](study-vm.md#cost-policy) for private access, the shared monthly limit,
-   wave sizing, artifact review and cleanup. The coordinator assigns one operator to reserve
-   the wave and one runner per shard. Never launch from public CI. When Google is over its
-   monthly cap, ask Eric or fall back to the local queue.
+1. **Cloud runners**, for any Python study whose driver shards. Up to eight shards for one study by default. No
+   shard over about 12 hours, and none that needs more memory than the runner has.
+2. **Local Study queue**, for R phases, checks on Windows and studies that cannot be split. Builds run on the same
+   machine and memory is short, so a Python study starts there only when it leaves the builds enough. Leave started
+   assignments in place.
+3. **Google Compute Engine (Spot)**, for long or memory-heavy shards, or when no cloud runner is free. Use the
+   [VM guide](study-vm.md) and its [cost policy](study-vm.md#cost-policy) for private access, the shared monthly
+   limit, wave sizing, artifact review and cleanup. The coordinator assigns one operator to reserve the wave and one
+   runner per shard. Never launch from public CI. Over the monthly cap, use the other two places or ask Eric.
 
-A sharded driver may split its unstarted shards between the local queue and Google when that
-finishes soonest; each shard still runs on one machine from start to finish.
+Independent shards of one study may be split over places when that finishes soonest and the driver's merge accepts
+it. Each shard still runs on one machine from start to finish.
 
 - **R phases run locally**, always: R package downloads are blocked in the cloud. They never block
   a merge, so they queue behind every Python item that gates one.
@@ -130,7 +124,7 @@ finishes soonest; each shard still runs on one machine from start to finish.
   the runners' measured rates. For uneven shards use the slowest finish. Allow about an hour
   per runner to set up, register and push. A driver with `--shard` (for example
   `continuous-time-longitudinal`) splits across runners; use up to four by default, and more when
-  the coordinator agrees. A runner whose own share would take over 24 hours is too exposed to
+  the coordinator agrees. A runner whose own share would take over 12 hours is too exposed to
   restarts and session limits. Shard it further or evaluate the fallback routes above.
 - **Local estimate:** the wait for the items ahead in the Study queue (their ETAs; one heavy job
   runs at a time), plus the wait for a launch, plus the work divided by the local rate. The launch

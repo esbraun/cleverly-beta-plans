@@ -1,8 +1,7 @@
 # Google VMs for Python studies
 
-Use [Where a study runs](studies.md#where-a-study-runs) before choosing compute. Rows built on the
-local machine come here first. For any other row this is the fallback, and the row thread records why
-cloud runners cannot take the work. Every brief gives the
+Use [Where a study runs](studies.md#where-a-study-runs) before choosing compute. A study
+comes here when that reaches its result soonest. Every brief gives the
 measured rate, the expected time to a pushed result and the budget for **all** shards.
 The coordinator assigns a run-only runner with private access. A VM supplies CPUs, never a
 replacement for design review, a runner, checkpoint pushes or registration. Copy the relevant
