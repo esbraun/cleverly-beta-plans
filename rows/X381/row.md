@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: stopped before a plan, second attempt
-owner: local builds (plan)
-next: owner decision on the [log-ratio rate with wrong regressions](second-attempt.md)
+status: free for its third plan attempt; statistical
+owner: none
+next: the plan by the corrected [decision](decision.md), by a planner who wrote neither of the two attempts
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: owner decision on the [log-ratio rate with wrong regressions](second-attem
 - 2026-12-30: [Stopped before a plan](findings.md). The shared log fit moves calibration with the unit. A separate solve loses all seven supported intervals on an ordinary draw. S1 stands.
 - 2026-12-30: [Decision](decision.md), by the session that runs the local builds and open to the owner: one shared fit stays, equal results are asked on the difference scale only, and the score is centred as well as scaled. [X388](../X388/scope.md) opened for the working models.
 - 2026-12-30: Second attempt [stopped](second-attempt.md). With known treatment probabilities and fixed wrong outcome regressions the log slope gap between units 1 and 10 remains first order. S1 stands.
+- 2026-12-30: The [decision](decision.md) is corrected: the second attempt is right that wrong regressions leave a first-order difference between units. The repair it tried passed every hard input so far, so the third attempt starts from it. Two points are added, for very small units and for the Jacobian.
