@@ -1,0 +1,775 @@
+{
+ "cost_var": {
+  "ate": [
+   "0x1.1c7699dfebd86p+1",
+   "0x1.98a7f86047680p-3",
+   "0x1.d421c0f05e37dp+0",
+   "0x1.510667c5f6f79p+1",
+   "influence_curve",
+   "supported",
+   "T02.continuous"
+  ],
+  "att": [
+   "0x1.1db3183886d18p+1",
+   "0x1.98bafc0c0cbb0p-3",
+   "0x1.d694ad69cb425p+0",
+   "0x1.524c6936e120bp+1",
+   "influence_curve",
+   "supported",
+   "T02.continuous"
+  ],
+  "atc": [
+   "0x1.1b4f5b3dd2eeep+1",
+   "0x1.99cfcbc27a8a9p-3",
+   "0x1.d187e3e17d282p+0",
+   "0x1.4fffcf09b88fcp+1",
+   "influence_curve",
+   "supported",
+   "T02.continuous"
+  ],
+  "ey1": [
+   "0x1.40343a219e5b5p+2",
+   "0x1.929b297fed145p-3",
+   "0x1.275e3941602bfp+2",
+   "0x1.5a27b8b8b3353p+2",
+   "influence_curve",
+   "supported",
+   "T02.continuous"
+  ],
+  "ey0": [
+   "0x1.63f1da6350de5p+1",
+   "0x1.051c4f3c8228dp-5",
+   "0x1.5be6331595fc6p+1",
+   "0x1.6c4570b751103p+1",
+   "influence_curve",
+   "supported",
+   "T02.continuous"
+  ]
+ },
+ "binary_var": {
+  "ate": [
+   "-0x1.30e5e2f2e0980p-5",
+   "0x1.4e7a9e149f247p-5",
+   "-0x1.debb62b42f089p-4",
+   "0x1.61bedfa3cd96ep-5",
+   "influence_curve",
+   "supported",
+   "T02.binary"
+  ],
+  "att": [
+   "-0x1.1b11ffa312439p-5",
+   "0x1.4f30e23679d1cp-5",
+   "-0x1.d6b128b4ebaf2p-4",
+   "0x1.773e5223b2d73p-5",
+   "influence_curve",
+   "supported",
+   "T02.binary"
+  ],
+  "atc": [
+   "-0x1.458a0b8b1884ap-5",
+   "0x1.4e9b905bd282fp-5",
+   "-0x1.eb5c3d70ac7a3p-4",
+   "0x1.4ba463cb27eb2p-5",
+   "influence_curve",
+   "supported",
+   "T02.binary"
+  ],
+  "ey1": [
+   "0x1.b1340b31c23a2p-2",
+   "0x1.dba450ae028bep-6",
+   "0x1.77fc4e2edb446p-2",
+   "0x1.ec82b3039d231p-2",
+   "influence_curve",
+   "supported",
+   "T02.binary"
+  ],
+  "ey0": [
+   "0x1.d750c7901e4d2p-2",
+   "0x1.d5c6d498b8c6dp-6",
+   "0x1.9e4c22c19eb47p-2",
+   "0x1.08af0eb9cca00p-1",
+   "influence_curve",
+   "supported",
+   "T02.binary"
+  ]
+ },
+ "cde_var": {
+  "ate": [
+   "0x1.185485bc4fe66p+1",
+   "0x1.115565a114a59p-2",
+   "0x1.a96ff2757c446p+0",
+   "0x1.5f45d1870baacp+1",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "att": [
+   "0x1.19f36b339a98ap+1",
+   "0x1.11ef6a225eb1dp-2",
+   "0x1.ac6be5b254680p+0",
+   "0x1.6121a667faef0p+1",
+   "influence_curve",
+   "experimental",
+   null
+  ]
+ },
+ "iptw_var": {
+  "ate": [
+   "0x1.1f53cc224ca54p+1",
+   "0x1.9708c6f0b4cdbp-3",
+   "0x1.da408494e8fdap+0",
+   "0x1.53b7d8deab44ep+1",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "ey1": [
+   "0x1.413cbb4392640p+2",
+   "0x1.91d349f3f4f6dp-3",
+   "0x1.28794bb4bc3eap+2",
+   "0x1.5b20b34fd5f59p+2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "ey0": [
+   "0x1.6325aa64d822cp+1",
+   "0x1.039ae9255c83cp-5",
+   "0x1.5b27cb7a433d2p+1",
+   "0x1.6b6d71687c43dp+1",
+   "influence_curve",
+   "experimental",
+   null
+  ]
+ },
+ "mediation_var": {
+  "ey_med[a=1,m=1]": [
+   "0x1.3fb194f20f927p+2",
+   "0x1.9342d716eb6a6p-3",
+   "0x1.26fe90654dcdap+2",
+   "0x1.5864997ed1574p+2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "ey_med[a=1,m=0]": [
+   "0x1.43e22fbf02841p+2",
+   "0x1.c582d9cf1a5d3p-3",
+   "0x1.281b433756360p+2",
+   "0x1.5fa91c46aed22p+2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "ey_med[a=0,m=0]": [
+   "0x1.647f6452b8b7dp+1",
+   "0x1.11dd2d038f990p-5",
+   "0x1.5c1c567c112aap+1",
+   "0x1.6ce2722960450p+1",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "nde": [
+   "0x1.2344fb2b4c505p+1",
+   "0x1.cbc6729ad77abp-3",
+   "0x1.d5e56478b603cp+0",
+   "0x1.5b97441a3d9ecp+1",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "nie": [
+   "-0x1.0c26b33cbc680p-4",
+   "0x1.c55b1a938169bp-4",
+   "-0x1.212d9746d1cf4p-2",
+   "0x1.36347b50e7369p-3",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "nte": [
+   "0x1.1ae3c591666d1p+1",
+   "0x1.9aa0dd960fa4dp-3",
+   "0x1.d12d67993bb7dp+0",
+   "0x1.4d30d7562efe4p+1",
+   "influence_curve",
+   "experimental",
+   null
+  ]
+ },
+ "score_var": {
+  "risk_difference": [
+   "0x1.b93ad4de7e15cp+1",
+   "0x1.7e73ecea8c09cp-1",
+   "0x1.f704cfc340ebep+0",
+   "0x1.4153668dc5200p+2",
+   "influence_curve",
+   "supported",
+   null
+  ],
+  "calibration[(intercept)]": [
+   "0x1.2239d895b29aap+1",
+   "0x1.10c1fd9b03b1bp-2",
+   "0x1.bc08a1e1c7150p+0",
+   "0x1.6b705e4964b1cp+1",
+   "influence_curve",
+   "supported",
+   null
+  ],
+  "calibration[score]": [
+   "-0x1.7c4a21570433cp-4",
+   "0x1.7466baa6ac4c3p-2",
+   "-0x1.ad584491e1674p-1",
+   "0x1.43675f4b0a7f6p-1",
+   "influence_curve",
+   "supported",
+   null
+  ]
+ },
+ "curve_var": {
+  "0": [
+   "-0x1.e95cf888280bfp-4",
+   "0x1.8ed753d92e0a7p-3",
+   "-0x1.0099552005b43p-1",
+   "0x1.0c842dfbf7627p-2",
+   "supported"
+  ],
+  "1": [
+   "0x0.0p+0",
+   "nan",
+   "nan",
+   "nan",
+   "supported"
+  ],
+  "2": [
+   "0x1.0db9598ccc0d2p+0",
+   "0x1.04e770a25ed50p-3",
+   "0x1.9b9b7ed29ffaap-1",
+   "0x1.4da4f3b0481cfp+0",
+   "supported"
+  ],
+  "3": [
+   "0x1.1d0441510d4d7p+1",
+   "0x1.4ba443b6349a0p-3",
+   "0x1.e8c853e415342p+0",
+   "0x1.45a458b01000dp+1",
+   "supported"
+  ],
+  "4": [
+   "0x1.0db9598ccc0d2p+1",
+   "0x1.04e770a25ed50p-2",
+   "0x1.9b9b7ed29ffaap+0",
+   "0x1.4da4f3b0481cfp+1",
+   "supported"
+  ],
+  "5": [
+   "0x1.2c4f29154e8ddp+1",
+   "0x1.01cc073d29972p-2",
+   "0x1.da4cdc7fe1ca4p+0",
+   "0x1.6b77e3eaac368p+1",
+   "supported"
+  ],
+  "6": [
+   "-0x1.989e9bb88f233p-2",
+   "0x1.232bf30ca293ep-3",
+   "-0x1.5afb354d04db8p-1",
+   "-0x1.ed1b335c523d4p-4",
+   "supported"
+  ],
+  "7": [
+   "-0x1.b40f2d1d4cbbcp-6",
+   "0x1.61a1e093d188fp-5",
+   "-0x1.c791718b2d3f7p-4",
+   "0x1.db13b5f90dc32p-5",
+   "supported"
+  ]
+ },
+ "panel_var": {
+  "ey_regimen[always]": [
+   "0x1.41168914c37bdp+2",
+   "0x1.92bd153770327p-3",
+   "0x1.283d11accfaf0p+2",
+   "0x1.5b19852867e9fp+2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "ey_regimen[never]": [
+   "0x1.63bd5ce079d42p+1",
+   "0x1.0850e32f788c7p-5",
+   "0x1.5b95f7b7cd283p+1",
+   "0x1.6c36cf0f598ffp+1",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "ate_regimen[always vs never]": [
+   "0x1.1e6fb5490d238p+1",
+   "0x1.97c74d925fe0fp-3",
+   "0x1.d846421496800p+0",
+   "0x1.52fc29c95e866p+1",
+   "influence_curve",
+   "experimental",
+   null
+  ]
+ },
+ "trial_var": {
+  "ate": [
+   "0x1.220388df249e5p+1",
+   "0x1.26b191283134fp-2",
+   "0x1.b1b86673b6a96p+0",
+   "0x1.6efbe1502689fp+1",
+   "working_model_projection",
+   "experimental",
+   null
+  ]
+ },
+ "msm_var": {
+  "msm_regimen[(intercept)]": [
+   "0x1.63bd5ce06035ep+1",
+   "0x1.08c2e0449c45bp-5",
+   "0x1.5b926fe43c7bap+1",
+   "0x1.6c3a863ee8d96p+1",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "msm_regimen[duration]": [
+   "0x1.1e6fb54926c22p+0",
+   "0x1.987b206205b17p-4",
+   "0x1.d819de8775504p-1",
+   "0x1.53136a664aabep+0",
+   "influence_curve",
+   "experimental",
+   null
+  ]
+ },
+ "stochastic_var": {
+  "ey_regimen[mix]": [
+   "0x1.f36a850a17313p+1",
+   "0x1.972b3d2466063p-4",
+   "0x1.da4d5aaf6629dp+1",
+   "0x1.06d549ba79088p+2",
+   "influence_curve",
+   "experimental",
+   null
+  ]
+ },
+ "dynamic_var": {
+  "ey_regimen[rule]": [
+   "0x1.efff62e50eafep+1",
+   "0x1.2825c066cf8d8p-3",
+   "0x1.cb329ca955487p+1",
+   "0x1.0bbe0a1a58480p+2",
+   "influence_curve",
+   "experimental",
+   null
+  ]
+ },
+ "cost_fixed": {
+  "ate": [
+   "-0x1.1fb65e0ee9a00p-10",
+   "constant_arm_cell_plugin",
+   "supported",
+   "T02.continuous"
+  ],
+  "att": [
+   "0x1.4cdcdf97788e4p-7",
+   "constant_arm_cell_plugin",
+   "supported",
+   "T02.continuous"
+  ],
+  "atc": [
+   "-0x1.819fec21e6360p-7",
+   "constant_arm_cell_plugin",
+   "supported",
+   "T02.continuous"
+  ],
+  "ey1": [
+   "0x1.4037eba64b3fep+2",
+   "0x1.929c22fe64fd6p-3",
+   "0x1.2761dd663488dp+2",
+   "0x1.5a2b6df70a500p+2",
+   "influence_curve",
+   "supported",
+   "T02.continuous"
+  ],
+  "ey0": [
+   "0x1.4049e70c2c2e8p+2",
+   "constant_arm_cell_plugin",
+   "supported",
+   "T02.continuous"
+  ]
+ },
+ "binary_fixed": {
+  "ate": [
+   "0x1.9d83ad7ca9096p-2",
+   "constant_arm_cell_plugin",
+   "supported",
+   "T02.binary"
+  ],
+  "att": [
+   "0x1.a1f3289e61836p-2",
+   "constant_arm_cell_plugin",
+   "supported",
+   "T02.binary"
+  ],
+  "atc": [
+   "0x1.98cc6fa4b7361p-2",
+   "constant_arm_cell_plugin",
+   "supported",
+   "T02.binary"
+  ],
+  "ey1": [
+   "0x1.9d83ad7cabd5bp-2",
+   "0x1.d8c92b2b329c4p-6",
+   "0x1.64e7289e3b958p-2",
+   "0x1.d8bdef24703dcp-2",
+   "influence_curve",
+   "supported",
+   "T02.binary"
+  ],
+  "ey0": [
+   "0x1.662572e844674p-41",
+   "constant_arm_cell_plugin",
+   "supported",
+   "T02.binary"
+  ]
+ },
+ "cde_fixed": {
+  "ate": [
+   "-0x1.0ec10beefb502p-4",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ],
+  "att": [
+   "-0x1.b501d1b8e43afp-5",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ]
+ },
+ "iptw_fixed": {
+  "ate": [
+   "0x1.3cbb439232d00p-6",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ],
+  "ey1": [
+   "0x1.413cbb4392640p+2",
+   "0x1.91d349f3f4f6dp-3",
+   "0x1.28794bb4bc3eap+2",
+   "0x1.5b20b34fd5f59p+2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "ey0": [
+   "0x1.4000000000313p+2",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ]
+ },
+ "mediation_fixed": {
+  "ey_med[a=1,m=1]": [
+   "0x1.3fcc48c7c4069p+2",
+   "0x1.92ef26ce45aeap-3",
+   "0x1.271e64719b0a5p+2",
+   "0x1.587a2d1ded02dp+2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "ey_med[a=1,m=0]": [
+   "0x1.43ddb0722006bp+2",
+   "0x1.c526d79fe1b32p-3",
+   "0x1.281c6695471f8p+2",
+   "0x1.5f9efa4ef8edep+2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "ey_med[a=0,m=0]": [
+   "0x1.407284719993dp+2",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ],
+  "nde": [
+   "0x1.b596004339700p-5",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ],
+  "nie": [
+   "-0x1.0459ea9700080p-4",
+   "0x1.c4743ffd75874p-4",
+   "-0x1.1ec94756f6e80p-2",
+   "0x1.3938a416edc81p-3",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "nte": [
+   "-0x1.4c7753ab1a800p-7",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ]
+ },
+ "score_fixed": {
+  "risk_difference": [
+   "0x1.5951fc73a4267p-1",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ],
+  "calibration[(intercept)]": [
+   "0x1.12f17f3d6de8fp-4",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ],
+  "calibration[score]": [
+   "-0x1.20403f20181dbp-3",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ]
+ },
+ "curve_fixed": {
+  "0": [
+   "-0x1.2c7c0393d9d41p-3",
+   "nan",
+   "nan",
+   "nan",
+   "experimental"
+  ],
+  "1": [
+   "0x0.0p+0",
+   "nan",
+   "nan",
+   "nan",
+   "supported"
+  ],
+  "2": [
+   "-0x1.2c58755d1e014p-4",
+   "nan",
+   "nan",
+   "nan",
+   "experimental"
+  ],
+  "3": [
+   "0x1.1c71b5de969d0p-14",
+   "nan",
+   "nan",
+   "nan",
+   "experimental"
+  ],
+  "4": [
+   "-0x1.2c58755d1e014p-3",
+   "nan",
+   "nan",
+   "nan",
+   "experimental"
+  ],
+  "5": [
+   "0x1.2c9f91ca95a6ep-3",
+   "nan",
+   "nan",
+   "nan",
+   "experimental"
+  ],
+  "6": [
+   "-0x1.c28617034a1bfp-3",
+   "nan",
+   "nan",
+   "nan",
+   "experimental"
+  ],
+  "7": [
+   "-0x1.0ee99cc0eb066p-5",
+   "nan",
+   "nan",
+   "nan",
+   "experimental"
+  ]
+ },
+ "panel_fixed": {
+  "ey_regimen[always]": [
+   "0x1.41168914c37bdp+2",
+   "0x1.92bd153770327p-3",
+   "0x1.283d11accfaf0p+2",
+   "0x1.5b19852867e9fp+2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "ey_regimen[never]": [
+   "0x1.3ffffffffffffp+2",
+   "constant_node_plugin",
+   "experimental",
+   null
+  ],
+  "ate_regimen[always vs never]": [
+   "0x1.168914c37be58p-6",
+   "constant_node_plugin",
+   "experimental",
+   null
+  ]
+ },
+ "trial_fixed": {
+  "ate": [
+   "0x1.a12524b5c3893p-8",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ]
+ },
+ "msm_fixed": {
+  "msm_regimen[(intercept)]": [
+   "0x1.4000000000002p+2",
+   "constant_node_plugin",
+   "experimental",
+   null
+  ],
+  "msm_regimen[duration]": [
+   "0x1.168914c37be00p-7",
+   "constant_node_plugin",
+   "experimental",
+   null
+  ]
+ },
+ "stochastic_fixed": {
+  "ey_regimen[mix]": [
+   "0x1.40ce121969638p+2",
+   "0x1.9192986e194adp-4",
+   "0x1.346a3e5c3b197p+2",
+   "0x1.4dc78310ac8b0p+2",
+   "influence_curve",
+   "experimental",
+   null
+  ]
+ },
+ "dynamic_fixed": {
+  "ey_regimen[rule]": [
+   "0x1.3f7d6de4e5c3dp+2",
+   "0x1.16189bb2c6801p-3",
+   "0x1.2e31a06936d56p+2",
+   "0x1.51cfcab0ff906p+2",
+   "influence_curve",
+   "experimental",
+   null
+  ]
+ },
+ "hazard_var": {
+  "risk_regimen[arm1 @ t=1]": [
+   "0x1.42ab99391c239p-4",
+   "0x1.0345242fd57e3p-6",
+   "0x1.b0c1b55a25113p-5",
+   "0x1.dac94f74a2f09p-4",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "risk_regimen[arm1 @ t=2]": [
+   "0x1.42ab99391c236p-4",
+   "0x1.1ed25ca317cbap-6",
+   "0x1.9e83ac7c2290dp-5",
+   "0x1.ee2f5b6a558d5p-4",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "risk_regimen[arm1 @ t=3]": [
+   "0x1.9bc8df3e626cbp-3",
+   "0x1.b8992fe061958p-6",
+   "0x1.3a46f0038daa2p-3",
+   "0x1.0925514c4c6a9p-2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "risk_regimen[arm1 @ t=4]": [
+   "0x1.1c16f4331be3cp-2",
+   "0x1.f8f419f9faefcp-6",
+   "0x1.c50efe446deb6p-3",
+   "0x1.5ddc01d637bfbp-2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "risk_regimen[arm0 @ t=1]": [
+   "0x1.3815a9c37a2e1p-3",
+   "0x1.5cf385235c7ecp-6",
+   "0x1.d7a5850906522p-4",
+   "0x1.9776678b281b1p-3",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "risk_regimen[arm0 @ t=2]": [
+   "0x1.1105c612b1265p-2",
+   "0x1.b47f56dc0a77ap-6",
+   "0x1.bdf0322f96dabp-3",
+   "0x1.49b009177d0c9p-2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "risk_regimen[arm0 @ t=3]": [
+   "0x1.822974139bc4cp-2",
+   "0x1.e86820d5fbd76p-6",
+   "0x1.48657968a0ba7p-2",
+   "0x1.bf8d08bce13d1p-2",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "risk_regimen[arm0 @ t=4]": [
+   "0x1.de17c5a1e7083p-2",
+   "0x1.fa2eed787cd0ap-6",
+   "0x1.a0e198e9b3b7bp-2",
+   "0x1.0e259a032b7c0p-1",
+   "influence_curve",
+   "experimental",
+   null
+  ]
+ },
+ "three_fixed": {
+  "att[1.0 vs 0.0]": [
+   "-0x1.0ae600f1e0c9bp-3",
+   "0x1.dbdd44cb0760cp-5",
+   "-0x1.f50ef2871521ep-3",
+   "-0x1.05e87ae5638c0p-6",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "att[2.0 vs 0.0]": [
+   "-0x1.e45b4cd5afb69p-2",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ],
+  "atc[1.0 vs 0.0]": [
+   "-0x1.10015682cb39fp-3",
+   "0x1.d9a4f659e4328p-5",
+   "-0x1.f9131b665c40cp-3",
+   "-0x1.377c8cf9d198cp-6",
+   "influence_curve",
+   "experimental",
+   null
+  ],
+  "atc[2.0 vs 0.0]": [
+   "-0x1.eb9f228805837p-2",
+   "constant_arm_cell_plugin",
+   "experimental",
+   null
+  ]
+ }
+}

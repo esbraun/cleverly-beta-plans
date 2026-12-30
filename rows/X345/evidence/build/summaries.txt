@@ -1,0 +1,74 @@
+static8base 13 failed, 12111 passed, 1 skipped in 215.26s (0:03:35)
+test8tmlestatic 13 failed, 12115 passed, 1 skipped in 181.23s (0:03:01)
+test8tmlenew 207 passed, 112 warnings in 39.72s
+test8basedirect 154 failed, 16555 passed, 5 skipped, 1 xfailed, 44705 warnings, 21 errors in 2806.42s (0:46:46)
+test8tmledirect 140 failed, 16576 passed, 5 skipped, 1 xfailed, 44656 warnings, 17 errors in 2698.65s (0:44:58)
+test8baseroutes 70 failed, 37700 passed, 52 skipped, 1 xfailed, 77593 warnings, 18 errors in 9070.13s (2:31:10)
+test8tmleroutes 59 failed, 37716 passed, 52 skipped, 1 xfailed, 80849 warnings, 13 errors in 8692.23s (2:24:52)
+test8baseindirect 109 failed, 8307 passed, 25 skipped, 60081 warnings, 32 errors in 3082.15s (0:51:22)
+test8tmleindirect 98 failed, 8321 passed, 23 skipped, 62811 warnings, 32 errors in 3873.84s (1:04:33)
+test8baseretry 147 passed, 12 warnings in 63.76s (0:01:03)
+test8tmleretry 148 passed, 12 warnings in 61.31s (0:01:01)
+mypy89base Success: no issues found in 412 source files
+mypy89tmle Success: no issues found in 412 source files
+ruff89base 4032 files already formatted
+finalruff8 4033 files already formatted
+static8base only 0
+test8tmlestatic only 0
+test8basedirect only 19
+ERROR tests/unit/test_interval_audit.py::test_every_declared_bounded_mean_row_is_audited[canonical-stratified-tmle]
+ERROR tests/unit/test_interval_audit.py::test_every_record_joins_a_committed_row[canonical-stratified-tmle]
+ERROR tests/unit/test_interval_audit.py::test_the_audit_rule_is_the_package_interval[canonical-stratified-tmle]
+ERROR tests/unit/test_interval_audit.py::test_the_shipped_columns_are_recomputed_exactly[canonical-stratified-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-multi-arm-drtmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-multi-arm-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-stratified-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[canonical-tmle]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[default-simultaneous-bands]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[ep-outcome-types]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[known-score-att]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[known-treatment-mechanism]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[learned-rule-intermediate]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[missingness-tilt-inference]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[omitted-variable-bound-plugin-se]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[outcome-floor-targeting]
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[working-model-few-events]
+FAILED tests/unit/test_interval_audit.py::test_the_quoted_stratified_numbers
+FAILED tests/unit/test_interval_audit.py::test_the_stratified_scan_reproduces_the_committed_triggers
+test8tmledirect only 1
+FAILED tests/unit/test_conditional_contrast.py::test_a_singular_heterogeneity_covariance_is_refused_by_name
+test8baseroutes only 17
+ERROR tests/unit/test_rm18_slopes_reading.py::test_each_positive_arm_reads_the_current_observed_label
+ERROR tests/unit/test_rm18_slopes_reading.py::test_the_current_full_outer_rung_bias_intervals
+ERROR tests/unit/test_rm18_slopes_reading.py::test_the_longhand_interval_is_the_published_one_at_the_verdict_budget
+ERROR tests/unit/test_rm18_slopes_reading.py::test_the_outer_rungs_ran_the_declared_budget
+ERROR tests/unit/test_rm18_slopes_reading.py::test_the_supplementary_verdict_budget_interval_covers_zero
+FAILED tests/unit/test_asymmetric_audit.py::test_stratified_regeneration_replaced_the_identity_reference
+FAILED tests/unit/test_asymmetric_audit.py::test_the_pairing_finds_the_arms_of_a_stratum_effect
+FAILED tests/unit/test_asymmetric_audit.py::test_the_pairing_refuses_a_broken_identity
+FAILED tests/unit/test_band_rerun.py::test_an_installed_study_is_the_run_its_manifest_records[canonical-multi-arm-tmle]
+FAILED tests/unit/test_band_rerun.py::test_an_installed_study_is_the_run_its_manifest_records[canonical-stratified-tmle]
+FAILED tests/unit/test_band_rerun.py::test_an_installed_study_is_the_run_its_manifest_records[default-simultaneous-bands]
+FAILED tests/unit/test_band_rerun.py::test_every_planned_study_smokes_on_the_smoke_stream[canonical-multi-arm-tmle]
+FAILED tests/unit/test_band_rerun.py::test_every_planned_study_smokes_on_the_smoke_stream[canonical-stratified-tmle]
+FAILED tests/unit/test_band_rerun.py::test_every_planned_study_smokes_on_the_smoke_stream[default-simultaneous-bands]
+FAILED tests/unit/test_band_shortfall_reading.py::test_the_red_band_reading_is_the_committed_rows_own[categorical_ltmle]
+FAILED tests/unit/test_band_shortfall_reading.py::test_the_red_band_reading_is_the_committed_rows_own[cde_z0]
+FAILED tests/unit/test_band_shortfall_reading.py::test_the_red_band_reading_is_the_committed_rows_own[strata]
+test8tmleroutes only 1
+FAILED tests/unit/test_survival_ctmle_planned_work.py::test_planned_work_of_the_widest_design_runs_no_search
+test8baseindirect only 11
+FAILED tests/unit/test_failure_accounting.py::TestPrimaryBound::test_a_zero_bound_study_ran_under_it_and_lost_nothing[outcome-floor-targeting]
+FAILED tests/unit/test_known_score_att_design.py::TestTheDeclaration::test_registered_with_its_committed_run
+FAILED tests/unit/test_outcome_floor_targeting_design.py::test_every_committed_truth_is_the_laws_own@outcome_floor_targeting_design
+FAILED tests/unit/test_outcome_floor_targeting_design.py::test_the_committed_run_kept_the_declared_samples_and_its_readings_recompute@outcome_floor_targeting_design
+FAILED tests/unit/test_ovb_limit_plugin_registry.py::test_the_sentence_gives_the_lowest_one_sided_coverage@ovb_limit_plugin_registry
+FAILED tests/unit/test_rm18_boundary_diagnostic.py::test_the_harness_rule_reproduces_each_registered_verdict[canonical-multi-arm-drtmle-tests.studies.multi_arm_drtmle_properties-double_robust_contraction-outcome_correct_n4000]
+FAILED tests/unit/test_rm18_boundary_diagnostic.py::test_the_harness_rule_reproduces_each_registered_verdict[canonical-multi-arm-drtmle-tests.studies.multi_arm_drtmle_properties-interval_calibration-correctly_specified]
+FAILED tests/unit/test_rm18_boundary_diagnostic.py::test_the_harness_rule_reproduces_each_registered_verdict[canonical-multi-arm-drtmle-tests.studies.multi_arm_drtmle_properties-root_n_and_efficiency-n_500]
+FAILED tests/unit/test_working_model_few_events_design.py::test_every_committed_truth_is_the_laws_own@working_model_few_events_design
+FAILED tests/unit/test_working_model_few_events_design.py::test_the_committed_run_kept_the_declared_fits_and_its_tables_recompute@working_model_few_events_design
+FAILED tests/unit/test_x26_red_cells_reading.py::test_the_draws_are_the_ones_the_red_cells_fitted
+test8tmleindirect only 0
+test8baseretry only 0
+test8tmleretry only 0
