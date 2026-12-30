@@ -1,0 +1,18 @@
+tmle/src/cleverly/__init__.py
+refits 1800 failed 0, rows 9800 all committed rows of the declared draws
+paired_2k          fits    200 rows   1600 | full span max estimate move 1.9e-13 SE, SE move 1.5e-03 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row ['paired_2k_S_calibration_intercept__correctly_specified'] 1
+paired_trial_2k    fits    200 rows   1400 | full span max estimate move 6.0e-11 SE, SE move 9.8e-04 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row ['paired_trial_2k_SB_risk_difference__correctly_specified'] 2
+paired_cont_2k     fits    200 rows   1600 | full span max estimate move 1.6e-12 SE, SE move 2.0e-03 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row ['paired_cont_2k_SB_calibration_intercept__correctly_specified', 'paired_cont_2k_S_calibration_intercept__correctly_specified', 'paired_cont_2k_S_calibration_slope__correctly_specified', 'paired_cont_2k_S_risk_difference__correctly_specified'] 5
+equal_cont_2k      fits    200 rows    600 | full span max estimate move 2.5e-13 SE, SE move 1.3e-03 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row [] 0
+power_cont_2k      fits    200 rows    200 | full span max estimate move 2.7e-13 SE, SE move 1.8e-03 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row [] 0
+single_crr_4k      fits    200 rows    600 | full span max estimate move 1.6e-09 SE, SE move 1.2e-03 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row [] 0
+paired_crr_4k      fits    200 rows   1400 | full span max estimate move 1.4e-09 SE, SE move 2.0e-03 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row ['paired_crr_4k_SB_risk_difference__correctly_specified'] 2
+paired_dr_4k       fits    200 rows   1200 | full span max estimate move 7.7e-15 SE, SE move 1.2e-02 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row ['paired_dr_4k_SB_risk_difference', 'paired_dr_4k_S_risk_difference', 'paired_dr_4k_paired'] 6
+paired_crr_dr_4k   fits    200 rows   1200 | full span max estimate move 3.9e-10 SE, SE move 2.9e-02 | dropped 12: max move 0.0057, out of span 1e-06..7e-05 | cells with a changed row ['paired_crr_dr_4k_SB_risk_difference', 'paired_crr_dr_4k_S_risk_difference', 'paired_crr_dr_4k_paired'] 6
+cells 49 verdict columns ['failed_replicates', 'bias_equivalent', 'bias_discriminated', 'passed', 'property_passed'] changed verdicts 0
+Empty DataFrame
+Columns: [failed_replicates, bias_equivalent, bias_discriminated, passed, property_passed]
+Index: []
+coverage largest change 0.000500000000000056
+se_ratio largest change 0.0015374844022661982
+standardized_bias largest change 2.2767253474720306e-06

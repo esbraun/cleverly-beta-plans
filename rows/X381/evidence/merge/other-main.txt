@@ -1,0 +1,98 @@
+main/src/cleverly/__init__.py
+difference 1 3fb460ea42cb6b5cc1912aeadec16a072a3fddbdc5e736dc3450ae1adb91fc03
+difference, linear 1 1ff9698541ede02f3d7a3151bdc273320ea4d291fd351a302c2f3490760bd784
+difference, folds 1 e727ff1cb3571264845dd9179623a09560deaad616f0c7b2c5b493b85d6ea0d0
+difference, strata 1 bf680507fd2603a4dbd8a5b2bfbd10a717c95162e66f25e0022e4734ed5bf480
+log ratio 1 cc162f521335ec9f1ba172e0c5cb17fb988682a0614bd06f08ffb42b1d2a1a5e
+working model 1 1fa0df726e8bcb9f1e5dcebd26c9cb7a553aa0197dae69655e8cd890999958c5
+working model, log link 1 104f91f05230946e213b4cfde4920311025d4ca4cc8707125a12be20ae78d82b
+arm means, weighted form 1 a946d7b2d389828e9b34f0b54e5fb240da11f1706643883d6a6f72a4a2de32e1
+working model, strata 1 2d794be4cbd326d96355d34bdfaebdbe2b3817e92813ca02d827e3d6fc339561
+cluster 0 4548ca40c7b3e8621a559483d229dabe8a54a5f8e87ce3baeaca9511899aca8d
+JK1 0 f0d6640d7d5f37aafd3220b30fdb777f8ef6352b40c12544f9da9a955fe27b27
+JKn 0 4b8f77b8a2ece6e12f2ffb4519da217dbbee353c3802b9c5fd973346f25802f5
+BRR 0 986095696ee0a4f3cd9cbd87711b66cdfdd008a5611b512cb080fb978f9f8c22
+mean 4 0a5bb6574185420f3d1cd4c702a683f4ac3933a2a1cc3f5e8240547b2f278da8
+mean, binary, logit 4 a134513f529c0b3fe6b72f4adfc8b897e8a0b053704c45de0d53ba40a4ee6445
+mean, log 4 f2e5f4016e7c6a869f6db826eefc0ee9046a879afb15b25228bef7584973497f
+mean, weights and projection weights 4 90eb6ba265b27366c728547fd73d6750df7e038222fb41cf18e49e400a798901
+mean, folds 4 0da18476b502282345c40b66121a49f47c5ee6b2ab4cf368961e62a566b9bbd6
+risk 4 f5335958cba905976ab2695269c7930f208b6e3c48390e418700f264c0372db7
+risk, two causes 8 4df5ef113e6af99dea07437bcea37f8b8f9644f42d2034dc04d2709551e11966
+sdr 4 2e603ccb52dabf12138a48ddd58a490b3b9622f34584c669da85a0d105691dfc
+sdr, folds 4 89f5ee44f5261d6f0979f9c7e2415003fa6a0dc3a6e1019f3e7afd5c398c4c1b
+hazard, one node 4 960ae56d17e9a86d8ae355e24f326a14f2da96b58522fad3285eec217decadb1
+hazard, one node, two causes 8 cbe92dbe46252cc178a433b6eb9ad680b133113a79049890b1a9b7e82242b00a
+hazard, one node, trimmed 0 66dbb4bcdd63c904eee5719b5a19b7ae72dfa902f02b451417de048b23cd77f6
+hazard, two nodes 4 d0c5acc9a77c519c0f87efbd62683d32f74baf0296af3b26181e619605f99945
+hazard, two nodes, two causes 8 62b75fca10db7551b1084c9cc567cc323caac66ab2978a41ab8cc5b917ce8ac7
+hazard, two nodes, trimmed 0 15bfbd46412ae386a75adc9435d41a66b72f7ce43bd4e6245fa5b76fcb91d8a8
+hazard, folds 4 b669602e9379398348ccb272d2d5034b3fcfa63fb376f69957a11411095ed3c5
+blip 9 354796607cf28a217c9a3bf267c6364fa0e76d2eed400f93929c83189036d779
+rank 0 770cf1bd81c70a15601772a089dc00cf8adf94abd6adee791c630d8a5fe0d960
+Traceback (most recent call last):
+  File "plans\rows\X381\evidence\merge\other.py", line 5, in <module>
+    exec(compile(s,str(file),'exec'),{'__file__':str(file)})
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "plans\rows\X381\evidence\build\bits.py", line 55, in <module>
+    for variance in ('jackknife','refit'): report(variance,r.spread(r.THIN,variance))
+                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "main\tests\unit\test_replicate_projection_fits.py", line 347, in spread
+    return point(
+        frame, None if variance == "jackknife" else rep, **(VARIANCES[variance] | settings)
+    )
+  File "main\tests\unit\test_replicate_projection_fits.py", line 119, in point
+    return quiet(lambda: estimator(**(options | settings)).fit(data).single())
+  File "main\tests\unit\test_replicate_projection_fits.py", line 86, in quiet
+    return call()
+  File "main\tests\unit\test_replicate_projection_fits.py", line 119, in <lambda>
+    return quiet(lambda: estimator(**(options | settings)).fit(data).single())
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "main\src\cleverly\learners\_settled.py", line 337, in wrapper
+    return method(own, *args, **kwargs)
+  File "main\src\cleverly\_warnings.py", line 424, in wrapper
+    result = func(*args, **kwargs)
+  File "main\src\cleverly\learners\_keeping.py", line 259, in fit
+    return method(self, *args, **kwargs)
+  File "main\src\cleverly\learners\_threads.py", line 469, in carried
+    return method(self, *args, **kwargs)
+  File "main\src\cleverly\_cost_check.py", line 441, in wrapper
+    return fit(self, *args, **kwargs)
+  File "main\src\cleverly\estimators\tmle.py", line 3241, in fit
+    return resolved._fit_prepared(prepared)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "main\src\cleverly\estimators\tmle.py", line 3275, in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+  File "main\src\cleverly\estimators\tmle.py", line 3282, in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "main\src\cleverly\estimators\tmle.py", line 5428, in _fit_single
+    scaler, draws, config = self._draw_preflight(
+                            ~~~~~~~~~~~~~~~~~~~~^
+        data, estimands, warn_unweighted=True, intermediate_value=intermediate_value
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "main\src\cleverly\estimators\tmle.py", line 6550, in _draw_preflight
+    draws = self._repeat_draws(
+        data,
+    ...<2 lines>...
+        levels=() if intermediate_value is None else (float(intermediate_value),),
+    )
+  File "main\src\cleverly\estimators\tmle.py", line 8849, in _repeat_draws
+    self._refuse_few_folds(data, folds)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "main\src\cleverly\estimators\tmle.py", line 8913, in _refuse_few_folds
+    refuse_few_folds(
+    ~~~~~~~~~~~~~~~~^
+        folds,
+        ^^^^^^
+        estimator=type(self).__name__,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        in_sample=_IN_SAMPLE_REMEDY if self.learned_rule is None else LEARNED_RULE_IN_SAMPLE,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "main\src\cleverly\learners\crossfit.py", line 1680, in refuse_few_folds
+    raise few_folds_error(splits[0].n_folds, estimator=estimator, in_sample=in_sample)
+cleverly.exceptions.MethodConfigurationError: TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Remark 3.1). In the library's study at n = 500, two-fold intervals covered less often than ten-fold ones, and five-fold intervals passed. The rows, the clusters and the rarer stratum cap the folds a request realizes. Pass n_folds >= 5 (the default is 10) with at least 5 clusters, or fit in sample with cross_fit=False on the engine (CrossFitting(enabled=False)).
