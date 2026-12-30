@@ -1,0 +1,15 @@
+(1) LTMLE msm folds=1 bit-identical 14 same status 14 of 14 max shift 0
+(1) LTMLE msm folds=5 bit-identical 14 same status 14 of 14 max shift 0
+(1) SDR msm folds=1 bit-identical 14 same status 14 of 14 max shift 0
+(1) SDR msm folds=5 bit-identical 14 same status 14 of 14 max shift 0
+(2) LTMLE one treatment | differs from deletion today 14 | agrees with the rule 14 of 14 | max point shift 3.2e-13 | (3) positive weights bit-identical 14
+(2) LTMLE two treatments | differs from deletion today 7 | agrees with the rule 7 of 7 | max point shift 3.1e-13 | (3) positive weights bit-identical 7
+(2) SDR one treatment | differs from deletion today 14 | agrees with the rule 14 of 14 | max point shift 0.0e+00 | (3) positive weights bit-identical 14
+(2) SDR two treatments | differs from deletion today 7 | agrees with the rule 7 of 7 | max point shift 0.0e+00 | (3) positive weights bit-identical 7
+(2) IPW Hajek one treatment | differs from deletion today 14 | agrees with the rule 14 of 14 | max point shift 0.0e+00 | (3) positive weights bit-identical 14
+(2) IPW Hajek two treatments | differs from deletion today 7 | agrees with the rule 7 of 7 | max point shift 0.0e+00 | (3) positive weights bit-identical 7
+(2) IPW HT one treatment | differs from deletion today 14 | agrees with the rule 14 of 14 | max point shift 0.0e+00 | (3) positive weights bit-identical 14
+(2) IPW HT two treatments | differs from deletion today 7 | agrees with the rule 7 of 7 | max point shift 0.0e+00 | (3) positive weights bit-identical 7
+(2) G-comp one treatment | differs from deletion today 14 | agrees with the rule 14 of 14 | max point shift 0.0e+00 | (3) positive weights bit-identical 14
+(2) G-comp two treatments | differs from deletion today 7 | agrees with the rule 7 of 7 | max point shift 0.0e+00 | (3) positive weights bit-identical 7
+(2) IPSI two treatments | differs from deletion today 7 | agrees with the rule 7 of 7 | max point shift 0.0e+00 | (3) positive weights bit-identical 7
