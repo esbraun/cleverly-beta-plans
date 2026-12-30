@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
-status: waiting for independent review (plan rev 4 @ `c7daeb495`)
+status: plan rev 5, waiting for the comparison of its amendments with the independent review
 owner: thread "Rank and plan unconverged DR-TMLE intervals"
-next: the independent repeat, which reads only what rev 4 changed, before any code
-hold: no code until the independent repeat of plan rev 4 is checked
+next: compare rev 5 with independent-plan-review-repeat.md line by line, then the build
+hold: no code until rev 5 is compared with independent-plan-review-repeat.md
 ---
 
 ## Log
@@ -20,3 +20,4 @@ hold: no code until the independent repeat of plan rev 4 is checked
 - 2026-12-30: check of the challenge: every finding holds at least in part, none is a blocker, 8 majors, all found by the challenge: a term extrapolated to a site without an arm (1), a spline reduction that reads `supported` (6), a reference that a right build fails (9), learner refusals and paths left out of the code plan (11, 12), a control that can pass on a plain TMLE (13), the size (14), a few-cluster rerun that is not due (15).
 - 2026-12-30: plan rev 4: with declared probabilities the fit is the ordinary TMLE minus one term of known mean zero, with its regression read only at indices where it was fitted. No second fluctuation.
 - 2026-12-30: review of rev 4: no blocker, 1 major (clipping the index still extrapolates inside its range; now the nearest training index), 8 minors. All fixed in rev 4, with every number of 2a run again.
+- 2026-12-30: second and last round of the independent review: no blocker. Its check confirmed 2 majors, both found by the review: the few-cluster probe never read the study's bias gate, and the joint solve left the third arm's scores unsolved. Both fixed in rev 5, with 7 minors and a nit. The estimator did not change.
