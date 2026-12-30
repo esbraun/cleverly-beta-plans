@@ -1,0 +1,3 @@
+300 () fits 300 interval shown [0. 0.] cover [0.93  0.937] spread/tmle [1. 1.]
+300 Q fits 300 interval shown [0. 0.] cover [0.937 0.937] spread/tmle [1.001 1.009]
+300 Q,g fits 300 interval shown [0. 0.] cover [0.937 0.933] spread/tmle [1.013 0.997]

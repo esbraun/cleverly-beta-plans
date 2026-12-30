@@ -4,6 +4,7 @@ Prints the bias, spread and root mean square error of the point, and its move in
 python est.py draws first_seed law outcome learners size [glm|wrong]"""
 import sys;import fixed as F,measure as M,numpy as np,warnings
 from multiprocessing import Pool
+import os;XC=os.environ.get("XCLAMP","0")=="1"   # read Q_r at the index clamped to its range in arm a
 from scipy.special import expit,logit
 from sklearn.base import BaseEstimator,ClassifierMixin
 from sklearn.linear_model import LinearRegression,LogisticRegression
@@ -20,7 +21,7 @@ def span_fit(y,off,H,Hs,cut=1e-9):
 def one(A,y,span,phi,q,g,T,k,se=False,g_lo=None):
     n=len(A);I=[1-A,A];lo=g_lo or 5/(np.sqrt(n)*np.log(n));g=np.clip(g,lo,1-lo);G=[1-g,g];obs=lambda h:np.where((A==1)[:,None],h[1],h[0]);oq=lambda q:np.where(A==1,q[1],q[0])
     h8=lambda G:[-phi/G[0][:,None],phi/G[1][:,None]];h=h8(G);mv=span_fit(y,oq(q),obs(h),h);qs=[q[a]+mv[a] for a in(0,1)]
-    Qr=[np.column_stack([M.reduced(k)["reduced_outcome_learner"].fit(G[a][I[a]==1,None],(phi[:,j]*(y-expit(qs[a])))[I[a]==1]).predict(G[a][:,None]) for j in range(phi.shape[1])]) for a in(0,1)]
+    Qr=[np.column_stack([M.reduced(k)["reduced_outcome_learner"].fit(G[a][I[a]==1,None],(phi[:,j]*(y-expit(qs[a])))[I[a]==1]).predict((G[a].clip(G[a][I[a]==1].min(),G[a][I[a]==1].max()) if XC else G[a])[:,None]) for j in range(phi.shape[1])]) for a in(0,1)]
     gs=np.clip(expit(F.tilt(A,logit(g),np.column_stack([-Qr[0]/G[0][:,None],Qr[1]/G[1][:,None]]))[0]),lo,1-lo);Gs=[1-gs,gs];h=h8(Gs);h10=[]
     for a in(0,1):
         x=expit(qs[a])[:,None];L=M.reduced(k);g1=np.clip(L["reduced_treatment_learner"].fit(x,I[a]).predict_proba(x)[:,1],lo,1-lo)

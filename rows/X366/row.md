@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [A validation fold of weight 0 breaks the fold report of an ordinary fit](scope.md)
-status: [plan](plan.md) rev 1 waiting for independent review; statistical
-owner: X366 plan thread
-next: independent challenge of the plan, then its check
+status: claimed for the build from [plan](plan.md) rev 3 (`9d4a1742`); statistical
+owner: local builds
+next: the build from plan rev 3, then the independent review of the finished change
 ---
 
 ## Log
@@ -13,3 +13,8 @@ next: independent challenge of the plan, then its check
 - 2026-12-29: ranked S2 and taken out of batch N. With `cv_evaluation=True` the reported ATE, its standard error and its interval are NaN under the status `influence_curve`, and ATT and ATC stop with `ZeroDivisionError` in both modes ([the plan of batch N](https://github.com/esbraun/cleverly-beta-plans/blob/63bd14e092a4d46af44beb8e0366fd2ab3738ef6/rows/X363/batch-n-plan.md), [probe](probes/n366.py)).
 - 2026-12-30: claimed for the plan phase.
 - 2026-12-30: plan rev 1. A fit whose estimate is a fold average is refused before any learner when a fold has no weight; a fold report beside a pooled estimate is omitted with a warning. The probes found the same `nan` for the natural-course mean alone and in uncounted bootstrap replicates, and crashes in learned rules, ATT and C-TMLE selection; the plan covers them all. No study.
+- 2026-12-30: [independent review](independent-plan-review.md) of rev 1: amend, 2 blockers, 5 majors, 3 minors. The [check](independent-plan-review-check.md) confirmed all of them. Hold set. Confirmed majors: C-TMLE checks a later repeat too late; `retarget` does not check the realized folds again; a finite ATT bootstrap interval moves; dropping the rows of weight 0 is not lossless; the advice can lead to an interval of width 0.
+- 2026-12-30: plan rev 2 answers all findings. New: a bootstrap that loses every replicate this way keeps its fit, `retarget` checks the folds again, C-TMLE checks every repeat first, and a working model keeps its interval when a fold has no weight. The width-0 interval of singleton folds went to [X391](../X391/scope.md).
+- 2026-12-30: [second review](independent-plan-review-repeat.md): both first blockers closed; 1 new blocker, 2 majors, 2 minors, all [confirmed](independent-plan-review-repeat-check.md). Confirmed majors: R6 refuses more finite `retarget` results than the plan said; a bootstrap that fails for mixed reasons names only one. Plan rev 3 removes the blocker's piece (the interval of a working model with a weightless fold stays withheld, now [X397](../X397/scope.md)) and corrects the rest.
+- 2026-12-30: Hold cleared by a session that did not write the plan. The diff from rev 2 to rev 3 and the trial patch were read: R7 is gone from sections 1 to 9 and from the patch, which no longer touches the leverage correction, so such a working model stays without an interval, as on main. The two majors and two minors have their answers in the text and in T2 and T3.
+- 2026-12-30: claimed for the build, on cleverly-tmle branch `codex/x366`. It starts when the reviews that wait have a place.

@@ -2,12 +2,26 @@
 
 ## Current state
 
-- State: building from plan rev 7. No hold.
-- Branches: cleverly-tmle `claude/project-thread-qe7h19`, from main `3e2fe8ff`.
+- State: building from plan rev 10. No hold.
+- Branches: cleverly-tmle `claude/project-thread-qe7h19`, with main `fcae02df` merged (`a5c7146d`).
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the count of flagged fits in the studies not yet replayed (plan, section 8).
+- Next step: the 200 curve entries of section 5a in the code; second review of section 5a; then the independent review of the change with the study design.
+
+## What the build found
+
+- **Count of flagged fits (plan, section 8, step 1).** No flagged fit in `option-stopping-ltmle`, `replicate-weight-ltmle`, `longitudinal-calibration`, `long-horizon-ltmle`, `long-horizon-categorical-ltmle` and the two thin-projection studies. They are unaffected. The parity runs of the long-horizon studies were not replayed: they use the same laws.
+- **Clustered end-of-study studies.** 40 draws of each cell with 4 to 8 clusters: 2 of 400 fits of `few-cluster-arm-means-cross-fitted-ltmle` and 3 of 400 of `few-cluster-floor-cross-fitted-ltmle` are flagged, all with 4 or 5 clusters. Both get a row in `recorded-before.md`. `cluster-mass-concentration`: none in 90 fits. `few-cluster-cross-fitted-ltmle` and `clustered-crossfit-ltmle` have at least 20 clusters and get no row.
+- **`boundary-node-ltmle`.** All 1,000 primary draws at both versions. Coverage .926, .941, .946 becomes .926, .941, .948 (always, never, contrast). SE ratio 1.26, .95, 1.17 becomes 1.66, .98, 1.47. The study stands.
+- **Shipped code against the prototype.** 1,542 estimates of 22 families agree. The prototype had one fault: at an earlier horizon it read the mass from the last horizon's state. The code reads each horizon's own state, so the pilots run again.
+
+## Where the build departs from the letter of the plan
+
+1. At an iterated-mean node that does not draw, the weight at the plan takes the cumulative numerator through the node before it. A mutation test covers it.
+2. A hazard cell at a follower limit that `_limit_cells` keeps from the shipped list gets no order and no mass either.
+3. The mass reads each horizon's own reported state.
+4. The study: `primary` also runs as a reported property cell with 1,000 fits, so that all its horizons are published (28,600 fits in all). The driver judges the unseen-history rule again on every draw, not on the first 200. The controls are named `binomial`, `one_cut` and `share_cuts`.
 
 ## Log
 
@@ -23,3 +37,10 @@ One dated entry per step, newest last.
 - 2026-12-28: plan rev 6. Static cell piloted (1,000 fits), eight pilots run again, pass probability .94.
 - 2026-12-30: second round of the challenge: 1 blocker, 3 majors, all confirmed. Rev 7 with all pilots run again on cleverly-tmle `3447345d`; a fresh check closes the blocker and the majors.
 - 2026-12-30: claimed for the build.
+- 2026-12-30: count of flagged fits done, none found. Library change `f0ef35a8` and its tests `af7ba8c3` pushed.
+- 2026-12-30: `boundary-node-ltmle` refitted at both versions: it stands. Study modules written; the pilot runs.
+- 2026-12-30: pilot of the study with the shipped code done: every gate passes, joint chance .92. `rare_mid` gets 4,000 fits instead of 2,400, because it alone is below .98. Implementation review in; plan rev 8 adds section 5a.
+- 2026-12-30: section 5a changed before any replay: step B reads the static entries only; a shared entry of X385 rises where the screen leaves it at risk. The screen script (`probes/floors/screen.py`) reproduces the committed standard errors on 9 configurations tried for timing.
+- 2026-12-30: findings of the implementation review fixed (`1cc8ce36`), 1,367 targeted tests pass. With 4,000 fits for `rare_mid` the pilot gives the study a joint chance of .96. A raise in `ENTRY_RAISES` now also lifts the identity working-model entry (`06f4f26a`), as the review of X385 asked; section 5a gets that sentence together with the findings of its own review. The smoke of the study (two shards of 40 draws and their merge, 520 fits, 0.39 CPU-seconds a fit) found one defect, a sample size named twice, fixed after it. The brief of the run is [study-brief.md](study-brief.md).
+- 2026-12-30: [independent review](independent-review-5a.md) of section 5a: 2 blockers, all 9 findings confirmed ([check](independent-review-5a-check.md)). Rev 9 measures on the shipped library.
+- 2026-12-30: rev 10. The change cannot move an end-of-study interval, and only those read `supported` below 40 clusters. The 200 curve entries read 40, not measured, and nothing is measured before the merge. Main `fcae02df` merged, 624 targeted tests pass.

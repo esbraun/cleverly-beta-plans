@@ -1,6 +1,6 @@
 # X353 plan: bound the hidden error of a node with few followers and no event
 
-Rev 7, 2026-12-30. Four plan reviews ([first](plan-review.md), [second](plan-review-2.md), [third](plan-review-3.md), [fourth](plan-review-4.md)) and the [independent challenge](independent-plan-review.md) with its [second round](independent-plan-review-repeat.md) are answered. The last section of each review, and of the checks ([first](independent-plan-review-check.md), [second](independent-plan-review-repeat-check.md)), says how.
+Rev 10, 2026-12-30. Rev 7 with section 5a added during the build: the few-cluster floors. Rev 9 answered the [independent review](independent-review-5a.md) of that section ([check](independent-review-5a-check.md)); rev 10 narrows it to the entries that the change can reach. Four plan reviews ([first](plan-review.md), [second](plan-review-2.md), [third](plan-review-3.md), [fourth](plan-review-4.md)) and the [independent challenge](independent-plan-review.md) with its [second round](independent-plan-review-repeat.md) are answered. The last section of each review, and of the checks ([first](independent-plan-review-check.md), [second](independent-plan-review-repeat-check.md)), says how.
 
 Code is cited at cleverly-tmle `3447345d` (main). `hazard`, `sequential` and `estimator` are the modules of `src/cleverly/longitudinal/`, and `node_variance` is `src/cleverly/inference/node_variance.py`. Numbers are in [probes/results.md](probes/results.md).
 
@@ -13,7 +13,7 @@ Code is cited at cleverly-tmle `3447345d` (main). `hazard`, `sequential` and `es
 | `node_variance`, module text; `longitudinal-tmle.md:1306-1381`, "A node with no event" | the shipped bound, its derivation and what it claims |
 | `docs/technical-reference/method-evidence/boundary-node-ltmle.md` | the registered study of the bound: hazards near .08, static plans |
 | [X334's plan](../X334/plan.md) rev 5, section 2, "the reach" | the same idea for a contrast of two policies: bound the hidden error, not the hidden variance |
-| [X345's plan](../X345/plan.md) section 2.2a; [X347's plan](../../archive/closed/2026-12-29-X347.md) sections 2.2 and 3; [X343's plan](../../archive/closed/2026-12-29-X343.md) section 1 | the neighbours (section 8) |
+| [X345's plan](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/plan.md) section 2.2a; [X347's plan](../../archive/closed/2026-12-29-X347.md) sections 2.2 and 3; [X343's plan](../../archive/closed/2026-12-29-X343.md) section 1 | the neighbours (section 8) |
 
 No paper was read. The bound is the exact binomial limit for zero events, and the rest is arithmetic on it. The plan claims no limit theorem beyond the shipped one.
 
@@ -171,7 +171,7 @@ Coverage of one, two and three units, and of all estimates, on the law of the fi
    - Very small cells in which the units left at a late node depend on earlier events. With one unit coverage stays at .80 on the law with a policy share of .05, where the error of the earlier nodes dominates.
    - Three rows and hazards of .5 and .3: .891 in the emulator, from few events.
    - A mean above 1/2 on the logit scale, where the upper side is shorter: at a rest of .8 the lowest coverage is .894, the same as on the plain scale.
-4. **What ends the row?** The study's gate on flagged draws fails on a law of section 5 although the implementation is right. Then a new plan decides whether to withhold the intervals of such cells. The row also stops if a registered study's gated verdict would turn (section 5).
+4. **What ends the row?** The study's gate on flagged draws fails on a law of section 5 although the implementation is right. Then a new plan decides whether to withhold the intervals of such cells. The row also stops if a registered study's gated verdict would turn (section 5). This rule was met during the build: section 5a.
 
 ## 3. Code
 
@@ -234,12 +234,12 @@ The existing tests that rebuild the shipped formula (`_loading` and its callers,
 - **The gain.** For `rare`, `rare_mid`, `rare_high`, `unequal`, `swapped` and `static_late` the exact 99% McNemar lower end of the paired gain over today's form is above 0. In the pilot every discordant sample is covered by the new form alone (72 to 219 of 1,000 samples).
 - **Negative controls**, each with its coverage's exact 99% upper end under .90 on flagged samples: today's form in `rare`, `rare_mid`, `unequal`, `swapped` and `static_late`; one cut (rev 1) in `unequal`, where it covers .667 (147 flagged samples); and cuts by share (rev 2) in `swapped`, where it covers .000 (56 flagged samples). `rare_high` has no control.
 - **Lost and withheld.** At a treated share of .003 nobody is treated in about .25% of samples, and the fit is refused. The pilot lost 0 to 6 of 1,000. The harness's bound of .01 stands. A withheld estimate is an outcome and no lost fit in the nine gated cells: it is in no leg, and its share is published. In the pilots it is 1.3% to 8.4% at horizon 3 in the cells with a rare level, for unseen histories (X355) or truncated weights, 0 in `unequal` and `swapped` and 2.1% in `static_late`. The page gives the share by status. The share and the count of flagged intervals are the same for today's form and the new one, because no status moves. Both are read off one fit, so the study cannot show that by itself: on the first 200 draws of each cell the driver judges the unseen-history rule again from the shipped loadings, computed by the test helper, and must get the same status. In the primary a withheld estimate counts as lost.
-- **Size.** 2,400 fits a cell. [joint7.py](probes/joint7.py) resamples the pilots of all ten cells with every leg, and carries the pilot's own error: the whole study passes with probability .98. The weakest cell is `rare_mid` (floor .994, control .987). The others pass in every resample.
+- **Size.** 2,400 fits a cell, and 4,000 in `rare_mid` after the implementation review. [joint7.py](probes/joint7.py) resamples the pilots of all ten cells with every leg, and carries the pilot's own error: the whole study passes with probability .98. The weakest cell is `rare_mid` (floor .994, control .987). The others pass in every resample.
 - **Two cells are published and not gated**, 1,000 fits each. `static`: always treated, 30% and .4% treated by W, hazards 0 and .4, horizons 2 and 3. In a pilot of 500 fits (seed 83), over all reported estimates, flagged samples cover .72 and .58 today and .81 and .71 with the rule, and samples without a flagged cell .66 and .44. (For `supported` estimates only: .46 and .39, .47 and .49, .81 and .49.) An estimate that the package withholds counts as neither, and its share is published. The samples without a flagged cell cover too little, so a gate would read X357's subject. For static plans the evidence is `static_late` and the table of 2.2 with known chances. `wrong_treatment_model`: the law of `swapped` with a treatment model without W, to show limit (a).
 - **Published, not gated.** Coverage over all samples of the gated cells, by units in the smallest cell, and the length over the interval with the true hazards. X357 owns samples without a flagged cell.
 - **Red reading.** A failed coverage gate stops the row (2a.4). A failed control or gain means the law no longer shows the defect, and the row stops for a new design.
 - **Comparator.** None: no package has such a supplement.
-- **Cost.** 26,000 fits at about .6 CPU-seconds: about 4 CPU-hours. It runs in the cloud.
+- **Cost.** 28,600 fits (4,000 in `rare_mid`) at .39 CPU-seconds: about 3 CPU-hours. It runs in the cloud.
 
 **Registered studies on the changed path.** Replaying the committed seeds (results, section 8) found flagged cells in `boundary-node-ltmle` and `few-cluster-longitudinal-designs` only.
 
@@ -251,13 +251,53 @@ The existing tests that rebuild the shipped formula (`_loading` and its callers,
 | `hazard-msm`, `separable-effects`, the subject arm of `survival-dr-tmle` | unaffected | they never ask for a supplement |
 | `hazard-time-varying` and its multinode form | unaffected | later covariates are outside the reach |
 | `survival-node-bounds`, `option-ratio-trim-hazard` | unaffected | a constant node is a lost replicate, or only the point estimate is read |
-| `few-cluster-longitudinal-designs` | stands | 16 of its 30 designs are survival or competing-risk curves on the iterated path, and cells with one to six clusters occur. In 40 replayed samples of each of six designs with 7 to 40 clusters, 2% to 14% of the estimates are flagged. With the cluster cuts their standard error grows by 1.1 to 1.4 times in the median and up to 3.8. The positive cells gate a lower end of coverage and bias. Coverage can only rise. The control reads the row-wise standard error over the clustered one of the same fit, which can only fall. So no passing cell turns, and no shipped floor rises. A floor could be lower with the new rule; that is not claimed without a new run. A row in `recorded-before.md` says so |
+| `few-cluster-longitudinal-designs` | the 200 curve entries read 40, not measured | rev 7 said that it stands because its gates read lower ends only. That was wrong: section 5a |
 | `point-survival`, its policies and cross-fitted forms, `ltmle-survival` and `ltmle-competing` cross-fitted | unaffected | 6 to 8 replayed samples of each scenario: no flagged cell |
-| `few-cluster-floor-cross-fitted-ltmle`, `few-cluster-arm-means-cross-fitted-ltmle`, `few-cluster-cross-fitted-longitudinal-tmle`, `clustered-crossfit-ltmle`, `cluster-mass-concentration` | stands | they read a yes/no outcome at the end of two nodes with 40 rows a cluster. A cell exists only when all followers have one value. Their positive cells gate the lower end of coverage and bias, as in the study above |
+| `few-cluster-floor-cross-fitted-ltmle`, `few-cluster-arm-means-cross-fitted-ltmle`, `few-cluster-cross-fitted-longitudinal-tmle`, `clustered-crossfit-ltmle`, `cluster-mass-concentration` | unaffected | they read a yes/no outcome at the end. A cell exists only when all followers have one value, and then the interval is withheld before and after (section 5a, fact 1) |
 | working models (`few-cluster-longitudinal-msm`, `ltmle-msm` and others) | unaffected | outside the reach of the supplement |
-| `option-stopping-ltmle`, the long-horizon studies, `replicate-weight-ltmle`, the thin-projection studies, `longitudinal-calibration` | not replayed | step 1 of the implementation counts their flagged fits, before any other code. A lower leg can only rise. A flagged row with an upper leg, or a flagged sample that the study counts as lost, comes back to this plan |
+| `option-stopping-ltmle`, the long-horizon studies, `replicate-weight-ltmle`, the thin-projection studies, `longitudinal-calibration` | unaffected | no flagged fit in their first draws ([counts](independent-review-5a-check.md)) |
 
 `boundary-node-ltmle` gets a **Recorded before** note with the numbers above.
+
+## 5a. The few-cluster floors (rev 10)
+
+**The question.** `few-cluster-longitudinal-designs` measured from how many clusters a mean or a contrast of `LTMLE` earns its label. Its second control clause reads the upper bound of the shipped interval's SE ratio against 1.20, and this row makes some of those intervals wider. [Finding 1](implementation-review.md) of the implementation review shows that a floor can rise. The estimates do not move, the gate of 1.20 stays as registered, and no threshold, seed, look or law changes.
+
+**What rev 9 had wrong.** It took all 364 entries below 40 as open and wanted 840 CPU-hours before the merge. Two facts make that unnecessary.
+
+1. **An outcome read once at the end is out of reach.** There, a node is flagged only when every follower of the last node holds one value. Each earlier node then regresses that same value, so the estimate is 0 or 1 and its interval is withheld. No code path gives such a cell the new bound (`boundary_cells` in `sequential`). [`endpoint.py`](probes/floors/endpoint.py) reads 48,492 estimates of all end-of-study designs with all their plans, at 6 to 20 clusters: 504 have a flagged node, and the added variance of none differs from the shipped one. On survival and competing-risk curves it differs for most flagged estimates (277 of 279 and 1,019 of 1,027).
+2. **No curve estimate reads `supported` below 40 clusters.** A label there needs a registered row with fewer than 40 clusters. For these panels that is `G06` (one visit, in-sample) and `G07` (two visits with dropout, cross-fitted), both on an outcome at the end. [`supported.py`](probes/floors/supported.py) fits the study's designs at 20 and 39 clusters. Six of the 364 entries carry a supported label: the always and never means and contrast of `G06` and `G07`, and the rule's mean and contrast of `G07`. No working-model coefficient does (4,224 read).
+
+| entries below 40 | end of study | curves |
+| --- | --- | --- |
+| static plans and policies | 81: stay | 96: read 40, not measured |
+| rules and plans that draw, shared with [X385](../X385/scope.md) | 83: stay in this row | 104: read 40, not measured |
+
+**The rule.** The 200 curve entries read 40 clusters from this row on, marked as not measured on the shipped code. Below 40 their estimates take the status that the package already has for an estimate without a floor study, `unmeasured_estimand_plugin`, with a reason of its own. The interval stays, and it was experimental before. **No supported label moves, so nothing has to be measured before the merge.**
+
+**What inherits.** An unmeasured 40 counts in a maximum like any other value: `_model_floor` takes its maximum over the final entries, and an identity coefficient on a curve reads the same status. The end-of-study coefficients inherit nothing new. The special in-sample design of `G06` keeps its value on all three links.
+
+**X337 is a second question, and not this row's.** The committed run is from before X337 (merge `15be3f69`), which changed the outcome limit of targeting. A floor has to hold for the library that ships. This row does not show that for the 164 end-of-study entries, and the page says so. What is known is [X398](../X398/scope.md)'s reading of ten paired draws a cell: at or above the shipped floors 17 of 180,528 intervals change whether they cover, and each entry's mean standard error stays within .15%. The six entries with a supported label come first in the queue below. They do not wait for this row, because it does not reach them.
+
+**The measurement, after the merge.** [`measure.py`](probes/floors/measure.py) runs the study's own driver on the merged main, on the run's streams from draw 0, with its five looks, its gates and its `decide`, and with no old sum in a verdict.
+
+| order | entries | keys | CPU-hours |
+| ---: | --- | ---: | ---: |
+| 1 | the six with a supported label (`--supported`) | 106 | about 30 |
+| 2 | the static entries of X385's 14 frozen combinations, because its coefficients take their maximum over them | with X385 | with X385 |
+| 3 | the other static entries: 96 on curves, the rest at the end | up to 1,001 | 740 on curves, 920 for all |
+
+The shared 187 are X385's to measure, with both changes in. The floors are rebuilt once, after the runs of both rows. A reading may replace an unmeasured 40 by a lower number. The time is that of the committed run times .54, the measured share without the dynamic plans.
+
+*How a floor is read.* The entry becomes the first ladder count above the highest count with a failed cell, and 40 when that count is the last. A measured end-of-study entry never falls below today's. The run's pilot licences stay. Each estimate that a new pilot could license is read a second time with the first control clause, and the higher floor ships. Equal contrasts of a rule and a static plan keep their two labels, and the page says so. If a cell that passed in the run fails a lower-end clause (coverage, bias, the ratio of the row-level SE, or lost fits), the reader stops and reports. A measured floor that takes a supported label away goes to the owner of the project first.
+
+*Check of the tool.* On `k2_l2_censored_end` at 30 clusters its first 100 draws give the committed sums, with a difference of 0. The complete key at 39 clusters passes in all 18 cells of the supported entries.
+
+**The other way, ready if wanted.** Measure all 177 static entries first and ship the numbers: 920 CPU-hours, two days on the machines at hand, with this row and X385's build waiting. It is not chosen, because it buys no user a supported label.
+
+**The committed study.** Its artifacts stay. `recorded-before.md` names X337 beside X340, X355 and this row. The sentence that no passing cell can fail, there and on the study's page, was wrong and goes.
+
+**Other registered studies.** All 162 were run on their own first draws ([table](independent-review-5a-check.md)). Flagged fits with a shown interval occur in `boundary-node-ltmle` and in this study only. In the few-cluster studies of end-of-study means a rare fit is flagged, and by fact 1 its interval is withheld before and after.
 
 ## 6. Plots and assessment
 
@@ -279,7 +319,7 @@ No new estimator, engine, target, option, status or support key. `KINDS` and the
 | row | where it meets X353 | order |
 | --- | --- | --- |
 | X337, X343, X347, X355 | merged. X347 builds its own cells at a follower limit and X355 withholds intervals for unseen histories: sections 1 and 2.2 | none |
-| [X345](../X345/plan.md) | is being built. It splits the last node of a mixed regimen on the iterated path into a cell per level, and withholds a level with five units or fewer because the shipped term fails there (29 of 114) | either order. The second to land gives the cells per level the weight and the mass at the level. X345's reason for the floor is then open and can be probed again; nothing in this row lifts it |
+| [X345](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/plan.md) | is being built. It splits the last node of a mixed regimen on the iterated path into a cell per level, and withholds a level with five units or fewer because the shipped term fails there (29 of 114) | either order. The second to land gives the cells per level the weight and the mass at the level. X345's reason for the floor is then open and can be probed again; nothing in this row lifts it |
 | [X334](../X334/plan.md) | reuses `hazard_bound` and the record `NodeVariance`, and takes the larger of its part and this one. It bounds the hidden error with cuts by the weight, formed with the bounded chance and with the chance before the bound, because one event among a few rows in front can hide a part. An event-free cell shows no event, so that cannot happen here. X334 is on hold | either order. The second to land reuses the first one's cuts and passes its own order. `hazard_bound` keeps its meaning. If X334 adds a variance of its own, `decision_variance` leaves it out as well |
 
 Steps: first the count of flagged fits in the studies not yet replayed (section 5), with the prototype; then tests T1 and T2 with the code, then T3 to T9; the paired check of `boundary-node-ltmle`; the implementation review and the independent review; the study; the docs review; the merge. X353 waits for no other row.

@@ -1,0 +1,16 @@
+['estimate_cell', 'family', 'fit', 'design', 'sizes', 'clusters', 'estimand', 'kind', 'regimen', 'hits', 'lost', 'withheld', 'standardized_bias', 'se_ratio', 'paired_ratio', 'se_kurtosis', 'se_spread', 'draws']
+k3_l2_censored_survival 6192
+step pairs [] []
+changed {'design': 0, 'gated': 0, 'heavy': 0, 'deferred': 0, 'licensed': 72}
+newly licensed above floor 24 {'contrast_always_never': 20, 'arm_mean_static': 4}
+('ltmle_in_sample_known', 'equal40', np.int64(30), 'risk_regimen[first @ t=3]')
+k2_l2_censored_end 4320
+step pairs [('k2_l2_censored_end', 'equal40'), ('k2_l2_censored_end', 'unequal40')] [('k2_l2_censored_end', 'equal40'), ('k2_l2_censored_end', 'unequal40')]
+changed {'design': 0, 'gated': 76, 'heavy': 0, 'deferred': 4, 'licensed': 186}
+newly licensed above floor 106 {'contrast_static': 36, 'rule_contrast': 36, 'stochastic_contrast': 34}
+('ltmle_cross_fitted_known', 'equal40', np.int64(5), 'ate_regimen[first vs never]')
+k3_l2_censored_competing 12384
+step pairs [] []
+changed {'design': 0, 'gated': 0, 'heavy': 0, 'deferred': 0, 'licensed': 106}
+newly licensed above floor 48 {'rule_contrast': 36, 'rule_mean': 12}
+('ltmle_cross_fitted_known', 'equal40', np.int64(17), 'cif_regimen[adverse, relapse @ t=2]')
