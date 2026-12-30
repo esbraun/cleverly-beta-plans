@@ -76,7 +76,7 @@ below .92. The study's runner raises on a withheld interval, so a rerun would st
 
 **A defect of X341, not of X337.** `RefutationResult.configuration` now holds `uncounted_models`, a `frozenset`, and the property runners of `refuter-calibration-longitudinal`,
 `refuter-calibration-band` and `refuter-sampled` call `json.dumps` on it. They stop with a `TypeError` at both versions, so none of the three can rerun. They were read here with a
-JSON encoder that sorts a set. This needs its own row.
+JSON encoder that sorts a set. [X405](../X405/scope.md) owns it, and the runners of the two learned-rule studies above.
 
 **Not settled.** `long-horizon-ltmle-parity` and `long-horizon-lmtp-parity` are not registered and were not read. `hte3_ep`, an R comparison, was not read. The slowest studies (`ep-crr`,
 `ep-outcome-types`, `learned-rule-ep`, `learned-rule-ep-declared`) have at most 25 ordinary draws a cell, some three, so a change that touches a few percent of their draws could be missed. In every
