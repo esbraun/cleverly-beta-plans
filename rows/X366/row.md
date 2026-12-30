@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [A validation fold of weight 0 breaks the fold report of an ordinary fit](scope.md)
-status: [plan](plan.md) rev 1 has its first independent review; rev 2 is being written; statistical
+status: [plan](plan.md) rev 2 waiting for independent review, the second and last round; statistical
 hold: no build until both blockers of [independent-plan-review.md](independent-plan-review.md) are found closed by a session that did not write the plan
 owner: X366 plan thread
-next: plan rev 2, then the second and last review round
+next: the second review round of the plan, then its check
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: plan rev 2, then the second and last review round
 - 2026-12-30: claimed for the plan phase.
 - 2026-12-30: plan rev 1. A fit whose estimate is a fold average is refused before any learner when a fold has no weight; a fold report beside a pooled estimate is omitted with a warning. The probes found the same `nan` for the natural-course mean alone and in uncounted bootstrap replicates, and crashes in learned rules, ATT and C-TMLE selection; the plan covers them all. No study.
 - 2026-12-30: [independent review](independent-plan-review.md) of rev 1: amend, 2 blockers, 5 majors, 3 minors. The [check](independent-plan-review-check.md) confirmed all of them. Hold set. Confirmed majors: C-TMLE checks a later repeat too late; `retarget` does not check the realized folds again; a finite ATT bootstrap interval moves; dropping the rows of weight 0 is not lossless; the advice can lead to an interval of width 0.
+- 2026-12-30: plan rev 2 answers all findings. New: a bootstrap that loses every replicate this way keeps its fit, `retarget` checks the folds again, C-TMLE checks every repeat first, and a working model keeps its interval when a fold has no weight. The width-0 interval of singleton folds went to [X391](../X391/scope.md).
