@@ -1,0 +1,6 @@
+difference 1.0 8.6e-16 8.6e-16
+difference 1e-10 3.81e-06 9.44e-16
+difference 10000000000.0 8.19e+03 2e-15
+log_ratio 1.0 2.73e-14 2.73e-14
+log_ratio 1e-10 0.00213 2.13e-13
+log_ratio 10000000000.0 7.15e-07 3.6e-13

@@ -1,5 +1,5 @@
 diff --git a/src/cleverly/effect_curves.py b/src/cleverly/effect_curves.py
-index 0bc25906..51a60388 100644
+index 0bc25906..b16d340f 100644
 --- a/src/cleverly/effect_curves.py
 +++ b/src/cleverly/effect_curves.py
 @@ -2048,13 +2048,72 @@ def _pseudo_outcomes(
@@ -194,10 +194,14 @@ index 0bc25906..51a60388 100644
      # Each score has one risk pair, so at most one thin direction each.
      for dropped in range(1, len(scores) + 1):
          if shift <= _UNSOLVED or full - dropped < 1:
-@@ -2272,6 +2351,14 @@ def _alternate_log_ratio(
+@@ -2272,6 +2351,18 @@ def _alternate_log_ratio(
      return _TargetedScores(pooled, betas, span)
  
  
++#: The largest part of the paired row's clever covariate that a fit may leave out.
++_PAIR_OUTSIDE_BOUND: Final = 1e-2
++
++
 +class _PairLoading(NamedTuple):
 +    """What the difference of two scores' risks reads, by row, and the size its column is solved at."""
 +
@@ -209,7 +213,7 @@ index 0bc25906..51a60388 100644
  class _ScoreLoading(NamedTuple):
      """What the risk difference and the calibration of one score read, by row.
  
-@@ -2370,8 +2457,8 @@ def _one_step_estimates(
+@@ -2370,8 +2461,8 @@ def _one_step_estimates(
      out: dict[str, dict[str, float]] = {}
      risks: dict[str, float] = {}
      for name in names:
@@ -220,7 +224,7 @@ index 0bc25906..51a60388 100644
          if scale == "difference":
              risk = mean(s**2 - 2.0 * s * d)
              psi = risk + mean(d) ** 2
-@@ -2391,6 +2478,7 @@ def _one_step_estimates(
+@@ -2391,6 +2482,7 @@ def _one_step_estimates(
                  if np.max(np.abs(step)) < 1e-12:
                      break
          risks[name] = risk
@@ -228,7 +232,7 @@ index 0bc25906..51a60388 100644
          out[name] = {
              "risk_difference": float(psi),
              "calibration[(intercept)]": float(beta[0]),
-@@ -2494,7 +2582,17 @@ def score_assessment(
+@@ -2494,7 +2586,17 @@ def score_assessment(
              f"the score column {names[0]!r} and the compare= column {names[1]!r} hold the same "
              "value on every row, so their risk difference is 0 with no spread"
          )
@@ -247,7 +251,7 @@ index 0bc25906..51a60388 100644
      pooled = targeted.pooled
      raw = np.asarray(data.weights, dtype=float)
      w = raw / raw.mean()
-@@ -2513,18 +2611,20 @@ def score_assessment(
+@@ -2513,18 +2615,20 @@ def score_assessment(
      if scale == "difference":
          tau, dtilde = q_t - q_r, d_t - d_r
          ate = mean(tau)
@@ -271,7 +275,7 @@ index 0bc25906..51a60388 100644
              omega = -2.0 * (s - ate)
              loadings.append(
                  _ScoreLoading(
-@@ -2552,17 +2652,19 @@ def score_assessment(
+@@ -2552,17 +2656,19 @@ def score_assessment(
          risk_c = mean(plug_in(constant))
          centred_c = augmented_loss(constant) - risk_c
          total = q_t + q_r
@@ -294,7 +298,7 @@ index 0bc25906..51a60388 100644
              at_t, at_r = phi * (e - 1.0)[:, None], phi * e[:, None]
              at_c = float(np.logaddexp(0.0, -c)), float(np.logaddexp(0.0, c))
              loadings.append(
-@@ -2579,24 +2681,45 @@ def score_assessment(
+@@ -2579,24 +2685,52 @@ def score_assessment(
                  )
              )
      paired: tuple[str, float, FloatArray] | None = None
@@ -328,6 +332,13 @@ index 0bc25906..51a60388 100644
 +            )
 +        paired = (f"risk_difference[{names[0]} - {names[1]}]", psi, curve)
 +        pair_loading = _PairLoading((at_1, at_0), lost - psi, size)
++        # Two scores that nearly agree can differ along a direction that the span dropped.
++        dropped = targeted.span["rank"] < targeted.span["columns"]
++        if dropped and not _pair_holds(pooled, data, w, at_1 / size, at_0 / size):
++            raise DataError(
++                f"the scores {names[0]!r} and {names[1]!r} are too close for one fit to tell them "
++                "apart, so their risk difference has no valid interval; assess each without compare="
++            )
      # A row of the first arm has a weight there, and any other row that informs the pooled
      # fluctuation is of the reference arm.  A row without an outcome has neither weight.
      received = pooled.weight_t > 0.0
@@ -348,7 +359,7 @@ index 0bc25906..51a60388 100644
      silent = _SilentScores(
          data,
          arm,
-@@ -2605,6 +2728,7 @@ def score_assessment(
+@@ -2605,6 +2739,7 @@ def score_assessment(
          arrays,
          loadings,
          scale,
@@ -356,7 +367,7 @@ index 0bc25906..51a60388 100644
          # The configuration holds the resolved scale, which pads the observed range of an outcome
          # whose range was not declared.
          getattr(fit.estimator, "q_bounds", None),
-@@ -2620,7 +2744,9 @@ def score_assessment(
+@@ -2620,7 +2755,9 @@ def score_assessment(
          "missing": bool(not np.all(np.asarray(data.observed, dtype=bool))),
          "arms": len(tuple(fit.nuisance.arms)),
          "cross_fitted": bool(getattr(fit.config, "cross_fit", True)),
@@ -367,7 +378,7 @@ index 0bc25906..51a60388 100644
          "replicate": data.replicates is not None,
          "truncated": not divides_by_declaration(data)
          and truncation_reason([(tuple(fit.config.g_bounds), False)], float(data.effective_n))
-@@ -2680,9 +2806,8 @@ def score_assessment(
+@@ -2680,9 +2817,8 @@ def score_assessment(
                  estimates[label] = estimate(label, psi, curve, paired_support)
              else:
                  # The risk of the first score less that of the second.
@@ -379,7 +390,40 @@ index 0bc25906..51a60388 100644
                  estimates[label] = replace(
                      estimate(label, psi, own, paired_support),
                      deciding=(DecidingCombination(record.design, unit),),
-@@ -2791,6 +2916,7 @@ def _corrected_scores(
+@@ -2784,6 +2920,32 @@ def score_assessment(
+     return replace(primary, compare=None if compared is None else names[1], compared=compared)
+ 
+ 
++def _pair_outside(
++    pooled: PooledFit, weights: FloatArray, at_t: FloatArray, at_r: FloatArray
++) -> float:
++    """The part of the paired row's clever covariate that the fluctuation left out, over its size."""
++    on = weights > 0.0
++    basis = np.vstack([pooled.numerators_t, pooled.numerators_r])
++    loading = np.concatenate([np.where(on, at_t, 0.0), np.where(on, at_r, 0.0)])
++    left = loading - basis @ np.linalg.solve(basis.T @ basis, basis.T @ loading)
++
++    def size(values: FloatArray) -> float:
++        n = weights.size
++        clever = pooled.weight_t * values[:n] + pooled.weight_r * values[n:]
++        return float(np.linalg.norm(weights * clever))
++
++    return size(left) / size(loading)
++
++
++def _pair_holds(
++    pooled: PooledFit, data: Any, weights: FloatArray, at_t: FloatArray, at_r: FloatArray
++) -> bool:
++    """Whether a fit that dropped a direction still targets the paired row and can bound its error."""
++    if _pair_outside(pooled, weights, at_t, at_r) > _PAIR_OUTSIDE_BOUND:
++        return False
++    return _numerator_score_ratio(pooled, at_t[:, None], at_r[:, None], data) <= 1.0
++
++
+ def _corrected_scores(
+     fit: Any,
+     data: Any,
+@@ -2791,6 +2953,7 @@ def _corrected_scores(
      weights: FloatArray,
      loadings: Sequence[_ScoreLoading],
      arm: FloatArray,
@@ -387,7 +431,7 @@ index 0bc25906..51a60388 100644
  ) -> Corrected:
      """The leverage-corrected curves of each score's risk difference and calibration.
  
-@@ -2823,6 +2949,10 @@ def _corrected_scores(
+@@ -2823,6 +2986,10 @@ def _corrected_scores(
          for k in (0, 1)
      )
      signs = np.concatenate([[1.0, item.sign, item.sign] for item in loadings])
@@ -398,7 +442,7 @@ index 0bc25906..51a60388 100644
      loading = signs[:, None] * np.linalg.solve(metric, basis_t.T @ at_t + basis_r.T @ at_r).T
      observed = np.asarray(data.observed, dtype=bool)
      fitted = np.where(pooled.weight_t > 0.0, pooled.q_t, pooled.q_r)
-@@ -2844,7 +2974,8 @@ def _corrected_scores(
+@@ -2844,7 +3011,8 @@ def _corrected_scores(
              metric=metric / weights.size,
          )
      ]
@@ -408,7 +452,7 @@ index 0bc25906..51a60388 100644
      unread: list[Unread] = []
      outcome = _score_outcomes(pooled, weights, loadings, arm, loading, observed)
      for index, item in enumerate(loadings):
-@@ -2867,14 +2998,24 @@ def _corrected_scores(
+@@ -2867,14 +3035,24 @@ def _corrected_scores(
          )
      # The plug-in terms of two scores are correlated, so they enter as one piece.
      plug_in = np.column_stack([item.plug_in for item in loadings])
@@ -437,7 +481,7 @@ index 0bc25906..51a60388 100644
          )
      )
      return correct(
-@@ -2919,7 +3060,7 @@ def _score_outcomes(
+@@ -2919,7 +3097,7 @@ def _score_outcomes(
          pooled.numerators_t * pooled.weight_t[:, None]
          + pooled.numerators_r * pooled.weight_r[:, None]
      ) @ loading.T
@@ -446,7 +490,7 @@ index 0bc25906..51a60388 100644
      rows = (weights > 0.0) & (inverse > 0.0) & observed
      parts = np.zeros(solved.shape)
      for index, item in enumerate(loadings):
-@@ -2988,6 +3129,7 @@ class _SilentScores:
+@@ -2988,6 +3166,7 @@ class _SilentScores:
      scores: Sequence[FloatArray]
      loadings: Sequence[_ScoreLoading]
      scale: str
@@ -454,7 +498,7 @@ index 0bc25906..51a60388 100644
      bounds: tuple[float, float] | None = None
  
      @property
-@@ -3028,7 +3170,7 @@ class _SilentScores:
+@@ -3028,7 +3207,7 @@ class _SilentScores:
          """The coefficients, 0 or 1, of a score of two values that read a constant cell."""
          from .estimators.tmle import _coefficients_on_constant_cells
  
@@ -463,7 +507,7 @@ index 0bc25906..51a60388 100644
          return _coefficients_on_constant_cells(
              self._outcome,
              self.arm,
-@@ -3063,8 +3205,9 @@ class _SilentScores:
+@@ -3063,8 +3242,9 @@ class _SilentScores:
          """The same of the difference of two risks, in which the constant cancels."""
          joint = np.column_stack(self.scores)
          cells = self._cells([joint, *(score[:, None] for score in self.scores)])
@@ -497,6 +541,21 @@ index a137eac3..8dffad4b 100644
          return {
              "deciding": (DecidingCombination(self.design, unit),),
              "score_offset": float(np.mean(self.curve[:, column]) - np.mean(first_order)),
+diff --git a/src/cleverly/study.py b/src/cleverly/study.py
+index 13954939..83d578bd 100644
+--- a/src/cleverly/study.py
++++ b/src/cleverly/study.py
+@@ -7585,8 +7585,9 @@ class IdentifiedEffect:  # numpydoc ignore=PR01
+             score = _design_score(self._study.design, data, column)
+         if score.shape[0] != data.n or not np.all(np.isfinite(score)):
+             raise DataError(f"the score column {column!r} must hold one finite value per study row")
++        on = np.asarray(data.weights, dtype=float) > 0.0
+         if column.startswith(PREDICTION_PREFIX) or any(
+-            np.allclose(score, curve) for curve in self._curves if curve.shape == score.shape
++            np.allclose(score[on], curve[on]) for curve in self._curves if curve.shape == score.shape
+         ):
+             raise CapabilityError.from_refusal(SCORE_IN_SAMPLE_REFUSAL)
+         return np.asarray(score, dtype=float)
 diff --git a/tests/unit/test_projection_fold_rank.py b/tests/unit/test_projection_fold_rank.py
 index 8c6d21cd..6dc03e3b 100644
 --- a/tests/unit/test_projection_fold_rank.py
@@ -538,8 +597,21 @@ index 8b4a9b47..a3ac09d7 100644
          return Seen(calls[0], beta, {1.0: read[0].q_t, 0.0: read[0].q_r})
  
      seen = _around(frame, run)
+diff --git a/tests/unit/test_score_assessment_tmle.py b/tests/unit/test_score_assessment_tmle.py
+index d2aa9ece..ba6404f9 100644
+--- a/tests/unit/test_score_assessment_tmle.py
++++ b/tests/unit/test_score_assessment_tmle.py
+@@ -543,6 +543,8 @@ class TestTheSixCellWitnessLaw:
+             return at_t, -at_t
+ 
+         monkeypatch.setattr(ec, "_log_ratio_numerators", contrast)
++        # The mutated span drops a direction, and the check of the paired row would refuse the fit.
++        monkeypatch.setattr(ec, "_pair_holds", lambda *_: True)
+         truth = six_truth(SIX_Q, "log_ratio", (S6, S6B))
+         assert np.max(np.abs(values(six_assess("log_ratio")) - truth)) > MUTATION_FLOOR
+ 
 diff --git a/tests/unit/test_score_silent_cells.py b/tests/unit/test_score_silent_cells.py
-index 64f5e0f5..86202415 100644
+index 64f5e0f5..b5d97e1c 100644
 --- a/tests/unit/test_score_silent_cells.py
 +++ b/tests/unit/test_score_silent_cells.py
 @@ -16,6 +16,7 @@ from cleverly import _score_cells as cells
@@ -562,3 +634,14 @@ index 64f5e0f5..86202415 100644
  
  
  def test_the_working_variance_of_a_paired_row_reads_the_covariance_of_two_scores() -> None:
+@@ -170,6 +170,10 @@ def test_a_paired_row_of_two_scores_that_nearly_agree(scale: str) -> None:
+     limit = row(1e-3).std_error / 1e-3
+     assert row(1e-5).std_error == pytest.approx(1e-5 * limit, rel=0.01)
+     for distance in (1e-6, 3e-7, 1e-8, 1e-10):
++        if scale == "log_ratio" and distance == 1e-10:
++            with pytest.raises(DataError, match="too close for one fit"):
++                row(distance)
++            continue
+         found = row(distance)
+         if found.supplies_inference:
+             assert found.std_error == pytest.approx(distance * limit, rel=0.01)

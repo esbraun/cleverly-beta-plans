@@ -1,7 +1,9 @@
-"""Draft of the tests of plan section 4 (T1 to T6, T8, T10 to T12), run against the prototype and its mutants."""
+"""Draft of the tests of plan section 4 (all but T7 and T9), run against the prototype and its mutants."""
 import warnings
 import numpy as np, pytest
 from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import FunctionTransformer
 from cleverly import effect_curves as ec
 from cleverly.exceptions import DataError
 from cleverly.inference.results import smooth_contrast
@@ -122,11 +124,10 @@ def test_t6_two_scores_in_reciprocal_units(monkeypatch):
         for x, y, c in ((a[SL], base[SL], u), (a.compared["calibration[Z]"], base.compared["calibration[Z]"], 1 / u)):
             assert (x.psi * c, x.std_error * c) == pytest.approx((y.psi, y.std_error), rel=1e-8)
 
-@pytest.mark.parametrize("scale", ["difference", "log_ratio"])
-@pytest.mark.parametrize("unit", [1., 1e-10, 1e10])
-def test_t8_the_substitution_equals_the_one_step(scale, unit):
+@pytest.mark.parametrize("scale,unit,level", [(s, u, 0.) for s in ("difference", "log_ratio") for u in (1., 1e-10, 1e10)] + [("difference", 1e-4, 1.)])
+def test_t8_the_substitution_equals_the_one_step(scale, unit, level):
     """Slopes in the score's own unit, and risks against the size of the loss."""
-    f, D, d = t.six(t.TIGHT_BOUNDS); s = {k: unit * x for k, x in t.six_scores(d).items()}
+    f, D, d = t.six(t.TIGHT_BOUNDS); s = {k: level + unit * x for k, x in t.six_scores(d).items()}
     axes = [ec._axis(k, x, np.ones(len(x))) for k, x in s.items()]
     p = ec._target_scores(f, D, axes, scale=scale, pair=(1., 0.)).pooled
     a = ec.score_assessment(f, D, s, scale=scale)
@@ -188,3 +189,42 @@ def test_t14_a_registered_draw_that_drops_two_directions_still_settles():
     from tests.studies import score_assessment as sa, score_assessment_properties as pr
     fit = sa.fit_group(sa.GROUP_BY_LABEL["paired_crr_dr_4k"], pr._draw("paired_crr_dr_4k", 977)[0], random_state=977)
     assert fit["reduced"] == 2 and all(e.support.label == "experimental" for e in fit["estimates"].values())
+
+def split_design(x):
+    w, arm = np.asarray(x)[:, :1], np.asarray(x)[:, 1:]; split = (abs(w) > .5) * 1.
+    return np.column_stack([w, split, arm, arm * split])
+
+RIGHT = make_pipeline(FunctionTransformer(split_design), LogisticRegression(C=1e3, max_iter=500))
+
+def near(kind, learner, n, seed, scale, monkeypatch):
+    """A law whose treated regression jumps at |W| = .5, and two scores that differ by eps u(W)."""
+    d = frame(pattern(n, 0., 1.), seed=seed); w = d.W.to_numpy(); split = (abs(w) > .5) * 1.
+    d.Y = np.random.default_rng(700 + seed).binomial(1, 1 / (1 + np.exp(1 - 3 * split * d.A)))
+    run = pair_of(d.assign(S=split), scale, monkeypatch, outcome_learner=learner)
+    u = 2 * split - 1 if kind == "split" else 1 + .3 * w**2
+    return lambda eps: run(.15 + .25 * w, .15 + .25 * w + eps * u)
+
+@pytest.mark.parametrize("scale", ["difference", "log_ratio"])
+def test_t15_scores_whose_difference_the_fit_lost_are_refused(scale, monkeypatch):
+    """The regressions are right and the paired equation holds by chance, but the error would be a third of the true one."""
+    call = near("split", RIGHT, 1200, 2, scale, monkeypatch); label = f"{RD}[S - Z]"
+    with pytest.raises(DataError, match="'S' and 'Z' are too close"): call(1e-11)
+    wide, close = call(1e-6)[label], call(1e-8)[label]
+    assert close.psi * 1e2 == pytest.approx(wide.psi, rel=1e-3) and close.std_error * 1e2 == pytest.approx(wide.std_error, rel=1e-3)
+
+def test_t15_a_small_lost_part_still_has_to_hold_its_equation(monkeypatch):
+    """With a wrong regression, 8% of the clever covariate leaves the paired equation 11 times over its threshold."""
+    monkeypatch.setattr(ec, "_PAIR_OUTSIDE_BOUND", np.inf)
+    call = near("level", LogisticRegression(), 4000, 0, "difference", monkeypatch)
+    with pytest.raises(DataError, match="too close"): call(1e-10)
+    call(1e-6)
+
+def test_t16_a_fitted_curve_is_recognised_on_the_rows_that_have_a_weight():
+    from cleverly import CausalStudy, ConditionalContrast, PointTreatment
+    from cleverly.bases import Modifiers
+    from cleverly.exceptions import CapabilityError
+    d = frame(pattern(500, 0., 1.), seed=381); d.loc[::5, "wt"] = 0; curve = .3 * d.W.to_numpy()
+    design = PointTreatment(outcome="Y", treatment="A", adjustment=("W", "S"), weights="wt")
+    effect = CausalStudy(d.assign(X=np.where(d.wt == 0, 9., curve)), design=design).identify(ConditionalContrast(Modifiers(["S"])))
+    effect._register_curve(curve)
+    with pytest.raises(CapabilityError): effect._external_score("X", ["W"], "external")
