@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: waiting for independent review of plan rev 2
+status: plan rev 3 waits for a session that did not write it to read the answers to the last two blockers
 owner: cloud thread, plan phase
-next: the second and last round of the challenge, on the amendment only. The build waits until X345 is merged
-hold: no build until a session that did not write the plan finds blockers 1 to 3 of [independent-plan-review.md](independent-plan-review.md) closed
+next: that reading ([answers](independent-plan-review-repeat-check.md)). With both closed, the hold goes and the plan is final. The build waits until X345 is merged
+hold: no build until a session that did not write the plan finds the two blockers of [independent-plan-review-repeat.md](independent-plan-review-repeat.md) closed
 ---
 
 ## Log
@@ -15,3 +15,5 @@ hold: no build until a session that did not write the plan finds blockers 1 to 3
 - 2026-12-30: the coordinator, not Eric, chose question 1 of the plan: this fix first, then [X387](../X387/scope.md) for a wider yes/no interval. Eric can change it until the build merges. The rule under review is unchanged.
 - 2026-12-30: the [independent challenge](independent-plan-review.md) of rev 1 found 3 blockers, 6 majors and 2 minors, and the [check](independent-plan-review-check.md) confirms all. Blockers: a natural visit inside a plan was not read, the stacked regression has other coefficients than the clever covariate, and the floor replay could turn decisions around. Hold set.
 - 2026-12-30: [plan rev 2](plan.md) answers each finding. The price for yes/no outcomes is higher than rev 1 said: most intervals that are lost there cover.
+- 2026-12-30: the [second and last round](independent-plan-review-repeat.md) closed blockers 1 and 3 of the first and found 2 blockers, 2 majors and 5 minors. The [check](independent-plan-review-repeat-check.md) confirms all. Blockers: the correction of the floor sums can turn a decision around, and a working-model coefficient can read only some people of a regimen.
+- 2026-12-30: [plan rev 3](plan.md) takes the simplest safe form for both. An entry of the floor table with a flagged draw goes to 40 unless a full new run gives less, and a coefficient is judged on its own rows.
