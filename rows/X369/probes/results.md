@@ -25,3 +25,8 @@ best   J=  30 b0=0.0 n=1200 bias -0.0013 SD 0.1158 | ic: mean SE 0.0966 rms 0.09
 best   J=  30 b0=0.3 n=1200 bias -0.0004 SD 0.1072 | ic: mean SE 0.0993 rms 0.1004 max/median 1.7 cover 0.931 | failed [0. 0.] 
 blip   J=  30 b0=0.3 n=1200 bias +0.0002 SD 0.1070 | ic: mean SE 0.0981 rms 0.0992 max/median 1.6 cover 0.914 | failed [0. 0.] 
 ```
+
+## Probes for rev 2
+
+4. `ties.py`: standard error over the true spread, and coverage, by the gap between the two best policies. A cluster-mean model with no library call. Output: [output-ties.txt](output-ties.txt).
+5. `oracle.py`: test T1 of the plan, on a copy of the library with `held.patch`. Refits by hand, on the path that holds nothing, equal the fit's in every bit. Four mutations of the holding code each break the equality. Output: [output-oracle.txt](output-oracle.txt).
