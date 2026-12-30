@@ -47,3 +47,8 @@ One dated entry per step, newest last.
 - 2026-12-30: rev 11 after the second review of section 5a. New tool `measure_six.py`, library marks 358 entries, `outcome-floor-targeting` refitted (604 draws, no gate turns).
 - 2026-12-30: rev 12 after the independent review of the finished change. Library, study and tool repaired; new pilot of the study (24,000 fits); 8,818 neighbouring tests run, 7 failed and pass after two test files followed the floors of rev 11.
 - 2026-12-30: second independent review complete, its two minors written in (`71d6b412`, with main merged; 12,236 static checks pass). The tool for the six floors reproduces the committed run: 39 keys, 314 looks, 3,096 pilot cells, all equal; no damaged record got through.
+- 2026-12-30: the study ran, 37 of 37 gates pass. Third independent review of the floor tool: 7 findings, all repaired and tried (`5555df3d`). The brief of the six floors names its commits.
+- 2026-12-30, moved here from `row.md`:
+  - 2026-12-30: Library change and tests pushed. No flagged fit in the studies not yet replayed, and `boundary-node-ltmle` stands after a refit of its primary at both versions ([progress](progress.md)).
+  - 2026-12-30: `outcome-floor-targeting` refitted where its intervals move: no gate turns.
+  - 2026-12-30: the finished change asks for its independent review, with the design of the study and the tool for the six floors. Held until the review is checked.
