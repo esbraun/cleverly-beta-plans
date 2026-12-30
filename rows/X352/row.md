@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: waiting for the line-by-line check of plan rev 12 against the [comparison](independent-plan-compare-rev11.md) of rev 11 (plan commit `@@HASH@@`)
+status: waiting for the line-by-line check of plan rev 12 against the [comparison](independent-plan-compare-rev11.md) of rev 11 (plan commit `cedec28e13f9`)
 owner: thread "Plan fix for ratios of similar policies [X352]"
 next: that check, by the session that ran the comparison; then the code once X334 is on main
 hold: no code until plan rev 12 agrees with the corrections of the [comparison](independent-plan-compare-rev11.md)
