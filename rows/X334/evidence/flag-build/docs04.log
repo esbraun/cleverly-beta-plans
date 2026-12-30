@@ -1,0 +1,64 @@
+tmle src/cleverly/__init__.py
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/development/pull-requests.md` | routed: tests/tiers.py (CI) | MISSING |  |
+| `docs/development/testing-strategy.md` | routed: tests/tiers.py (CI) | MISSING |  |
+| `docs/technical-reference/cv-tmle.md` | routed: src/cleverly/estimators/_nuisance.py (cross-fitting) | ok |  |
+| `docs/technical-reference/index.md` | routed: src/cleverly/_support.py (support labels) | ok | tests/unit/test_method_evidence.py, tests/unit/test_reruns_pending.py |
+| `docs/technical-reference/inference.md` | routed: src/cleverly/estimators/_arm_leverage.py (inference statuses and intervals); src/cleverly/estimators/_propensity_calibration.py (inference statuses and intervals); src/cleverly/inference/_hidden.py (inference statuses and intervals); src/cleverly/inference/_summaries.py (inference statuses and intervals); src/cleverly/inference/cluster_jackknife.py (inference statuses and intervals); src/cleverly/inference/delta.py (inference statuses and intervals); src/cleverly/inference/influence.py (inference statuses and intervals); src/cleverly/inference/multiplier.py (inference statuses and intervals); src/cleverly/inference/policy.py (inference statuses and intervals); src/cleverly/inference/replicate.py (observation weights and their variance); src/cleverly/inference/replicate.py (inference statuses and intervals); src/cleverly/inference/results.py (inference statuses and intervals); src/cleverly/inference/unseen_history.py (inference statuses and intervals) | ok | tests/unit/test_inference_status_registry.py, tests/unit/test_riesz_assessment.py, tests/unit/test_riesz_direct.py, tests/unit/test_riesz_exact.py, tests/unit/test_riesz_longitudinal.py, tests/unit/test_riesz_mar.py, tests/unit/test_riesz_nested.py, tests/unit/test_riesz_parity.py, tests/unit/test_riesz_persistence.py, tests/unit/test_riesz_refusals.py, tests/unit/test_riesz_streamed.py, tests/unit/test_riesz_support.py, tests/unit/test_riesz_targeting.py |
+| `docs/technical-reference/longitudinal-tmle.md` | routed: src/cleverly/inference/unseen_history.py (longitudinal TMLE); src/cleverly/longitudinal/_memory_guard.py (longitudinal TMLE); src/cleverly/longitudinal/drift.py (survival over time); src/cleverly/longitudinal/estimator.py (longitudinal TMLE); src/cleverly/longitudinal/hazard.py (survival over time); src/cleverly/longitudinal/hazard_backward.py (survival over time); src/cleverly/longitudinal/separable.py (survival over time); src/cleverly/longitudinal/sequential.py (longitudinal TMLE) | ok | tests/unit/test_point_memory_guard.py |
+| `docs/technical-reference/point-treatment-tmle.md` | routed: src/cleverly/estimators/tmle.py (point-treatment TMLE); src/cleverly/estimators/two_phase.py (point-treatment TMLE); src/cleverly/interventions/learned.py (learned treatment rules) | ok | tests/unit/test_point_memory_guard.py |
+| `docs/technical-reference/replicate-weights.md` | routed: src/cleverly/inference/replicate.py (observation weights and their variance) | MISSING |  |
+| `docs/user-guide/data-design.md` | routed: src/cleverly/study.py (study workflow and declarations) | MISSING |  |
+| `docs/user-guide/estimands.md` | routed: src/cleverly/interventions/learned.py (interventions); src/cleverly/study.py (study workflow and declarations) | MISSING |  |
+| `docs/user-guide/learned-rules.md` | routed: src/cleverly/interventions/learned.py (learned treatment rules) | ok |  |
+| `docs/user-guide/longitudinal-estimators.md` | routed: src/cleverly/inference/unseen_history.py (longitudinal TMLE); src/cleverly/longitudinal/_memory_guard.py (longitudinal TMLE); src/cleverly/longitudinal/estimator.py (longitudinal TMLE); src/cleverly/longitudinal/sequential.py (longitudinal TMLE) | ok |  |
+| `docs/user-guide/longitudinal-plans.md` | routed: src/cleverly/inference/unseen_history.py (longitudinal TMLE); src/cleverly/longitudinal/_memory_guard.py (longitudinal TMLE); src/cleverly/longitudinal/estimator.py (longitudinal TMLE); src/cleverly/longitudinal/sequential.py (longitudinal TMLE) | MISSING |  |
+| `docs/user-guide/longitudinal.md` | routed: src/cleverly/inference/unseen_history.py (longitudinal TMLE); src/cleverly/longitudinal/_memory_guard.py (longitudinal TMLE); src/cleverly/longitudinal/estimator.py (longitudinal TMLE); src/cleverly/longitudinal/sequential.py (longitudinal TMLE) | ok |  |
+| `docs/user-guide/policies.md` | routed: src/cleverly/interventions/learned.py (interventions) | ok |  |
+| `docs/user-guide/results-assessment.md` | routed: src/cleverly/inference/results.py (result objects, saving and provenance) | ok |  |
+| `docs/user-guide/sensitivity.md` | routed: src/cleverly/sensitivity/_tilt_targeting.py (sensitivity analyses) | ok |  |
+| `docs/user-guide/survival-competing-events.md` | routed: src/cleverly/longitudinal/drift.py (survival over time); src/cleverly/longitudinal/hazard.py (survival over time); src/cleverly/longitudinal/hazard_backward.py (survival over time); src/cleverly/longitudinal/separable.py (survival over time) | ok |  |
+| `docs/user-guide/survival-fitting.md` | routed: src/cleverly/longitudinal/drift.py (survival over time); src/cleverly/longitudinal/hazard.py (survival over time); src/cleverly/longitudinal/hazard_backward.py (survival over time); src/cleverly/longitudinal/separable.py (survival over time) | ok |  |
+| `docs/user-guide/survival.md` | routed: src/cleverly/longitudinal/drift.py (survival over time); src/cleverly/longitudinal/hazard.py (survival over time); src/cleverly/longitudinal/hazard_backward.py (survival over time); src/cleverly/longitudinal/separable.py (survival over time) | ok |  |
+
+Also worth a look (never fails):
+- `docs/api/estimands.md`: src/cleverly/study.py (study workflow and declarations)
+- `docs/api/interventions.md`: src/cleverly/interventions/learned.py (interventions)
+- `docs/api/results-assessment.md`: src/cleverly/inference/results.py (result objects, saving and provenance)
+- `docs/api/sensitivity-validation.md`: src/cleverly/sensitivity/_tilt_targeting.py (sensitivity analyses)
+- `docs/api/study-design.md`: src/cleverly/study.py (study workflow and declarations)
+- `docs/examples/cross-fitting.ipynb`: src/cleverly/estimators/_nuisance.py (cross-fitting)
+- `docs/examples/discharge-to-readmission.ipynb`: src/cleverly/longitudinal/drift.py (survival over time); src/cleverly/longitudinal/hazard.py (survival over time); src/cleverly/longitudinal/hazard_backward.py (survival over time); src/cleverly/longitudinal/separable.py (survival over time)
+- `docs/examples/interventions.ipynb`: src/cleverly/interventions/learned.py (interventions)
+- `docs/examples/longitudinal-survival.ipynb`: src/cleverly/longitudinal/drift.py (survival over time); src/cleverly/longitudinal/hazard.py (survival over time); src/cleverly/longitudinal/hazard_backward.py (survival over time); src/cleverly/longitudinal/separable.py (survival over time)
+- `docs/examples/point-treatment-tmle.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE); src/cleverly/estimators/two_phase.py (point-treatment TMLE)
+- `docs/examples/sampling-weights.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE); src/cleverly/estimators/two_phase.py (point-treatment TMLE); src/cleverly/inference/replicate.py (observation weights and their variance)
+- `docs/examples/separable-effects.ipynb`: src/cleverly/longitudinal/drift.py (survival over time); src/cleverly/longitudinal/hazard.py (survival over time); src/cleverly/longitudinal/hazard_backward.py (survival over time); src/cleverly/longitudinal/separable.py (survival over time)
+- `docs/examples/sequential-pricing.ipynb`: src/cleverly/inference/unseen_history.py (longitudinal TMLE); src/cleverly/longitudinal/_memory_guard.py (longitudinal TMLE); src/cleverly/longitudinal/estimator.py (longitudinal TMLE); src/cleverly/longitudinal/sequential.py (longitudinal TMLE)
+- `docs/examples/survey-nonresponse.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE); src/cleverly/estimators/two_phase.py (point-treatment TMLE)
+- `docs/examples/treatment-rules.ipynb`: src/cleverly/interventions/learned.py (learned treatment rules)
+- `docs/examples/two-decision-rules.ipynb`: src/cleverly/inference/unseen_history.py (longitudinal TMLE); src/cleverly/longitudinal/_memory_guard.py (longitudinal TMLE); src/cleverly/longitudinal/estimator.py (longitudinal TMLE); src/cleverly/longitudinal/sequential.py (longitudinal TMLE)
+- `docs/examples/weekly-outcomes.ipynb`: src/cleverly/inference/unseen_history.py (longitudinal TMLE); src/cleverly/longitudinal/_memory_guard.py (longitudinal TMLE); src/cleverly/longitudinal/estimator.py (longitudinal TMLE); src/cleverly/longitudinal/sequential.py (longitudinal TMLE)
+- `docs/getting-started/quickstart.md`: src/cleverly/study.py (study workflow and declarations)
+- `docs/technical-reference/scope-and-refusals.md`: src/cleverly/_support.py (support labels)
+- `docs/technical-reference/validation-methods.md`: src/cleverly/sensitivity/_tilt_targeting.py (sensitivity analyses)
+- `docs/user-guide/assessment.md`: src/cleverly/inference/replicate.py (observation weights and their variance)
+- `docs/user-guide/inference.md`: src/cleverly/estimators/_arm_leverage.py (inference statuses and intervals); src/cleverly/estimators/_propensity_calibration.py (inference statuses and intervals); src/cleverly/inference/_hidden.py (inference statuses and intervals); src/cleverly/inference/_summaries.py (inference statuses and intervals); src/cleverly/inference/cluster_jackknife.py (inference statuses and intervals); src/cleverly/inference/delta.py (inference statuses and intervals); src/cleverly/inference/influence.py (inference statuses and intervals); src/cleverly/inference/multiplier.py (inference statuses and intervals); src/cleverly/inference/policy.py (inference statuses and intervals); src/cleverly/inference/replicate.py (inference statuses and intervals); src/cleverly/inference/results.py (inference statuses and intervals); src/cleverly/inference/unseen_history.py (inference statuses and intervals)
+- `docs/user-guide/reading-output.md`: src/cleverly/_summary/_estimates.py (printed summaries); src/cleverly/_summary/vocabulary.py (printed summaries); src/cleverly/_support.py (support labels); src/cleverly/inference/_summaries.py (printed summaries); src/cleverly/inference/results.py (result objects, saving and provenance)
+- `docs/user-guide/settings.md`: src/cleverly/estimators/_nuisance.py (cross-fitting)
+- `docs/workflow.md`: src/cleverly/study.py (study workflow and declarations)
+
+
+Read each MISSING page against the change and fix what it made stale. For a page or a name that needs nothing, add this line to the pull request body with the reason:
+
+    Docs-waiver: docs/development/pull-requests.md: <reason>
+    Docs-waiver: docs/development/testing-strategy.md: <reason>
+    Docs-waiver: docs/technical-reference/replicate-weights.md: <reason>
+    Docs-waiver: docs/user-guide/data-design.md: <reason>
+    Docs-waiver: docs/user-guide/estimands.md: <reason>
+    Docs-waiver: docs/user-guide/longitudinal-plans.md: <reason>
+
+FAIL

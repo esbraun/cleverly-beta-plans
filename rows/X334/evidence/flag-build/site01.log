@@ -1,0 +1,30 @@
+tmle src/cleverly/__init__.py
+Running Sphinx v9.2.0
+loading translations [en]... done
+Traceback (most recent call last):
+  File "env\Lib\site-packages\sphinx\registry.py", line 550, in load_extension
+    mod = import_module(extname)
+  File "Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'myst_nb'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "plans/rows/X334/evidence/flag-build/site.py", line 9, in <module>
+    app=Sphinx("docs","docs",str(out/"html"),str(out/"doctrees"),"html",confoverrides={"intersphinx_mapping":{}},warningiserror=True,parallel=1)
+  File "env\Lib\site-packages\sphinx\application.py", line 299, in __init__
+    self.setup_extension(extension)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "env\Lib\site-packages\sphinx\application.py", line 505, in setup_extension
+    self.registry.load_extension(self, extname)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "env\Lib\site-packages\sphinx\registry.py", line 553, in load_extension
+    raise ExtensionError(
+        __('Could not import extension %s') % extname, err
+    ) from err
+sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')

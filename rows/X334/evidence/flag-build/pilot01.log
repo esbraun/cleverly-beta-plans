@@ -1,0 +1,60 @@
+tmle src/cleverly/__init__.py
+2 policy 1.3004335176517061 1.2230056690833642 experimental experimental
+4 policy 1.3685805588925368 1.2959413224738399 experimental experimental
+9 policy 1.628798298705191 1.0643276117960778 experimental experimental
+14 rule 1.5863829957331887 1.2668702160450451 experimental experimental
+14 policy 1.7289128977166 1.2584453023961493 experimental experimental
+hazard 0
+hazard 20
+hazard 40
+hazard 60
+hazard 80
+hazard 100
+hazard 120
+hazard 140
+hazard 160
+hazard 180
+multinode_policy 200 0.42 1.2438724254323086 1.2155827430101436 0.98
+multinode_rule 200 0.615 1.3794207735396953 1.3569188032352437 0.995
+half_a 0
+half_a 20
+half_a 40
+half_a 60
+half_a 80
+half_a 100
+half_a 120
+half_a 140
+half_a 160
+half_a 180
+half_a 200
+half_a 220
+half_a 240
+half_a 260
+half_a 280
+half_a 300
+half_a 320
+half_a 340
+half_a 360
+half_a 380
+half_a 400 0.41 2.145839841502757 1.5587484097961422 1.0
+none_a 0
+none_a 20
+none_a 40
+none_a 60
+none_a 80
+none_a 100
+none_a 120
+none_a 140
+none_a 160
+none_a 180
+none_a 200
+none_a 220
+none_a 240
+none_a 260
+none_a 280
+none_a 300
+none_a 320
+none_a 340
+none_a 360
+none_a 380
+none_a 400 0.305 1.130604207537648 1.109359035705526 0.98

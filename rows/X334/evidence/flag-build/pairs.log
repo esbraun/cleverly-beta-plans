@@ -1,0 +1,22 @@
+bs02 15 failed, 12109 passed, 1 skipped in 202.45s (0:03:22)
+ts04 15 failed, 12111 passed, 1 skipped in 181.44s (0:03:01)
+new failures or errors []
+cleared []
+br02 82 failed, 26434 passed, 57 skipped, 3 xfailed, 34611 warnings, 19 errors in 5313.80s (1:28:33)
+tr04 82 failed, 26437 passed, 57 skipped, 3 xfailed, 37131 warnings, 19 errors in 5690.53s (1:34:50)
+new failures or errors []
+cleared []
+test_asymmetric_audit.py test_each_recomputed_screen_row_matches_the_committed_rows
+test_few_cluster_longitudinal_committed_record.py test_the_declaration_is_its_pilots_reading
+test_hazard_msm_study_design.py test_the_calibration_replicates_at_a_calibrated_pilot
+test_hazard_msm_study_design.py test_the_calibration_replicates_follow_the_pilot
+test_hazard_msm_study_design.py test_the_positive_arms_follow_the_calibration_pilot
+test_hazard_msm_study_design.py test_the_primary_replicates_follow_the_shared_rule
+test_replicate_weight_ltmle_design.py test_the_committed_pilot_recomputes_and_licenses_the_run
+be03 356 failed, 22355 passed, 29 skipped, 66276 warnings, 16 errors in 4866.91s (1:21:06)
+te03 356 failed, 22355 passed, 29 skipped, 64375 warnings, 16 errors in 4715.84s (1:18:35)
+new failures or errors []
+cleared []
+test_snmm_few_folds_design.py test_a_committed_repeated_arm_reads_again
+test_snmm_few_folds_design.py test_the_committed_decision_reads_again
+All failure and error IDs agree.

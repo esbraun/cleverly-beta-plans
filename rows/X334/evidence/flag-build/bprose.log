@@ -1,0 +1,191 @@
+base\src\cleverly\__init__.py
+docs/references.md:3052  paragraph-length  8 sentences: - van der Laan, Carone & Luedtke (2024; v2 2...
+
+40 sentence(s) over 30 words.
+    40  longest  75w at line 2925  docs/references.md
+    line 2925, 75w: The 1.1.2 vignette, , lines 1317-1323, gives the one-step form, and lines 1345-1348 say th
+    line 1690, 68w: The 2026-09-11 corrective pass read the theorem text available from arXiv and PubMed Centr
+    line 3009, 62w: The table of items not stated by state of residence in each guide names the states that di
+    line 370, 60w: The study pairs the treatment-specific-mean and ATE bases only, and its page states why it
+    line 2874, 60w: The same commit codes a missing outcome and a missing treatment as one composite indicator
+  Split one only where it carries more than one idea.
+
+123 sentence(s) over 30 words.
+   123  longest 109w at line 1651  docs/roadmap.md
+    line 1651, 109w: The tested moment is the source's definition with the indicator of a finite partition of t
+    line 2645, 82w: An in-sample fit on the $t$ tier with a data-adaptive nuisance learner keeps the experimen
+    line 1662, 81w: **Definition of done.** For each part: every refused composition has a test of its refusal
+    line 2955, 74w: Acceptance: a registered study that measures coverage below the floor for the construction
+    line 1068, 70w: The value of the optimal rule, part (f), now ships (the value of the optimal rule). , or o
+  Split one only where it carries more than one idea.
+docs/technical-reference/collaborative-tmle.md:109  paragraph-length  10 sentences: The greedy search scores every remaining co...
+docs/technical-reference/collaborative-tmle.md:167  paragraph-length  9 sentences: **Two other refusals reach collaborative fit...
+
+47 sentence(s) over 30 words.
+    47  longest  69w at line 826   docs/technical-reference/collaborative-tmle.md
+    line 826, 69w: An E-value reads the estimate and its interval, so every E-value branch reports on these p
+    line 703, 53w: Two caveats: Newton fits on more BLAS threads run faster than priced, and the cost per cel
+    line 109, 51w: For comparison, a four-level category, a binary category and a numeric input give 375 sear
+    line 640, 49w: The paper's $\hat Q_2$ sees the test rows of every selection fold, and the fit follows it,
+    line 667, 46w: The full branch fits on each outer split and a selection fold once on its training rows; t
+  Split one only where it carries more than one idea.
+
+31 sentence(s) over 30 words.
+    31  longest  89w at line 718   docs/technical-reference/cv-tmle.md
+    line 718, 89w: On the informative size law of the few-cluster study, before the refusal, the fold-evaluat
+    line 109, 57w: Fold $v$'s stratum curve is $I(S=s)\,D_{s,v}/P_{n,v}(S=s)$, with the fold's own share $P_{
+    line 100, 55w: A fold-evaluated fit with therefore needs at least 2 clusters in every validation fold, an
+    line 889, 54w: A refutation refits, and a supplied plan labels rows by position. refits on the original l
+    line 176, 50w: The omitted-variable bound of a marginal target reads the fit's mixture estimate and curve
+  Split one only where it carries more than one idea.
+docs/technical-reference/inference.md:164  paragraph-length  11 sentences: For group $g$ take the largest reach $R_g$....
+docs/technical-reference/inference.md:201  paragraph-length  9 sentences: Multiply the absolute difference by the obse...
+docs/technical-reference/inference.md:214  paragraph-length  7 sentences: The large-sample argument requires uniformly...
+docs/technical-reference/inference.md:267  paragraph-length  8 sentences: On both asymmetric intervals the test invert...
+docs/technical-reference/inference.md:2028  paragraph-length  9 sentences: A contrast inherits the status of its inputs...
+
+233 sentence(s) over 30 words.
+   233  longest  80w at line 494   docs/technical-reference/inference.md
+    line 494, 80w: A contrast combines its arms by their residual shares: $m = 1 + \sum_a s_a (m_a - 1)$ with
+    line 560, 74w: **Gated:** calibration and coverage on supported fits, pooled coverage in the bands just a
+    line 1636, 65w: The share is that of the arm whose rows carry the weight: for the ATT of $a$ against $r$ i
+    line 2248, 64w: Several choices are conventions with no theorem behind them: comparing $\lfloor K+0.5\rflo
+    line 476, 63w: For an arm with clever covariate $h_i$ (such as $1/\hat g_a(W_i)$) and observation weights
+  Split one only where it carries more than one idea.
+docs/technical-reference/longitudinal-tmle.md:825  paragraph-length  8 sentences: The construction is a reduction to the end-o...
+docs/technical-reference/longitudinal-tmle.md:1971  paragraph-length  7 sentences: An excluded target keeps the plug-in and its...
+docs/technical-reference/longitudinal-tmle.md:2105  paragraph-length  9 sentences: and read a TMLE, SDR, IPSI or Riesz-TMLE fit...
+
+374 sentence(s) over 30 words.
+   374  longest 128w at line 4505  docs/technical-reference/longitudinal-tmle.md
+    line 4505, 128w: The guard covers with every outcome form and every survival model (the iterated mean, and 
+    line 4872, 99w: A held-out run ( , 32 cells off that grid: other node, regimen, network, fold and worker c
+    line 5097, 98w: Because the largest reading without the band is 3.50, the refusal states: "At one worker i
+    line 5143, 92w: Over the 34 traced and 45 resident default-library cells the constants were fitted to (500
+    line 4716, 88w: The refit ( , whose last output line the points are) solves a linear program per family an
+  Split one only where it carries more than one idea.
+docs/technical-reference/point-treatment-tmle.md:1229  paragraph-length  7 sentences: The residual in standard errors is $\lvert P...
+docs/technical-reference/point-treatment-tmle.md:1427  paragraph-length  7 sentences: By the Cauchy-Schwarz inequality, $\lvert a^...
+docs/technical-reference/point-treatment-tmle.md:3131  paragraph-length  8 sentences: **The label.** Every fit of the optimal valu...
+
+295 sentence(s) over 30 words.
+   295  longest 168w at line 4114  docs/technical-reference/point-treatment-tmle.md
+    line 4114, 168w: With $D = 8nw$ the bytes of one design of $n$ rows and $w$ columns (the wider of the outco
+    line 4244, 93w: A fit under about 100 MiB whose band the fit skips, such as a clustered fit with a Student
+    line 4135, 73w: On the binned density's route it is the fold's hazard table on the grid the fit reads (the
+    line 892, 72w: **Evidence.** checks the curve as the Gateaux derivative on an exact law with mutation con
+    line 774, 71w: The sampling tilt fits $\operatorname{logit}\pi_\epsilon = \operatorname{logit}\pi + \epsi
+  Split one only where it carries more than one idea.
+docs/technical-reference/validation-methods.md:4165  paragraph-length  7 sentences: The spread of the last two rows, and of ever...
+docs/technical-reference/validation-methods.md:5098  paragraph-length  7 sentences: When the final regimen labels are distinct,...
+
+393 sentence(s) over 30 words.
+   393  longest 106w at line 5276  docs/technical-reference/validation-methods.md
+    line 5276, 106w: A limit of at least binds nothing: the call is the full-data call bit for bit and is false
+    line 902, 104w: **Fits over time.** On a longitudinal TMLE, SDR or IPSI fit (and , and an analytic ), the 
+    line 928, 104w: A blip projection tests each node fit's members, named by the node, and the pre-node reten
+    line 4742, 104w: Writing the pipeline's error as the centred efficient-influence term plus the remainder (t
+    line 977, 90w: Pilot P0-C ( ) chose the references at the oracle nuisances: at 0.0125 the survival skip r
+  Split one only where it carries more than one idea.
+
+34 sentence(s) over 30 words.
+    34  longest  65w at line 175   docs/user-guide/inference.md
+    line 175, 65w: The summary has three numbers to read. is the share of intervals that held the truth, whic
+    line 752, 55w: :::{dropdown} Details: which bootstrap fits a study covers For the discrete-time fits of t
+    line 414, 52w: By default, the band of a probability of a yes/no outcome is built on the log-odds scale, 
+    line 340, 48w: When the model of who receives each treatment (the propensity model) puts a treatment grou
+    line 123, 46w: When the label reads , when your sample size or kind of outcome differs from the studied o
+  Split one only where it carries more than one idea.
+docs/user-guide/learned-rules.md:294  paragraph-length  7 sentences: No number in the output shows whether the in...
+
+30 sentence(s) over 30 words.
+    30  longest  52w at line 425   docs/user-guide/learned-rules.md
+    line 425, 52w: A benchmark refits without a covariate you did measure and reports how much its absence mo
+    line 359, 50w: A plan, such as offering treatment to half of the eligible people at random, is compared t
+    line 242, 47w: The answer is the best rule's value only if the outcome model (or the rule learner) can le
+    line 185, 46w: A linear or logistic model on a fixed set of terms is simple enough, even when a penalty i
+    line 391, 44w: An intermediate study measured this with 2,000 rows, ten folds and correct logistic models
+  Split one only where it carries more than one idea.
+
+20 sentence(s) over 30 words.
+    20  longest  57w at line 379   docs/user-guide/longitudinal-estimators.md
+    line 379, 57w: When a fold's training rows cannot identify a blip, or a model fitted inside the estimate 
+    line 46, 56w: A fit that blends the network with a chain of regressions, , is supported on any cross-fit
+    line 321, 47w: A regimen contrast and a are computed in every draw and then combined, so the reported con
+    line 482, 46w: On an outcome measured at each time, a node reports one set of coefficients per time point
+    line 490, 46w: A coefficient whose feature few people share gets a wider interval, or none when fewer tha
+  Split one only where it carries more than one idea.
+
+17 sentence(s) over 30 words.
+    17  longest  51w at line 279   docs/user-guide/longitudinal.md
+    line 279, 51w: Before it fits any model, , , , the drift-corrected survival fit or the collaborative surv
+    line 476, 46w: When a model fitted to the same data produced the weights, such as a nonresponse model, al
+    line 62, 45w: The parametric g-formula refuses a time-varying column of three or more levels from node 2
+    line 273, 42w: Every $L_t$ block accumulates into the history design, so a long panel adds columns at eac
+    line 446, 42w: Its justification holds only for models with a fixed set of coefficients, so it accepts on
+  Split one only where it carries more than one idea.
+
+14 sentence(s) over 30 words.
+    14  longest  61w at line 211   docs/user-guide/policies.md
+    line 211, 61w: In the example, a random quarter of rows get 0.5 more, held at their own dose where the ra
+    line 125, 45w: A cap can also come from the data. holds every dose whose shift would pass the 90th percen
+    line 58, 42w: Without a declared range the fit treats the smallest or largest dose it trains on as an ed
+    line 310, 41w: A curve at one exact dose has no interval that narrows at the usual rate as the data grow,
+    line 353, 41w: Each row of is one dose and bandwidth. is the estimate, and and are the interval for that 
+  Split one only where it carries more than one idea.
+
+17 sentence(s) over 30 words.
+    17  longest  77w at line 270   docs/user-guide/reading-output.md
+    line 270, 77w: An label means that the package computes the estimate but makes no coverage claim: no stud
+    line 235, 66w: For example, the E-value says how strongly a missing confounder would need to be tied to b
+    line 191, 62w: A column on an effect curve's coefficients means that few rows or clusters decide one of t
+    line 242, 54w: On a fit without clusters a note often says that an interval need not be centred on the es
+    line 250, 54w: Other notes appear only when something changes how to read a number: for example, that a m
+  Split one only where it carries more than one idea.
+docs/user-guide/results-assessment.md:65  unlinked-claim  After loading a result, still tells you whether the range...
+
+13 sentence(s) over 30 words.
+    13  longest 110w at line 113   docs/user-guide/results-assessment.md
+    line 113, 110w: A few objects cannot be copied and stay shared, so do not change them after a fit: a funct
+    line 28, 50w: The overlap plot (how the predicted chances of treatment compare between the groups), the 
+    line 141, 39w: It saves an importable function or class by reference, and a lambda, a closure, or an obje
+    line 196, 39w: It also moves when the weights, the cluster labels, the strata or another declared design 
+    line 240, 38w: A cap trades memory for the time to recompute, and writes only the answers that survive it
+  Split one only where it carries more than one idea.
+
+36 sentence(s) over 30 words.
+    36  longest  58w at line 400   docs/user-guide/sensitivity.md
+    line 400, 58w: The last table puts the covariates you named in on the grid's scales: on the treatment axi
+    line 575, 57w: They perturb the mean outcome of each treatment group (arm) and their contrasts and ratios
+    line 535, 52w: The bounds cover fits of one treatment given once with (the default method), (a variant wh
+    line 413, 49w: Here sits at 0.26 on the treatment axis and 1.10 on the outcome axis, beyond the largest v
+    line 438, 48w: The default estimator of it is doubly robust in a narrow sense: its error is second order 
+  Split one only where it carries more than one idea.
+
+5 sentence(s) over 30 words.
+     5  longest  62w at line 125   docs/user-guide/survival-competing-events.md
+    line 125, 62w: The printed interval is for the change in relapse risk by time 4 from giving only the part
+    line 55, 55w: The fit models staying in follow-up and staying free of the prevented event as two separat
+    line 125, 47w: The estimate also needs two conditions no data can check unless the two parts were given a
+    line 70, 37w: :::{dropdown} Details: where eliminate= works, and its study With one cause left, and work
+    line 60, 36w: The question also needs a world where the event could be prevented, which may not exist fo
+  Split one only where it carries more than one idea.
+
+23 sentence(s) over 30 words.
+    23  longest  62w at line 238   docs/user-guide/survival-fitting.md
+    line 238, 62w: Further horizons cost much less than the first, because the horizons share those models: a
+    line 133, 56w: :::{dropdown} Details: what the hazard model refuses, and its studies With a treatment at 
+    line 254, 52w: The ordinary hazard fit gives a valid confidence interval when the event model and the tre
+    line 3, 50w: This page covers the estimation options that change how it gets there: a fit that keeps th
+    line 238, 47w: They are the prices states, on one core, for horizon 20 of a design with 20 nodes and the 
+  Split one only where it carries more than one idea.
+docs/user-guide/survival.md:384  paragraph-length  7 sentences: The design function receives each plan's nam...
+
+18 sentence(s) over 30 words.
+    18  longest  68w at line 3     docs/user-guide/survival.md
+    line 3, 68w: Use this page when the outcome is whether and when an event happens, such as readmission o
+    line 123, 57w: When more than 5% of the people still event-free and following a plan at a time point had 
+    line 58, 54w: The method then works backward in time, regressing each step's predictions on what was kno
+    line 330, 54w: With many people and times recorded to the minute, the fit warns before it starts when it 
+    line 117, 49w: The fit limits the product of that chance and the chance of staying in follow-up, not the 
+  Split one only where it carries more than one idea.

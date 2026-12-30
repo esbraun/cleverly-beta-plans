@@ -1,0 +1,7 @@
+tmle src/cleverly/__init__.py
+bringing up nodes...
+Full failure IDs in companion .failures file where applicable.
+FAILED tests/unit/test_parametric_gformula_design.py::test_the_committed_rows_label_their_inference
+FAILED tests/unit/test_replicate_weight_ltmle_design.py::test_the_committed_pilot_recomputes_and_licenses_the_run
+FAILED tests/unit/test_unseen_history_status.py::test_an_estimate_at_zero_with_a_missing_history_withholds
+88 failed, 26431 passed, 57 skipped, 3 xfailed, 37450 warnings, 19 errors in 5694.15s (1:34:54)

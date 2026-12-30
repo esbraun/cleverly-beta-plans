@@ -1,0 +1,21 @@
+tmle src/cleverly/__init__.py
+T/V FAIL AssertionError assert e._added == e._hidden > 0
+restored PASS test_flag_limit
+curve variance FAIL AssertionError assert p._added == 0 and p.support == PLAIN
+restored PASS test_flag_reported_variance
+one decision FAIL AssertionError assert one._added == pytest.approx(e._hidden)
+restored PASS test_flag_one_decision
+no label FAIL AssertionError assert e.support.label == "experimental" and e._flag and e._flag in e.support.reason
+restored PASS test_flag_limit
+no part FAIL AssertionError assert e._added == e._hidden > 0
+restored PASS test_flag_limit
+redecide at end FAIL AssertionError assert ref.std_error**2 == pytest.approx(end.variance + start._added)
+restored PASS test_flag_end
+count identities FAIL AssertionError assert item.components[0]._record.decisions == 1
+restored PASS test_flag_one_decision
+retain replay reason FAIL AssertionError assert e.support == replayed.support and e._added == replayed._added
+restored PASS test_flag_replay
+combine displayed records FAIL ValueError return median_estimates(with_precedent_status([{"ate": x} for x in items]))["ate"]
+restored PASS test_flag_median
+copy report flag FAIL AssertionError assert carry_support({"ate": low}, {"ate": m})["ate"].support == PLAIN
+restored PASS test_flag_median

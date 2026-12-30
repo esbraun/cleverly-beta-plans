@@ -1,0 +1,7 @@
+tmle src/cleverly/__init__.py
+bringing up nodes...
+Full failure IDs in companion .failures file where applicable.
+FAILED tests/unit/test_support_rows.py::TestCases::test_a_case_classifies_to_its_own_row[C09.learners-canonical-ctmle-sequences-binary_learners]
+FAILED tests/unit/test_support_rows.py::test_a_collaborative_fit_that_sets_submodel_alpha_matches_no_row[C09.learners-canonical-ctmle-sequences-binary_learners]
+FAILED tests/unit/test_underflow_rerun.py::test_a_moved_carried_row_changes_the_receipt
+356 failed, 22355 passed, 29 skipped, 64375 warnings, 16 errors in 4715.84s (1:18:35)

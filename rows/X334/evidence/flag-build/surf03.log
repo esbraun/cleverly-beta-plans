@@ -1,0 +1,39 @@
+tmle src/cleverly/__init__.py
+120 ate_regimen[odds x2 vs natural course] psi 0.06749554446099548 V 0.0003197925616047198 T 0.000338612601212807 applied 0.000338612601212807 flag True experimental
+99% -0.004236035989371251 0.13544647099478135
+120 saved 3
+band 3 2.2626825323875424 experimental
+band 3 2.5320924215388803 experimental
+summary 8684
+fast (0.06749554446099548, 0.017882744800637285)
+(0.01, 1.0) ate_regimen[odds x2 vs natural course] psi 0.06749554446099548 V 0.0003197925616047198 T 0.000338612601212807 applied 0.000338612601212807 flag True experimental
+99% -0.004236035989371251 0.13544647099478135
+(0.05, 1.0) ate_regimen[odds x2 vs natural course] psi 0.06749554446099548 V 0.0003197925616047198 T 0.00033861148055029904 applied 0.00033861148055029904 flag True experimental
+99% -0.004235974942669626 0.135446413165581
+refuter z = +2.44, the normal-equivalent z of the p-value that inverts the asymmetric interval; the estimate is +2.63 SE from zero
+assess AssessmentReport
+summary True
+assessment True
+plot True
+row True
+table True
+derived experimental An input contrast was flagged because few deciding rows show both outcomes. No variance was added for this in the derived interval.
+400 ate_regimen[odds x2 vs natural course] psi 0.06776920159927424 V 0.00010783723702655998 T 8.159957231827673e-06 applied 0.0 flag False experimental
+99% 0.04037967309070518 0.09475550037720995
+400 saved 3
+band 3 2.309149883613707 experimental
+band 3 2.090998480605019 experimental
+summary 5884
+fast (0.06776920159927424, 0.01038447095554511)
+(0.01, 1.0) ate_regimen[odds x2 vs natural course] psi 0.06776920159927424 V 0.00010783723702655998 T 8.159957231827673e-06 applied 0.0 flag False experimental
+99% 0.04037967309070518 0.09475550037720995
+(0.05, 1.0) ate_regimen[odds x2 vs natural course] psi 0.06776920159927424 V 0.00010783723702655998 T 8.159957231827673e-06 applied 0.0 flag False experimental
+99% 0.04037967309070518 0.09475550037720995
+refuter z = +6.05, the normal-equivalent z of the p-value that inverts the asymmetric interval; the estimate is +6.53 SE from zero
+assess AssessmentReport
+summary False
+assessment False
+plot False
+row False
+table False
+derived experimental 

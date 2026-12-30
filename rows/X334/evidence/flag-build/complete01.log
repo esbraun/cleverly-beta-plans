@@ -1,0 +1,13 @@
+tmle src/cleverly/__init__.py
+half_a 400
+half_a 500
+half_a 600
+half_a 700
+half_a 738 319 0.43224932249322495 1.0 1.0
+none_a 400
+none_a 500
+none_a 600
+none_a 700
+none_a 800
+none_a 900
+none_a 1000 275 0.275 0.975 0.9668965517241379

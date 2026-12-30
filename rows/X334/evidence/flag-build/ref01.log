@@ -1,0 +1,7 @@
+tmle src/cleverly/__init__.py
+120 ate_regimen[odds x2 vs natural course] psi 0.06749554446099548 V 0.0003197925616047198 T 0.000338612601212807 applied 0.000338612601212807 flag True experimental
+99% -0.004236035989371251 0.13544647099478135
+RefutationResult(ate_regimen[odds x2 vs natural course], 1 test, no pass or fail)
+400 ate_regimen[odds x2 vs natural course] psi 0.06776920159927424 V 0.00010783723702655998 T 8.159957231827673e-06 applied 0.0 flag False experimental
+99% 0.04037967309070518 0.09475550037720995
+RefutationResult(ate_regimen[odds x2 vs natural course], 1 test, no pass or fail)

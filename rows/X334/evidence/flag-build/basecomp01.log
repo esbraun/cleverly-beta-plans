@@ -1,0 +1,16 @@
+base src/cleverly/__init__.py
+G49.in_sample 42 unflagged positive T 0
+G63.held.cross_fitted 15 unflagged positive T 0
+G31.survival 15 unflagged positive T 0
+73103 21 unflagged positive T 0
+median 21 unflagged positive T 0
+split0 21 unflagged positive T 0
+split1 21 unflagged positive T 0
+73192 21 unflagged positive T 0
+ipsi400 3 unflagged positive T 0
+(400, (0.01, 1.0)) 3 unflagged positive T 0
+(400, (0.05, 1.0)) 3 unflagged positive T 0
+ipsi800 3 unflagged positive T 0
+(800, (0.01, 1.0)) 3 unflagged positive T 0
+(800, (0.05, 1.0)) 3 unflagged positive T 0
+estimates 195

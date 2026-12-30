@@ -1,0 +1,8 @@
+tmle src/cleverly/__init__.py
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 91%]
+.....................                                                    [100%]
+================================ lean checkout ================================
+15150 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+237 passed, 449 warnings in 110.82s (0:01:50)

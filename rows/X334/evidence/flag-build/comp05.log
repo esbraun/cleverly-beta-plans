@@ -1,0 +1,20 @@
+tmle src/cleverly/__init__.py
+G49.in_sample 42 unflagged positive T 0
+G63.held.cross_fitted 15 unflagged positive T 0
+G31.survival 15 unflagged positive T 0
+73103 21 unflagged positive T 2
+median 21 unflagged positive T 0
+split0 21 unflagged positive T 2
+split1 21 unflagged positive T 1
+ate_regimen[policy vs never @ t=3] [1.217488468859524, 1.346955328904001] -0.3379333334267616 (-0.36069355837282285, -0.3151731084807003)  0.0
+double -0.6758666668535231 
+ate_regimen[rule vs never @ t=3] [1.2433938008148433, 1.4467150400210744] -0.2999778033725455 (-0.3444334809686522, -0.2555221257764388) In at least half of the splits few of the rows that decide this contrast show both outcomes. No variance was added to the median, so its interval can be far too short. 0.0
+double -0.599955606745091 An input contrast was flagged because few deciding rows show both outcomes. No variance was added for this in the derived interval.
+73192 21 unflagged positive T 2
+ipsi400 3 unflagged positive T 1
+(400, (0.01, 1.0)) 3 unflagged positive T 1
+(400, (0.05, 1.0)) 3 unflagged positive T 1
+ipsi800 3 unflagged positive T 0
+(800, (0.01, 1.0)) 3 unflagged positive T 0
+(800, (0.05, 1.0)) 3 unflagged positive T 0
+estimates 195
