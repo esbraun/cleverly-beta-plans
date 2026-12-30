@@ -1,0 +1,23 @@
+== main against main, part 0
+5 n 600 K 1 full True static False weights True largest gap 0.00055 standard errors ('causes', 'cif_regimen[rule, Q @ t=1]', 'estimate') status or label moved: []
+9 n 100 K 3 full True static False weights True largest gap 8.9e-06 standard errors ('causes', 'cif_regimen[ctl, P @ t=3]', 'estimate') status or label moved: []
+10 n 100 K 2 full True static False weights True largest gap 3.3e-06 standard errors ('causes', 'ate_regimen[rule vs ctl, Q @ t=2]', 'estimate') status or label moved: []
+== main against prototype, part 0
+5 n 600 K 1 full True static False weights True largest gap 0.00031 standard errors ('causes', 'cif_regimen[rule, Q @ t=1]', 'estimate') status or label moved: []
+6 n 100 K 2 full True static False weights True largest gap 9.2e-06 standard errors ('causes', 'cif_regimen[rule, P @ t=2]', 'estimate') status or label moved: []
+== main against main, part 1
+1 n 300 K 2 full True static False weights True largest gap 3.1e-05 standard errors ('causes', 'ate_regimen[rule vs ctl, Q @ t=2]', 'estimate') status or label moved: []
+4 n 300 K 3 full True static False weights True largest gap 4.6e-08 standard errors ('causes', 'ate_regimen[rule vs ctl, P @ t=3]', 'estimate') status or label moved: []
+15 n 100 K 3 full True static False weights True largest gap 8.9e-06 standard errors ('causes', 'cif_regimen[rule, Q @ t=3]', 'estimate') status or label moved: []
+18 n 600 K 1 full True static False weights True largest gap 0.0085 standard errors ('causes', 'cif_regimen[rule, P @ t=1]', 'estimate') status or label moved: []
+25 n 300 K 1 full True static False weights True largest gap 0.00025 standard errors ('causes', 'cif_regimen[ctl, Q @ t=1]', 'estimate') status or label moved: []
+27 n 600 K 3 full True static False weights True largest gap 2.6e-06 standard errors ('causes', 'ate_regimen[rule vs ctl, P @ t=3]', 'estimate') status or label moved: []
+28 n 600 K 2 full True static False weights True largest gap 2.6e-06 standard errors ('causes', 'cif_regimen[rule, Q @ t=2]', 'estimate') status or label moved: []
+== main against prototype, part 1
+1 n 300 K 2 full True static False weights True largest gap 1.7e-05 standard errors ('causes', 'ate_regimen[rule vs ctl, Q @ t=2]', 'estimate') status or label moved: []
+4 n 300 K 3 full True static False weights True largest gap 5.2e-08 standard errors ('causes', 'ate_regimen[rule vs ctl, Q @ t=3]', 'estimate') status or label moved: []
+15 n 100 K 3 full True static False weights True largest gap 4.3e-06 standard errors ('causes', 'cif_regimen[rule, Q @ t=3]', 'estimate') status or label moved: []
+18 n 600 K 1 full True static False weights True largest gap 0.0085 standard errors ('causes', 'cif_regimen[rule, P @ t=1]', 'estimate') status or label moved: []
+25 n 300 K 1 full True static False weights True largest gap 0.00025 standard errors ('causes', 'cif_regimen[ctl, Q @ t=1]', 'estimate') status or label moved: []
+27 n 600 K 3 full True static False weights True largest gap 2.6e-06 standard errors ('causes', 'ate_regimen[rule vs ctl, P @ t=3]', 'estimate') status or label moved: []
+28 n 600 K 2 full True static False weights True largest gap 2.6e-06 standard errors ('causes', 'cif_regimen[rule, Q @ t=2]', 'estimate') status or label moved: []
