@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 7 is final. No hold.
-- Branches: none.
+- State: building from plan rev 7. No hold.
+- Branches: cleverly-tmle `claude/project-thread-qe7h19`, from main `3e2fe8ff`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the build, first the count of flagged fits in the studies not yet replayed (plan, section 8).
+- Next step: the count of flagged fits in the studies not yet replayed (plan, section 8).
 
 ## Log
 
@@ -22,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-28: independent challenge checked: 0 blockers, 5 majors, 4 minors. No hold.
 - 2026-12-28: plan rev 6. Static cell piloted (1,000 fits), eight pilots run again, pass probability .94.
 - 2026-12-30: second round of the challenge: 1 blocker, 3 majors, all confirmed. Rev 7 with all pilots run again on cleverly-tmle `3447345d`; a fresh check closes the blocker and the majors.
+- 2026-12-30: claimed for the build.
