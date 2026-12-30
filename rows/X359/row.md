@@ -1,7 +1,7 @@
 ---
 priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
-status: reviewed, study passed, every finding repaired, cleverly-tmle PR 1372 merges once its checks are green
+status: done, cleverly-tmle PR #1372 merged
 owner: independent review of the build
 next: merge cleverly-tmle PR 1372, then close the row
 ---
@@ -29,3 +29,4 @@ next: merge cleverly-tmle PR 1372, then close the row
 - 2026-12-30: X380 reached main during the run. It moves none of 3,900 fits on this study's laws. CI on PR 1372 found that printing the correction check of a declared projection raised an error; fixed at `f723e57d`, with a printed fixture.
 - 2026-12-30: last two readings: [the study repairs](independent-review-study-2.md) (1 blocker, 2 majors, 1 minor) and [the printed check and the new row](independent-review-last.md) (3 majors, 4 minors). The run stands. All repaired at cleverly-tmle `2db9771c`; the whole-study probability is 0.932 with every check counted.
 - 2026-12-30: [closing check of the repairs](independent-review-last-2.md): 1 blocker, 1 major, 2 minors, the study stands, no further reading asked. Repaired at cleverly-tmle `97247dde`: the study page and the design test say that the figure of about 0.93 leaves out verdicts that must also hold when lost fits count against them (the run lost none); the printed rows say what a total correction is and that the totals go through one joint solve; the row's limits state the Student t threshold and the withholding below three; `joint.txt` is marked as superseded. Hold cleared.
+- 2026-12-30: cleverly-tmle PR #1372 merged as `32bbb935`, every CI job green. X356 can be built and X361 planned. X356 keeps a copy of the plan, X361 the scripts it names.
