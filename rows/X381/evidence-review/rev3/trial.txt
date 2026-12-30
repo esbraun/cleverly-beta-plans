@@ -1,0 +1,14 @@
+the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+difference True ref support miss [40.  0.  0.] mean se/oracle or delta, mean z or eq, sd [0.99913589 0.65618482] 0.654012141050571
+the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+log_ratio True ref support miss [40.  0.  0.] mean se/oracle or delta, mean z or eq, sd [0.99612841 0.63631523] 0.5910715520374105
+the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+difference False ref support miss [40.  0.  0.] mean se/oracle or delta, mean z or eq, sd [ 0.99913589 21.75639418] 7.1580489067294915
+the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+log_ratio False ref support miss [40.  0.  0.] mean se/oracle or delta, mean z or eq, sd [ 0.99612833 21.58536842] 7.196458748610011
+Counter({'dropped': 603, ('pred', 'ok'): 240, ('round', 'ok'): 240, ('binary', 'ok'): 240, ('recal', 'ok'): 240, ('sameSplit', 'ok'): 240})
+plain Counter({'lower': 22}) [('difference', 42, array([5.79748558e-08, 4.03450748e-07])), ('log_ratio', 20, array([1.33916315e-08, 7.09976523e-08]))]
+tiny Counter({'lower': 18}) [('difference', 42, array([1.36815100e-07, 8.57379054e-07])), ('log_ratio', 24, array([1.97522780e-08, 1.80178436e-07]))]
+row Counter({'lower': 18, "the scores 'S' and 'Z' are too close for": 1}) [('difference', 42, array([3.15992564e-07, 2.06054860e-06])), ('log_ratio', 23, array([4.95666875e-08, 4.62217222e-07]))]
+cluster Counter({'lower': 20}) [('difference', 42, array([5.09302859e-07, 3.29430999e-06])), ('log_ratio', 22, array([8.34019136e-09, 3.70489544e-08]))]
+arms Counter({'lower': 18}) [('difference', 42, array([6.68859260e-08, 6.75868905e-07])), ('log_ratio', 24, array([3.16727462e-08, 9.76469412e-08]))]

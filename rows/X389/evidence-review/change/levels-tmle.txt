@@ -1,9 +1,0 @@
-False 1 8303ece1bde7 0 []
-False 1 8303ece1bde7 0 []
-False 2 355d7176b535 0 []
-False 2 355d7176b535 0 []
-True 1 dc87080baaa3 0 []
-True 1 dc87080baaa3 0 []
-True 2 acb8ed9395af 0 []
-True 2 acb8ed9395af 0 []
-{'rmst_regimen[never @ t=2]': ('never', None, None, 2, 'rmst'), 'rmtl_regimen[never @ t=2]': ('never', None, None, 2, 'rmtl'), 'rmst_regimen[always @ t=2]': ('always', None, None, 2, 'rmst'), 'rmtl_regimen[always @ t=2]': ('always', None, None, 2, 'rmtl'), 'rmst_regimen[always vs never @ t=2]': ('always', 'never', None, 2, 'rmst'), 'rmtl_regimen[always vs never @ t=2]': ('always', 'never', None, 2, 'rmtl'), 'rmst_regimen[always vs never vs never @ t=2]': ('always vs never', 'never', None, 2, 'rmst'), 'rmtl_regimen[always vs never vs never @ t=2]': ('always vs never', 'never', None, 2, 'rmtl')}

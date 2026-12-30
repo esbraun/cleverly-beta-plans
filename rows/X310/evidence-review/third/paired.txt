@@ -1,0 +1,14 @@
+['stream', 'cell', 'folds', 'split', 'repeats', 'draw', 'estimand', 'psi', 'se', 'lo', 'hi'] ['blip_projection[A1:1.0:intercept]', 'blip_projection[A1:1.0:W]', 'blip_projection[A2:1.0:intercept]', 'blip_projection[A2:1.0:L2]', 'blip_projection[A2:1.0:A1]']
+stored 2 (3000, 5, 5) shown 74920 spikes 0
+stored 5 (3000, 1, 5) shown 15000 spikes 0
+stored 10 (3000, 1, 5) shown 15000 spikes 0
+elapsed 100 105.6958314999938
+elapsed 150 239.85140169993974
+elapsed 200 358.41323890001513
+elapsed 250 478.82768599991687
+elapsed 300 600.1040727999061
+draws 300
+2 paired 7211 median ratio 1.0396381331466138 extremes 6 2
+5 paired 1450 median ratio 1.031608694840263 extremes 0 0
+10 paired 1461 median ratio 1.0319778970568831 extremes 0 0
+split count 2 2100

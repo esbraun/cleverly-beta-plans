@@ -1,6 +1,0 @@
-control 1 pass
-control 2 pass
-rows 1 pass
-rows 2 pass
-main 1 pass
-main 2 pass

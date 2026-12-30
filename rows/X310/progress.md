@@ -99,3 +99,13 @@ One dated entry per step, newest last.
 - 2026-12-27: brief 7 read.
 - 2026-12-27: the page reports the repeated fits of all four estimators, with their three limits. The refusal stays as built: two or more distinct splits run, and the message names five folds. Left: brief 6,
   then the full read, the package of round 1, the roadmap item, a last merge of main and the PR.
+- 2026-12-30: brief 6 and the whole of round 1 read ([reading](readings/round-1.md)). No runs are left. The Google snapshots of brief 6 can go; the five checkpoint branches
+  `claude/x310-*-ckpt` stay until round 1 is packed. The refitted `blip:cs` rows are in the project folder `x310-blip-probe`.
+- 2026-12-30: main `fcae02df` merged (51 conflicts). Round 1 packed at `95eaa256`: the 18 controls and all outcomes read as in [round 1](readings/round-1.md). Tests that main added since fit five or ten folds.
+  Implementation review at `903c754b`: the `drift` learner check refused its own refits on a `TMLE` fit whose split a replicate design caps at 2 to 4 folds. Fixed at `bad89151`, with two
+  sensitivity replays and the learned-rule placebo that passed splits the same way.
+- 2026-12-30: repeat independent review answered at `2787f4b8` ([answers](independent-review-2-check.md)). Affected modules, the static tier, mypy, the docs build and the docs check pass. Next: the repairs are read, then the PR from
+  [pr-body.md](pr-body.md), label `full-ci`. The twins tutorial is still being run again.
+- 2026-12-30: twins tutorial run again, no number changed. Repairs of the third reading at `563bd64b`. The 3,000 `blip:cs` draws are refitted with X380 (project folder `x310-blip-probe`, with the page edit as `x380.patch`);
+  once X380 is on main: merge it, apply the edit, commit the keyed rows, then open the PR.
+- 2026-12-30: the last review clears the hold. X380 merged and its refit committed at `82e9be2a`. Library PR #1373 opened.

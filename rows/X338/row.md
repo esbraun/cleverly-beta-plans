@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: plan being revised for the reach of X340
+status: plan rev 10 ready to build
 owner: local builds (plan)
-next: rev 9 of the plan, then its independent review, then the implementation
+next: build from [plan](plan.md) rev 10 on cleverly-tmle main, which holds X380 (PR 1371). The builder first reads the reviewer's sentence in section 5 ([reading](independent-plan-review-repeat.md))
 ---
 
 ## Log
@@ -22,3 +22,8 @@ next: rev 9 of the plan, then its independent review, then the implementation
 - 2026-12-25: [seventh review](plan-review-7.md): no blocker or major. Rev 8 answers its 3 minors and 1 nit. The plan phase is done.
 - 2026-12-28: X340 is merged. An estimate is withheld when its ratio is under .95 **and** its omission reach is at least .65, so a coefficient needs a reach too or uses the ratio alone (`inf`). See `docs/technical-reference/longitudinal-tmle.md` in cleverly-tmle.
 - 2026-12-30: claimed for the revision of the plan.
+- 2026-12-30: [plan](plan.md) rev 9 applies only the joint rule. [Stored draws](probes/joint.md) cover 600 intervals on a single ordinary law. [Sizing](probes/sizing.md) and the [reader inventory](probes/readers.md) are ready for challenge.
+- 2026-12-30: [independent challenge](independent-plan-review.md) of rev 9: amend, 1 blocker, 1 major, 6 minors, all found by the challenge. The joint rule alone stands. Blocker: a registered gate and a second design at the default bound lose 31% and 21% of a term's intervals, above the plan's own 1% stop. Major: the replay can be bounded by a mechanism-only screen.
+- 2026-12-30: [Rev 10](plan.md) answers all eight [checked findings](independent-plan-review-check.md). The owner decision and amendment reading remain open.
+- 2026-12-30: [reading of the amendment](independent-plan-review-repeat.md): implement once the owner accepts, 0 blockers, 0 majors, 2 minors. The reviewer added one sentence to section 5: a large loss in an ordinary design that the owner has not seen goes to the owner.
+- 2026-12-30: Eric accepts the lost intervals at the default bound (decision card, 17:17Z). The hold is lifted. X380 is merged.

@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: plan rev 1 waits for its independent challenge; statistical
-owner: plan thread of X381 (claimed 2026-12-30)
-next: the independent challenge of [plan rev 1](plan.md), then the build after X345 has merged
+status: plan rev 4 final, ready to build, local builds; statistical
+owner: local builds (build), queued
+next: the build from [plan rev 4](plan.md) at cleverly-tmle `fcae02df`, with the replay of its section 5, then the independent review of the finished change
 ---
 
 ## Log
@@ -18,3 +18,15 @@ next: the independent challenge of [plan rev 1](plan.md), then the build after X
 - 2026-12-30: claimed for the third plan attempt, by a session that wrote neither of the two.
 - 2026-12-30: the requirement on units judged on its own before planning. Right in substance, one condition short: the gap between units vanishes against the standard error only when both nuisances converge, not the outcome regressions alone ([decision](decision.md), second correction). [X392](../X392/scope.md) opened for the Jacobian of the reported interval, which no supported interval rests on.
 - 2026-12-30: [plan rev 1](plan.md). The calibration is solved in a centred and scaled coordinate, and the risk columns of the log-ratio scale are centred and scaled too. That second step removes the low coverage at very small units, which came from a lost direction. No supported ordinary interval is lost in 2,288 paired fits, and no study reruns. A nanosecond time stamp shows the defect today, so it needs no exotic unit.
+- 2026-12-30: the [independent review](independent-plan-review.md) of plan rev 1: stop, 2 blockers, 5 majors, 2 minors. The [check](independent-plan-review-check.md) ran its scripts and confirms all nine. Hold set.
+- 2026-12-30: the blockers that the review found: a supported fit of two close scores fails or loses its label, and the paired interval collapses to a supported point at 1e-20. Both are in today's code too, the first at other offsets.
+- 2026-12-30: the majors that the review found: row order changes the fit through rows of weight 0; the line at a high level cannot be read from the reported covariance; the coverage claim with wrong regressions held for two laws only; T8 rejected correct results; the replay of the study could not decide its stop.
+- 2026-12-30: [plan rev 2](plan.md). The fallback of the rank search starts from the widest rank, which removes the failures at every offset tried, where a looser cut only moved them. The paired row is built from the difference of the scores. All registered log-ratio draws of the study were refitted with the trial: no fit fails and no verdict changes.
+- 2026-12-30: the [second review](independent-plan-review-repeat.md): amend, 1 blocker, 4 majors, 1 minor. The two blockers of the first are closed. The [check](independent-plan-review-repeat-check.md) confirms all six.
+- 2026-12-30: the blocker that the second review found: for two scores about 1e-11 apart the fit drops the direction of their difference, and the paired interval is a sixth of its length and `supported`. Today's code has it too.
+- 2026-12-30: the majors that the second review found: the gate on ordinary fits did not say how it treats a change of rank; a value on a row of weight 0 switches off the check for a fitted curve; T8 passed a one-step in raw coordinates; the replay comparison kept committed values for missing draws.
+- 2026-12-30: [plan rev 3](plan.md). A comparison whose difference the fit has lost is refused, by two conditions that are read only when a direction was dropped. No registered draw and no ordinary fit meets it.
+- 2026-12-30: the [closing read of rev 3](independent-plan-read-rev3.md): not closed, 1 blocker, nothing else. The [check](independent-plan-read-rev3-check.md) confirms it.
+- 2026-12-30: the blocker that the closing read found: the refusal does not see where the noise is. With scores 1e-12 apart and noise a thousand times larger on some rows, 59 of 60 fits read `supported` and 52 miss.
+- 2026-12-30: [plan rev 4](plan.md). The refusal also reads the error that the lost part can leave, in standard errors of the row. It refuses every wrong fit of the closing read and none of 6,442 practical comparisons. If the next read finds this rule wrong too, there is no further round on it: `compare=` is refused for every pair whose gap is so small that a direction was dropped, by a plain threshold on the gap, and the finer rule gets a row of its own.
+- 2026-12-30: the [read of plan rev 4](independent-plan-read-rev4.md): the blocker is closed and the hold can be cleared, 0 blockers, 0 majors, 3 minors. The [check](independent-plan-read-rev4-check.md) reran its scripts and confirms the three. They are wording, and are in the plan. Hold lifted on that finding.

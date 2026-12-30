@@ -1,0 +1,2 @@
+tests/unit/test_longitudinal_mixed_node_sites.py::test_every_one_column_treatment_read_sits_in_a_dispatching_function
+1 passed in 7.96s

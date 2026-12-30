@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: independent review of plan rev 4: the floors are closed, one blocker on working models is still open, with a tested fix
-owner: free for the session that writes rev 5
-next: plan rev 5, limited to the findings of the [review of rev 4](independent-plan-review-rev4.md), then the same reviewer reads that amendment. The build waits until X345 and X353 are merged
-hold: no build until an independent review finds finding 1 and 2 of [independent-plan-review-rev4.md](independent-plan-review-rev4.md) closed
+status: plan rev 5 final, independent review closed. X345 is merged (`fcae02df`). Waits for X353 to merge
+owner: free
+next: build after X353 merges. Before it, compare declarations and readers with the [gate list](replay-gates.md). The floor runs (cap 800 CPU-hours) start after X380, X353 and X385 have merged
+hold: no build until X353 is merged
 ---
 
 ## Log
@@ -21,3 +21,7 @@ hold: no build until an independent review finds finding 1 and 2 of [independent
 - 2026-12-30: [plan rev 4](plan.md) tests working models by separate groups and puts all 281 reachable entries of the floor table at 40 ([answers](rev4-answers.md)).
 - 2026-12-30: the [independent review](independent-plan-review-rev4.md) of rev 4 finds 1 blocker, 1 major and 4 minors. The blocker: with a centred or scaled group code the exact arithmetic misses 21 of 21 intervals that all fail. A floating-point form catches them. The major: the floor steps do not fit with X353, which lands first.
 - 2026-12-30: the old few-cluster draws come out equal, and X337 changed the fits ([check](draws-check.md)). The replay of section 5 must compare two fits on one library. X337 left no record for `few-cluster-longitudinal-designs`.
+- 2026-12-30: [plan rev 5](plan.md) answers the review of rev 4 ([answers](rev5-answers.md)). The [independent review](independent-plan-review-rev5.md) closes both findings and the minors. It finds 2 majors in section 5: nine floors of one-visit fits are missing, and the replay is far too wide. With the fix the replay costs at most 160 CPU-hours.
+- 2026-12-30: section 5 has both fixes of the review of rev 5, the reviewer compared the text and lifted the review's hold. Only the merges of X345 and X353 hold the build.
+- 2026-12-30: the [gate list](replay-gates.md) of the replay is made and [checked](evidence-review/gates/README.md). 76 of 245 studies have reachable gates, 1,388 cells are closed, none could turn so far, 1,259 wait for fits after the merges (4 to 44 CPU-hours). The floor runs may be split into shards of whole keys. A cap of 800 CPU-hours is proposed, and 384 stays in force until the owner agrees.
+- 2026-12-30: Eric chose "Measure the main designs": after X380, X353 and X385 have merged, one campaign measures the few-cluster minimums again on that main, about 430 CPU-hours and 900 at most. For X385 this raises the floor cap from 384 to 800 CPU-hours, with 342 expected for the frozen queue. No run starts before the merges, and none holds one up. The twelve other designs of X54 stay unmeasured, and their 64 working-model minimums go to 40.

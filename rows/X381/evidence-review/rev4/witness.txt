@@ -1,0 +1,53 @@
+bounded 60 4000
+<class 'cleverly.exceptions.DataError'> the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+Counter({"the scores 'S' and 'Z' are too clos": 60})
+8130 1e-08 [True, 3.0, 0.0, 0.0, np.float64(1.2922741030388746e-09), np.float64(-0.19164902350395238), np.float64(1.009924963049102), True, True]
+1e-08 60 mean [1.00000000e+00 3.00000000e+00 0.00000000e+00 0.00000000e+00
+ 1.99832784e-08 1.98860139e-02 1.00410939e+00 9.50000000e-01
+ 9.50000000e-01] sd 0.9953075561483499 minmax [0.00000000e+00 0.00000000e+00 5.80127588e-11] [0.00000000e+00 0.00000000e+00 3.27454761e-07] supported misses 3.0
+Counter()
+bounded 15 20000 wrong
+<class 'cleverly.exceptions.DataError'> the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+Counter({"the scores 'S' and 'Z' are too clos": 15})
+8130 1e-08 [True, 3.0, 0.0, 0.0, np.float64(2.2507197472982674e-09), np.float64(1.6501245469645864), np.float64(1.1183520563472487), True, True]
+1e-08 15 mean [1.00000000e+00 3.00000000e+00 0.00000000e+00 0.00000000e+00
+ 1.05778235e-07 2.07194306e-01 1.25491344e+00 9.33333333e-01
+ 9.33333333e-01] sd 1.2709921936091952 minmax [0.00000000e+00 0.00000000e+00 7.83939669e-10] [0.00000000e+00 0.00000000e+00 5.72706506e-07] supported misses 1.0
+Counter()
+cubic
+refused 8130
+8130 gap [True, 3.0, 0.0, 0.0, np.float64(1.9062935750491918), np.float64(1.0011394009653534), True]
+refused 8131
+refused 8132
+refused 8133
+refused 8134
+refused 8135
+refused 8136
+refused 8137
+refused 8138
+refused 8139
+refused 8140
+refused 8141
+refused 8142
+refused 8143
+refused 8144
+refused 8145
+refused 8146
+refused 8147
+refused 8148
+refused 8149
+refused 8150
+refused 8151
+refused 8152
+refused 8153
+refused 8154
+refused 8155
+refused 8156
+refused 8157
+refused 8158
+refused 8159
+gap 30 [1.         3.         0.         0.         0.28819061 1.00075882
+ 0.93333333] sd 1.0671543245998947 max delta,eq [0. 0.]
+omit 30 20000
+<class 'cleverly.exceptions.DataError'> the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+Counter({"the scores 'S' and 'Z' are too clos": 30})

@@ -1,0 +1,7 @@
+base/src/cleverly/__init__.py
+Q pass max curve gap 1.509903313490213e-14
+max tilt 5.551115123125783e-17
+Q-only pass max curve gap 1.2434497875801753e-14
+g pass max curve gap 3.3306690738754696e-15
+SE [0.04084156701866975, 0.039347798017437936] expected [0.04084157 0.0393478 ]
+multi pass max curve gap 2.398081733190338e-14

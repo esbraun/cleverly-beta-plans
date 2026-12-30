@@ -1,0 +1,8 @@
+5 [3] original True -2.0859275377499777 -2.0859275379291664 None
+RefutationTest(random_common_cause, mean=-2.07, sd=0.0252, no pass or fail)
+5 [3] original True -2.118645223093628 -2.118645223227098 None
+RefutationTest(random_common_cause, mean=-2.1, sd=0.0382, no pass or fail)
+2 [1576890651, 755404144, 607385081] original True -2.0783623958412543 -2.078362396221116 None
+RefutationTest(random_common_cause, mean=-2.06, sd=0.0271, no pass or fail)
+2 [3, 3, 3] original True -2.094253513765074 -2.094253514067157 None
+RefutationTest(random_common_cause, mean=-2.07, sd=0.0502, no pass or fail)

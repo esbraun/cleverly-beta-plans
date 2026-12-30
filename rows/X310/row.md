@@ -1,9 +1,9 @@
 ---
 order: 294
 title: [Audit two-fold single-split coverage](scope.md)
-status: five folds pass for `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI`, two folds do not; every repeated fit is read; only the `BlipProjection` second look is left to run
-owner: thread "Build two-fold coverage study (X310)"
-next: Google draws the `BlipProjection` second look (`rows/X310/runner-brief-6.md`, due about December 31); then the row thread reads it, and the registration thread packs round 1 and opens the library PR.
+status: library PR #1373 open, waiting for CI
+owner: thread "Prepare two-fold study registration [X310]"
+next: merge the library PR when CI is green, then close the row.
 ---
 
 ## Log
@@ -31,3 +31,9 @@ next: Google draws the `BlipProjection` second look (`rows/X310/runner-brief-6.m
 - 2026-12-25: round 2, stage 1 read ([reading](readings/round-2-stage-1.md)): all controls hold, five folds pass every gate in both cells, two folds under-cover against ten with adaptive learners. The declared second look of `tmle:ad` remains ([brief 9](runner-brief-9.md)).
 - 2026-12-25: round 2 of `TMLE` read in full ([reading](readings/round-2.md)): two folds a K defect, five folds pass every gate, all controls hold.
 - 2026-12-27: repeated two-fold fits of `SequentialDR` and `LongitudinalIPSI` read ([reading](readings/repeat-sdr-ipsi.md)): a clean repair for `LongitudinalIPSI`, not for `SequentialDR`, which withholds 5.8% of its standard errors. The refusal stays as built.
+- 2026-12-30: round 1 read in full with brief 6 ([reading](readings/round-1.md)): `BlipProjection` passes at five folds and is undetermined at two. Stored fits checked on today's main: only `BlipProjection` has a new standard error, and its five-fold pass stands.
+- 2026-12-30: main `fcae02df` merged, round 1 packed, implementation review of the result clean of blockers (1 major, 5 minors, fixed). The major changed when a refit is refused, so the finished change goes to a repeat independent review.
+- 2026-12-30: [repeat independent review](independent-review-2.md) of `962e6322`: 1 blocker, 4 majors, 1 minor, all repaired at `2787f4b8` ([answers](independent-review-2-check.md)). One part of the blocker is answered in text and waits for the reviewer.
+- 2026-12-30: X380 (cleverly-tmle PR 1371) moves some `BlipProjection` standard errors. The library PR of X310 owes a row in `recorded-before.md` that names X380, and a note on its evidence page.
+- 2026-12-30: [reading of the repairs](independent-review-3.md): 1 blocker, 4 majors, 1 minor. Repaired at `563bd64b`, except saved results (no compatibility is kept) and the records of single splits, which X403 takes ([answers](independent-review-2-check.md)).
+- 2026-12-30: [independent review](independent-review-4.md) of `563bd64b`: may merge, 0 blockers, 0 majors, 1 minor (a sentence, fixed). Hold lifted. Main with X380 merged at `82e9be2a`: the refitted `blip:cs` draws hold no outlying standard error and five folds still pass.

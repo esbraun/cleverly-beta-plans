@@ -90,6 +90,24 @@ def observed_mean(taken,known,y,ref,g,full,raw,seen,res_ref,res_obs,pred,b1,b0,k
         with np.errstate(divide="ignore"): r=max(_cuts(abs(l1+l0)[use],mass[use],o[use],pred[use,a],alpha),_reach((mass/np.where(g[:,a]>0,raw[:,a],1.))[use],mass[use],o[use],alpha))
         e=np.where(f,l1*np.nan_to_num(res_ref)+l0*np.nan_to_num(res_obs),0.);T+=max(0.,(r/total/z)**2-(e**2).sum()/total**2)
     return T
+def tilt_check(taken,known,y,ref,g,full,raw,seen,res_ref,res_obs,pred,b1,b0,kappa,pi,gamma,alpha=.05):
+    """The added variance of a tilted contrast twice: with the slope kappa (as `observed_mean`) and with the exact change of the tilted mean. Over a cut
+    whose m followers show one value, the unseen risk moves from that value by q = 1 - (alpha/2)^(1/m), or by 1 without followers. The slope understates
+    the change when gamma > 0 and all followers had the event, or gamma < 0 and none had. Returns both parts and, for the widest exact cut, m and its value."""
+    from cleverly.inference.node_variance import hazard_bound
+    n=len(taken);z=reference_quantile(alpha);t=np.exp(gamma);mean=lambda u,p:p*u+(1-p)*t*u/(1+(t-1)*u);A=B=0.;where=(0.,np.nan,np.nan)
+    for a in range(g.shape[1]):
+        on=b1*(a==ref);base=abs(on+b0*g[:,a]);k=kappa[:,a];l1=k*on/full[:,a];l0=k*b0/seen[:,a];f=(taken==a)&known;o=np.where(f,y,np.nan);use=base>0;P=pi[:,a];lin=ex=0.;at=(np.nan,np.nan)
+        for order,value in((abs(l1+l0),None),(base*k/raw[:,a],None),(-pred[:,a],0),(pred[:,a],1)):
+            ix=np.flatnonzero(use);ix=ix[np.argsort(-order[ix],kind="stable")];c=order[ix];v=o[ix];s_=np.isfinite(v);m=np.cumsum(s_);lo=np.minimum.accumulate(np.where(s_,v,np.inf));hi=np.maximum.accumulate(np.where(s_,v,-np.inf))
+            end=np.r_[abs(np.diff(c))>1e-9*np.maximum(abs(c[1:]),abs(c[:-1])),True];hid=(lo==hi) if value is None else (lo==value)&(hi==value)
+            for j in np.flatnonzero(end&((m==0)|hid)):
+                S=ix[:j+1];q=hazard_bound(int(m[j]),alpha) if m[j] else 1.;lin=max(lin,q*(base*k)[S].sum())
+                d=base[S].sum() if m[j]==0 else (base[S]*((1-mean(1-q,P[S])) if lo[j]==1 else mean(q,P[S]))).sum()
+                if d>ex: ex=d;at=(m[j],lo[j] if m[j] else np.nan)
+        e=np.where(f,l1*np.nan_to_num(res_ref)+l0*np.nan_to_num(res_obs),0.);V=(e**2).sum()/n**2;A+=max(0.,(lin/n/z)**2-V);B+=max(0.,(max(lin,ex)/n/z)**2-V)
+        if ex>where[0]: where=(ex,*at)
+    return A,B,where[1:]
 def chosen(T,V,decisions,F=1.3):
     """X334's flag: with several treatment decisions the part is added only where it raises the SE by over F."""
     return T if decisions<=1 or np.sqrt(1+T/V)>F*(1+1e-9) else 0.

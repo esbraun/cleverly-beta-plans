@@ -1,0 +1,9 @@
+LTMLE [0, 0, 0]
+planned Plans 10 to 80 refits, stopping when the Delta(0.5) interval is 0.05 SE wide or less. The fit's refit is not priced (MethodConfigurationError: frozen_seeds holds 3 seeds, of which only 1 are distinct: a repeated seed draws the same split and the same learner seeds, so the fit would combine one split more than once. Pass distinct seeds, one per split.).
+[]
+SDR [0, 0, 0]
+planned Plans 10 to 80 refits, stopping when the Delta(0.5) interval is 0.05 SE wide or less. The fit's refit is not priced (MethodConfigurationError: frozen_seeds holds 3 seeds, of which only 1 are distinct: a repeated seed draws the same split and the same learner seeds, so the fit would combine one split more than once. Pass distinct seeds, one per split.).
+[]
+IPSI [0, 0, 0]
+planned Plans 10 to 80 refits, stopping when the Delta(0.5) interval is 0.05 SE wide or less. The fit's refit is not priced (MethodConfigurationError: frozen_seeds holds 3 seeds, of which only 1 are distinct: a repeated seed draws the same split and the same learner seeds, so the fit would combine one split more than once. Pass distinct seeds, one per split.).
+[]

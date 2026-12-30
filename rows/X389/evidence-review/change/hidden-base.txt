@@ -1,5 +1,0 @@
-matches True
-risk_regimen[never @ t=1] 0.27936 experimental True
-risk_regimen[always @ t=1] 0.21807 experimental False
-risk_regimen[never @ t=1] 0.27936 experimental True
-risk_regimen[always @ t=1] 0.21807 experimental False

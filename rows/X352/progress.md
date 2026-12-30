@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 10 written, S1. On hold until a fresh independent read closes the two blockers.
+- State: plan rev 12 final, S1. The build waits for X334 on main.
 - Branches: `claude/project-thread-4ydajo` in this repo. No library branch.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the fresh read of plan rev 10. The code also waits for X334 on main.
+- Next step: the build, in a new branch, from section 8 of the plan.
 
 ## Log
 
@@ -26,3 +26,6 @@ One dated entry per step, newest last.
 - 2026-12-30: check of the challenge, and plan rev 9 with the records of X334's build.
 - 2026-12-30: second independent round checked, hold set.
 - 2026-12-30: plan rev 10, with the rule for missing outcomes and tilted bounds and the cell `paf_missing`.
+- 2026-12-30: closing read checked; plan rev 11 withholds the tilted bounds with few responders of one outcome value; X399 opened.
+- 2026-12-30: plan rev 12, the corrections of the comparison.
+- 2026-12-30: review hold lifted, plan final.

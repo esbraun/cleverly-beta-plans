@@ -1,0 +1,45 @@
+A default fits 400 errors 0 full open 0 refits open 0.000
+   ate                          kept           400 (full open 0, X369 item 0) RMS SE/dev 1.050 cover 0.965 default 0.965 
+A .1x5 fits 400 errors 0 full open 212 refits open 0.531
+   ate                          taken          364 (full open 212, X369 item 364) RMS SE/dev 1.059 cover 0.964 default 0.964 
+   ate                            full solved  152 (full open 0, X369 item 152) RMS SE/dev 1.025 cover 0.954 default 0.954 
+   ate                            full open    212 (full open 212, X369 item 212) RMS SE/dev 1.084 cover 0.972 default 0.972 
+   ate                          kept            36 (full open 0, X369 item 0) RMS SE/dev 0.965 cover 0.972 default 0.972 not judged
+A 1e-5x1 fits 400 errors 0 full open 400 refits open 1.000
+   ate                          taken          400 (full open 400, X369 item 400) RMS SE/dev 1.038 cover 0.963 default 0.965 
+   ate                            full open    400 (full open 400, X369 item 400) RMS SE/dev 1.038 cover 0.963 default 0.965 
+A .05x20 relative fits 400 errors 0 full open 0 refits open 0.000
+   ate                          kept           400 (full open 0, X369 item 0) RMS SE/dev 1.050 cover 0.965 default 0.965 
+A .05x20 sample_size fits 400 errors 0 full open 0 refits open 0.000
+   ate                          kept           400 (full open 0, X369 item 0) RMS SE/dev 1.038 cover 0.975 default 0.965 
+A .05x20 scaled_var fits 400 errors 0 full open 0 refits open 0.000
+   ate                          kept           400 (full open 0, X369 item 0) RMS SE/dev 1.077 cover 0.973 default 0.965 
+B default fits 400 errors 0 full open 0 refits open 0.000
+   ate                          kept           400 (full open 0, X369 item 0) RMS SE/dev 1.051 cover 0.965 default 0.965 
+B .1x5 fits 400 errors 0 full open 308 refits open 0.761
+   ate                          taken          390 (full open 308, X369 item 390) RMS SE/dev 1.083 cover 0.969 default 0.969 
+   ate                            full solved   82 (full open 0, X369 item 82) RMS SE/dev 1.072 cover 0.963 default 0.963 
+   ate                            full open    308 (full open 308, X369 item 308) RMS SE/dev 1.086 cover 0.971 default 0.971 
+   ate                          kept            10 (full open 0, X369 item 0) RMS SE/dev 0.554 cover 0.800 default 0.800 not judged
+C default fits 400 errors 0 full open 0 refits open 0.000
+   ate                          kept           400 (full open 0, X369 item 0) RMS SE/dev 0.971 cover 0.938 default 0.938 
+C alpha .99 fits 400 errors 0 full open 0 refits open 0.000
+   ate                          kept           400 (full open 0, X369 item 0) RMS SE/dev 0.971 cover 0.938 default 0.938 
+D default fits 400 errors 0 full open 0 refits open 0.000
+   ate_regimen[one vs zero]     kept           368 (full open 0, X369 item 0) RMS SE/dev 0.998 cover 0.946 default 0.946 
+   ey_regimen[one]              kept           368 (full open 0, X369 item 0) RMS SE/dev 1.155 cover 0.992 default 0.992 
+   ey_regimen[zero]             kept           400 (full open 0, X369 item 0) RMS SE/dev 1.013 cover 0.955 default 0.955 
+D bound .03 fits 400 errors 0 full open 89 refits open 0.265
+   ate_regimen[one vs zero]     taken          224 (full open 89, X369 item 224) RMS SE/dev 0.999 cover 0.960 default 0.955 
+   ate_regimen[one vs zero]       full solved  135 (full open 0, X369 item 135) RMS SE/dev 1.048 cover 0.970 default 0.970 
+   ate_regimen[one vs zero]       full open     89 (full open 89, X369 item 89) RMS SE/dev 0.933 cover 0.944 default 0.933 
+   ate_regimen[one vs zero]     kept           176 (full open 0, X369 item 43) RMS SE/dev 1.351 cover 0.938 default 0.931 
+   ey_regimen[one]              taken          224 (full open 89, X369 item 224) RMS SE/dev 1.137 cover 0.759 default 1.000 UNSOUND
+   ey_regimen[one]                full solved  135 (full open 0, X369 item 135) RMS SE/dev 1.902 cover 1.000 default 1.000 
+   ey_regimen[one]                full open     89 (full open 89, X369 item 89) RMS SE/dev 0.340 cover 0.393 default 1.000 UNSOUND
+   ey_regimen[one]              kept           176 (full open 0, X369 item 43) RMS SE/dev 2.396 cover 0.983 default 0.979 
+   ey_regimen[zero]             taken          224 (full open 89, X369 item 224) RMS SE/dev 1.015 cover 0.955 default 0.951 
+   ey_regimen[zero]               full solved  135 (full open 0, X369 item 135) RMS SE/dev 1.024 cover 0.956 default 0.956 
+   ey_regimen[zero]               full open     89 (full open 89, X369 item 89) RMS SE/dev 1.002 cover 0.955 default 0.944 
+   ey_regimen[zero]             kept           176 (full open 0, X369 item 43) RMS SE/dev 1.010 cover 0.960 default 0.960 
+taken and judged 1826 of them in unsound groups 224

@@ -1,0 +1,4 @@
+delta silent [(0.08713535916488536, 0.002837072026057887)] returned instead of raising
+mean wrong [(0.006997666794670204, 0.014414530861159321)] returned instead of raising
+SE cluster [(0.005311801118786151, 0.002945003946965245)] returned instead of raising
+SE replicates [(0.0022060781275118476, 6.471870042143494e-05)] returned instead of raising

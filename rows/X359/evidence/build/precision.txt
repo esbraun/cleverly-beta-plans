@@ -1,0 +1,10 @@
+tmle/src/cleverly/__init__.py
+iterations, score 4 9.530525791291019E-36
+library max probability gap 5.224154997485186e-10
+ref9 max probability gap 3.429094230789076e-10
+library max curve gap in SE 9.402191504617247e-08
+ref9 max curve gap in SE 6.215626133366401e-08
+library actual span residual 9.79799079277383e-08 max probability gap 5.224154997485186e-10
+library projected span residual 1.1267313135307776e-12 max probability gap 8.1601392309949e-15
+ref9 actual span residual 1.227835449641827e-07 max probability gap 3.429094230789076e-10
+ref9 projected span residual 7.402756467018077e-13 max probability gap 9.43689570931383e-16
