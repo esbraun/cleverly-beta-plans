@@ -61,4 +61,4 @@ projection coefficients, and perhaps in part from the X337 outcome limit. The me
 So nothing is rerun. The page prints the outcome with a "Recorded before" row that names this change.
 
 **A known defect shows here too.** On main, 50 of 24,500 split fits (0.2%) report a standard error over 10 times its median, and some over 10,000 times. No stored fit does. This is
-[X380](../../X380/scope.md), here on 500 independent rows with no clusters. X380's repair will change these standard errors once more.
+X380 (closed, cleverly-tmle #1371), here on 500 independent rows with no clusters. X380's repair will change these standard errors once more.
