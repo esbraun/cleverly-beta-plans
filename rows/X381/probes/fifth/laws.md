@@ -11,7 +11,7 @@ The limits are not to be tuned on the draws. If they fail, the rule fails.
 
 **Where .02 comes from.** The error of the paired row is $(P_n-P)\varphi_U-PV+R$, and the reported error is that of $\varphi_U$. $|PV|\le|P_nV|+|(P_n-P)V|$. With $\tau\le.02$, SE(V) is at most .01 of SE(pair). A 95% interval then loses at most $2\cdot1.96\,\phi(1.96)\cdot.01=.0023$ of its coverage by a wrong length, and $1.96\,\phi(1.96)\cdot.02^2<.0001$ by a shift.
 
-**Laws.** Randomized treatment unless stated. $S=.15+.25X$ and $Z=S+\epsilon(X+\delta_0B)$. The fit holds $X$ and drops $B$ at $\epsilon=10^{-12}$. $\delta_0$ is 1e-4, 1e-3, 3e-3 or .009 (times the size of $X$). 40 draws of each, 4,000 rows, three folds, unless stated. "Loud" is noise of SD 1 where $B\ne0$ and .001 to .01 elsewhere.
+**Laws.** Randomized treatment unless stated. $S=.15+.25X$ and $Z=S+\epsilon(X+\delta_0B)$. The fit holds $X$ and drops $B$ at $\epsilon=10^{-10}$. $\delta_0$ is 3e-6, 1e-5, 3e-5, 1e-4, 1e-3, 3e-3 or .009 (times the size of $X$). 40 draws of each, 4,000 rows, three folds, unless stated. "Loud" is noise of SD 1 where $B\ne0$ and .001 to .01 elsewhere.
 
 | law | what it attacks |
 | --- | --- |
@@ -29,7 +29,9 @@ The limits are not to be tuned on the draws. If they fail, the rule fails.
 | missing | outcomes missing with probability .9 where $B\ne0$, .1 elsewhere |
 | smooth | $B=\cos(8\pi X)$, noise that follows $|B|$ and is loud near $X=0$ alone |
 
-**Control.** The same draw with $\epsilon=10^{-6}$, where the fit holds every direction. The paired row there is the best the method gives, so a fit that the rule keeps is compared with it draw by draw. This needs no large number of draws.
+**Control.** The same draw with $\epsilon=10^{-3}$, where the fit holds every direction. The paired row there is the best the method gives, so a fit that the rule keeps is compared with it draw by draw. This needs no large number of draws. On the difference scale $\epsilon\,P_nh^2$ is added to both estimates over $\epsilon$, the exact term by which the two estimands differ.
+
+(Changed before any draw: the first version had $\epsilon=10^{-12}$ and the four larger $\delta_0$. At $10^{-12}$ the rounding of the scores alone is a lost part of 3e-5, and with noise this uneven the larger $\delta_0$ are all far beyond the line. The small ones put fits just inside it.)
 
 **Limits for every fit that the rule keeps**
 
