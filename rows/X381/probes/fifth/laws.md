@@ -64,3 +64,19 @@ The law "missing" had a wrong response mechanism by mistake, with weights near 4
 - Three laws more: **tiny cell**, $B\ne0$ on 8 of 4,000 rows in expectation; **heavy tails**, loud noise from a $t$ distribution with 2.5 degrees of freedom; **positive outcome, log ratio**, a gamma outcome with a loud cell on the log-ratio scale.
 - (a) becomes: the distance to the control, less the same draw's distance at $\delta_0=0$, is within .04 in 99% of the kept fits and within .10 in all. (b) becomes: the ratio of the errors, less that at $\delta_0=0$, within .03 and .05. (c) stays. Draws without a fit at $\delta_0=0$ are counted and left out of (a) and (b).
 - The first start of this run stopped before it gave any result: one heavy-tailed outcome, 61.7, was outside the declared bounds of 60. That law now has the bounds ±1,000. Nothing else changed.
+
+## Second run
+
+[second_run.txt](second_run.txt): 4,170 draws, 1,863 kept with a lost part. (c) holds: the largest difference in coverage is .013. **(a) and (b) could not be read** in 1,673 kept fits, by a mistake in the design: on the difference scale at $\delta_0=0$ the control holds only two directions, so it is not the control of the other sizes.
+
+In the 190 that could be read, all on the log ratio, 3 are beyond .04 in (a) and one is beyond .10 (.152), so (a) fails as written. In these, and in one more of the kept fits beyond .02, the near copy did not move (.000) from its value at $\delta_0=0$. The control moved, because it went from 5 directions to 7.
+
+The law "cluster adds" was weaker than its name in both runs. Treatment was drawn by row, so the shared noise cancelled between the arms.
+
+## Third run, fixed before its draws
+
+- The rule and its two limits are unchanged. New draws (seeds from 2000).
+- $\delta_0$ is 3e-6, 3e-5, 1e-4, 3e-4, 1e-3 or 3e-3, and the smallest is the reference of (a) and (b), as in the reading of the first run. There $\tau$ is about a tenth or less of its value at the next size.
+- (a) and (b) are read where the control holds as many directions at both sizes. The other kept fits are counted, and for them the near copy's own move, in the control's standard error, has the limits of (a).
+- One law more: **cluster adds, treated by cluster**.
+- (a), (b), (c), the 99% and the outer limits are those of the second run.
