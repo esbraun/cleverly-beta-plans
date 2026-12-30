@@ -1,0 +1,28 @@
+tmle/.venv/bin/python addform.py 4000 0 two continuous cubic 1000,4000
+   ('cubic', '1000', '1') coefs 3 mean 0.0003 worst 0.008 | without the duplicate: 3 mean 0.0003 | largest spread 0.882
+   ('cubic', '4000', '1') coefs 3 mean 0.0043 worst 0.008 | without the duplicate: 3 mean 0.0043 | largest spread 0.889
+rial,strata,score,two,strong binary,continuous cubic 100,300,1000,4000
+   ('cubic', '100', '1') coefs 30 mean 0.0159 worst 0.042 | without the duplicate: 27 mean 0.0143 | largest spread 1.031
+   ('cubic', '300', '1') coefs 30 mean 0.0043 worst 0.017 | without the duplicate: 27 mean 0.0035 | largest spread 1.012
+   ('cubic', '1000', '1') coefs 30 mean 0.0019 worst 0.013 | without the duplicate: 27 mean 0.0016 | largest spread 1.002
+   ('cubic', '4000', '1') coefs 30 mean 0.0005 worst 0.009 | without the duplicate: 27 mean 0.0005 | largest spread 1.003
+1000 0 trial,strata,score,two,strong binary,continuous linear 100,1000
+   ('linear', '100', '1') coefs 30 mean 0.0041 worst 0.019 | without the duplicate: 27 mean 0.0038 | largest spread 1.053
+   ('linear', '1000', '1') coefs 30 mean -0.0004 worst 0.004 | without the duplicate: 27 mean -0.0003 | largest spread 1.061
+/w/tmle/.venv/bin/python addform.py 2000 0 rsite b cubic 300,1000,4000
+   ('cubic', '300', '1') coefs 2 mean 0.0040 worst 0.004 | without the duplicate: 2 mean 0.0040 | largest spread 1.010
+   ('cubic', '1000', '1') coefs 2 mean 0.0010 worst 0.002 | without the duplicate: 2 mean 0.0010 | largest spread 1.006
+   ('cubic', '4000', '1') coefs 2 mean 0.0010 worst 0.001 | without the duplicate: 2 mean 0.0010 | largest spread 1.001
+form.py 1000 0 trial,strata,score,two,strong continuous tree 1000,4000
+   ('tree', '1000', '1') coefs 15 mean 0.0028 worst 0.008 | without the duplicate: 12 mean 0.0023 | largest spread 1.005
+   ('tree', '4000', '1') coefs 15 mean 0.0040 worst 0.014 | without the duplicate: 12 mean 0.0031 | largest spread 1.013
+hon addform.py 1000 0 two,strong,trial continuous cubic,tree 1000,4000
+   ('cubic', '1000', '5') coefs 9 mean -0.0019 worst 0.003 | without the duplicate: 6 mean -0.0018 | largest spread 1.002
+   ('cubic', '4000', '5') coefs 9 mean -0.0007 worst 0.006 | without the duplicate: 6 mean -0.0005 | largest spread 1.001
+   ('tree', '1000', '5') coefs 9 mean -0.0014 worst 0.001 | without the duplicate: 6 mean -0.0015 | largest spread 1.002
+   ('tree', '4000', '5') coefs 9 mean 0.0011 worst 0.004 | without the duplicate: 6 mean 0.0008 | largest spread 1.001
+/user/w/tmle/.venv/bin/python addform.py 2000 0 rsite b cubic 300,1000
+   ('cubic', '300', '5') coefs 2 mean -0.0005 worst 0.000 | without the duplicate: 2 mean -0.0005 | largest spread 1.011
+   ('cubic', '1000', '5') coefs 2 mean -0.0005 worst 0.001 | without the duplicate: 2 mean -0.0005 | largest spread 1.009
+mle/.venv/bin/python addform.py 10000 500000 two continuous cubic 4000
+   ('cubic', '4000', '1') coefs 3 mean 0.0000 worst 0.004 | without the duplicate: 3 mean 0.0000 | largest spread 0.880

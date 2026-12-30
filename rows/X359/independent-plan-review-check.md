@@ -375,7 +375,7 @@ Tests to add: the three values 0.20, 0.25 and 0.30; the planned count against a 
 
 | finding | where fixed in [plan.md](plan.md) |
 | --- | --- |
-| 1 | section 2: the second fluctuation is replaced by one correction term, and the index of `Q_r` is clamped. The check proposed to clip the values of `Q_r`. That repairs the site trial as well, but makes the estimate depend on the coding of the basis by up to 5 SE ([addform.py](evidence/addform.py), column `recode`), so the index is clamped instead. New runs in 2a.1 and 2a.3 |
+| 1 | section 2: the second fluctuation is replaced by one correction term, and `Q_r` is read at the nearest training index. The check proposed to clip the values of `Q_r`. That repairs the site trial as well, but makes the estimate depend on the coding of the basis by up to 5 SE ([addform.py](evidence/addform.py), column `recode`), so the index is what is bounded. New runs in 2a.1 and 2a.3 |
 | 2 | section 2, the bound check of the declared form, and a test |
 | 3 | section 2, "What `C` buys" |
 | 4 | section 1, "The guard in force", and the texts of section 7 |
