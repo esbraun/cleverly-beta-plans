@@ -7,10 +7,10 @@ Read only this brief. The run decides nothing, and you read no verdict.
 | item | value |
 | --- | --- |
 | code | cleverly-tmle, commit `COMMIT` (filled in after the independent review) |
-| fits | 28,600: 26,200 for the property cells and 2,400 for the primary row |
-| cost | 0.39 CPU-seconds a fit in the smoke of 2026-12-30 (520 fits), so about 3.1 CPU-hours and 50 minutes on 4 cores |
+| fits | 32,200: 29,800 for the property cells and 2,400 for the primary row |
+| cost | 0.39 CPU-seconds a fit in the smoke of 2026-12-30 (520 fits), so about 3.5 CPU-hours and one hour on 4 cores |
 | machine | one cloud runner with 4 cores and 16 GB. No shards: setup and merge would cost more than they save |
-| time to a pushed result | about 1.5 hours with the setup |
+| time to a pushed result | about 1.7 hours with the setup |
 | Scratch | `/tmp/x353-out`, `/tmp/x353-out.stdout.log`, `/tmp/x353.env`, and the run folder that the driver prints |
 
 ## Steps
@@ -56,6 +56,6 @@ Read only this brief. The run decides nothing, and you read no verdict.
 
 ## If the run stops
 
-Start the same command again. The driver keeps its finished fits in its own run folder and reads them back. Before that, move files that the run already wrote into `tests/canonical/thin_node_supplement/` out of the tree, and check that `git status --short` prints nothing, because the key of the run holds the tree. The run is shorter than an hour, so no checkpoint is pushed: after the loss of the machine, start again from step 1.
+Start the same command again. The driver keeps its finished fits in its own run folder and reads them back. Before that, move files that the run already wrote into `tests/canonical/thin_node_supplement/` out of the tree, and check that `git status --short` prints nothing, because the key of the run holds the tree. The run takes about an hour, so no checkpoint is pushed: after the loss of the machine, start again from step 1.
 
 You may commit the files that the run writes and push them to your branch. You never change code, thresholds, seeds, tests or artifacts, and you never run it again to change a result.
