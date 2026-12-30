@@ -78,7 +78,11 @@ below .92. The study's runner raises on a withheld interval, so a rerun would st
 `refuter-calibration-band` and `refuter-sampled` call `json.dumps` on it. They stop with a `TypeError` at both versions, so none of the three can rerun. They were read here with a
 JSON encoder that sorts a set. [X405](../X405/scope.md) owns it, and the runners of the two learned-rule studies above.
 
-**Not settled.** `long-horizon-ltmle-parity` and `long-horizon-lmtp-parity` are not registered and were not read. `hte3_ep`, an R comparison, was not read. The slowest studies (`ep-crr`,
+**Records outside the registry.** None moved ([extra.py](evidence/extra.py)). `long-horizon-ltmle-parity` and `long-horizon-lmtp-parity`: the first 300 draws of all four scenarios are equal at both
+versions. `hte3_ep`: two draws of each of its 16 cells, and 21 of `C6`, whose predictions come within 1e-6 of an end, give the same curve at all 20,000 points. The three refuter studies: no draw of `refuter-sampled` (475) or
+`refuter-calibration-band` (63) comes nearer than .01 to an end.
+
+**Not settled.** The slowest studies (`ep-crr`,
 `ep-outcome-types`, `learned-rule-ep`, `learned-rule-ep-declared`) have at most 25 ordinary draws a cell, some three, so a change that touches a few percent of their draws could be missed. In every
 study read, a change in fewer than about 1 in 50 draws of a cell can be missed too. 53 `structural-nested-mean` draws of cross-fits with 2 folds are refused at both versions.
 
