@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan](plan.md) rev 4 waits for one short independent read. Eric chose its option, hold and warn.
+- State: [plan](plan.md) rev 5 is final and ready to build. No hold.
 - Branches: none in cleverly-tmle. The trial of the rule is [held.patch](probes/held.patch), against `3e2fe8ff`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: that read and its check, then the build from [held.patch](probes/held.patch), [converge.patch](probes/converge.patch) and [oracle.py](probes/oracle.py).
+- Next step: the build. Start from [held.patch](probes/held.patch), [converge.patch](probes/converge.patch) and [note.patch](probes/note.patch), which apply in this order to `3e2fe8ff`, and from [oracle.py](probes/oracle.py), [note_scope.py](probes/note_scope.py) and [draws.py](probes/draws.py) for T1, T8 and T9.
 
 ## Log
 
@@ -21,3 +21,4 @@ One dated entry per step, newest last.
 - 2026-12-30: plan rev 3. Library fits declared and pushed before the draws ([declaration](probes/library-ties-declared.md)): all limits pass. The convergence step tried on a copy.
 - 2026-12-30: closing read of rev 3 checked, all findings stand. New probe [modifier.py](probes/modifier.py). Plan rev 4.
 - 2026-12-30: Eric chose hold and warn.
+- 2026-12-30: read of rev 4 checked on the library, all findings stand. Plan rev 5, final. Hold lifted.
