@@ -3,7 +3,7 @@ priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
 status: built and reviewed (cleverly-tmle PR 1377), the registered audit and the study are left
 owner: local builds (build)
-next: finish the registered audit ([brief](audit-brief.md)), repair the study after its [design review](design-review.md), then pilot, declaration and run
+next: finish the registered audit ([brief](audit-brief.md)), independent reading of the repaired study (cleverly-tmle e7f08e4c), then [pilot](pilot-brief.md), declaration and run
 hold: no merge until the registered audit and the study have passed
 ---
 
@@ -33,3 +33,4 @@ hold: no merge until the registered audit and the study have passed
 - 2026-12-30: C4's build probe: reference 1,917 of 2,000, all caught, the interval at the bound 1,679. C4 keeps its size ([review](independent-review.md#c4-from-the-build-probes)).
 - 2026-12-30: [review of the study's design](design-review.md): queue after fixes, 2 blockers, 6 should-fix. The declared run would pass with .994, but its pilot would stop it in three of four cases, and no code judges a run.
 - 2026-12-30: [independent reading of the audit script](audit-script-reading.md): 3 blockers, 4 majors, all in the checkpoints, the forecast and one request key. All [repaired](audit-script-answers.md). The running audit goes on, because no restore was made and the base side had not started.
+- 2026-12-30: the study is repaired after its design review (cleverly-tmle 3b2ab9d2): larger quotas and pilot at the same nulls, a pilot module with rules that decide, a sharded run with a verdict, and tables by reach and by coefficient. [Plan](plan.md) rev 11 records it. A shared test that held the old status of a clipped silent coefficient now reads the new rule (e7f08e4c).
