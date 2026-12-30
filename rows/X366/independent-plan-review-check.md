@@ -18,3 +18,21 @@ By the plan's session, 2026-12-30. The [report](independent-plan-review.md) read
 | Minor 3: R3's text, and the missing-outcome example | confirmed (`missing.py`, and by reading the trial patch) | that request meets an older `CapabilityError` |
 
 `direct.py` is an early draft in the reviewer's folder: its strata and missing-outcome calls stop at their arguments, and `reuse.py` and `missing.py` replace them. `study.py` and `headers.py` were not run again. The report claims no finding from them.
+
+## Where each finding goes in plan rev 2
+
+| finding | answer | section |
+| --- | --- | --- |
+| Blocker 1 | adopted: the learned-rule condition holds for a fit only | 1 (R1), 3, T2 |
+| Blocker 2 | adopted, for one lost replicate or more, because main keeps the fit as soon as one draw is `nan` | 1 (R5), 2.5, 3, T3 |
+| Major 1 | adopted: the check moves to C-TMLE's `_repeat_draws` | 1 (R4), 3, T6 |
+| Major 2 | adopted for `cv_evaluation=True`; the finite missing-arm case is named | 1 (R6), 3, T2 |
+| Major 3 | adopted: the rescued refit stays and the claim is qualified. No study code combines a bootstrap with a fold setting | 1, 5, T3 |
+| Major 4 | adopted: the claim is limited, with the exact factor between the two variances | 2.1, T5 |
+| Major 5 | adopted in the advice. The flag is outside this row, since it needs no weight at all: [X391](../X391/scope.md) | 1, 2.1, 3 |
+| Minor 1 | adopted: the open interval (0, 1), and the builder's contract named as such | 2.3, 3, T4 |
+| Minor 2 | adopted: the gate by setting and target, 45 refusals, and a second control with in-sample, `retarget` and bootstrap | 2a, T5, T7 |
+| Minor 3 | adopted: every fold concerned is named, with a text for unweighted fits; the example is corrected | 2a, 3 |
+| Route notes | taken: planned fits, shared levels, jackknife and replicate refits, saved results | 2a |
+
+On the updated [trial patch](probes/trial.patch), `rule.py`, `allfail.py`, `later.py`, `reuse.py` and `limits.py` give the results that the report asks for, and `change.py` still shows the rescued draw. Writing rev 2 found one more defect of the same fold, which the report does not have: a fold-targeted working model loses its interval for a false reason (R7).
