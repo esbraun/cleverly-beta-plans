@@ -16,3 +16,14 @@ Run from a lean cleverly-tmle checkout at `3447345d`, with `PYTHONPATH=.` and `m
 | `fcp.py`, `dfs.py`, `table.py` | the point-treatment floors study; the degrees of freedom of a lost combination; the tables of the plan |
 
 Added after the test was read, so neither can support a rule: `posthoc.py` describes the intervals that the cap withholds, `fcp1.py` prints the point fits whose error changes.
+
+The second rule:
+
+| file | what it does |
+| --- | --- |
+| `proto2.py`, `x380plugin2.py` | **the second rule**, and the plugin that runs the library's tests on it |
+| `emul.py` | the first look at it, from the shares that the first sweeps stored. Draws already read |
+| `sw2.py`, `tab2.py` | one pass per draw with main, no correction and the second rule, and its tables |
+| `confirm2.sh` | its declared test ([confirmation-2.md](../confirmation-2.md)) |
+| `why2.py` | what the failures of that test share, after the reading |
+| `repl2.py` | the second rule on a replicate-weight design against the linearized clustered error |
