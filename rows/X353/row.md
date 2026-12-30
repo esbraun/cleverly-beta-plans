@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: waiting for independent review of the repaired tool for the six floors; the change and the study are cleared (cleverly-tmle `71d6b412`)
+status: study run and all gates pass; the tool for the six floors is read and repaired (`5555df3d`), its run is next
 owner: build thread (claude/project-thread-qe7h19)
-next: the run of the study by its [brief](study-brief.md); the reading of the tool, then the run of the six floors ([progress](progress.md))
+next: the run of the six floors by its [brief](floor-measure-brief.md); register the study; one reading of the short diff and the six verdicts, then the merge ([progress](progress.md))
 hold: no run of the six floors and no merge until the repaired tool is read independently
 ---
 
@@ -36,3 +36,5 @@ hold: no run of the six floors and no merge until the repaired tool is read inde
 - 2026-12-30: [Second independent review](independent-review-2.md), unfinished: the study may start (1 minor), the tool has 2 majors, repaired ([check](independent-review-2-check.md)). The verdict on the change is still due.
 - 2026-12-30: The [second independent review](independent-review-2.md) is complete: the study may start, and the change may merge once the tool is settled (0 blockers, 0 majors, 2 minors, both in the text and answered in cleverly-tmle `71d6b412`). The repaired tool reproduces the committed run ([check](independent-review-2-check.md)). The hold stands until the reviewer or a fresh session changes it.
 - 2026-12-30: A session that did not build the change read both verdicts of the [second independent review](independent-review-2.md) and narrowed the hold: the study may start on `71d6b412`. From the reviewed `ad1c3101` that commit differs only by main (X366, X380) and by two texts, in `longitudinal-tmle.md` and the limits of `G62`. The study's code is unchanged, and the tests of its design, the mass, the reach and the variance pass there (390).
+- 2026-12-30: The study `thin-node-supplement` ran on `71d6b412` (43 minutes, no error). All 37 gates pass. Results on cleverly-tmle `68569d25`.
+- 2026-12-30: [Third independent review](independent-review-3.md), of the tool for the six floors: 0 blockers, 3 majors, 4 minors, all confirmed and repaired at `5555df3d` ([check](independent-review-3-check.md)). The reviewer asks for the run without another reading once each repair was tried. The short diff and the six verdicts are read once, before the merge.

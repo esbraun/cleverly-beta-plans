@@ -5,7 +5,7 @@ The result decides whether six floors stay before the merge of X353 ([section 5a
 | item | value |
 | --- | --- |
 | code | cleverly-tmle, commit `71d6b412`, with the rows of `few_cluster_longitudinal_designs`. Change no file there |
-| script | `rows/X353/probes/floors/measure_six.py` of cleverly-beta-plans, commit `ff246d6b` |
+| script | `rows/X353/probes/floors/measure_six.py` of cleverly-beta-plans, commit `5555df3d` |
 | work | 72 keys of the pilot and about 38 of its step part (400 draws each), then about 88 keys of up to 8,000 draws. About 30 CPU-hours: 4 for the pilots and 26 for the keys, by the timings of the check and of the committed run |
 | place | one machine with 4 cores and 16 GB, about 8 hours. No shards |
 | results branch | `claude/x353-six-floors` in cleverly-beta-plans |
@@ -22,10 +22,10 @@ The result decides whether six floors stay before the merge of X353 ([section 5a
    ```
 
    The log names each finished pilot and each finished key with its minutes. Start from an empty folder. The tool refuses a folder of another commit or other library versions, so change neither during the run.
-4. The same command resumes after a stop: finished pilots, finished keys and finished looks are kept. Edit no file in the folder: each finished key is sealed with the digests of its files. At least once an hour, save the folder and push it to the results branch. Leave out the working files of open keys:
+4. The same command resumes after a stop: finished pilots and finished keys are kept, and an open key starts over (about 20 minutes each on one core). Edit no file in the folder: each finished key is sealed with the digests of its files. At least once an hour, save the folder and push it to the results branch. Leave out the working files of open keys:
 
    ```bash
-   tar czf six-floors.tar.gz --exclude='*audit-rows*' --exclude='chunks-*' -C /tmp/x353-six .
+   tar czf six-floors.tar.gz --exclude='*audit-rows*' --exclude='*scratch*' -C /tmp/x353-six .
    ```
 
    Put it at `rows/X353/run/six-floors.tar.gz`. `.gitignore` drops `*.gz`, so stage it with `git add -f`. Below 30 MB is expected. If it is larger, say so and do not push it.
