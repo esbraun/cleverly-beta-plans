@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan](plan.md) rev 5, on hold for item 3.5 and T7. The rest of the plan is final.
+- State: [plan](plan.md) rev 6, final. Ready to build.
 - Branches: none in cleverly-tmle. The trial of the rule is [held.patch](probes/held.patch), against `3e2fe8ff`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: when X393's larger measurement is in, run [open_refits.py](probes/open_refits.py) as [declared](probes/open-refits-declared.md), then rev 6 and a short read of it. Start from [held.patch](probes/held.patch), [converge.patch](probes/converge.patch) and [note.patch](probes/note.patch), which apply in this order to `3e2fe8ff`, and from [oracle.py](probes/oracle.py), [note_scope.py](probes/note_scope.py) and [draws.py](probes/draws.py) for T1, T8 and T9.
+- Next step: build. Apply [held.patch](probes/held.patch), then [note.patch](probes/note.patch), to `3e2fe8ff`. **Do not apply `converge.patch`**: it holds the rule that rev 6 takes out. T1, T8 and T9 start from [oracle.py](probes/oracle.py), [note_scope.py](probes/note_scope.py) and [draws.py](probes/draws.py). Then the independent review of the finished change.
 
 ## Log
 
@@ -24,3 +24,4 @@ One dated entry per step, newest last.
 - 2026-12-30: read of rev 4 checked on the library, all findings stand. Plan rev 5, final. Hold lifted.
 - 2026-12-30: hold set for item 3.5 and T7. Check for fitted policies declared, not run.
 - 2026-12-30: the declared check ran: no unsound group, so item 3.5 and T7 go. Plan rev 6. New probes: `open_refits.py`, `read_open_refits.py`, `open_refits_bound.py`. The joined fold solve hides the failure of a later fold, passed on to X393.
+- 2026-12-30: read of rev 6 checked. Limits of the check stated in the plan, this page brought up to date. Hold lifted.

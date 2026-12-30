@@ -69,7 +69,7 @@ are resolved) mostly turns a loud late error into an early one. A defect there s
 
 - **X394:** the shared check; grid restricted means (LTMLE, SDR, tuned, separable, placebo preflight); all
   longitudinal reads by role, with major 1; T1, T2 and the ordinary keys and summaries.
-- **[X400](../X400/scope.md):** everything else in section 3, silent faults first. It needs only the shared check.
+- **[X400](scope.md):** everything else in section 3, silent faults first. It needs only the shared check.
 
 ## Minors
 

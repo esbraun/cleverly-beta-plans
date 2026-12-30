@@ -1,3 +1,0 @@
-mediation ['odds x0.5', 'odds x2']
-Counter({'properties.csv': 420964, 'summary.csv': 4240, 'cells': 3241, 'scenarios': 613, 'literals': 299, 'registered': 249, 'blip aliases': 35, 'grids': 3}) restricted ['continuous-survival-functionals', 'strata canonical-stratified-drtmle', 'strata canonical-stratified-msm-identity', 'strata canonical-stratified-tmle', 'strata small-sample-wald', 'strata stratified-drtmle-foldwise'] missing manifests []
-candidates 0 [] CPU 71.171875
