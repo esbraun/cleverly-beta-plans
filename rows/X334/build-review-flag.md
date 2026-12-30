@@ -2,7 +2,7 @@
 
 Head `61b1a14a` of `codex/x334`, against plan rev 19, section 3, item 7 and T14. Merge of main read separately at `5207cf10`.
 
-**Result:** 0 blockers, 1 major, 4 minors. All go back in one repair run. The major was reported from outside this review and confirmed here. The study declarations are not part of this reading.
+**Result:** 0 blockers, 1 major, 5 minors. All go back in one repair run. The major was reported from outside this review and confirmed here. The study declarations are not part of this reading.
 
 ## Findings
 
@@ -16,6 +16,9 @@ Head `61b1a14a` of `codex/x334`, against plan rev 19, section 3, item 7 and T14.
    - **Not in this row:** the added variance. The records can be formed, but the interval needs its own search. On 400 fits a law ([script](../X396/evidence/aiptw_rule.py)), the normal interval with the added part covers .980, .920 and .978, against .828, .918 and .902 without it. The estimator has no outcome model for the third set of cuts, and its curve is not that of the searches. X396 stays open for it.
    - **Other routes:** one case of each of the 215 support rows with a yes/no outcome that can hold two policies was fitted ([script](evidence-review/flag-build/record_scan.py), [rows](evidence-review/flag-build/record_scan.jsonl)). Four rows report `supported` differences without a record beside the medians of G44, which the flag covers: `AI.known_regimes.targeted`, `.one_step` and their `.repeated` forms. Eight rows could not be read: `T16.dose_logit`, `T20`, `T48`, `T49.intermediate`, `T50.intermediate`, two of `G65` and `G68`. By the code, `T20` and `T48` take the record that every policy fit of `TMLE` gets. The scan reads one fit a row, so it does not show every option.
    - **Studies:** none of the three declared studies fits `AdaptiveIPTW`, so no run waits or is repeated.
+
+6. **Minor: a contrast built from a policy difference drops the added part without a reason** ([X352's check](../X352/independent-plan-review-repeat-check.md), section 5). With one decision the input holds an added part and no flag, so nothing passes on. The new estimate reads `experimental` already.
+   - **Repair:** a reason on the new estimate, for `result.contrast()` and a transform, on one split and on the median, and the limit in both inference pages. No number or label changes.
 
 ## What was checked
 
