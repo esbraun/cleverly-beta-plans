@@ -41,6 +41,11 @@ def law(name, n, s):
         J = n//3; i = np.repeat(np.arange(J), 3); x = np.repeat(r.normal(size=J), 3); a = np.repeat((r.random(J) < .5)*1, 3)
         y = .5*x + a + np.repeat(r.normal(size=J), 3)*.6 + r.normal(size=n)*.8
         return dict(x=x,a=a,y=y,id=i), 1., dict(outcome_learner=LinearRegression(), treatment_learner=DummyClassifier(), q_bounds=(-12.,12.))
+    if name in ('skew', 'heavy'):  # one outcome in five is a cost of 5; lognormal errors
+        a = (r.random(n) < .5)*1; u = 5.*(r.random(n) < .2) - 1 if name == 'skew' else np.exp(1.2*r.normal(size=n)) - np.exp(.72)
+        return dict(x=x,a=a,y=a+u+.05*r.normal(size=n)), 1., dict(outcome_learner=LinearRegression(), treatment_learner=DummyClassifier(), q_bounds=(-10.,60.))
+    if name == 'gwt':     # the weighted form of the update
+        z, t, o = law('conf', n, s); return z, t, dict(o, target_weights=True)
     if name == 'hetero':  # effect varies, skewed errors
         a = (r.random(n) < .5)*1; y = .5*x + a*(1+x) + r.exponential(size=n) - 1
         return dict(x=x,a=a,y=y), 1., dict(outcome_learner=LinearRegression(), treatment_learner=DummyClassifier(), q_bounds=(-15.,25.))

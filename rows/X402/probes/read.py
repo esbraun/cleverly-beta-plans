@@ -17,7 +17,7 @@ for k, R in sorted(rows.items()):
         psi, t = g('psi'), G[0]['t']; sv = psi.var(ddof=1); own = np.mean((g('lo') <= t) & (t <= g('hi')))
         line = ' '.join(map(str, k)) + f" {tag} | {len(R)} {len(G)} {sum('error' in d for d in R)}"
         q = T.ppf(.975, np.maximum(g('df'), 5)); cov = lambda v: np.mean(abs(psi-t) <= q*np.sqrt(v))
-        vs = [g('var')] + ([g('D'), g('F'), g('G')] if k[5] == 'fold' else [])
+        vs = [g('var')] + ([g('D'), g('F'), g('G') if 'G' in G[0] else g('F')] if k[5] == 'fold' else [])
         ex = f"{g('kept').mean():.2f} {g('least').mean():.1f} {g('gone').mean():.3f} |" if k[5] == 'fold' else '|'
-        if k[5] == 'fold': line += f" withheld by df<5: {np.mean(g('dfG') < 5):.3f}"
-        print(line, '|', ex, *(f'{v.mean()/sv:.2f}' for v in vs), f'| {own:.3f} |', *(f'{cov(v):.3f}' for v in vs[:3]), *(f'{np.mean(abs(psi-t) <= T.ppf(.975, np.clip(g("dfG"), 5, g("df").clip(5)))*np.sqrt(v)):.3f}' for v in vs[3:]), f'{np.mean(abs(psi-t) <= 1.96*sv**.5):.3f} |', *(f'{np.mean(np.sqrt(v/vs[0])):.3f}' for v in vs[1:]), f'| G at df>=5 covers {np.mean((abs(psi-t) <= T.ppf(.975, np.clip(g("dfG"), 5, g("df").clip(5)))*np.sqrt(vs[3]))[g("dfG") >= 5]):.3f}' if k[5] == 'fold' and np.any(g('dfG') >= 5) else '')
+        if k[5] == 'fold' and 'G' in G[0]: line += f" withheld by df<5: {np.mean(g('dfG') < 5):.3f}"
+        print(line, '|', ex, *(f'{v.mean()/sv:.2f}' for v in vs), f'| {own:.3f} |', *(f'{cov(v):.3f}' for v in vs[:3]), *(f'{np.mean(abs(psi-t) <= T.ppf(.975, np.clip(g("dfG"), 5, g("df").clip(5)))*np.sqrt(v)):.3f}' for v in vs[3:]), f'{np.mean(abs(psi-t) <= 1.96*sv**.5):.3f} |', *(f'{np.mean(np.sqrt(v/vs[0])):.3f}' for v in vs[1:]), f'| G at df>=5 covers {np.mean((abs(psi-t) <= T.ppf(.975, np.clip(g("dfG"), 5, g("df").clip(5)))*np.sqrt(vs[3]))[g("dfG") >= 5]):.3f}' if k[5] == 'fold' and 'G' in G[0] and np.any(g('dfG') >= 5) else '')
