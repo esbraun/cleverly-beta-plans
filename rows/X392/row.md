@@ -8,4 +8,4 @@ next: a plan that starts from the possible repair in the scope
 
 ## Log
 
-- 2026-12-30: X391 opened, found by the third plan attempt of X381. S4: no supported interval rests on it.
+- 2026-12-30: X392 opened, found by the third plan attempt of X381. S4: no supported interval rests on it.

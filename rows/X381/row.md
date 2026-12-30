@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: third plan attempt in progress; statistical
+status: plan rev 1 waits for its independent challenge; statistical
 owner: plan thread of X381 (claimed 2026-12-30)
-next: judge the corrected units requirement on its own, settle the two added points of the [decision](decision.md), then write plan rev 1
+next: the independent challenge of [plan rev 1](plan.md), then the build after X345 has merged
 ---
 
 ## Log
@@ -16,4 +16,5 @@ next: judge the corrected units requirement on its own, settle the two added poi
 - 2026-12-30: Second attempt [stopped](second-attempt.md). With known treatment probabilities and fixed wrong outcome regressions the log slope gap between units 1 and 10 remains first order. S1 stands.
 - 2026-12-30: The [decision](decision.md) is corrected: the second attempt is right that wrong regressions leave a first-order difference between units. The repair it tried passed every hard input so far, so the third attempt starts from it. Two points are added, for very small units and for the Jacobian.
 - 2026-12-30: claimed for the third plan attempt, by a session that wrote neither of the two.
-- 2026-12-30: the requirement on units judged on its own before planning. Right in substance, one condition short: the gap between units vanishes against the standard error only when both nuisances converge, not the outcome regressions alone ([decision](decision.md), second correction). [X391](../X391/scope.md) opened for the Jacobian of the reported interval, which no supported interval rests on.
+- 2026-12-30: the requirement on units judged on its own before planning. Right in substance, one condition short: the gap between units vanishes against the standard error only when both nuisances converge, not the outcome regressions alone ([decision](decision.md), second correction). [X392](../X392/scope.md) opened for the Jacobian of the reported interval, which no supported interval rests on.
+- 2026-12-30: [plan rev 1](plan.md). The calibration is solved in a centred and scaled coordinate, and the risk columns of the log-ratio scale are centred and scaled too. That second step removes the low coverage at very small units, which came from a lost direction. No supported ordinary interval is lost in 2,288 paired fits, and no study reruns. A nanosecond time stamp shows the defect today, so it needs no exotic unit.

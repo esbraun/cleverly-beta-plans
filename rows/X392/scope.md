@@ -1,4 +1,4 @@
-# X391 scope
+# X392 scope
 
 Opened on 2026-12-30 from the third plan attempt of [X381](../X381/decision.md). Seen at cleverly-tmle `3e2fe8ff`.
 
