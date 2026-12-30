@@ -1,16 +1,16 @@
 import statistics,json,os,math,sys,collections
 P='/tmp/x337p/'
-SRC=[('reach/','x'),('probe/','o'),('probe2/','o'),('tail/','t'),('probe25/','o')]
+SRC=[('reach/','x'),('probe/','o'),('probe2/','o'),('tail/','t'),('probe25/','o')]+[('t25-'+s+'/','y') for s in ('ep-crr','ep-outcome-types','mtp-policy-variance','two-phase-tmle')]+[('wide/','x'),('ref/','r')]
 ID={"property","cell","scenario","estimand","replicate","role"}
 num=lambda v: float(v) if isinstance(v,(int,float)) else math.nan
 def files(s):
     out={}
     for d,k in SRC:
-        hd=P+(d if d!='tail/' else 'probe2/')+'head/'+s; bd=P+d+'base/'+s
+        hd=P+('probe2/' if d=='tail/' else 'probe25/' if k=='y' else d)+'head/'+s; bd=P+d+'base/'+s
         if not(os.path.isdir(hd) and os.path.isdir(bd)): continue
         for f in set(os.listdir(hd))&set(os.listdir(bd)):
             if f[0].isdigit() and f.endswith('.json'):
-                if f not in out or out[f][2]=='x': out[f]=(hd+'/'+f,bd+'/'+f,'x' if k=='x' else 'o')
+                if f not in out or (out[f][2]=='x' and k!='x') or k=='r': out[f]=(hd+'/'+f,bd+'/'+f,'x' if k=='x' else 'o')
     return out
 def one(s):
     r=dict(study=s,draws=0,ord=0,moved=0,moved_ord=0,rows=0,rmv=0,maxz=0.,flips=0,shown=0,withheld=0,maxser=0.); C=collections.defaultdict(lambda:[0,0.,0.,0.,0,0,0,0.])

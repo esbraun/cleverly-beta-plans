@@ -82,6 +82,7 @@ def select_one(slug, seconds, budget):
     return slug, [[l, p] for _, l, p in order], len(study.cells())
 
 def fit_one(arm, root, slug, l, p):
+    json.JSONEncoder.default = lambda self, o: sorted(o) if isinstance(o, (set, frozenset)) else str(o)
     warnings.filterwarnings("ignore")
     if arm == "head" and not A.get("on"): instrument(); A["on"] = True
     path = Path(root) / arm / slug / f"{l}-{p:08d}.json"

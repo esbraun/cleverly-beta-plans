@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: reading studies.
+- State: change finished, waiting for independent review.
 - Branches: `claude/project-thread-6rtcm8` in both repos.
 - Open PRs: the plans PR that opens the row.
-- Running jobs: paired fits in the row's cloud session (scratch only).
+- Running jobs: none.
 - Open decisions: none.
-- Next step: finish the reading of the reachable studies ([reach.py](evidence/reach.py), [cmp.py](evidence/cmp.py)), then the cleverly-tmle PR with the ledger rows.
+- Next step: independent review of the cleverly-tmle branch, its PR, then close the row.
 - Agreed: this row adds X337 to the ledger row of `few-cluster-longitudinal-designs`. X353 changes only its own part of that row and measures the 177 static floors in full.
 
 ## Findings
@@ -32,14 +32,58 @@ because of X319. After the merge 13,335 of 29,928 estimates differ. At or above 
 covers. On the continuous designs 30 of 6,000 move, by at most .0003 standard errors, and the standard errors stay within .02%, so X337 gives no doubt about their 12 floors. The study
 is in `reruns-pending.md` already, whose row names X319 alone and says that no estimate moves.
 
-**How the other studies are read.** `reach.py` ranks the committed draws of each cell by estimate and standard error and fits the extremes at the merge, recording how near any
-prediction in targeting comes to 0 or 1. The old limit acts only below .0005. Draws that come below .002, and five others a study, are fitted before the merge too. So far no draw that
-stays above .0005 moved.
+**How the other studies are read.** `reach.py` fits committed draws at the merge and records how near any prediction in targeting comes to 0 or 1; the old limit
+acts only below .0005. Three readings: the extreme draws of each cell; up to 300 ordinary draws of each cell that came near; up to 50 ordinary draws of every cell. Draws that
+came near were fitted before the merge too. No draw that stayed above .0005 moved (1,280 fitted at both versions).
 
-**Interim, other studies.** 21 of 127 moved, all but one by a shift too small to change a verdict. `learned-rule-fold-covariance` (gated): the merge withholds the interval
-(`separated_score_plugin`) in about 1% of draws: 19 of 2,300 at 500 rows, and a few in the strata and levels cells. The study's runner raises on such a draw, so a rerun would
-stop. The committed draws nearest an end of the range did not show the strata and levels cells, so a wider reading of up to 50 ordinary draws of every cell of every study runs
-now ([widesel.py](evidence/widesel.py)).
+**What moved.** 25 of the 127 other studies, and the two above. `few-cluster-point-estimands` had its record already; the other 26 get one in the cleverly-tmle change.
+
+| study | draws fitted at both | moved | largest shift (SE) | coverage changes | could a label, floor or gate change | rerun, CPU-h |
+| --- | --- | --- | --- | --- | --- | --- |
+| few-cluster-longitudinal-designs | 409,526 estimates | 126,688 | 11.8 | 361 | a floor that passed close to its limit; X353 and X385 settle the entries below 40 | 2,054 |
+| few-cluster-longitudinal-msm | 29,928 estimates | 13,335 | 2.4 | 519 | none seen at or above a floor; its rerun is pending for X319 | 786 |
+| band-t-reference | 307 | 2 | 6.8e-05 | 0 | no | 12.8 |
+| band-t-reference-held-out | 308 | 2 | 2.7e-05 | 0 | no | 0.6 |
+| canonical-ctmle-sequences | 308 | 1 | 1.8e-06 | 0 | no | 8.2 |
+| canonical-ltmle | 1,565 | 53 | 2.7e-06 | 0 | no | 0.7 |
+| canonical-multi-arm-ctmle-selector | 314 | 46 | 4 | 4 | no: the cell is red already | 9.8 |
+| canonical-stratified-tmle | 309 | 2 | 0.00028 | 0 | no | 0.8 |
+| cde-tmle | 306 | 1 | 3.5e-05 | 0 | no | 0.5 |
+| clustered-arm-reference | 1,541 | 91 | 0.0026 | 0 | no | 28.8 |
+| clustered-unequal-cvtmle | 317 | 3 | 6.6e-07 | 0 | no | 1.9 |
+| composite-missing-drtmle | 305 | 2 | 0.0078 | 0 | no | 23.1 |
+| ctmle-oat-per-arm-parametric-crossfit | 922 | 2 | 0.00096 | 0 | no | 7.3 |
+| few-cluster-cross-fitted-ltmle | 1,568 | 16 | 2.6e-06 | 0 | no | 0.6 |
+| few-cluster-point-estimands | 18 | 7 | 0.00027 | 0 | no | recorded before this row |
+| fold-evaluated-strata | 306 | 1 | 0.018 | 0 | no | 3.0 |
+| in-sample-design-width | 646 | 1 | 7.1e-08 | 0 | no | 19.1 |
+| learned-rule-fold-covariance | 310 | 7 | withheld only | 0 | no label; the gate only if a withheld interval counts as a miss | 92.0 |
+| learned-rule-optimal-regret | 9 | 4 | withheld only | 0 | no: diagnostic cells | 36.8 |
+| learned-rule-ovb-limits | 345 | 2 | 6e-07 | 0 | no | 17.6 |
+| mediation-incremental | 6,511 | 74 | 0.18 | 0 | no | 30.6 |
+| missingness-tilt-inference | 661 | 3 | 1.1e-05 | 0 | no | 4.3 |
+| mtp-policy-variance | 202 | 5 | 6.9e-06 | 0 | no | 193.5 |
+| omitted-variable-bound-plugin-se | 1,218 | 25 | 0.00012 | 0 | no | 15.0 |
+| refuter-calibration-longitudinal | 612 | 17 | 1.5e-05 | 0 | no | 0.1 |
+| riesz-weak-overlap | 310 | 25 | 0.025 | 0 | no | 11.1 |
+| two-phase-tmle-small | 24 | 5 | 1.8e-05 | 0 | no | 6.4 |
+
+Costs are the mean fit time of the sampled draws times the committed draws, except the first two, which are the timings of the run.
+
+**`learned-rule-fold-covariance`.** The merge withholds the interval (`separated_score_plugin`) in 36 of 600 `fold_targeting` draws, 12 of 600 `levels`, 9 of 600 `strata` and
+19 of 2,300 draws at 500 rows. The committed intervals of those draws covered at about the rate of the rest ([cond.py](evidence/cond.py)). Counted as misses they would bring the first three
+below .92. The study's runner raises on a withheld interval, so a rerun would stop. `learned-rule-optimal-regret` has the same runner rule (4 of 328 draws of diagnostic cells).
+
+**A defect of X341, not of X337.** `RefutationResult.configuration` now holds `uncounted_models`, a `frozenset`, and the property runners of `refuter-calibration-longitudinal`,
+`refuter-calibration-band` and `refuter-sampled` call `json.dumps` on it. They stop with a `TypeError` at both versions, so none of the three can rerun. They were read here with a
+JSON encoder that sorts a set. This needs its own row.
+
+**Not settled.** `long-horizon-ltmle-parity` and `long-horizon-lmtp-parity` are not registered and were not read. `hte3_ep`, an R comparison, was not read. The slowest studies (`ep-crr`,
+`ep-outcome-types`, `learned-rule-ep`, `learned-rule-ep-declared`) have at most 25 ordinary draws a cell, some three, so a change that touches a few percent of their draws could be missed. In every
+study read, a change in fewer than about 1 in 50 draws of a cell can be missed too. 53 `structural-nested-mean` draws of cross-fits with 2 folds are refused at both versions.
+
+**A lesson.** Extreme draws did not show the `strata`, `levels` and `fold_targeting` cells; ordinary draws did. A screen must show that it fitted the cells a gate or floor rests on, on
+ordinary draws too.
 
 ## Log
 
@@ -50,3 +94,4 @@ One dated entry per step, newest last.
 - 2026-12-30: the paired reading of the designs study is done; X353, X385 and the independent-review thread are told.
 - 2026-12-30: the working-model study read; 97 of 127 other studies fitted at the merge.
 - 2026-12-30: up to 300 ordinary draws of each near cell, and a wider reading of every study, running in the cloud session (scratch only).
+- 2026-12-30: all readings done; the ledger rows and page notes are on the branch in cleverly-tmle, waiting for independent review.
