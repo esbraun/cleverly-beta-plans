@@ -30,3 +30,4 @@ blip   J=  30 b0=0.3 n=1200 bias +0.0002 SD 0.1070 | ic: mean SE 0.0981 rms 0.09
 
 4. `ties.py`: standard error over the true spread, and coverage, by the gap between the two best policies. A cluster-mean model with no library call. Output: [output-ties.txt](output-ties.txt).
 5. `oracle.py`: test T1 of the plan, on a copy of the library with `held.patch`. Refits by hand, on the path that holds nothing, equal the fit's in every bit. Four mutations of the holding code each break the equality. Output: [output-oracle.txt](output-oracle.txt).
+6. `own_choice.py`: the choice reads a covariate and not the outcome. Output: [output-own-choice.txt](output-own-choice.txt).

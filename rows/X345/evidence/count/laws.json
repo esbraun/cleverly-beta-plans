@@ -1,8 +1,0 @@
-{
- "adaptive_iptw": 0.005489605978144908,
- "adaptive_iptw_pairing": 0.0012476377223056608,
- "known_score_att": 1.2471423345054128e-99,
- "tmle_cde": 2.4735888238268524e-05,
- "band_t_reference": 6.061499681183556e-29,
- "default_bands": 2.5977856063584e-29
-}

@@ -32,15 +32,21 @@ paf_missing par | gates 1.0000 | today fails its floor 1.0000
 paf_missing par, gamma -1 | gates 1.0000 | today fails its floor 1.0000
 paf_missing par, gamma 1 | gates 1.0000 | today fails its floor 1.0000
 paf_missing par, gamma 2 | gates 1.0000 | today fails its floor 1.0000
+paf_missing_plain paf | gates 0.9990
+paf_missing_plain par | gates 1.0000
+paf_missing_plain par, gamma -1 | gates 1.0000
+paf_missing_plain par, gamma 1 | gates 1.0000
+paf_missing_plain par, gamma 2 | gates 1.0000
+tilt_few par, gamma 2, shown | gates 1.0000 | nothing withheld fails its floor 0.9996
 paired, tilt, below: today 0.9998
 paired, tilt, below: reversed sign 0.9993
 paired, paf_rare, paf, above: today 0.9934
 paired, paf_rare, par, above: today 0.9973
 paired, empty_shared, below: follow-up reading only 0.9994
-paired, paf_missing, paf, above: one residual 0.9987
-paired, paf_missing, par, above: one residual 0.9979
+paired, paf_missing, paf, above: the full rev 9 record 0.9987
+paired, paf_missing, par, above: the full rev 9 record 0.9979
 paired, paf_missing, par, gamma 2, above: nothing added 0.9999
 length, hidden_side, over nothing added in [1.34, 1.51] 0.9990
 length, large, over today at most 1.03 1.0000
 length, two_ways, over today at most 1.05 1.0000
-all gates and controls together: 0.976, a forecast from the pilots
+all gates and controls together: 0.974, a forecast from the pilots
