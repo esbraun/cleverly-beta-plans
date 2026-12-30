@@ -14,3 +14,5 @@ Run from a lean cleverly-tmle checkout at `3447345d`, with `PYTHONPATH=.` and `m
 | `reg.py`, `reg2.py` | the draws of the two registered studies of the correction |
 | `point.py`, `snmm.py`, `repl.py` | point fits, blips and SDR; structural nested means; replicate weights |
 | `fcp.py`, `dfs.py`, `table.py` | the point-treatment floors study; the degrees of freedom of a lost combination; the tables of the plan |
+
+Added after the test was read, so neither can support a rule: `posthoc.py` describes the intervals that the cap withholds, `fcp1.py` prints the point fits whose error changes.

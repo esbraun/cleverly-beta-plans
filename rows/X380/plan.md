@@ -2,6 +2,9 @@
 
 Rev 1, 2026-12-30
 
+> **Do not build this rule.** Its test on fresh designs, declared before the draws were read, failed clauses 1 and 2 ([confirmation.md](confirmation.md)).
+> By section 2a.4 the row stops with this rule. What follows is kept as the record of the two causes and of what was tried.
+
 Code is cited at cleverly-tmle `3447345d`. `pl:` is `src/cleverly/inference/_projection_leverage.py`.
 The prototype of the whole rule is [proto.py](probes/proto.py). Numbers come from [probes/](probes/README.md).
 
@@ -126,7 +129,9 @@ median. The ratio is the root mean square standard error over the standard devia
 four times as many intervals (up to 1.0%) for the same coverage. Its test on fresh designs was declared before the draws were read:
 [confirmation.md](confirmation.md).
 
-CONFIRMTEXT
+**It failed.** In `k2_l3_censored_survival` at 10 clusters the coverage of one coefficient falls by .0058 (limit .005), and 4.93% of the shown intervals
+are newly withheld (limit 1%). Two more designs withhold 2.18% and 1.97%. Clauses 3 and 4 pass in every design. So the numbers of the table above, .0015 and
+.38% at most, were too favourable: the six designs that chose the rule are milder than the fresh ones. A cap of 10 fails clause 2 as well.
 
 **2. Which routes reach the code?**
 
@@ -155,8 +160,9 @@ CONFIRMTEXT
 - A working covariance that is badly wrong: the corrected score is at most 5 times the fitted one in the pull's metric. An error of that size
   can remain. Four errors of 5 to 10 times the median remain in one survival design.
 - Yes/no outcomes at 12 and 25 unequal clusters in point fits, both links, both scales, in sample and out of fold, `LTMLE`, `SDR` and blips
-  ([point.py](probes/point.py), 60 draws each): no error over 2.8 times the first-order one on main or on the new rule. Point fits have the second cause in weak form and not
-  the first, because their arms are orthogonal.
+  ([point.py](probes/point.py), 60 draws each): no error over 2.8 times the first-order one on main or on the new rule. But the registered draws
+  of the few-cluster point study do show the second cause at full size: with `msm_identity` and stacked folds, one draw at 10 clusters has a standard error of 18.3 on main,
+  .116 with the new rule and .027 without a correction ([fcp1.py](probes/fcp1.py)). So main has the defect in point fits too, rarely.
 
 **4. What ends the row?** The row stops with no change if the test of fresh designs fails clause 1 or 2. If only clause 3 or 4 fails, the cap is
 planned again. In the build, a gated study that changes a verdict (section 5) stops it.
@@ -198,7 +204,8 @@ square standard error of a coefficient moves by at most .03%, one standard error
 ([reg.py](probes/reg.py)) nothing is capped either, at any cap up to a share of .1. No reason to rerun: `projection-thin-cells` and `replicate-thin-projections` each get a
 "Recorded before" row.
 
-FCPTEXT
+**Point fits at few clusters** ([fcp.py](probes/fcp.py), 12 draws of each cell up to 10 clusters): at most 1.25% of the shown standard errors of a group move by over 1%. The new rule newly
+withholds up to .24% in `msm_identity` and .13% in `msm_logit`, and nothing elsewhere. The largest increase of an error is 1.28 times.
 
 **The screen, in the build, before the PR.** For every registered study whose fits reach `correct` (find them by running each study's first two draws with a counter in
 `correct`, not by a text search), refit the first 50 draws of each such cell on both rules, and list per cell: the largest and the mean change of a standard error, each
