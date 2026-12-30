@@ -44,3 +44,22 @@ The rule passes when (a) and (b) hold in at least 99% of the kept fits, no kept 
 **Practical comparisons.** None of these may be refused: the 204 registered paired draws that dropped a direction, the 2,288 ordinary fits of [ordinary3.py](../third/ordinary3.py), the 2,750 pairs a constant apart in [sweep.py](../fourth/sweep.py), and the 1,200 fits of `ordinary()` in the closing read's [probe.py](../../evidence-review/rev3/probe.py).
 
 **The reported failures.** `bounded.py`, `cubic.py` and `omit.py` of the closing read: no kept fit whose standard error is less than half of the reference.
+
+## First run
+
+[first_run.txt](first_run.txt): 3,570 draws, 2,127 kept. **By the limits above the rule fails**: 82 kept fits are beyond .04 in (a) and 36 beyond .10. (b) and (c) hold.
+
+All of the 36 are in two laws, the cross term (up to .11) and the log ratio of rare events (up to .42). There the distance to the control is the same at every $\delta_0$, down to 3e-6 where $\tau$ is 4e-5. So it is not made by the lost part. The control solves one or three more equations than the near copy, on 400 clusters or on 3 to 7 events, and these move the whole fit, the row of the first score alone included. The control was the wrong yardstick for (a).
+
+Within a draw, the distance less the distance at $\delta_0=$ 3e-6 is at most .030. That is a reading after the draws, so it decides nothing. The second run fixes it in advance and takes new draws.
+
+The law "missing" had a wrong response mechanism by mistake, with weights near 4 where 20 is right. It has the largest corrected distance, .030, at up to 2.8 times $\tau$. The bound reads the fitted weights, so it needs the condition that the interval needs: the product of the two nuisance errors is small.
+
+## Second run, fixed before its draws
+
+- The rule and its two limits are unchanged.
+- New draws (seeds from 1000).
+- $\delta_0$ is 0, 3e-5, 1e-4, 3e-4, 1e-3 or 3e-3. At 0 nothing is lost.
+- "missing" has the right mechanism. "missing, wrong mechanism" is the old one.
+- Three laws more: **tiny cell**, $B\ne0$ on 8 of 4,000 rows in expectation; **heavy tails**, loud noise from a $t$ distribution with 2.5 degrees of freedom; **positive outcome, log ratio**, a gamma outcome with a loud cell on the log-ratio scale.
+- (a) becomes: the distance to the control, less the same draw's distance at $\delta_0=0$, is within .04 in 99% of the kept fits and within .10 in all. (b) becomes: the ratio of the errors, less that at $\delta_0=0$, within .03 and .05. (c) stays. Draws without a fit at $\delta_0=0$ are counted and left out of (a) and (b).

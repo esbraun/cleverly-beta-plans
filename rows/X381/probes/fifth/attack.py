@@ -13,15 +13,19 @@ from cleverly import ReplicateDesign
 from tests.unit.test_replicate_weights import _jk1
 from tests.unit.test_score_silent_cells import assess
 warnings.simplefilter("ignore")
-SIZES = (3e-6, 1e-5, 3e-5, 1e-4, 1e-3, 3e-3, 9e-3)
+SIZES = (0., 3e-5, 1e-4, 3e-4, 1e-3, 3e-3)
 NEAR, WIDE = 1e-10, 1e-3
 LAWS = {"lognormal": 4000, "rare": 4000, "one arm": 4000, "cluster adds": 4000, "cluster cancels": 4000, "cross term": 4000, "weights": 4000,
-    "rare events": 4000, "rare events, log ratio": 4000, "wrong regression": 20000, "in-sample forest": 4000, "replicate design": 4000, "missing": 4000, "smooth": 4000}
+    "rare events": 4000, "rare events, log ratio": 4000, "wrong regression": 20000, "in-sample forest": 4000, "replicate design": 4000, "missing": 4000, "smooth": 4000, "missing, wrong mechanism": 4000, "tiny cell": 4000, "heavy tails": 4000, "positive outcome, log ratio": 4000}
 
 def design(x):
     """Every column with its product with the arm, and B squared, so the regression is right."""
     x = np.asarray(x, float); names = x[:, :-1]; a = x[:, -1:]
     return np.column_stack([names, names[:, :1]**2, a, a * names, a * names[:, :1]**2])
+
+def signs(x):
+    """Every column and its square, wherever B stands."""
+    x = np.asarray(x, float); return np.column_stack([x, x**2])
 
 def cells(rng, n, share=.5):
     """X uniform where B = 0, and X = 0 where B is a sign."""
@@ -31,7 +35,7 @@ def cells(rng, n, share=.5):
 def draw(law, rng, n, size):
     """Columns X, B, A, Y, the means of the two arms, and the settings of the fit."""
     kw, g, wt, psu, seen = {}, .5, np.ones(n), np.arange(n) % 40, np.ones(n)
-    x, b = cells(rng, n, .01 if law == "rare" else .5); quiet = .01 if law in ("rare", "one arm", "smooth") else .001
+    x, b = cells(rng, n, {"rare": .01, "tiny cell": .002}.get(law, .5)); quiet = .01 if law in ("rare", "one arm", "smooth", "tiny cell") else .001
     noise = rng.normal(size=n); wide = lambda b: np.where(b != 0, 1., quiet)
     if law.startswith("cluster") or law in ("cross term", "replicate design"):
         m = 40 if law == "replicate design" else 400; unit = np.arange(n) % m; psu = unit
@@ -44,6 +48,7 @@ def draw(law, rng, n, size):
         if law != "replicate design": kw["cluster"] = "psu"
     if law == "smooth": x = rng.uniform(-1, 1, n); b = np.cos(8 * np.pi * x) * np.exp(-(20 * x)**2); wide = lambda b: quiet + np.abs(b)
     if law == "lognormal": v = 1.5; noise = (np.exp(v * noise) - np.exp(v**2 / 2)) / np.sqrt((np.exp(v**2) - 1) * np.exp(v**2))
+    if law == "heavy tails": noise = rng.standard_t(2.5, n) / 5**.5
     if law == "weights": wt = np.exp(rng.normal(size=n)) * np.where(b != 0, 20., 1.); kw["weights"] = "wt"
     if law == "one arm": g = np.where(b != 0, .1, .5)
     a = (rng.random(n) < g) * 1
@@ -57,20 +62,23 @@ def draw(law, rng, n, size):
         width = wide(b) if law != "one arm" else np.where(a == 1, wide(b), quiet)
         if law == "cross term": width = np.where(loud, 1., quiet)
         y = np.where(a == 1, t, r) + width * noise; learner = LinearRegression()
+    if law.startswith("positive"):
+        t, r = 1.5 + .1 * x + .3 * (b != 0), np.ones(n); k = np.where(b != 0, 2., 1e4)
+        y = np.where(a == 1, t, r) * rng.gamma(k) / k
     fit = make_pipeline(FunctionTransformer(design), learner)
     if law == "wrong regression": fit = LinearRegression()
     if law == "in-sample forest": fit = RandomForestRegressor(60, min_samples_leaf=1, random_state=0, n_jobs=1)
     d = pd.DataFrame(dict(Y=y, A=a, W=b, X=x, psu=psu, wt=wt))
-    if law == "missing":
+    if law.startswith("missing"):
         d["seen"] = (rng.random(n) < np.where(b != 0, .1, .9)) * 1; d.loc[d.seen == 0, "Y"] = np.nan
-        kw |= {"missingness": "seen", "missingness_learner": make_pipeline(FunctionTransformer(design), LogisticRegression(C=1e6))}
+        kw |= {"missingness": "seen", "missingness_learner": make_pipeline(FunctionTransformer(design if "wrong" in law else signs), LogisticRegression(C=1e6))}
     if law == "replicate design":
         cols = pd.DataFrame(_jk1(psu), columns=[f"r{j}" for j in range(40)]); d = pd.concat([d, cols], axis=1)
         kw |= {"weights": "wt", "replicates": ReplicateDesign(tuple(cols), "JK1")}
     if law == "one arm": kw["treatment_learner"] = make_pipeline(FunctionTransformer(lambda x: np.asarray(x, float)[:, :1]**2), LogisticRegression(C=1e6))
     kw |= {"outcome_learner": fit, "cross_fit": law != "in-sample forest", "scale": "log_ratio" if law.endswith("log ratio") else "difference"}
     if kw["cross_fit"]: kw["n_folds"] = 3
-    if not law.startswith("rare events"): kw["q_bounds"] = (-60., 60.)
+    if not law.startswith("rare events"): kw["q_bounds"] = (0., 60.) if law.startswith("positive") else (-60., 60.)
     return d, x, b, t, r, kw
 
 def limit(law, size, scale):
@@ -86,7 +94,7 @@ SEEN = []; lost = ec._pair_lost
 ec._pair_lost = lambda *a: SEEN.append(lost(*a)) or SEEN[-1]
 def one(job):
     law, size, i = job; n = LAWS[law]; out = []
-    d, x, b, t, r, kw = draw(law, np.random.default_rng([i, list(LAWS).index(law)]), n, size); s = .15 + .25 * x
+    d, x, b, t, r, kw = draw(law, np.random.default_rng([1000 + i, list(LAWS).index(law)]), n, size); s = .15 + .25 * x
     calls, fn = [], ec.score_assessment
     ec.score_assessment = lambda *a, **k: calls.append((a, k)) or (_ for _ in ()).throw(KeyError("held"))
     try: assess(d.assign(S=s, Z=s + WIDE * (x + size * b)).drop(columns="X"), **kw)
@@ -108,18 +116,21 @@ if __name__ == "__main__":
         truth = dict(zip([(l, s) for l in names for s in SIZES], p.map(limit, *zip(*[(l, s, "log_ratio" if l.endswith("log ratio") else "difference") for l in names for s in SIZES]))))
         R = list(p.map(one, [(l, s, i) for l in names for s in SIZES for i in range(15 if LAWS[l] > 4000 else 40)], chunksize=2))
     json.dump([R, [[*k, v] for k, v in truth.items()]], open(sys.argv[1], "w"))
-    rows = []
+    base, rows = {}, []
     for law, size, i, near, wide in R:
         full = None not in wide[:2] and wide[2] >= 3; row = dict(law=law, size=size, fits=1, no_control=not full, refused=near[0] is None and "too close" in near[5], other=near[0] is None and "too close" not in near[5])
         row |= dict(delta=near[3], tau=near[4])
         if full and near[0] is not None:
-            v = truth[law, size]; hit = [abs(q[0] - v) <= 1.96 * q[1] for q in (near, wide)]
-            row |= dict(kept=1, point=abs(near[0] - wide[0]) / wide[1], error=near[1] / wide[1], cover=hit[0], control=hit[1])
+            v = truth[law, size]; hit = [abs(q[0] - v) <= 1.96 * q[1] for q in (near, wide)]; at = ((near[0] - wide[0]) / wide[1], near[1] / wide[1])
+            if size == 0: base[law, i] = at
+            row |= dict(kept=1, cover=hit[0], control=hit[1])
+            if (law, i) in base: row |= dict(at_0=abs(base[law, i][0]), point=abs(at[0] - base[law, i][0]), error=abs(at[1] - base[law, i][1]))
         rows.append(row)
     T = pd.DataFrame(rows)
-    for c in ("kept", "point", "error", "cover", "control"): T[c] = T.get(c, pd.Series(np.nan, T.index)).astype(float)
+    for c in ("kept", "at_0", "point", "error", "cover", "control"): T[c] = T.get(c, pd.Series(np.nan, T.index)).astype(float)
     g = T.groupby(["law", "size"], sort=False).agg(fits=("fits", "sum"), no_control=("no_control", "sum"), other=("other", "sum"), refused=("refused", "sum"), kept=("kept", "sum"), delta=("delta", "median"),
-        tau_min=("tau", "min"), tau_max=("tau", "max"), point=("point", "max"), error_min=("error", "min"), error_max=("error", "max"), cover=("cover", "mean"), control=("control", "mean"))
+        tau_min=("tau", "min"), tau_max=("tau", "max"), at_0=("at_0", "max"), point=("point", "max"), error=("error", "max"), cover=("cover", "mean"), control=("control", "mean"))
     print(g.to_string(float_format=lambda v: "%.3g" % v))
-    K = T[T.kept == 1]; print("kept", len(K), "(a) beyond .04:", int((K.point > .04).sum()), "beyond .10:", int((K.point > .1).sum()), "| (b) beyond 3%:", int(((K.error - 1).abs() > .03).sum()), "beyond 5%:", int(((K.error - 1).abs() > .05).sum()))
+    K = T[(T.kept == 1) & (T["size"] > 0)]; print("kept with a lost part", len(K), "without a fit at 0:", int(K.point.isna().sum()), "| (a) beyond .04:", int((K.point > .04).sum()), "beyond .10:", int((K.point > .1).sum()), "largest %.3f" % K.point.max(),
+        "| (b) beyond .03:", int((K.error > .03).sum()), "beyond .05:", int((K.error > .05).sum()), "largest %.3f" % K.error.max())
     c = K.groupby("law").agg(kept=("kept", "sum"), cover=("cover", "mean"), control=("control", "mean")); print(c.to_string(float_format=lambda v: "%.3f" % v))
