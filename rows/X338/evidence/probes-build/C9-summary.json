@@ -1,0 +1,267 @@
+{
+  "gates": {
+    "available": {
+      "eligible": 2000,
+      "hits": 2000,
+      "first": 2000,
+      "required": 15872,
+      "quota": 16000,
+      "passed": false,
+      "plug_in": 1.0,
+      "predictive": 0.9999999657132107,
+      "scenario": 1.0,
+      "adverse": 6.44184255647516e-35
+    },
+    "coverage": {
+      "eligible": 2000,
+      "hits": 1910,
+      "first": 1910,
+      "required": 13958,
+      "quota": 15000,
+      "passed": false,
+      "plug_in": 1.0,
+      "predictive": 0.9999924581262121,
+      "scenario": 0.9999999976565922,
+      "adverse": 4.3944760817745946e-20
+    },
+    "miss": {
+      "eligible": 2000,
+      "hits": 311,
+      "first": 311,
+      "required": 1673,
+      "quota": 15000,
+      "passed": false,
+      "plug_in": 1.0,
+      "predictive": 0.9999999861245793,
+      "scenario": 1.0,
+      "adverse": 8.843755073828297e-42
+    }
+  },
+  "groups": {
+    "all": {
+      "n": 2000,
+      "mean": -0.005797925593198924,
+      "bias": 0.0006380361212814881,
+      "sd": 0.030187090277592914,
+      "rms": 0.021819100343063752,
+      "ratio": 0.7227957428960783,
+      "reference_mean": -0.007273460141270235,
+      "reference_bias": -0.000837498426789823,
+      "reference_sd": 0.04711719663079299,
+      "reference_rms": 0.05402871036042678,
+      "reference_ratio": 1.1466877111512368,
+      "bounded_rate": 0.8445,
+      "reference_rate": 0.955,
+      "bounded": 1689,
+      "reference": 1910,
+      "reference_shown": 1811,
+      "reference_public_hits": 1726,
+      "paired": [
+        74,
+        237,
+        16,
+        1673
+      ]
+    },
+    "caught": {
+      "n": 2000,
+      "mean": -0.005797925593198924,
+      "bias": 0.0006380361212814881,
+      "sd": 0.030187090277592914,
+      "rms": 0.021819100343063752,
+      "ratio": 0.7227957428960783,
+      "reference_mean": -0.007273460141270235,
+      "reference_bias": -0.000837498426789823,
+      "reference_sd": 0.04711719663079299,
+      "reference_rms": 0.05402871036042678,
+      "reference_ratio": 1.1466877111512368,
+      "bounded_rate": 0.8445,
+      "reference_rate": 0.955,
+      "bounded": 1689,
+      "reference": 1910,
+      "reference_shown": 1811,
+      "reference_public_hits": 1726,
+      "paired": [
+        74,
+        237,
+        16,
+        1673
+      ]
+    },
+    "other_caught": {
+      "n": 0
+    },
+    "shown": {
+      "n": 0
+    },
+    "other_shown": {
+      "n": 2000,
+      "mean": -0.005797925593198924,
+      "bias": 0.0006380361212814881,
+      "sd": 0.030187090277592914,
+      "rms": 0.021819100343063752,
+      "ratio": 0.7227957428960783,
+      "reference_mean": -0.007273460141270235,
+      "reference_bias": -0.000837498426789823,
+      "reference_sd": 0.04711719663079299,
+      "reference_rms": 0.05402871036042678,
+      "reference_ratio": 1.1466877111512368,
+      "bounded_rate": 0.8445,
+      "reference_rate": 0.955,
+      "bounded": 1689,
+      "reference": 1910,
+      "reference_shown": 1811,
+      "reference_public_hits": 1726,
+      "paired": [
+        74,
+        237,
+        16,
+        1673
+      ]
+    },
+    "added": {
+      "n": 0
+    },
+    "other_added": {
+      "n": 2000,
+      "mean": -0.005797925593198924,
+      "bias": 0.0006380361212814881,
+      "sd": 0.030187090277592914,
+      "rms": 0.021819100343063752,
+      "ratio": 0.7227957428960783,
+      "reference_mean": -0.007273460141270235,
+      "reference_bias": -0.000837498426789823,
+      "reference_sd": 0.04711719663079299,
+      "reference_rms": 0.05402871036042678,
+      "reference_ratio": 1.1466877111512368,
+      "bounded_rate": 0.8445,
+      "reference_rate": 0.955,
+      "bounded": 1689,
+      "reference": 1910,
+      "reference_shown": 1811,
+      "reference_public_hits": 1726,
+      "paired": [
+        74,
+        237,
+        16,
+        1673
+      ]
+    },
+    "low": {
+      "n": 2000,
+      "mean": -0.005797925593198924,
+      "bias": 0.0006380361212814881,
+      "sd": 0.030187090277592914,
+      "rms": 0.021819100343063752,
+      "ratio": 0.7227957428960783,
+      "reference_mean": -0.007273460141270235,
+      "reference_bias": -0.000837498426789823,
+      "reference_sd": 0.04711719663079299,
+      "reference_rms": 0.05402871036042678,
+      "reference_ratio": 1.1466877111512368,
+      "bounded_rate": 0.8445,
+      "reference_rate": 0.955,
+      "bounded": 1689,
+      "reference": 1910,
+      "reference_shown": 1811,
+      "reference_public_hits": 1726,
+      "paired": [
+        74,
+        237,
+        16,
+        1673
+      ]
+    },
+    "other_low": {
+      "n": 0
+    },
+    "high_reach": {
+      "n": 2000,
+      "mean": -0.005797925593198924,
+      "bias": 0.0006380361212814881,
+      "sd": 0.030187090277592914,
+      "rms": 0.021819100343063752,
+      "ratio": 0.7227957428960783,
+      "reference_mean": -0.007273460141270235,
+      "reference_bias": -0.000837498426789823,
+      "reference_sd": 0.04711719663079299,
+      "reference_rms": 0.05402871036042678,
+      "reference_ratio": 1.1466877111512368,
+      "bounded_rate": 0.8445,
+      "reference_rate": 0.955,
+      "bounded": 1689,
+      "reference": 1910,
+      "reference_shown": 1811,
+      "reference_public_hits": 1726,
+      "paired": [
+        74,
+        237,
+        16,
+        1673
+      ]
+    },
+    "other_high_reach": {
+      "n": 0
+    }
+  },
+  "fixed": {
+    "coverage": {
+      "last_id": 1999,
+      "summary": {
+        "n": 2000,
+        "mean": -0.005797925593198924,
+        "bias": 0.0006380361212814881,
+        "sd": 0.030187090277592914,
+        "rms": 0.021819100343063752,
+        "ratio": 0.7227957428960783,
+        "reference_mean": -0.007273460141270235,
+        "reference_bias": -0.000837498426789823,
+        "reference_sd": 0.04711719663079299,
+        "reference_rms": 0.05402871036042678,
+        "reference_ratio": 1.1466877111512368,
+        "bounded_rate": 0.8445,
+        "reference_rate": 0.955,
+        "bounded": 1689,
+        "reference": 1910,
+        "reference_shown": 1811,
+        "reference_public_hits": 1726,
+        "paired": [
+          74,
+          237,
+          16,
+          1673
+        ]
+      }
+    },
+    "miss": {
+      "last_id": 1999,
+      "summary": {
+        "n": 2000,
+        "mean": -0.005797925593198924,
+        "bias": 0.0006380361212814881,
+        "sd": 0.030187090277592914,
+        "rms": 0.021819100343063752,
+        "ratio": 0.7227957428960783,
+        "reference_mean": -0.007273460141270235,
+        "reference_bias": -0.000837498426789823,
+        "reference_sd": 0.04711719663079299,
+        "reference_rms": 0.05402871036042678,
+        "reference_ratio": 1.1466877111512368,
+        "bounded_rate": 0.8445,
+        "reference_rate": 0.955,
+        "bounded": 1689,
+        "reference": 1910,
+        "reference_shown": 1811,
+        "reference_public_hits": 1726,
+        "paired": [
+          74,
+          237,
+          16,
+          1673
+        ]
+      }
+    }
+  },
+  "cpu_hours_2000": 0.24255415554611112,
+  "peak_bytes": 413736960
+}
