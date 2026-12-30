@@ -380,7 +380,7 @@ All eight findings were reproduced with the review's scripts at `df3c1b3d`. Seve
 | finding | answer |
 | --- | --- |
 | blocker, replay loses sparse support | adopted. `_refit_bound` labels the levels that a contrast holds and the report drops, then removes them again. `_fitted_replay_matches` compares the name, label and evidence of each copy. `loss.py` gives equal labels for the fit and the replay |
-| blocker, a contrast overwrites a level | confirmed, older. [X392](../X392/scope.md), because it changes which fits are admitted |
+| blocker, a contrast overwrites a level | confirmed, older. [X394](../X394/scope.md), because it changes which fits are admitted |
 | major, replay keys of dropped contrasts | adopted. The study report drops them with the estimates. `dangling.py` passes |
 | major, g-formula with incomplete declarations | adopted. The list and the fit call one check, `_check_gformula_plans` |
 | major, g-formula with a three-arm tilt | adopted, by the same check. The mixed visit, which the fit also always refuses, is added |

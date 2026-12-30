@@ -10,4 +10,4 @@ next: the second read of the repairs at `5efe218d`, then the merge
 
 - 2026-12-30: X389 opened.
 - 2026-12-30: opened from the second review of batches E and N ([report](batch-e-n-review.md)) and built.
-- 2026-12-30: the [independent review](../X389/independent-change-review.md) requested changes. Its findings on this change are repaired at `5efe218d`; the older clash of names is [X392](../X392/scope.md).
+- 2026-12-30: the [independent review](../X389/independent-change-review.md) requested changes. Its findings on this change are repaired at `5efe218d`; the older clash of names is [X394](../X394/scope.md).
