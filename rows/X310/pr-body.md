@@ -29,7 +29,7 @@ Shared-test edits:
 - `tests/unit/summary_fixtures/` and the tests that read them: longitudinal, model, learner and setup fixtures fit five folds, and the two-cluster score comparison fits in sample. `tests/unit/test_longitudinal_learned_regimen.py` fits five folds.
 - `tests/studies/evidence/band_rerun.py`: `five-fold-cvtmle` joins the studies registered after the band flip (`POST_FLIP`).
 - `tests/tiers.py`, `tests/docs_map.py`, `tests/studies/evidence/{study_imports,registry,descriptions}.py`, `tests/studies/support_cases.py`: entries for the new modules and study.
-- `tests/studies/fold_floor.py`: the older studies that fitted two or three folds can run again.
+- `tests/studies/fold_floor.py`: the older studies that fitted two to four folds, two few-cluster studies among them, can run again.
 - Fold counts raised to those of the study behind the label, signatures with `n_folds`, and message text: see `git diff --stat tests/unit`. No study threshold changed.
 - Tests that main added since fit five folds too. Three that work out each fold by hand join `tests/few-fold-modules.txt`.
 - Tutorials now fit five folds, and their pinned numbers moved with them. In `interventions`, the screen's joint cell now moves the estimate as far as the flip alone, so that check reads
@@ -55,7 +55,11 @@ Docs-waiver: docs/user-guide/sensitivity.md: its replays keep their numbers, and
 Docs-waiver: docs/user-guide/survival-fitting.md: no example there cross-fits with few folds
 Docs-waiver: docs/user-guide/survival.md: the drift-corrected estimator is exempt and unchanged
 
-A public `retarget` now refuses nuisances of another fold count, and a repeated `frozen_seeds` entry is refused.
+A public `retarget` now refuses nuisances of another fold count, and a repeated `frozen_seeds` entry is refused. On a fit that combines several splits it labels one draw as one split, and refuses a
+draw of two to four folds. `check_model().ltmle` is `None` where its split has two to four folds.
+
+Two faults of refits on given splits are fixed on the way: the overfit check compared such a `TMLE` fit with itself, and the longitudinal replays (`simulated_confounding`, `random_common_cause` and their
+previews) redrew the splits from the seeds.
 
 ## Departures to state
 
