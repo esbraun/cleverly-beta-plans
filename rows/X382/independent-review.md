@@ -38,7 +38,7 @@ except two tests that need study data a lean checkout leaves out. Ruff, mypy and
 2. **One call had no test, fixed.** Reading all rows in `_fold_fluctuations`, the solve of a fold-average target, passed the whole new file. The new test fails on it.
 3. **"Subject to rounding" is not true with a bounded step.** The report gives at most 3.8e-13 for the change of a point. With `step_bound=.1` and the best iterate it was up to 5.9e-5: the
    base walk stops before it reaches 0, and the change gives the exact 0. That is the better number and needs no code. State it in the pull request.
-4. **Planned fits.** The preview now counts one learner fewer on such a node. True, and worth one line in the pull request.
+4. **Planned fits.** On such a node with a numeric target, as under a declared bound, the preview now counts one learner fewer. True, and worth one line in the pull request.
 
 ## Studies
 
