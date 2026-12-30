@@ -32,6 +32,8 @@ Shared-test edits:
 - `tests/studies/fold_floor.py`: the older studies that fitted two to four folds, two few-cluster studies among them, can run again.
 - Fold counts raised to those of the study behind the label, signatures with `n_folds`, and message text: see `git diff --stat tests/unit`. No study threshold changed.
 - Tests that main added since fit five folds too. Three that work out each fold by hand join `tests/few-fold-modules.txt`.
+- The five-fold study joins the point inventory (`tests/point_targets.py`), the two interval screens and `tests/canonical/clause-bindings.csv`. `scripts/smoke_backend.py` fits five folds.
+- Five more studies that fitted two to four folds may run again (`few_folds_allowed`). The fits of `tests/unit/test_fractional_glm.py` and `tests/unit/test_estimand_floor_snapshot.py` keep four folds. Two tests of `tests/unit/test_two_fold_design.py` need CatBoost, so the `study-tests` job runs them.
 - Tutorials now fit five folds, and their pinned numbers moved with them. In `interventions`, the screen's joint cell now moves the estimate as far as the flip alone, so that check reads
   "small beside the flip" instead of "negative and small".
 
@@ -42,6 +44,7 @@ competing events, the testing strategy, and seven tutorials.
 
 Docs-waiver: docs/api/plotting.md: only a label's fold count changed, no plot did
 Docs-waiver: docs/development/pull-requests.md: new test modules joined tiers, no rule changed
+Docs-waiver: docs/development/releases.md: the installed-package check fits five folds instead of four, and the page names no fold count
 Docs-waiver: docs/technical-reference/adaptive-iptw.md: this estimator is exempt and keeps its three-fold rule
 Docs-waiver: docs/technical-reference/dr-tmle/index.md: DR-TMLE is exempt and its fits are unchanged
 Docs-waiver: docs/technical-reference/dr-tmle/supported-estimands.md: DR-TMLE is exempt and its fits are unchanged

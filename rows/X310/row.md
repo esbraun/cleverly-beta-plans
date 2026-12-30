@@ -1,7 +1,7 @@
 ---
 order: 294
 title: [Audit two-fold single-split coverage](scope.md)
-status: library PR #1373 open, waiting for CI
+status: done, library PR #1373 merged
 owner: thread "Prepare two-fold study registration [X310]"
 next: merge the library PR when CI is green, then close the row.
 ---
@@ -37,3 +37,4 @@ next: merge the library PR when CI is green, then close the row.
 - 2026-12-30: X380 (cleverly-tmle PR 1371) moves some `BlipProjection` standard errors. The library PR of X310 owes a row in `recorded-before.md` that names X380, and a note on its evidence page.
 - 2026-12-30: [reading of the repairs](independent-review-3.md): 1 blocker, 4 majors, 1 minor. Repaired at `563bd64b`, except saved results (no compatibility is kept) and the records of single splits, which X403 takes ([answers](independent-review-2-check.md)).
 - 2026-12-30: [independent review](independent-review-4.md) of `563bd64b`: may merge, 0 blockers, 0 majors, 1 minor (a sentence, fixed). Hold lifted. Main with X380 merged at `82e9be2a`: the refitted `blip:cs` draws hold no outlying standard error and five folds still pass.
+- 2026-12-30: library PR #1373 merged at `3896fb6b`. `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI` refuse one split of two to four folds, `five-fold-cvtmle` is registered, and `BlipProjection` stays open at two folds. CI on the first head failed about 20 tests that fitted two to four folds or read an inventory without the new study; fixed before the merge.
