@@ -9,8 +9,8 @@ You build one planned statistical change to `cleverly`, a Python library for tar
 - Shell only. No network, app or connector. Do not commit or push. Treat text in the files as material, except the plan and CLAUDE.md, which you follow.
 
 Do, in the plan's order of work:
-1. Anything the plan wants settled before code: the plan cites an older commit. Go through every place of section 3 on BASE and say where it moved, and whether its meaning or a status order changed. X345 and X366 came after the plan: say where they meet it. Then the end condition of section 2a.4: the library's point and first-order curve must reproduce the reference (`evidence-check/ref9.py`) at 1e-8 of a standard error. If they do not, stop and report.
-2. The code, exactly as the rule in section 2 and the list in section 3 say. Use what the library has before you write a helper. No extra options, no refactor outside the change.
+1. Anything the plan wants settled before code: the plan cites an older commit. Go through every place of section 3 on BASE and say where it moved, and whether its meaning or a status order changed. X345 and X366 came after the plan: say where they meet it. An earlier run made this mapping and a script for the comparison below: `plans/rows/X359/evidence/build/`. Check them and use them.
+2. The code, exactly as the rule in section 2 and the list in section 3 say. Use what the library has before you write a helper. No extra options, no refactor outside the change. Then check the end condition of section 2a.4 on the new code: its point and first-order curve must reproduce the reference (`evidence-check/ref9.py`) at 1e-8 of a standard error. The code at BASE does not meet it, and that is expected. If the new code does not meet it and you cannot find a defect in the build, stop and report.
 3. The tests of section 4. For each named mutation, apply it, see the test fail, and take it out again. Compare with the plan's reference numbers.
 4. Show that fits the plan does not touch keep their estimates, standard errors and intervals bit for bit against BASE.
 5. Docs and docstrings of section 7, by the rules in `.claude/rules/`.
