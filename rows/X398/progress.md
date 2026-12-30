@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: reviewed and repaired; cleverly-tmle PR 1376 waits for CI.
+- State: done; cleverly-tmle PR 1376 merged on 2026-12-30 as f692d5fe.
 - Branches: `claude/project-thread-6rtcm8` in both repos.
-- Open PRs: the plans PR that opens the row.
+- Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: merge PR 1376 when CI is green, then close the row.
+- Next step: none.
 - Agreed: this row adds X337 to the ledger row of `few-cluster-longitudinal-designs`. X353 changes only its own part of that row and measures the 177 static floors in full.
 
 ## Findings
@@ -34,7 +34,7 @@ is in `reruns-pending.md` already, whose row names X319 alone and says that no e
 
 **How the other studies are read.** `reach.py` fits committed draws at the merge and records how near any prediction in targeting comes to 0 or 1; the old limit
 acts only below .0005. Three readings: the extreme draws of each cell; up to 300 ordinary draws of each cell that came near; up to 50 ordinary draws of every cell. Draws that
-came near were fitted before the merge too. No draw that stayed above .0005 moved (1,280 fitted at both versions).
+came near were fitted before the merge too. None of the 1,280 checked draws that stayed above .0005 moved, which is an observation and not a proof.
 
 **What moved.** 25 of the 127 other studies, and the two above. `few-cluster-point-estimands` had its record already; the other 26 get one in the cleverly-tmle change.
 
