@@ -2,9 +2,9 @@
 import sys; import numpy as np; h=lambda m:1-.025**(1/m)
 def cuts(key,units,mass):
     o=np.argsort(-key,kind="stable"); k=key[o]; end=np.append(k[1:]<k[:-1],True); return (h(np.cumsum(units[o])[end])*np.cumsum(mass[o])[end]).max()
-rng=np.random.default_rng(5); L=lambda a,b:np.exp(rng.uniform(np.log(a),np.log(b))); T=[]
+KMIN=int(sys.argv[2]); rng=np.random.default_rng(5); L=lambda a,b:np.exp(rng.uniform(np.log(a),np.log(b))); T=[]
 for _ in range(int(sys.argv[1])):
-    J=rng.integers(2,5); K=np.array([round(L(3,500)) for _ in range(J)]); s=np.array([round(L(1,60)) for _ in range(J)]); w=np.array([L(1,30) for _ in range(J)]) if rng.random()<.5 else np.ones(J); d=np.array([L(.003,.9) if rng.random()<.6 else 0. for _ in range(J)])
+    J=rng.integers(2,5); K=np.array([round(L(KMIN,500)) for _ in range(J)]); s=np.array([round(L(1,60)) for _ in range(J)]); w=np.array([L(1,30) for _ in range(J)]) if rng.random()<.5 else np.ones(J); d=np.array([L(.003,.9) if rng.random()<.6 else 0. for _ in range(J)])
     if d.max()==0: continue
     mass=K*s*w; err=(mass*d).sum()/mass.sum(); none=np.prod((1-d)**K); mass=mass/mass.sum()
     if none<.002: continue
