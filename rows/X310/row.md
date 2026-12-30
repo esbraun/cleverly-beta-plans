@@ -1,9 +1,10 @@
 ---
 order: 294
 title: [Audit two-fold single-split coverage](scope.md)
-status: every run is read; five folds pass for all five estimators, two folds fail for four and are undetermined for `BlipProjection`; nothing is left to run
-owner: thread "Build two-fold coverage study (X310)"
-next: the thread "Prepare two-fold study registration [X310]" packs round 1 ([reading](readings/round-1.md)), adds the "Recorded before" row for `BlipProjection`, merges main and opens the library PR.
+status: waiting for independent review of the finished change at `962e6322`; every run is read, round 1 is packed and main is merged
+owner: thread "Prepare two-fold study registration [X310]"
+next: read the repeat review ([request](independent-review-request-2.md)), then open and merge the library PR.
+hold: the library PR waits for the repeat review of the finished change, because the last fixes change when a refit is refused ([request](independent-review-request-2.md))
 ---
 
 ## Log
@@ -32,3 +33,4 @@ next: the thread "Prepare two-fold study registration [X310]" packs round 1 ([re
 - 2026-12-25: round 2 of `TMLE` read in full ([reading](readings/round-2.md)): two folds a K defect, five folds pass every gate, all controls hold.
 - 2026-12-27: repeated two-fold fits of `SequentialDR` and `LongitudinalIPSI` read ([reading](readings/repeat-sdr-ipsi.md)): a clean repair for `LongitudinalIPSI`, not for `SequentialDR`, which withholds 5.8% of its standard errors. The refusal stays as built.
 - 2026-12-30: round 1 read in full with brief 6 ([reading](readings/round-1.md)): `BlipProjection` passes at five folds and is undetermined at two. Stored fits checked on today's main: only `BlipProjection` has a new standard error, and its five-fold pass stands.
+- 2026-12-30: main `fcae02df` merged, round 1 packed, implementation review of the result clean of blockers (1 major, 5 minors, fixed). The major changed when a refit is refused, so the finished change goes to a repeat independent review.
