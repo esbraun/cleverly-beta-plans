@@ -3,7 +3,7 @@ priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
 status: building from plan rev 7 (`5d2f32c7`) on cleverly-tmle branch `claude/project-thread-qe7h19`
 owner: build thread (claude/project-thread-qe7h19)
-next: count the flagged fits of the studies not yet replayed ([plan](plan.md), section 8), then the code of section 3
+next: finish the study design and its pilot, then the implementation review and the independent review ([progress](progress.md))
 ---
 
 ## Log
@@ -24,3 +24,4 @@ next: count the flagged fits of the studies not yet replayed ([plan](plan.md), s
 - 2026-12-30: [Second round](independent-plan-review-repeat.md) of the challenge on rev 6 and its [check](independent-plan-review-repeat-check.md): 1 blocker, 3 majors, 2 minors, all confirmed, found by the challenge of the plan. The blocker: the wider standard error lifted a withheld status of the unseen-history rule. The majors: the cells of X347 lack the new fields, the argument for clusters claimed too much, and no gate saw an interval that is far too wide.
 - 2026-12-30: Plan rev 7 (`5d2f32c7`), final. The unseen-history rule keeps today's variance, the cell without a follower is gone because X355 covers it, and the study has a ceiling on width. A fresh check that wrote neither side finds the blocker and the majors closed; its 9 minors are in the text. This replaces the entry of 2026-12-29: `_limit_cells` does not change.
 - 2026-12-30: claimed for the build.
+- 2026-12-30: Library change and tests pushed. No flagged fit in the studies not yet replayed, and `boundary-node-ltmle` stands after a refit of its primary at both versions ([progress](progress.md)).
