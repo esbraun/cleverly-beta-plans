@@ -1,0 +1,107 @@
+head 840 {'influence_curve': 358, 'sparse_arm_plugin': 198, 'truncated_cumulative_plugin': 134, 'trimmed_ratio_plugin': 115, 'unseen_history_plugin': 35}
+fcae02df 840 {'influence_curve': 358, 'sparse_arm_plugin': 198, 'truncated_cumulative_plugin': 134, 'trimmed_ratio_plugin': 115, 'unseen_history_plugin': 35}
+truth, hidden 0.23420000000000002 0.0342
+different failures 0 []
+changed psi 0 []
+changed status 0 []
+changed label 0 []
+changed shown 0 []
+variance fell 0 []
+narrower 0 []
+not nested 0 []
+worse gap 0 []
+lost hit 0 []
+gained hit 114 [(500, 35300, 'tree'), (500, 35319, 'logit'), (500, 35319, 'tree')]
+wider 414 [(500, 35300, 'cross'), (500, 35300, 'known-low'), (500, 35300, 'logit')]
+changed unflagged width 0 []
+labels {'experimental': 840} flags vs node node  0.0  1.0
+flag
+0.0   280    0
+1.0     0  560
+all fits by size and mode, then flag only
+n mode valid shown hit oldHit flagged shownF hitF oldHitF medianR short medianPositiveGap maxGap meanWidthF oldWidthF riskRows high late clipped
+500 cross 40 31 31 30 36 31 31 30 0.230307 0 nan 0.0 0.640503 0.463712 9 3 1 8
+500 known-low 40 35 33 32 36 31 31 30 0.175327 0 nan 0.0 0.481708 0.155004 9 0 0 0
+500 logit 40 34 32 30 36 31 31 29 0.152023 0 nan 0.0 0.339711 0.137319 9 6 0 9
+500 logit-low 40 35 33 32 36 31 31 30 0.21316 0 nan 0.0 0.511978 0.187192 9 6 0 0
+500 tree 40 34 31 27 36 31 31 27 0.101625 0 nan 0.0 0.263735 0.130057 9 8 2 5
+500 tree-low 40 35 32 29 36 31 31 28 0.10807 0 nan 0.0 0.372816 0.143015 9 8 4 0
+500 tree-trim 40 0 0 0 36 0 0 0 0.004472 36 nan nan nan nan 9 9 0 0
+2000 cross 40 24 24 24 28 24 24 24 0.077765 0 nan 0.0 0.291059 0.246712 38 12 4 34
+2000 known-low 40 40 34 23 28 28 28 17 0.109688 0 nan 0.0 0.284294 0.066143 38 0 0 0
+2000 logit 40 33 31 19 28 28 28 16 0.06492 0 nan 0.0 0.141019 0.061254 38 16 0 38
+2000 logit-low 40 40 34 24 28 28 28 18 0.157617 0 nan 0.0 0.332071 0.06805 38 16 0 0
+2000 tree 40 38 29 23 28 28 25 19 0.039709 7 0.004078 0.006334 0.103591 0.064123 38 36 24 9
+2000 tree-low 40 40 31 23 28 28 27 19 0.055209 6 0.002626 0.002626 0.14389 0.065044 38 36 26 0
+2000 tree-trim 40 0 0 0 28 0 0 0 0.001131 28 nan nan nan nan 38 38 0 0
+5000 cross 40 0 0 0 16 0 0 0 0.038947 0 nan nan nan nan 45 13 6 39
+5000 known-low 40 40 35 21 16 16 15 1 0.085648 0 0.00723 0.00723 0.173907 0.038633 45 0 0 0
+5000 logit 40 16 12 0 16 16 12 0 0.031664 13 0.011345 0.01698 0.073109 0.037694 45 22 0 45
+5000 logit-low 40 40 36 21 16 16 16 1 0.094921 0 nan 0.0 0.18643 0.038826 45 22 0 0
+5000 tree 40 1 1 1 16 0 0 0 0.026408 16 nan nan nan nan 45 43 33 12
+5000 tree-low 40 40 27 13 16 16 15 1 0.042833 3 0.01666 0.01666 0.093457 0.040247 45 43 38 0
+5000 tree-trim 40 0 0 0 16 0 0 0 0.000466 16 nan nan nan nan 45 45 0 0
+cross flags 80 shown 55 hit 55 54 R below hidden 0 status {'influence_curve': 31, 'sparse_arm_plugin': 24, 'truncated_cumulative_plugin': 20, 'unseen_history_plugin': 5}
+worst (np.int64(500), np.int64(35300), 'cross') {'flag': 1.0, 'node': 1.0, 'psi': 0.14820587735013407, 'var': 0.02015357113487575, 'lo': 0.018839032317926174, 'hi': 0.6119035194654564, 'status': 'sparse_arm_plugin', 'label': 'experimental', 'reach': 0.24799938827754628, 'lower': 0.01, 'double': 1.0, 'late': 0.0, 'clipped': 1.0, 'high': 0.0, 'avg_g': 0.0, 'shown': True, 'hit': True, 'gap': 0.0, 'width': 0.5930644871475302} old [0.056745396341674845, 0.3347623949384862]
+known-low flags 80 shown 75 hit 74 48 R below hidden 0 status {'influence_curve': 40, 'sparse_arm_plugin': 35, 'unseen_history_plugin': 5}
+worst (np.int64(5000), np.int64(35311), 'known-low') {'flag': 1.0, 'node': 1.0, 'psi': 0.1749746349619535, 'var': 0.0005739606095682367, 'lo': 0.13284379604348892, 'hi': 0.22696981400154606, 'status': 'influence_curve', 'label': 'experimental', 'reach': 0.043875, 'lower': 0.0001, 'double': 1.0, 'late': 0.0, 'clipped': 0.0, 'high': 0.0, 'avg_g': 0.002, 'shown': True, 'hit': False, 'gap': 0.0072301859984539585, 'width': 0.09412601795805714} old [0.1584525346274332, 0.19282477723674352]
+logit flags 80 shown 75 hit 71 45 R below hidden 13 status {'influence_curve': 47, 'sparse_arm_plugin': 28, 'unseen_history_plugin': 5}
+worst (np.int64(5000), np.int64(35311), 'logit') {'flag': 1.0, 'node': 1.0, 'psi': 0.1743329793210702, 'var': 0.0004028016418541529, 'lo': 0.13841643250070113, 'hi': 0.21721956757344726, 'status': 'influence_curve', 'label': 'experimental', 'reach': 0.03543714597425982, 'lower': 0.008302110393588124, 'double': 1.0, 'late': 0.0, 'clipped': 1.0, 'high': 0.0, 'avg_g': 0.0014117699263786786, 'shown': True, 'hit': False, 'gap': 0.016980432426552755, 'width': 0.07880313507274614} old [0.15761690556701966, 0.19241692950804698]
+logit-low flags 80 shown 75 hit 75 49 R below hidden 0 status {'sparse_arm_plugin': 39, 'influence_curve': 36, 'unseen_history_plugin': 5}
+worst (np.int64(500), np.int64(35300), 'logit-low') {'flag': 1.0, 'node': 1.0, 'psi': 0.18316358140296585, 'var': 0.3225104131691525, 'lo': 0.0001317340921071111, 'hi': 0.997386570159893, 'status': 'sparse_arm_plugin', 'label': 'experimental', 'reach': 1.1116518400082798, 'lower': 0.0001, 'double': 1.0, 'late': 0.0, 'clipped': 0.0, 'high': 0.0, 'avg_g': 0.0007893658503668417, 'shown': True, 'hit': True, 'gap': 0.0, 'width': 0.9972548360677859} old [0.04860307065731751, 0.49603163877343054]
+tree flags 80 shown 59 hit 56 46 R below hidden 23 status {'influence_curve': 35, 'sparse_arm_plugin': 24, 'truncated_cumulative_plugin': 16, 'unseen_history_plugin': 5}
+worst (np.int64(2000), np.int64(35304), 'tree') {'flag': 1.0, 'node': 1.0, 'psi': 0.1749976826591285, 'var': 0.0005916475544188417, 'lo': 0.13229414810718443, 'hi': 0.227865715904808, 'status': 'influence_curve', 'label': 'experimental', 'reach': 0.041747257549297034, 'lower': 0.01, 'double': 1.0, 'late': 1.0, 'clipped': 0.0, 'high': 1.0, 'avg_g': 0.0128, 'shown': True, 'hit': False, 'gap': 0.0063342840951920165, 'width': 0.09557156779762357} old [0.15275860244023082, 0.1997112249885611]
+tree-low flags 80 shown 75 hit 73 48 R below hidden 9 status {'influence_curve': 49, 'sparse_arm_plugin': 26, 'unseen_history_plugin': 5}
+worst (np.int64(5000), np.int64(35311), 'tree-low') {'flag': 1.0, 'node': 1.0, 'psi': 0.17945838557118965, 'var': 0.00032502480248513654, 'lo': 0.14679246813953564, 'hi': 0.21754008578845904, 'status': 'influence_curve', 'label': 'experimental', 'reach': 0.02979175014831961, 'lower': 0.0001, 'double': 1.0, 'late': 0.0, 'clipped': 0.0, 'high': 1.0, 'avg_g': 0.005797101449275362, 'shown': True, 'hit': False, 'gap': 0.016659914211540977, 'width': 0.0707476176489234} old [0.16113879380385213, 0.19936571538160552]
+tree-trim flags 80 shown 0 hit 0 0 R below hidden 80 status {'trimmed_ratio_plugin': 75, 'unseen_history_plugin': 5}
+tree paired 54 crossed hidden 14 low vs known crossed 9
+col_0  hit  miss  withheld
+late
+False   38     1         7
+True    18     2        14
+late with low bound and short 4
+default short and missed 0
+max R deficit 0.01369711882887795
+(2000, 35304) {'flag': 1.0, 'node': 1.0, 'psi': 0.1749976826591285, 'var': 0.0005916475544188417, 'lo': 0.13229414810718443, 'hi': 0.227865715904808, 'status': 'influence_curve', 'label': 'experimental', 'reach': 0.041747257549297034, 'lower': 0.01, 'double': 1.0, 'late': 1.0, 'clipped': 0.0, 'high': 1.0, 'avg_g': 0.0128, 'shown': True, 'hit': False, 'gap': 0.0063342840951920165, 'width': 0.09557156779762357} low R 0.05501089734758998 known R 0.1096875
+(2000, 35316) {'flag': 1.0, 'node': 1.0, 'psi': 0.18276869646653401, 'var': 0.0005070439174588086, 'lo': 0.14268352901250433, 'hi': 0.2310799039351469, 'status': 'influence_curve', 'label': 'experimental', 'reach': 0.037357874775484474, 'lower': 0.01, 'double': 1.0, 'late': 1.0, 'clipped': 0.0, 'high': 1.0, 'avg_g': 0.014705882352941176, 'shown': True, 'hit': False, 'gap': 0.0031200960648531118, 'width': 0.08839637492264257} low R 0.03784708454120791 known R 0.1096875
+logit paired 71 crossed hidden 13 low vs known crossed 0
+col_0  hit  miss  withheld
+late
+False   71     4         5
+late with low bound and short 0
+default short and missed 3
+max R deficit 0.006572018987523017
+20d12fd2 840 {'influence_curve': 358, 'sparse_arm_plugin': 198, 'truncated_cumulative_plugin': 134, 'trimmed_ratio_plugin': 115, 'unseen_history_plugin': 35}
+main all 840 shown 556 hits 486 372 not nested 0 max loss 0 changed status 0 changed point 0 wider 414
+unflagged shown, hits 142 82
+main auto untrimmed 360 shown 211 hits 191 154 not nested 0 max loss 0 changed status 0 changed point 0 wider 189
+unflagged shown, hits 22 9
+before repair all 840 shown 556 hits 486 372 not nested 0 max loss 0 changed status 0 changed point 0 wider 414
+unflagged shown, hits 142 82
+before repair auto untrimmed 360 shown 211 hits 191 154 not nested 0 max loss 0 changed status 0 changed point 0 wider 189
+unflagged shown, hits 22 9
+logit doubly treated, high, late, clipped [92.0, 44.0, 0.0, 92.0] median of within-draw mean g 0.0019246682919705454 max old miss 0.05124902250667787 max new miss 0.016980432426552755 max reach deficit 0.006572018987523017
+short shown 13 short and late 0
+low recovered hits on shown 4 low lost hits on shown 0
+(5000, 35301) upper, old, low, reach, low 0.22650060955988655 0.2102561411100181 0.23644395229552942 0.0277325622525857 0.03763813016662032
+(5000, 35305) upper, old, low, reach, low 0.219210305907655 0.197627178891312 0.2982991601313991 0.03231761332649349 0.09616004329148427
+(5000, 35307) upper, old, low, reach, low 0.23225493428715435 0.216577050923769 0.3108154994618854 0.027627981012476984 0.09472828319252548
+(5000, 35311) upper, old, low, reach, low 0.21721956757344726 0.19241692950804698 0.25560443238665514 0.03543714597425982 0.06788145378970492
+tree doubly treated, high, late, clipped [92.0, 87.0, 59.0, 26.0] median of within-draw mean g 0.013843853820598006 max old miss 0.07832790307026291 max new miss 0.0063342840951920165 max reach deficit 0.01369711882887795
+short shown 7 short and late 17
+low recovered hits on shown 2 low lost hits on shown 0
+(2000, 35304) upper, old, low, reach, low 0.227865715904808 0.1997112249885611 0.2427680366306295 0.041747257549297034 0.05501089734758998
+(2000, 35315) upper, old, low, reach, low 0.2301221020582043 0.20462614669194862 0.2717055536123993 0.040530534767908515 0.07606967245842054
+(2000, 35316) upper, old, low, reach, low 0.2310799039351469 0.2078982302306489 0.23157378810566956 0.037357874775484474 0.03784708454120791
+cross doubly treated, high, late, clipped [92.0, 28.0, 11.0, 81.0] median of within-draw mean g 0.0 max old miss 0.03737462936190797 max new miss 0.0 max reach deficit 0.0
+short shown 0 short and late 0
+tree-low doubly treated, high, late, clipped [92.0, 87.0, 68.0, 0.0] median of within-draw mean g 0.013843853820598006 max old miss 0.07832790307026291 max new miss 0.016659914211540977 max reach deficit 0.01369711882887795
+short shown 9 short and late 4
+logit-low doubly treated, high, late, clipped [92.0, 44.0, 0.0, 0.0] median of within-draw mean g 0.0019246682919705454 max old miss 0.0412771139295271 max new miss 0.0 max reach deficit 0.0
+short shown 0 short and late 0
+known-low doubly treated, high, late, clipped [92.0, 0.0, 0.0, 0.0] median of within-draw mean g 0.002 max old miss 0.0413752227632565 max new miss 0.0072301859984539585 max reach deficit 0.0
+short shown 0 short and late 0
+cross shown flags, width ratio median and max 55 1.23212712835422 3.940439285634074
+logit shown flags, width ratio median and max 75 2.264456346532611 3.748996069477364
+tree shown flags, width ratio median and max 59 1.7948924115390263 3.342579603743371
+shown flags at defaults 189 new, main hits 182 145 width ratio median and max 1.9026111883665375 3.940439285634074

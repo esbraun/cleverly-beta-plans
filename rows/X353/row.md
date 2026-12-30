@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: waiting for the repeat of the independent review of the finished change (cleverly-tmle branch `claude/project-thread-qe7h19`)
+status: waiting for independent review of the repaired tool for the six floors; the change and the study are cleared (cleverly-tmle `71d6b412`)
 owner: build thread (claude/project-thread-qe7h19)
-next: the repeat of the independent review, which reads the repairs, then the runs of the six floors and of the study ([progress](progress.md))
+next: the run of the study by its [brief](study-brief.md); the reading of the tool, then the run of the six floors ([progress](progress.md))
 hold: no launch and no merge until the repeat of the independent review clears the repairs
 ---
 
@@ -34,3 +34,4 @@ hold: no launch and no merge until the repeat of the independent review clears t
 - 2026-12-30: the finished change asks for its independent review, with the design of the study and the tool for the six floors. Held until the review is checked.
 - 2026-12-30: [Independent review](independent-review.md) of the finished change: 7 blockers, 5 majors, 3 minors, all but one confirmed ([check](independent-review-check.md)). The change, the study and the tool for the six floors are repaired (cleverly-tmle `ad1c3101`, plan rev 12). Two rules changed: cells without a weight at the plan are cut by the row's own clever weight, and an estimate that reads an event-free cell is `experimental` under `G45`, `G62` and `G63`. Held until the repeat clears the repairs.
 - 2026-12-30: [Second independent review](independent-review-2.md), unfinished: the study may start (1 minor), the tool has 2 majors, repaired ([check](independent-review-2-check.md)). The verdict on the change is still due.
+- 2026-12-30: The [second independent review](independent-review-2.md) is complete: the study may start, and the change may merge once the tool is settled (0 blockers, 0 majors, 2 minors, both in the text and answered in cleverly-tmle `71d6b412`). The repaired tool reproduces the committed run ([check](independent-review-2-check.md)). The hold stands until the reviewer or a fresh session changes it.
