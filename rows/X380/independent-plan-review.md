@@ -37,7 +37,7 @@ The lowest coverage of a coefficient under the rule is .937, in the last design,
 
 - The rule reaches this route (`longitudinal/blip.py:895` calls `correct_working_model`) and repairs it. The four named draws go from 813–4,520 to .27–.35 ([blip.py](evidence-review/blip.py)).
 - Over 3,000 draws at five folds, 16 errors above ten medians become 0, the largest is 3.3 medians, no interval is lost and coverage moves by at most .0003. The weight is below 1 in 47 fits.
-- *Fix.* Add draw 227 (two folds, split 1) to T4 as the witness on rows. State the rate in section 1. Add X310's two-fold study to section 5: its `BlipProjection` cells read these errors, and its registration is being prepared now. Its thread needs to know that this rule moves them.
+- *Fix.* Add draw 227 (two folds, split 1) to T4 as the witness on rows. State the rate in section 1. Add X310's two-fold study to section 5: its `BlipProjection` cells read these errors, and its registration is being prepared now. X310 registers first. If its PR is on main when X380 is built, the build adds a "Recorded before" row for that study (`BlipProjection`) to `tests/canonical/recorded-before.md`, and the note on its evidence page.
 
 **A2. The study in section 5 is priced four times too high, and most of it would be overwritten.**
 
