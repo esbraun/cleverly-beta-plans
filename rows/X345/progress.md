@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 8 is final. The hold waits for a session that did not write the plan.
-- Branches: cleverly-tmle `codex/x345` at `15be3f69`, without a change. The build starts from main.
-- Open PRs: none.
+- State: built by plan rev 8; the finished change waits for its independent review ([report](build-report-rev-8.md)).
+- Branches: cleverly-tmle `codex/x345` at `9318aa3d`, on `3447345d`.
+- Open PRs: the one of that branch, with full CI. It does not merge before the hold is cleared.
 - Running jobs: none.
-- Open decisions: none.
-- Next step: the hold is cleared. Then the build from rev 8.
+- Open decisions: the two questions at the top of the report, for the reviewer.
+- Next step: the review, then one repair run with its findings and CI's failures in one list.
 
 ## Log
 
@@ -23,3 +23,4 @@ One dated entry per step, newest last.
 - 2026-12-29: plan rev 6: shares for a constant level of a yes/no outcome, `_separated` left alone, the count of studies finished with the probes in `probes/rev6/`.
 - 2026-12-29: challenge of rev 6: 3 blockers, 9 majors, 3 minors, all confirmed. Plan rev 7. X385 and Fix-22 opened.
 - 2026-12-29: second round on rev 7: 1 blocker, 3 majors, 5 minors, all confirmed. Plan rev 8, with the coverage of the returned intervals ([returned.py](probes/rev6/returned.py), [returned_refit.py](probes/rev6/returned_refit.py)).
+- 2026-12-30: built. 57 mutations caught, 380 paired refits in 19 studies without a change.
