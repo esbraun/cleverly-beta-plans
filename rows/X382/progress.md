@@ -8,7 +8,7 @@
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none. Working models: [X401](../X401/scope.md).
-- Next step: read of `ef26b490`, then X353, the merge of main and the pull request.
+- Next step: X353, then the merge of main and the pull request.
 
 ## Log
 
@@ -17,3 +17,4 @@
 - 2026-12-30: applied the owner decision to the plan. Checked all 14 exposed draws and both L31 nodes. No lost point or unexpected interval loss. See [evidence](evidence.md).
 - 2026-12-30: independent review: 0 blockers, 2 majors, 4 minors.
 - 2026-12-30: built, reviewed: 0 blockers, 0 majors, 4 minors.
+- 2026-12-30: [`ef26b490` read](fix-reading.md), its one minor fixed in `aa2594d4`.
