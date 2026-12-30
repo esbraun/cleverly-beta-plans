@@ -1,0 +1,24 @@
+y InterventionalMediation [('tmle', None)]
+ok ok 
+ok ok 
+y NaturalMediation [('tmle', None)]
+ok ok 
+ok ok 
+y IncrementalMediation [('tmle', None)]
+ok ok 
+ok ok 
+u InterventionalMediation [('tmle', 'q_bounds=(lower, upper)')]
+DataError a continuous outcome is rescaled to [0, 1] by its known range; de DataError a continuous outcome is rescaled to [0, 1] by its known range; de 
+ok ok 
+DataError a continuous outcome is rescaled to [0, 1] by its known range; de DataError a continuous outcome is rescaled to [0, 1] by its known range; de 
+ok ok 
+u NaturalMediation [('tmle', 'q_bounds=(lower, upper)')]
+DataError a continuous outcome is rescaled to [0, 1] by its known range; de DataError a continuous outcome is rescaled to [0, 1] by its known range; de 
+ok ok 
+DataError a continuous outcome is rescaled to [0, 1] by its known range; de DataError a continuous outcome is rescaled to [0, 1] by its known range; de 
+ok ok 
+u IncrementalMediation [('tmle', 'q_bounds=(lower, upper)')]
+DataError a continuous outcome is rescaled to [0, 1] by its known range; de DataError a continuous outcome is rescaled to [0, 1] by its known range; de 
+ok ok 
+DataError a continuous outcome is rescaled to [0, 1] by its known range; de DataError a continuous outcome is rescaled to [0, 1] by its known range; de 
+ok ok 

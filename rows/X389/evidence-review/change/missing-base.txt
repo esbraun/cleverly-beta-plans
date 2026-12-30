@@ -1,0 +1,3 @@
+44 True
+CapabilityError treatment_probabilities at node 'b' is missing for 44 unit(s)
+CapabilityError treatment_probabilities at node 'b' is missing for 44 unit(s)

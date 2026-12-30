@@ -1,0 +1,4 @@
+False ['parametric_gformula']
+planned_fits ['CapabilityError']
+estimate ['CapabilityError']
+True IndexError

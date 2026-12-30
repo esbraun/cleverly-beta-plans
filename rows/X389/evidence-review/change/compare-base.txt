@@ -1,0 +1,2 @@
+False 1 4f9061fd5519 8 [('own', 'rmst_regimen[always vs never @ t=2]', 'risk_regimen[never @ t=1]'), ('own', 'rmtl_regimen[always vs never @ t=2]', 'risk_regimen[never @ t=1]')]
+True 1 376eae822ca8 4 [((0.4, 1.0), 'rmtl_regimen[always vs never, relapse @ t=2]', 'cif_regimen[always, relapse @ t=1]'), ((0.4, 1.0), 'rmtl_regimen[always vs never, relapse @ t=2]', 'cif_regimen[never, relapse @ t=1]')]
