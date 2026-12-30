@@ -13,6 +13,8 @@ Split from [X345](../X345/plan.md) on 2026-12-29, after the [independent challen
 
 These laws were chosen to have such levels. They say nothing about how often a user meets one.
 
+**Also found by the plan** (2026-12-30): the hazard fit of `LTMLE` and a treatment rule at one visit in `TMLE` have the same gap, and the level can be one of an earlier visit. The plan covers all three.
+
 **Severity.** S1: the cost case shows an interval that never covers.
 
 **What is there to start from**
