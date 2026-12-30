@@ -1,46 +1,42 @@
-# Call audit at 3447345d
+# Call audit at fcae02df915bfdb07c1e94d8c87d6d709453331f
 
-Paths relative to src/cleverly/longitudinal. Grep finds 18 calls plus the
-definition at sequential.py:5419. The survey column below means *refit*, not
-the linearized route. estimator.py:8010,8046,8099,8143,8197 restrict it to
-the TMLE support engine, one fold, no repeats, no joint or learned regimen,
-and eligible learners. The inner fit uses the column's own data, fixed split
-and seed. Empty positive follower sets fail before the fit. Linearization
-reuses the original fit. No multiplier is a training split.
+Paths relative to src/cleverly/longitudinal. There are 18 calls plus the
+definition at sequential.py:5445. Keep that definition unchanged.
+"Live" below means only the explicitly opted-in per-regimen route of
+[section 2](plan.md#2-the-rule-and-its-basis). All shared sites retain
+today's mask on every other route, including every MSM cell, before and
+after stitching. Use the same opt-in in planning, refits and saved copies.
 
-| call | sample and training route | survey column |
-|---|---|---|
-| sequential.py:4256 | regression on followers intersected with optional training rows (:4201), also per-arm :4424, learned.py:848, baselines.py:138, sdr.py:324, ipsi.py:394 | recompute on refit for eligible TMLE |
-| :4900 | default score shortcut, same initial equality subset, in-sample :5858, pooled :6779, fold-specific solve :6854 | recompute |
-| :4998 | rescaled shortcut before root test, equality again, delegates at :5041 | recompute if bounded |
-| :5144 | ruled score and equality on solve rows | recompute if ruled |
-| :5284 | whole step, stitched regression target where available, never union of constant folds, hazard and IPW dispatch :5277 | refit fit.obs_weights |
-| :5321 | same for boundary cells, units already filtered :5398 | same |
-| :6262 | plan_recursion, horizon only, training complement or full, earlier counts upper bounds | planning only, no inner fit decision |
-| :6331 | fold flag from its training recursion :6310 before held-out slicing | no cross-fit refits |
-| msm.py:718 | each live stacked cell, pooled after stitching or in sample, actual pseudo-outcome, refusal :723 | same on eligible TMLE refit |
-| joint.py:636 | each train intersect followers, overrides held predictions, stacked union :736 | excluded |
-| ipsi.py:442 | own regression training set then slice and stitch :649 | excluded |
-| sdr.py:397 | own regression training set then slice and stitch :846, :897 | excluded |
-| baselines.py:666 | IPW cause term, pooled followers, no outcome regression | excluded |
-| :667 | same, all-cause check too | excluded |
-| :672 | same, scaled final outcome | excluded |
-| frequency.py:545 | present rows only :534, count-weighted bootstrap :605, unweighted single fold estimator.py:11586 | separate route |
-| ../riesz/longitudinal.py:502 | node solve and equality :541, observation weights :675, after initial fit | engine gate :983, only analytic weighted logistic has TMLE key |
-| ../validation/longitudinal.py:1835 | saved result's full trained mask :1820 and actual regression target | diagnostics on returned fit, no column report |
+| Call | Decision and reason |
+|---|---|
+| sequential.py:4260 | Change live. Regression target after any scaling, followers intersect training rows (:4205), then positive mass. Propagate into per-arm recursion :4468. Keep pooled MSM preparation via :4606, MSM folds via :6187, IPSI ipsi.py:394, g-computation via baselines.py:138 and Riesz on original masks. Learned rules refuse weights at learned.py:552 before :865. |
+| :4904 | Change live. Intercept shortcut and initial equality :4905 read identical positive solve rows. In sample :5884, pooled :6805, fold solve :6880. |
+| :5002 | Change live. Same on rescaled target and initial :5004 before root test, forward same scope at :5045. |
+| :5148 | Change live. Ruled solve and equality :5149 must agree with default. |
+| :5310 | Change live. Whole step on saved positive followers, stitched regression target when present. Keep hazard and IPW dispatch :5303. |
+| :5347 | Change live. Same endpoint and rows for boundary detection. Unit counter already filters at :5425. |
+| :6288 | Change live. Horizon planning on its own full or training sample. Lower nodes remain upper bounds. Keep separate classifier check :6292. |
+| :6357 | Change live. Flag the training complement before slicing. Include the recursive candidate of the joint stack. Keep msm.py:852 and ../riesz/longitudinal.py:664 on old masks. |
+| msm.py:718 | Keep. Live stacked cells use all fitted rows and refusal :723, both in sample :831 and pooled :868. |
+| joint.py:636 | Change live. Positive training followers for each existing override. Preserve the stack union :736. No MSM here (:949). |
+| ipsi.py:442 | Keep. Separate incremental recursion and fold flags. |
+| sdr.py:397 | Change live. Same training set as :324, before slice :426 and stitch :846, :896. Opt out before estimator.py:5283 when projecting SDR cells. |
+| baselines.py:666 | Keep. IPW cause term, no regression. |
+| :667 | Keep. Companion all-cause IPW term. |
+| :672 | Keep. Scaled final IPW term. |
+| frequency.py:545 | Keep. Already intersects present rows (:508, :534), pass legacy scope to :605. Unweighted single fold only (estimator.py:11608–11673). |
+| ../riesz/longitudinal.py:502 | Keep. Separate representer solve and equality (:541), even if :983 reports the TMLE support key. Its recursion is :1248. |
+| ../validation/longitudinal.py:1835 | Change live. Saved route and weights, same regression target and mask as :5310. Keep existing omission and fold reporting. |
 
-The proposed comparison uses current observation mass, never model.weights,
-clever, score loss, propensity, or fitted class probabilities. Keep X347's
-:3846,:3882 support guards and hazard dispatch. X345 rev 8 on plans
-codex/x345-build-3 and library codex/x345 insert constant_last_outcome before
-sequential.py:5257 and read it at estimator.py:7133,7380,7559. Its scored
-cost check excludes zero clever too. Do not conflate with regression support.
-Its warning and status consumers will see any change in constant_nodes.
+Estimator.py:8045–8110, :8148–8194 restrict survey refits to eligible TMLE,
+one fold and draw, no joint or learned regimen. At :8251–8268 the refit
+uses its own weights, fixed split and seed. Empty positive follower sets
+fail before the learner. Linearization uses the full fit. Replicates are
+separate fits, never training folds.
 
-For L31 the earlier target is the fitted probability (:5254), not another
-binary event. Every full-path follower also follows at decision one.
-A finite intercept logistic root (:4888,:4919) with positive mass in both
-classes cannot give all such predictions 0 or all 1 since their weighted
-mean equals the weighted event fraction. Thus zero changes at a solved
-first node as well. This is a screen, not an assertion that every numerical
-solve succeeded. utils/bounds.py:87 can round to 1.
+Preserve sequential.py:3833, :3877 support checks. X345 is on main.
+Its :5261 checks original final outcomes on positive scored followers,
+including the nonzero clever restriction. Keep that separate at
+estimator.py:7167, :7426, :7612. The earlier L31 target is carried at
+sequential.py:5244–5258. The study audit uses support plus direct replay
+rather than assuming every solve converged.
