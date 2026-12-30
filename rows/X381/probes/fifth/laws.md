@@ -63,3 +63,4 @@ The law "missing" had a wrong response mechanism by mistake, with weights near 4
 - "missing" has the right mechanism. "missing, wrong mechanism" is the old one.
 - Three laws more: **tiny cell**, $B\ne0$ on 8 of 4,000 rows in expectation; **heavy tails**, loud noise from a $t$ distribution with 2.5 degrees of freedom; **positive outcome, log ratio**, a gamma outcome with a loud cell on the log-ratio scale.
 - (a) becomes: the distance to the control, less the same draw's distance at $\delta_0=0$, is within .04 in 99% of the kept fits and within .10 in all. (b) becomes: the ratio of the errors, less that at $\delta_0=0$, within .03 and .05. (c) stays. Draws without a fit at $\delta_0=0$ are counted and left out of (a) and (b).
+- The first start of this run stopped before it gave any result: one heavy-tailed outcome, 61.7, was outside the declared bounds of 60. That law now has the bounds ±1,000. Nothing else changed.

@@ -78,7 +78,7 @@ def draw(law, rng, n, size):
     if law == "one arm": kw["treatment_learner"] = make_pipeline(FunctionTransformer(lambda x: np.asarray(x, float)[:, :1]**2), LogisticRegression(C=1e6))
     kw |= {"outcome_learner": fit, "cross_fit": law != "in-sample forest", "scale": "log_ratio" if law.endswith("log ratio") else "difference"}
     if kw["cross_fit"]: kw["n_folds"] = 3
-    if not law.startswith("rare events"): kw["q_bounds"] = (0., 60.) if law.startswith("positive") else (-60., 60.)
+    if not law.startswith("rare events"): kw["q_bounds"] = (0., 60.) if law.startswith("positive") else (-1e3, 1e3) if law == "heavy tails" else (-60., 60.)
     return d, x, b, t, r, kw
 
 def limit(law, size, scale):
