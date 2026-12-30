@@ -81,7 +81,7 @@ The price stays an estimate at the old stopping points. X353 makes some cells ha
 | survival | 120 | 112 (.93) |
 | competing risks | 129 | 118 (.91) |
 
-.93 and .91 lie in the range Eric was told for yes/no outcomes. How often it happens is another matter. In my own law (500 people, six visits, a rule that follows a changing state, hazard about .02 per visit, 85 draws) the rule's risk at a visit loses its interval in 22% of cases, and in about half of them at visits 5 and 6.
+.93 and .91 are at and just below the low end of the .93 to 1.00 that Eric was told for yes/no outcomes. How often it happens is another matter. In my own law (500 people, six visits, a rule that follows a changing state, hazard about .02 per visit, 85 draws) the rule's risk at a visit loses its interval in 22% of cases, and in about half of them at visits 5 and 6.
 89 of those 90 intervals cover. With a hazard of .05 it is 5% ([events.out](evidence-review/rev4/events.out)). The plan had numbers of this kind since rev 2 (61 of 130 final risks, 121 of 130 restricted means), but they never reached Eric. He should hear them.
 
 **Could a rule separate the cases? For most, very likely yes.** Let R be the standard error with the largest variance that the level can still hide, over today's. In my event law R was 1.04 to 1.11 in the middle 80% of the withheld intervals.
