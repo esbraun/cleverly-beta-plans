@@ -1,0 +1,22 @@
+tmle\src\cleverly\__init__.py
+both AssertionError  assert max(abs(point(r) - b) * np.sqrt(len(d)) / scale) < 1e-8
+arm AssertionError  assert max(abs(point(r) - b) * np.sqrt(len(d)) / scale) < 1e-8
+units AssertionError  assert max(abs(point(r) - b) * np.sqrt(len(d)) / scale) < 1e-8
+point AssertionError
+Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 2 / 2 (100%)
+Mismatch at indices:
+ [0]: 1.180354281093976 (ACTUAL), 1.3 raise AssertionError(msg)
+curve AssertionError
+Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 2 / 2 (100%)
+Mismatch at indices:
+ [0]: 1.3989335161113114 (ACTUAL), 1. raise AssertionError(msg)
+direct AssertionError  assert max(abs(point(r) - point(ordinary)) / se(ordinary)) < 1
+range AssertionError  assert max(abs(point(r) - point(ordinary)) / se(ordinary)) < 1
+clip target AssertionError  assert max(abs(mapped - point(a)) / se(a)) < 1e-8
+span AssertionError  assert u.shape[1] == np.linalg.matrix_rank(H)
+alternation AssertionError  assert max(abs(point(s) - point(r)) / se(r)) < 1e-8
+omit size AssertionError  assert u.shape == (5, 1)

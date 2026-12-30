@@ -58,3 +58,4 @@ for name,where,expr in [("direct",.8,"x"),("range",.65,"np.clip(x,grid[0],grid[-
 run("clip target",r.fit_reduced,[("term_values.append(values)","z=target if weight is None else target*weight; term_values.append(np.clip(values,z[eligible].min(),z[eligible].max()))")],lambda:t.test_recoding(False))
 run("span",a.span_basis,[("return basis, back","return columns, np.eye(columns.shape[1])")],lambda:t.test_estimated_reference("cubic"))
 run("alternation",m.TMLE._solve_reduction,[('if group == "effect_modification":','if False:')],lambda:t.test_stability(False,t.BOTH))
+run("omit size",a.span_basis,[("scale > 1e-12 * sizes","scale > 0")],lambda:t.test_span_separates_roundoff_from_signal(98.2,0.9,-1e-6))

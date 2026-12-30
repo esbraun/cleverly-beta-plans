@@ -8,8 +8,9 @@ import cleverly
 here = Path(__file__).resolve().parent
 root = here.parents[4]
 module = Path(cleverly.__file__).resolve().relative_to(root)
-base = "base" in sys.argv
-assert module == Path(("base" if base else "tmle")+"/src/cleverly/__init__.py")
+tree = sys.argv[1] if len(sys.argv)>1 else "tmle"
+base = tree == "base"
+assert module == Path(tree+"/src/cleverly/__init__.py")
 print(module.as_posix(), flush=True)
 sys.path.extend([str(here.parent), str(here.parents[1] / "evidence-check")])
 
@@ -19,6 +20,17 @@ from tests.conftest import _first_order_curves
 import ref9
 import addform
 import measure as M
+
+from hashlib import sha256
+records = []
+dropped = []
+if tree == "tmle":
+    from cleverly.estimators import targeting
+    span = targeting.span_basis
+    def traced(h, w, sizes):
+        dropped.append(int((np.sqrt(np.average(h**2, weights=w, axis=0)) <= 1e-12*sizes).sum()))
+        return span(h, w, sizes)
+    targeting.span_basis = traced
 
 def estimated(args, info):
     # Capture the curve before ref9.new reduces it to a standard error.
@@ -85,6 +97,11 @@ def check(law, seed, mode, n=1000):
     es = list(r.estimates.values())
     point = np.array([e.psi for e in es])
     curve = np.column_stack([e.influence_curve for e in es])
+    digest = sha256()
+    for x in (point, curve, [e.plugin_std_error for e in es]):
+        digest.update(np.asarray(x).tobytes())
+    digest.update(str([e.inference for e in es]).encode())
+    records.append(f"{mode} {law} {n} {seed} {digest.hexdigest()}")
     se = D.std(axis=0,ddof=1)/np.sqrt(n)
     gaps = np.abs(point-b)/se
     error = (curve-D)/se
@@ -108,7 +125,7 @@ with _first_order_curves(), warnings.catch_warnings(record=True) as caught:
                 count += int(bool(row[11]))
                 seed += 1
 
-with (here/("comparison-base.txt" if base else "comparison.txt")).open("w",encoding="utf-8",newline="\n") as out:
+with (here/("comparison.txt" if tree=="tmle" else f"comparison-{tree}.txt")).open("w",encoding="utf-8",newline="\n") as out:
     def report(*items):
         print(*items,file=out)
         print(*items)
@@ -139,4 +156,11 @@ with (here/("comparison-base.txt" if base else "comparison.txt")).open("w",encod
         failed = any(max(*r[4:7],r[8])>1e-8 for r in rows if r[11])
         failed |= any(r[-1] != False for r in rejected) or any(not r[-1] for r in group)
     report("STOP" if failed else "PASS")
+data = "\n".join(records)+"\n"
+(here/f"draws-{tree}.txt").write_text(data,newline="\n")
+if tree=="tmle":
+    print("spans",len(dropped),"dropped",sum(dropped))
+    if (here/"draws-before.txt").exists():
+        assert data==(here/"draws-before.txt").read_text()
+        print(len(records),"identical draw hashes")
 sys.exit(int(failed))
