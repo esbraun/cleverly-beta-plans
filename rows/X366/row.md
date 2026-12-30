@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [A validation fold of weight 0 breaks the fold report of an ordinary fit](scope.md)
-status: built, waiting for the independent review of the finished change (cleverly-tmle PR 1370, `0a4e337e`)
-owner: free for the reviewer
-next: the review, with the build report on plans branch `codex/x366-build-report` (`df535f0a`), which it lands
-hold: no merge until the independent review of the finished change is done and its findings are fixed
+status: built and reviewed; PR 1370 at `cf5ca9e6` waits for a reading of the reviewer's own commit and for CI
+owner: the reviewing session, until the merge
+next: read `cf5ca9e6` independently, clear the hold, merge, close the row
+hold: no merge until the reviewer's own commit `cf5ca9e6` has been read independently
 ---
 
 ## Log
@@ -20,3 +20,4 @@ hold: no merge until the independent review of the finished change is done and i
 - 2026-12-30: Hold cleared by a session that did not write the plan. The diff from rev 2 to rev 3 and the trial patch were read: R7 is gone from sections 1 to 9 and from the patch, which no longer touches the leverage correction, so such a working model stays without an interval, as on main. The two majors and two minors have their answers in the text and in T2 and T3.
 - 2026-12-30: claimed for the build, on cleverly-tmle branch `codex/x366`. It starts when the reviews that wait have a place.
 - 2026-12-30: built from plan rev 3 on `codex/x366` (`0a4e337e`), cleverly-tmle PR 1370. 33 tests, 24 mutations caught, no number moved outside the rule. On hold for the review.
+- 2026-12-30: [independent review](independent-review.md) of the build at `0a4e337e`: 0 blockers, 0 majors, 3 minors, fixed in `cf5ca9e6`. Both open questions of the build are settled without a change of the code.

@@ -1,0 +1,35 @@
+146 modules
+n_bootstrap ['canonical_known_mechanism.py', 'descriptions.py', 'support_cases.py']
+_fold_evaluated_strata_law weighted 1000 1.0
+_fold_evaluated_strata_law weighted 2000 1.0
+_fold_evaluated_strata_law binary_weighted 1000 1.0
+_fold_evaluated_strata_law binary_weighted 2000 1.0
+_learned_rule_strata_law weighted 1000 1.0
+_learned_rule_strata_law weighted 2000 1.0
+_learned_rule_strata_law binary_steep_weighted 1000 1.0
+_learned_rule_strata_law binary_steep_weighted 2000 1.0
+_learned_rule_stacked_law weighted 2000 1.0
+_learned_rule_compositions_law weighted 2000 1.0
+_learned_rule_optimal_compositions_law weighted 2000 1.0
+_learned_rule_optimal_regret_law 2000 1.0
+_learned_rule_fold_covariance_law 2000 1.0
+weighted_2k 2000 0.1885949316621596
+clustered_arm_reference weights 1200 0.12169575613155971
+unequal_informative_cluster_average nominal 60 44 0.06666666666666667
+unequal_informative_cluster_average nominal 2000 2038 0.05555555555555555
+parametric binary_active_weighted 1500 0.5
+parametric binary_active_weighted 2000 0.5
+parametric three_arm_active_weighted 1500 0.5
+parametric three_arm_active_weighted 2000 0.5
+binary_active_weighted 2000 0.5
+binary_active_weighted 1500 0.5
+strata_missing_weighted 2000 0.5
+strata_missing_weighted 2250 0.5
+weighted 1000 0.1776466550231068
+LW 2000 1.0
+support {} 240 0.5001900016073435
+support {'y': 'continuous'} 240 0.5002216997102982
+support {'delta': True} 240 0.5019173575277701
+support {'n': 1500} 1500 0.5001080068009315
+support {'arms': 3} 240 0.5001900016073435
+support {'clusters': 200, 'n': 1200, 'weights': 'cluster_average'} 1200 0.0783039294634529

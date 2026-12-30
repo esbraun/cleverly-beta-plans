@@ -1,0 +1,73 @@
+True 0.8132338503010811 0.1447244350852994
+False 0.81323385030108 0.14445078907141423
+BootstrapResult absent BootstrapSummary absent None
+BootstrapResult absent BootstrapSummary absent None
+base False
+pooled 0 (5.9565814298, 0.1087850282)
+pooled 1e-10 (5.9565814299, 0.1087850282)
+pooled 1 (5.97581328, 0.0974798518)
+fold 0 (5.9727287028, 0.1082861511)
+fold 1e-10 (5.9727287028, 0.1082861511)
+fold 1 (5.9832548705, 0.0967840125)
+id 2
+id 0 orig (0.9855064588, 0.1063968798)
+id 0 fold ValueError each validation fold must have positive ob
+id 0 one (1.1921296796, nan)
+id 0 arm CapabilityError cv_evaluation=True cannot be used with the
+id 0 cell CapabilityError cv_evaluation=True cannot be used with the
+id 0 onecell CapabilityError cv_evaluation=True cannot be used with the
+id 0 back (0.9855064588, 0.1063968798)
+id 1 orig (0.9821549064, 0.1057200169)
+id 1 fold ValueError each validation fold must have positive ob
+id 1 one (1.0651648268, nan)
+id 1 arm CapabilityError cv_evaluation=True cannot be used with the
+id 1 cell CapabilityError cv_evaluation=True cannot be used with the
+id 1 onecell CapabilityError cv_evaluation=True cannot be used with the
+id 1 back (0.9821549064, 0.1057200169)
+strata 2
+strata 0 orig (0.9943885228, 0.1120563224)
+strata 0 fold ValueError each validation fold must have positive ob
+strata 0 one ValueError each validation fold must have positive ob
+strata 0 arm (1.0864594997, 0.124974787)
+strata 0 cell ValueError each validation fold must have positive ob
+strata 0 onecell (1.0281607114, 0.1219405685)
+strata 0 back (0.9943885228, 0.1120563224)
+strata 1 orig (0.9845719462, 0.112132034)
+strata 1 fold ValueError each validation fold must have positive ob
+strata 1 one (1.042516151, 0.2832870569)
+strata 1 arm (1.0795849497, 0.1228019851)
+strata 1 cell ValueError each validation fold must have positive ob
+strata 1 onecell (1.0658772353, 0.1170987852)
+strata 1 back (0.9845719462, 0.112132034)
+plain 2
+plain 0 orig (0.9932322669, 0.1124921563)
+plain 0 fold ValueError each validation fold must have positive ob
+plain 0 one (0.9863962517, 0.1050734607)
+plain 0 arm (1.0976343573, 0.1238111256)
+plain 0 cell (1.0526641201, 0.1231627135)
+plain 0 onecell (1.0446663756, 0.1186903734)
+plain 0 back (0.9932322669, 0.1124921563)
+plain 1 orig (0.9838990634, 0.1108080908)
+plain 1 fold ValueError each validation fold must have positive ob
+plain 1 one (1.0567944021, 0.3372849311)
+plain 1 arm (1.0759119747, 0.1208304638)
+plain 1 cell (1.0219523486, 0.1143090147)
+plain 1 onecell (1.0492569711, 0.1135404557)
+plain 1 back (0.9838990634, 0.1108080908)
+att 2
+att 0 orig (1.0109584502, 0.1128760536)
+att 0 fold ZeroDivisionError Weights sum to zero, can't be normalized
+att 0 one ValueError arm_fractions must lie in (0, 1); got [np.
+att 0 arm ValueError arm_fractions must lie in (0, 1); got [np.
+att 0 cell (1.0570664144, 0.1160600601)
+att 0 onecell (1.0480304213, 0.1178294595)
+att 0 back (1.0109584502, 0.1128760536)
+att 1 orig (0.9728830224, 0.1112887898)
+att 1 fold ZeroDivisionError Weights sum to zero, can't be normalized
+att 1 one (1.0501593694, 0.4099040927)
+att 1 arm ValueError arm_fractions must lie in (0, 1); got [np.
+att 1 cell (1.0149745356, 0.1178584511)
+att 1 onecell (1.0324864806, 0.1129050099)
+att 1 back (0.9728830224, 0.1112887898)
+RuntimeError learner ran
+RuntimeError learner ran

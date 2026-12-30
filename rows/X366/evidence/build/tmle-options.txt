@@ -1,0 +1,104 @@
+Bootstrap columns show failed/weightless counts in 6 draws.
+rows False ate pooled first ok attached 0/0
+ replay _WeightlessFoldError cv_evaluation=True averages one estimate from every 
+ refits 0/0 index 0/0
+rows False att pooled first DataError cv_evaluation=True reads the arm shares of every val attached 0/0
+ replay DataError cv_evaluation=True reads the arm shares of every val
+ refits 0/0 index 0/0
+rows False atc fold first DataError targeting_scheme="fold" reads the arm shares of ever attached 0/0
+ replay DataError targeting_scheme="fold" reads the arm shares of ever
+ refits 0/0 index 0/0
+rows False ate fold first ok attached 0/0
+ replay ok
+ refits 0/0 index 0/0
+rows False ey_learned_rule pooled first ok attached CapabilityError the learned-rule value refuses the full-refit bootst
+ replay ok
+rows False selector pooled first ok attached 0/0
+ replay ok
+ refits 0/0 index 0/0
+rows True ate pooled first _WeightlessFoldError cv_evaluation=True averages one estimate from every  attached 0/0
+ replay _WeightlessFoldError cv_evaluation=True averages one estimate from every 
+ refits 0/0 index 0/0
+rows True att pooled first DataError cv_evaluation=True reads the arm shares of every val attached 0/0
+ replay DataError cv_evaluation=True reads the arm shares of every val
+ refits 3/0 index 3/0
+rows True atc fold first DataError targeting_scheme="fold" reads the arm shares of ever attached 0/0
+ replay DataError targeting_scheme="fold" reads the arm shares of ever
+ refits 3/0 index 3/0
+rows True ate fold first ok attached 0/0
+ replay ok
+ refits 0/0 index 0/0
+rows True ey_learned_rule pooled first _WeightlessFoldError a cross-fitted learned rule reports the value of the attached CapabilityError the learned-rule value refuses the full-refit bootst
+ replay ok
+rows True selector pooled first DataError C-TMLE scores its candidates in every selection fold attached 0/0
+ replay ok
+ refits 0/0 index 0/0
+strata False ate pooled first ok attached 0/0
+ replay DataError cv_evaluation=True with baseline strata evaluates ev
+ refits 0/0 index 0/0
+strata False att pooled initial CapabilityError cv_evaluation=True with baseline strata reports the 
+strata False atc fold initial CapabilityError baseline strata are not combined with targeting_sche
+strata False ate fold initial CapabilityError baseline strata are not combined with targeting_sche
+strata False ey_learned_rule pooled first ok attached CapabilityError the learned-rule value refuses the full-refit bootst
+ replay ok
+strata False selector pooled first ok attached 0/0
+ replay ok
+ refits 0/0 index 0/0
+strata True ate pooled first DataError cv_evaluation=True with baseline strata evaluates ev attached 0/0
+ replay DataError cv_evaluation=True with baseline strata evaluates ev
+ refits 0/0 index 0/0
+strata True att pooled initial CapabilityError cv_evaluation=True with baseline strata reports the 
+strata True atc fold initial CapabilityError baseline strata are not combined with targeting_sche
+strata True ate fold initial CapabilityError baseline strata are not combined with targeting_sche
+strata True ey_learned_rule pooled first _WeightlessFoldError a cross-fitted learned rule reports the value of the attached CapabilityError the learned-rule value refuses the full-refit bootst
+ replay ok
+strata True selector pooled first DataError C-TMLE scores its candidates in every selection fold attached 0/0
+ replay ok
+ refits 0/0 index 0/0
+clusters False ate pooled first ok attached 0/0
+ replay CapabilityError cv_evaluation=True needs at least 2 clusters with po
+ refits 0/0 index ValueError an index bootstrap resamples rows; clustered data re
+clusters False att pooled initial CapabilityError cv_evaluation=True cannot be used with these cluster
+clusters False atc fold first DataError targeting_scheme="fold" reads the arm shares of ever attached 0/0
+ replay DataError targeting_scheme="fold" reads the arm shares of ever
+ refits 0/0 index ValueError an index bootstrap resamples rows; clustered data re
+clusters False ate fold first ok attached 0/0
+ replay ok
+ refits 0/0 index ValueError an index bootstrap resamples rows; clustered data re
+clusters False ey_learned_rule pooled first ok attached CapabilityError the learned-rule value refuses the full-refit bootst
+ replay ok
+clusters False selector pooled initial CapabilityError C-TMLE with strategy='greedy' has no clustered resul
+clusters True ate pooled first CapabilityError cv_evaluation=True needs at least 2 clusters with po attached 0/0
+ replay CapabilityError cv_evaluation=True needs at least 2 clusters with po
+ refits 0/0 index ValueError an index bootstrap resamples rows; clustered data re
+clusters True att pooled initial CapabilityError cv_evaluation=True cannot be used with these cluster
+clusters True atc fold first DataError targeting_scheme="fold" reads the arm shares of ever attached 0/0
+ replay DataError targeting_scheme="fold" reads the arm shares of ever
+ refits 0/0 index ValueError an index bootstrap resamples rows; clustered data re
+clusters True ate fold first CapabilityError targeting_scheme="fold" needs at least 2 clusters wi attached 0/0
+ replay ok
+ refits 0/0 index ValueError an index bootstrap resamples rows; clustered data re
+clusters True ey_learned_rule pooled first _WeightlessFoldError a cross-fitted learned rule reports the value of the attached CapabilityError the learned-rule value refuses the full-refit bootst
+ replay ok
+clusters True selector pooled initial CapabilityError C-TMLE with strategy='greedy' has no clustered resul
+missing False ate pooled first ok attached 0/0
+ replay _WeightlessFoldError cv_evaluation=True averages one estimate from every 
+ refits 0/0 index 0/0
+missing False att pooled first DataError cv_evaluation=True reads the arm shares of every val attached 0/0
+ replay DataError cv_evaluation=True reads the arm shares of every val
+ refits 0/0 index 0/0
+missing False atc fold initial CapabilityError Cross-fitted TMLE of arm-indexed means and contrasts
+missing False ate fold initial CapabilityError Cross-fitted TMLE of arm-indexed means and contrasts
+missing False ey_learned_rule pooled initial CapabilityError a learned rule with missing outcomes (delta=) is ref
+missing False selector pooled initial CapabilityError Cross-fitted TMLE of arm-indexed means and contrasts
+missing True ate pooled first _WeightlessFoldError cv_evaluation=True averages one estimate from every  attached 0/0
+ replay _WeightlessFoldError cv_evaluation=True averages one estimate from every 
+ refits 0/0 index 0/0
+missing True att pooled first DataError cv_evaluation=True reads the arm shares of every val attached 0/0
+ replay DataError cv_evaluation=True reads the arm shares of every val
+ refits 0/0 index 0/0
+missing True atc fold initial CapabilityError Cross-fitted TMLE of arm-indexed means and contrasts
+missing True ate fold initial CapabilityError Cross-fitted TMLE of arm-indexed means and contrasts
+missing True ey_learned_rule pooled initial CapabilityError a learned rule with missing outcomes (delta=) is ref
+missing True selector pooled initial CapabilityError Cross-fitted TMLE of arm-indexed means and contrasts
+done

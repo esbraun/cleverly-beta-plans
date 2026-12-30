@@ -1,0 +1,15 @@
+null_control 960 Counter({('fit', 'same'): 780, ('fit', 'refused'): 180})
+null_control2 432 Counter({('retarget', 'same'): 128, ('bootstrap', 'same'): 128, ('bootstrap', 'refused'): 64, ('retarget', 'refused'): 62, ('in-sample', 'same'): 48, ('retarget', 'rescued'): 2})
+finite replay refused ate strata False True pooled arm DataError
+finite replay refused ate strata False True pooled cell DataError
+finite replay refused boot strata False True pooled arm DataError
+finite replay refused boot strata False True pooled cell DataError
+finite replay refused rule strata False True pooled arm DataError
+finite replay refused rule strata False True pooled cell DataError
+finite replay refused ate strata True True pooled arm DataError
+finite replay refused ate strata True True pooled cell DataError
+finite replay refused boot strata True True pooled arm DataError
+finite replay refused boot strata True True pooled cell DataError
+finite replay refused rule strata True True pooled arm DataError
+finite replay refused rule strata True True pooled cell DataError
+bits 143 Counter({'same replays': 262, 'estimates': 153, 'intervals': 142, 'estimate': 97, 'same': 89, 'side': 58, 'changed exception': 54, 'same rejection': 46, 'boot': 24, 'nonfinite replay refused': 24, 'finite replay refused': 12, 'rescued replay': 4})
