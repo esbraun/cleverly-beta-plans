@@ -47,7 +47,7 @@ def peak():
 
 ROOT = Path.cwd()
 assert Path(cleverly.__file__).resolve().is_relative_to(ROOT / "src")
-LIMIT = 100 * 3600
+LIMIT = float(os.environ.get("X338_CAP_HOURS", "100")) * 3600
 FAMILIES = """blip_projection blip_projection_ladder projection_thin_cells replicate_thin_projections working_model_few_events hazard_msm hazard_multinode ltmle_msm lmtp_ltmle_msm longitudinal_sdr longitudinal_mtp stochastic_categorical_ltmle longitudinal_repeated_crossfit long_horizon_ltmle in_sample_design_width_longitudinal default_bands three""".split()
 CHECK = re.compile(
     r"msm\s*=|MSM\(|['\"]msm['\"]|BlipProjection|msm_fit|_msm_estimates|truncated_cumulative_plugin|bound_ratio|omission_reach"
