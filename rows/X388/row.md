@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [A working model refuses a covariate in extreme units as collinear](scope.md)
-status: first attempt stopped before a plan; its question is [decided](decision.md)
+status: waiting for independent review of [plan rev 1](plan.md) on cleverly-tmle 32bbb935
 owner: local builds (plan)
-next: the second attempt at the plan, from the second trial in the [evidence](evidence.md), then its independent review. Statistical
+next: independent challenge before implementation. Statistical
 ---
 
 ## Log
@@ -12,3 +12,4 @@ next: the second attempt at the plan, from the second trial in the [evidence](ev
 - 2026-12-30: claimed for the plan.
 - 2026-12-30: [stopped before a plan](evidence.md). The fault is real for kelvin, year of birth and calendar year. A better rank check with a weighted QR solve recovers these fits, but refits that were dropped before now count, so a bootstrap interval can move.
 - 2026-12-30: [decided](decision.md), open to the owner: such an interval may move, and nothing else.
+- 2026-12-30: [Rev 1](plan.md) ready for independent challenge after the [second attempt](second.md). The decision covers reports with rescued refits.
