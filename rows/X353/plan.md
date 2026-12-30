@@ -13,7 +13,7 @@ Code is cited at cleverly-tmle `3447345d` (main). `hazard`, `sequential` and `es
 | `node_variance`, module text; `longitudinal-tmle.md:1306-1381`, "A node with no event" | the shipped bound, its derivation and what it claims |
 | `docs/technical-reference/method-evidence/boundary-node-ltmle.md` | the registered study of the bound: hazards near .08, static plans |
 | [X334's plan](../X334/plan.md) rev 5, section 2, "the reach" | the same idea for a contrast of two policies: bound the hidden error, not the hidden variance |
-| [X345's plan](../X345/plan.md) section 2.2a; [X347's plan](../../archive/closed/2026-12-29-X347.md) sections 2.2 and 3; [X343's plan](../../archive/closed/2026-12-29-X343.md) section 1 | the neighbours (section 8) |
+| [X345's plan](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/plan.md) section 2.2a; [X347's plan](../../archive/closed/2026-12-29-X347.md) sections 2.2 and 3; [X343's plan](../../archive/closed/2026-12-29-X343.md) section 1 | the neighbours (section 8) |
 
 No paper was read. The bound is the exact binomial limit for zero events, and the rest is arithmetic on it. The plan claims no limit theorem beyond the shipped one.
 
@@ -315,7 +315,7 @@ No new estimator, engine, target, option, status or support key. `KINDS` and the
 | row | where it meets X353 | order |
 | --- | --- | --- |
 | X337, X343, X347, X355 | merged. X347 builds its own cells at a follower limit and X355 withholds intervals for unseen histories: sections 1 and 2.2 | none |
-| [X345](../X345/plan.md) | is being built. It splits the last node of a mixed regimen on the iterated path into a cell per level, and withholds a level with five units or fewer because the shipped term fails there (29 of 114) | either order. The second to land gives the cells per level the weight and the mass at the level. X345's reason for the floor is then open and can be probed again; nothing in this row lifts it |
+| [X345](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/plan.md) | is being built. It splits the last node of a mixed regimen on the iterated path into a cell per level, and withholds a level with five units or fewer because the shipped term fails there (29 of 114) | either order. The second to land gives the cells per level the weight and the mass at the level. X345's reason for the floor is then open and can be probed again; nothing in this row lifts it |
 | [X334](../X334/plan.md) | reuses `hazard_bound` and the record `NodeVariance`, and takes the larger of its part and this one. It bounds the hidden error with cuts by the weight, formed with the bounded chance and with the chance before the bound, because one event among a few rows in front can hide a part. An event-free cell shows no event, so that cannot happen here. X334 is on hold | either order. The second to land reuses the first one's cuts and passes its own order. `hazard_bound` keeps its meaning. If X334 adds a variance of its own, `decision_variance` leaves it out as well |
 
 Steps: first the count of flagged fits in the studies not yet replayed (section 5), with the prototype; then tests T1 and T2 with the code, then T3 to T9; the paired check of `boundary-node-ltmle`; the implementation review and the independent review; the study; the docs review; the merge. X353 waits for no other row.

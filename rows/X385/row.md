@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: plan rev 5 final, independent review closed. Waits for X345 and X353 to merge
+status: plan rev 5 final, independent review closed. X345 is merged (`fcae02df`). Waits for X353 to merge
 owner: free
-next: make the gate list of the replay from the declarations at `3447345d` (section 5). Build after both merges
-hold: no build until X345 and X353 are merged
+next: make the gate list of the replay from the declarations at `3447345d` (section 5). Build after X353 merges
+hold: no build until X353 is merged
 ---
 
 ## Log
