@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: [plan rev 4](plan.md) is final. The [read of it](independent-plan-read-rev4.md) closed the last blocker ([check](independent-plan-read-rev4-check.md)). Ready to build.
-- Branches, PRs and running jobs: none. The trial is [prototype.patch](probes/fourth/prototype.patch), against cleverly-tmle `fcae02df`.
+- State: built, reviewed and repaired. [Review](independent-review.md).
+- Branches, PRs and running jobs: cleverly-tmle PR 1382 (branch `claude/project-thread-sm9yay`, head bd5f8c44), which replaces PR 1380.
 - Open decisions: none.
-- Next step: the build, in the order of section 8 of the plan.
+- Next step: a second reading of bd5f8c44, then clear the hold, green CI, merge, close the row.
 
 ## Log
 
