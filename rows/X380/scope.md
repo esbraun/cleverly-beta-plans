@@ -62,7 +62,7 @@ not too narrow: over 8,000 draws the lower coverage bound of each coefficient mo
 Here the interval is too wide, coverage does not fall, and the fit checked reads `experimental` on every coefficient, under the status `few_cluster_estimand_plugin` ([label.py](probes/label.py)). That label warns of few
 clusters. It does not say that the number is broken: one interval in that fit runs from -88 to 88 for a coefficient of -.04. "A wrong number that reads `experimental`" is S2.
 
-- The frequency is a reason to take this row early among the S2 rows, not to raise it.
+- [Public-fit check](rank.md) at `3447345d`. At 30/40/40 clusters all 19 errors over ten medians read `experimental`. Three additional designs at 800 clusters had 0 in 17,889 `supported` intervals. S2 stands.
 - It becomes S1 if an estimate with this defect reads `supported`. Floors registered by S-l3 of X54 before a fix could do that, so S-l3 waits.
 - Only few-cluster designs were counted. Nobody has looked for the defect at cluster counts above the current floors, where the label can be `supported`. Finding it there would raise the row.
 
