@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: waiting for independent review of plan rev 9, the second and last round, on its amendments (commit `COMMIT`)
+status: waiting for independent review of plan rev 9, the second and last round, on its amendments (commit `d906dc4cdb3f`)
 owner: thread "Plan fix for ratios of similar policies [X352]"
 next: close the checked findings of the last round, then the code once X334 is on main
 ---
