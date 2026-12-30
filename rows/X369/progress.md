@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan](plan.md) rev 6, final. Being built.
-- Branches: `claude/project-thread-bt78xb` in cleverly-tmle (the build). The trial of the rule is [held.patch](probes/held.patch), against `3e2fe8ff`.
-- Open PRs: none.
+- State: [plan](plan.md) rev 6 is built. The finished change waits for its independent review, on hold.
+- Branches: `claude/project-thread-bt78xb` in cleverly-tmle, head `9f9899c2`, merge base with main `3896fb6b`.
+- Open PRs: none. The pull request opens after the review.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: build. Apply [held.patch](probes/held.patch), then [note.patch](probes/note.patch), to `3e2fe8ff`. **Do not apply `converge.patch`**: it holds the rule that rev 6 takes out. T1, T8 and T9 start from [oracle.py](probes/oracle.py), [note_scope.py](probes/note_scope.py) and [draws.py](probes/draws.py). Then the independent review of the finished change.
+- Next step: the independent review of `git diff 3896fb6b...9f9899c2`, with T8 and T9 run. Then check its findings, repair, open the pull request, merge on green CI, close the row. What was built, where it departs from the plan and what the pull request must say: [build report](build-report.md).
 
 ## Log
 
@@ -26,3 +26,4 @@ One dated entry per step, newest last.
 - 2026-12-30: the declared check ran: no unsound group, so item 3.5 and T7 go. Plan rev 6. New probes: `open_refits.py`, `read_open_refits.py`, `open_refits_bound.py`. The joined fold solve hides the failure of a later fold, passed on to X393.
 - 2026-12-30: read of rev 6 checked. Limits of the check stated in the plan, this page brought up to date. Hold lifted.
 - 2026-12-30: build started from main `efd57bf0`.
+- 2026-12-30: built, reviewed once, repaired, main merged in, pushed as `9f9899c2`. Hold set.
