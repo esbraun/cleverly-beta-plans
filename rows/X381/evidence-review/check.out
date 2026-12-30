@@ -1,0 +1,24 @@
+1e-05 [[28, 1, 1], [30, 0, 0]]
+0.01 [[28, 2, 0], [28, 2, 0]]
+difference 1.0 -0.54216 0.07941 supported
+difference 1e-20 -0.54216 0.0 supported
+[0, 5] 5
+log_ratio 1.0 -0.13554 0.01987 experimental
+log_ratio 1e-20 0.0 0.0 experimental
+[0, 5] 5
+0 supported experimental
+0.107747 0.001547 0.039338
+0.107747 -0.003906 0.039127
+DataError
+0.107747 -17179869184.0 789.688262
+1 supported experimental
+0.20924 0.001585 0.039815
+0.20924 0.0 0.040108
+DataError
+0.20924 -17179869184.0 423.008827
+2 supported experimental
+0.195866 0.001615 0.040183
+0.195866 0.019531 0.040699
+DataError
+0.195866 -85899345920.0 878.988317
+done
