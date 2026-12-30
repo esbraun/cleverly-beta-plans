@@ -36,3 +36,26 @@ Code under src/cleverly at the pin. Point reads every draw's fluctuations (valid
 Decision requested. Accept whole-refit loss as for X369, or investigate limiting failure to estimates that depend on the short solve, naming and counting the affected refits. Recommend the latter. The five separate fits show what could be saved. No general dependency rule verified. A count alone retains all five but also the 11.1% short SE. No change to X369.
 
 Stop point precedes completion of route attacks, study impact counts and sizing. The rates table records 317.41 CPU seconds, the root comparison 41.69 and the five-case trial 6.91. These exclude startup, other probes and discarded attempts. No registered study ran. On resumption check the current X369 revision, resolve the unit of failure, then finish steps 5-7. No study verdict inferred.
+
+## 6. Decision test, 2026-12-30. Stop before plan
+
+At the same pin, [declared.py](probes/declared.py) changes the stopping rule on the exact R law above. Seed 39381 is nominal because the flat law overwrites W, A and Y. There are 16 groups of 24. Compare the unbounded default iteration budget with step_bound=1e-5 and max_iter=1. Every full fit converged at zero, every fit displayed an interval and the only warning category was OutcomeTailWarning. The script checks that the displayed SE equals the SE reconstructed from the children to 1e-12. Six fits took 5.90625 CPU seconds after imports.
+
+| Rule | Limited | Scores passing / 48 | Converged children / 16 | Max ratio or relative norm for relative | JK1 SE |
+| --- | --- | --- | --- | --- | --- |
+| relative | no | 48 | 16 | 1.04e-16 | .043033148291194034 |
+| relative | yes | 0 | 0 | .000261666379 | .04119160821436864 |
+| scaled_var | no | 32 | 0 | 64.8785761 | .043033148291194034 |
+| scaled_var | yes | 32 | 0 | 41.5888308 | .04119160821436864 |
+| sample_size | no | 48 | 16 | 1.67e-15 | .043033148291194034 |
+| sample_size | yes | 48 | 16 | .007720282082 | .04116436554551814 |
+
+The accepted limited sample_size fit misses by -4.34266%. Its largest relative norm is .000265538157. The settled fit under the same declared rule agrees with the exact sqrt(15)/90 = .04303314829119352. Removing one group shifts the control mean by 2/180 in either direction, leaves treatment at one half and keeps W balanced. Thus all 16 squared deviations equal (1/90)^2. No choice of full centre or change to the full fit explains the gap. The split would lose two of three limited intervals, neither within 1%, and keep the third in error. It would also lose the accurate unbounded scaled_var interval, a nondefault setting.
+
+Under src/cleverly, fluctuation/_score.py:735-747 gives the declared thresholds. The bounded solver judges ratio <= 1 before the first step and can return immediately (fluctuation/iterative.py:1389-1410,1448-1460). Fluctuation stores the reported rule, thresholds, ratio and best index (:568-578). The point replicate worker still has the child at estimators/tmle.py:6442-6453 and sends only estimates on success. The centre and quadratic are inference/replicate.py:308-319. Neither checking every flag nor reading every reported ratio catches this example. A declared threshold permits error on the scale of a deletion. Investigate solving children to relative precision with the same declared full fit, checking the centre separately before proposing any replacement. No new cutoff established.
+
+For ordinary point arm estimates estimators/tmle.py:12023-12041 assigns separation by dependency. Longitudinal regimen estimates take constant-node or separation status at longitudinal/estimator.py:7165-7170. See _inference_status.py:2581-2583 and inference/cluster_jackknife.py:663-676 for the parameter test. Even with a clean parent the child status fails that column at inference/cluster_jackknife.py:758-775,798,831 or inference/replicate.py:1052-1068,1084,1122. This checks the ordinary examples only.
+
+[split369.py](probes/split369.py) pairs X369 evidence-review/rev3/mixed-main.txt and mixed-patch.txt from mixed.py, using longitudinal/estimator.py:13451. For converged parents all 16 losses among 26 shown pass the split, maximum reported failed-fold relative score 8.650850031581491e-13. All 16 match the fixed-only vector and SE. Among unconverged parents 13/13 losses also pass (maximum 9.962484795901915e-13), without a fixed-only comparison. This is a projection from saved scores. X369 plan.md:219,237 remains unchanged.
+
+The explicit 1% stop applies. No plan, broader screens or study classification. The smoke measures this witness only.
