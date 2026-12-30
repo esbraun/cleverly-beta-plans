@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: plan rev 10 cleared by its reviewer, waits for the owner's decision on the lost intervals
+status: plan rev 10 ready to build
 owner: local builds (plan)
-next: the owner accepts or declines the losses ([plan](plan.md), first section). If accepted, build from rev 10 after X380
-hold: no library code until the owner has decided on the lost intervals
+next: build from [plan](plan.md) rev 10 on cleverly-tmle main, which holds X380 (PR 1371). The builder first reads the reviewer's sentence in section 5 ([reading](independent-plan-review-repeat.md))
 ---
 
 ## Log
@@ -27,3 +26,4 @@ hold: no library code until the owner has decided on the lost intervals
 - 2026-12-30: [independent challenge](independent-plan-review.md) of rev 9: amend, 1 blocker, 1 major, 6 minors, all found by the challenge. The joint rule alone stands. Blocker: a registered gate and a second design at the default bound lose 31% and 21% of a term's intervals, above the plan's own 1% stop. Major: the replay can be bounded by a mechanism-only screen.
 - 2026-12-30: [Rev 10](plan.md) answers all eight [checked findings](independent-plan-review-check.md). The owner decision and amendment reading remain open.
 - 2026-12-30: [reading of the amendment](independent-plan-review-repeat.md): implement once the owner accepts, 0 blockers, 0 majors, 2 minors. The reviewer added one sentence to section 5: a large loss in an ordinary design that the owner has not seen goes to the owner.
+- 2026-12-30: Eric accepts the lost intervals at the default bound (decision card, 17:17Z). The hold is lifted. X380 is merged.
