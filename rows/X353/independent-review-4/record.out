@@ -1,0 +1,12 @@
+verified cleverly source
+prior log prefixes [15, 112, 147, 162, 168, 178]
+b"step pilot on [('k2_l2_censored_end', 'equal40'), ('k2_l2_censored_end', 'unequal40')]\n"
+pilot k2_l2_censored_end__unequal40__j4 247 OverflowError: (34, 'Numerical result out of range') ''
+pilot 72 29.6 min 1.853 CPU h 57600 fit draws
+step k2_l2_censored_end__unequal40__j4 372 OverflowError: (34, 'Numerical result out of range') ''
+step 38 22.5 min 1.382 CPU h 30400 fit draws
+key k2_l2_censored_end__unequal40_step__j6 339 OverflowError: (34, 'Numerical result out of range') ''
+key k2_l2_censored_end__unequal40__j5 6750 OverflowError: (34, 'Numerical result out of range') ''
+key 106 202.8 min 13.229 CPU h 469000 fit draws
+Counter({'pilot': 72, 'property': 70, 'step': 38, 'property-step': 36}) out of order seals 0
+run.json to last seal min 255.0

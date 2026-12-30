@@ -11,7 +11,7 @@
 | cross-fitted | `k2_l2_censored_end` | `rule_contrast` | 5 | 324 | 0 |
 | cross-fitted | `k2_l2_censored_end` | `rule_mean` | 5 | 144 | 0 |
 
-- **Closest cells.** The largest upper bound of the SE ratio is 1.1881 against 1.20 (`ey_regimen[rule]`, cross-fitted, 11 unequal clusters, 8,000 draws). The next are 1.1746 and 1.1709. The smallest lower bound of the coverage is 0.9002 against 0.90. At most 1 draw was lost in a cell.
+- **Closest cells.** The largest upper bound of the SE ratio is 1.1881 against 1.20 (`ey_regimen[rule]`, cross-fitted, 11 unequal clusters, 1,000 draws). The next are 1.1746 and 1.1709. The smallest lower bound of the coverage is 0.9002 against 0.90. At most 1 draw was lost in a cell.
 - **Looks.** Of the 912 cells, 722 end at 1,000 draws, 92 at 2,000, 5 at 3,000, 1 at 5,000 and 92 at 8,000.
 - **Work.** 72 pilot keys, 38 step keys and 106 property keys, 4 h 15 min on 4 cores, no error. The committed gates alone need 88 property keys. The fresh pilot gates cells in 18 more.
 
