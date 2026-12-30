@@ -34,7 +34,8 @@ def go(t):
     e,S=D.solve(y,pick(q),H,np.zeros(3))
     if abs(S/np.sqrt((H**2).mean(0))).max()>1e-9 or abs(e@H.T).max()>30: return None
     Q=[expit(q[a]+h[a]@e) for a in(0,1)];tau=Q[1]-Q[0];b0=Mi@(phi.T@tau/n);o={}
-    J=np.eye(3)                       # prep centres age and sex at their sample means: phi@J is (1, age - 50, sex)
+    J=np.diag([1,10. if law in M.TWO else 1.,1])   # the modifier enters with SD 10 in every law, so CODE gives the named SDs
+    # prep centres age and sex at their sample means: phi@J is (1, age - 50, sex)
     if law not in M.TWO: J[0,1]=f.age.mean()-50;J[0,2]=f.sex.mean()
     K=np.linalg.inv(J)
     def rep(C): b=b0-Mi@C.mean(0);E=(phi*(tau-phi@b)[:,None]+H*(y-pick(Q))[:,None]-C)@Mi.T;return K@b*span,(E@K.T).std(0,ddof=1)/np.sqrt(n)*span
@@ -42,7 +43,7 @@ def go(t):
     for c in cs:
         for w in rs:
             if w!="user" and c!=cs[0] and os.environ.get("GS1"): continue   # GS1=1: the design rules at the first coding only, where gsinv.py shows that they agree
-            B=J@CODE[c];p=phi@B;L=B@RULE[w](p);o[w,c]=rep(AF.Cof(A,y,Q,phi@L,G,k,"n")@np.linalg.inv(L))
+            B=J@CODE[c];p=phi@B;o['rcond',c]=1/np.linalg.cond(p.T@p/n);L=B@RULE[w](p);o[w,c]=rep(AF.Cof(A,y,Q,phi@L,G,k,"n")@np.linalg.inv(L))
     return o
 if __name__=="__main__":
     m,s0=map(int,sys.argv[1:3]);L=[x.split(",") for x in sys.argv[3:9]];z=lambda v,f=".3f":" ".join(f"{x:{f}}" for x in v)
@@ -51,9 +52,11 @@ if __name__=="__main__":
             for out in L[1]:
                 tr=M.truth(out,l).copy()
                 if l not in M.TWO: tr[0]+=50*tr[1]
+                else: tr[1]/=10
                 for k in L[2]:
                     for n in map(int,L[3]):
-                        t0=time.time();X=[x for x in p.imap_unordered(go,[(l,out,k,n,s0+s,L[4],L[5]) for s in range(m)],1) if x];print(f"\n{l} {out} {k} n={n} folds {F.FOLDS}: fits {len(X)}/{m} ({time.time()-t0:.0f}s)",flush=True)
+                        t0=time.time();X=[x for x in p.imap_unordered(go,[(l,out,k,n,s0+s,L[4],L[5]) for s in range(m)],1) if x];RC={k[1]:[x.pop(k) for x in X] for k in [q for q in X[0] if q[0]=='rcond']};print(f"\n{l} {out} {k} n={n} folds {F.FOLDS}: fits {len(X)}/{m} ({time.time()-t0:.0f}s)",flush=True)
+                        print("  smallest reciprocal condition, and fits the rank check admits (1e-10):",*[f"{c} {min(v):.0e} {sum(a>1e-10 for a in v)}" for c,v in RC.items()])
                         sd=np.array([x["tmle",""][0] for x in X]).std(0);ref=("user",L[4][0])
                         for a in X[0]:
                             b=np.array([x[a][0] for x in X]);se=np.array([x[a][1] for x in X]);d=np.array([abs(x[a][0]-x[ref][0])/x[ref][1] for x in X])

@@ -23,7 +23,7 @@ def one(A,y,span,phi,q,g,k,U):
     return np.linalg.solve(phi.T@phi/n,phi.T@t/n)*span
 def go(t):
     law,out,k,n,s,cs,rs=t;warnings.simplefilter("ignore");f,_=M.draw(law,out,n,np.random.default_rng([s,n]));A,y,span,phi,q,_,T=F.prep(f,law,out);cov=["V","W"] if law in M.TWO else ["age","sex","W"];W=f[cov].to_numpy(float);W=(W-W.mean(0))/W.std(0)
-    g=LogisticRegression(C=np.inf,tol=1e-10,max_iter=2000).fit(W,A).predict_proba(W)[:,1];J=np.eye(3)
+    g=LogisticRegression(C=np.inf,tol=1e-10,max_iter=2000).fit(W,A).predict_proba(W)[:,1];J=np.diag([1,10. if law in M.TWO else 1.,1])
     if law not in M.TWO: J[0,1]=f.age.mean()-50;J[0,2]=f.sex.mean()
     K=np.linalg.inv(J);o={}
     for c in cs:
@@ -32,6 +32,7 @@ def go(t):
 if __name__=="__main__":
     m,s0=map(int,sys.argv[1:3]);law,out=sys.argv[3:5];n=int(sys.argv[6]);cs,rs=sys.argv[7].split(","),sys.argv[8].split(",");tr=M.truth(out,law).copy();z=lambda v,f=".3f":" ".join(f"{x:{f}}" for x in v)
     if law not in M.TWO: tr[0]+=50*tr[1]
+    else: tr[1]/=10
     for k in sys.argv[5].split(","):
         t0=time.time()
         with Pool(4) as p: R=list(p.imap_unordered(go,[(law,out,k,n,s0+s,cs,rs) for s in range(m)]))

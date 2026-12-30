@@ -5,7 +5,7 @@ import after359 as X,additive as D,fixed as F,measure as M,addform as AF
 from scipy.special import expit
 DIG=int(os.environ.get("DIG","0"))
 def go(t):
-    law,out,k,n,s=t;warnings.simplefilter("ignore");f,_=M.draw(law,out,n,np.random.default_rng([s,n]));A,y,span,phi,q,g,T=F.prep(f,law,out);J=np.eye(3)
+    law,out,k,n,s=t;warnings.simplefilter("ignore");f,_=M.draw(law,out,n,np.random.default_rng([s,n]));A,y,span,phi,q,g,T=F.prep(f,law,out);J=np.diag([1,10. if law in M.TWO else 1.,1])
     if law not in M.TWO: J[0,1]=f.age.mean()-50;J[0,2]=f.sex.mean()
     G=[1-g,g];o=[]
     for c in("centred","raw","year","unit","neg"):
