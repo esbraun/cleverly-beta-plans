@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [The cluster jackknife refits a fitted policy, so its standard error can be many times too large](scope.md)
-status: waiting for independent review of the finished change at cleverly-tmle `9f9899c2`; statistical
+status: waiting for the independent read of the repairs at cleverly-tmle `b620886c`; statistical
 owner: build session, branch claude/project-thread-bt78xb
-next: the independent review of `9f9899c2` against main `3896fb6b`, then the pull request
+next: the independent read of the repairs, `git diff 75722fa0 b620886c`, then the pull request
 hold: no launch and no merge until the independent review is checked
 ---
 
@@ -27,3 +27,4 @@ hold: no launch and no merge until the independent review is checked
 - 2026-12-30: the [read of rev 6](independent-plan-read-rev6.md) confirms the decision and all numbers. Its blocker rests on a commit that still held X393's dropped plan; [X393 rev 2](../X393/plan.md) owns the node-bound rule and the test of an exclusion in a later fold only. Its other findings are confirmed by [a run](probes/open_refits_groups.py) and repaired: the limits of the check are in the plan, and progress.md no longer names `converge.patch` as a step. Hold lifted, ready to build.
 - 2026-12-30: claimed for the build of plan rev 6, on cleverly-tmle branch `claude/project-thread-bt78xb`.
 - 2026-12-30: built and pushed, cleverly-tmle `9f9899c2` with main `3896fb6b` merged in ([build report](build-report.md)). A first [review of the change](implementation-review.md) found 6 minors, all repaired. Hold set for the independent review. [X407](../X407/scope.md) opened for an older fault found on the way.
+- 2026-12-30: the [independent review](independent-review.md) of the change: 5 blockers, 1 major, 2 minors, no wrong number in the cluster jackknife. All [confirmed and repaired](independent-review-check.md) in cleverly-tmle `b620886c`. Three blockers were gaps in the tests, one was a claim on the page, one an older hole in the replicate refit. The hold stays until the repairs are read.
