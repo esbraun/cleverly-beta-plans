@@ -1,0 +1,31 @@
+influence_curve fit {'ey_regimen[q, fold average]': ('experimental', True), 'ey_regimen[a]': ('experimental', False), 'ey_regimen[b]': ('experimental', False), 'ate_regimen[q, fold average vs a]': ('experimental', True), 'ate_regimen[b vs a]': ('experimental', False)}
+influence_curve refit {'ey_regimen[q, fold average]': ('experimental', True), 'ey_regimen[a]': ('experimental', False), 'ey_regimen[b]': ('experimental', False), 'ate_regimen[q, fold average vs a]': ('experimental', True), 'ate_regimen[b vs a]': ('experimental', False)}
+ParameterEstimate(ey_regimen[q, fold average]=-0.14, 95% CI [-0.37, 0.08], experimental)
+contrast True 1
+summary has note 1
+jackknife fit {'ey_regimen[q, fold average]': ('experimental', True), 'ey_regimen[a]': ('experimental', False), 'ey_regimen[b]': ('experimental', False), 'ate_regimen[q, fold average vs a]': ('experimental', True), 'ate_regimen[b vs a]': ('experimental', False)}
+jackknife refit {'ey_regimen[q, fold average]': ('experimental', True), 'ey_regimen[a]': ('experimental', False), 'ey_regimen[b]': ('experimental', False), 'ate_regimen[q, fold average vs a]': ('experimental', True), 'ate_regimen[b vs a]': ('experimental', False)}
+ParameterEstimate(ey_regimen[q, fold average]=-0.14, 95% CI [-0.43, 0.14], experimental)
+contrast True 1
+summary has note 1
+pulation of clusters from 20 sampled ones with observed outcomes. A
+    kind of cluster that makes up 13.9% of the clusters in the population is
+    absent from 1 in 20 such samples. This is not a safe limit. A more common
+    kind can be drawn too few times, and the interval can still miss too
+    often: in simulations where 10% of clusters responded, 95% intervals
+    covered as little as 86.6% (26 clusters of unequal size). More rows in the
+    same clusters do not help. ey_regimen[q, fold average], ate_regimen[q,
+    fold average vs a]: A clustered interval assumes that the sampled clusters
+    represent the population of clusters. A kind of cluster that responds
+    differently may be absent, which the data cannot show, or drawn too few
+    times. The interval can then miss the population effect, however many rows
+    each cluster has.
+[4] A row based on fewer than 40 effective clusters, in the fit or in its
+    stratum, or decided by fewer than that many rows or clusters in a
+    structural nested mean model, a projection or a working model, or averaged
+    over cross-fitting folds, takes its interval and p-value from a t
+    distribution with the degrees of freedom in the df column, which widens
+    them. The effective count is the number of clusters with positive weight
+    mass when their masses are equal, and fewer when the mass is concentrated
+    in some of them. A row marked normal uses the normal distribution. The
+    full summary gives the rule and its sources.
