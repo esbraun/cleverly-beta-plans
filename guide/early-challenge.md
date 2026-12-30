@@ -31,6 +31,9 @@ several rows, and the challenge still found blockers (Eric, 2026-12-28, decision
 
 - **Reviewer.** From outside the row, on a different model family when one is available. It forms its
   findings before it opens the row's reviews, and tries small numerical examples of its own.
+  One agent may write both the plan and the code. The challenge of the plan and the review of the finished change
+  then both come from another model family, as does the review of a fix that a reviewer wrote. If that reviewer is
+  not free, the piece waits (Eric, 2026-12-30).
 - **Scripts.** Each blocker or major comes with a short seeded script that shows the failure, compares it with
   today's `main` and says how often it occurs, and with the smallest fix that was tried. A finding about
   theory, a claim or a study rule may bring a derivation or a source instead. One with neither counts as minor
