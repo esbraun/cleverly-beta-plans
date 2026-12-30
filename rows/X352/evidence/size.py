@@ -18,7 +18,9 @@ C={"mediation_rare ratio":(1500,.990,0.,.010,("today",.753)),"mediation_rare dif
  "two_stochastic":(4000,.9990,0.,.0010,("no factor on V",.8370)),"separable_ratio":(600,.977,.0183,0.,("today",.8417)),
  "incremental_rare direct":(1000,1.,0.,0.,("today",.903)),"incremental_rare indirect":(1000,.995,0.,.005),"incremental_rare total":(1000,.976,.003,.021),
  "paf_rare paf":(4000,.9677,.0077,.0245),"paf_rare par":(4000,.9705,.0047,.0248),"paf_hidden paf":(4000,.9995,.0005,0.,("today",.8608)),"paf_hidden par":(4000,.9995,.0005,0.,("today",.8620)),
- "paf_median paf":(1000,1.,0.,0.,("today",.878))}  # `par` at paf_median has no pilot; at paf_hidden it covers as `paf` does
+ "paf_median paf":(1000,1.,0.,0.,("today",.878)),"paf_median par":(1000,1.,0.,0.,("today",.878)),
+ "paf_missing paf":(2000,.9950,.0040,.0010,("today",.8790)),"paf_missing par":(2000,.9960,.0020,.0020,("today",.8810)),"paf_missing par, gamma -1":(2000,.9940,.0020,.0040,("today",.8850)),
+ "paf_missing par, gamma 1":(2000,.9945,.0050,.0005,("today",.8765)),"paf_missing par, gamma 2":(2000,.9935,.0065,0.,("today",.8560))}
 tot=1.
 for c,(m,p,b,a,*W) in C.items():
     g=[ge(p,m,floor),le(b,m,side),le(a,m,side)]
@@ -30,9 +32,10 @@ def paired(p,q,m,mar):
     """The new rule's misses are a part of the control's, so the difference is a rate."""
     d=p-q;s=np.sqrt(d*(1-d));return stats.norm.cdf((d-mar-stats.norm.ppf(.995)*s/np.sqrt(n))/(s*np.sqrt(1/n+1/m)))
 for nm,p,q,m,mar in(("tilt, below: today",.0668,.0085,4000,.03),("tilt, below: reversed sign",.0372,.0085,4000,.01),("paf_rare, paf, above: today",.0630,.0245,4000,.02),
-  ("paf_rare, par, above: today",.0650,.0248,4000,.02),("empty_shared, below: follow-up reading only",.0300,.0010,4000,.01)):
+  ("paf_rare, par, above: today",.0650,.0248,4000,.02),("empty_shared, below: follow-up reading only",.0300,.0010,4000,.01),
+  ("paf_missing, paf, above: one residual",.0325,.0010,2000,.01),("paf_missing, par, above: one residual",.0325,.0020,2000,.01),("paf_missing, par, gamma 2, above: nothing added",.0645,0.,2000,.03)):
     x=paired(p,q,m,mar);tot-=1-x;print("paired, "+nm,"%.4f"%x)
 def length(mean,sd,m,a,b): s=sd*np.sqrt(1/n+1/m);return stats.norm.cdf((b-mean)/s)-stats.norm.cdf((a-mean)/s)
 for nm,*x in(("hidden_side, over nothing added in [1.34, 1.51]",1.426,1.151,4000,1.34,1.51),("large, over today at most 1.03",1.004,0.001,1000,0,1.03),("two_ways, over today at most 1.05",1.026,.016,4000,0,1.05)):
     y=length(*x);tot-=1-y;print("length, "+nm,"%.4f"%y)
-print("all gates together at least %.3f"%tot)
+print("all gates and controls together: %.3f, a forecast from the pilots"%tot)
