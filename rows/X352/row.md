@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: the last independent round leaves two blockers of plan rev 9 open; the amendment (rev 10) is not started
+status: waiting for independent review of plan rev 10, its two blockers and the tilted bounds alone (plan commit `@@HASH@@`)
 owner: thread "Plan fix for ratios of similar policies [X352]"
-next: plan rev 10 from the [check](independent-plan-review-repeat-check.md), section "Size of the repair"; then the code once X334 is on main
-hold: no code until the two blockers of [independent-plan-review-repeat.md](independent-plan-review-repeat.md) are closed (slopes of the mediation differences; `par` and `paf` with missing outcomes)
+next: the fresh read of the two blockers and of section 2, "Tilted bounds"; then the code once X334 is on main
+hold: no code until a fresh independent read closes the two blockers of [independent-plan-review-repeat.md](independent-plan-review-repeat.md) (slopes of the mediation differences; `par` and `paf` with missing outcomes) in plan rev 10
 ---
 
 ## Log
@@ -26,3 +26,4 @@ hold: no code until the two blockers of [independent-plan-review-repeat.md](inde
 - 2026-12-30: [check of the independent challenge](independent-plan-review-check.md): 3 blockers, 5 majors and 2 minors, all confirmed. One blocker was closed by rev 8, two were open. The session that wrote the plan ran the report's scripts, as the current process asks. Plan rev 9 answers all ten. It follows X334's final plan rev 19 and runs the longitudinal, separable and attributable fits on the records of its build. The gap of the separable plans is closed with a search, package fits and a study cell. New finding: a repeated fit of `paf` reads `supported` and covers .878 at a law with a hidden side (evidence/paf_median.txt), .801 among its `supported` fits. This row repairs it, and it is evidence for X384.
 - 2026-12-30: finding for a new row: the risk ratio of two static arms with a risk of .9 or more and few rows without the outcome covers down to .889 (evidence/static_arms.txt). All 150 package fits of one such law read `experimental`. Corrected later that day: those fits were in sample. With cross-fitting such fits read `supported` and cover down to .915. The row is [X395](../X395/scope.md).
 - 2026-12-30: the [second and last independent round](independent-plan-review-repeat.md) on rev 9: 2 blockers, 4 majors. The [check](independent-plan-review-repeat-check.md) confirms all six. One blocker is wording. The other is real: with missing outcomes the added part of `par` and `paf` is formed from the wrong residual, and `supported` fits cover .893 today and .997 with the repair. Hold set. Who writes rev 10 is open.
+- 2026-12-30: plan rev 10, limited to the six findings of the second round. The added part of `par` and `paf` with missing outcomes takes two residuals and keeps the treatment chance apart from the chance to be observed (`observed_mean` in evidence/ratio_hidden.py). The tilted bounds are measured and take the same groups with one more factor. The tilted `par`, which reads `targeted`, covers .856 to .885 today at a law with a rare treatment and .994 to .996 with the rule (evidence/paf_tilt.txt). New study cell `paf_missing`, with its gates and controls declared. The hold stays until a fresh read closes the two blockers.

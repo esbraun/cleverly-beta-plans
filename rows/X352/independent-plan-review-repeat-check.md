@@ -77,3 +77,16 @@ The first split alone covers 1.0000, like the median, for `paf` and for `par`, 1
 | Finding 2, tilts | specify the credit with the tilted residual and pass both solves on. Or leave the tilted bounds of `par` and `paf` with missing outcomes on the skew-widened t with nothing added, and say so. Not measured yet |
 
 No search has to be repeated, and no result of rev 9 without missing outcomes changes. The tilted record is the one open design question.
+
+## Answer in rev 10
+
+| finding | where in the plan |
+| --- | --- |
+| 1 | section 3 item 5 (twice) and T9 |
+| 2 | section 2, "The attributable fraction and risk" and "Tilted bounds"; section 2a.1, "Missing outcomes and tilts"; section 3 item 3; T12; the cell `paf_missing` |
+| 3 | section 2, "The shared rows are one group"; section 2a.3, first item. The option of the actual log-ratio change is not taken |
+| 4 | section 2a.1, "What the flag costs a ratio" |
+| 5 | section 3 item 6; T5, T11 and T13 |
+| 6 | T5; section 2a.3; section 5, "Nuisances" and "Sizes" |
+
+The tilted bounds are measured, so the open question of the last table is closed: the added part is formed with the two solves of the tilt.

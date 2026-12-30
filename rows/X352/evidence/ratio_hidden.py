@@ -78,6 +78,18 @@ def hidden(one,zero,b1,b0,alpha=.05,credit=True,nodes=True,**kw):
         if views is None: T[k]+=max(0.,v-np.sum(f*e**2)/n**2)
         else: T[k]+=max(sum(max(0.,v-np.sum((f*e**2)*m)/n**2) for m,v in view) for view in views)  # two readings of the same rows: the larger counts, never both
     return float(np.sqrt(T).sum()**2 if nodes else T.sum())
+def observed_mean(taken,known,y,ref,g,full,raw,seen,res_ref,res_obs,pred,b1,b0,kappa=1.,w=1.,alpha=.05):
+    """The added variance of b1 psi_ref + b0 psi_obs, the mean of the reference arm and the mean under the natural course, with or without missing
+    outcomes. Per level: g the fitted treatment chance before its bound, full and raw the chance of the level and of being observed after and before
+    the bounds, seen the chance to be observed that the natural course divides by. Each mean has a targeting step of its own, so a row has two
+    residuals: each takes its own load, and the sum is squared. kappa is the slope of a tilted mean of a row in its outcome regression, 1 without a tilt."""
+    n=len(taken);w=np.broadcast_to(np.asarray(w,float),(n,));total=w.sum();z=reference_quantile(alpha);T=0.;kappa=np.broadcast_to(kappa,g.shape)
+    for a in range(g.shape[1]):
+        k=w*kappa[:,a];on=b1*(a==ref);mass=k*abs(on+b0*g[:,a]);l1=k*on/full[:,a];l0=k*b0/seen[:,a];f=(taken==a)&known;o=np.where(f,y,np.nan);use=mass>0
+        if not use.any(): continue
+        with np.errstate(divide="ignore"): r=max(_cuts(abs(l1+l0)[use],mass[use],o[use],pred[use,a],alpha),_reach((mass/np.where(g[:,a]>0,raw[:,a],1.))[use],mass[use],o[use],alpha))
+        e=np.where(f,l1*np.nan_to_num(res_ref)+l0*np.nan_to_num(res_obs),0.);T+=max(0.,(r/total/z)**2-(e**2).sum()/total**2)
+    return T
 def chosen(T,V,decisions,F=1.3):
     """X334's flag: with several treatment decisions the part is added only where it raises the SE by over F."""
     return T if decisions<=1 or np.sqrt(1+T/V)>F*(1+1e-9) else 0.
