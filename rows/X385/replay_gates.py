@@ -1456,6 +1456,8 @@ def table(studies, rebuild=False):
 
 
 def outside(i):
+    if i == 174:
+        return "Known rules in five scenarios. No flag in 1000 draws of each. Plug-in standard errors enter the agreement."
     if i == 98:
         return "Continuous time. No discrete event visit."
     if i == 143:

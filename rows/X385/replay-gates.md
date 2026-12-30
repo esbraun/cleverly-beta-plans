@@ -29,3 +29,5 @@ After both merges, compare declarations and readers. The 43 studies awaiting mas
 - No full fit is indicated yet. Price and report any such fit separately before a decision.
 
 Run [replay_gates.py](replay_gates.py) with `all` to rebuild from the frozen registry. It saves the table after each study. The adapters use the declared scenarios, shared plans and property cells. Recheck them if the registry changes.
+
+The reviewer checked one gate per class and traced the studies left out ([checks](evidence-review/gates/README.md)). `adaptive-iptw-pairing` does fit known rules, but none of its draws flags, so it stays out.
