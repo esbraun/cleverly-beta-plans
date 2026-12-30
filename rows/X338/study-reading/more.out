@@ -1,0 +1,31 @@
+data overlap check
+unique pilot states 340000 shared declared 0
+failed block 50 0 [] 50
+shard summary KeyError 'seconds'
+849 of 850 blocks to fit
+jobs 4
+queued before any result 849
+6799 of 6800 blocks to fit
+jobs 3
+queued before any result 6799
+main calls ['argparse.ArgumentParser', 'parser.add_argument', 'parser.add_argument', 'parser.add_argument', 'parser.add_argument', 'parser.parse_args', 'print', 'blocks', 'fit', 'read', 'print', 'rows.assign(code=_code()[:12]).to_parquet', 'tables(rows, failures).items', 'list', 'table.assign(code=_code()[:12]).to_csv', 'print', 'list', 'list', 'set', 'set', 'rows.assign', 'tables', 'table.to_string', 'len', 'table.assign', '_code', 'len', "rows['seconds'].sum", '_code', '_code']
+resource controls [('monotonic', False), ('memory', False), ('timeout', False), ('rss', False), ('170', False), ('budget', False)]
+12 GB fallback reserved CPU per worker 6.391666666666667
+independent adverse tail 1.783343741232091e-15
+pilot brief sizes 340000 6800
+C4 off/always mismatches
+False C4 holds a status that its ratio and reach do not give
+True ['pass', 'pass', 'pass']
+S1 off/always mismatches
+False ['pass', 'pass']
+True S1 holds a status that its ratio and reach do not give
+Mix off/always mismatches
+False Mix holds a status that its ratio and reach do not give
+True Mix holds a status that its ratio and reach do not give
+E1 off/always mismatches
+False E1 holds a status that its ratio and reach do not give
+True E1 holds a status that its ratio and reach do not give
+full conflict {'first': 13958, 'hits': 13958, 'eligible': 16000, 'conflict': True, 'verdict': 'red'}
+raw columns ('phase', 'low', 'high', 'ratio', 'reach', 'status', 'before', 'eligible', 'shown', 'zeros', 'clipped', 'followers', 'converged', 'warned', 'terms', 'seconds')
+O audit bits ('eligible', 'shown', 'low', 'high_reach', 'hit', 'reference', 'plan_withheld', 'supported_before', 'supported')
+false .03 180 False

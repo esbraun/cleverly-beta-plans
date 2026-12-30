@@ -1,0 +1,44 @@
+62bf01fe90c5
+1 340000
+2 416000
+6800 850
+off {'withheld': 'red', 'reference': 'red', 'miss': 'red'}
+all hidden S1 {'shown': 'red', 'coverage': 'red'}
+all hidden Mix {'withheld': 'pass', 'shown': 'red', 'added': 'red', 'shown_coverage': 'red', 'added_coverage': 'red'}
+wrong status ValueError C4 holds a status that its ratio and reach do not give
+wrong term {'C4__open': True, 'C4__bounded': True}
+C4 as C5 {'C5__bounded': True, 'C5__open': True}
+bad coverage {'S1__bounded': False}
+missing hits and ratio {'S1__bounded': True}
+O missing terms {'O__bounded': True}
+('C4 alone', 0) ValueError a row belongs to neither the declared run nor a smoke
+('C4 alone', 1) ValueError a row belongs to neither the declared run nor a smoke
+('C4 alone', 2) {'C4__open': True, 'C4__bounded': True}
+('C4 alone', 3) ValueError a row belongs to neither the declared run nor a smoke
+('C4 alone', 4) {'C4__open': True, 'C4__bounded': True}
+partial {'C4__open': True, 'C4__bounded': False}
+repeat ValueError C4 repeats a draw or misses a fit
+mixed stream phases {'C4__open': True, 'S1__bounded': True, 'C4__bounded': True}
+shift id {'C4__open': True, 'C4__bounded': True}
+mixed phase ValueError C4 mixes phases
+failed metadata [True, True]
+coverage 13958 hits 1042 misses 0.9250148399004622 0.00490221661490166 13958 13958 pass
+coverage 13957 hits 1043 misses 0.9249458225352696 0.005371847588685904 13957 13958 red
+miss 13327 hits 1673 misses 0.10500367923711908 0.004978595216342399 1673 1673 pass
+miss 13328 hits 1672 misses 0.10493876410072316 0.005368524160006001 1672 1673 red
+gates 58
+16000 15872 0.99 0.98 6.44184255647516e-35
+15000 13958 0.925 0.91 4.394476081774157e-20
+15000 1673 0.105 0.08 8.843755073828297e-42
+15000 14813 0.985 0.975 1.2569474167102537e-27
+30000 12000 None 0.25 0.0
+30000 4500 None 0.1 6.779202956163752e-162
+12000 10885 0.9 0.88 1.843202709294122e-21
+12000 11175 0.925 0.91 1.663868348195579e-17
+80000 12000 None 0.1 0.0
+80000 29000 None 0.2 0.0
+80000 27000 None 0.2 0.0
+29000 26232 0.9 0.89 3.508804910500298e-16
+27000 24427 0.9 0.89 1.783343741223964e-15
+predictive 47800 52560 0.9857234869105888 0.9857234868949548
+E2 overlap 4000

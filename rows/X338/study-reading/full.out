@@ -1,0 +1,22 @@
+property accounting test passed lost= None
+recorded property failure (1x): DataError: no fit
+property accounting test passed lost= 7
+test_the_study_and_its_pilot_pass_when_the_claims_hold passed
+test_the_critical_counts_are_the_smallest_at_half_a_percent passed
+test_a_label_that_no_draw_held_is_unassessed passed
+test_the_ordinary_stop_counts_the_losses_that_no_plan_shares passed
+test_a_gate_reads_the_first_draws_and_refuses_a_contradiction passed
+test_the_record_lists_every_module_the_run_imports passed
+full good {'stream': 'whole', 'draws': 340000, 'failures': 0, 'shown': 143110, 'caught': 196890, 'plug_in': 0.9999808719511757, 'predictive': 0.997835462368214, 'decision': 'declare'}
+shifted {'stream': 'whole', 'draws': 340000, 'failures': 0, 'shown': 143110, 'caught': 196890, 'plug_in': 0.9999808719511757, 'predictive': 0.997835462368214, 'decision': 'declare'}
+NaN {'stream': 'whole', 'draws': 340000, 'failures': 0, 'shown': 143110, 'caught': 196890, 'plug_in': 0.9999808719511757, 'predictive': 0.9978354714162456, 'decision': 'declare'}
+actual zeros {'stream': 'whole', 'draws': 340000, 'failures': 0, 'shown': 143110, 'caught': 196890, 'plug_in': 0.0, 'predictive': 0.0, 'decision': 'stop'}
+digest excludes changed test True
+reserved 8,20,28 19.175 7.67 9.835892857142857
+hours 4/3 4.79375 6.391666666666667
+20-way counts Counter({340: 20})
+E2 28-way max hours 0.5270666666666667
+all gates alt 58
+if remaining all shown, coverage .95, n=6000 0.999 0.2318003098456294
+if remaining all shown, coverage .95, n=6000 0.9995 0.1389423246199222
+if remaining all shown, coverage .95, n=6000 0.9998 0.05823556748062119

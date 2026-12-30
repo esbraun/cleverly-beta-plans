@@ -1,0 +1,51 @@
+shard coverage True
+shard sizes [850, 850, 850, 850, 850, 850, 850, 850]
+declared C4 sizes [572, 571, 572, 571, 572, 571, 571, 572, 571, 572, 571, 572, 571, 571, 572, 571, 572, 571, 572, 571, 571, 572, 571, 572, 571, 572, 571, 571]
+budget zero first ('C1', 0, 16000, 2)
+good [['C4', 6000, 'declare', 0.99996739], ['S1', 6000, 'declare', 0.99999999], ['whole', 12000, 'declare', 0.99996738]]
+missing stream ValueError S1 holds 0 draws and 0 failures
+missing pair ValueError C4 holds 5999 draws and 0 failures
+phase ValueError C4 holds a draw of another phase
+id shift [['C4', 6000, 'declare', 0.99996739], ['S1', 6000, 'declare', 0.99999999], ['whole', 12000, 'declare', 0.99996738]]
+renamed C5 [['C4', 6000, 'declare', 0.99987609], ['S1', 6000, 'declare', 0.99999999], ['whole', 12000, 'declare', 0.99987608]]
+risk [['C4', 6000, 'risk', 0.87898499], ['S1', 6000, 'declare', 0.99999999], ['whole', 12000, 'stop', 0.87898498]]
+failed [['C4', 5999, 'failed draw', 0.999967], ['S1', 6000, 'declare', 0.99999999], ['whole', 11999, 'stop', 0.99996699]]
+bad failure id [['C4', 6000, 'declare', 0.99996739], ['S1', 6000, 'declare', 0.99999999], ['whole', 12000, 'declare', 0.99996738]]
+all failed C4 [['C4', 0, 'failed draw, reopen the plan', 1.0], ['S1', 6000, 'declare', 0.99999999], ['whole', 6000, 'stop', 0.99999999]]
+missing coverage [['C4', 6000, 'declare', 0.99996739], ['S1', 6000, 'declare', 1.0], ['whole', 12000, 'declare', 0.99996739]]
+one shown miss [['C4', 6000, 'reopen the plan', 0.999967], ['S1', 6000, 'declare', 0.99999999], ['whole', 12000, 'stop', 0.99996699]]
+exact .03 5700 5520 0.029999999999999916 [['C4', 6000, 'risk, reopen the plan', 0.0], ['S1', 6000, 'declare', 0.99999999], ['whole', 12000, 'stop', 0.0]]
+exact .03 5600 5420 0.030000000000000027 [['C4', 6000, 'risk', 0.0], ['S1', 6000, 'declare', 0.99999999], ['whole', 12000, 'stop', 0.0]]
+calls [0, 1, 2, 3, 4, 5, 6, 7] failed 6 kept 2
+repeat read 8
+read foreign block [np.int64(2), 'C5', 'foreign']
+missing sidecar FileNotFoundError 
+changed path True
+interrupt [0, 1, 2] checkpoint False
+after resume [0, 1, 2, 0, 1, 2]
+pilot joint {'plug_in': 0.8799999999999999, 'predictive': 0.9199999999999999}
+NaN joint {'plug_in': 0.0, 'predictive': 1.0}
+signed mean stored False table ['stream', 'group', 'part', 'draws', 'bounded_hits', 'bounded_coverage', 'bounded_bias', 'bounded_sd', 'bounded_rms_se', 'open_hits', 'open_coverage', 'open_bias', 'open_sd', 'open_rms_se', 'both', 'gained', 'lost', 'net_loss', 'open_shown']
+I8 with unknown truth None
+80 vs 160 4.2810199829546036e-13
+C1 0.5157895426 delta 0.0
+C2 0.5157895426 delta 0.0
+C3 0.5157895426 delta 0.0
+C4 0.4624150906 delta 0.0
+C5 0.1091296165 delta -1.1102230246251565e-16
+C6 0.1094955855 delta 1.3877787807814457e-17
+C7 0.1094955855 delta 1.3877787807814457e-17
+C8 0.0895320646 delta -1.3877787807814457e-17
+I8 0.0895320646 delta -1.3877787807814457e-17
+C9 -0.0064359617 delta -5.204170427930421e-17
+S1 0.2201401216 delta -5.551115123125783e-17
+S2 0.2201401216 delta -5.551115123125783e-17
+S3 0.2201401216 delta -5.551115123125783e-17
+S4 0.5730906799 delta 0.0
+N1 0.210735678 delta -8.326672684688674e-17
+N2 0.1094955855 delta 1.3877787807814457e-17
+O 0.2138521884 delta 5.551115123125783e-17
+E1 0.1091296165 delta -1.1102230246251565e-16
+E2 0.0974717181 delta 0.0
+Mix 0.024 delta 0.0
+Rare 0.2138521884 delta 5.551115123125783e-17

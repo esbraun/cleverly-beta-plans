@@ -1,0 +1,12 @@
+2 763103120 ('E1', 1, 21747) ('C1', 2, 10997) both multifold False
+2 3913875501 ('E2', 1, 2361) ('C3', 2, 3101) both multifold True
+2 4077812693 ('N2', 1, 1410) ('C3', 2, 7073) both multifold True
+purpose 2 cross phase matches 29 both multifold 2
+3 33475778 ('E1', 1, 21747) ('C1', 2, 10997) both multifold False
+3 3227859022 ('E2', 1, 2361) ('C3', 2, 3101) both multifold True
+3 2192696457 ('N2', 1, 1410) ('C3', 2, 7073) both multifold True
+purpose 3 cross phase matches 29 both multifold 2
+target msm_regimen[never] truth 0.46241509064464437 terms {"msm_regimen[never]": "101111-00", "msm_regimen[first]": "110011-00", "msm_regimen[second]": "110011-00", "msm_regimen[always]": "110011-00"}
+bounded mean -5.625129991434126e-18 dropped names ['H', 'R', 'before_label', 'before_limits', 'label', 'limits', 'mean', 'public'] stored fields ['arm', 'before', 'clipped', 'converged', 'covered', 'eligible', 'followers', 'high', 'low', 'n', 'phase', 'psi', 'ratio', 'reach', 'replicate', 'se', 'seconds', 'shown', 'status', 'stream', 'terms', 'truth', 'warned', 'zeros']
+reference mean 0.0 dropped names ['H', 'R', 'before_label', 'before_limits', 'label', 'limits', 'mean', 'public'] stored fields ['arm', 'before', 'clipped', 'converged', 'covered', 'eligible', 'followers', 'high', 'low', 'n', 'phase', 'psi', 'ratio', 'reach', 'replicate', 'se', 'seconds', 'shown', 'status', 'stream', 'terms', 'truth', 'warned', 'zeros']
+substituted target 0.5764033190061251 expected 0.46241509064464437
