@@ -8,10 +8,11 @@ Split from [X345](../X345/plan.md) on 2026-12-29, after the [independent challen
 | --- | --- | --- |
 | a cost with a rare large value | 0 of 930, 0 of 1,023 and 0 of 4,022 draws | [levels_sim.py](probes/levels_sim.py), [rounded.py](../X345/evidence-review/rounded.py) |
 | yes/no, a sparse high-risk group of four followers | .62 and .66 | [binary.py](../X345/evidence-review/binary.py) |
-| yes/no, half or 30% of the rows treated | .61 to .87 | levels_sim.py |
-| yes/no, a tenth or less treated | .93 to .95 | levels_sim.py |
+| yes/no, most other laws | .86 to 1.00, most of them above .93 | [price.py](probes/rev2/results.md) |
 
 These laws were chosen to have such levels. They say nothing about how often a user meets one.
+
+The last line was corrected on 2026-12-30. It first gave 1.96 standard errors in place of the interval shown.
 
 **Also found by the plan** (2026-12-30): the hazard fit of `LTMLE` and a treatment rule at one visit in `TMLE` have the same gap, and the level can be one of an earlier visit. The plan covers all three.
 
