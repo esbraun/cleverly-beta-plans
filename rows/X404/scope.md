@@ -1,6 +1,6 @@
 # X404: a restricted mean difference has another interval in another time unit
 
-Found by the build of [X394](../X394/build-report.md) and confirmed in its [review](../X394/independent-review.md).
+Found by the build of X394 (cleverly-tmle PR 1374) and confirmed in its review.
 It is on main too, and X394 does not touch it.
 
 **What happens.** With one grid time below the restriction time, the difference of two restricted means is the risk
