@@ -148,6 +148,14 @@ two continuous hgb n=1000 folds 5: fits 24/24 (91s)
   gs   centred  cover 0.917 0.958 1.000 | spread/tmle 1.022 0.966 0.801 | SE/spread 0.986 1.065 1.094 | move in SE: med 0.00027 0.0025 0.0041 max 0.00077 0.0072 0.018
   user tempF    cover 0.917 1.000 1.000 | spread/tmle 1.043 2.763 0.851 | SE/spread 0.991 1.106 1.041 | move in SE: med 0.092 2 0.07 max 0.39 5.6 0.38
 
+== default Super Learner, in sample
+
+two continuous sl n=1000 folds 1: fits 8/8 (367s)
+  tmle          cover 1.000 1.000 0.875 | spread/tmle 1.000 1.000 1.000 | SE/spread 2.154 1.082 1.008 | move in SE: med 0.33 0.25 0.6 max 0.68 0.59 1.2
+  user centred  cover 1.000 1.000 1.000 | spread/tmle 1.280 0.913 0.781 | SE/spread 1.481 1.101 1.087 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 1.000 1.000 1.000 | spread/tmle 1.281 0.913 0.777 | SE/spread 1.480 1.101 1.092 | move in SE: med 0.00014 0.00095 0.0039 max 0.0022 0.0018 0.02
+  user tempF    cover 1.000 1.000 1.000 | spread/tmle 1.274 1.378 0.740 | SE/spread 1.497 1.077 1.151 | move in SE: med 0.048 0.75 0.012 max 0.13 2.3 0.27
+
 == estimated mechanism, one pass
 
 estimated two continuous tree n=1000 draws 400 (16s)

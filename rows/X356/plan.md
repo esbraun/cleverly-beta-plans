@@ -1,7 +1,7 @@
 # X356 plan: reduced regressions that do not depend on where a modifier starts
 
 Rev 4, 2026-12-30, after the [independent review](independent-plan-review.md) of rev 3 and its [check](independent-plan-review-check.md): 5 blockers, 5 majors, all confirmed. The rule is new and much smaller. Rev 3 is in git at `e9edc62ea`.
-Code read at cleverly-tmle `fcae02df9`. It builds on [X359](../X359/plan.md) rev 5, which is final and not yet built. **S2**, statistical ([early challenge](../../guide/early-challenge.md)): it changes the estimate and standard error of guarded `DRTMLE(effect_modification=)` fits whose reduced learner is not linear in its target.
+Code read at cleverly-tmle `fcae02df9`. It builds on [X359](../X359/plan.md) rev 5, which is final and being built. **S2**, statistical ([early challenge](../../guide/early-challenge.md)): it changes the estimate and standard error of guarded `DRTMLE(effect_modification=)` fits whose reduced learner is not linear in its target.
 
 ## 0. Sources
 
@@ -67,6 +67,7 @@ Prototype: the corrected form of X359 with the nearest index, Q_r on the user's 
 
    It does not fade with the sample. Single fits move by up to 48 standard errors. Coverage of the slope stays at 0.92 to 0.96, because few fits carry the large errors. The harm is a point that is sometimes far off and a standard error as low as half the spread, not lost coverage.
    *Boosting* with the settings of the library's default learner is hit in most fits, because its slow learning leaves a remainder that the origin multiplies. Law `two`, 1,000 rows, 120 draws: spread 0.95 centred, 1.48 at sodium, **3.47** at °F, with a standard error that follows it, so the interval is about four times as wide. The estimate moves by 2.2 standard errors in the median fit. Orthonormal: 0.95. In law `score` the effect is small (0.86, 0.87, 0.97).
+   *The default Super Learner* in the reduced outcome slot, same law, only 8 draws because one fit takes half a minute: the slope moves by 0.75 standard errors at °F in the median fit and by 2.3 at most. Orthonormal: 0.002 at most.
    *Five folds*: trees 0.98 centred, 1.87 at sodium, 2.27 at °F in law `two` (600 draws); boosting 0.97 and 2.76 (24 draws). Orthonormal: 0.98 and 0.97.
    *Linear and cubic reductions* do not move at any origin.
    *Estimated mechanism, law `two`*: the point moves with the origin, by a median of 0.14 (trees, 400 draws) and 0.64 (boosting, 48 draws) standard deviations at °F. No basis is more precise there: root mean square error of the slope 1.01 and 1.00 under trees, and 1.15 orthonormal against 0.93 at °F under boosting. The repair gives this form one answer in place of many and no gain in accuracy.
@@ -131,11 +132,11 @@ No result class, option, family, estimand, engine or support-key value is added.
 
 | row | how they fit |
 | --- | --- |
-| [X359](../X359/plan.md), final, not built | **lands first.** On today's main the alternation reads the columns too and would hide the gain. X359 needs no edit for this row: its plan, tests and studies use a centred modifier or reductions that are linear in their targets, and its label for trees is `experimental` |
+| [X359](../X359/plan.md), final, being built | **lands first.** On today's main the alternation reads the columns too and would hide the gain. X359 needs no edit for this row: its plan, tests and studies use a centred modifier or reductions that are linear in their targets, and its label for trees is `experimental` |
 | [X388](../X388/scope.md), free | any order, better after this row. It will admit body temperature in kelvin and calendar years, whose origins are 600 SDs away, where the fault is largest |
 | [X361](../X361/scope.md), free | arm means have no basis. No overlap |
 
 ## 9. Open questions
 
-1. Should the row be folded into X359's build? Recommended: no. X359's plan has passed two rounds and its build is queued. This change is about 20 lines behind it and needs its own review.
+1. Should the row be folded into X359's build? Recommended: no. X359's plan has passed two rounds and its build is under way. This change is about 20 lines behind it and needs its own review.
 2. Should reference levels be made free as well? Recommended: no. It takes rules for ties and signs, which failed twice, for a move that is a tenth of a standard error in the median.
