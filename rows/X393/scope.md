@@ -27,4 +27,4 @@ A warning in place of a withheld interval has not been tried. It avoids point 6.
 
 ## A separate fault: supplied splits
 
-`refit(frozen_folds=(a, b))` with a refit variance gives a point estimate from both splits and a variance from the first alone. Reversing the two moves the shown standard error ([split.py](independent-review-2/split.py), seeds 393 and 396). It is on main today and needs no node bound. X369's build may refuse it; if that does not cover `replicate_variance="refit"`, it gets its own row.
+`refit(frozen_folds=(a, b))` with a refit variance gives a point estimate from both splits and a variance from the first alone. Reversing the two moves the shown standard error ([split.py](independent-review-2/split.py), seeds 393 and 396). It is on main today and needs no node bound. [X369](../X369/plan.md)'s build refuses several supplied splits, for `replicate_variance="refit"` too, with a test (its commit 9f9899c2, not yet on main on 2026-12-30). So it needs no row of its own.
