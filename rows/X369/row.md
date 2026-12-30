@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [The cluster jackknife refits a fitted policy, so its standard error can be many times too large](scope.md)
-status: parked for Eric's choice, plan rev 4 written for the recommended option
+status: plan rev 4 waiting for independent review
 owner: plan thread (claude/project-thread-4iv2ae)
-next: the choice in [the check of the closing read](independent-plan-read-rev3-check.md): hold and warn, withhold, or leave as it is
-hold: no code until that choice is made and the first blocker, a split chosen from the data, is confirmed closed in [plan](plan.md) rev 4
+next: one short independent read of [plan](plan.md) rev 4, then its check, then the build
+hold: no code until an independent read confirms that condition (a) of 2.3 in [plan](plan.md) rev 4 closes the blocker of [the closing read](independent-plan-read-rev3.md)
 ---
 
 ## Log
@@ -18,3 +18,4 @@ hold: no code until that choice is made and the first blocker, a split chosen fr
 - 2026-12-30: [plan](plan.md) rev 3. The rule stands. Changed: the conditions and expansions of 2.3, no claim that the held jackknife beats the default at a tie, the label `experimental` with the limit in its support reason, and a refit that did not converge now withholds the interval. `LTMLE` fits with limits declared first confirm the held jackknife at a cut that does not read the outcome (.959 and .958), and the loss when the choice reads it (.924 and .893).
 - 2026-12-30: the [closing read](independent-plan-read-rev3.md) of rev 3: 1 blocker, 1 major, 3 minors, all [confirmed](independent-plan-read-rev3-check.md). The blocker is one condition on the split. The major, found by the challenge of the plan: a switch on an effect modifier loses coverage without reading the outcome. The row is parked for a choice, with rev 4 ready for the recommended option, hold and warn.
 - 2026-12-30: [X393's plan](../X393/plan.md) rev 1 covers refits that did not converge on every route. If its review clears it, item 3.5 and T7 of this plan fall away: the refits are solved in full, and a fixed plan beside a separated refit keeps its interval.
+- 2026-12-30: Eric chose to hold the policies and warn about ties, knowing that near a tie coverage falls to 87% to 95% from today's 91% to 98%. The label stays `experimental`.
