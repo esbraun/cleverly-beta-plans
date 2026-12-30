@@ -98,7 +98,7 @@ The [review](independent-review.md) read `049eac1e`: 0 blockers, 5 major, 2 mino
 
 | finding | answer |
 | --- | --- |
-| 1, learned-rule fold covariance | The page calls the coverage of the shown intervals a projection, says that the runner cannot complete, and that a rerun must declare how it reads a withheld interval. The flags are in [learned-rule-withheld.csv](evidence/learned-rule-withheld.csv) |
+| 1, learned-rule fold covariance | The page calls the coverage of the shown intervals a projection, says that the runner cannot complete, and that a rerun must declare how it reads a withheld interval. The flags are in [learned-rule-withheld.csv](../X405/learned-rule-withheld.csv) |
 | 3, interior predictions | Stated as an observation in the ledger, with the reason it is no proof; 661 more pairs |
 | 4, unsettled evidence | A paragraph in the ledger; the workaround on the refuter page, whose count was also too high (459, not 612); the 25 draws on the `mtp-policy-variance` page |
 | 5, test | Compares the full set, without a generator and with one that raises |
