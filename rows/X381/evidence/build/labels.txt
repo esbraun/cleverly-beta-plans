@@ -1,0 +1,9 @@
+base\src\cleverly\__init__.py
+22 7.0 supported influence_curve 47.12283191030539 1.670209526238864e-10 3.2839546914530246e-10 Validation studies measure this configuration: score-assessment (paired_crr_4k).
+165 6.0 supported influence_curve 46.203006227303085 -3.989147900895773e-10 4.1594498692245826e-10 Validation studies measure this configuration: score-assessment (paired_crr_4k).
+scratch\trial\src\cleverly\__init__.py
+22 7.0 experimental influence_curve 38.15568032893507 1.670210334267916e-10 3.240824161793311e-10 A t reference, because fewer than 40 rows or clusters decide the estimate, which no study of the score assessment measures.
+165 7.0 experimental influence_curve 39.270420016256146 -4.13261226628782e-10 4.1934789610820337e-10 A t reference, because fewer than 40 rows or clusters decide the estimate, which no study of the score assessment measures.
+tmle\src\cleverly\__init__.py
+22 7.0 experimental influence_curve 38.15568032893507 1.670210334267916e-10 3.240824161793311e-10 A t reference, because fewer than 40 rows or clusters decide the estimate, which no study of the score assessment measures.
+165 7.0 experimental influence_curve 39.270420016256146 -4.13261226628782e-10 4.1934789610820337e-10 A t reference, because fewer than 40 rows or clusters decide the estimate, which no study of the score assessment measures.

@@ -1,0 +1,17 @@
+tmle\src\cleverly\__init__.py
+weighted clusters difference ok
+weighted clusters log_ratio ok
+iid difference ok
+iid log_ratio ok
+pair difference ok
+pair log_ratio ok
+weights difference ok
+weights log_ratio ok
+cluster difference ok
+cluster log_ratio ok
+jackknife difference ok
+jackknife log_ratio ok
+missing difference ok
+missing log_ratio ok
+strata unsupported The score assessment fits one pooled fluctuation over every row, and its form with one block per baseline stra
+n_bootstrap unsupported The refit bootstrap of the score assessment is not built; its intervals come from the influence curves. Fit wi
