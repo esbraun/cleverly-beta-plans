@@ -1,0 +1,18 @@
+# X335: independent reading of the study code at 37d5a41a: findings of the short independent reading (2026-12-30)
+
+Request changes: 1 blocker, 5 major, 0 minor. All published verdicts reproduce. Not checked again by the sender.
+
+1. **Blocker: the upper end of the coverage range is wrong.** `docs/technical-reference/method-evidence/learned-regimen-fold-covariance.md:97`. Over the gated `coverage` cells at 2,000 and 3,200 rows, without U10 (the page says its rules settle), the range is O2 0.938 to U4 0.9513125, so 0.951. Only S5 (a diagnostic) rounds to 0.952. With diagnostics S1 at 0.924 would come in too. Write 0.938 to 0.951 and name the group.
+2. **Major: a broken interval disappears from the audit.** `tests/studies/evidence/interval_audit.py:810-824, 900-907`. The screen drops every nonfinite `covered` without reading `shown`, and casts the whole column to integer before indexing (still warns on R1). 51 bounded draws, 50 hits; the last shown miss set to NaN reads like a withheld one:
+   - shown=True covered=0: declared, moved=1, flip=primary/ey_regimen
+   - shown=True covered=NaN: neutral, moved=0, no flip
+   - shown=False covered=NaN: neutral, moved=0, no flip
+   Fix: read the withholding flag, skip a missing value only for an unshown interval, reject unexplained nonfinite values on eligible draws, cast after filtering.
+3. **Major: a missing hit can turn a failed control green.** `tests/studies/learned_regimen_fold_covariance_properties.py:91-94, 137-142, 304-306` and `tests/studies/learned_regimen_fold_covariance.py:261-265`. The sum skips NaN, the exact interval keeps the full denominator, the mean uses another. One shown N1 hit of three changed: `[1,0,0] upper=0.95860 fail`, `[NaN,0,0] upper=0.82900 pass`. Also `withheld=0` for `shown=NaN` and for the string "False". Fix: validate a non-null boolean flag and binary coverage on shown rows before summarizing; keep unshown attempts.
+4. **Major: the independent primary check tests the point, not the interval.** `tests/unit/test_method_evidence.py:2008-2022`. At 2,000 shown draws a standardized bias of 0.20 has a 99% upper end near 0.258: the study fails it, a forced pass is accepted. Fix: `abs(row.bias) + t.ppf(.995, n-1)/sqrt(n) <= .25` with `n = row.intervals`, and reject too few draws.
+5. **Major: missing cells evade both verdict comparisons.** `tests/unit/test_method_evidence.py:1285-1293, 2011-2035, 6339-6347` and `..._properties.py:274-290`. The declaration comparison runs only for budgeted studies; the others iterate existing rows. Without R1, or with no gated rows, the final skip is reached with zero disagreements. (U10 forced to pass is caught.) N1 renamed to N3 raises only in the description lookup. Fix: compare the full published and replicate key sets with the declaration, one summary per key, reject unknown controls; keep partial differential inputs separate.
+6. **Major: the forecast check loses a second failure on U10.** `tests/unit/test_learned_regimen_fold_covariance_design.py:53-58`. The ratio dictionary overwrites the missing-interval entry of the same cell: a missing share of 3% on U10 is accepted. Fix: compare sets of `(cell, leg)`. In the real pilot only R1 is above 2%.
+
+No finding: no gate, margin or count changed after the run (all shards name 5638348d4, before 7b4fcfb1 and 37d5a41a); each rule turns on valid wrong inputs; the NaN skip touches no other of the 201 studies that were present (47 of 248 were absent); every other number and verdict word of the page agrees; the two owners are right and appear once; the new exemption in `_exempt.py:251-255` is right.
+
+Not shown: bitwise equality of the 12 refits named on lines 32-34 (6 refits differ by at most 1.2e-12 in estimates and 5.3e-11 in SEs).
