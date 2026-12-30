@@ -1,0 +1,14 @@
+ref-9318aa3d/src/cleverly/__init__.py
+tmle/src/cleverly/__init__.py
+plain 5 identical
+plain_curve 27 identical
+weighted 5 identical
+weighted_curve 27 identical
+strata 15 identical
+both 15 identical
+binary 15 identical
+constant 15 identical
+iptw 9 identical
+scale 9 {'ate[V=1]': ['inference', 'lower', 'p', 'plugin', 'se', 'upper', 'variance'], 'ey1[V=1]': ['inference', 'lower', 'p', 'plugin', 'se', 'upper', 'variance'], 'ey0[V=1]': ['inference', 'lower', 'p', 'plugin', 'se', 'upper', 'variance']}
+scale_iptw 9 {'ate[V=1]': ['inference', 'lower', 'p', 'plugin', 'se', 'upper', 'variance'], 'ey1[V=1]': ['inference', 'lower', 'p', 'plugin', 'se', 'upper', 'variance'], 'ey0[V=1]': ['inference', 'lower', 'p', 'plugin', 'se', 'upper', 'variance']}
+fifths 27 {'group_effect:0.8': ['lower', 'status_reason', 'std_error', 'upper']}

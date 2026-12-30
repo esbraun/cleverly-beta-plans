@@ -1,0 +1,8 @@
+ref-9318aa3d/src/cleverly/__init__.py
+test_weighted_fifths failed assert groups.loc[groups.std_error.isna(), "q"].tolist() == pytest.approx([0.8])
+test_fit_scale_by_stratum failed assert held(fit) == {"ate[V=1]"}
+test_modifier_scale_by_stratum failed assert held(fit) == {"msm[M][V=1]", "msm[a:M][V=1]"}
+tmle/src/cleverly/__init__.py
+test_weighted_fifths passed
+test_fit_scale_by_stratum passed
+test_modifier_scale_by_stratum passed
