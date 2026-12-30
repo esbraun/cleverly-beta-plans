@@ -32,12 +32,15 @@ Recorded studies that stand, each with a row in `tests/canonical/recorded-before
 Updated: the longitudinal and inference references, scope and refusals, the architecture invariants, the
 roadmap (F31), the user guide pages on inference and survival, and the evidence pages of the four studies.
 
+Docs-waiver: docs/technical-reference/point-treatment-tmle.md: a docstring changed in the shared score module, no point-treatment number moves
 Docs-waiver: docs/user-guide/longitudinal-estimators.md: names no rule for a visit without an event
 Docs-waiver: docs/user-guide/longitudinal-plans.md: covers histories nobody has, whose rule does not change
-Docs-waiver: docs/user-guide/longitudinal.md: describes data layout and never the width of an interval
+Docs-waiver: docs/user-guide/longitudinal.md: gives no rule for a visit at which nobody has the event
 Docs-waiver: docs/user-guide/results-assessment.md: links to result methods, whose names and output columns stay
 Docs-waiver: docs/user-guide/survival-competing-events.md: explains the questions about competing events, not the interval
 Docs-waiver: docs/user-guide/survival-fitting.md: describes fitting choices, none of which this changes
+Docs-waiver: docs/development/pull-requests.md: routed by the test tier list alone, whose rules stay
+Docs-waiver: docs/development/testing-strategy.md: the tier list gains one module under the same rules
 
 ## Checks
 

@@ -1,0 +1,30 @@
+[11] 12
+[11, 20] 30
+[20, 30] 39
+[39] 40
+['ate_regimen[always vs never, death @ t=1]'
+ 'ate_regimen[always vs never, relapse @ t=1]'
+ 'ate_regimen[rule vs never, death @ t=1]'
+ 'ate_regimen[rule vs never, relapse @ t=1]'] <ArrowStringArray>
+['contrast_always_never', 'rule_contrast']
+Length: 2, dtype: str
+ref ate_regimen[rule vs never, death @ t=1] 100 0.0 0.0
+ref ate_regimen[rule vs never, relapse @ t=1] 100 0.0 0.0
+['ate_regimen[always vs never, death @ t=1]'
+ 'ate_regimen[always vs never, relapse @ t=1]'
+ 'ate_regimen[rule vs never, death @ t=1]'
+ 'ate_regimen[rule vs never, relapse @ t=1]'] <ArrowStringArray>
+['contrast_always_never', 'rule_contrast']
+Length: 2, dtype: str
+former ate_regimen[rule vs never, death @ t=1] 100 0.0 0.0
+former ate_regimen[rule vs never, relapse @ t=1] 100 0.0 0.0
+at floor
+400 0.000196107262798062 0.00011478160595220638
+red cover 45 9
+16 always -0.22233812302405004 0.1149941777716774 40 unmeasured_estimand_plugin 14
+16 rule -0.22233812302405004 0.1149941777716774 40 unmeasured_estimand_plugin 14
+20 always -0.04288809187018022 0.0860786478466867 40 unmeasured_estimand_plugin 18
+20 rule -0.04288809187018022 0.0860786478466867 40 unmeasured_estimand_plugin 18
+release 0 of which selected 0
+holding 0
+routes 16 mismatches 0

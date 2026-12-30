@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: building from plan rev 8 on cleverly-tmle branch `claude/project-thread-qe7h19`
+status: building from plan rev 10 on cleverly-tmle branch `claude/project-thread-qe7h19`
 owner: build thread (claude/project-thread-qe7h19)
-next: independent review of plan section 5a, the floor replay, then the independent review of the change ([progress](progress.md))
+next: second review of plan section 5a, then the independent review of the change ([progress](progress.md))
 ---
 
 ## Log
@@ -26,3 +26,5 @@ next: independent review of plan section 5a, the floor replay, then the independ
 - 2026-12-30: claimed for the build.
 - 2026-12-30: Library change and tests pushed. No flagged fit in the studies not yet replayed, and `boundary-node-ltmle` stands after a refit of its primary at both versions ([progress](progress.md)).
 - 2026-12-30: [Implementation review](implementation-review.md): 1 blocker, 1 major, 7 minors. The blocker is in the plan: `few-cluster-longitudinal-designs` has a gate on the upper end of the SE ratio, so its floors can turn. The stop rule of section 2a.4 is met. Plan rev 8 adds section 5a: replay every entry that the change can reach and raise those that turn.
+- 2026-12-30: [Independent review](independent-review-5a.md) of section 5a: 2 blockers and 7 smaller findings, all confirmed ([check](independent-review-5a-check.md)). A screen of 100 draws cannot stand for the rule, and X337 changed the fits since the run.
+- 2026-12-30: Plan rev 10 narrows section 5a. An end-of-study interval cannot move, and no survival or competing-risk estimate reads `supported` below 40 clusters. So the 200 curve entries read 40, marked as not measured, no supported label is lost, and the measurement follows after the merge.
