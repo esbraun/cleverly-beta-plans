@@ -1,0 +1,9 @@
+423 jack 0 fitted {('continuous', 'continuous'), ('continuous',)}
+-0.43333333333333335 -0.4333333333333371 0.17910668510848016 0.17910668510847857 experimental This estimate was built outside a classified fit.
+influence_curve ey_regimen[q, fold average] experimental No registered study covers this configuration. Nearest row: G41.ltmle_cross_fitted (mtp-tuning), differing on family, treatment, dependence, options (cluster_count and cluster_size
+influence_curve ey_regimen[fixed] experimental No registered study covers this configuration. Nearest row: G41.ltmle_cross_fitted (mtp-tuning), differing on family, treatment, dependence, options (cluster_count and cluster_size
+influence_curve ate_regimen[fixed vs q, fold average] experimental No registered study covers this configuration. Nearest row: G41.ltmle_cross_fitted (mtp-tuning), differing on family, treatment, dependence, options (cluster_count and cluster_size
+jackknife ey_regimen[q, fold average] experimental No registered study covers this configuration. Nearest row: G41.ltmle_cross_fitted (mtp-tuning), differing on family, treatment, dependence, options (cluster_count and cluster_size
+jackknife ey_regimen[fixed] experimental No registered study covers this configuration. Nearest row: G41.ltmle_cross_fitted (mtp-tuning), differing on family, treatment, dependence, options (cluster_count and cluster_size
+jackknife ate_regimen[fixed vs q, fold average] experimental No registered study covers this configuration. Nearest row: G41.ltmle_cross_fitted (mtp-tuning), differing on family, treatment, dependence, options (cluster_count and cluster_size
+0.16170010825482825 0.1617001082556193 0.1360871753420745 0.13608717534566955 experimental No registered study covers this configuration. Nearest row: G41.ltmle_cross_fitted (mtp-tuning), differing on family, treatment, dependence, options (
