@@ -12,4 +12,6 @@ The reviewer checked [the list](../../replay-gates.md) at `3447345d` with code o
 
 Not checked: the 1,259 gates that wait for a fit, and the property fits of the studies left out, which were only searched by name. The cost of 4 to 44 CPU-hours rests on the same rates as the review of rev 5. A gate on thin cells or few events may still turn once it is fitted.
 
+**Support labels.** [labels_longitudinal.py](labels_longitudinal.py) and [labels_point.py](labels_point.py) fit the floor studies' designs with their own models and read each entry's label. Two of the 281 entries read `supported` today at some count below 40: the rule mean and the rule contrast of the cross-fitted `k2_l2_censored_end` (rank 10 of the queue). None of the nine one-visit entries does.
+
 [queue8000.py](queue8000.py), [upper.py](upper.py) and [shards.py](shards.py) are the checks behind the computing limits.
