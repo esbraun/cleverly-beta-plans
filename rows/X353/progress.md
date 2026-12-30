@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: building from plan rev 10. No hold.
-- Branches: cleverly-tmle `claude/project-thread-qe7h19`, with main `fcae02df` merged (`a5c7146d`).
+- State: building from plan rev 11.
+- Branches: cleverly-tmle `claude/project-thread-qe7h19`, with main `fcae02df` merged. The 358 entries are in `20d12fd2`.
 - Open PRs: none.
-- Running jobs: none.
+- Running jobs: `measure_six.py` on the old library `3d1c9e1f` (check of the tool); the ten partly read studies with `reach.py`. Both on the build machine.
 - Open decisions: none.
-- Next step: the 200 curve entries of section 5a in the code; second review of section 5a; then the independent review of the change with the study design.
+- Next step: enter the two results in section 5a, ask for the independent review of the change, the tools and the study design, then send [floor-measure-brief.md](floor-measure-brief.md) and [study-brief.md](study-brief.md) with their commits.
 
 ## What the build found
 
@@ -44,3 +44,4 @@ One dated entry per step, newest last.
 - 2026-12-30: findings of the implementation review fixed (`1cc8ce36`), 1,367 targeted tests pass. With 4,000 fits for `rare_mid` the pilot gives the study a joint chance of .96. A raise in `ENTRY_RAISES` now also lifts the identity working-model entry (`06f4f26a`), as the review of X385 asked; section 5a gets that sentence together with the findings of its own review. The smoke of the study (two shards of 40 draws and their merge, 520 fits, 0.39 CPU-seconds a fit) found one defect, a sample size named twice, fixed after it. The brief of the run is [study-brief.md](study-brief.md).
 - 2026-12-30: [independent review](independent-review-5a.md) of section 5a: 2 blockers, all 9 findings confirmed ([check](independent-review-5a-check.md)). Rev 9 measures on the shipped library.
 - 2026-12-30: rev 10. The change cannot move an end-of-study interval, and only those read `supported` below 40 clusters. The 200 curve entries read 40, not measured, and nothing is measured before the merge. Main `fcae02df` merged, 624 targeted tests pass.
+- 2026-12-30: rev 11 after the second review of section 5a. New tool `measure_six.py`, library marks 358 entries, `outcome-floor-targeting` refitted (604 draws, no gate turns).

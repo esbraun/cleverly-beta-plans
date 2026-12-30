@@ -1,0 +1,9 @@
+pooled all 30 30 0
+pooled part 2 2 58
+pooled rescue 0 0 60
+pooled mixed 30 12 0
+fold all 30 30 0
+fold part 2 2 58
+fold rescue 32 0 28
+fold mixed 30 12 0
+all matched

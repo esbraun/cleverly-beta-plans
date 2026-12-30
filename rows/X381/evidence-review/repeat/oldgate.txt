@@ -1,0 +1,44 @@
+complete
+refits 2 failed 0 [] rows 4
+g                  fits      2 rows      4 | full span max estimate move 0.0e+00 SE, SE move 0.0e+00 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row [] 0
+cells 2 verdict columns ['passed', 'coverage', 'se_ratio'] changed verdicts 0
+Empty DataFrame
+Columns: [passed, coverage, se_ratio]
+Index: []
+coverage largest change 0.0
+se_ratio largest change 0.0
+standardized_bias largest change 0.0
+strict True
+failed
+refits 2 failed 1 [(('g', 1), 'error')] rows 2
+g                  fits      1 rows      2 | full span max estimate move 0.0e+00 SE, SE move 0.0e+00 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row [] 0
+cells 2 verdict columns ['passed', 'coverage', 'se_ratio'] changed verdicts 0
+Empty DataFrame
+Columns: [passed, coverage, se_ratio]
+Index: []
+coverage largest change 0.0
+se_ratio largest change 0.0
+standardized_bias largest change 0.0
+strict False
+missing row
+refits 2 failed 0 [] rows 3
+g                  fits      2 rows      3 | full span max estimate move 0.0e+00 SE, SE move 0.0e+00 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row [] 0
+cells 2 verdict columns ['passed', 'coverage', 'se_ratio'] changed verdicts 0
+Empty DataFrame
+Columns: [passed, coverage, se_ratio]
+Index: []
+coverage largest change 0.0
+se_ratio largest change 0.0
+standardized_bias largest change 0.0
+strict False
+missing draw
+refits 1 failed 0 [] rows 2
+g                  fits      1 rows      2 | full span max estimate move 0.0e+00 SE, SE move 0.0e+00 | dropped 0: max move 0.0000, out of span 0e+00..0e+00 | cells with a changed row [] 0
+cells 2 verdict columns ['passed', 'coverage', 'se_ratio'] changed verdicts 0
+Empty DataFrame
+Columns: [passed, coverage, se_ratio]
+Index: []
+coverage largest change 0.0
+se_ratio largest change 0.0
+standardized_bias largest change 0.0
+strict False

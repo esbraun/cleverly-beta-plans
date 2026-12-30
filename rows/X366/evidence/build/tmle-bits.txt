@@ -1,0 +1,96 @@
+143 cases 97 fits
+changed arms plain False False fold zero ZeroDivisionError {'att': ['3ff69c02c2fc86e2', '3fc194
+changed arms plain False False fold arm ValueError DataError
+changed arms plain False False fold one ValueError DataError
+changed ate plain False True fold zero {'ate': ['fff8000000000000', '7ff800 _WeightlessFoldError
+changed boot plain False True fold zero {'ate': ['fff8000000000000', '7ff800 _WeightlessFoldError
+changed arms plain False True fold zero ZeroDivisionError _WeightlessFoldError
+changed arms plain False True fold arm ValueError DataError
+changed arms plain False True fold one ValueError DataError
+changed rule plain False True fold zero {'ey_learned_rule[learned rule]': [' _WeightlessFoldError
+changed ate plain False True pooled zero ValueError _WeightlessFoldError
+changed boot plain False True pooled zero ValueError _WeightlessFoldError
+changed arms plain False True pooled zero ZeroDivisionError _WeightlessFoldError
+changed arms plain False True pooled arm ValueError DataError
+changed arms plain False True pooled one ValueError DataError
+changed rule plain False True pooled zero ValueError _WeightlessFoldError
+changed arms plain True False fold zero ZeroDivisionError {'att': ['3ff6bf44ecd3bada', '3fc19d
+changed arms plain True False fold arm ValueError DataError
+changed arms plain True False fold one ValueError DataError
+changed ate plain True True fold zero {'ate': ['fff8000000000000', '7ff800 _WeightlessFoldError
+changed boot plain True True fold zero {'ate': ['fff8000000000000', '7ff800 _WeightlessFoldError
+changed arms plain True True fold zero ZeroDivisionError _WeightlessFoldError
+changed arms plain True True fold arm ValueError DataError
+changed arms plain True True fold one ValueError DataError
+changed rule plain True True fold zero {'ey_learned_rule[learned rule]': [' _WeightlessFoldError
+changed ate plain True True pooled zero ValueError _WeightlessFoldError
+changed boot plain True True pooled zero ValueError _WeightlessFoldError
+changed arms plain True True pooled zero ZeroDivisionError _WeightlessFoldError
+changed arms plain True True pooled arm ValueError DataError
+changed arms plain True True pooled one ValueError DataError
+changed rule plain True True pooled zero ValueError _WeightlessFoldError
+changed arms cluster False False fold zero ZeroDivisionError {'att': ['3ff69c02c2fc86e2', '3fc190
+changed arms cluster False False fold arm ValueError DataError
+changed arms cluster False False fold one ValueError DataError
+changed ate cluster False True fold zero {'ate': ['fff8000000000000', '7ff800 CapabilityError
+changed ate cluster False True fold one {'ate': ['3ff42e33e5e99e72', '7ff800 CapabilityError
+changed boot cluster False True fold zero {'ate': ['fff8000000000000', '7ff800 CapabilityError
+changed boot cluster False True fold one {'ate': ['3ff42e33e5e99e72', '7ff800 CapabilityError
+changed rule cluster False True fold zero {'ey_learned_rule[learned rule]': [' CapabilityError
+changed rule cluster False True fold one {'ey_learned_rule[learned rule]': [' CapabilityError
+changed ate cluster False True pooled zero ValueError CapabilityError
+changed ate cluster False True pooled one {'ate': ['3ff1c4e079dc021c', '7ff800 CapabilityError
+changed boot cluster False True pooled zero ValueError CapabilityError
+changed boot cluster False True pooled one {'ate': ['3ff1c4e079dc021c', '7ff800 CapabilityError
+changed rule cluster False True pooled zero ValueError CapabilityError
+changed rule cluster False True pooled one {'ey_learned_rule[learned rule]': [' CapabilityError
+changed arms cluster True False fold zero ZeroDivisionError {'att': ['3ff69f08504709b2', '3fc187
+changed arms cluster True False fold arm ValueError DataError
+changed arms cluster True False fold one ValueError DataError
+changed ate cluster True True fold zero {'ate': ['fff8000000000000', '7ff800 CapabilityError
+changed ate cluster True True fold one {'ate': ['3ff44ac1f6ff340b', '7ff800 CapabilityError
+changed boot cluster True True fold zero {'ate': ['fff8000000000000', '7ff800 CapabilityError
+changed boot cluster True True fold one {'ate': ['3ff44ac1f6ff340b', '7ff800 CapabilityError
+changed rule cluster True True fold zero {'ey_learned_rule[learned rule]': [' CapabilityError
+changed rule cluster True True fold one {'ey_learned_rule[learned rule]': [' CapabilityError
+changed ate cluster True True pooled zero ValueError CapabilityError
+changed ate cluster True True pooled one {'ate': ['3ff2197e5f0dd950', '7ff800 CapabilityError
+changed boot cluster True True pooled zero ValueError CapabilityError
+changed boot cluster True True pooled one {'ate': ['3ff2197e5f0dd950', '7ff800 CapabilityError
+changed rule cluster True True pooled zero ValueError CapabilityError
+changed rule cluster True True pooled one {'ey_learned_rule[learned rule]': [' CapabilityError
+changed ate strata False True pooled zero ValueError DataError
+changed ate strata False True pooled arm {'ate': ['3ff65288eb3c22ef', '3fc01b DataError
+changed ate strata False True pooled cell {'ate': ['3ff647068f9b37f0', '3fbf4c DataError
+changed ate strata False True pooled one ValueError DataError
+changed boot strata False True pooled zero ValueError DataError
+changed boot strata False True pooled arm {'ate': ['3ff65288eb3c22ef', '3fc01b DataError
+changed boot strata False True pooled cell {'ate': ['3ff647068f9b37f0', '3fbf4c DataError
+changed boot strata False True pooled one ValueError DataError
+changed rule strata False True pooled zero ValueError DataError
+changed rule strata False True pooled arm {'ey_learned_rule[learned rule]': [' DataError
+changed rule strata False True pooled cell {'ey_learned_rule[learned rule]': [' DataError
+changed rule strata False True pooled one ValueError DataError
+changed ate strata True True pooled zero ValueError DataError
+changed ate strata True True pooled arm {'ate': ['3ff67d6017d6bd6e', '3fc037 DataError
+changed ate strata True True pooled cell {'ate': ['3ff6796d560866b4', '3fbf31 DataError
+changed ate strata True True pooled one ValueError DataError
+changed boot strata True True pooled zero ValueError DataError
+changed boot strata True True pooled arm {'ate': ['3ff67d6017d6bd6e', '3fc037 DataError
+changed boot strata True True pooled cell {'ate': ['3ff6796d560866b4', '3fbf31 DataError
+changed boot strata True True pooled one ValueError DataError
+changed rule strata True True pooled zero ValueError DataError
+changed rule strata True True pooled arm {'ey_learned_rule[learned rule]': [' DataError
+changed rule strata True True pooled cell {'ey_learned_rule[learned rule]': [' DataError
+changed rule strata True True pooled one ValueError DataError
+changed ate missing False True pooled zero ValueError _WeightlessFoldError
+changed boot missing False True pooled zero ValueError _WeightlessFoldError
+changed arms missing False True pooled zero ZeroDivisionError _WeightlessFoldError
+changed arms missing False True pooled arm ValueError DataError
+changed arms missing False True pooled one ValueError DataError
+changed ate missing True True pooled zero ValueError _WeightlessFoldError
+changed boot missing True True pooled zero ValueError _WeightlessFoldError
+changed arms missing True True pooled zero ZeroDivisionError _WeightlessFoldError
+changed arms missing True True pooled arm ValueError DataError
+changed arms missing True True pooled one ValueError DataError
+Counter({('zero', '_WeightlessFoldError'): 22, ('arm', 'DataError'): 16, ('one', 'DataError'): 16, ('zero', 'CapabilityError'): 12, ('one', 'CapabilityError'): 12, ('zero', 'DataError'): 6, ('cell', 'DataError'): 6, ('zero', "{'att': ['3ff69c02c2fc86"): 2, ('zero', "{'att': ['3ff6bf44ecd3ba"): 1, ('zero', "{'att': ['3ff69f08504709"): 1})

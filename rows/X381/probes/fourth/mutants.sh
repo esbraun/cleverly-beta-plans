@@ -41,3 +41,9 @@ run twocolumns "plug_in, reads = plug_in / peaks, whole[:, ::3] * peaks" "plug_i
 class _Axis(NamedTuple):" &
 run nopeaks "peaks = np.where(peaks > 0.0, peaks, 1.0)" "peaks = np.ones_like(peaks)" &
 run oldbound "_REDUCED_SPAN_BOUND: Final = 3e-3" "_REDUCED_SPAN_BOUND: Final = 1e-3" & wait
+run onestepraw 's, phi = axis.raw, np.column_stack([np.ones(n), axis.z])' 's, phi = axis.raw, np.column_stack([np.ones(n), axis.raw])' "        beta = axis.back @ beta
+" "" &
+run pairline "_PAIR_OUTSIDE_BOUND: Final = 1e-2" "_PAIR_OUTSIDE_BOUND: Final = np.inf" &
+run pairequation "return _numerator_score_ratio(pooled, at_t[:, None], at_r[:, None], data) <= 1.0" "return True" & wait
+F=src/cleverly/study.py
+run curveallrows "np.allclose(score[on], curve[on])" "np.allclose(score, curve)" & wait

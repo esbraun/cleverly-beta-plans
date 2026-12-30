@@ -1,0 +1,2 @@
+import guard
+guard.install()
