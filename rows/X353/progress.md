@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: building from plan rev 7. No hold.
+- State: building from plan rev 8. No hold.
 - Branches: cleverly-tmle `claude/project-thread-qe7h19`, from main `3e2fe8ff`.
 - Open PRs: none.
-- Running jobs: the pilot of the study with the shipped code (12 cells of 1,000 fits).
+- Running jobs: none.
 - Open decisions: none.
-- Next step: commit the pilot table and the design test, then the implementation review in a fresh context, then the independent review.
+- Next step: independent review of plan section 5a, then the floor replay (probes/floors), then the independent review of the change.
 
 ## What the build found
 
@@ -39,3 +39,4 @@ One dated entry per step, newest last.
 - 2026-12-30: claimed for the build.
 - 2026-12-30: count of flagged fits done, none found. Library change `f0ef35a8` and its tests `af7ba8c3` pushed.
 - 2026-12-30: `boundary-node-ltmle` refitted at both versions: it stands. Study modules written; the pilot runs.
+- 2026-12-30: pilot of the study with the shipped code done: every gate passes, joint chance .92. `rare_mid` gets 4,000 fits instead of 2,400, because it alone is below .98. Implementation review in; plan rev 8 adds section 5a.
