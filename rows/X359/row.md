@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
-status: reviewed, cleverly-tmle PR 1372 open; the declared study is ready to run
+status: reviewed, study passed and registered, cleverly-tmle PR 1372 open
 owner: independent review of the build
-next: run the [declared study](study-brief.md), finish the paired few-cluster screen (running), then register and merge
-hold: the finished change waits for its independent review and its study
+next: independent reading of the last commits of PR 1372 (`f723e57d`, the new support row, the repairs in `8b4df75f`), then merge
+hold: the last commits of the finished change wait for their independent reading
 ---
 
 ## Log
@@ -26,3 +26,5 @@ hold: the finished change waits for its independent review and its study
 - 2026-12-30: [reading of the fix](https://github.com/esbraun/cleverly-beta-plans/blob/41bde1ea/rows/X359/independent-review-fix.md): accepted, 2 minors on wording, both written in. Limit fits and pilot run: the three-term group keeps 5,600 draws. [Design review](design-review.md): queue as is, all gated cells together 0.955. One pilot draw has a withheld interval and stopped the study; its control now reads the plug-in standard error.
 - 2026-12-30: [reading of the study edits](https://github.com/esbraun/cleverly-beta-plans/blob/778c3c1b/rows/X359/independent-review-study.md): 1 blocker (the whole-study probability left out gates), 2 majors, 1 minor, all repaired at cleverly-tmle `8b4df75f`. Every gate counted, the study passes with probability 0.955.
 - 2026-12-30: paired few-cluster screen, base `2e70534f` against head `a901e351` (the later fixes do not touch the declared form): 41 of 42 cells pass at the first size. The slope on `equal10_share` at 30 clusters missed the width rule on 200 draws (1.28 against 1.20) and passes on 2,000 (1.10). All 42 stand; no rerun.
+- 2026-12-30: declared study passed at cleverly-tmle `8b4df75f`: 25 of 25 gated cells and the primary, no failed fit, 789 s on 4 cores. Declared probabilities: SE ratios 0.995 and 0.994 on the binary law, 0.986, 0.961 and 0.981 with three terms and a continuous outcome; coverage 0.945 to 0.951. Four of 28,000 intervals withheld. The new group licenses `T49.drtmle.known.continuous`. The bias of the intercept under a slow mechanism at 1,000 rows, once hidden by an opposing finite-sample bias, shows with the new fit (-0.47 SD).
+- 2026-12-30: X380 reached main during the run. It moves none of 3,900 fits on this study's laws. CI on PR 1372 found that printing the correction check of a declared projection raised an error; fixed at `f723e57d`, with a printed fixture.
