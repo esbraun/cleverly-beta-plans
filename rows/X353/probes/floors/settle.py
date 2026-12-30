@@ -71,7 +71,7 @@ def relicensed(table):
     group = ["family", "kind", "design", "sizes", "estimand"]
     pilot = pd.read_csv(D / "pilot-cells.csv.gz", usecols=["estimate_cell", "paired_ratio"], low_memory=False).set_index("estimate_cell")["paired_ratio"]
     t = table[~table.licensed].copy()
-    t["scaled"] = t.cell.map(pilot) * t.shrink
+    t["scaled"] = t.cell.map(pilot).astype(float) * t.shrink
     worst = t.groupby(group)["scaled"].max()
     return {k for k, v in worst.items() if v <= floor.ADEQUATE_RATIO}
 
