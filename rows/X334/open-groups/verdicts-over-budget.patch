@@ -1,0 +1,11 @@
+--- a/verdicts.py
++++ b/verdicts.py
+@@ -39,7 +39,7 @@
+             if (slug,key) in screen.index and pd.isna(screen.loc[(slug,key),'smallest_factor']):
+                 row.update(after=old.passed,reason='unchanged even at endless width',required=0)
+                 continue
+-        if x.hours>3:
++        if x.hours>3 and key not in frames:
+             row.update(after='over budget')
+             continue
+         if key not in frames:continue

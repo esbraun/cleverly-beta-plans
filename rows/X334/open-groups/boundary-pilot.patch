@@ -1,0 +1,178 @@
+diff --git a/tests/studies/mtp-boundary-pilot.md b/tests/studies/mtp-boundary-pilot.md
+new file mode 100644
+index 000000000..3e23223e2
+--- /dev/null
++++ b/tests/studies/mtp-boundary-pilot.md
+@@ -0,0 +1,36 @@
++# Boundary diagnostics
++
++Run from the checkout root with its src and root first on PYTHONPATH.
++Copy the two initial files boundaries_ltmle_p4.parquet and
++boundaries_sdr_p4.parquet from plans/rows/X334/evidence/studies-build
++to a new directory named pilot. Keep these inputs unchanged. The seed is
++the first uint32 from SeedSequence([33419291, *cell.encode(), rep]).
++Each cell has 1,000 draws, numbered 0 through 999. LTMLE has 0 through
++372, so start at shard 2. SDR is complete. No registered draws are used.
++
++Each shard is one process. Use one at a time on a 14 GB machine until peak
++resident memory is known. Each writes a separate checkpoint. Repeat a command
++after interruption. Copy all shard files to pilot before the final two
++commands. Never launch two writers for a shard or merge while writing.
++
++```sh
++export PYTHONPATH="$PWD/src:$PWD" PYTHONDONTWRITEBYTECODE=1
++export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
++for j in 2 3 4 5 6 7
++do
++    python -m tests.studies.mtp_boundary_pilot boundaries_ltmle_p4 pilot --shard "$j"
++done
++python -m tests.studies.mtp_boundary_pilot boundaries_ltmle_p4 pilot
++python -m tests.studies.mtp_boundary_pilot boundaries_sdr_p4 pilot
++```
++
++For reproduction from empty storage only, shards 0 through 7 for either
++cell use the same command with --shard and the zero-based number.
++Shard j covers [125j,125(j+1)). At 24.3984 and 24.3115 CPU seconds per
++draw, full LTMLE and SDR cost 6.78 and 6.75 CPU hours or 0.85 and 0.84
++per full shard. The 627 remaining draws cost 4.25 CPU hours. The slowest
++observed draw for either was under 37 CPU seconds. The earlier runner
++recorded no peak memory. The new runner saves process peak resident bytes
++after each fit and prints the maximum on merge. Check it before increasing
++concurrency, leaving memory for the operating system. Only *-complete.parquet
++is a full merged sample. Keep the original cell names for design inputs.
+diff --git a/tests/studies/mtp_boundary_pilot.py b/tests/studies/mtp_boundary_pilot.py
+new file mode 100644
+index 000000000..242f7cbf0
+--- /dev/null
++++ b/tests/studies/mtp_boundary_pilot.py
+@@ -0,0 +1,130 @@
++"""Offline diagnostics only. See mtp-boundary-pilot.md for the restart protocol."""
++from __future__ import annotations
++
++import argparse
++import json
++import sys
++import time
++from copy import copy
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++
++import cleverly
++from cleverly.validation._failures import recordable
++from tests.studies import mtp_policy_variance_properties as study
++
++CELLS = ("boundaries_ltmle_p4", "boundaries_sdr_p4")
++
++
++def pilot_seed(cell, rep):
++    return int(np.random.SeedSequence([33419291, *cell.encode(), rep]).generate_state(1)[0])
++
++
++def peak_bytes():
++    if sys.platform == "win32":
++        import ctypes
++
++        values = (ctypes.c_size_t * 12)()
++        size = ctypes.sizeof(values)
++        if not ctypes.windll.psapi.GetProcessMemoryInfo(
++            ctypes.windll.kernel32.GetCurrentProcess(), ctypes.byref(values), size
++        ):
++            raise ctypes.WinError()
++        return int(values[8 // ctypes.sizeof(ctypes.c_size_t)])
++    import resource
++    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
++
++
++def draw(cell, seed):
++    family, _, n = next(row for row in study.FIT_SETS if row[1] == cell)
++    config = study.config_of(family, cell)
++    data = study.draw_frame(family, cell, n, seed)
++    truth = config.truth()
++    result = config.fit(data, study.OPTION)
++    values = study.readings(result, config.names)
++    rows = []
++    for name in config.names:
++        fit = result[name]
++        base = copy(fit)
++        object.__setattr__(base, "_added", 0.0)
++        ok = fit.supplies_inference and np.isfinite(fit.ci).all()
++        rows.append(dict(name=name, curve=values[name]["se_ic"], estimate=fit.psi,
++                         truth=truth[name], se=base.std_error if ok else None,
++                         reported=fit.std_error if ok else None, T=fit._hidden,
++                         applied=fit._added, flag=bool(fit._flag),
++                         label=fit.support.label if ok else None,
++                         lower=base.ci[0] if ok else None, upper=base.ci[1] if ok else None,
++                         lo=fit.ci[0] if ok else None, hi=fit.ci[1] if ok else None,
++                         scale=fit.interval_scale, lost=int(not ok)))
++    return rows
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("cell", choices=CELLS)
++    parser.add_argument("directory", type=Path)
++    parser.add_argument("--shard", type=int, choices=range(8))
++    args = parser.parse_args()
++    print(cleverly.__file__, flush=True)
++    if not Path(cleverly.__file__).resolve().is_relative_to(Path.cwd() / "src"):
++        raise RuntimeError("Use this checkout's src on PYTHONPATH")
++    directory, cell = args.directory, args.cell
++    directory.mkdir(exist_ok=True, parents=True)
++    saved = {}
++
++    def accept(rows):
++        i = rows[0]["rep"]
++        if i in saved or not 0 <= i < 1000 or any(
++            r["rep"] != i or r["cell"] != cell or r["seed"] != pilot_seed(cell, i)
++            for r in rows
++        ):
++            raise ValueError(f"Invalid or duplicate draw {i}")
++        saved[i] = rows
++
++    initial = directory / f"{cell}.parquet"
++    if initial.exists():
++        for _, data in pd.read_parquet(initial).groupby("rep"):
++            accept(data.to_dict("records"))
++    for j in range(8):
++        if args.shard is not None and j != args.shard:
++            continue
++        part = directory / f"{cell}-{j}.ndjson"
++        if part.exists():
++            with part.open("rb+") as stream:
++                while line := stream.readline():
++                    if not line.endswith(b"\n"):
++                        stream.truncate(stream.tell() - len(line))
++                        break
++                    accept(json.loads(line))
++        if args.shard is None:
++            continue
++        with part.open("a", newline="\n") as output:
++            for i in range(125*j, 125*(j+1)):
++                if i in saved:
++                    continue
++                seed = pilot_seed(cell, i)
++                start = time.process_time()
++                try:
++                    rows = draw(cell, seed)
++                except Exception as error:
++                    if not recordable(error):
++                        raise
++                    rows = [dict(lost=1, error=type(error).__name__)]
++                elapsed = time.process_time() - start
++                entries = [dict(cell=cell, rep=i, seed=seed, seconds=elapsed,
++                                peak_bytes=peak_bytes(), **r) for r in rows]
++                output.write(json.dumps(entries, default=lambda x: x.item()) + "\n")
++                output.flush()
++                accept(entries)
++    if args.shard is None:
++        if len(saved) != 1000:
++            raise ValueError(f"First missing draw {min(set(range(1000)) - saved.keys())}")
++        df = pd.DataFrame([r for i in range(1000) for r in saved[i]])
++        df.to_parquet(directory / f"{cell}-complete.parquet", index=False)
++        print(cell, df.groupby("rep").seconds.first().sum()/3600, df.get("peak_bytes", pd.Series(dtype=float)).max())
++
++
++if __name__ == "__main__":
++    main()

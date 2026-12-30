@@ -1,0 +1,7 @@
+study,group,gate,keys,required,reason,multiple,scale,label,seconds,hours
+longitudinal-sdr,sdr_mtp/ate_regimen[scale at 2 vs natural],performance.se_ratio_interval,1000,1000,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,3.5625,0.9895833333333334
+longitudinal-sdr,sdr_mtp/ate_regimen[up then history vs natural],performance.se_ratio_interval,1000,1000,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,3.5625,0.9895833333333334
+longitudinal-sdr,sdr_mtp/ate_regimen[up vs natural],performance.se_ratio_interval,1000,1000,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,3.5625,0.9895833333333334
+longitudinal-sdr,sdr_policy/ate_regimen[mix vs low],performance.se_ratio_interval,1000,1000,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,0.21875,0.06076388888888889
+longitudinal-sdr,interval_calibration/policy_mix__correctly_specified,calibration SE ratio interval,4000,4000,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,0.3125,0.3472222222222222
+longitudinal-sdr,interval_calibration/mtp_up__correctly_specified,calibration SE ratio interval,4000,4000,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,20.71875,23.020833333333332
