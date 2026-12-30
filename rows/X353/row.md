@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: building from plan rev 11 on cleverly-tmle branch `claude/project-thread-qe7h19`
+status: waiting for independent review of the finished change (cleverly-tmle branch `claude/project-thread-qe7h19`)
 owner: build thread (claude/project-thread-qe7h19)
 next: the independent review of the change with its tools and study design, then the run of the six floors ([progress](progress.md))
+hold: no launch and no merge until the independent review is checked
 ---
 
 ## Log
@@ -30,3 +31,4 @@ next: the independent review of the change with its tools and study design, then
 - 2026-12-30: Plan rev 10 narrows section 5a. An end-of-study interval cannot move, and no survival or competing-risk estimate reads `supported` below 40 clusters. So the 200 curve entries read 40, marked as not measured, no supported label is lost, and the measurement follows after the merge.
 - 2026-12-30: [Second review](independent-review-5a-2.md) of section 5a: 4 blockers, 4 majors, all confirmed ([check](independent-review-5a-2-check.md)). An end-of-study interval can move, and the measuring tool could not certify a floor. Plan rev 11: 358 floors read 40, not verified for this version, and the six with a supported label are measured in full before the merge. One that is not cleared reads 40 as well.
 - 2026-12-30: `outcome-floor-targeting` refitted where its intervals move: no gate turns.
+- 2026-12-30: the finished change asks for its independent review, with the design of the study and the tool for the six floors. Held until the review is checked.
