@@ -1,0 +1,3 @@
+full converged (False, 'taken') intervals 108 default fit withholds 10 SE error quantiles 0 5 25 50 75 95 100 [-1.    -0.765 -0.463 -0.144  0.     0.057  1.437] beyond 1%: 78, beyond 10%: 57 median shift/SE 0.046
+full converged (True, 'kept') intervals 518 default fit withholds 0 SE error quantiles 0 5 25 50 75 95 100 [-0.143 -0.011 -0.001 -0.     0.     0.004  0.166] beyond 1%: 41, beyond 10%: 3 median shift/SE 0.000
+full converged (True, 'taken') intervals 138 default fit withholds 2 SE error quantiles 0 5 25 50 75 95 100 [-0.498 -0.328 -0.11  -0.02   0.     0.012  0.162] beyond 1%: 89, beyond 10%: 39 median shift/SE 0.007
