@@ -1,0 +1,73 @@
+exact
+n 8 df [1.01781658 3.        ] truth [0.00438596 0.25      ] active 64 min a 0.31092695218893684 means [0.83962945 0.00438596 0.25       0.00196345 0.3074438  0.28571429
+ 0.35136435]
+bounds3
+sum 0.3867295401695068 0.3867295401695067
+singular 9.99866855977416e-13
+600 bases max absolute change 6.661338147750939e-16
+0.0001 0.3867295401695067 0.38672953240465907
+1e-07 0.3867295401695067 1.0
+attack
+row 0.0 alpha 1.0 se [0.032237 0.032154 0.5      0.032237] df 1.0 change 3.25e-15
+row 0.0001 alpha 1.0 se [0.03219  0.032147 0.500004 0.03219 ] df 1.0 change 2.12e-14
+row 0.01 alpha 0.016947 se [3.789803 0.079069 0.493046 0.195108] df 1.0 change 1.48e-12
+row 0.2 alpha 1.0 se [0.05373  0.148158 0.079414 0.05373 ] df 1.0 change 2.9e-15
+cluster 0.0 alpha 1.0 se [0.029053 0.029051 0.207272 0.029053] df 1.0 change 2.07e-13
+cluster 0.0001 alpha 1.0 se [0.029003 0.029014 0.207275 0.029003] df 1.0 change 2.78e-12
+cluster 0.01 alpha 0.003082 se [3.724224 0.031688 0.206731 0.064694] df 1.0 change 2.97e-11
+cluster 0.2 alpha 1.0 se [0.122772 0.117706 0.090032 0.122772] df 1.0 change 6.25e-14
+crossed 0.0 alpha 1.0 se [0.0291   0.029048 0.207272 0.0291  ] df 1.0 change 5.4e-14
+crossed 0.0001 alpha 1.0 se [0.029047 0.029011 0.207275 0.029047] df 1.0 change 2.85e-11
+crossed 0.01 alpha 0.003057 se [3.73962  0.031338 0.206731 0.063858] df 1.0 change 7.79e-12
+crossed 0.2 alpha 1.0 se [0.124691 0.11669  0.090032 0.124691] df 1.0 change 1.19e-12
+JK1 0.0 alpha 1.0 se [0.024608 0.0246   0.204124 0.024608] df 0.0 change 3.38e-10
+JK1 0.0001 alpha 1.0 se [0.024601 0.024559 0.204126 0.024601] df 0.0 change 8.9e-11
+JK1 0.01 alpha 0.004013 se [3.213519 0.026119 0.203568 0.055485] df 1.0 change 2.36e-09
+JK1 0.2 alpha 1.0 se [0.088998 0.097469 0.089202 0.088998] df 1.0 change 3.92e-11
+blip
+227 1 main ['blip_projection[A1:1.0:intercept]: 0.130 se 0.209 shown experimental', 'blip_projection[A1:1.0:W]: 0.043 se 0.276 shown experimental', 'blip_projection[A2:1.0:intercept]: -0.248 se 2.45e+03 shown experimental', 'blip_projection[A2:1.0:L2]: 0.141 se 4.52e+03 shown experimental', 'blip_projection[A2:1.0:A1]: 0.207 se 3.3e+03 shown experimental']
+227 1 guard ['blip_projection[A1:1.0:intercept]: 0.130 se 0.209 shown experimental', 'blip_projection[A1:1.0:W]: 0.043 se 0.276 shown experimental', 'blip_projection[A2:1.0:intercept]: -0.248 se 0.345 shown experimental', 'blip_projection[A2:1.0:L2]: 0.141 se 0.34 shown experimental', 'blip_projection[A2:1.0:A1]: 0.207 se 0.345 shown experimental']
+   main [0.128 0.203 0.209 0.276] first [0.124 0.198 0.202 0.268] guard [0.128 0.203 0.209 0.276] T [0.117 0.149 0.132 0.177] a 1.0
+   main [0.209 0.276] first [0.202 0.268] guard [0.209 0.276] T [0.132 0.177] a 1.0
+   main [9.100000e-02 1.120000e-01 1.230000e-01 2.451889e+03 4.518832e+03
+ 3.300375e+03] first [0.09  0.111 0.121 0.187 0.184 0.187] guard [0.166 0.205 0.224 0.345 0.34  0.345] T [0.069 0.082 0.089 0.153 0.14  0.139] a 1.7218595914271585e-10
+   main [2451.889 4518.832 3300.375] first [0.187 0.184 0.187] guard [0.345 0.34  0.345] T [0.153 0.14  0.139] a 3.5989517376192495e-10
+2720 1 main ['blip_projection[A1:1.0:intercept]: 0.095 se 0.251 shown experimental', 'blip_projection[A1:1.0:W]: 0.111 se 0.293 shown experimental', 'blip_projection[A2:1.0:intercept]: 0.253 se 2.01e+03 shown experimental', 'blip_projection[A2:1.0:L2]: -0.303 se 1.64e+03 shown experimental', 'blip_projection[A2:1.0:A1]: 0.252 se 1.23e+03 shown experimental']
+2720 1 guard ['blip_projection[A1:1.0:intercept]: 0.095 se 0.251 shown experimental', 'blip_projection[A1:1.0:W]: 0.111 se 0.293 shown experimental', 'blip_projection[A2:1.0:intercept]: 0.253 se 0.252 shown experimental', 'blip_projection[A2:1.0:L2]: -0.303 se 0.265 shown experimental', 'blip_projection[A2:1.0:A1]: 0.252 se 0.263 shown experimental']
+   main [0.127 0.154 0.251 0.293] first [0.125 0.152 0.241 0.281] guard [0.127 0.154 0.251 0.293] T [0.077 0.108 0.182 0.21 ] a 1.0
+   main [0.251 0.293] first [0.241 0.281] guard [0.251 0.293] T [0.182 0.21 ] a 1.0
+   main [8.400000e-02 1.140000e-01 1.260000e-01 2.006247e+03 1.641042e+03
+ 1.234316e+03] first [0.083 0.111 0.123 0.136 0.144 0.142] guard [0.152 0.205 0.228 0.252 0.265 0.263] T [0.071 0.077 0.081 0.081 0.085 0.088] a 4.4235882224894173e-10
+   main [2006.247 1641.042 1234.316] first [0.136 0.144 0.142] guard [0.252 0.265 0.263] T [0.081 0.085 0.088] a 1.5423437276248503e-09
+2543 3 main ['blip_projection[A1:1.0:intercept]: 0.309 se 0.228 shown experimental', 'blip_projection[A1:1.0:W]: 0.105 se 0.278 shown experimental', 'blip_projection[A2:1.0:intercept]: 0.595 se 1.65e+03 shown experimental', 'blip_projection[A2:1.0:L2]: -0.165 se 1.05e+03 shown experimental', 'blip_projection[A2:1.0:A1]: -0.283 se 955 shown experimental']
+2543 3 guard ['blip_projection[A1:1.0:intercept]: 0.309 se 0.228 shown experimental', 'blip_projection[A1:1.0:W]: 0.105 se 0.278 shown experimental', 'blip_projection[A2:1.0:intercept]: 0.595 se 0.263 shown experimental', 'blip_projection[A2:1.0:L2]: -0.165 se 0.283 shown experimental', 'blip_projection[A2:1.0:A1]: -0.283 se 0.288 shown experimental']
+   main [0.121 0.168 0.228 0.278] first [0.117 0.163 0.22  0.269] guard [0.121 0.168 0.228 0.278] T [0.08  0.121 0.135 0.177] a 1.0
+   main [0.228 0.278] first [0.22  0.269] guard [0.228 0.278] T [0.135 0.177] a 1.0
+   main [1.080000e-01 1.290000e-01 1.290000e-01 1.650681e+03 1.054049e+03
+ 9.546110e+02] first [0.106 0.127 0.126 0.142 0.153 0.156] guard [0.195 0.235 0.234 0.263 0.283 0.288] T [0.063 0.074 0.077 0.078 0.085 0.089] a 8.874063656770968e-10
+   main [1650.681 1054.049  954.611] first [0.142 0.153 0.156] guard [0.263 0.283 0.288] T [0.078 0.085 0.089] a 2.11247838977711e-09
+450 3 main ['blip_projection[A1:1.0:intercept]: 0.184 se 0.18 shown experimental', 'blip_projection[A1:1.0:W]: 0.041 se 0.235 - experimental', 'blip_projection[A2:1.0:intercept]: 0.277 se 320 shown experimental', 'blip_projection[A2:1.0:L2]: -0.192 se 595 shown experimental', 'blip_projection[A2:1.0:A1]: -0.023 se 813 shown experimental']
+450 3 guard ['blip_projection[A1:1.0:intercept]: 0.184 se 0.18 shown experimental', 'blip_projection[A1:1.0:W]: 0.041 se 0.235 - experimental', 'blip_projection[A2:1.0:intercept]: 0.277 se 0.326 shown experimental', 'blip_projection[A2:1.0:L2]: -0.192 se 0.297 shown experimental', 'blip_projection[A2:1.0:A1]: -0.023 se 0.263 shown experimental']
+   main [0.107 0.186 0.18  0.235] first [0.104 0.179 0.174 0.227] guard [0.107 0.186 0.18  0.235] T [0.094 0.118 0.129 0.15 ] a 1.0
+   main [0.18  0.235] first [0.174 0.227] guard [0.18  0.235] T [0.129 0.15 ] a 1.0
+   main [1.12000e-01 1.20000e-01 1.13000e-01 3.19662e+02 5.94742e+02 8.12760e+02] first [0.11  0.118 0.111 0.176 0.161 0.142] guard [0.204 0.218 0.205 0.326 0.297 0.263] T [0.054 0.073 0.074 0.126 0.123 0.115] a 1.1091388196779723e-09
+   main [319.662 594.742 812.76 ] first [0.176 0.161 0.142] guard [0.326 0.297 0.263] T [0.126 0.123 0.115] a 2.6863274994155425e-09
+two
+pA 0.95 pB 0.1 df [1.1 9. ] active 0.305 main [1.    0.935] guard [1.   0.95] sqrt-weight [1.    0.945]
+pA 0.95 pB 0.5 df [1.1  3.25] active 0.260 main [1.    0.975] guard [1.   0.98] sqrt-weight [1.   0.98]
+pA 0.95 pB 0.7 df [1.1  1.87] active 0.250 main [0.995 0.995] guard [0.995 0.995] sqrt-weight [0.995 0.995]
+pA 0.99 pB 0.7 df [1.02 1.87] active 0.315 main [0.98 0.99] guard [0.98 0.99] sqrt-weight [0.98 0.99]
+pA 0.8 pB 0.7 df [1.48 1.87] active 0.010 main [1.   0.99] guard [1.   0.99] sqrt-weight [1.   0.99]
+pA 0.7 pB 0.7 df [1.87 1.87] active 0.000 main [0.98 0.99] guard [0.98 0.99] sqrt-weight [0.98 0.99]
+pA 0.5 pB 0.5 df [3.25 3.25] active 0.000 main [0.99  0.985] guard [0.99  0.985] sqrt-weight [0.99  0.985]
+pA 0.6 pB 0.6 df [2.43 2.43] active 0.000 main [0.995 0.985] guard [0.995 0.985] sqrt-weight [0.995 0.985]
+pA 0.75 pB 0.1 df [1.66 9.  ] active 0.000 main [0.995 0.965] guard [0.995 0.965] sqrt-weight [0.995 0.965]
+pA 0.85 pB 0.1 df [1.33 9.  ] active 0.035 main [0.995 0.94 ] guard [0.995 0.945] sqrt-weight [0.995 0.94 ]
+attack2
+clusters, effect df [4.2 3.4 2.9 4.5 1.  1. ] active 0.095 | shown: main [0.945 0.975 0.815 0.94 ] guard [0.945 0.975 0.815 0.94 ] | max SE/median main [2.3 2.8 2.3 2.3] guard [2.8 2.8 2.6 2.8]
+zero weights df [3.6 2.7 1.9 3.8 1. ] active 0.1 | shown: main [0.98  0.98  0.955] guard [0.98  0.985 0.955] | max SE/median main [2.3 2.7 2.6] guard [2.7 2.7 3.1]
+one-value outcome outside one cluster df [4.2 3.4 2.9 4.5] active 0.015 | shown: main [1. 1. 1. 1.] guard [1. 1. 1. 1.] | max SE/median main [5.7 5.7 3.3 4.3] guard [5.7 5.7 3.3 4.3]
+constant outcome df [4.2 3.4 2.9 4.5] active 0.0 | shown: main [1. 1. 1. 1.] guard [1. 1. 1. 1.] | max SE/median main [nan nan nan nan] guard [nan nan nan nan]
+units changed df [4.2 3.4 2.9 4.5] active 0.095 | shown: main [0.945 0.975 0.815 0.94 ] guard [0.945 0.975 0.815 0.94 ] | max SE/median main [2.3 2.8 2.3 2.3] guard [2.8 2.8 2.6 2.8]
+working variance 1e-8 in two clusters df [3.1 2.3 2.4 3.1] active 0.085 | shown: main [0.985 1.    0.98  0.98 ] guard [0.985 1.    0.98  0.985] | max SE/median main [2.5 2.4 2.3 2.5] guard [2.5 2.4 2.3 2.5]
+200 clusters, 2% group df [198.2 140.9  16.8] active 0.0 | shown: main [0.955 0.955 0.935] guard [0.955 0.955 0.935] | max SE/median main [1.1 1.1 1.4] guard [1.1 1.1 1.4]

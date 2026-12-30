@@ -1,6 +1,6 @@
 # X380 plan for excessive standard errors after a projection fit
 
-Rev 2, 2026-12-30. Third rule, ready for independent challenge. The first two failed
+Rev 3, 2026-12-30. Third rule with [review amendments](independent-plan-review.md). The first two failed
 ([one](confirmation.md), [two](confirmation-2.md)). Rev 1 remains in plans at `76e3a297c3`.
 The [third declaration](confirmation-3.md) and [single reading](results-3.md) are final.
 
@@ -50,6 +50,11 @@ At 40 clusters the separation warning on draw 51468 said the last iterate was ke
 It did not flag the 61.12-fold error. Zero jumps among 17,889 supported intervals
 in three further designs of 2,000 at 800 clusters. No activation in 600 point refits.
 The panels had no supported readings at their raw floors. No general clearance of supported fits.
+
+On 500 independent rows, 50 of 24,500 BlipProjection fits (0.2%) had an error
+above ten medians, reaching 4,519 against .19 ([evidence](blip-evidence.md)).
+At five folds in 3,000 draws, 47 activated, 16 jumps became zero, no interval
+was lost and coverage moved by at most .0003.
 
 Apply to every P:1559 call, including point treatment. No new refusal text, status,
 label threshold, option or fit change. Existing interval rules can still withhold
@@ -104,6 +109,9 @@ For df at least two each p is at most $1/\sqrt2$. Take
 **$K=1/(1-1/\sqrt2)=3.41421356\ldots$**. This is a conservative benchmark.
 Rounding, several pieces, distinct directions, losses, replicate df and folds need
 not obey that scalar argument. K creates no new eligibility test.
+In that scalar setting the fallback covers the correction factor for a shown
+direction. Large cluster shares loosen the benchmark towards width because F
+keeps the divisor 1/(1−s_g) that Y cancels.
 
 ### One decision in coefficient space
 
@@ -126,6 +134,10 @@ not obey that scalar argument. K creates no new eligibility test.
    design field. Use `Corrected(Z, design)`. Never match the replicate form again.
    One a per call, including one per split, per separate cause or per joint set of
    causes as the existing calls group them. Never recompute a on a requested subset.
+
+The direct Y variance contribution scales as a² and vanishes far above the
+benchmark, leaving the fallback. Using √a made no material difference in six
+designs. Keep a.
 
 **Numerics fixed by [guard.py](probes/guard.py).** For finite covariances scale H = B+F+T
 by $s_i=\sqrt{\max(H_{ii},0)}$, replacing zero s by one. Diagonalize symmetrized
@@ -241,6 +253,12 @@ the upstream decision to compute a correction.
   marks the limit of numerical invariance. Rotations with axis rescaling over
   seven orders on 600 resolved systems moved a by at most 6.7e−16.
 
+In six further designs 10–54% activated (1–2% in separate checks at 11 and
+30 clusters). In five designs other coefficients then had median SE ratios
+1.31–1.38, reaching about 1.9, with .5–1.2% misses versus 2.3–3.1%.
+Outside the declared test, 5% joint Wald rejections at truth in 3,118 fits fell
+from 100 to 88 for two slopes and 134 to 101 for all slopes.
+
 **4. What stops it?** Any fresh miss ends this rule. Do not tune on the reading.
 Also stop the build for an unexplained disagreement on a resolved recoding,
 a newly lost ordinary interval, estimate or supported label, a required unsupported
@@ -311,7 +329,7 @@ Check activation in tests that claim to exercise it. Keep old inactive expectati
 | T1 | Keep the impulse/residual-maker and replicate moment oracles on `_linear_correct` at 1e−10 (`test_projection_leverage.py:121-198`, `test_replicate_projection_leverage.py:190-221`). Enumerate [all 256](probes/exact.py) on final `correct`. | Reversing a root, omitting a cross term, treating the final map as linear or returning X |
 | T2 | [bounds3.py](probes/bounds3.py), B all 3, F=T=I gives .3867295402 though neither diagonal triggers. Both sides of equality ±1e−7, singular T, null common range, explicit rotations and scales. | Diagonal tests, wrong sign, squared a in the inequality, no bisection or lost range |
 | T3 | [attack.py](probes/attack.py), direct totals for zero-mass units, nonuniform weights, fold crossing and row permutation. Compare all columns, df, offsets and c=(1,.5). | Summing fold roots as independent clusters, factor twice, wrong n or changing a with units |
-| T4 | Draws 33547, 5193 and 33467. On 33467 actual limits [−.46266,.38504] differ from fixed-critical [−.44657,.36895]. Include two causes and a hazard block with nonzero cross-covariance. | Missing last score or a cause, stale reference, per-cause split of a joint solve, changed value |
+| T4 | Independent rows, BlipProjection draw 227 (two folds, split 1), and clustered draws 33547, 5193 and 33467. On 33467 actual limits [−.46266,.38504] differ from fixed-critical [−.44657,.36895]. Include two causes and a hazard block with nonzero cross-covariance. | Missing last score or a cause, stale reference, per-cause split of a joint solve, changed value |
 | T5 | Nonzero fixed, free and solved terms on stacked point/dose, conditional and calibration, SDR, IPSI and blip fixtures. Hand-combine Z through a cancelling gradient, curve point, covariance, multiplier draw and Wald statistic. | Unscaled additions, wrong loading or mask, re-guarding a subset, lost score shift |
 | T6 | JK1, JKn, BRR, bootstrap weights, unequal scales, zero factor and varying multipliers. Independently sum replicate deviations. Jackknife and refit preserve estimates and X, diagnostic covariance uses Z. | Omitting form weights in T, using unit means in B or F, re-matching Z, guard on a refitted variance |
 | T7 | Two splits, one active. Save and load a public fit. Compute a derived contrast before pooling and after reload. Check results, support, stored curves and band. | Guard after pooling, median of coefficients first, rebuilding the guard on load |
@@ -334,6 +352,9 @@ change in 2,618 point refits and no projected failed verdict there. Preserve all
 other registered verdicts per `docs/development/method-benchmarking.md:681-690`.
 Record moved evidence as predating X380. No new study, claim or support upgrade.
 
+X310 registers its two-fold study first. Its BlipProjection cells read these
+errors. Add the Recorded before row and evidence note if present at build time.
+
 **Rerun only `few-cluster-longitudinal-msm`**, already pending in
 `tests/canonical/reruns-pending.md:30`. The gate uses the very errors at issue.
 Cover the union of both X54 runs, including every floor-bearing count they read,
@@ -353,10 +374,10 @@ reported 4,680 actual configurations before launch. Use X54's existing exclusion
   for the final pass. A red count cannot support a floor. Record every miss,
   diagnose on paired draws, keep raised floors until the owning review clears
   them. Never discard a jump or rerun for a better reading.
-- No new calibration cells to size. The smoke of 96 guarded fits took 27.06 CPU s.
-  Estimate 2,873 CPU-h at the cap. Reserve 3,200 once under X54. Pack 578 serial
-  shards up to five CPU-h each, four per 14 GB host subject to runner smoke.
-  The planning confirmation cost 7.324 CPU-h and is closed.
+- Two earlier runs took 390 + 291 = 681 CPU-hours with early stopping.
+  Expect about 700 and reserve 850. Wait for one main with X380, X353 and X385
+  and share X385's queue. The owner decides whether to run the twelve designs
+  left at 40 (552 hours, versus 81 remeasured and 48 continuous).
 
 ## 6. Plots and assessment
 
@@ -382,7 +403,10 @@ on registration. No X380 entry to remove from `docs/roadmap.md`.
 
 ## 8. Order of work and dependencies
 
-Independent challenge before any library code. Check findings and repeat for a
+The selection record was pushed with the results. The earlier declaration
+contains the complete rule and limits. Build on fcae02df with X345's silent
+outcomes, where the reviewed prototype ran unchanged. Include the width and
+miss rates from section 2a beside the small example in the docs. Check findings and repeat for a
 changed rule. Build T1–T3 and the wrapper, then T4–T9, evidence notes and docs.
 Review the finished change independently before study launch. After merge X54
 reconciles keys, reruns and repeats its registration reviews under its existing

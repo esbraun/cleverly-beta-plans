@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [Stop the leverage correction from inflating a working-model standard error where one cluster nearly decides a coefficient](scope.md)
-status: plan rev 2 cleared by its independent review, with two amendments to write in before the build
-owner: local builds (plan)
-next: rev 3 takes in A1 and A2 of the [review](independent-plan-review.md) (text, tests and study list; the rule stays), then the build on main `fcae02df` or later. X54's S-l3 run waits, see A2
+status: built by plan rev 3, waiting for independent review of the finished change
+owner: local builds (build)
+next: independent review of branch `codex/x380`, then its findings, then the merge. X54's run waits for one main with X380, X353 and X385
+hold: the finished change waits for its independent review
 ---
 
 ## Log
@@ -18,3 +19,4 @@ next: rev 3 takes in A1 and A2 of the [review](independent-plan-review.md) (text
 - 2026-12-30: [third rule](confirmation-3.md) passed all four limits on eight fresh designs. [Plan rev 2](plan.md) awaits independent challenge.
 - 2026-12-30: X310 finds the defect on 500 independent rows without clusters, in `BlipProjection`: 0.2% of fits, errors up to 24,000 times the earlier ones ([counts](blip-evidence.md)).
 - 2026-12-30: the [independent plan review](independent-plan-review.md) clears the third rule: 0 blockers, 2 majors, 6 minors, none against the rule. It passes all four limits on new draws of the six designs that failed the first two rules, and it repairs the `BlipProjection` fits. Both majors were found by the challenge.
+- 2026-12-30: plan rev 3 takes in both amendments. The change is [built](build-report.md): 28 new tests, 44 mutations caught, all 3,880 records without an active guard equal to main bit for bit.
