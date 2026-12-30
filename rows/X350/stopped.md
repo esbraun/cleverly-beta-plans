@@ -1,6 +1,6 @@
 # X350: the plan stopped at its own limit
 
-2026-12-30, cleverly-tmle `3896fb6b`. There is no plan yet, and no review is asked for. Limits and result: [limits.md](limits.md). Whether the row goes on is Eric's decision.
+2026-12-30, cleverly-tmle `3896fb6b`. There is no plan yet, and no review is asked for. Limits and result: [limits.md](limits.md). One more test may run if an independent reader agrees with [limits-2.md](limits-2.md). That page corrects the account of the cause below: a converged fit without weights did not repeat itself either.
 
 ## The fault
 

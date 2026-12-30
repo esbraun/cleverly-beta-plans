@@ -6,8 +6,8 @@
 - Branches: plans `claude/project-thread-l6bx2p`.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: Eric, whether a new test may run.
-- Next step: act on that decision.
+- Open decisions: the independent reading of [limits-2.md](limits-2.md).
+- Next step: if it agrees, run `probes/final2.sh` once with seed 20270101. If not, close the row.
 
 ## Log
 
