@@ -1,0 +1,9 @@
+tmle\src\cleverly\__init__.py
+difference False False delta, tau, unweighted tau (0.5605599252243813, 1.251407098820085, np.float64(1.248184973202449))
+difference False True delta, tau, unweighted tau (0.5605599252243813, 1.251407098820085, np.float64(1.248184973202449))
+difference True False delta, tau, unweighted tau (0.5553445032131777, 1.1386499805900883, np.float64(1.1389340614141739))
+difference True True delta, tau, unweighted tau (0.5553445032131777, 1.1386499805900883, np.float64(1.1389340614141739))
+log_ratio False False delta, tau, unweighted tau (0.5569661586560812, 1.2464648761676225, np.float64(1.2431629502157566))
+log_ratio False True delta, tau, unweighted tau (0.5569661586560812, 1.2464648761676225, np.float64(1.2431629502157566))
+log_ratio True False delta, tau, unweighted tau (0.5516382194233623, 1.1381311592556977, np.float64(1.1382911098594497))
+log_ratio True True delta, tau, unweighted tau (0.5516382194233623, 1.1381311592556977, np.float64(1.1382911098594497))

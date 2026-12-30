@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: plan rev 4 final, ready to build, local builds; statistical
-owner: local builds (build), queued
-next: the build from [plan rev 4](plan.md) at cleverly-tmle `fcae02df`, with the replay of its section 5, then the independent review of the finished change
+status: built from plan rev 4 (cleverly-tmle a9954439, branch codex/x381), waits for the review of the change
+owner: local builds (build)
+next: independent review of the change with the two open questions at the top of the [build report](build-report.md); main is being merged in meanwhile (X380 changed the same functions)
+hold: no merge until the finished change is reviewed and the case of a paired standard error of zero is settled
 ---
 
 ## Log
@@ -30,3 +31,4 @@ next: the build from [plan rev 4](plan.md) at cleverly-tmle `fcae02df`, with the
 - 2026-12-30: the blocker that the closing read found: the refusal does not see where the noise is. With scores 1e-12 apart and noise a thousand times larger on some rows, 59 of 60 fits read `supported` and 52 miss.
 - 2026-12-30: [plan rev 4](plan.md). The refusal also reads the error that the lost part can leave, in standard errors of the row. It refuses every wrong fit of the closing read and none of 6,442 practical comparisons. If the next read finds this rule wrong too, there is no further round on it: `compare=` is refused for every pair whose gap is so small that a direction was dropped, by a plain threshold on the gap, and the finer rule gets a row of its own.
 - 2026-12-30: the [read of plan rev 4](independent-plan-read-rev4.md): the blocker is closed and the hold can be cleared, 0 blockers, 0 majors, 3 minors. The [check](independent-plan-read-rev4-check.md) reran its scripts and confirms the three. They are wording, and are in the plan. Hold lifted on that finding.
+- 2026-12-30: built ([report](build-report.md)). The replay of 38,400 fits changes no verdict in 49 cells, and 32 mutations are caught. Two questions are open: 80 identical clusters now raise `ZeroDivisionError` where main answers, and a second pair outside the ordinary set goes from `supported` to `experimental`.
