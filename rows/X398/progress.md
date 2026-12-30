@@ -36,6 +36,11 @@ is in `reruns-pending.md` already, whose row names X319 alone and says that no e
 prediction in targeting comes to 0 or 1. The old limit acts only below .0005. Draws that come below .002, and five others a study, are fitted before the merge too. So far no draw that
 stays above .0005 moved.
 
+**Interim, other studies.** 21 of 127 moved, all but one by a shift too small to change a verdict. `learned-rule-fold-covariance` (gated): the merge withholds the interval
+(`separated_score_plugin`) in about 1% of draws: 19 of 2,300 at 500 rows, and a few in the strata and levels cells. The study's runner raises on such a draw, so a rerun would
+stop. The committed draws nearest an end of the range did not show the strata and levels cells, so a wider reading of up to 50 ordinary draws of every cell of every study runs
+now ([widesel.py](evidence/widesel.py)).
+
 ## Log
 
 One dated entry per step, newest last.
@@ -44,3 +49,4 @@ One dated entry per step, newest last.
 - 2026-12-30: cause of the miss found in the screen's archive (`claude/project-thread-shyx50-ckpt` at `38318610`).
 - 2026-12-30: the paired reading of the designs study is done; X353, X385 and the independent-review thread are told.
 - 2026-12-30: the working-model study read; 97 of 127 other studies fitted at the merge.
+- 2026-12-30: up to 300 ordinary draws of each near cell, and a wider reading of every study, running in the cloud session (scratch only).
