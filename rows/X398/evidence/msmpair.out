@@ -1,0 +1,9 @@
+base v committed: matched 16448 estimate differs 0 max 0.0 | se differs 16448
+{'right_only': 136107, 'both': 29928, 'left_only': 0}
+ltmle_cross_fitted_estimated_identity-k1_l2_censored_end-msm_regimen[1]__equal40__j8__t_reference <ArrowStringArray>
+['msm_identity', 'msm_log', 'msm_logit']
+Length: 3, dtype: str
+pairs 29928 moved 13335 maxd 0.9270819116429436 maxz 2.4135599117020603 flips 519 withheld 540
+no floor 0.0
+at/above floor 13700 moved 719 maxd 0.00407334167847484 maxz 0.00179695706429321 flips 0 net 0.0 wd 0 se ratio 0.9756953764719545 1.0640519611856232
+continuous 6000 moved 30 maxd 2.9448801402973124e-05 maxz 0.0002715964482923296 flips 0 wd 0 se ratio 0.9998447999444079 1.0001162930699143 [np.int64(6), np.int64(8), np.int64(12), np.int64(20), np.int64(39)]
