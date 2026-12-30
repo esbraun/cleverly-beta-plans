@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: waiting for a comparison of plan rev 11 with the check of the closing read, by a session that did not write it (plan commit `efb041f5582f`)
+status: waiting for the line-by-line check of plan rev 12 against the [comparison](independent-plan-compare-rev11.md) of rev 11 (plan commit `cedec28e13f9`)
 owner: thread "Plan fix for ratios of similar policies [X352]"
-next: that comparison; then the code once X334 is on main
-hold: no code until plan rev 11 is compared with [the check](independent-plan-read-rev10-check.md) of the closing read (tilted bounds with few responders)
+next: that check, by the session that ran the comparison; then the code once X334 is on main
+hold: no code until plan rev 12 agrees with the corrections of the [comparison](independent-plan-compare-rev11.md)
 ---
 
 ## Log
@@ -28,3 +28,4 @@ hold: no code until plan rev 11 is compared with [the check](independent-plan-re
 - 2026-12-30: the [second and last independent round](independent-plan-review-repeat.md) on rev 9: 2 blockers, 4 majors. The [check](independent-plan-review-repeat-check.md) confirms all six. One blocker is wording. The other is real: with missing outcomes the added part of `par` and `paf` is formed from the wrong residual, and `supported` fits cover .893 today and .997 with the repair. Hold set. Who writes rev 10 is open.
 - 2026-12-30: plan rev 10, limited to the six findings of the second round. The added part of `par` and `paf` with missing outcomes takes two residuals and keeps the treatment chance apart from the chance to be observed (`observed_mean` in evidence/ratio_hidden.py). The tilted bounds are measured and take the same groups with one more factor. The tilted `par`, which reads `targeted`, covers .856 to .885 today at a law with a rare treatment and .994 to .996 with the rule (evidence/paf_tilt.txt). New study cell `paf_missing`, with its gates and controls declared. The hold stays until a fresh read closes the two blockers.
 - 2026-12-30: the [closing read](independent-plan-read-rev10.md) of rev 10 closes both blockers and finds a new one: with few responders of one outcome value the tilted bounds of `par` and `paf` are too short (.885 to .894 of `targeted` ones). The [check](independent-plan-read-rev10-check.md) confirms it and its mirror. Plan rev 11 withholds those bounds by a condition fixed before the draws; the shown ones cover .950 or more at 15 laws. The exact interval is the new row [X399](../X399/scope.md). One study control and the labels of `paf_missing` are corrected.
+- 2026-12-30: the [comparison](independent-plan-compare-rev11.md) of rev 11 finds the table and the rule right, and corrects wording and study rules. Plan rev 12 takes them. The main one: a withheld bound can lower the coverage of a registered tilted study, so its counts are computed again.
