@@ -3,7 +3,7 @@ priority: S3
 title: [A fold-targeted working model loses its interval when a fold has no weight](scope.md)
 status: open; needs a plan; statistical
 owner: none
-next: plan it, after X366 is built
+next: plan it; X366, which it waited for, is merged (`2e70534f`)
 ---
 
 ## Log
