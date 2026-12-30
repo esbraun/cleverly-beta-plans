@@ -18,15 +18,17 @@ Constant yes/no arms, regimens and strata do occur, for example in `boundary-nod
 
 | why | studies |
 | --- | --- |
-| a route that is new for a yes/no outcome | direct effect: `cde-tmle`, `learned-rule-intermediate`. `AdaptiveIPTW`: `adaptive-iptw`, `adaptive-iptw-pairing`, `adaptive-iptw-repeats`, `adaptive-iptw-regime-missing-crossfit`. Mediation: `mediation-static`, `mediation-incremental`, `mediation-incremental-slow-g`. ATMLE: `adaptive-tmle-selective`, `adaptive-tmle-trial`. Scores: `score-assessment`, `score-assessment-compositions`, `targeting-curves` |
-| three or more arms with `att` or `atc`, where intervals can come back | `omitted-variable-bound-plugin-se` |
+| a route that is new for a yes/no outcome | direct effect: `cde-tmle`, `learned-rule-intermediate`. `AdaptiveIPTW`: `adaptive-iptw`, `adaptive-iptw-pairing`, `adaptive-iptw-repeats`, `adaptive-iptw-regime-missing-crossfit`. Mediation: `mediation-static`, `mediation-incremental`, `mediation-incremental-slow-g`. ATMLE: `adaptive-tmle-selective`, `adaptive-tmle-trial`. Targeting curve: `targeting-curves`. `assess_score` is not on this list: main already withholds every yes/no row of a constant arm and each calibration coefficient that reads a constant cell (`effect_curves.py:3020-3042`). The plan changes it for a cost only |
+| three or more arms with `att` or `atc`, where intervals can come back | `known-score-att`, property `accuracy_b3` |
 | a cost or another outcome with a repeated value | `outcome-floor-targeting` (the cost sets), `asymmetric-wald`, `small-sample-wald`, `ep-outcome-types`, `working-model-few-events`, `projection-thin-cells`, `replicate-thin-projections` |
 | other continuous outcomes with arms or regimens | the rest of the longitudinal and point classes below with such an outcome. A continuous law gives a constant set of two or more rows with probability 0, so only a set of one row counts |
-| calibration cells of a two-valued score | `score-assessment` and `score-assessment-compositions` again, with the cells of the score |
+| `assess_score` on a cost, with the calibration cells of a two-valued score | `score-assessment`, `score-assessment-compositions` |
 
 In the `st_known` property set of `adaptive-iptw`, the exact expected count is .0055 of 4,400 draws, in the cell V = 2, A = 1. None of the 4,400 has one. The other direct counts so far are 0 as well: 47,600 primary draws of `adaptive-tmle-trial`, and 58,600 primary draws of six further studies.
 
 A two-arm `att` or `atc` reads both arms today, so `band-t-reference`, `default-simultaneous-bands` and `known-treatment-mechanism` keep their answers.
+
+The build's [count](study-count.md) finds no hit in 2,198,157 draws of 71 studies. It names the studies that it could not check.
 
 ## 3. Every registration
 

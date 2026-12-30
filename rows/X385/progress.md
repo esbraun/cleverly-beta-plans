@@ -2,15 +2,18 @@
 
 ## Current state
 
-- State: plan not started.
+- State: plan rev 3 answers the second and last round. The hold stands until a session that did not write the plan has read the answers.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: none.
-- Next step: write the plan.
+- Open decisions: none. The coordinator chose the fix now and X387 after it; Eric can change that until the build merges.
+- Next step: that reading. It needs [the check](independent-plan-review-repeat-check.md), plan sections 2.2 and 5, and [probes/rev3](probes/rev3/results.md).
 
 ## Log
 
 One dated entry per step, newest last.
 
 - 2026-12-29: row opened.
+- 2026-12-30: plan rev 1 with its probes in [probes/rev1](probes/rev1/results.md).
+- 2026-12-30: first round checked ([answers](independent-plan-review-check.md)), all findings confirmed. Plan rev 2 with its probes in [probes/rev2](probes/rev2/results.md).
+- 2026-12-30: second round checked, all findings confirmed. Plan rev 3 with its probes in [probes/rev3](probes/rev3/results.md).
