@@ -1,0 +1,231 @@
+2 False True 12 {'refused'} 3
+2 False False 12 {'refused'} 3
+2 True True 12 {'refused'} 3
+2 True False 12 {'refused'} 3
+plan 2 Refused before any refit: the in-sample refit is refused by the estimator: split_plan requires enabled cross-fitting with at least two folds. This fit was configured under a fold policy this version refuses, which a copied or modified estimator can still carry.
+3 False True 12 {'refused'} 3
+3 False False 12 {'refused'} 3
+3 True True 12 {'refused'} 3
+3 True False 12 {'refused'} 3
+plan 3 Refused before any refit: the in-sample refit is refused by the estimator: split_plan requires enabled cross-fitting with at least two folds. This fit was configured under a fold policy this version refuses, which a copied or modified estimator can still carry.
+4 False True 12 {'refused'} 3
+4 False False 12 {'refused'} 3
+4 True True 12 {'refused'} 3
+4 True False 12 {'refused'} 3
+plan 4 Refused before any refit: the in-sample refit is refused by the estimator: split_plan requires enabled cross-fitting with at least two folds. This fit was configured under a fold policy this version refuses, which a copied or modified estimator can still carry.
+5 False True 12 {'T02.binary'} 3
+5 False False 12 {'T02.binary'} 3
+5 True True 12 {'T02.binary'} 3
+5 True False 12 {'T02.binary'} 3
+plan 5 Refused before any refit: the in-sample refit is refused by the estimator: split_plan requires enabled cross-fitting with at least two folds. This fit was configured under a fold policy this version refuses, which a copied or modified estimator can still carry.
+plan retarget T02.binary
+10 False True 12 {'T02.binary'} 3
+10 False False 12 {'T02.binary'} 3
+10 True True 12 {'T02.binary'} 3
+10 True False 12 {'T02.binary'} 3
+plan 10 Refused before any refit: the in-sample refit is refused by the estimator: split_plan requires enabled cross-fitting with at least two folds. This fit was configured under a fold policy this version refuses, which a copied or modified estimator can still carry.
+plan retarget T02.binary
+long 3 True [3, 3, 3] True
+plan PlannedRefits(refits=2, learner fits=at most 72, upper bound)
+grid 3 original True [-2.094253513765074, -2.094253514067157]
+grid 4 redrawn True [-2.094253513765074, -2.053271660468694]
+long 3 False [3, 3, 3] True
+plan PlannedRefits(refits=2, learner fits=at most 72, upper bound)
+grid 3 original True [-2.094253513765074, -2.094253514067157]
+grid 4 redrawn True [-2.094253513765074, -2.053271660468694]
+long None True [82831767, 1546331488, 1826483441] True
+plan PlannedRefits(refits=2, learner fits=at most 72, upper bound)
+grid 3 original True [-2.094253513765074, -2.094253514067157]
+grid 4 original True [-2.094253513765074, -2.094253514325385]
+long None False [82831767, 1546331488, 1826483441] True
+plan PlannedRefits(refits=2, learner fits=at most 72, upper bound)
+grid 3 original True [-2.094253513765074, -2.094253514067157]
+grid 4 original True [-2.094253513765074, -2.094253514325385]
+node 1 [('experimental', (0.26819787558619795, 0.7135505678323375)), ('experimental', (-0.2916001455384233, 0.45670068542897924)), ('experimental', (-0.5153922348244097, 0.5506253629626138)), ('experimental', (-0.4281116911572709, 0.9051236849244506))]
+                     Longitudinal estimate (LTMLE, working model)
+======================================================================================
+Question:      working-model projection of  Rows:                                  500
+               the plan means of Y; each    Time points:                             3
+               row is defined below         Out-of-fold predictions:           2 folds
+Outcome:       Y (binary), at the end       Outcome model:                   CellMeans
+Treatment:     A1, A2, A3                   Treatment model:  generalized linear model
+Adjusted for:  W; later: L2, L3             Censoring model:  generalized linear model
+Censoring:     C1, C2, C3; each plan keeps  Probability limits:              [0.01, 1]
+               every unit observed
+Method:        longitudinal TMLE of a
+               working model (MSM)
+======================================================================================
+                      estimate  std. error         95% CI  p-value    df  support
+--------------------------------------------------------------------------------------
+msm_regimen[              0.49        0.10   [0.27, 0.71]   0.0003  13.9  experimental
+reference:intercept]
+msm_regimen[              0.08        0.18  [-0.29, 0.46]   0.6489  18.3  experimental
+reference:W]
+msm_regimen[              0.02        0.26  [-0.52, 0.55]   0.9464  26.5  experimental
+1.0:intercept]
+msm_regimen[1.0:W]        0.24        0.32  [-0.43, 0.91]   0.4686  26.0  experimental
+======================================================================================
+What each row estimates
+                                   meaning
+--------------------------------------------------------------------------------------
+msm_regimen[reference:intercept]   coefficient of reference:intercept in the
+                                   working model of the plan means
+msm_regimen[reference:W]           coefficient of reference:W in the working
+                                   model of the plan means
+msm_regimen[1.0:intercept]         coefficient of 1.0:intercept in the working
+                                   model of the plan means
+msm_regimen[1.0:W]                 coefficient of 1.0:W in the working model
+                                   of the plan means
+======================================================================================
+What each plan assigns and who followed it to the end
+plan    followed   max weight   effective size   assigns
+--------------------------------------------------------------------------------------
+0.0    53 of 500         22.6               43   0.0 at every time point
+1.0    32 of 500         35.3               26   1.0 at time 1; 0.0 at time 2;
+                                                 0.0 at time 3
+======================================================================================
+Notes:
+[1] msm_regimen[reference:intercept], msm_regimen[reference:W]: Few rows
+    decide this coefficient. cleverly widens its interval for the leverage of
+    those rows and marks it experimental: validation studies checked the
+    widened interval in a few settings at most. This fit has a feature the
+    validation study of its kind does not cover, so cleverly marks
+    msm_regimen[1.0:intercept], msm_regimen[1.0:W] experimental. The numbers
+    are computed as for a validated fit; read the interval with more caution.
+    The full summary gives the reason.
+[2] A coefficient of a projection or a marginal structural model can rest on a
+    few of the fit's rows. When fewer than 40 rows decide it, its interval and
+    p-value use a Student t reference whose degrees of freedom are at most
+    that number less one. The df column gives each estimate's degrees of
+    freedom.
+[3] Each coefficient comes from projecting the plan means onto the working
+    model reference:intercept, reference:W, 1.0:intercept, 1.0:W (identity
+    link). The coefficients are defined whether or not that model holds, and
+    they are its causal coefficients only when it does.
+node 2 [('experimental', (0.3450950871203904, 0.7388680838073811)), ('experimental', (-0.2958665260815392, 0.2551145898643832)), ('experimental', (-0.10764766680144411, 0.4766963207835694)), ('experimental', (-0.19765184436941835, 0.4168154916326973)), ('experimental', (-0.28637714116090035, 0.400959976338563)), ('experimental', (-0.33885782028382005, 0.3511172812991731))]
+                       Longitudinal estimate (LTMLE, working model)
+==========================================================================================
+Question:      working-model projection of    Rows:                                    500
+               the plan means of Y; each row  Time points:                               2
+               is defined below               Out-of-fold predictions:             2 folds
+Outcome:       Y (binary), at the end         Outcome model:                     CellMeans
+Treatment:     A2, A3                         Treatment model:    generalized linear model
+Adjusted for:  W, L2, A1; later: L3           Censoring model:    generalized linear model
+Censoring:     C2, C3; each plan keeps every  Probability limits:                [0.01, 1]
+               unit observed
+Method:        longitudinal TMLE of a
+               working model (MSM)
+==========================================================================================
+                      estimate  std. error           95% CI  p-value      df  support
+------------------------------------------------------------------------------------------
+msm_regimen[             0.542       0.095   [0.345, 0.739]  <0.0001    22.4  experimental
+reference:intercept]
+msm_regimen[            -0.020       0.131  [-0.296, 0.255]   0.8785    18.6  experimental
+reference:L2]
+msm_regimen[             0.185       0.140  [-0.108, 0.477]   0.2019    19.0  experimental
+reference:A1]
+msm_regimen[             0.110       0.151  [-0.198, 0.417]   0.4722    30.5  experimental
+1.0:intercept]
+msm_regimen[1.0:L2]      0.057       0.175  [-0.286, 0.401]   0.7439  normal  experimental
+msm_regimen[1.0:A1]      0.006       0.176  [-0.339, 0.351]   0.9722  normal  experimental
+==========================================================================================
+What each row estimates
+                                   meaning
+------------------------------------------------------------------------------------------
+msm_regimen[reference:intercept]   coefficient of reference:intercept in the
+                                   working model of the plan means
+msm_regimen[reference:L2]          coefficient of reference:L2 in the working
+                                   model of the plan means
+msm_regimen[reference:A1]          coefficient of reference:A1 in the working
+                                   model of the plan means
+msm_regimen[1.0:intercept]         coefficient of 1.0:intercept in the working
+                                   model of the plan means
+msm_regimen[1.0:L2]                coefficient of 1.0:L2 in the working model
+                                   of the plan means
+msm_regimen[1.0:A1]                coefficient of 1.0:A1 in the working model
+                                   of the plan means
+==========================================================================================
+What each plan assigns and who followed it to the end
+plan    followed   max weight   effective size   assigns
+------------------------------------------------------------------------------------------
+0.0    85 of 500         17.1               68   0.0 at every time point
+1.0    59 of 500         15.8               52   1.0 at time 1; 0.0 at time 2
+==========================================================================================
+Notes:
+[1] msm_regimen[reference:intercept], msm_regimen[reference:L2],
+    msm_regimen[reference:A1]: Few rows decide this coefficient. cleverly
+    widens its interval for the leverage of those rows and marks it
+    experimental: validation studies checked the widened interval in a few
+    settings at most. This fit has a feature the validation study of its kind
+    does not cover, so cleverly marks msm_regimen[1.0:intercept],
+    msm_regimen[1.0:L2], msm_regimen[1.0:A1] experimental. The numbers are
+    computed as for a validated fit; read the interval with more caution. The
+    full summary gives the reason.
+[2] A coefficient of a projection or a marginal structural model can rest on a
+    few of the fit's rows. When fewer than 40 rows decide it, its interval and
+    p-value use a Student t reference whose degrees of freedom are at most
+    that number less one. The df column gives each estimate's degrees of
+    freedom.
+[3] Each coefficient comes from projecting the plan means onto the working
+    model reference:intercept, reference:L2, reference:A1, 1.0:intercept,
+    1.0:L2, 1.0:A1 (identity link). The coefficients are defined whether or
+    not that model holds, and they are its causal coefficients only when it
+    does.
+TMLE 2 experimental None False True ParameterEstimate(ate=0.063, 95% CI [-0.064, 0.187], experimental, binary only, n=240)
+record RepeatFit(nuisance=NuisanceEstimates(propensity=Propensity(values=array([[0.31338345, 0.68661655],
+       [0.49703033, 0.50296967],
+       [0.53244617, 0.46755383],
+       [0.51804243, 0.48195757],
+                               Effect estimate (TMLE)
+==============================================================================
+Question:      average effect of A2 on  Rows:                              240
+               Y (1 compared with 0)    Treated share:                   0.492
+Outcome:       Y (binary)               Out-of-fold predictions:       2 folds
+Adjusted for:  W, L2                    Outcome model:      generalized linear
+Meth
+TMLE 3 experimental None False True ParameterEstimate(ate=0.064, 95% CI [-0.060, 0.184], experimental, binary only, n=240)
+TMLE 4 experimental None False True ParameterEstimate(ate=0.064, 95% CI [-0.059, 0.185], experimental, binary only, n=240)
+TMLE 5 supported T05.binary False True ParameterEstimate(ate=0.060, 95% CI [-0.063, 0.180], binary only, n=240)
+LTMLE 2 experimental None False True ParameterEstimate(ey_regimen[always]=0.621, 95% CI [0.487, 0.739], experimental, n=240)
+record LongitudinalRepeat(folds=Folds(assignment=array([0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0,
+       0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0,
+       1, 0,                         Longitudinal estimate (LTMLE)
+==============================================================================
+Question:      mean Y under plan        Rows:                              240
+               always                   Time points:                         2
+Outcome:       Y (binary), at the end   Out-of-fold predictions:       2 folds
+Treatment:     A1, A2                   Outcome model:      generalized linear
+A
+LTMLE 3 experimental None False True ParameterEstimate(ey_regimen[always]=0.593, 95% CI [0.462, 0.712], experimental, n=240)
+LTMLE 4 experimental None False True ParameterEstimate(ey_regimen[always]=0.619, 95% CI [0.493, 0.730], experimental, n=240)
+LTMLE 5 experimental None False True ParameterEstimate(ey_regimen[always]=0.598, 95% CI [0.471, 0.714], experimental, n=240)
+SDR 2 experimental None False True ParameterEstimate(ey_regimen[always]=0.620, 95% CI [0.485, 0.738], experimental, n=240)
+record LongitudinalRepeat(folds=Folds(assignment=array([0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0,
+       0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0,
+       1, 0,                          Longitudinal estimate (SDR)
+==============================================================================
+Question:      mean Y under plan        Rows:                              240
+               always                   Time points:                         2
+Outcome:       Y (binary), at the end   Out-of-fold predictions:       2 folds
+Treatment:     A1, A2                   Outcome model:      generalized linear
+Ad
+SDR 3 experimental None False True ParameterEstimate(ey_regimen[always]=0.594, 95% CI [0.464, 0.712], experimental, n=240)
+SDR 4 experimental None False True ParameterEstimate(ey_regimen[always]=0.618, 95% CI [0.492, 0.730], experimental, n=240)
+SDR 5 experimental None False True ParameterEstimate(ey_regimen[always]=0.598, 95% CI [0.471, 0.713], experimental, n=240)
+IPSI 2 experimental None False True ParameterEstimate(ey_regimen[tilted]=0.573, 95% CI [0.503, 0.640], experimental, n=240)
+record LongitudinalRepeat(folds=Folds(assignment=array([0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0,
+       0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0,
+       1, 0,                          Longitudinal estimate (IPSI)
+==============================================================================
+Question:      mean Y under plan        Rows:                              240
+               tilted                   Time points:                         2
+Outcome:       Y (binary), at the end   Out-of-fold predictions:       2 folds
+Treatment:     A1, A2                   Outcome model:      generalized linear
+A
+IPSI 3 experimental None False True ParameterEstimate(ey_regimen[tilted]=0.571, 95% CI [0.502, 0.638], experimental, n=240)
+IPSI 4 experimental None False True ParameterEstimate(ey_regimen[tilted]=0.576, 95% CI [0.506, 0.642], experimental, n=240)
+IPSI 5 experimental None False True ParameterEstimate(ey_regimen[tilted]=0.574, 95% CI [0.504, 0.640], experimental, n=240)
+check 2 True 11 0.3292577886106955 [-0.14161641]
+check 3 True 11 0.8652253053148332 [-0.12561186]
+check 4 True 11 0.8417183461511688 [-0.12609104]
+check 5 False 11 0.9736142202269712 [-0.12411976]

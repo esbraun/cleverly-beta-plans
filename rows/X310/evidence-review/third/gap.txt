@@ -1,0 +1,4 @@
+5 ran Estimate gap -0.10 SE (in sample 0.06721, cross-fitted 0.07369). In-sample to out-of-fold risk ratio: propensity 0.994, outcome 0.978.
+5 ran Estimate gap -0.10 SE (in sample 0.06721, cross-fitted 0.07369). In-sample to out-of-fold risk ratio: propensity 0.994, outcome 0.978.
+2 ran Estimate gap +0.28 SE (in sample 0.06721, cross-fitted 0.0495). In-sample to out-of-fold risk ratio: propensity 0.985, outcome 0.898.
+2 ran Estimate gap +0.28 SE (in sample 0.06721, cross-fitted 0.0495). In-sample to out-of-fold risk ratio: propensity 0.985, outcome 0.898.

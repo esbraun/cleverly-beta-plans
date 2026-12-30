@@ -1,0 +1,131 @@
+5 1 point
+fit ['9ed73fc43ed4faf69096665b45a573964f0ad1214e765173c666cda555390af7'] [['7915b0715a62ddda3c05ef106520f93bf96348e813c361085ac7602d42df539a']]
+curve 203d4ca670ef64427cb6107ac2329e21b6a1926708e8ab6643a806ca21c30bd7
+rr da42dd2e9567fd0b9183f8297b4a2cdb7d7b11aad2a4bb5e634bf1ec607d8e48
+bound ['405484fd8975e049ea51d0aca4251e7958658771ef783bb8ffbc47e4aaf61e57']
+direct ['7915b0715a62ddda3c05ef106520f93bf96348e813c361085ac7602d42df539a']
+fit ['9ed73fc43ed4faf69096665b45a573964f0ad1214e765173c666cda555390af7'] [['7915b0715a62ddda3c05ef106520f93bf96348e813c361085ac7602d42df539a']]
+curve 203d4ca670ef64427cb6107ac2329e21b6a1926708e8ab6643a806ca21c30bd7
+rr da42dd2e9567fd0b9183f8297b4a2cdb7d7b11aad2a4bb5e634bf1ec607d8e48
+bound ['405484fd8975e049ea51d0aca4251e7958658771ef783bb8ffbc47e4aaf61e57']
+direct ['7915b0715a62ddda3c05ef106520f93bf96348e813c361085ac7602d42df539a']
+5 1 adaptive
+adaptive ['d13880fce95a34905b1bae3073bf25ef87a6854d13495b09e643d897477d0585', '09b687e950020dcebe6dd4e3ad7f9637ac4843123f602e6b27d76bb7cf73e7f9', '8173a1171f6fc10fcca24d7540657bd063ee91f6b2536d56d50fe878e3cd4fd1'] 75257da6710b4f803d24883221261cfb39621dee7995526ca73bd6968f36eead
+5 1 long
+long ['86464ba3343954b26e4f5ba7d8b4ff33f7e30fb7c9b8402dad2d1f0051dcebf9', 'a1b23d3b6d8fa6786aea1856d515ca1f69a9e1d6b3826868b9983ab5d981b91f', 'f8771b78d5f8cdcb00e3edc0e22e6dc180dcfa0e4b77cce71e49cd3052449c20'] [['86464ba3343954b26e4f5ba7d8b4ff33f7e30fb7c9b8402dad2d1f0051dcebf9', 'a1b23d3b6d8fa6786aea1856d515ca1f69a9e1d6b3826868b9983ab5d981b91f', 'f8771b78d5f8cdcb00e3edc0e22e6dc180dcfa0e4b77cce71e49cd3052449c20']]
+confounding True 0cae12262e8464e846f6664cd5e52f158b1362fbeec5f9026f30be875c8e4f8a
+noise PlannedRefits(refits=2, learner fits=at most 60, upper bound) 784bb37362e7ad2dc04d7a11968e4893bbc989974f410d938eba19109ebcaba4
+price Plans 10 to 80 refits, stopping when the Delta(0.5) interval is 0.05 SE wide or less.
+replay 9d570bfa76a7cb641f08a1b1298944322f771516d14a7c06fd0cbad331792312
+5 1 boot
+bootstrap TMLE ['c62b5676e98af96bc69c73d36adb9c7b2f14e0d64e064f97de66b4e950e5275f']
+bootstrap LTMLE ['6c05af32e54717d047a489180872997c78c4503e4474f7d0f70a1a753c845619']
+5 1 plan
+plan False Refused before any refit: the in-sample refit is refused by the estimator: split_plan requires enabled cross-fitting with at least two folds. This fit was configured under a fold policy this version refuses, which a copied or modified estimator can still carry.
+plan True Estimate gap -0.05 SE (in sample 0.06721, cross-fitted 0.07038). In-sample to out-of-fold risk ratio: propensity 0.979, outcome 0.965.
+                                Estimate: ate
+==============================================================================
+Estimand:  ate                          Reference:    MOVER (range-logit arms)
+Scale:     difference                   Rows:                              240
+==============================================================================
+      estimate   std. error            95% CI    p-value   support
+------------------------------------------------------------------------------
+ate      0.070        0.062   [-0.052, 0.189]     0.2586   experimental
+==============================================================================
+Notes:
+[1] No validation study covers this kind of fit, so cleverly marks ate
+    experimental. The numbers are computed as for a validated fit; read the
+    interval with more caution. The full summary gives the reason.
+[2] ate: Binary inference applies only if the population outcome can take only
+    0 and 1. Observed zeros and ones cannot rule out unseen costs. If other
+    values are possible, do not rely on this interval or its support label.
+[3] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+5 3 point
+fit ['68b7a1b0b12972d6f58b054a32c975c5ecfd9e1c2468d019247d658fc9f78ee2'] [['3b53d34988abbdf5e9c2ac5e689c49b1792a5cc5884363d36c23f1698c4ad32a'], ['05ab9fac268cbc55ef8215870d182c74f022715f3e985f3a69583baee5a3a5a1'], ['e057dffb14defa8920a240f57304dd7daf4c653290cee63dfc9e858df66b1622']]
+curve 1cc6ac194c589d62ca39012b24da3798129081f96405b28b4dca6211570114e9
+rr e5b5a255b3704a523601dba7b0efa151260e2fcb54aafe67de69a89ce25f911a
+bound ['b7e425f1f3c93a0cff4b30123c2786559b6ffb127e9cf358f4810fa55ebe6914', 'f8da10c912d35aa1b683913d239ac12e71858f2df81a52706f9d9fbfda5ee8a3', '1e5c8672f2ae458f4b45294a8d2cea8e3da9824000fcfb6c4108fa00aa2bd8e5']
+direct ['3b53d34988abbdf5e9c2ac5e689c49b1792a5cc5884363d36c23f1698c4ad32a', '05ab9fac268cbc55ef8215870d182c74f022715f3e985f3a69583baee5a3a5a1', 'e057dffb14defa8920a240f57304dd7daf4c653290cee63dfc9e858df66b1622']
+fit ['68b7a1b0b12972d6f58b054a32c975c5ecfd9e1c2468d019247d658fc9f78ee2'] [['3b53d34988abbdf5e9c2ac5e689c49b1792a5cc5884363d36c23f1698c4ad32a'], ['05ab9fac268cbc55ef8215870d182c74f022715f3e985f3a69583baee5a3a5a1'], ['e057dffb14defa8920a240f57304dd7daf4c653290cee63dfc9e858df66b1622']]
+curve 1cc6ac194c589d62ca39012b24da3798129081f96405b28b4dca6211570114e9
+rr e5b5a255b3704a523601dba7b0efa151260e2fcb54aafe67de69a89ce25f911a
+bound ['b7e425f1f3c93a0cff4b30123c2786559b6ffb127e9cf358f4810fa55ebe6914', 'f8da10c912d35aa1b683913d239ac12e71858f2df81a52706f9d9fbfda5ee8a3', '1e5c8672f2ae458f4b45294a8d2cea8e3da9824000fcfb6c4108fa00aa2bd8e5']
+direct ['3b53d34988abbdf5e9c2ac5e689c49b1792a5cc5884363d36c23f1698c4ad32a', '05ab9fac268cbc55ef8215870d182c74f022715f3e985f3a69583baee5a3a5a1', 'e057dffb14defa8920a240f57304dd7daf4c653290cee63dfc9e858df66b1622']
+5 3 adaptive
+adaptive ['cacd29ec4d0d56852532505effc4e39e023dd2adf8bdd80086c9e08b50a796b0', '4596730f682814176a3a9b73973363ed74b98d3f927ee9da07df9fdc235ce318', '3552c816797eb327bc3c8530fa856808964ad0fcd8a07392bfbd337ca3f55b85'] 11ebfa0342e1bcc5f1ef6823c1d3f590cc367fd2514f2bfe8dc262d4362a8a62
+5 3 long
+long ['dc50b7d1862046ddef97f6a041d29123b706db7602a09ea70163645a1e6ca6a1', '92559d22ab4de7ba978a0138a64a0f5fa74e02b74a8856d5578f8b15f2c1372b', 'bab240a8948d7f2310f03408fb295d9b0ef1625733e98030fbba581080671b81'] [['d04643bddaab7ef56b36a05eba3f771f2e7600bba1f81aaec2135572be43ce55', '6dc6ed370dc5a2183b7b5c51435aff688384825d2384049d280e7b15cf187f0b', 'b8785ba91f523b182521bdc890f5e8b6dfc377a7fe099d9366c84ccea4477795'], ['dc50b7d1862046ddef97f6a041d29123b706db7602a09ea70163645a1e6ca6a1', 'b487aa0d62ccb636d03977d66aa41e0c77268dc1d42eb928a74624301f8a1f71', '5d3f62b51a4a3977416daa438357a1995a2af1b378e4f5c974440b0fb43500fe'], ['0729b8840d5eac03458bd6cbd34d64bf7effb2e20660d89f7654f72c19462fcb', '92559d22ab4de7ba978a0138a64a0f5fa74e02b74a8856d5578f8b15f2c1372b', 'bab240a8948d7f2310f03408fb295d9b0ef1625733e98030fbba581080671b81']]
+confounding True b79579781fa663c2e6f3a4bcba1988bdcb7ef36c8553dc51e7c86712608b93a6
+noise PlannedRefits(refits=2, learner fits=at most 180, upper bound) a7e9d37873e0559245a3c7b2f16840ca5db989d837514b85e95f168e67228604
+price Plans 10 to 80 refits, stopping when the Delta(0.5) interval is 0.05 SE wide or less.
+replay fd3975e5062adef42a1a1888ba68ae1288e0fbc9306a891e3fb9eee40ea85659
+5 3 boot
+bootstrap TMLE ['3c8a593a9c64f27fee4fbeb4724e68f232d066d89ba084ed3e6fd9daf300f1c8']
+5 3 plan
+plan False Refused before any refit: the in-sample refit is refused by the estimator: split_plan requires enabled cross-fitting with at least two folds. This fit was configured under a fold policy this version refuses, which a copied or modified estimator can still carry.
+plan True Estimate gap -0.03 SE (in sample 0.06721, cross-fitted 0.06902). In-sample to out-of-fold risk ratio: propensity 0.979, outcome 0.965.
+                                Estimate: ate
+==============================================================================
+Estimand:  ate                          Reference:    MOVER (range-logit arms)
+Scale:     difference                   Rows:                              240
+==============================================================================
+      estimate   std. error            95% CI    p-value   support
+------------------------------------------------------------------------------
+ate      0.070        0.062   [-0.052, 0.189]     0.2586   experimental
+==============================================================================
+Notes:
+[1] No validation study covers this kind of fit, so cleverly marks ate
+    experimental. The numbers are computed as for a validated fit; read the
+    interval with more caution. The full summary gives the reason.
+[2] ate: Binary inference applies only if the population outcome can take only
+    0 and 1. Observed zeros and ones cannot rule out unseen costs. If other
+    values are possible, do not rely on this interval or its support label.
+[3] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+2 3 point
+fit ['0667f60a67970bf664e20f5cc3aa5d849fae112947cfc99ea692421750463811'] [['d1356417f0e66fe8c81dddb62e2922eb4cc8aeae267e8e1c34ed3e1ad99bc9e1'], ['6ba2ff0dc5eb32ed09c0c6deccf8f7e14795acafcc957aa47a51fc8812f0848b'], ['33b975f07d99688f50284e1aa0be720c8332103bc17888f58d4fdad4d9e41930']]
+curve e3ccc3de22093fb2917f60a37b0857a081293c9b0d496c8ccc11ad595ca44515
+rr 74e64dbfd101d20596ec23950f742f0cc20ed2d3d0c5934bf5a3cc59f9022255
+bound ['30cce37bb7af3494d6e9ca3e6eb156d99f20beb3347ada7e35c48f50651f5174', '9469c52b7038b65bb8d229bced202db458d1d109c63440ca4f6841ce23b4a09d', 'd9b74b6381dd2e3056ac6069b4ddcb5aaa659895212e437b1a7a9ad3322c51e0']
+fit ['0667f60a67970bf664e20f5cc3aa5d849fae112947cfc99ea692421750463811'] [['d1356417f0e66fe8c81dddb62e2922eb4cc8aeae267e8e1c34ed3e1ad99bc9e1'], ['6ba2ff0dc5eb32ed09c0c6deccf8f7e14795acafcc957aa47a51fc8812f0848b'], ['33b975f07d99688f50284e1aa0be720c8332103bc17888f58d4fdad4d9e41930']]
+curve e3ccc3de22093fb2917f60a37b0857a081293c9b0d496c8ccc11ad595ca44515
+rr 74e64dbfd101d20596ec23950f742f0cc20ed2d3d0c5934bf5a3cc59f9022255
+bound ['30cce37bb7af3494d6e9ca3e6eb156d99f20beb3347ada7e35c48f50651f5174', '9469c52b7038b65bb8d229bced202db458d1d109c63440ca4f6841ce23b4a09d', 'd9b74b6381dd2e3056ac6069b4ddcb5aaa659895212e437b1a7a9ad3322c51e0']
+2 3 adaptive
+adaptive ['a3b9f27e994a93523757be51e53c7fb1e8e5622ece803025f37d0817a0373d8f', '745db8c85d8868c176a93f59fb300c9a1723ea5eb9902b8ee1b4d6e4e685b9f6', '2912a5f6c571d02f0f42a30f99db2bed5175ca2a349c44ef85b5772a283a19a8'] 4ac649d7505dbed3c38d98bcad9b0f40329aadd77fcec6865498c65a48a42bb1
+2 3 long
+long ['1082eb6ca36543c9faae3cfbec517f531d56e2e6ab8f3be5e94325d89ca08536', '5ef9b0f27effd655e1dba52e78b8ccba44d674435453d3aee6b24e41a8aabb30', 'd42434880d357121456d80e910227331d6d7f0d9e1e2b6acbe5a6c6c72687e82'] [['7c71c06502fcab183f9f74ea00acf3f67e7a0a192e4f9bf2fa0765b5dc30af4b', '6fb8b7d5f5e9a203fb051635e26932d52e08e1757dc5bd1112f5fcd51065850b', '6310faf1c2cf60bca7fdaddd4aa3c68350f4867b7be70e7e08df341425e7b31d'], ['c594ebb7d33eb517fb485de812e0751dafdb5c3b9dc7d1aa92e7132bf18ede06', '55c325673cd00f39619924120da92cd0b6e45631e9bc927facf4c9d747bab63f', 'd42434880d357121456d80e910227331d6d7f0d9e1e2b6acbe5a6c6c72687e82'], ['1082eb6ca36543c9faae3cfbec517f531d56e2e6ab8f3be5e94325d89ca08536', '695396ba1f552829d1e135ce7df5af3151b28e4395d598921d34e1e20daf0f99', '62b7e92f47ae362cb3567fd84ae40c8c3ec28be12563ddc502ed3e0c464ad869']]
+confounding True 97b7ceb87e99c37f6b5b11582236ebf9f8a5563bac6a866b29499c606b191c47
+noise PlannedRefits(refits=2, learner fits=at most 72, upper bound) 5a45606ba33aad44c38dcf28f41e9950ac1efaff91bfa22cdbc2ad30408ce315
+price Plans 10 to 80 refits, stopping when the Delta(0.5) interval is 0.05 SE wide or less.
+replay 965944ed0e785b3d6bc97aa55cdac7b30684d9624829249cd9e8e7ed47aecdc5
+2 3 boot
+bootstrap TMLE ['f10c5a114bc71adac1ca0dcf921f8818a40546f4b94e4f3c0d2ba9d7883696dd']
+2 3 plan
+plan False Refused before any refit: the in-sample refit is refused by the estimator: split_plan requires enabled cross-fitting with at least two folds. This fit was configured under a fold policy this version refuses, which a copied or modified estimator can still carry.
+plan True Estimate gap +0.17 SE (in sample 0.06721, cross-fitted 0.05669). In-sample to out-of-fold risk ratio: propensity 0.948, outcome 0.960.
+                                Estimate: ate
+==============================================================================
+Estimand:  ate                          Reference:    MOVER (range-logit arms)
+Scale:     difference                   Rows:                              240
+==============================================================================
+      estimate   std. error            95% CI    p-value   support
+------------------------------------------------------------------------------
+ate      0.046        0.062   [-0.075, 0.165]     0.4624   experimental
+==============================================================================
+Notes:
+[1] No validation study covers this kind of fit, so cleverly marks ate
+    experimental. The numbers are computed as for a validated fit; read the
+    interval with more caution. The full summary gives the reason.
+[2] ate: Binary inference applies only if the population outcome can take only
+    0 and 1. Observed zeros and ones cannot rule out unseen costs. If other
+    values are possible, do not rely on this interval or its support label.
+[3] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
