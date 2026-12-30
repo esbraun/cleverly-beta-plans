@@ -1,0 +1,2 @@
+0 2 [0.539526, 0.539526, 0.120213, 0.539526, 1.460474] ['unmeasured_estimand_plugin', 'unmeasured_estimand_plugin', 'unmeasured_estimand_plugin', 'unmeasured_estimand_plugin', 'unmeasured_estimand_plugin'] [0, 1, 0, 0, 0]
+1 0 [0.574896, 0.767402, 0.155583, 0.574896, 1.425104] ['unmeasured_estimand_plugin', 'unmeasured_estimand_plugin', 'unmeasured_estimand_plugin', 'unmeasured_estimand_plugin', 'unmeasured_estimand_plugin'] [0, 1, 0, 0, 0]
