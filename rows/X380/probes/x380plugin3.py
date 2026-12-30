@@ -1,2 +1,0 @@
-import guard
-guard.install()

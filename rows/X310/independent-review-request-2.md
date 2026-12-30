@@ -11,7 +11,7 @@ Read only what changed since, in this order.
 3. **What the page says** of the two-fold study with round 2 of `TMLE` and the final reading of `BlipProjection` (`docs/technical-reference/cv-tmle.md`, "One split of two folds"), against
    `tests/canonical/two_fold/round-*/reading.json` and [round 1](readings/round-1.md). The refusal itself, its four estimators and support above the measured count are settled by Eric.
 
-Known and accepted: `SurvivalCTMLE` and `SurvivalDRTMLE` still run at 2 to 4 folds and read `experimental`; [X380](../X380/scope.md) will change some standard errors of `BlipProjection` later.
+Known and accepted: `SurvivalCTMLE` and `SurvivalDRTMLE` still run at 2 to 4 folds and read `experimental`; X380 (closed, cleverly-tmle #1371) will change some standard errors of `BlipProjection` later.
 The twins tutorial is still being re-run, so its outputs change after this commit; nothing else will.
 
 Report to `rows/X310/independent-review-2.md`, with a short seeded script for each blocker or major.

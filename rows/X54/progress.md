@@ -2,7 +2,7 @@
 
 ## Current state (2026-12-28, thread "Register X54 S-l3 minimum cluster counts")
 
-- Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). S-l2 (#1318) and S-l3 (#1324) merged too. The rerun of S-l3's low counts waits for [X380](../X380/scope.md).
+- Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). S-l2 (#1318) and S-l3 (#1324) merged too. X380 merged (cleverly-tmle #1371); the rerun of S-l3's low counts waits for X353 and X385 ([cost](rerun-l3-cost.md)).
 - cleverly-tmle `claude/x54-l3-rerun-register` (`f5dd80ad`, not merged) holds the first rerun in the record, a record check of every lost fit, a stamp for several reruns, and main up to `15be3f69`. Main keeps the raised entries of #1324 until it merges.
 - The outputs of the second rerun are on plans branches `claude/x54-l3-rerun2-V0` to `-V7` (code `3bfad3c2`), those of the first on `claude/x54-l3-rerun-W0` to `-W7`.
 - After X380: refit the first draws of every rerun configuration (`diag/l3-rerun2/probe.py` and `compare.py`). At `15be3f69`, 10 draws of 4,680 configurations hid no interval and moved no estimate by over 0.02 standard errors, so only the jumps matter. Rerun in full the cross-fitted cells that lose fits, and any other cell whose standard errors the fix moves. Then add both reruns and the new one with `add_rerun`, regenerate the primary, repeat both reviews, and open the PR.
