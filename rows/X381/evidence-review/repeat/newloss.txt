@@ -1,0 +1,16 @@
+22 experimental supported 7.0
+risk_difference supported influence_curve [94.9060284482238]
+calibration[(intercept)] supported influence_curve [118.55430302811213]
+calibration[S] supported influence_curve [212.10809957694326]
+risk_difference supported influence_curve [94.90602730903078]
+calibration[(intercept)] supported influence_curve [118.55430327681792]
+calibration[Z] supported influence_curve [212.10809881450822]
+risk_difference[S - Z] experimental influence_curve [38.15568032893507]
+165 experimental supported 7.0
+risk_difference supported influence_curve [137.97920300106284]
+calibration[(intercept)] supported influence_curve [109.48453080141192]
+calibration[S] supported influence_curve [176.16635052045737]
+risk_difference supported influence_curve [137.97920169138422]
+calibration[(intercept)] supported influence_curve [109.48453120981915]
+calibration[Z] supported influence_curve [176.16635064219147]
+risk_difference[S - Z] experimental influence_curve [39.270420016256146]
