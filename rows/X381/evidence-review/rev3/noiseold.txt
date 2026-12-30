@@ -1,0 +1,8 @@
+3880 1e-12 [False, 2.0, nan, nan, nan, np.float64(0.523076517573063), np.float64(1.6265059530027015), np.True_]
+1e-12 100 mean [ 0.          2.                 nan         nan         nan -0.14111457
+  0.93465576  0.72      ] sd 1.084515947980422 minmax [nan nan nan] [nan nan nan] supported misses 0.0
+Counter()
+3880 1e-08 [False, 2.0, nan, nan, nan, np.float64(0.5230778984050906), np.float64(1.6265003010299457), np.True_]
+1e-08 100 mean [ 0.          2.                 nan         nan         nan -0.14111382
+  0.93465333  0.72      ] sd 1.0845158513514066 minmax [nan nan nan] [nan nan nan] supported misses 0.0
+Counter()
