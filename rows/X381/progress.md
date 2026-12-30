@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: second attempt stopped before a plan. See the [derivation and numerical check](second-attempt.md).
-- Branches, PRs and running jobs: none.
-- Open decisions: none. The [decision](decision.md) was corrected after the second attempt.
-- Next step: the third attempt. Start from the trial in [second-attempt.md](second-attempt.md), section 3 (`probes/centred.py`), settle the two added points, go on with the attacks on labels, saved results and contrasts, then recount the studies.
+- State: [plan rev 1](plan.md) is written and waits for its independent challenge.
+- Branches, PRs and running jobs: none. The trial is [prototype.patch](probes/third/prototype.patch), against cleverly-tmle `3e2fe8ff`.
+- Open decisions: none.
+- Next step: check the challenge's findings by running its scripts, then amend. The build waits for X345.
 
 ## Log
 
@@ -16,3 +16,4 @@
 - 2026-12-30: decision on what the repair must deliver.
 - 2026-12-30: Second attempt reproduced S1 and passed the exact point check. The [paired rate probe](probes/log_rate.py) disproved the requested rate for fixed wrong regressions.
 - 2026-12-30: decision corrected; the row is free for its third plan attempt.
+- 2026-12-30: third attempt: requirement corrected, [probes](probes/third/README.md) run, plan rev 1 written.
