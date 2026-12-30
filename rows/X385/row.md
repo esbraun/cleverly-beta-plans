@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: independent review of plan rev 4: the floors are closed, one blocker on working models is still open, with a tested fix
-owner: free for the session that writes rev 5
-next: plan rev 5, limited to the findings of the [review of rev 4](independent-plan-review-rev4.md), then the same reviewer reads that amendment. The build waits until X345 and X353 are merged
-hold: no build until an independent review finds finding 1 and 2 of [independent-plan-review-rev4.md](independent-plan-review-rev4.md) closed
+status: independent review of plan rev 5: the rule is ready to build, two edits to section 5 (studies) are still due
+owner: free for the session that makes the two edits
+next: put the two fixes of the [review of rev 5](independent-plan-review-rev5.md) into section 5, then the reviewer compares the text. The gate list of the replay can be made now. The build waits until X345 and X353 are merged
+hold: no build until section 5 has the fixes of finding 1 and 2 of [independent-plan-review-rev5.md](independent-plan-review-rev5.md) and the reviewer has compared the text
 ---
 
 ## Log
@@ -21,3 +21,4 @@ hold: no build until an independent review finds finding 1 and 2 of [independent
 - 2026-12-30: [plan rev 4](plan.md) tests working models by separate groups and puts all 281 reachable entries of the floor table at 40 ([answers](rev4-answers.md)).
 - 2026-12-30: the [independent review](independent-plan-review-rev4.md) of rev 4 finds 1 blocker, 1 major and 4 minors. The blocker: with a centred or scaled group code the exact arithmetic misses 21 of 21 intervals that all fail. A floating-point form catches them. The major: the floor steps do not fit with X353, which lands first.
 - 2026-12-30: the old few-cluster draws come out equal, and X337 changed the fits ([check](draws-check.md)). The replay of section 5 must compare two fits on one library. X337 left no record for `few-cluster-longitudinal-designs`.
+- 2026-12-30: [plan rev 5](plan.md) answers the review of rev 4 ([answers](rev5-answers.md)). The [independent review](independent-plan-review-rev5.md) closes both findings and the minors. It finds 2 majors in section 5: nine floors of one-visit fits are missing, and the replay is far too wide. With the fix the replay costs at most 160 CPU-hours.
