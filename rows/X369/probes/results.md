@@ -28,5 +28,9 @@ blip   J=  30 b0=0.3 n=1200 bias +0.0002 SD 0.1070 | ic: mean SE 0.0981 rms 0.09
 
 ## Probes for rev 2
 
-4. `ties.py`: standard error over the true spread, and coverage, by the gap between the two best policies. A cluster-mean model with no library call. Output: [output-ties.txt](output-ties.txt).
+4. `ties.py`: standard error over the true spread, and coverage, by the gap between the two best policies. A cluster-mean model with no library call. Since rev 3 its default has the shipped cluster multiplier. Output: [output-ties.txt](output-ties.txt).
 5. `oracle.py`: test T1 of the plan, on a copy of the library with `held.patch`. Refits by hand, on the path that holds nothing, equal the fit's in every bit. Four mutations of the holding code each break the equality. Output: [output-oracle.txt](output-oracle.txt).
+6. `own_choice.py`: the choice reads a covariate and not the outcome. Output: [output-own-choice.txt](output-own-choice.txt).
+7. `library_ties.py`, read by `read_library.py`: `LTMLE` fits at a cut and at a tie, [declared first](library-ties-declared.md). Output: [output-library-ties.txt](output-library-ties.txt), samples: [library-ties](library-ties).
+8. `converge.patch`, on top of `held.patch`: a refit that did not converge is a failed refit. Tried on seeds 369 to 383 of the review's `convergence.py` with `step_bound=.1, max_iter=5`: every fit with a flagged refit is withheld and every other fit keeps its number. Columns of [output-converge.txt](output-converge.txt): seed, limit, full fit converged, failed refits, (standard error, recorded failures), then a flag per refit.
+9. `floor_flags.py`: refits that did not converge in the first draws of a registered study's jackknife cells: 0 of 2,808 ([output](output-floor-flags.txt)).

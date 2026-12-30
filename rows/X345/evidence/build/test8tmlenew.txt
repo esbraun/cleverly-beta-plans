@@ -1,3 +1,0 @@
-207 passed, 112 warnings in 39.72s
-study paths
-tests/canonical/asymmetric-refit/canonical-ltmle-crossfit/settle.csv

@@ -7,12 +7,12 @@ studies' own registered seeds where a table says "registered draws".
 
 | script | question |
 | --- | --- |
-| `today.py` (in `rows/X345/probes/rev6/`) | which routes still show an interval for a constant arm or level on that commit |
+| `today.py` (in `rows/X345/probes/rev6/` at `8fef39ef`) | which routes still show an interval for a constant arm or level on that commit |
 | `level_rule.py` | prototype of section 2.2a: reads finished fits, changes nothing |
 | `levels_sim.py LAW EST SEED0 DRAWS` | coverage of the plug-in and of the supplement on draws with a constant level |
 | `count_sdr.py`, `count_ltmle.py` | the rule on the flagged draws of the two repeated-outcome studies |
 | `exact.py KEY SHARD SHARDS` | the rule on every registered draw of the two-node studies with a dynamic rule |
-| `expected.py KEY`, `expected_point.py KEY` (in `rows/X345/probes/rev6/`) | expected number of draws with a constant level or arm, per fit set |
+| `expected.py KEY`, `expected_point.py KEY` (in `rows/X345/probes/rev6/` at `8fef39ef`) | expected number of draws with a constant level or arm, per fit set |
 | `floors_replay.py FAMILY DESIGN DRAWS SECONDS` | intervals newly withheld at and above the few-cluster floors |
 
 ## 1. Today's main
