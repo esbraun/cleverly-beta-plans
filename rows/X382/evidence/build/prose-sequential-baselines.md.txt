@@ -1,0 +1,9 @@
+
+5 sentence(s) over 30 words.
+     5  longest  48w at line 193   docs/technical-reference/sequential-baselines.md
+    line 193, 48w: A bootstrap with above 1 adds every started worker process and 1.35 times one replicate pe
+    line 213, 48w: The fitted runs span 5,000 to 60,000 units, 2 to 5 nodes, 33 to 113 history columns, 34 to
+    line 168, 37w: runs on these fits, and the simulated common-cause surface replays them, as which operatio
+    line 193, 37w: Each phase is a sum of array sizes times fitted constants, except the second design of a p
+    line 59, 33w: A competing-risk fit replaces the hazard product by the Aalen-Johansen sum $F_j(k) = \sum_
+  Split one only where it carries more than one idea.

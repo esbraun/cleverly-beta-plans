@@ -1,0 +1,23 @@
+_fluctuate_node , rows) -> , fitted_on) test_target_and_initial_use_the_same_observations AssertionError 
+_fluctuate_node [rows] == constant -> [fitted_on] == constant test_target_and_initial_use_the_same_observations AssertionError 
+_fluctuate_node obs_weights > -> loss_weights > test_target_and_initial_use_the_same_observations AssertionError 
+_fluctuate_node_ruled , rows) -> , fitted_on) test_target_and_initial_use_the_same_observations AssertionError 
+_fluctuate_node_ruled [rows] == constant -> [fitted_on] == constant test_target_and_initial_use_the_same_observations AssertionError 
+_fluctuate_node_ruled obs_weights > -> loss_weights > test_target_and_initial_use_the_same_observations AssertionError 
+_fluctuate_node_bounded , rows) -> , fitted_on) test_target_and_initial_use_the_same_observations AssertionError 
+_fluctuate_node_bounded [rows] == constant -> [fitted_on] == constant test_target_and_initial_use_the_same_observations AssertionError 
+_fluctuate_node_bounded obs_weights > -> loss_weights > test_target_and_initial_use_the_same_observations AssertionError 
+_fit_node_regression  & (data.weights > 0.0) ->  test_per_arm_and_planned_fits AssertionError 
+constant_nodes  & (fit.obs_weights > 0.0) ->  test_exact_law Failed DID NOT WARN. No warnings of type (<class 'cleverly.exceptions.DataWarning'
+boundary_cells  & (fit.obs_weights > 0.0) ->  test_saved_consumers ValueError not enough values to unpack (expected 1, got 0)
+plan_recursion  & (weights > 0.0) ->  test_per_arm_and_planned_fits AssertionError 
+_untargeted_recursion_in_fold  & (data.weights > 0.0) ->  test_folds_and_saved_steps AssertionError 
+_recursion  & (data.weights > 0.0) ->  test_folds_and_saved_steps AssertionError 
+_recursion  & (data.weights > 0.0) ->  test_incremental_training_and_repeated_outcome AssertionError 
+_stitch_cell  & (data.weights > 0.0) ->  test_joint_candidates KeyError 1
+_constant_node  & (obs_weights > 0.0) ->  test_riesz_cross_fit CleverlyError the Riesz fluctuation of member 'a' at stage 0 (paper stage 1) has no direc
+_longitudinal_nuisances  & (fit.obs_weights > 0.0) ->  test_saved_consumers AssertionError 
+fit_ipw_cell masks.following(time) & (weights > 0.0) -> masks.following(time) test_deletion AssertionError 
+fit_ipw_cell masks.following(horizon) & (weights > 0.0) -> masks.following(horizon) test_ht_end_of_study AssertionError 
+fit_regimens_msm prepared[k].fitted_on) -> prepared[k].fitted_on & (data.weights > 0)) test_pooled_refusal_reads_all_followers CapabilityError every follower of regimen(s) ['a'] holds one outcome value, 0 or 1, at time
+survived []

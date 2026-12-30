@@ -1,0 +1,19 @@
+Exposed of 200 [7, 11, 18, 26, 47, 67, 73, 80, 95, 102, 115, 138, 144, 188]
+base SDR False 7 [('risk_regimen[a @ t=2]', 0.20283403681764975, 'influence_curve', 0.026968868449739256, 'experimental'), ('risk_regimen[b @ t=2]', 0.34045509384703626, 'influence_curve', 0.030374713295951948, 'experimental'), ('ate_regimen[a vs b @ t=2]', -0.1376210570293865, 'influence_curve', 0.04056104061464709, 'experimental')]
+base SDR False {('influence_curve', 'influence_curve', 'influence_curve'): 14}
+base LTMLE False 7 [('risk_regimen[a @ t=2]', 0.2028340368179519, 'separated_score_plugin', 0.026968868449739256, 'experimental'), ('risk_regimen[b @ t=2]', 0.3404555543732369, 'influence_curve', 0.030374723742823885, 'experimental'), ('ate_regimen[a vs b @ t=2]', -0.13762151755528498, 'separated_score_plugin', 0.04056104832023944, 'experimental')]
+base LTMLE False {('separated_score_plugin', 'influence_curve', 'separated_score_plugin'): 14}
+base LTMLE True 7 [('msm_regimen[intercept]', 0.3404555543732326, 'influence_curve', 0.030445221870880754, 'experimental'), ('msm_regimen[a]', -0.13762151755476282, 'separated_score_plugin', 0.04065420947620791, 'experimental')]
+base LTMLE True {('influence_curve', 'separated_score_plugin'): 14}
+deleted SDR False 7 [('risk_regimen[a @ t=2]', 0.2028340368176498, 'constant_node_plugin', 0.02697419733393375, 'experimental'), ('risk_regimen[b @ t=2]', 0.3404550938470363, 'influence_curve', 0.030381920559493916, 'experimental'), ('ate_regimen[a vs b @ t=2]', -0.1376210570293865, 'constant_node_plugin', 0.04056995294768808, 'experimental')]
+deleted SDR False {('constant_node_plugin', 'influence_curve', 'constant_node_plugin'): 14}
+deleted LTMLE False 7 [('risk_regimen[a @ t=2]', 0.20283403681764983, 'influence_curve', 0.02827360890927721, 'experimental'), ('risk_regimen[b @ t=2]', 0.340455821954372, 'influence_curve', 0.03038193662730756, 'experimental'), ('ate_regimen[a vs b @ t=2]', -0.13762178513672219, 'influence_curve', 0.04144528542785416, 'experimental')]
+deleted LTMLE False {('influence_curve', 'influence_curve', 'influence_curve'): 14}
+CapabilityError every follower of regimen(s) ['a'] holds one outcome value, 0 or 1, at time 2, such as a node with no event. A per-regimen fit reads that node's regression as the value and does not fluctuate it, but the pooled working-model fluctuation would move the value into its bounds. Fit without msm=, or repo
+deleted LTMLE True {'CapabilityError': 14}
+trial SDR False 7 [('risk_regimen[a @ t=2]', 0.20283403681764975, 'constant_node_plugin', 0.026968868449739256, 'experimental'), ('risk_regimen[b @ t=2]', 0.34045509384703626, 'influence_curve', 0.030374713295951948, 'experimental'), ('ate_regimen[a vs b @ t=2]', -0.1376210570293865, 'constant_node_plugin', 0.04056104061464709, 'experimental')]
+trial SDR False {('constant_node_plugin', 'influence_curve', 'constant_node_plugin'): 14}
+trial LTMLE False 7 [('risk_regimen[a @ t=2]', 0.20283403681764975, 'influence_curve', 0.028268538469156085, 'experimental'), ('risk_regimen[b @ t=2]', 0.3404555543732369, 'influence_curve', 0.030374723742823885, 'experimental'), ('ate_regimen[a vs b @ t=2]', -0.13762151755558713, 'influence_curve', 0.04143656649095838, 'experimental')]
+trial LTMLE False {('influence_curve', 'influence_curve', 'influence_curve'): 14}
+CapabilityError every follower of regimen(s) ['a'] holds one outcome value, 0 or 1, at time 2, such as a node with no event. A per-regimen fit reads that node's regression as the value and does not fluctuate it, but the pooled working-model fluctuation would move the value into its bounds. Fit without msm=, or repo
+trial LTMLE True {'CapabilityError': 14}
