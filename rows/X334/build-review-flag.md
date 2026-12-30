@@ -28,3 +28,23 @@ Head `61b1a14a` of `codex/x334`, against plan rev 19, section 3, item 7 and T14.
 - The merge of main: every conflict keeps both sides, and a withheld difference takes no part, reason or label of this row.
 - The changed tests: the old samples stay as unflagged cases, and the flagged contrasts of G29 and G63 are named one by one. No threshold, seed or gate moved.
 - 383 tests of 11 affected modules pass.
+
+## Check of the repair
+
+2026-12-30, cleverly-tmle `d36748ce` (merge of main at `ef521ad4`) and `d88a7dde` (repair). Builder's report: `build-report-repair-d1.md` at `c65d4df9` on `codex/x334-build-2`.
+
+**Result:** all six findings are closed, and the merge is right. 0 blockers, 0 majors, 3 minors, all in the reason text and repaired here. No number and no label moves with them.
+
+- **Merge.** The commit was compared with git's own merge of the two parents. Outside the conflict blocks only two edits differ: a class reference and the fold case of the bootstrap spread. In the conflict blocks both sides are kept: the ordinary support of each record, and main's truncation text for each level. The fold case is needed. Main reads the curve without the covariance between folds there, and the shared helper now does too.
+- **Repair.** By reading, the change to `src` moves labels, reasons, the bootstrap note and one column of `to_dict()`, and no estimate, variance or limit.
+- **Finding 5** also holds with strata: a pair is labelled in the strata where it shares a row.
+
+Minors, repaired in [one patch](evidence-review/repair-d1-review.patch) on `d88a7dde`:
+
+1. On one split, a transform of the difference of two means drops the part that the plain difference adds, and no reason says so. On several splits it does.
+2. On several splits, that contrast gives no reason either when the plain difference is flagged in at least half of the splits.
+3. A repeated point fit without a matching support row prints the new reason twice.
+
+The new tests fail on `d88a7dde` for each of the three. With the patch 769 tests of the contrast, bootstrap, median and flag modules pass, and so does the static tier (12,261). The patch still needs its independent reading, and goes onto `codex/x334` with the next push there.
+
+**Not checked here:** the three study declarations of `b1acab7d` and their design. They wait for the larger pilots and the open groups, and get their own review before any run.

@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: flag built at `61b1a14a` and reviewed ([review](build-review-flag.md)); repair run and three study declarations next (PR 1361)
+status: flag built, reviewed and repaired at `d88a7dde` ([check](build-review-flag.md#check-of-the-repair)), PR 1361; the three study designs wait for larger pilots
 hold: the added variance is 1.3 to 1.5 times too wide at a `supported` registered study ([reading](registered-reading.md))
 owner: review thread (claude/project-thread-8cr0rq)
-next: close the 4 findings, then declare the three studies of [plan](plan.md) section 5, review them and run
+next: read and push the [review patch](evidence-review/repair-d1-review.patch), then review the three study designs of [plan](plan.md) section 5 and run them
 ---
 
 ## Log
@@ -12,7 +12,7 @@ next: close the 4 findings, then declare the three studies of [plan](plan.md) se
 - 2026-12-25: X334 opened, found by the check of the X331 challenge.
 - 2026-12-27: triage at cleverly-tmle `0c2e4d0b`: real, and worse than filed. S1: the interval can also be far too short on one side, and a `supported` 95% interval covers .86 ([scope.md](scope.md), Triage).
 - 2026-12-27: claimed for the plan and the plan review.
-- 2026-12-28: [plan](plan.md) rev 1: keep MOVER while the two means' correlation is at most .3, and above it read the skew-widened t of the contrast's own curve, a rule the library already has. Over 1,184 laws the lowest coverage goes from .823 to .945. The triage grid was corrected.
+- 2026-12-28: [plan](plan.md) rev 1: keep MOVER while the two means' correlation is at most .3, and above it read the skew-widened t of the contrast's own curve, a rule the library already has. Over 1,184 laws the lowest coverage goes from .823 to .945.
 - 2026-12-28: seven review passes took the plan from rev 1 to rev 8 ([what each found](progress.md#plan-review-passes)). The hidden variance and its three orders come from them. The plan at commit `3edd4ebb96d7598aec95187cb7f1eb19503eb912` waits for independent review.
 - 2026-12-28: the [independent challenge](independent-plan-review.md) of plan rev 8 gave 3 blockers, 4 majors and 2 minors. Its [check](independent-plan-review-check.md) confirmed 1 blocker, 2 majors and 6 minors, all found by the challenge. Blocker: with several nodes a patient can sit in two groups whose weights cancel, and the added variance is then lost (coverage .733, against 1.000 today). A one-factor repair restored it. Majors: policies that coincide on the sample read `supported` with an interval near (0, 0), and the audit of registered studies can skip a cell whose interval changes. Hold set.
 - 2026-12-28: plan rev 9 answers the check. A patient in two groups is credited only with what the curve holds, and the nodes add as standard errors: over 9,996 new laws with two stochastic policies one is under .93 (.929), and the new cell covers 1.000 against .682 without the repair. Policies that no row tells apart read `experimental`. 97 registered groups are listed for refits. The hold stays until the repeat is clean.
@@ -34,4 +34,5 @@ next: close the 4 findings, then declare the three studies of [plan](plan.md) se
 - 2026-12-29: the [independent challenge](independent-challenge-rev-16.md) of plan rev 16 says stop. Its [check](independent-challenge-rev-16-check.md) confirmed 2 blockers, 4 majors and 2 minors, all found by the challenge.
 - 2026-12-29: the [second round](independent-challenge-rev-17.md), on rev 17, says amend. Its [check](independent-challenge-rev-17-check.md) confirmed 1 blocker, 4 majors and 3 minors, all found by the round. Plan rev 18 closes them; the rule did not change. X384 opened: the median over splits holds no added part.
 - 2026-12-29: Eric accepted F = 1.3 although its fresh-draw test failed, with its limits in the docs. Plan rev 19 is final.
-- 2026-12-30: [review of the flag build](build-review-flag.md) at `61b1a14a`: 0 blockers, 1 major, 5 minors, sent back in one repair run. The major: `AdaptiveIPTW` policy contrasts read `supported` without the check. This row repairs the label, X396 the interval. Next: the three declarations and their design review.
+- 2026-12-30: [review of the flag build](build-review-flag.md) at `61b1a14a`: 0 blockers, 1 major, 5 minors, sent back in one repair run. The major: `AdaptiveIPTW` policy contrasts read `supported` without the check. This row repairs the label, X396 the interval.
+- 2026-12-30: the repair at `d88a7dde`, main merged, closes all six. 3 minors in reason texts, patched.
