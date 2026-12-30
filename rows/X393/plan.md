@@ -1,5 +1,7 @@
 # X393 plan: refits solve their targeting in full
 
+**Dropped, 2026-12-30. Do not build.** The [independent review](independent-plan-review.md) found two blockers, both [confirmed](independent-plan-review-check.md): a jackknife must describe the reported estimate, and this rule describes another one. The row closes with a documented limit.
+
 Rev 1, 2026-12-30. Library anchors are at cleverly-tmle `2e70534f`, under `src/cleverly/` unless a path says otherwise.
 
 ## The change in short
