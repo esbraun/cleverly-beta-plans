@@ -1,0 +1,364 @@
+pool,name,source,fits,duplicates
+primary-primary,difference,primary,1000,0
+primary-primary,difference,rare_tilt,1000,0
+primary-primary,difference,extension-rare_tilt,9000,0
+contrast_interval-rare_tilt,difference,primary,1000,0
+contrast_interval-rare_tilt,difference,rare_tilt,1000,0
+contrast_interval-rare_tilt,difference,extension-rare_tilt,9000,0
+contrast_interval-rare_tilt_down,difference,rare_tilt_down,1000,0
+contrast_interval-small_tilt,difference,small_tilt,1000,0
+contrast_interval-thin_tilt,difference,thin_tilt,1000,0
+contrast_interval-thin_tilt,difference,extension-thin_tilt,9000,0
+contrast_interval-subset_pair,difference,subset_pair,1000,0
+contrast_interval-hidden_side,difference,hidden_side,1000,0
+contrast_interval-graded_pair,difference,graded_pair,1000,0
+contrast_interval-empty_side,difference,empty_side,1000,0
+contrast_interval-low_correlation,difference,low_correlation,1000,0
+contrast_interval-policy_pair,difference,policy_pair,1000,0
+contrast_interval-static_pair,difference,static_pair,1000,0
+contrast_interval-two_parts,difference,two_parts,1000,0
+contrast_interval-tied_parts,difference,tied_parts,1000,0
+contrast_interval-two_ways,difference,two_ways,1000,0
+contrast_interval-two_stochastic,difference,two_stochastic,1000,0
+contrast_interval-half_hidden,difference,half_hidden,1000,0
+contrast_interval-none_hidden,difference,none_hidden,1000,0
+interval_calibration-crossfit,ate_regimen[always vs never @ t=3],committed interval_calibration-crossfit,15600,0
+interval_calibration-crossfit,ate_regimen[policy vs never @ t=3],committed interval_calibration-crossfit,15600,0
+interval_calibration-crossfit,ate_regimen[always vs never @ t=3],crossfit,1000,0
+interval_calibration-crossfit,ate_regimen[policy vs never @ t=3],crossfit,1000,0
+interval_calibration-crossfit,ate_regimen[always vs never @ t=3],historical calibration_crossfit,8000,0
+interval_calibration-crossfit,ate_regimen[policy vs never @ t=3],historical calibration_crossfit,8000,0
+double_robustness-outcome_correct,multinode_contrast__outcome_correct,committed double_robustness-outcome_correct,2800,0
+double_robustness-outcome_correct,multinode_policy__outcome_correct,committed double_robustness-outcome_correct,2800,0
+double_robustness-outcome_correct,multinode_rule__outcome_correct,committed double_robustness-outcome_correct,2800,0
+double_robustness-outcome_correct,multinode_contrast__outcome_correct,double_robustness-outcome_correct,200,0
+double_robustness-outcome_correct,multinode_rule__outcome_correct,double_robustness-outcome_correct,200,0
+double_robustness-outcome_correct,multinode_policy__outcome_correct,double_robustness-outcome_correct,200,0
+double_robustness-outcome_correct,multinode_contrast__outcome_correct,extension-double_robustness-outcome_correct,10,0
+double_robustness-outcome_correct,multinode_rule__outcome_correct,extension-double_robustness-outcome_correct,10,0
+double_robustness-outcome_correct,multinode_policy__outcome_correct,extension-double_robustness-outcome_correct,10,0
+double_robustness-outcome_correct,multinode_contrast__outcome_correct,historical wrong_learner_outcome_correct,800,0
+double_robustness-outcome_correct,multinode_policy__outcome_correct,historical wrong_learner_outcome_correct,800,0
+double_robustness-outcome_correct,multinode_rule__outcome_correct,historical wrong_learner_outcome_correct,800,0
+double_robustness-mechanism_correct,multinode_contrast__mechanism_correct,committed double_robustness-mechanism_correct,1200,0
+double_robustness-mechanism_correct,multinode_policy__mechanism_correct,committed double_robustness-mechanism_correct,1200,0
+double_robustness-mechanism_correct,multinode_contrast__targeted,committed double_robustness-mechanism_correct,1200,0
+double_robustness-mechanism_correct,multinode_contrast__untargeted,committed double_robustness-mechanism_correct,1200,0
+double_robustness-mechanism_correct,multinode_contrast__mechanism_correct,double_robustness-mechanism_correct,200,0
+double_robustness-mechanism_correct,multinode_policy__mechanism_correct,double_robustness-mechanism_correct,200,0
+double_robustness-mechanism_correct,multinode_contrast__targeted,double_robustness-mechanism_correct,200,0
+double_robustness-mechanism_correct,multinode_contrast__untargeted,double_robustness-mechanism_correct,200,0
+double_robustness-mechanism_correct,multinode_contrast__mechanism_correct,extension-double_robustness-mechanism_correct,1800,0
+double_robustness-mechanism_correct,multinode_policy__mechanism_correct,extension-double_robustness-mechanism_correct,1800,0
+double_robustness-mechanism_correct,multinode_contrast__targeted,extension-double_robustness-mechanism_correct,1800,0
+double_robustness-mechanism_correct,multinode_contrast__untargeted,extension-double_robustness-mechanism_correct,1800,0
+double_robustness-mechanism_correct,multinode_contrast__mechanism_correct,historical wrong_learner_mechanism_correct,800,0
+double_robustness-mechanism_correct,multinode_contrast__targeted,historical wrong_learner_mechanism_correct,800,0
+double_robustness-mechanism_correct,multinode_contrast__untargeted,historical wrong_learner_mechanism_correct,800,0
+double_robustness-mechanism_correct,multinode_policy__mechanism_correct,historical wrong_learner_mechanism_correct,800,0
+double_robustness-continuation_wrong,multinode_contrast__continuation_wrong,committed double_robustness-continuation_wrong,1200,0
+double_robustness-continuation_wrong,multinode_policy__continuation_wrong,committed double_robustness-continuation_wrong,1200,0
+double_robustness-continuation_wrong,multinode_contrast__continuation_wrong,double_robustness-continuation_wrong,200,0
+double_robustness-continuation_wrong,multinode_policy__continuation_wrong,double_robustness-continuation_wrong,200,0
+double_robustness-continuation_wrong,multinode_contrast__continuation_wrong,extension-double_robustness-continuation_wrong,1800,0
+double_robustness-continuation_wrong,multinode_policy__continuation_wrong,extension-double_robustness-continuation_wrong,1800,0
+double_robustness-continuation_wrong,multinode_contrast__continuation_wrong,historical wrong_learner_continuation_wrong,800,0
+double_robustness-continuation_wrong,multinode_policy__continuation_wrong,historical wrong_learner_continuation_wrong,800,0
+double_robustness-both_wrong,multinode_contrast__both_wrong,committed double_robustness-both_wrong,1200,0
+double_robustness-both_wrong,multinode_contrast__both_wrong,double_robustness-both_wrong,200,0
+double_robustness-both_wrong,multinode_contrast__both_wrong,extension-double_robustness-both_wrong,1267,0
+double_robustness-both_wrong,multinode_contrast__both_wrong,extension-overrun,185,0
+double_robustness-both_wrong,multinode_contrast__both_wrong,historical wrong_learner_both_wrong,800,0
+double_robustness-outcome_correct_untargeted,multinode_policy__outcome_correct_untargeted,committed double_robustness-outcome_correct_untargeted,1200,0
+double_robustness-outcome_correct_untargeted,multinode_rule__outcome_correct_untargeted,committed double_robustness-outcome_correct_untargeted,1200,0
+double_robustness-outcome_correct_untargeted,multinode_rule__outcome_correct_untargeted,double_robustness-outcome_correct_untargeted,200,0
+double_robustness-outcome_correct_untargeted,multinode_policy__outcome_correct_untargeted,double_robustness-outcome_correct_untargeted,200,0
+double_robustness-outcome_correct_untargeted,multinode_rule__outcome_correct_untargeted,extension-double_robustness-outcome_correct_untargeted,10,0
+double_robustness-outcome_correct_untargeted,multinode_policy__outcome_correct_untargeted,extension-double_robustness-outcome_correct_untargeted,10,0
+double_robustness-outcome_correct_untargeted,multinode_policy__outcome_correct_untargeted,historical untargeted_outcome_correct_n8000,800,0
+double_robustness-outcome_correct_untargeted,multinode_rule__outcome_correct_untargeted,historical untargeted_outcome_correct_n8000,800,0
+root_n_and_efficiency-n_1000,multinode_contrast__n_1000,committed root_n_and_efficiency-n_1000,800,0
+root_n_and_efficiency-n_1000,multinode_policy__n_1000,committed root_n_and_efficiency-n_1000,800,0
+root_n_and_efficiency-n_1000,multinode_contrast__n_1000,root_n_and_efficiency-n_1000,200,0
+root_n_and_efficiency-n_1000,multinode_policy__n_1000,root_n_and_efficiency-n_1000,200,0
+root_n_and_efficiency-n_1000,multinode_contrast__n_1000,extension-root_n_and_efficiency-n_1000,10,0
+root_n_and_efficiency-n_1000,multinode_policy__n_1000,extension-root_n_and_efficiency-n_1000,10,0
+root_n_and_efficiency-n_8000,multinode_contrast__n_8000,committed root_n_and_efficiency-n_8000,800,0
+root_n_and_efficiency-n_8000,multinode_policy__n_8000,committed root_n_and_efficiency-n_8000,800,0
+root_n_and_efficiency-n_8000,multinode_contrast__n_8000,root_n_and_efficiency-n_8000,200,0
+root_n_and_efficiency-n_8000,multinode_policy__n_8000,root_n_and_efficiency-n_8000,200,0
+root_n_and_efficiency-n_8000,multinode_contrast__n_8000,extension-root_n_and_efficiency-n_8000,1800,0
+root_n_and_efficiency-n_8000,multinode_policy__n_8000,extension-root_n_and_efficiency-n_8000,1800,0
+shared,risk_regimen[always @ t=1],historical fits_differ_multinode,200,0
+shared,risk_regimen[always @ t=2],historical fits_differ_multinode,200,0
+shared,risk_regimen[always @ t=3],historical fits_differ_multinode,200,0
+shared,risk_regimen[never @ t=1],historical fits_differ_multinode,200,0
+shared,risk_regimen[never @ t=2],historical fits_differ_multinode,200,0
+shared,risk_regimen[never @ t=3],historical fits_differ_multinode,200,0
+shared,risk_regimen[rule @ t=1],historical fits_differ_multinode,200,0
+shared,risk_regimen[rule @ t=2],historical fits_differ_multinode,200,0
+shared,risk_regimen[rule @ t=3],historical fits_differ_multinode,200,0
+shared,risk_regimen[policy @ t=1],historical fits_differ_multinode,200,0
+shared,risk_regimen[policy @ t=2],historical fits_differ_multinode,200,0
+shared,risk_regimen[policy @ t=3],historical fits_differ_multinode,200,0
+shared,ate_regimen[always vs never @ t=1],historical fits_differ_multinode,200,0
+shared,ate_regimen[always vs never @ t=2],historical fits_differ_multinode,200,0
+shared,ate_regimen[always vs never @ t=3],historical fits_differ_multinode,200,0
+shared,ate_regimen[rule vs never @ t=1],historical fits_differ_multinode,200,0
+shared,ate_regimen[rule vs never @ t=2],historical fits_differ_multinode,200,0
+shared,ate_regimen[rule vs never @ t=3],historical fits_differ_multinode,200,0
+shared,ate_regimen[policy vs never @ t=1],historical fits_differ_multinode,200,0
+shared,ate_regimen[policy vs never @ t=2],historical fits_differ_multinode,200,0
+shared,ate_regimen[policy vs never @ t=3],historical fits_differ_multinode,200,0
+shared,ate_regimen[always vs never @ t=1],committed primary-multinode,2400,0
+shared,ate_regimen[always vs never @ t=2],committed primary-multinode,2400,0
+shared,ate_regimen[always vs never @ t=3],committed primary-multinode,2400,0
+shared,ate_regimen[policy vs never @ t=1],committed primary-multinode,2400,0
+shared,ate_regimen[policy vs never @ t=2],committed primary-multinode,2400,0
+shared,ate_regimen[policy vs never @ t=3],committed primary-multinode,2400,0
+shared,ate_regimen[rule vs never @ t=1],committed primary-multinode,2400,0
+shared,ate_regimen[rule vs never @ t=2],committed primary-multinode,2400,0
+shared,ate_regimen[rule vs never @ t=3],committed primary-multinode,2400,0
+shared,risk_regimen[always @ t=1],committed primary-multinode,2400,0
+shared,risk_regimen[always @ t=2],committed primary-multinode,2400,0
+shared,risk_regimen[always @ t=3],committed primary-multinode,2400,0
+shared,risk_regimen[never @ t=1],committed primary-multinode,2400,0
+shared,risk_regimen[never @ t=2],committed primary-multinode,2400,0
+shared,risk_regimen[never @ t=3],committed primary-multinode,2400,0
+shared,risk_regimen[policy @ t=1],committed primary-multinode,2400,0
+shared,risk_regimen[policy @ t=2],committed primary-multinode,2400,0
+shared,risk_regimen[policy @ t=3],committed primary-multinode,2400,0
+shared,risk_regimen[rule @ t=1],committed primary-multinode,2400,0
+shared,risk_regimen[rule @ t=2],committed primary-multinode,2400,0
+shared,risk_regimen[rule @ t=3],committed primary-multinode,2400,0
+shared,ate_regimen[always vs never @ t=3],committed interval_calibration-multinode,15600,0
+shared,ate_regimen[policy vs never @ t=3],committed interval_calibration-multinode,15600,0
+shared,risk_regimen[always @ t=3],committed interval_calibration-multinode,15600,0
+shared,ate_regimen[rule vs never @ t=3],committed interval_calibration-multinode,15600,0
+shared,risk_regimen[always @ t=1],multinode,1000,0
+shared,risk_regimen[always @ t=2],multinode,1000,0
+shared,risk_regimen[always @ t=3],multinode,1000,0
+shared,risk_regimen[never @ t=1],multinode,1000,0
+shared,risk_regimen[never @ t=2],multinode,1000,0
+shared,risk_regimen[never @ t=3],multinode,1000,0
+shared,risk_regimen[rule @ t=1],multinode,1000,0
+shared,risk_regimen[rule @ t=2],multinode,1000,0
+shared,risk_regimen[rule @ t=3],multinode,1000,0
+shared,risk_regimen[policy @ t=1],multinode,1000,0
+shared,risk_regimen[policy @ t=2],multinode,1000,0
+shared,risk_regimen[policy @ t=3],multinode,1000,0
+shared,ate_regimen[always vs never @ t=1],multinode,1000,0
+shared,ate_regimen[always vs never @ t=2],multinode,1000,0
+shared,ate_regimen[always vs never @ t=3],multinode,1000,0
+shared,ate_regimen[rule vs never @ t=1],multinode,1000,0
+shared,ate_regimen[rule vs never @ t=2],multinode,1000,0
+shared,ate_regimen[rule vs never @ t=3],multinode,1000,0
+shared,ate_regimen[policy vs never @ t=1],multinode,1000,0
+shared,ate_regimen[policy vs never @ t=2],multinode,1000,0
+shared,ate_regimen[policy vs never @ t=3],multinode,1000,0
+shared,risk_regimen[always @ t=1],historical calibration_multinode,8000,0
+shared,risk_regimen[always @ t=2],historical calibration_multinode,8000,0
+shared,risk_regimen[always @ t=3],historical calibration_multinode,8000,0
+shared,risk_regimen[never @ t=1],historical calibration_multinode,8000,0
+shared,risk_regimen[never @ t=2],historical calibration_multinode,8000,0
+shared,risk_regimen[never @ t=3],historical calibration_multinode,8000,0
+shared,risk_regimen[rule @ t=1],historical calibration_multinode,8000,0
+shared,risk_regimen[rule @ t=2],historical calibration_multinode,8000,0
+shared,risk_regimen[rule @ t=3],historical calibration_multinode,8000,0
+shared,risk_regimen[policy @ t=1],historical calibration_multinode,8000,0
+shared,risk_regimen[policy @ t=2],historical calibration_multinode,8000,0
+shared,risk_regimen[policy @ t=3],historical calibration_multinode,8000,0
+shared,ate_regimen[always vs never @ t=1],historical calibration_multinode,8000,0
+shared,ate_regimen[always vs never @ t=2],historical calibration_multinode,8000,0
+shared,ate_regimen[always vs never @ t=3],historical calibration_multinode,8000,0
+shared,ate_regimen[rule vs never @ t=1],historical calibration_multinode,8000,0
+shared,ate_regimen[rule vs never @ t=2],historical calibration_multinode,8000,0
+shared,ate_regimen[rule vs never @ t=3],historical calibration_multinode,8000,0
+shared,ate_regimen[policy vs never @ t=1],historical calibration_multinode,8000,0
+shared,ate_regimen[policy vs never @ t=2],historical calibration_multinode,8000,0
+shared,ate_regimen[policy vs never @ t=3],historical calibration_multinode,8000,0
+shared,ate_regimen[always vs never @ t=3],committed double_robustness-both_correct,1200,0
+shared,ate_regimen[policy vs never @ t=3],committed double_robustness-both_correct,1200,0
+shared,ate_regimen[rule vs never @ t=3],committed double_robustness-both_correct,1200,0
+shared,ate_regimen[always vs never @ t=3],double_robustness-both_correct,200,0
+shared,ate_regimen[rule vs never @ t=3],double_robustness-both_correct,200,0
+shared,ate_regimen[policy vs never @ t=3],double_robustness-both_correct,200,0
+shared,ate_regimen[always vs never @ t=3],extension-double_robustness-both_correct,1800,0
+shared,ate_regimen[rule vs never @ t=3],extension-double_robustness-both_correct,1800,0
+shared,ate_regimen[policy vs never @ t=3],extension-double_robustness-both_correct,1800,0
+shared,ate_regimen[always vs never @ t=3],committed root_n_and_efficiency-n_2000,800,0
+shared,ate_regimen[policy vs never @ t=3],committed root_n_and_efficiency-n_2000,800,0
+shared,ate_regimen[always vs never @ t=3],root_n_and_efficiency-n_2000,200,0
+shared,ate_regimen[policy vs never @ t=3],root_n_and_efficiency-n_2000,200,0
+shared,ate_regimen[always vs never @ t=3],extension-root_n_and_efficiency-n_2000,1800,0
+shared,ate_regimen[policy vs never @ t=3],extension-root_n_and_efficiency-n_2000,1800,0
+shared,ate_regimen[always vs never @ t=3],committed iterated_mean_difference-multinode,800,0
+shared,ate_regimen[policy vs never @ t=3],committed iterated_mean_difference-multinode,800,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices],committed primary-pricing_ltmle_tau5_tail,1800,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ey_regimen[price_down],committed primary-pricing_ltmle_tau5_tail,1800,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ey_regimen[price_down],historical pilot,400,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices],historical pilot,400,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ey_regimen[price_down],primary-pricing_ltmle_tau5_tail,2,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices],primary-pricing_ltmle_tau5_tail,2,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ey_regimen[price_down],extension-primary-pricing_ltmle_tau5_tail,20,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices],extension-primary-pricing_ltmle_tau5_tail,20,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices],committed tail_option-pricing_ltmle_tau5_tail,400,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ey_regimen[price_down],committed tail_option-pricing_ltmle_tau5_tail,400,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ey_regimen[price_down],property-pricing_ltmle_tau5_tail,2,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices],property-pricing_ltmle_tau5_tail,2,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ey_regimen[price_down],extension-property-pricing_ltmle_tau5_tail,20,0
+primary-pricing_ltmle_tau5_tail,pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices],extension-property-pricing_ltmle_tau5_tail,20,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices],committed primary-pricing_sdr_tau5_tail,1800,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ey_regimen[price_down],committed primary-pricing_sdr_tau5_tail,1800,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ey_regimen[price_down],historical pilot,400,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices],historical pilot,400,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ey_regimen[price_down],primary-pricing_sdr_tau5_tail,2,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices],primary-pricing_sdr_tau5_tail,2,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ey_regimen[price_down],extension-primary-pricing_sdr_tau5_tail,20,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices],extension-primary-pricing_sdr_tau5_tail,20,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices],committed tail_option-pricing_sdr_tau5_tail,400,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ey_regimen[price_down],committed tail_option-pricing_sdr_tau5_tail,400,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ey_regimen[price_down],property-pricing_sdr_tau5_tail,2,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices],property-pricing_sdr_tau5_tail,2,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ey_regimen[price_down],extension-property-pricing_sdr_tau5_tail,20,0
+primary-pricing_sdr_tau5_tail,pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices],extension-property-pricing_sdr_tau5_tail,20,0
+primary-pricing_ltmle_tau3_tail,pricing_ltmle_tau3_tail__ate_regimen[price_down vs natural_prices],committed primary-pricing_ltmle_tau3_tail,1800,0
+primary-pricing_ltmle_tau3_tail,pricing_ltmle_tau3_tail__ey_regimen[price_down],committed primary-pricing_ltmle_tau3_tail,1800,0
+primary-pricing_ltmle_tau3_tail,pricing_ltmle_tau3_tail__ey_regimen[price_down],historical pilot,3000,0
+primary-pricing_ltmle_tau3_tail,pricing_ltmle_tau3_tail__ate_regimen[price_down vs natural_prices],historical pilot,3000,0
+primary-pricing_ltmle_tau3_tail,pricing_ltmle_tau3_tail__ey_regimen[price_down],primary-pricing_ltmle_tau3_tail,2,0
+primary-pricing_ltmle_tau3_tail,pricing_ltmle_tau3_tail__ate_regimen[price_down vs natural_prices],primary-pricing_ltmle_tau3_tail,2,0
+primary-pricing_ltmle_tau3_tail,pricing_ltmle_tau3_tail__ey_regimen[price_down],extension-primary-pricing_ltmle_tau3_tail,20,0
+primary-pricing_ltmle_tau3_tail,pricing_ltmle_tau3_tail__ate_regimen[price_down vs natural_prices],extension-primary-pricing_ltmle_tau3_tail,20,0
+primary-pricing_sdr_tau3_tail,pricing_sdr_tau3_tail__ate_regimen[price_down vs natural_prices],committed primary-pricing_sdr_tau3_tail,1800,0
+primary-pricing_sdr_tau3_tail,pricing_sdr_tau3_tail__ey_regimen[price_down],committed primary-pricing_sdr_tau3_tail,1800,0
+primary-pricing_sdr_tau3_tail,pricing_sdr_tau3_tail__ey_regimen[price_down],historical pilot,400,0
+primary-pricing_sdr_tau3_tail,pricing_sdr_tau3_tail__ate_regimen[price_down vs natural_prices],historical pilot,400,0
+primary-pricing_sdr_tau3_tail,pricing_sdr_tau3_tail__ey_regimen[price_down],primary-pricing_sdr_tau3_tail,2,0
+primary-pricing_sdr_tau3_tail,pricing_sdr_tau3_tail__ate_regimen[price_down vs natural_prices],primary-pricing_sdr_tau3_tail,2,0
+primary-pricing_sdr_tau3_tail,pricing_sdr_tau3_tail__ey_regimen[price_down],extension-primary-pricing_sdr_tau3_tail,20,0
+primary-pricing_sdr_tau3_tail,pricing_sdr_tau3_tail__ate_regimen[price_down vs natural_prices],extension-primary-pricing_sdr_tau3_tail,20,0
+primary-atom_ltmle_tail,atom_ltmle_tail__ate_regimen[p5 vs natural],committed primary-atom_ltmle_tail,1800,0
+primary-atom_ltmle_tail,atom_ltmle_tail__ate_regimen[p5 vs natural],historical pilot,400,0
+primary-atom_ltmle_tail,atom_ltmle_tail__ate_regimen[p5 vs natural],primary-atom_ltmle_tail,2,0
+primary-atom_ltmle_tail,atom_ltmle_tail__ate_regimen[p5 vs natural],extension-primary-atom_ltmle_tail,20,0
+primary-atom_sdr_tail,atom_sdr_tail__ate_regimen[p5 vs natural],committed primary-atom_sdr_tail,1800,0
+primary-atom_sdr_tail,atom_sdr_tail__ate_regimen[p5 vs natural],historical pilot,400,0
+primary-atom_sdr_tail,atom_sdr_tail__ate_regimen[p5 vs natural],primary-atom_sdr_tail,2,0
+primary-atom_sdr_tail,atom_sdr_tail__ate_regimen[p5 vs natural],extension-primary-atom_sdr_tail,20,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ate_regimen[p4 vs natural],committed primary-p4_ltmle_tail,1800,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ey_regimen[p4],committed primary-p4_ltmle_tail,1800,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ey_regimen[p4],historical pilot,400,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ate_regimen[p4 vs natural],historical pilot,400,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ey_regimen[p4],primary-p4_ltmle_tail,2,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ate_regimen[p4 vs natural],primary-p4_ltmle_tail,2,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ey_regimen[p4],extension-primary-p4_ltmle_tail,20,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ate_regimen[p4 vs natural],extension-primary-p4_ltmle_tail,20,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ate_regimen[p4 vs natural],committed tail_option-p4_ltmle_tail,400,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ey_regimen[p4],committed tail_option-p4_ltmle_tail,400,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ey_regimen[p4],property-p4_ltmle_tail,2,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ate_regimen[p4 vs natural],property-p4_ltmle_tail,2,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ey_regimen[p4],extension-property-p4_ltmle_tail,20,0
+primary-p4_ltmle_tail,p4_ltmle_tail__ate_regimen[p4 vs natural],extension-property-p4_ltmle_tail,20,0
+primary-p4_sdr_tail,p4_sdr_tail__ate_regimen[p4 vs natural],committed primary-p4_sdr_tail,1800,0
+primary-p4_sdr_tail,p4_sdr_tail__ey_regimen[p4],committed primary-p4_sdr_tail,1800,0
+primary-p4_sdr_tail,p4_sdr_tail__ey_regimen[p4],historical pilot,400,0
+primary-p4_sdr_tail,p4_sdr_tail__ate_regimen[p4 vs natural],historical pilot,400,0
+primary-p4_sdr_tail,p4_sdr_tail__ey_regimen[p4],primary-p4_sdr_tail,2,0
+primary-p4_sdr_tail,p4_sdr_tail__ate_regimen[p4 vs natural],primary-p4_sdr_tail,2,0
+primary-p4_sdr_tail,p4_sdr_tail__ey_regimen[p4],extension-primary-p4_sdr_tail,20,0
+primary-p4_sdr_tail,p4_sdr_tail__ate_regimen[p4 vs natural],extension-primary-p4_sdr_tail,20,0
+primary-p4_sdr_tail,p4_sdr_tail__ate_regimen[p4 vs natural],committed tail_option-p4_sdr_tail,400,0
+primary-p4_sdr_tail,p4_sdr_tail__ey_regimen[p4],committed tail_option-p4_sdr_tail,400,0
+primary-p4_sdr_tail,p4_sdr_tail__ey_regimen[p4],property-p4_sdr_tail,2,0
+primary-p4_sdr_tail,p4_sdr_tail__ate_regimen[p4 vs natural],property-p4_sdr_tail,2,0
+primary-p4_sdr_tail,p4_sdr_tail__ey_regimen[p4],extension-property-p4_sdr_tail,20,0
+primary-p4_sdr_tail,p4_sdr_tail__ate_regimen[p4 vs natural],extension-property-p4_sdr_tail,20,0
+policy_variance-pricing_ltmle_tau5,pricing_ltmle_tau5__ate__option,committed policy_variance-pricing_ltmle_tau5,6000,0
+policy_variance-pricing_ltmle_tau5,pricing_ltmle_tau5__ey__option,committed policy_variance-pricing_ltmle_tau5,6000,0
+policy_variance-pricing_ltmle_tau5,pricing_ltmle_tau5__ey__option,historical pilot,400,0
+policy_variance-pricing_ltmle_tau5,pricing_ltmle_tau5__ate__option,historical pilot,400,0
+policy_variance-pricing_ltmle_tau5,pricing_ltmle_tau5__ey__option,property-pricing_ltmle_tau5,2,0
+policy_variance-pricing_ltmle_tau5,pricing_ltmle_tau5__ate__option,property-pricing_ltmle_tau5,2,0
+policy_variance-pricing_ltmle_tau5,pricing_ltmle_tau5__ey__option,extension-property-pricing_ltmle_tau5,20,0
+policy_variance-pricing_ltmle_tau5,pricing_ltmle_tau5__ate__option,extension-property-pricing_ltmle_tau5,20,0
+policy_variance-pricing_ltmle_tau5,pricing_ltmle_tau5__ey__option,pricing_ltmle_tau5,1000,0
+policy_variance-pricing_ltmle_tau5,pricing_ltmle_tau5__ate__option,pricing_ltmle_tau5,1000,0
+policy_variance-pricing_sdr_tau5,pricing_sdr_tau5__ate__option,committed policy_variance-pricing_sdr_tau5,6000,0
+policy_variance-pricing_sdr_tau5,pricing_sdr_tau5__ey__option,committed policy_variance-pricing_sdr_tau5,6000,0
+policy_variance-pricing_sdr_tau5,pricing_sdr_tau5__ey__option,historical pilot,400,0
+policy_variance-pricing_sdr_tau5,pricing_sdr_tau5__ate__option,historical pilot,400,0
+policy_variance-pricing_sdr_tau5,pricing_sdr_tau5__ey__option,property-pricing_sdr_tau5,2,0
+policy_variance-pricing_sdr_tau5,pricing_sdr_tau5__ate__option,property-pricing_sdr_tau5,2,0
+policy_variance-pricing_sdr_tau5,pricing_sdr_tau5__ey__option,extension-property-pricing_sdr_tau5,20,0
+policy_variance-pricing_sdr_tau5,pricing_sdr_tau5__ate__option,extension-property-pricing_sdr_tau5,20,0
+policy_variance-pricing_sdr_tau5,pricing_sdr_tau5__ey__option,pricing_sdr_tau5,1000,0
+policy_variance-pricing_sdr_tau5,pricing_sdr_tau5__ate__option,pricing_sdr_tau5,1000,0
+policy_variance-pricing_ltmle_tau2,pricing_ltmle_tau2__ate__option,committed policy_variance-pricing_ltmle_tau2,3600,0
+policy_variance-pricing_ltmle_tau2,pricing_ltmle_tau2__ey__option,committed policy_variance-pricing_ltmle_tau2,3600,0
+policy_variance-pricing_ltmle_tau2,pricing_ltmle_tau2__ey__option,historical pilot,2000,0
+policy_variance-pricing_ltmle_tau2,pricing_ltmle_tau2__ate__option,historical pilot,2000,0
+policy_variance-pricing_ltmle_tau2,pricing_ltmle_tau2__ey__option,property-pricing_ltmle_tau2,2,0
+policy_variance-pricing_ltmle_tau2,pricing_ltmle_tau2__ate__option,property-pricing_ltmle_tau2,2,0
+policy_variance-pricing_ltmle_tau2,pricing_ltmle_tau2__ey__option,extension-property-pricing_ltmle_tau2,20,0
+policy_variance-pricing_ltmle_tau2,pricing_ltmle_tau2__ate__option,extension-property-pricing_ltmle_tau2,20,0
+policy_variance-pricing_sdr_tau2,pricing_sdr_tau2__ate__option,committed policy_variance-pricing_sdr_tau2,3600,0
+policy_variance-pricing_sdr_tau2,pricing_sdr_tau2__ey__option,committed policy_variance-pricing_sdr_tau2,3600,0
+policy_variance-pricing_sdr_tau2,pricing_sdr_tau2__ey__option,historical pilot,400,0
+policy_variance-pricing_sdr_tau2,pricing_sdr_tau2__ate__option,historical pilot,400,0
+policy_variance-pricing_sdr_tau2,pricing_sdr_tau2__ey__option,property-pricing_sdr_tau2,2,0
+policy_variance-pricing_sdr_tau2,pricing_sdr_tau2__ate__option,property-pricing_sdr_tau2,2,0
+policy_variance-pricing_sdr_tau2,pricing_sdr_tau2__ey__option,extension-property-pricing_sdr_tau2,20,0
+policy_variance-pricing_sdr_tau2,pricing_sdr_tau2__ate__option,extension-property-pricing_sdr_tau2,20,0
+policy_variance-boundaries_ltmle_p4,boundaries_ltmle_p4__ate__option,committed policy_variance-boundaries_ltmle_p4,3600,0
+policy_variance-boundaries_ltmle_p4,boundaries_ltmle_p4__ey__option,committed policy_variance-boundaries_ltmle_p4,3600,0
+policy_variance-boundaries_ltmle_p4,boundaries_ltmle_p4__ey__option,historical pilot,400,0
+policy_variance-boundaries_ltmle_p4,boundaries_ltmle_p4__ate__option,historical pilot,400,0
+policy_variance-boundaries_ltmle_p4,boundaries_ltmle_p4__ey__option,property-boundaries_ltmle_p4,2,0
+policy_variance-boundaries_ltmle_p4,boundaries_ltmle_p4__ate__option,property-boundaries_ltmle_p4,2,0
+policy_variance-boundaries_ltmle_p4,boundaries_ltmle_p4__ey__option,boundaries_ltmle_p4,373,0
+policy_variance-boundaries_ltmle_p4,boundaries_ltmle_p4__ate__option,boundaries_ltmle_p4,373,0
+policy_variance-boundaries_sdr_p4,boundaries_sdr_p4__ate__option,committed policy_variance-boundaries_sdr_p4,3600,0
+policy_variance-boundaries_sdr_p4,boundaries_sdr_p4__ey__option,committed policy_variance-boundaries_sdr_p4,3600,0
+policy_variance-boundaries_sdr_p4,boundaries_sdr_p4__ey__option,historical pilot,400,0
+policy_variance-boundaries_sdr_p4,boundaries_sdr_p4__ate__option,historical pilot,400,0
+policy_variance-boundaries_sdr_p4,boundaries_sdr_p4__ey__option,property-boundaries_sdr_p4,2,0
+policy_variance-boundaries_sdr_p4,boundaries_sdr_p4__ate__option,property-boundaries_sdr_p4,2,0
+policy_variance-boundaries_sdr_p4,boundaries_sdr_p4__ey__option,boundaries_sdr_p4,1000,0
+policy_variance-boundaries_sdr_p4,boundaries_sdr_p4__ate__option,boundaries_sdr_p4,1000,0
+policy_calibration-p4_ltmle,p4_ltmle__option,committed policy_calibration-p4_ltmle,3600,0
+policy_calibration-p4_ltmle,p4_ltmle__wald,committed policy_calibration-p4_ltmle,3600,0
+policy_calibration-p4_ltmle,p4_ltmle__option,historical pilot,400,0
+policy_calibration-p4_ltmle,p4_ltmle__wald,historical pilot,400,0
+policy_calibration-p4_ltmle,p4_ltmle__option,property-p4_ltmle,2,0
+policy_calibration-p4_ltmle,p4_ltmle__wald,property-p4_ltmle,2,0
+policy_calibration-p4_ltmle,p4_ltmle__option,extension-property-p4_ltmle,20,0
+policy_calibration-p4_ltmle,p4_ltmle__wald,extension-property-p4_ltmle,20,0
+policy_calibration-p4_sdr,p4_sdr__option,committed policy_calibration-p4_sdr,3600,0
+policy_calibration-p4_sdr,p4_sdr__wald,committed policy_calibration-p4_sdr,3600,0
+policy_calibration-p4_sdr,p4_sdr__option,historical pilot,400,0
+policy_calibration-p4_sdr,p4_sdr__wald,historical pilot,400,0
+policy_calibration-p4_sdr,p4_sdr__option,property-p4_sdr,2,0
+policy_calibration-p4_sdr,p4_sdr__wald,property-p4_sdr,2,0
+policy_calibration-p4_sdr,p4_sdr__option,extension-property-p4_sdr,20,0
+policy_calibration-p4_sdr,p4_sdr__wald,extension-property-p4_sdr,20,0
+interval_calibration-p4_twin,p4_twin__correctly_specified,committed interval_calibration-p4_twin,4800,0
+interval_calibration-p4_twin,p4_twin__correctly_specified,historical pilot,2000,0
+interval_calibration-p4_twin,p4_twin__correctly_specified,property-p4_twin,2,0
+interval_calibration-p4_twin,p4_twin__correctly_specified,extension-property-p4_twin,20,0
+interval_calibration-p4_sdr_twin,p4_sdr_twin__correctly_specified,committed interval_calibration-p4_sdr_twin,4000,0
+interval_calibration-p4_sdr_twin,p4_sdr_twin__correctly_specified,historical pilot,2000,0
+interval_calibration-p4_sdr_twin,p4_sdr_twin__correctly_specified,property-p4_sdr_twin,2,0
+interval_calibration-p4_sdr_twin,p4_sdr_twin__correctly_specified,extension-property-p4_sdr_twin,20,0
+interval_calibration-p5_twin,p5_twin__correctly_specified,committed interval_calibration-p5_twin,4000,0
+interval_calibration-p5_twin,p5_twin__correctly_specified,historical pilot,2000,0
+interval_calibration-p5_twin,p5_twin__correctly_specified,property-p5_twin,2,0
+interval_calibration-p5_twin,p5_twin__correctly_specified,extension-property-p5_twin,20,0
+interval_calibration-p5_sdr_twin,p5_sdr_twin__correctly_specified,committed interval_calibration-p5_sdr_twin,4000,0
+interval_calibration-p5_sdr_twin,p5_sdr_twin__correctly_specified,historical pilot,2000,0
+interval_calibration-p5_sdr_twin,p5_sdr_twin__correctly_specified,property-p5_sdr_twin,2,0
+interval_calibration-p5_sdr_twin,p5_sdr_twin__correctly_specified,extension-property-p5_sdr_twin,20,0
+interval_calibration-up_oracle_tau5_twin,up_oracle_tau5_twin__correctly_specified,committed interval_calibration-up_oracle_tau5_twin,6400,0
+interval_calibration-up_oracle_tau5_twin,up_oracle_tau5_twin__correctly_specified,historical pilot,2000,0
+interval_calibration-up_oracle_tau5_twin,up_oracle_tau5_twin__correctly_specified,property-up_oracle_tau5_twin,2,0
+interval_calibration-up_oracle_tau5_twin,up_oracle_tau5_twin__correctly_specified,extension-property-up_oracle_tau5_twin,20,0

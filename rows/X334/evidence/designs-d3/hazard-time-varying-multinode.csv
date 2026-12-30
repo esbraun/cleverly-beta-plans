@@ -1,0 +1,176 @@
+gate,probability
+primary-multinode/failure_bound,1.0
+primary-multinode/risk_regimen[always @ t=1]/bias,1.0
+primary-multinode/risk_regimen[always @ t=1]/coverage,1.0
+primary-multinode/risk_regimen[always @ t=1]/se,1.0
+primary-multinode/risk_regimen[always @ t=2]/bias,1.0
+primary-multinode/risk_regimen[always @ t=2]/coverage,1.0
+primary-multinode/risk_regimen[always @ t=2]/se,1.0
+primary-multinode/risk_regimen[always @ t=3]/bias,1.0
+primary-multinode/risk_regimen[always @ t=3]/coverage,1.0
+primary-multinode/risk_regimen[always @ t=3]/se,1.0
+primary-multinode/risk_regimen[never @ t=1]/bias,1.0
+primary-multinode/risk_regimen[never @ t=1]/coverage,1.0
+primary-multinode/risk_regimen[never @ t=1]/se,1.0
+primary-multinode/risk_regimen[never @ t=2]/bias,1.0
+primary-multinode/risk_regimen[never @ t=2]/coverage,1.0
+primary-multinode/risk_regimen[never @ t=2]/se,1.0
+primary-multinode/risk_regimen[never @ t=3]/bias,1.0
+primary-multinode/risk_regimen[never @ t=3]/coverage,1.0
+primary-multinode/risk_regimen[never @ t=3]/se,1.0
+primary-multinode/risk_regimen[rule @ t=1]/bias,1.0
+primary-multinode/risk_regimen[rule @ t=1]/coverage,1.0
+primary-multinode/risk_regimen[rule @ t=1]/se,1.0
+primary-multinode/risk_regimen[rule @ t=2]/bias,1.0
+primary-multinode/risk_regimen[rule @ t=2]/coverage,1.0
+primary-multinode/risk_regimen[rule @ t=2]/se,1.0
+primary-multinode/risk_regimen[rule @ t=3]/bias,1.0
+primary-multinode/risk_regimen[rule @ t=3]/coverage,1.0
+primary-multinode/risk_regimen[rule @ t=3]/se,1.0
+primary-multinode/risk_regimen[policy @ t=1]/bias,1.0
+primary-multinode/risk_regimen[policy @ t=1]/coverage,1.0
+primary-multinode/risk_regimen[policy @ t=1]/se,1.0
+primary-multinode/risk_regimen[policy @ t=2]/bias,1.0
+primary-multinode/risk_regimen[policy @ t=2]/coverage,1.0
+primary-multinode/risk_regimen[policy @ t=2]/se,1.0
+primary-multinode/risk_regimen[policy @ t=3]/bias,1.0
+primary-multinode/risk_regimen[policy @ t=3]/coverage,1.0
+primary-multinode/risk_regimen[policy @ t=3]/se,1.0
+primary-multinode/ate_regimen[always vs never @ t=1]/bias,1.0
+primary-multinode/ate_regimen[always vs never @ t=1]/coverage,1.0
+primary-multinode/ate_regimen[always vs never @ t=1]/se,1.0
+primary-multinode/ate_regimen[always vs never @ t=2]/bias,1.0
+primary-multinode/ate_regimen[always vs never @ t=2]/coverage,1.0
+primary-multinode/ate_regimen[always vs never @ t=2]/se,1.0
+primary-multinode/ate_regimen[always vs never @ t=3]/bias,1.0
+primary-multinode/ate_regimen[always vs never @ t=3]/coverage,1.0
+primary-multinode/ate_regimen[always vs never @ t=3]/se,1.0
+primary-multinode/ate_regimen[rule vs never @ t=1]/bias,1.0
+primary-multinode/ate_regimen[rule vs never @ t=1]/coverage,1.0
+primary-multinode/ate_regimen[rule vs never @ t=1]/se,1.0
+primary-multinode/ate_regimen[rule vs never @ t=2]/bias,1.0
+primary-multinode/ate_regimen[rule vs never @ t=2]/coverage,1.0
+primary-multinode/ate_regimen[rule vs never @ t=2]/se,1.0
+primary-multinode/ate_regimen[rule vs never @ t=3]/bias,1.0
+primary-multinode/ate_regimen[rule vs never @ t=3]/coverage,1.0
+primary-multinode/ate_regimen[rule vs never @ t=3]/se,1.0
+primary-multinode/ate_regimen[rule vs never @ t=3]/reported,1.0
+primary-multinode/ate_regimen[policy vs never @ t=1]/bias,1.0
+primary-multinode/ate_regimen[policy vs never @ t=1]/coverage,1.0
+primary-multinode/ate_regimen[policy vs never @ t=1]/se,1.0
+primary-multinode/ate_regimen[policy vs never @ t=2]/bias,1.0
+primary-multinode/ate_regimen[policy vs never @ t=2]/coverage,1.0
+primary-multinode/ate_regimen[policy vs never @ t=2]/se,1.0
+primary-multinode/ate_regimen[policy vs never @ t=3]/bias,1.0
+primary-multinode/ate_regimen[policy vs never @ t=3]/coverage,1.0
+primary-multinode/ate_regimen[policy vs never @ t=3]/se,1.0
+primary-multinode/ate_regimen[policy vs never @ t=3]/reported,1.0
+interval_calibration-multinode/failure_bound,1.0
+interval_calibration-multinode/multinode_contrast/se,1.0
+interval_calibration-multinode/multinode_contrast/coverage,1.0
+interval_calibration-multinode/multinode_contrast/shrunken_se_control,1.0
+interval_calibration-multinode/multinode_contrast/efficiency_spread,1.0
+interval_calibration-multinode/multinode_contrast/efficiency_reported,1.0
+interval_calibration-multinode/multinode_contrast/noise_control,1.0
+interval_calibration-multinode/power,1.0
+interval_calibration-multinode/multinode_rule/se,1.0
+interval_calibration-multinode/multinode_rule/coverage,1.0
+interval_calibration-multinode/multinode_rule/shrunken_se_control,1.0
+interval_calibration-multinode/multinode_rule/efficiency_spread,1.0
+interval_calibration-multinode/multinode_rule/efficiency_reported,1.0
+interval_calibration-multinode/multinode_rule/noise_control,1.0
+interval_calibration-multinode/multinode_rule/supported,1.0
+interval_calibration-multinode/multinode_rule/length,1.0
+interval_calibration-multinode/multinode_rule/parts_identity,1.0
+interval_calibration-multinode/multinode_policy/se,1.0
+interval_calibration-multinode/multinode_policy/coverage,1.0
+interval_calibration-multinode/multinode_policy/shrunken_se_control,1.0
+interval_calibration-multinode/multinode_policy/efficiency_spread,1.0
+interval_calibration-multinode/multinode_policy/efficiency_reported,1.0
+interval_calibration-multinode/multinode_policy/noise_control,1.0
+interval_calibration-multinode/multinode_policy/supported,1.0
+interval_calibration-multinode/multinode_policy/length,1.0
+interval_calibration-multinode/multinode_policy/parts_identity,1.0
+interval_calibration-multinode/multinode_risk/se,1.0
+interval_calibration-multinode/multinode_risk/coverage,1.0
+interval_calibration-multinode/multinode_risk/shrunken_se_control,1.0
+interval_calibration-multinode/multinode_risk/efficiency_spread,1.0
+interval_calibration-multinode/multinode_risk/efficiency_reported,1.0
+interval_calibration-multinode/multinode_risk/noise_control,1.0
+interval_calibration-multinode/band,1.0
+interval_calibration-multinode/pointwise_control,1.0
+interval_calibration-multinode/band__reported,1.0
+interval_calibration-multinode/band__supported,1.0
+interval_calibration-crossfit/failure_bound,1.0
+interval_calibration-crossfit/crossfit_contrast/se,1.0
+interval_calibration-crossfit/crossfit_contrast/coverage,1.0
+interval_calibration-crossfit/crossfit_contrast/shrunken_se_control,1.0
+interval_calibration-crossfit/crossfit_contrast/efficiency_spread,1.0
+interval_calibration-crossfit/crossfit_contrast/efficiency_reported,1.0
+interval_calibration-crossfit/crossfit_contrast/noise_control,1.0
+interval_calibration-crossfit/crossfit_policy/se,1.0
+interval_calibration-crossfit/crossfit_policy/coverage,1.0
+interval_calibration-crossfit/crossfit_policy/shrunken_se_control,1.0
+interval_calibration-crossfit/crossfit_policy/efficiency_spread,1.0
+interval_calibration-crossfit/crossfit_policy/efficiency_reported,1.0
+interval_calibration-crossfit/crossfit_policy/noise_control,1.0
+interval_calibration-crossfit/crossfit_policy/supported,1.0
+interval_calibration-crossfit/crossfit_policy/length,1.0
+interval_calibration-crossfit/crossfit_policy/parts_identity,1.0
+double_robustness-both_correct/failure_bound,1.0
+double_robustness-both_correct/multinode_contrast__both_correct/bias,1.0
+double_robustness-both_correct/multinode_contrast__both_correct/se,1.0
+double_robustness-both_correct/multinode_rule__both_correct/bias,1.0
+double_robustness-both_correct/multinode_rule__both_correct/se,1.0
+double_robustness-both_correct/multinode_policy__both_correct/bias,1.0
+double_robustness-both_correct/multinode_policy__both_correct/se,1.0
+double_robustness-outcome_correct/failure_bound,1.0
+double_robustness-outcome_correct/multinode_contrast__outcome_correct/bias,1.0
+double_robustness-outcome_correct/multinode_contrast__outcome_correct/se,1.0
+double_robustness-outcome_correct/multinode_policy__outcome_correct/bias,1.0
+double_robustness-outcome_correct/multinode_policy__outcome_correct/se,1.0
+double_robustness-outcome_correct/multinode_rule__outcome_correct/bias,1.0
+double_robustness-outcome_correct/multinode_rule__outcome_correct/se,1.0
+double_robustness-mechanism_correct/failure_bound,1.0
+double_robustness-mechanism_correct/multinode_contrast__mechanism_correct/bias,1.0
+double_robustness-mechanism_correct/multinode_contrast__mechanism_correct/se,1.0
+double_robustness-mechanism_correct/multinode_contrast__targeted/bias,1.0
+double_robustness-mechanism_correct/multinode_contrast__untargeted/bias,1.0
+double_robustness-mechanism_correct/multinode_policy__mechanism_correct/bias,1.0
+double_robustness-mechanism_correct/multinode_policy__mechanism_correct/se,1.0
+double_robustness-mechanism_correct/displacement,1.0
+double_robustness-continuation_wrong/failure_bound,1.0
+double_robustness-continuation_wrong/multinode_contrast__continuation_wrong/bias,1.0
+double_robustness-continuation_wrong/multinode_contrast__continuation_wrong/se,1.0
+double_robustness-continuation_wrong/multinode_policy__continuation_wrong/bias,1.0
+double_robustness-continuation_wrong/multinode_policy__continuation_wrong/se,1.0
+double_robustness-both_wrong/failure_bound,1.0
+double_robustness-both_wrong/multinode_contrast__both_wrong/bias,1.0
+double_robustness-both_wrong/multinode_contrast__both_wrong/se,1.0
+double_robustness-outcome_correct_untargeted/failure_bound,1.0
+double_robustness-outcome_correct_untargeted/multinode_policy__outcome_correct_untargeted/bias,1.0
+double_robustness-outcome_correct_untargeted/multinode_policy__outcome_correct_untargeted/se,1.0
+double_robustness-outcome_correct_untargeted/multinode_rule__outcome_correct_untargeted/bias,1.0
+double_robustness-outcome_correct_untargeted/multinode_rule__outcome_correct_untargeted/se,1.0
+root_n_and_efficiency-n_1000/failure_bound,1.0
+root_n_and_efficiency-n_1000/multinode_contrast__n_1000/resolve,1.0
+root_n_and_efficiency-n_1000/multinode_policy__n_1000/resolve,1.0
+root_n_and_efficiency-n_2000/failure_bound,1.0
+root_n_and_efficiency-n_2000/multinode_contrast__n_2000/bias,1.0
+root_n_and_efficiency-n_2000/multinode_contrast__n_2000/se,1.0
+root_n_and_efficiency-n_2000/multinode_contrast__n_2000/coverage,0.968
+root_n_and_efficiency-n_2000/multinode_policy__n_2000/bias,1.0
+root_n_and_efficiency-n_2000/multinode_policy__n_2000/se,1.0
+root_n_and_efficiency-n_2000/multinode_policy__n_2000/coverage,0.9895
+root_n_and_efficiency-n_8000/failure_bound,1.0
+root_n_and_efficiency-n_8000/multinode_contrast__n_8000/bias,0.9995
+root_n_and_efficiency-n_8000/multinode_contrast__n_8000/se,1.0
+root_n_and_efficiency-n_8000/multinode_contrast__n_8000/coverage,0.9945
+root_n_and_efficiency-n_8000/multinode_policy__n_8000/bias,1.0
+root_n_and_efficiency-n_8000/multinode_policy__n_8000/se,1.0
+root_n_and_efficiency-n_8000/multinode_policy__n_8000/coverage,0.9975
+multinode_contrast/rate_spread,1.0
+multinode_contrast/rate_reported,1.0
+multinode_policy/rate_spread,1.0
+multinode_policy/rate_reported,1.0
+joint,0.954
