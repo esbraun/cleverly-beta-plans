@@ -1,0 +1,5 @@
+fields that differ, trees-explicit (reads supported) vs DRTMLE(): ['learners']
+learners {'outcome': <class 'sklearn.linear_model._logistic.LogisticRegression'>, 'treatment': <class 'sklearn.linear_model._logistic.LogisticRegression'>, 'missingness': None, 'intermediate': None} {'outcome': None, 'treatment': None, 'missingness': None, 'intermediate': None}
+default plan calls flexible: ('qr', 'gr1', 'gr2')
+trees plan calls flexible: ('qr', 'gr1', 'gr2')
+glm plan calls flexible: ()
