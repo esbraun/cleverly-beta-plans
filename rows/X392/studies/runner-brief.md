@@ -2,9 +2,8 @@
 
 ## X392 · few_cluster_point_estimands
 
-Hold for build review. The declaration owner must supply the full reviewed, pushed
-`codex/x392` SHA in `REV` before launch. No such commit exists in the uncommitted build.
-Never use BASE as the run revision. The reason is **invalidated**. The known log-ratio
+The build is reviewed ([review](../independent-review.md)). `REV` is
+`42b7b1aaa3fc46f9cb296ea175bdef5a6d8214f5` on `codex/x392`. Never use BASE as the run revision. The reason is **invalidated**. The known log-ratio
 Jacobian affects a gated variance, with slope coverage expected to fall 0.5 to 1 percentage
 point at 9 and 10 clusters. A red raises the entry by the existing rule. No floor reduction.
 
@@ -17,7 +16,7 @@ the reviewed SHA and paths. Use one output directory per runner. The merge owner
 a fresh directory containing the collected keys at the same relative paths.
 
 ```bash
-export REV='<reviewed SHA>' I='<assigned index>' REPO='<run worktree>' CK='<checkpoint worktree>'
+export REV='42b7b1aaa3fc46f9cb296ea175bdef5a6d8214f5' I='<assigned index>' REPO='<run worktree>' CK='<checkpoint worktree>'
 export O='<absolute scratch directory outside checkout>' PLANS='<plans checkout>'
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 cd "$REPO"
