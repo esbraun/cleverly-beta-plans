@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [Plan](plan.md) ready for independent challenge.
+- State: plan rev 1 reviewed, one major to amend ([review](independent-plan-review.md)).
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: independent challenge before implementation.
+- Next step: amend M1, then the reviewer reads the amendment.
 
 ## Log
 
