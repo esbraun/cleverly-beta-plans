@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: being built from main `83bee4ba`; statistical
+status: built, waiting for independent review; statistical
 owner: local builds (build), cleverly-tmle branch codex/x352
-next: the build of [rev 12](plan.md): first compare X334 as merged with the build the plan cites, then list the registered cells of section 5, then code; then its independent review
+next: the independent review of the build on codex/x352 at eee5c462 with its three open questions, then the refits and the study, then the pull request
+hold: no study run, pull request or merge before the independent review of the build
 ---
 
 ## Log
@@ -31,3 +32,4 @@ next: the build of [rev 12](plan.md): first compare X334 as merged with the buil
 - 2026-12-30: rev 12 agrees with the comparison line by line. The review hold is lifted and the plan is final.
 - 2026-12-31: X334 is on main (`83bee4ba`), so the hold is lifted. Claimed for the build.
 - 2026-12-31: takes in [X399](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X399/scope.md), planned after this build.
+- 2026-12-31: [built](build-report.md) as codex/x352 at eee5c462. X334's rule is unchanged since the plan. T1 to T15 pass and 36 mutations fail. Open: how repeated splits combine exact tilted changes, how the registered tilt study scores a withheld row, and whether T12 must reject alike on both scales.
