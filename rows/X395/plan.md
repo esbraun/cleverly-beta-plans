@@ -301,10 +301,9 @@ This includes diagnostic and control rows.
 - **Outside.** Eight text hits listed in [classify.py](probes/classify.py) are
   cluster, longitudinal, mediation or survival, including a tilt name. Other
   studies without an affected reader stand unchanged.
-- **Thirty candidates.** Both parquets read for all 30. [Ledger](probes/audit2.md).
-  Composite TMLE targets and missingness tilt complete, zero switches. Riesz
-  point partial, four experimental moves, no verdict changes. Timed 19.60 CPU-h.
-  Finish Riesz and 27 timed-only studies (about 42 CPU-h) before implementation.
+- **Thirty candidates.** Replay complete for all 30: [reading](audit-run/reading.md),
+  [first part](probes/audit2.md). 53 of 444,600 readings move, six of them `supported`
+  (three draws). No coverage and no verdict changes, zero reruns.
   Read only E3 of evalue-limit-coverage and separate band from pointwise gates.
   With zero switches on a complete reader its judge inputs are identical. For
   moves compare against the same checkout with the bit off, preserving losses.
@@ -392,7 +391,7 @@ then the full-checkout gates of `docs/development/contributing.md:152` before ha
 
 1. **Does it work?** Yes on the primary, .902 to .958 all, log length +16.7%. Ordinary +.76%.
 2. **Which ratios?** Use the magnitude screen. Sign alone costs four times as much extra ordinary length on the grid.
-3. **Which registered cells?** Record the three Riesz cells in §5's ledger. No checked reversal. Finish the remaining audit.
+3. **Which registered cells?** Record the three Riesz cells in §5's ledger. No checked reversal. The replay is complete: three studies move, no verdict changes.
 4. **Repeats?** Include them. .9156 to .9698 on 794 supported, with the median report deciding.
 5. **Sparse strata?** Separate investigation. Across five X352 laws all RR fits experimental,
    coverage .718–.905 and difference .828–.945 among available reads. Shared failure needs
