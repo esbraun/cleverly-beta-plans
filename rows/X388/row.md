@@ -3,7 +3,7 @@ priority: S3
 title: [A working model refuses a covariate in extreme units as collinear](scope.md)
 status: build cleared, waits for its pull request; statistical
 owner: cleverly-tmle branch claude/project-thread-kc8im6
-next: a second reading of the test commit 82ad4d0a, then merge the pull request once every CI job is green
+next: merge cleverly-tmle PR 1389 once every CI job is green
 ---
 
 ## Log
@@ -18,4 +18,4 @@ next: a second reading of the test commit 82ad4d0a, then merge the pull request 
 - 2026-12-31: [repeat](independent-plan-review-repeat.md) of the independent review: rev 2 is cleared, 2 minors for the build.
 - 2026-12-31: the reviewer cleared rev 2, with two minors that the build takes in: room for rounding in T1 at 45000.13, and a relative tolerance in `working_model_means`. Claimed for the build.
 - 2026-12-31: [built](build-report.md) as codex/x388 at 335d7804. No test fails only on the change, 30 of 30 mutations are caught, 930 records equal the base. Open: five of the 40 JK1 refits of the plan's example are refined, so its interval moves by 6.9e-12.
-- 2026-12-31: [independent review of the build](independent-review.md): 0 blockers, 1 major, 2 minors, all repaired. The library code is unchanged. Hold cleared. The test commit 82ad4d0a needs a second reading before the merge.
+- 2026-12-31: [independent review of the build](independent-review.md): 0 blockers, 1 major, 2 minors, all repaired. The library code is unchanged. Hold cleared. The added tests had a [second reading](tests-reading.md); its two findings are in e94342bc.

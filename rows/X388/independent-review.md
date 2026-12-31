@@ -3,7 +3,7 @@
 **Verdict: the change is right and may merge.** Nothing goes back to the builder.
 
 Read at cleverly-tmle `335d7804` against its base `0f6148eb`, then with main merged in (`cce54349`), next to [plan](plan.md) rev 2, [decision](decision.md) and the [build report](build-report.md).
-Counts: 0 blockers, 1 major, 2 minors, all repaired. The repair in the library repository is `82ad4d0a` and touches tests only.
+Counts: 0 blockers, 1 major, 2 minors, all repaired. The repair in the library repository is `82ad4d0a`, corrected in `e94342bc` after its [second reading](tests-reading.md) (0 blockers, 1 major, 1 minor, both taken). It touches tests only.
 
 ## The open question
 
@@ -11,8 +11,8 @@ Counts: 0 blockers, 1 major, 2 minors, all repaired. The repair in the library r
 
 ## Findings
 
-1. **Major, repaired: two solves could lose their correction unseen.** The code is right in both places. With the two corrections removed, `EffectModificationSet.project` (difference scale) and the blip regressions in `longitudinal/blip.py` still passed the two new test files and the neighbouring effect and blip tests. The first then misses by 8e-6 at 45000.13 + Z, the second by 6e-8 at 8000 + Z. One test for each now fails without the correction. A correction that drops the weights fails too.
-2. **Minor, repaired: one test bound was tighter than rounding allows.** `test_blip_units[1-3]` failed on the review machine: a curve moved by 1.11e-7 against the bound of 1e-7. The curve reaches 37, so the miss is 3e-9 of its size, and the coefficients agree to 2e-14. The bound for this one comparison is now 1e-6, which **departs from T6 of the plan** and matches its bound for the hazard curves. All 30 of the builder's planted faults and the same faults of mine still fail.
+1. **Major, repaired: two solves could lose their correction unseen.** The code is right in both places. With the two corrections removed, `EffectModificationSet.project` (difference scale) and the blip regressions in `longitudinal/blip.py` still passed the two new test files and the neighbouring effect and blip tests. The first then misses by 8e-6 at 45000.13 + Z, the second by 6e-8 at 8000 + Z. One test for each now fails without the correction. A correction that drops the weights fails too. The first version of the blip test asked for a loss above 1e-8, and another machine loses only 4.8e-9. The floor is now 1e-10: over 16 row orders and units, corrected errors stay below 2.8e-12 and uncorrected ones above 1.8e-9.
+2. **Minor, repaired: one test bound was tighter than rounding allows.** `test_blip_units[1-3]` failed on the review machine: a curve moved by 1.11e-7 against the bound of 1e-7. The curve reaches 37, so the miss is 3e-9 of its size, and the coefficients agree to 2e-14. The bound for this one comparison is now 1e-8 times the largest value of the reference curve, at least 1e-8. That is 3.7e-7 at 37, which **departs from T6 of the plan**. All 30 of the builder's planted faults and the same faults of mine still fail.
 3. **Minor, repaired: the JK1 sentence** of section 2a, above.
 
 ## What was checked
