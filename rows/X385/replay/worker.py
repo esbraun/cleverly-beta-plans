@@ -118,6 +118,7 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
         t = time.process_time()
         inject.availability.clear()
         inject.flags.clear()
+        inject.reads.clear()
         bands.observations.clear()
         if on and count == 1:
             for name, module in list(sys.modules.items()):
@@ -155,6 +156,8 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
                     hits=sorted(set(inject.flags)),
                     bands=list(bands.observations),
                 )
+                if "A" in record["classes"]:
+                    side["reads"] = [list(r) for r in inject.reads]
                 if on:
                     record["flag"] = bool(mask or inject.flags or bands.observations)
                     record["pair"] = record["flag"] or smoke
@@ -168,7 +171,34 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
                         if "A" in record["classes"] and json.dumps(
                             a, default=convert, sort_keys=True
                         ) != json.dumps(b, sort_keys=True):
-                            raise AssertionError("Class A rows differ")
+                            limits = (
+                                record["flag"]
+                                and not record["on"]["bands"]
+                                and not side["bands"]
+                                and all(r["family"] != S.FAMILY for r in rows)
+                                and all(f != S.FAMILY for f, _ in record["outputs"])
+                                and all(r.get("property") != S.FAMILY for r in a + b)
+                                and withheld.moved(
+                                    slug,
+                                    json.loads(json.dumps(a, default=convert)),
+                                    b,
+                                    side["reads"],
+                                    record["on"]["reads"],
+                                )
+                            )
+                            if not limits:
+                                raise AssertionError("Class A rows differ")
+                            # The study wrote a withheld interval's diagnostic limits.
+                            # Read the draw as one its reader refused.
+                            record["on"].update(
+                                withheld={
+                                    "name": next(iter(limits)),
+                                    "status": next(iter(limits.values())),
+                                },
+                                moved=limits,
+                                diagnostic_rows=b,
+                                rows=[],
+                            )
                         if any(row.get("property") == S.FAMILY for row in a + b):
                             bands.controls(a, b)
                         record["changed"] = json.dumps(

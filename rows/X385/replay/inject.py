@@ -53,6 +53,7 @@ def install():
 
 flags = []
 availability = []
+reads = []
 
 
 def observe(on):
@@ -65,6 +66,14 @@ def observe(on):
         availability.append((self.inference, bool(self.supplies_inference)))
 
     ParameterEstimate.__post_init__ = init
+    interval = ParameterEstimate.plugin_interval.fget
+
+    def limits(self):
+        df = None if self.reference_df is None else float(self.reference_df)
+        reads.append((self.name, self.inference, bool(self.supplies_inference), df))
+        return interval(self)
+
+    ParameterEstimate.plugin_interval = property(limits)
     if not on:
         return
     from importlib import import_module

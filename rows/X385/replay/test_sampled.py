@@ -533,11 +533,12 @@ def test_budget(tmp_path):
     )
     with (
         patch.dict(sys.modules, resource=limits),
+        patch.object(replay, "cap", lambda: 50 * 3600),
         patch.object(replay, "OUT", tmp_path),
         patch.object(replay.time, "process_time", return_value=10),
     ):
         b = replay.Budget()
-        assert calls and extend.available(b) == 160 * 3600 - 10
+        assert calls and extend.available(b) == 50 * 3600 - 10
         b.tick(True)
         assert b.db.execute("select sum(n) from cpu").fetchone()[0] == 10
         b.db.close()

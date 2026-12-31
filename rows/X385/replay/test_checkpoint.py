@@ -21,6 +21,7 @@ SHARD = {
 def make(tmp, on):
     driver = replay
     driver.OUT = tmp
+    driver.cap = lambda: 3600
     if os.name == "nt":
         sys.modules["fcntl"] = SimpleNamespace(
             flock=lambda *_: None, LOCK_EX=1, LOCK_NB=2

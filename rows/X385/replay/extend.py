@@ -191,7 +191,9 @@ def plan(assessment, jobs, out):
 
 def available(budget):
     used = budget.db.execute("select sum(n) from cpu").fetchone()[0]
-    return 160 * 3600 - used + budget.limit - time.process_time()
+    import replay
+
+    return replay.cap() - used + budget.limit - time.process_time()
 
 
 def export(out, items):
@@ -383,7 +385,7 @@ def command(driver, *, final=False):
             return holds.report(out)
         budget = None
         try:
-            if tasks and 160 * 3600 - used - time.process_time() >= 91:
+            if tasks and driver.cap() - used - time.process_time() >= 91:
                 budget = driver.Budget()
                 observe_only()
             try:

@@ -1,0 +1,8 @@
+{
+  "studies": [
+    "few-cluster-arm-means-cross-fitted-ltmle",
+    "few-cluster-cross-fitted-ltmle",
+    "few-cluster-floor-cross-fitted-ltmle"
+  ],
+  "first_run_cpu_seconds": null
+}

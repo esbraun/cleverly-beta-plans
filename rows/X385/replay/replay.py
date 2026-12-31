@@ -15,6 +15,11 @@ from pathlib import Path
 
 import holds
 
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[1] / "evidence-review/withheld-draws")
+)
+import withheld  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "evidence" / "replay"
 BASE = "edd7cb45c590c772503660c31868caca9dd77a6e"
@@ -52,6 +57,7 @@ def stamp():
         HERE.parent / "evidence-review/sampled-gates/worst.py",
         HERE / "modules.txt",
         HERE / "shards.csv",
+        HERE / "follow-up.json",
         HERE / "additions.csv",
         HERE.parent / "replay_gates.csv",
         HERE.parent / "replay_gates.py",
@@ -67,7 +73,22 @@ def stamp():
 
 def shards():
     with (HERE / "shards.csv").open() as f:
-        return list(csv.DictReader(f))
+        jobs = list(csv.DictReader(f))
+    return [s for s in jobs if s["study"] in follow()["studies"]]
+
+
+def follow():
+    """The studies and the CPU limit of this follow-up run, fixed by the commit."""
+    plan = json.loads((HERE / "follow-up.json").read_text())
+    assert plan["studies"] and set(plan["studies"]) <= withheld.CLUSTERED
+    return plan
+
+
+def cap():
+    """CPU seconds for this run: 160 hours less the first run's frozen ledger."""
+    spent = follow()["first_run_cpu_seconds"]
+    assert spent and 0 < spent < 160 * 3600, "enter the first run's frozen ledger"
+    return 160 * 3600 - spent
 
 
 def name(s):
@@ -100,7 +121,7 @@ class Budget:
             return
         self.db.execute("begin immediate")
         left = (
-            160 * 3600
+            cap()
             - (self.db.execute("select sum(n) from cpu").fetchone()[0] or 0)
             + self.limit
         )
