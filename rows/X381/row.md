@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: reviewed and read, ready to merge (cleverly-tmle 61dc5f82, PR 1382)
+status: merged
 owner: local builds (build)
-next: merge PR 1382 once every CI job is green, then close the row
+next: none
 ---
 
 ## Log
@@ -34,3 +34,4 @@ next: merge PR 1382 once every CI job is green, then close the row
 - 2026-12-31: the [final reading](repair-reading-final.md) of 831dd8b5: 1 blocker, 2 majors, 1 minor. The blocker is confirmed: in 800 identical clusters a comparison with the wrong sign reads `supported`, because the linear test hides a real difference.
 - 2026-12-31: decided as the log of rev 4 settled in advance: no further round on the finer rule. The count, the linear test and the waiver are out (cf59a67b). Where the paired row has no standard error, the comparison is refused by name. This costs the `experimental` answer of main for redundant scores in identical clusters. [X409](../X409/scope.md) opened for a finer rule.
 - 2026-12-31: the [short reading](repair-reading-short.md) of cf59a67b: may merge, 0 blockers, 0 majors, 1 minor. The test it asks for, on the limit of 16 roundings, is in 61dc5f82. Hold lifted.
+- 2026-12-31: merged as cleverly-tmle PR 1382, `5cec0c2e`, with every CI job green on 61dc5f82. No study was rerun. Open beside it: X388, X392 and [X409](../X409/scope.md).
