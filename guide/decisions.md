@@ -8,6 +8,7 @@ same plans PR.
 
 | date | decision |
 | --- | --- |
+| 2026-12-31 | The support label goes. An estimate shows an interval, an interval with one of four named cautions, or no interval with the reason. "No study ran this combination" is never a reason. `experimental` means only an open gap in the theory. A study is needed for a new formula or default, not for a new combination of tested parts, and the user checks their own case ([rule](cautions.md); Eric, decision card). Its rows X412 to X414 have top priority. |
 | 2026-12-30 | A study runs where it reaches its result soonest: cloud runners, the local machine, or Google within USD 50 a month of real spend, with Eric asked before any spend over it ([placement](studies.md#where-a-study-runs), [VM guide](study-vm.md#access-and-cost)). |
 | 2026-12-30 | Work is always reviewed by another model family than the one that wrote it. One agent may write both plan and code ([early challenge](early-challenge.md)). |
 | 2026-12-28 | A statistical plan goes to its independent challenge from the first complete draft, for at most two rounds, with no review by its own row before that. Its code may be built by another agent than the plan's author ([early challenge](early-challenge.md); Eric, decision card). |
@@ -16,7 +17,6 @@ same plans PR.
 | 2026-12-22 | CI must stay under 1.5 hours, and its checks must stay meaningful. A PR re-verifies only the studies it changes (Eric, decision card). Heavy checks of the rest run on main, and not more often than a library needs, since it is not an app in production: the full matrix daily, every cell of the largest studies weekly and before a release ([runs on main](process.md#runs-on-main)). |
 | 2026-12-21 | A study reruns only when a change is meant to fix it, or on strong reason to believe its passing result is false ("we dont rerun just if a change might move it"). In doubt, the result stands. A seeding-only change is the usual case of one that stands. Rule: [studies](studies.md#when-a-study-reruns). |
 | 2026-12-20 | Do not pay twice for a study: when several open fixes move the same study, it runs once, after they have all landed. |
-| 2026-12-15 | Cluster support is strict. A clustered support row covers only fits with at least the fewest clusters its licensing cells measured, and with cluster imbalance (largest over mean, by rows and by weight, to two decimals) no greater than those cells measured. Beyond either, the label is experimental. No tolerance is argued from theory; a later study can widen a row. The library-wide floor of 40 clusters stays beneath this. |
 | 2026-12-07 | The user decides how many nuisances train at once and how many CPUs each gets, and often trains one at a time on every CPU. Never assume a parallel configuration in a default, a cost statement or a benchmark. Memory that grows with a chosen `n_jobs` is a documented cost, not a defect (2026-12-15). |
 | 2026-12-03 | X132's inverse-weight check reports CTMLE's collaboratively selected propensity with numbers only, no finding, as the calibration slope does; the selection reads every row's treatment and outcome, so no test level holds. CTMLE's other mechanisms are tested normally (Eric, decision card in thread "Deliver roadmap row X132"). |
 | 2026-12-03 | X132's tested balance prints a null band and an exact redraw p-value for each `covariate_balance` row, not a confidence interval around the SMD (Eric, decision card in thread "Deliver roadmap row X132"): the delta-method interval rejected 6.7% of correct fits at nominal 5% at n = 2,000. |
@@ -37,5 +37,4 @@ same plans PR.
 | 2026-11-04 | No "alpha" or "beta" wording in README or docs; the 0.x version is enough. Releases are v0.2.N. |
 | 2026-10-30 | Example titles read "<plain subject>: <method>", under their sidebar section. |
 | 2026-10-23 | Notebooks run their refit cells in the slow test tier. |
-| 2026-10-15 | Every estimate carries a support label, supported or experimental, with no opt-in. The standard is `SupportRows` in `src/cleverly/_support_rows.py`. |
 | standing | Keep the tag `rm18-slopes-declaration`; it marks the RM18 slopes pre-registration. |

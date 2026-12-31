@@ -5,6 +5,11 @@ How a registered study is designed, reviewed, run and read. The cleverly-tmle pa
 harness rules; this file holds the project's working rules on top of them. The model for each
 step is in [rules.md](rules.md#models-and-effort).
 
+## When a study is needed
+
+For a new formula, default or critical value. A new combination of tested parts needs a screen or a test
+([cautions](cautions.md#4-when-a-study-is-needed)). No study or rerun starts only to restore a label or lower a floor.
+
 ## The path of a study
 
 1. **Declare.** The row thread writes the study, its design test and the declaration commit.
@@ -279,7 +284,7 @@ A registered study keeps its result until there is a reason to rerun it. cleverl
 reruns", holds the rule; in short there are two reasons, and only two:
 
 1. **Fix.** The change is meant to fix the study: a red cell, an owner row, a failed comparator
-   check, or a withheld or experimental label the rerun's evidence would lift.
+   check, or an interval that is withheld and that the rerun's evidence would bring back. Lifting a label is no reason.
 2. **Invalidated.** Strong reason to believe a passing result is false for the code that ships now:
    a defect in what the study measured that its verdict could depend on, a change whose effect on
    the gated statistic is comparable to the verdict's margin (argued from theory), or a paired

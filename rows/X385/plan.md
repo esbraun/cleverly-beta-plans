@@ -50,7 +50,7 @@ On a grid the losses add up: with 900 people, six visits, hazard .04 and a rule 
 
 **Out of scope**
 
-- An earlier visit of an event curve at which nobody, or nobody in a level, had the event, when later visits have events. The iterated-mean fit does not see it even for a static regimen: its standard error was .007 where the hazard fit gives .012, though the interval covered .997 in that law. [X386](../X386/scope.md) owns it.
+- An earlier visit of an event curve at which nobody, or nobody in a level, had the event, when later visits have events. The iterated-mean fit does not see it even for a static regimen: its standard error was .007 where the hazard fit gives .012, though the interval covered .997 in that law. [X386](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X386/scope.md) owns it.
 - Treatment histories and covariate groups beyond the separate parts of a working model and the rows a coefficient reads (2.2). With 1, V, Z the groups V = 0 and V = 1 share a Z slope. The V coefficient stayed shown and covered in **0 of 29** flat draws. To notice this, tabulate follower counts and outcome ranges by V and received level at each visit for that horizon, restricting events to people still at risk. Look for a nonempty group with just one value. F41 records the same limit for an arm mean.
 - The observed course, that is a plan that changes no treatment. Its levels are then groups of people like any other, and its mean is judged as the sample mean is. It has the same weakness: in the law of blocker 1 the sample mean of a cost covered 0 of the 47 draws whose treated half all cost 0.
 - A level with one or two exceptions. Its interval is shown.

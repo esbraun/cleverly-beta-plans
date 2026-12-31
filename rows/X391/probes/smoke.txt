@@ -1,7 +1,0 @@
-fold-evaluated-strata binary_unweighted (33, 70, 81) 0.546875 5.781597423037965e-11
-fold-evaluated-strata binary_weighted (29, 68, 79) 0.25 1.970790197702854e-11
-fold-evaluated-strata unweighted (33, 63, 86) 0.140625 1.1102230246251565e-16
-fold-evaluated-strata weighted (35, 76, 84) 0.203125 1.1102230246251565e-16
-fold-evaluated-cvtmle binary (47, 38) 1.3125 0.0
-fold-evaluated-cvtmle continuous (41, 41) 0.265625 2.904089801969434e-09
-total 2.953125

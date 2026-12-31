@@ -1,3 +1,0 @@
-looks [1000, 2000, 3000, 5000, 8000] interim pass z 3.89 fails from 3000 CPU fraction 0.587
-looks [1000, 2000, 3000, 5000, 8000] interim pass z 3.29 fails from 3000 CPU fraction 0.563
-looks [1000, 2000, 3000, 5000, 8000] interim pass z 3.29 fails from 1000 CPU fraction 0.533

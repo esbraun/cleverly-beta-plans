@@ -1,7 +1,0 @@
-# Feasibility, first attempt
-
-The common centre works for some targets. At 3 rows/fold ATT needs +.3244 to .92, gets +.3522 (.9478), true centre +.3838 (.9794). At 2 per fold with a separate linear update, ATE needs +.92 from 0, gets .87925 and even the true-centre gain .92075 leaves RMS SE/SD .774. With one observation of each arm and a flat correct prediction, each fold fits away both errors. Putting its difference back m times at 1/m weight gives only 1/m of the desired variance before arm leverage, even knowing the centre. Holding the update common gives .97450 coverage instead. See probes/grid.txt, noise.txt. No general repair by changing the centre alone.
-
-This also changes severity to S1. At three rows, ordinary supported ATT (probes/support.txt) covers .59562 versus .95406 stacked with no warning in the witness. Its active denominator has counts 1 and 2 alternating. The fraction of its true variance surviving local centring in expectation before any correction is (0 + 1/4)/(1 + 1/2) = 1/6.
-
-Next candidate for independent rows: use a fold as the variance unit. Form each point plus its own mean score (centred at the prescribed score offset), sample variance across folds divided by V and t with V−1 df. This recovers full variation when validation fitting ate the residual. Check .92 coverage and RMS SE/SD .93 to 1.07 on the flat law and on the observed mean, including ordinary positive observation weights related to the outcome. Compare to true variance with same t. A variance-only repair must keep the point. Check point bias.

@@ -1,3 +1,0 @@
-# Weight attack before confirmation
-
-edge15 and edge16 show a selection hazard. The local share rewards a high fraction of high-weight rows when weight tracks response. Retained samples are small. Confirm on separate streams. Replace observed worst share by its sharp envelope for m positive observations between the minimum and maximum positive weights in the entire analysis (before splitting or subsetting). The worst h is R/(R+m−1), R=max/min. Other shares have least sum of squares when equal. 2h−h²−(1−h)²/(m−1) increases to h=1. So require 10000 m(m−1) >= 8649 (R+m−1)². This removes composition selection given range and counts. R=4 first passes at 48. Confirm both sides, including width of the lost region. No guarantee for arbitrary weighting laws or many folds.

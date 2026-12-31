@@ -1,3 +1,0 @@
-0.005 cover, count flags, SD flags, range flags, min cell 260.0 0 0 0 19.0
-hits/n 260.0 400 medians [  1.    271.775   0.      0.      1.     37.   ]
-hits/n 0.0 113 medians [  0.   280.26   0.     0.     0.    37.  ]

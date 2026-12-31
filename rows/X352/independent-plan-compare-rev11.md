@@ -172,7 +172,7 @@ for f in plan.md independent-plan-read-rev10{,-check}.md \
   evidence/{ratio_hidden.py,tilt_withhold.py,tilt_withhold.txt,size.py,size.txt} \
   evidence/{paf_tilt.py,paf_tilt.txt,paf_missing_cv.txt} \
   evidence-review/rev10/{gate.txt,edge.py,edge.txt} \
-  evidence-review/repeat/missing.txt ../X399/scope.md
+  evidence-review/repeat/missing.txt X399/scope.md (closed row)
 do
   nl -ba "$f"
 done

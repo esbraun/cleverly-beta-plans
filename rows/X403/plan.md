@@ -21,7 +21,7 @@ numerical thread. The script paths below are relative to this row.
   docs/technical-reference/cv-tmle.md:1095–1118 give the seeded fixture,
   exceptions, retarget and measured endpoints. Three and four are policy
   interpolations. No outside theory or new coverage claim is needed.
-- X391/plan.md:17–28,81–86 and X384/scope.md (Finding and Questions)
+- [X391 plan](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X391/plan.md), lines 17–28 and 81–86, and X384/scope.md (Finding and Questions)
   describe pending work. Neither is presumed implemented.
 
 ## 1. Scope and choice
@@ -356,7 +356,7 @@ X391 under review owns fold-evaluation withholding, including per-name
 decisions in RepeatFit and DrawInference, unions and CVTargeting. Keep those
 records whole and project last. A failing noncentral draw must still veto
 combined inference where X391 requires it. Preserve its diagnostic fold
-curve spread as such (X391/plan.md:84,147), never as an inferential SE.
+curve spread as such (the same plan, lines 84 and 147), never as an inferential SE.
 Pass through missing diagnostic fields as None. X384 waits and owns the
 variance of the median. Its inputs
 are the complete private draws including hidden variance terms. No variance

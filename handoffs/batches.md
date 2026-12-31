@@ -9,7 +9,7 @@ status. `python tools/tracker.py` prints them as a table, and `--free` the ones 
 one, set `owner:` and `status:` in its file.
 
 Batches that share a file, by their scopes, merge in letter order, and the later one builds on the
-earlier one's branch: `_support_rows.py` and `support_dispositions.py` C, K, L; `_support.py` and
+earlier one's branch: `_support_rows.py` and `support_dispositions.py` K, L; `_support.py` and
 `inference/results.py` B, I, J; `study.py` D, E, J; `assessment.py` B, E, J; `methods.py` E, G;
 `ctmle.py` and `crossfit.py` E, H; `causal_data.py` and `survival/engine.py` D, H;
 `dose_response.py` B, H; `tmle.py` D, G; `estimators/base.py` A, I.

@@ -6,7 +6,7 @@ Checked: the [closing read](independent-plan-read-rev10.md) of plan rev 10 (`11b
 
 | finding | verdict | answer in rev 11 |
 | --- | --- | --- |
-| Blocker: the slope understates the change of a tilted mean when a few responders all had the event | confirmed, and the mirror image too | section 2, "Where a tilted bound is withheld"; section 2a.1, "Few responders with one outcome value"; T15; the cell `tilt_few`; the row [X399](../X399/scope.md) |
+| Blocker: the slope understates the change of a tilted mean when a few responders all had the event | confirmed, and the mirror image too | section 2, "Where a tilted bound is withheld"; section 2a.1, "Few responders with one outcome value"; T15; the cell `tilt_few`; the row [X399](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X399/scope.md) |
 | Major: "one residual" as a paired control has a gap of 0 | confirmed from their counts: 2 misses of 500 with and without it | section 5, "Paired controls", names the full rev 9 record. T12 tests the residuals |
 | Major: `paf_missing` does not carry the labels that the plan gives it | confirmed: on 2,000 new fits every tilted `par` reads `targeted_descriptive` | the table and "Labels" in section 2a.1; the cell `paf_missing_plain`, where the reads are supported |
 | Minor: shared slope and chances are an approximation of the credit | confirmed by reading | section 2, "Tilted bounds" |
