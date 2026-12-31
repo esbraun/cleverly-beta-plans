@@ -6,7 +6,7 @@ Rev 1, 2026-12-30
 Library f692d5fe2474410363e82ca6718dda70aaa77f76 throughout. Short source paths start at src/cleverly.
 - CLAUDE.md, docs/architecture-invariants.md:33-51,367, docs/development/contributing.md:152-164 and testing-strategy.md:315-370 give compatibility, resource and nonzero-witness requirements. docs/development/method-benchmarking.md:680-718,738-753 governs reruns.
 - docs/technical-reference/conditional-effects.md:98-143,484-500,766-794,1129-1145,1239-1244 gives targets, current claim and evidence limits. Code locators for the equations and dispatch follow in section 3 below.
-- In plans, rows/X392/scope.md, findings.md, early.md, decision-needed.md and row.md record the defect, prior tests at e49b9c95 and accepted cost. rows/X381/decision.md:10,20, build-report.md:42-44 and build-report-merge.md:13-19 delimit the unmerged coordinate work.
+- In plans, rows/X392/scope.md, findings.md, early.md, decision-needed.md and row.md record the defect, prior tests at e49b9c95 and accepted cost. In the folder of X381 at plans commit `4603ade1`, `decision.md` lines 10 and 20, `build-report.md` lines 42-44 and `build-report-merge.md` lines 13-19 delimit the unmerged coordinate work.
 - guide/early-challenge.md, science.md, studies.md (Sizing, Design rules, Red cells) and step-prompts.md section 1 govern this plan. The derivation below is direct. No external paper or inaccessible source is needed for it. Missing study rows are identified in section 5.
 
 ## 1. Scope

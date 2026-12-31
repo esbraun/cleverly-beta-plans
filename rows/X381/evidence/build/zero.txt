@@ -1,6 +1,0 @@
-base\src\cleverly\__init__.py
-difference experimental {'columns': 3.0, 'rank': 2.0, 'out_of_span': 1.5150645622445927e-15, 'score_norm': 3.50414142147315e-17, 'reduced': 0.0} 0.0 6.522560269672794e-17 influence_curve
-log_ratio experimental {'columns': 8.0, 'rank': 4.0, 'out_of_span': 3.930837374765274e-15, 'score_norm': 7.147060721024446e-17, 'reduced': 0.0} 0.0 9.726991100825057e-18 influence_curve
-tmle\src\cleverly\__init__.py
-difference ZeroDivisionError _pair_lost H norm 35.77708763999664 pair SE 0.0 lost numerator 6.817463260588853e-17
-log_ratio ZeroDivisionError _pair_lost H norm 35.77708763999664 pair SE 0.0 lost numerator 1.8006429680639265e-16
