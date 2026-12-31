@@ -1,0 +1,14 @@
+mutant
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,cleverly,runpy,pathlib;sys.argv=sys.argv[1:];assert pathlib.Path(cleverly.__file__).resolve()==pathlib.Path(sys.argv[1],'src/cleverly/__init__.py').resolve();runpy.run_path(sys.argv[0],run_name='__main__')
+                                                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "scratch/mut.py", line 13, in <module>
+    getattr(TestAFittedPolicy(),method)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 361, in test_threads_give_the_serial_fit
+  File "<string>", line 163, in complete
+AssertionError

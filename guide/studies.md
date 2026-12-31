@@ -295,6 +295,9 @@ either way, the result stands.
 - The row that makes the change classifies each registered study on its changed path as *rerun*
   (with the reason), *stands* (with the judgement) or *unaffected*, in its plan and in its PR body.
   The implementation review checks every classification and may ask for a probe.
+- A screen of the registered studies says for each study which cells it fitted, and names every cell that a
+  gate or a shipped floor rests on that it did not fit. A study whose runner the screen cannot call is not
+  *unaffected* (X337's screen missed a study that way; X398 found it).
 - A rerun's declaration commit, its brief header and its registration PR name the reason.
 - Only `rerun pending` rows (cleverly-tmle `tests/canonical/reruns-pending.md`) enter a run or a
   consolidated re-run. A `stands` row never does.

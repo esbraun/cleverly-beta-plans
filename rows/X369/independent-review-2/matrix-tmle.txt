@@ -1,0 +1,38 @@
+tmle
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,cleverly,runpy,pathlib;sys.argv=sys.argv[1:];assert pathlib.Path(cleverly.__file__).resolve()==pathlib.Path(sys.argv[1],'src/cleverly/__init__.py').resolve();runpy.run_path(sys.argv[0],run_name='__main__')
+                                                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "scratch/matrix.py", line 16, in <module>
+    r=assert_held(fresh)
+  File "<string>", line 210, in assert_held
+  File "codex-review-x369r\env\Lib\site-packages\numpy\testing\_private\utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "codex-review-x369r\env\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-12, atol=0
+
+Mismatched elements: 9 / 9 (100%)
+First 5 mismatches are at indices:
+ [0, 0]: 0.18443710253538426 (ACTUAL), 0.046109275633846064 (DESIRED)
+ [0, 1]: 0.07444462135329921 (ACTUAL), 0.018611155338324803 (DESIRED)
+ [0, 2]: -0.10999248118208603 (ACTUAL), -0.027498120295521504 (DESIRED)
+ [1, 0]: 0.07444462135329921 (ACTUAL), 0.018611155338324803 (DESIRED)
+ [1, 1]: 0.07140887200250631 (ACTUAL), 0.017852218000626578 (DESIRED)
+Max absolute difference among violations: 0.13832783
+Max relative difference among violations: 3.
+ ACTUAL: array([[ 0.184437,  0.074445, -0.109992],
+       [ 0.074445,  0.071409, -0.003036],
+       [-0.109992, -0.003036,  0.106957]])
+ DESIRED: array([[ 0.046109,  0.018611, -0.027498],
+       [ 0.018611,  0.017852, -0.000759],
+       [-0.027498, -0.000759,  0.026739]])

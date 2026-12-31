@@ -1,24 +1,22 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: flag built, reviewed and repaired at `d88a7dde`, PR 1361; the study designs are [reviewed again](design-review-2.md), and their repair is due before any run
-hold: the added variance is 1.3 to 1.5 times too wide at a `supported` registered study ([reading](registered-reading.md))
+status: flag built, reviewed and repaired, PR 1361; the three studies are [cleared](design-review-3.md) and run at `d1459992`
+hold: the added variance is 1.3 to 1.5 times too wide at a `supported` registered study ([reading](registered-reading.md)). It stops the merge and not the three studies
 owner: review thread (claude/project-thread-8cr0rq)
-next: repair the declarations in the order of the [second design review](design-review-2.md), clear them, then run the three studies
+next: run the three studies by the [brief](studies/runner-brief.md), read them, merge main, clear the hold and merge
 ---
 
 ## Log
 
 - 2026-12-25: X334 opened, found by the check of the X331 challenge.
 - 2026-12-27: triage at cleverly-tmle `0c2e4d0b`: real, and worse than filed. S1: the interval can also be far too short on one side, and a `supported` 95% interval covers .86 ([scope.md](scope.md), Triage).
-- 2026-12-27: claimed for the plan and the plan review.
 - 2026-12-28: [plan](plan.md) rev 1: keep MOVER while the two means' correlation is at most .3, and above it read the skew-widened t of the contrast's own curve, a rule the library already has. Over 1,184 laws the lowest coverage goes from .823 to .945.
 - 2026-12-28: seven review passes took the plan from rev 1 to rev 8 ([what each found](progress.md#plan-review-passes)). The hidden variance and its three orders come from them. The plan at commit `3edd4ebb96d7598aec95187cb7f1eb19503eb912` waits for independent review.
 - 2026-12-28: the [independent challenge](independent-plan-review.md) of plan rev 8 gave 3 blockers, 4 majors and 2 minors. Its [check](independent-plan-review-check.md) confirmed 1 blocker, 2 majors and 6 minors, all found by the challenge. Blocker: with several nodes a patient can sit in two groups whose weights cancel, and the added variance is then lost (coverage .733, against 1.000 today). A one-factor repair restored it. Majors: policies that coincide on the sample read `supported` with an interval near (0, 0), and the audit of registered studies can skip a cell whose interval changes. Hold set.
 - 2026-12-28: plan rev 9 answers the check. A patient in two groups is credited only with what the curve holds, and the nodes add as standard errors: over 9,996 new laws with two stochastic policies one is under .93 (.929), and the new cell covers 1.000 against .682 without the repair. Policies that no row tells apart read `experimental`. 97 registered groups are listed for refits. The hold stays until the repeat is clean.
 - 2026-12-28: the [repeat](independent-plan-review-repeat.md) of the challenge, on rev 9, gave 1 blocker and 3 majors. Its [check](independent-plan-review-repeat-check.md) confirmed no blocker, 2 majors and 2 minors, all found by the repeat. Majors: ordering by the treatment chance before its bound can remove an added variance that the old order gave (coverage .942 to .755 at one law, repaired by reading both orders), and the first 200 replicates cannot settle a registered verdict. Hold cleared.
 - 2026-12-28: plan rev 10 takes both repairs of that check unchanged: the node weights are ordered by the bounded chance and by the chance before the bound, and the refits read every registered replicate that can turn. The plan phase is complete.
-- 2026-12-28: claimed for the build. The gates that read an SE or a length, and the groups with a low r, are listed before any library code (plan section 5).
 - 2026-12-28: built and repaired, cleverly-tmle PR 1361 at `e33d5e535`. The review reads rev 11 and 12 too, the wide margin of the new memory prediction, and the shortened interval text in summary tables. 
 - 2026-12-29: plan rev 14 (direct Riesz fits) is in, and main `15be3f69`: PR 1361 at `b57e86a0e`, no open question on the rule ([report](build-report-riesz.md)). Full CI runs again. The review reads rev 11 to 14.
 - 2026-12-29: independent review of the finished change at `b57e86a0e`: 0 blockers, 1 major, 2 minors in the code ([review](implementation-review.md)). Major: a point contrast of two categorical modified policies orders its rows by the treatment taken and gets an interval 7 to 18 times too long. The [study design review](design-review.md) gave 3 blockers and 3 should-fix, all in the gate code and the runner. Plan rev 15 makes two gate statistics exact. The rule stands.
@@ -33,3 +31,4 @@ next: repair the declarations in the order of the [second design review](design-
 - 2026-12-30: [review of the flag build](build-review-flag.md) at `61b1a14a`: 0 blockers, 1 major, 5 minors, sent back in one repair run. The major: `AdaptiveIPTW` policy contrasts read `supported` without the check. This row repairs the label, X396 the interval.
 - 2026-12-30: the repair at `d88a7dde`, main merged, closes all six. 3 minors in reason texts, patched.
 - 2026-12-30: [second design review](design-review-2.md): the low coverage of one hazard contrast in the pilots (.9205) is chance. 2,000 fresh draws cover .944, as the committed 17,600 do. Plan rev 20: `thin_tilt` gets 20,000 replicates, and no limit moves. The declarations are repaired before any run.
+- 2026-12-30: the declarations are repaired at `f01fc632` and [checked](design-review-3.md): all six points closed, one crash of the reading step repaired at `d1459992`. All three studies cleared, with chances to pass of .9985, .954 and .993.

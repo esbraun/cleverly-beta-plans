@@ -285,9 +285,8 @@ No SE-ratio calibration gate. Distinct equal-length `SeedSequence([338903,phase,
 An ordinary stop or failed sibling quota, hidden good groups in C, selection failure or added-only failure reopen the rule. No red ships. Separate a reference miss on the same selected draws from excess loss at the bound. Check follower counts, censoring and raw zeros. Confirm any narrated undercoverage on ≥3,000 disjoint draws.
 Repair confirmed defects here, review and redeclare with fresh seeds for all affected cells. Never buy extra draws on a red, weaken gates, drop cells or turn a defect into a reporting result.
 
-**Budget.** Recorded pair costs give 118 pilot + 211.85 declared CPU h, 429 with 30% reserve. O uses rare timing. Start with 20 pilot and 28 declared shards as in the sizing table. Use equal contiguous ID blocks per stream and phase (earlier blocks get the remainder one ID each).
-Pack at most 20 reserved CPU h per shard with four single-thread workers, no nested jobs, giving a five-hour target. Measure peak RSS and elapsed on first 20 IDs, keep summed peaks below 12 GB plus 2 GB overhead. Reduce workers and shard work together to ≤5 reserved hours per worker, single worker for the largest histories.
-Checkpoint IDs and stop dispatch before 7 h with time for the measured longest fit, enforce 8 h wall and 14 GB, resume unseen IDs only. Use digests of declaration, code, phase, seeds and cell. Store pilot and run separately. Commit declared outputs through the study workflow.
+**Budget.** Recorded pair costs give 118 pilot + 211.85 declared CPU h, 429 with 30% reserve. O uses rare timing. The pilot runs in 8 shards of about 15 CPU-hours. Shard $i$ holds every eighth block of 50 IDs, so the shards cost the same and one needs 4 to 5 hours on four single-thread workers. The declared run splits the IDs of every stream into equal contiguous parts, one part a shard, with at most 20 reserved CPU-hours each.
+A pilot shard sends no block past 7 h, 21 CPU-hours, 12 GB for all workers or 5 failed draws. It resumes unseen blocks only. A block counts once its record names its IDs, failures, code digest and row digest. The declared run adds 400 fits of one stream for its sanity row, outside every gate. Its runner's brief sets the same limits. Commit declared outputs through the study workflow.
 
 ### Registered studies and X54
 

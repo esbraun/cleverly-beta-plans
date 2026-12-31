@@ -1,0 +1,30 @@
+2 att 1.220564802062104 (1.2205648020621036, 1.2205648020621047) sparse_arm_plugin experimental T03.continuous 0 True True
+2 atc 1.2269479044955083 (1.2269479044955078, 1.226947904495509) sparse_arm_plugin experimental T03.continuous 0 True True
+iid occupied both, any single treated 5 5
+2 ate 1.223756353278806 (0.9469243568981229, 1.5005883496594894) sparse_arm_plugin experimental T03.continuous 0 True True
+2 ey1 6.447512706557612 (5.893848713796246, 7.001176699318978) sparse_arm_plugin experimental T03.continuous 0 True True
+iid occupied both, any single treated 5 5
+3 att 1.1606927202250223 (0.9484894081764019, 1.3728960322736428) influence_curve supported T03.continuous 0 True True
+3 atc 1.1507563928208906 (0.9688015384494895, 1.3327112471922917) influence_curve supported T03.continuous 0 True True
+iid occupied both, any single treated 578 578
+3 ate 1.1586313693741257 (0.8927376841636606, 1.412580058216144) sparse_arm_plugin experimental T03.continuous 0 True True
+3 ey1 6.317262738748251 (5.7854753683273215, 6.825160116432288) sparse_arm_plugin experimental T03.continuous 0 True True
+iid occupied both, any single treated 578 578
+4 att 1.0394025389571007 (0.7551205948685246, 1.3236844830456769) influence_curve supported T03.continuous 0 True True
+4 atc 1.1399409095200914 (0.9153911944558891, 1.3644906245842938) influence_curve supported T03.continuous 0 True True
+iid occupied both, any single treated 2670 2590
+4 ate 1.0896717242385958 (0.8771205197647449, 1.2955684135602388) influence_curve supported T03.continuous 0 True True
+4 ey1 6.1793434484771925 (5.754241039529491, 6.591136827120478) influence_curve supported T03.continuous 0 True True
+iid occupied both, any single treated 2670 2590
+5 att 1.0795864930974282 (0.8055626763675251, 1.3510476878248843) influence_curve supported T03.continuous 0 True True
+5 atc 1.1857260398933829 (1.0381917006841597, 1.3286805629848955) influence_curve supported T03.continuous 0 True True
+iid occupied both, any single treated 5255 4405
+5 ate 1.1218467826702607 (0.9439689844898538, 1.2968543214940875) influence_curve supported T03.continuous 0 True True
+5 ey1 6.2436935653405214 (5.887937968979708, 6.593708642988175) influence_curve supported T03.continuous 0 True True
+iid occupied both, any single treated 5255 4405
+10 att 1.1886199660988979 (1.045957604152668, 1.3338450903161578) influence_curve supported T03.continuous 0 True True
+10 atc 1.0154093105955497 (0.8592799150784067, 1.1702355767898043) influence_curve supported T03.continuous 0 True True
+iid occupied both, any single treated 9838 941
+10 ate 1.1020146383472245 (0.9853368294784282, 1.2187092472490564) influence_curve supported T03.continuous 0 True True
+10 ey1 6.204029276694447 (5.970673658956855, 6.437418494498111) influence_curve supported T03.continuous 0 True True
+iid occupied both, any single treated 9838 941

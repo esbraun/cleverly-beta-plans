@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan](plan.md) rev 6 is built and its [independent review](independent-review.md) answered ([check](independent-review-check.md)). On hold until the repairs are read.
-- Branches: `claude/project-thread-bt78xb` in cleverly-tmle, head `b620886c`, merge base with main `9a4ef451`.
+- State: [plan](plan.md) rev 6 is built. The [independent review](independent-review.md) and the [second read](independent-review-2.md) are answered ([check](independent-review-check.md), [check 2](independent-review-2-check.md)). On hold until the last repair is checked.
+- Branches: `claude/project-thread-bt78xb` in cleverly-tmle, head `8e80980f`, merge base with main `f692d5fe`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the independent read of `git diff 75722fa0 b620886c`. A session that did not build the change lifts the hold. Then open the pull request (what it must say: [build report](build-report.md)), merge on green CI, close the row.
+- Next step: the independent check of `git diff 9bc7add3 8e80980f`. A session that did not build the change lifts the hold. Then open the pull request (what it must say: [build report](build-report.md)), merge on green CI, close the row.
 
 ## Log
 
@@ -28,3 +28,4 @@ One dated entry per step, newest last.
 - 2026-12-30: build started from main `efd57bf0`.
 - 2026-12-30: built, reviewed once, repaired, main merged in, pushed as `9f9899c2`. Hold set.
 - 2026-12-30: independent review checked, all eight findings repaired, pushed as `b620886c`.
+- 2026-12-31: second read checked, its one finding repaired, pushed as `8e80980f`.
