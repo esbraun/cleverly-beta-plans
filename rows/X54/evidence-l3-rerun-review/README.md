@@ -1,1 +1,0 @@
-Scripts of the [check](../independent-review-l3-rerun-check.md). Run them from a cleverly-tmle checkout at `3bfad3c2`, after replacing four placeholders: `PLANS` is this repo, `BASE` the study's files at `7780ae27`, `PROBE` the refits of `diag/l3-register/probe-x319.py` (not committed), `WORK` a scratch folder. Run `margin.py` first; the others read what it writes.

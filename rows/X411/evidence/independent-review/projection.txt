@@ -1,2 +1,0 @@
-0 [('risk_regimen[a @ t=2]', 0.21829318394024275, 'constant_node_plugin', None, 'experimental'), ('risk_regimen[b @ t=2]', 0.3813360530341663, 'influence_curve', (0.3287847669993667, 0.436820534432499), 'experimental'), ('ate_regimen[a vs b @ t=2]', -0.16304286909392354, 'constant_node_plugin', None, 'experimental')]
-0 [('msm_regimen[intercept]', 0.3813360530341676, 'influence_curve', (0.32707540992152423, 0.435596696146811), 'experimental'), ('msm_regimen[a]', -0.16304286909392463, 'influence_curve', (-0.2348716331518585, -0.09121410503599076), 'experimental')]

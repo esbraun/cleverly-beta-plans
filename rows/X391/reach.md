@@ -1,4 +1,0 @@
-# X391 second pass, f692d5fe2474410363e82ca6718dda70aaa77f76
-
-1. probes/current.txt reruns single.py unchanged. Fold 3, SE 0, (3,3), stacked 3, SE .633512, (1.68694,4.31306), both influence_curve. 54/1000. Prior warning capture labels.txt lines 4–7 shows experimental and weight concentration alone.
-2. probes/count.py and count.txt rerun counts. Five folds, 300 rows, any singleton given occupied at 10,15,20,30,50,300 positive rows is 526/538,512/842,264/951,40/997,0/1000,0/1000. Ordinary ten-fold fair allocation with three per fold has both arms throughout 578/10000, all with treated singleton. At 20 per fold 2/10000. No prevalence data. No exposure on default pooled stacked only. Keep S1 per gate.md and support.txt line 7, unweighted supported T03.continuous ATT 1.16069 (.94849,1.37290), influence_curve, no warning, 59.6% coverage on the prior balanced law.

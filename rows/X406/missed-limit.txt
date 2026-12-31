@@ -1,8 +1,0 @@
-cluster 900 rows, 10 folds, stacked. Final test, seeds from 500,000:
-today: 1000 fits, ratio 0.9405 (error 0.0457), Wald coverage 0.9370 (error 0.0077)
-new: 1000 fits, ratio 0.9997 (error 0.0481), Wald coverage 0.9440 (error 0.0073)
-width new over today 1.0309 (error 0.0003)
-Added after the miss, seeds from 600,000:
-today: 8000 fits, ratio 0.9366 (error 0.0141), Wald coverage 0.9435 (error 0.0026)
-new: 8000 fits, ratio 0.9961 (error 0.0153), Wald coverage 0.9506 (error 0.0024)
-width new over today 1.0312 (error 0.0001)
