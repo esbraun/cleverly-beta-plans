@@ -1,12 +1,12 @@
 # X334: results so far and how the three studies are registered
 
-2026-12-31. The declared runs at cleverly-tmle `d1459992` ([brief](studies/runner-brief.md), [design check](design-review-3.md)). No fit was lost in either study read so far.
+2026-12-31. The declared runs at cleverly-tmle `d1459992` ([brief](studies/runner-brief.md), [design check](design-review-3.md)). No fit was lost.
 
 | study | fits | gates | verdict |
 | --- | ---: | ---: | --- |
 | `correlated-contrast-interval` | 88,000 | 107 of 107 | passes |
 | `hazard-time-varying-multinode` | 45,600 | 93 of 93 | passes |
-| `mtp-policy-variance` | 82,400 | - | six of eight runners still at work |
+| `mtp-policy-variance` | 82,400 | 130 of 130 | passes |
 
 What a reader needs to know from the hazard study, on 15,600 fits each:
 
@@ -20,9 +20,20 @@ The band covers .947, and .946 where it reads `supported` (5,663 bands).
 
 For `thin_tilt` the 99% interval of the coverage is .9679 to .9741, under the ceiling of .98 and over .95: the interval is somewhat too long there.
 
+From the study of modified treatment policies, contrast with natural treatment:
+
+| cell | fits | flagged | reported interval covers | the unflagged or `supported` fits cover | reported over unadjusted SE (limit) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| pricing, five visits, LTMLE | 6,000 | 46% | .996 | .993 (unflagged) | 1.239 (1.35) |
+| pricing, five visits, SDR | 6,000 | 46% | .997 | .993 (`supported`) | 1.239 (1.35) |
+| four boundaries, LTMLE | 3,600 | 0.5% | .970 | .970 (`supported`) | 1.002 (1.10) |
+| four boundaries, SDR | 3,600 | 0.5% | .974 | .973 (`supported`) | 1.002 (1.10) |
+
+With five visits the reported interval is far too long: it covers over .99 even where nothing is flagged, because the interval without the added variance already covers .982 there. The policy-weighted standard error is 1.14 (LTMLE) and 1.11 (SDR) times the SD. The page says so. With two visits nothing is flagged, and the interval covers .946 and .948.
+
 ## The registration build
 
-**Base:** cleverly-tmle `0a9a8bf6f3423a9887a63240b5f62c2244985708` (on origin under `claude/project-thread-8cr0rq`). It is `codex/x334` at `265cd6cf`, the study commit `d1459992`, and the collected outputs of the two studies, as the driver wrote them, in `tests/canonical/hazard_time_varying_multinode/` and `tests/canonical/correlated_contrast_interval/`. The files of the third study follow the same pattern: build for all three, and leave its artifacts and numbers open until they arrive.
+**Base:** cleverly-tmle `0a9a8bf6f3423a9887a63240b5f62c2244985708` (on origin under `claude/project-thread-8cr0rq`). It is `codex/x334` at `265cd6cf`, the study commit `d1459992`, and the collected outputs of the two studies, as the driver wrote them, in `tests/canonical/hazard_time_varying_multinode/` and `tests/canonical/correlated_contrast_interval/`. The files of the third study are in the next commits on the same branch, up to `825d8f39237e0b2ce7b326072dadcfa2ac43cdd4`, in `tests/canonical/mtp_policy_variance/`. That range also holds a repair of `test_fold_average_record.py`, which main's refusal of three folds had turned red.
 
 1. **One definition of each study.** The two reruns replace the committed runs. `STUDY` in each study module carries the new roots (33419501 to 33419506), counts and module list, the draw seeds are those of `x334_fits.Cell.seed`, and `RECORDS` no longer patches a second record. The old seeds, the old runner of `correlated_contrast_interval` and code that only the old runs used go. `regenerate.py` of each study starts the declared driver, with shards and collection. The declarations stay readable, as a record of what was fixed before the draws.
 2. **Verdicts are recomputed from the committed rows.** The fast suite recomputes every gate of `gates.csv`, the new rows included, from the committed fits, and fails on a changed verdict. A control shows for the reported coverage, the length, the `supported` subset, the flag share and the parts that a wrong row turns the test red.
