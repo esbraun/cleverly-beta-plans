@@ -1,0 +1,33 @@
+independent
+saved, replay, preflight, refusal and fold average PASS
+population
+saved, replay, preflight, refusal and bootstrap PASS
+missing
+saved, replay, preflight, refusal and fold average PASS
+missing population
+saved, replay, preflight, refusal and bootstrap PASS
+weights
+saved, replay, preflight, refusal and fold average PASS
+weights population
+saved, replay, preflight, refusal and bootstrap PASS
+weights missing
+saved, replay, preflight, refusal and fold average PASS
+weights missing population
+saved, replay, preflight, refusal and bootstrap PASS
+cluster
+saved, replay, preflight, refusal and fold average PASS
+cluster population
+saved, replay, preflight, refusal and bootstrap PASS
+cluster missing
+saved, replay, preflight, refusal and fold average PASS
+cluster missing population
+saved, replay, preflight, refusal and bootstrap PASS
+cluster weights
+saved, replay, preflight, refusal and fold average PASS
+cluster weights population
+saved, replay, preflight, refusal and bootstrap PASS
+cluster weights missing
+saved, replay, preflight, refusal and fold average PASS
+cluster weights missing population
+saved, replay, preflight, refusal and bootstrap PASS
+16 combinations PASS
