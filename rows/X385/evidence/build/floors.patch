@@ -95,7 +95,7 @@
      working-model study did not run, so there every link takes the mean's entry.
      """
 +    if (family, design, kind) in _longitudinal_floors.UNMEASURED_MODEL_ENTRIES:
-+        return FEW_CLUSTER_THRESHOLD
++        measured = max(measured, FEW_CLUSTER_THRESHOLD)
      for name, key, raised in _longitudinal_floors.MODEL_ENTRY_RAISES:
          if (name, key) == (family, design):
              after_run = raised[_longitudinal_floors.MODEL_KINDS.index(kind)]
@@ -180,7 +180,14 @@
      | {
          (family, PanelDesign(*design), kind): FEW_CLUSTER_THRESHOLD
          for family, design, kind in _longitudinal_floors.UNMEASURED_ENTRIES
-@@ -835,6 +859,9 @@
+@@ -829,12 +853,15 @@
+     }
+ )
+ 
+-#: The keys of :data:`LONGITUDINAL_ESTIMAND_FLOORS` whose 40 clusters are no measurement: the
++#: The unverified 40s include direct model defaults, the
+ #: entries of ``_longitudinal_floors.UNMEASURED_ENTRIES``, and a coefficient that reads 40 only
+ #: because it inherits one of them (:func:`_model_floor`).
  UNMEASURED_LONGITUDINAL_ENTRIES: Final[frozenset[tuple[str, PanelDesign, str]]] = frozenset(
      (family, PanelDesign(*design), kind)
      for family, design, kind in _longitudinal_floors.UNMEASURED_ENTRIES
@@ -190,7 +197,18 @@
  ) | frozenset(
      (family, PanelDesign(*design), kind)
      for family, design, floors in _longitudinal_floors.MODEL_FLOORS
-@@ -1069,6 +1096,12 @@
+@@ -1005,7 +1032,9 @@
+     The key, family included, is read here and nowhere else: ``(family, kind)`` in
+     :data:`POINT_ESTIMAND_FLOORS` for a point fit, ``(family, design, kind)`` in
+     :data:`LONGITUDINAL_ESTIMAND_FLOORS` for an ``LTMLE`` fit. A key with an entry reads its
+-    floor and :data:`FEW_CLUSTER_ESTIMAND_STATUS`. A floor family's key without an entry (kind
++    floor and :data:`FEW_CLUSTER_ESTIMAND_STATUS` when verified. A default pending a new run
++    reads 40 and :data:`UNMEASURED_ESTIMAND_STATUS` with the reason
++    ``floor not verified for this version``. A floor family's key without an entry (kind
+     ``None`` included) reads :data:`FEW_CLUSTER_THRESHOLD` and
+     :data:`UNMEASURED_ESTIMAND_STATUS`: no study sets a floor for the
+     estimate below that count. When
+@@ -1069,6 +1098,12 @@
      else:
          key = (family, kind)
          entry = POINT_ESTIMAND_FLOORS.get((family, kind))
@@ -254,7 +272,7 @@
 +_CURRENT_POINT = dict(_inference_status.POINT_ESTIMAND_FLOORS)
 +
 +
-+def test_precautionary_floors() -> None:
++def test_unverified_point_floors() -> None:
 +    changes = {
 +        ("tmle_fold_evaluated", "learned_rule_contrast_static"): 30,
 +        ("tmle_fold_evaluated", "learned_rule_mean"): 39,
@@ -339,7 +357,7 @@
  | property family `few_cluster_reference` | 736 draw keys and 22,680 estimate cells at 8,000 draws each: each estimate's shipped interval, its IID control and the reported references | the key table below; the cells are in `properties.csv` |
  | comparator runs | none | no other implementation computes these intervals |
 +
-+## Precautionary floors
++## Floors awaiting verification
 +
 +An interval withheld because a treatment level has a constant outcome counts
 +as a miss in this study. Until a complete eligible run replaces each affected
@@ -354,19 +372,44 @@
 +
 +| Family | Kind | Previous | Default | Reason |
 +| --- | --- | ---: | ---: | --- |
-+| `tmle_fold_evaluated` | `learned_rule_contrast_static` | 30 | 40 | precautionary |
-+| `tmle_fold_evaluated` | `learned_rule_mean` | 39 | 40 | precautionary |
-+| `tmle_fold_evaluated` | `regime_contrast` | 8 | 40 | precautionary |
-+| `tmle_fold_evaluated` | `regime_mean` | 20 | 40 | precautionary |
-+| `tmle_in_sample` | `regime_contrast` | 15 | 40 | precautionary |
-+| `tmle_in_sample` | `regime_mean` | 30 | 40 | precautionary |
-+| `tmle_stacked` | `learned_rule_contrast_static` | 39 | 40 | precautionary |
-+| `tmle_stacked` | `regime_contrast` | 9 | 40 | precautionary |
-+| `tmle_stacked` | `regime_mean` | 30 | 40 | precautionary |
++| `tmle_fold_evaluated` | `learned_rule_contrast_static` | 30 | 40 | floor not verified for this version |
++| `tmle_fold_evaluated` | `learned_rule_mean` | 39 | 40 | floor not verified for this version |
++| `tmle_fold_evaluated` | `regime_contrast` | 8 | 40 | floor not verified for this version |
++| `tmle_fold_evaluated` | `regime_mean` | 20 | 40 | floor not verified for this version |
++| `tmle_in_sample` | `regime_contrast` | 15 | 40 | floor not verified for this version |
++| `tmle_in_sample` | `regime_mean` | 30 | 40 | floor not verified for this version |
++| `tmle_stacked` | `learned_rule_contrast_static` | 39 | 40 | floor not verified for this version |
++| `tmle_stacked` | `regime_contrast` | 9 | 40 | floor not verified for this version |
++| `tmle_stacked` | `regime_mean` | 30 | 40 | floor not verified for this version |
 +
 +Only a complete new run can lower a default. No point study is queued.
  
  ## What raised the shipped floors
+ 
+--- a/docs/roadmap.md
++++ b/docs/roadmap.md
+@@ -2805,6 +2805,22 @@
+ 
+ ### F41. Intervals for a constant arm cell or an estimate on its bound
+ 
++Nine one-visit entries now require 40 clusters for the supported label.
++The [point study](technical-reference/method-evidence/few-cluster-point-estimands.md#floors-awaiting-verification)
++measured the earlier rule. Only a complete new run can lower these defaults.
++
++| Family | Kind | Previous | Default | Reason |
++| --- | --- | ---: | ---: | --- |
++| `tmle_fold_evaluated` | `learned_rule_contrast_static` | 30 | 40 | floor not verified for this version |
++| `tmle_fold_evaluated` | `learned_rule_mean` | 39 | 40 | floor not verified for this version |
++| `tmle_fold_evaluated` | `regime_contrast` | 8 | 40 | floor not verified for this version |
++| `tmle_fold_evaluated` | `regime_mean` | 20 | 40 | floor not verified for this version |
++| `tmle_in_sample` | `regime_contrast` | 15 | 40 | floor not verified for this version |
++| `tmle_in_sample` | `regime_mean` | 30 | 40 | floor not verified for this version |
++| `tmle_stacked` | `learned_rule_contrast_static` | 39 | 40 | floor not verified for this version |
++| `tmle_stacked` | `regime_contrast` | 9 | 40 | floor not verified for this version |
++| `tmle_stacked` | `regime_mean` | 30 | 40 | floor not verified for this version |
++
+ A rule mean checks only the rows whose residuals it weights within an arm. A constant
+ history or covariate group can still escape detection when the arm varies overall.
  
 --- a/docs/technical-reference/method-evidence/few-cluster-longitudinal-designs.md
 +++ b/docs/technical-reference/method-evidence/few-cluster-longitudinal-designs.md
@@ -393,7 +436,7 @@
  | property family `few_cluster_reference` | 448 keys (fit family, design, kind), read at 1,000 to 8,000 draws per configuration: each estimate's shipped interval and its IID control | the [key table](#theory-properties); the cells are in `properties.csv` |
  | comparator runs | none | pending |
 +
-+## Precautionary floors
++## Floors awaiting verification
 +
 +An interval withheld because a treatment level has a constant outcome counts
 +as a miss in this study. Until a complete eligible run replaces each affected
@@ -448,7 +491,7 @@
  | property family `few_cluster_reference` | 180 keys (fit family, design, link), read at 1,000 to 8,000 draws per configuration: each coefficient's shipped interval and its IID control | the [key table](#theory-properties); the cells are in `properties.csv` |
  | comparator runs | none | pending |
  
-+## Precautionary floors
++## Floors awaiting verification
 +
 +An interval withheld because a treatment level has a constant outcome counts
 +as a miss in this study. Until a complete eligible run replaces each affected

@@ -118,7 +118,7 @@ edit("src/cleverly/_longitudinal_floors.py",raw_tables)
 def status(s):
     start=s.index("    for name, key, raised in _longitudinal_floors.MODEL_ENTRY_RAISES:")
     s=s[:start]+'''    if (family, design, kind) in _longitudinal_floors.UNMEASURED_MODEL_ENTRIES:
-        return FEW_CLUSTER_THRESHOLD
+        measured = max(measured, FEW_CLUSTER_THRESHOLD)
 '''+s[start:]
     start=s.index("    entries |= {",s.index("def _model_floor("))
     end=s.index("    entries |= {",start+1)
@@ -161,6 +161,8 @@ def _direct_floors() -> dict[tuple[str, PanelDesign, str], int]:
     for family, design, kind in _longitudinal_floors.UNMEASURED_MODEL_ENTRIES
 '''+s[start:]
     anchor="        entry = POINT_ESTIMAND_FLOORS.get((family, kind))\n"
+    s=s.replace("The keys of :data:`LONGITUDINAL_ESTIMAND_FLOORS` whose 40 clusters are no measurement: the","The unverified 40s include direct model defaults, the")
+    s=s.replace("floor and :data:`FEW_CLUSTER_ESTIMAND_STATUS`.","floor and :data:`FEW_CLUSTER_ESTIMAND_STATUS` when verified. A default pending a new run\n    reads 40 and :data:`UNMEASURED_ESTIMAND_STATUS` with the reason\n    ``floor not verified for this version``.")
     return s.replace(anchor,anchor+'''        if (family, kind) in _UNMEASURED_POINT_ENTRIES:
             return (
                 FEW_CLUSTER_THRESHOLD,
@@ -184,7 +186,7 @@ def point_snapshot(s):
     return s[:start]+'''_CURRENT_POINT = dict(_inference_status.POINT_ESTIMAND_FLOORS)
 
 
-def test_precautionary_floors() -> None:
+def test_unverified_point_floors() -> None:
     changes = {
 '''+''.join('        '+repr(q).replace("'",'"')+': '+str(v)+',\n' for q,v in sorted(point.items()))+'''    }
     measured = _inference_status._MEASURED_POINT_FLOORS
@@ -224,7 +226,7 @@ def fake_point(s):
 edit("tests/unit/test_estimand_floors.py",fake_point)
 
 # Only the displayed package tables change. Historic measurements remain intact.
-note="""## Precautionary floors
+note="""## Floors awaiting verification
 
 An interval withheld because a treatment level has a constant outcome counts
 as a miss in this study. Until a complete eligible run replaces each affected
@@ -240,7 +242,7 @@ and the original error rates do not carry over.
 """
 changes="""| Family | Kind | Previous | Default | Reason |
 | --- | --- | ---: | ---: | --- |
-"""+"".join(f"| `{f}` | `{k}` | {v} | 40 | precautionary |\n" for (f,k),v in sorted(point.items()))
+"""+"".join(f"| `{f}` | `{k}` | {v} | 40 | floor not verified for this version |\n" for (f,k),v in sorted(point.items()))
 def point_page(s):
     for k in {q[1] for q in point}:
         i=s.index("| `"+k+"` |")
@@ -254,6 +256,15 @@ def point_page(s):
     return s.replace("## What raised the shipped floors",note+changes+"\nOnly a complete new run can lower a default. No point study is queued.\n\n## What raised the shipped floors")
 pages="docs/technical-reference/method-evidence/few-cluster-"
 edit(pages+"point-estimands.md",point_page)
+def roadmap(s):
+    anchor="A rule mean checks only"
+    assert s.count(anchor)==1
+    return s.replace(anchor,"""Nine one-visit entries now require 40 clusters for the supported label.
+The [point study](technical-reference/method-evidence/few-cluster-point-estimands.md#floors-awaiting-verification)
+measured the earlier rule. Only a complete new run can lower these defaults.
+
+"""+changes+"\n"+anchor)
+edit("docs/roadmap.md",roadmap)
 def grid(s,model):
     lines=s.splitlines(True)
     family=None
