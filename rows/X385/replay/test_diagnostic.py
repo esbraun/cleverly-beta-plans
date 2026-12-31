@@ -192,11 +192,8 @@ def test_controls(case):
         draw(**case)
 
 
-def test_second_run():
-    jobs = replay.shards()
-    slow = {"learned-rule-ep", "learned-rule-ep-declared"}
-    assert {s["study"] for s in jobs} == worker.withheld.CLUSTERED | slow
-    assert replay.cap() == 110 * 3600
-    for slug in slow:
-        parts = [(int(s["start"]), int(s["end"])) for s in jobs if s["study"] == slug]
-        assert parts == [(i, i + 50) for i in range(0, 400, 50)]
+def test_third_run():
+    (job,) = replay.shards()
+    assert {job["study"]} == worker.withheld.EARLIER
+    assert (job["start"], job["end"]) == ("0", "400")
+    assert replay.cap() == 40 * 3600

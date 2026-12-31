@@ -13,6 +13,7 @@ from unittest.mock import patch
 import holds
 import inject
 import worker
+from worker import withheld
 
 
 def observe_only():
@@ -67,7 +68,7 @@ def observe_only():
     bands.S.joint_coverage_rows = joint
 
 
-def fit(key, loop):
+def fit(slug, key, loop):
     from tests.studies.evidence.replication import recordable
 
     import bands
@@ -81,6 +82,14 @@ def fit(key, loop):
             x = loop["draw"](key) if loop["draw"] else None
             loop["fit_one"](key, x)
         except Exception as exc:
+            older = withheld.earlier(slug, exc)
+            if older and not bands.observations:
+                return {
+                    "flag": bool(inject.flags),
+                    "hits": sorted(set(inject.flags)),
+                    "earlier": older,
+                    "seeds": seen,
+                }
             if isinstance(exc, AssertionError) or not recordable(exc):
                 raise
             return {
@@ -275,7 +284,7 @@ def finish(db, items, tasks, out, budget, *, final=False):
                     break
                 budget.tick()
                 try:
-                    data = dict(key=worker.stable(key), seed=seed, **fit(key, loop))
+                    data = dict(key=worker.stable(key), seed=seed, **fit(slug, key, loop))
                 except Exception as exc:  # noqa: BLE001 - record the study error
                     holds.record(out, slug, "extend", f"{token} {i} {exc!r}")
                     stops = holds.stopped(out)

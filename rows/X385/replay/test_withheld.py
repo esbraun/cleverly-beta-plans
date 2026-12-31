@@ -420,7 +420,7 @@ def test_extend_stop(tmp_path):
 
     calls = []
 
-    def fit(key, _):
+    def fit(slug, key, _):
         calls.append(key)
         if key == "bad":
             raise RuntimeError("probe")
