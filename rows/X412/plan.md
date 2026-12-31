@@ -211,7 +211,7 @@ There are three rows, because the people seen in this group have a higher risk t
 - A flexible learner: an in-sample forest with leaves of 2 rows on 400 rows covers 0.92 and the "as fitted" row reads 87, because a population
   built from a forest is rougher than the smooth truth ([run](evidence/plan/forest.txt)).
 - Few rows in a fold: a fold-evaluated fit with about 20 treated of 400 in ten folds covers 0.98 and the "as fitted" row reads 97 to 100 ([run](evidence/plan-2/thinfold.txt)).
-  The failing laws of X391 and X406 have an outcome that is not yes/no, which this version refuses. Two yes/no laws with folds as thin cover 0.98 and 0.94 ([run](evidence/plan-2/thin_laws.txt)), so the
+  The failing laws of X391 and X406 have an outcome that is not yes/no, which this version refuses. Two yes/no laws with folds as thin cover 0.98 and 0.94, the second among the 264 of 400 fits that show an interval ([run](evidence/plan-2/thin_laws.txt)), so the
   screen has no such law.
 
 **4. What ends the row?** The screen of section 5 misses a law that carries a criterion in B or C, and misses any of them again after the one repair of the group rule. There is one repair in all, not one a
@@ -321,7 +321,7 @@ Fast tests, in `tests/unit/test_interval_check.py`:
 10. **Refusals.** One fit for each row of the table in section 1, with code and text, and no refit made. `interval_check_refusal` agrees with the call on every kind of
     `tests/unit/_capability_sweep_support.py:3758`, and every class of `_saved_result_classes()` has the method, also after a load.
 11. **Print.** Summary fixtures for the summary contract; no output holds the words "pass", "valid" or "supported".
-12. **Folds and repeats.** A fold-evaluated fit and a fit with three repeats run. The populations use the first split's predictions, and each refit keeps the folds, repeats and evaluation of the fit.
+12. **Folds and repeats.** A fold-evaluated fit and a fit with three repeats run. The populations use the first split's predictions, and each refit keeps the number of folds, the repeats and the evaluation of the fit. Who is in which fold is drawn anew.
 
 ## 5. Evidence
 
