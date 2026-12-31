@@ -1,9 +1,10 @@
 ---
 priority: S4
 title: The interval of a log-ratio calibration divides by a Jacobian that reads wrong outcome regressions
-status: being built from main `828d34e3`; statistical
+status: built, waiting for independent review; statistical
 owner: local builds (build), cleverly-tmle branch codex/x392
-next: the build, whose first step amends the text of the [plan](plan.md) by its [review](independent-plan-review.md) (M1, m1 to m5); then its independent review
+next: the independent review of the build on codex/x392 at 42b7b1aa, then the study of its [runner brief](studies/runner-brief.md), then the pull request
+hold: no study run, pull request or merge before the independent review of the build
 ---
 
 ## Log
@@ -15,3 +16,4 @@ next: the build, whose first step amends the text of the [plan](plan.md) by its 
 
 - 2026-12-30: [Rev 1](plan.md) ready for independent challenge. [Second attempt](second.md) includes the route checks and study screen. No plan commit requested.
 - 2026-12-31: the [independent review](independent-plan-review.md) of Rev 1: amend, then implement, 0 blockers, 1 major, 5 minors, text only. The rule and the rerun of 63 keys stand. The major that the review found: 5 of 703 is the cost in one design. On the scope's own law 74 of 387 shown intervals go at 120 rows (31 come back), and 5 of 211 at 600. At 9 and 10 clusters slope coverage falls by .5 to 1 point, which is why the rerun is needed.
+- 2026-12-31: [built](build-report.md) as codex/x392 at 42b7b1aa. Points, labels and fit status equal the base in 30,920 pairs. Of 27,630 intervals 182 are lost and 47 gained, as the review of the plan priced. The study is written and not run; slope coverage may fall by 0.5 to 1 point at 9 and 10 clusters.
