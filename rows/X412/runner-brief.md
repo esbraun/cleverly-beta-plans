@@ -1,6 +1,8 @@
 # X412 interval screen
 
-Commit `<REVIEWED_LIBRARY_COMMIT>`. Wait for design review and the exact commit before drawing anything. Use the reviewed environment, record the commit and dependency versions, verify the library import, and use a fresh scratch directory OUT per commit and seed root. Keep one numerical thread per process including OpenBLAS, MKL and OpenMP. No nested workers.
+Commit `8d5cf77de18c882774963dae1c9b89c24a7c13a5` of cleverly-tmle, detached. [Design review](design-review.md): cleared. Run only this commit, also if the branch moves on. You run and report. You change no file of the repository.
+
+Set up with `pip install -e '.[dev]'` in the checkout. Use the reviewed environment, record the commit and dependency versions, verify the library import, and use a fresh scratch directory OUT per commit and seed root. Keep one numerical thread per process including OpenBLAS, MKL and OpenMP. No nested workers.
 
 ## Order and checkpoints
 
@@ -10,6 +12,17 @@ Run from the library root. Each command takes explicit zero-based data set slots
 2. Run B tiny and one, then C small and ten. Use slots 0 through 59 per law. Read each complete law. For a criterion B law only, an `extend` calls for exactly slots 60 through 119 and a new reading over all 120.
 3. Finish B empty, high, low, two, cancel and C mean, ate, att, rr, three with the same first 60 slots and the same B extension rule. For description only, run B outside30 and outside40 with 10 each, weak with 60 and opposite with 20, then C dr with 10 and poor, poor_ate and sound with 60 each. Start each at 0. Report replacements and both counts per law. A B or C criterion miss goes back for the one group-rule repair and a complete new screen with fresh seeds. A second miss ends the row. Keep failed results.
 4. Run `python -m tests.studies.interval_screen table OUT`. Preserve the log, checkpoints, configuration and timings. Deliver `interval-screen.csv` for `tests/canonical/interval-screen.csv`, one line per data set and scenario. Count replacements, low rows and alarms at the data set level only. For grid the failed, withheld and shown comparisons are exact equality indicators. The coverage comparison is the exact binomial p-value.
+
+## Split between runners
+
+| run | what | starts |
+| --- | --- | --- |
+| 1 | steps 1 and 2 above, on one machine with 4 cores. About 6 CPU-hours | now |
+| 2 | step 3, half one: B empty, high, low, two, cancel, outside30, outside40, opposite, weak | when the row's session has read run 1 |
+| 3 | step 3, half two: C mean, ate, att, rr, three, dr, poor, poor_ate, sound | with run 2 |
+
+The row's session runs step 4 on all checkpoints. Copy new checkpoint files to the shared folder that your start message names after each law and at least once an hour. Never overwrite one there. Do not end your turn while a job runs.
+When your run ends or stops, write one result file with the `read` line of each law, the replacements, wall and CPU time, versions and any traceback, and tell the row's session once.
 
 ## Capacity
 
