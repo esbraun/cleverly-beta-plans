@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: built and [approved](independent-review.md); waits for X353.
+- State: built and [approved](independent-review.md); X353 merged in.
 - Library base: fcae02df915bfdb07c1e94d8c87d6d709453331f.
 - Branches: cleverly-tmle `claude/project-thread-rqstxs` (contains `codex/x382`).
-- Open PRs: none.
+- Open PRs: cleverly-tmle 1386.
 - Running jobs: none.
 - Open decisions: none. Working models: [X401](../X401/scope.md).
-- Next step: X353, then the merge of main and the pull request.
+- Next step: a read of the merge `f6d78641`, full CI, merge, close the row.
 
 ## Log
 
@@ -18,3 +18,4 @@
 - 2026-12-30: independent review: 0 blockers, 2 majors, 4 minors.
 - 2026-12-30: built, reviewed: 0 blockers, 0 majors, 4 minors.
 - 2026-12-30: [`ef26b490` read](fix-reading.md), its one minor fixed in `aa2594d4`.
+- 2026-12-31: main with X353 merged in, PR 1386 opened.
