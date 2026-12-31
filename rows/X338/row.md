@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: built and reviewed (cleverly-tmle PR 1377), audit clear, pilot read, the declared run is left
+status: built and reviewed (cleverly-tmle PR 1377), audit clear, the declared run passes, the registration is being read
 owner: local builds (build)
-next: the [declared run](run-brief.md) at cleverly-tmle ba043e62, 8 shards
-hold: no merge until the study has passed
+next: answer the reading of the registration (cleverly-tmle a660306b), then full CI and the merge
+hold: no merge until the registration has been read
 ---
 
 ## Log
@@ -23,3 +23,4 @@ hold: no merge until the study has passed
 - 2026-12-31: [independent reading of the pilot](pilot-reading.md): 1 blocker, 2 majors, 2 minors. The numbers, the amended rule, the audit and the repair in the merge hold. The run's limits differed from the plan, and the study's second calculation could still stop a valid draw. All [answered](pilot-answers.md) in cleverly-tmle 11bdbb20 and here. Only the repairs are read before the run.
 - 2026-12-31: [reading of the repairs](repairs-reading.md): 2 blockers on the run script, 1 major, 1 minor. The five earlier findings are closed or partly closed. The rest is [answered](repairs-answers.md): the script survives an interruption, and the rounding shortcut of the library stays, with a bound in the plan. No library line changed, so the run starts on this row's own check, in cleverly-tmle ba043e62.
 - 2026-12-31: the declared run started. Shards 2 and 6 stopped at failed draws of Rare, the stream without a gate. An [amendment](rare-failures.md), written before any result was read, says which fits may fail and how each counts: 21 named draws of Rare, none in a stream with a gate. An [independent reading](rare-reading.md) clears it, with 2 minors, both answered there.
+- 2026-12-31: [the declared run](run-result.md) is complete: 416,000 pairs, 133 CPU-hours, all 58 gates pass, 21 failed draws, all named in advance. The study is registered on today's main in cleverly-tmle a660306b. An independent reading of the registration comes before the full CI.
