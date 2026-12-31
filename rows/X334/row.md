@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: flag built, reviewed and repaired, PR 1361; the three studies are [cleared](design-review-3.md) and run at `d1459992`
+status: flag built, reviewed and repaired, PR 1361; two of the three studies pass ([results](registration.md)), the third runs
 hold: the added variance is 1.3 to 1.5 times too wide at a `supported` registered study ([reading](registered-reading.md)). It stops the merge and not the three studies
 owner: review thread (claude/project-thread-8cr0rq)
-next: run the three studies by the [brief](studies/runner-brief.md), read them, merge main, clear the hold and merge
+next: read `mtp-policy-variance`, build the [registration](registration.md), clear the hold and merge
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: run the three studies by the [brief](studies/runner-brief.md), read them, 
 - 2026-12-30: the repair at `d88a7dde`, main merged, closes all six. 3 minors in reason texts, patched.
 - 2026-12-30: [second design review](design-review-2.md): the low coverage of one hazard contrast in the pilots (.9205) is chance. 2,000 fresh draws cover .944, as the committed 17,600 do. Plan rev 20: `thin_tilt` gets 20,000 replicates, and no limit moves. The declarations are repaired before any run.
 - 2026-12-30: the declarations are repaired at `f01fc632` and [checked](design-review-3.md): all six points closed, one crash of the reading step repaired at `d1459992`. All three studies cleared, with chances to pass of .9985, .954 and .993.
+- 2026-12-31: `correlated-contrast-interval` (107 of 107 gates) and `hazard-time-varying-multinode` (93 of 93) pass, with no fit lost. The merge of main `265cd6cf` is read: no findings, and trial fits of all 60 fit sets are equal before and after it. The [registration](registration.md) is specified for one build.
