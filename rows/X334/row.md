@@ -4,7 +4,7 @@ title: [Repair the interval of a contrast between two strongly correlated means]
 status: flag built, reviewed and repaired, PR 1361; all three studies pass ([results](registration.md))
 hold: the added variance is 1.3 to 1.5 times too wide at a `supported` registered study ([reading](registered-reading.md)). It stops the merge and not the three studies
 owner: review thread (claude/project-thread-8cr0rq)
-next: build the [registration](registration.md), clear the hold and merge
+next: read the [registration build](build-report-registration.md), clear the hold and merge
 ---
 
 ## Log

@@ -1,0 +1,749 @@
+tests/studies/canonical_hazard_time_varying_multinode.py:68 PRIMARY_REPLICATES = 2_400
+tests/studies/canonical_hazard_time_varying_multinode.py:69 PRIMARY_N = 2_000
+tests/studies/canonical_hazard_time_varying_multinode.py:70 SEED = 20261902
+tests/studies/canonical_hazard_time_varying_multinode.py:71 RESAMPLING_SEED = 2026190201
+tests/studies/canonical_hazard_time_varying_multinode.py:74 ALGORITHM = "one_step"
+tests/studies/canonical_hazard_time_varying_multinode.py:75 TOL = 1e-10
+tests/studies/canonical_hazard_time_varying_multinode.py:77 EXACT = 1e-8
+tests/studies/canonical_hazard_time_varying_multinode.py:79 SMOKE_REPLICATES = 2
+tests/studies/canonical_hazard_time_varying_multinode.py:82 FITS: dict[str, int] = {"multinode": 1, "crossfit": 5}
+tests/studies/canonical_hazard_time_varying_multinode.py:84 SCENARIOS = ("multinode",)
+tests/studies/canonical_hazard_time_varying_multinode.py:86 LABELS = tuple(law.REGIMENS)
+tests/studies/canonical_hazard_time_varying_multinode.py:87 REFERENCE = law.REFERENCE
+tests/studies/canonical_hazard_time_varying_multinode.py:88 CONTRASTED = tuple(label for label in LABELS if label != REFERENCE)
+tests/studies/canonical_hazard_time_varying_multinode.py:89 LAST = law.LAW.n_times
+tests/studies/canonical_hazard_time_varying_multinode.py:92 def _flag(values: Any) -> np.ndarray:
+tests/studies/canonical_hazard_time_varying_multinode.py:96 def _rule_node(node: int) -> Any:
+tests/studies/canonical_hazard_time_varying_multinode.py:103 def _policy_node(node: int) -> Stochastic:
+tests/studies/canonical_hazard_time_varying_multinode.py:118 def regimens() -> dict[str, Any]:
+tests/studies/canonical_hazard_time_varying_multinode.py:129 def risk_name(label: str, horizon: int) -> str:
+tests/studies/canonical_hazard_time_varying_multinode.py:134 def contrast_name(label: str, horizon: int) -> str:
+tests/studies/canonical_hazard_time_varying_multinode.py:139 def estimand_names() -> tuple[str, ...]:
+tests/studies/canonical_hazard_time_varying_multinode.py:148 def target_of(name: str) -> law.Target:
+tests/studies/canonical_hazard_time_varying_multinode.py:159 def truths() -> dict[str, float]:
+tests/studies/canonical_hazard_time_varying_multinode.py:164 ESTIMANDS = {"multinode": estimand_names()}
+tests/studies/canonical_hazard_time_varying_multinode.py:165 TRUTH = {"multinode": truths()}
+tests/studies/canonical_hazard_time_varying_multinode.py:168 def _cells(prefix: str, *suffixes: str) -> tuple[str, ...]:
+tests/studies/canonical_hazard_time_varying_multinode.py:174 ARMS: dict[str, str] = {
+tests/studies/canonical_hazard_time_varying_multinode.py:181 CALIBRATION_LABELS = (
+tests/studies/canonical_hazard_time_varying_multinode.py:189 CONTROLLED_LABELS = CALIBRATION_LABELS
+tests/studies/canonical_hazard_time_varying_multinode.py:190 CONTRAST_LABEL = "multinode_contrast"
+tests/studies/canonical_hazard_time_varying_multinode.py:191 JOINT_LABELS = ("multinode_curve",)
+tests/studies/canonical_hazard_time_varying_multinode.py:192 RATE_SIZES = (1_000, 2_000, 8_000)
+tests/studies/canonical_hazard_time_varying_multinode.py:193 LADDER_LABELS = ("multinode_contrast", "multinode_policy")
+tests/studies/canonical_hazard_time_varying_multinode.py:194 DIFFERENCE_FITS = ("multinode",)
+tests/studies/canonical_hazard_time_varying_multinode.py:195 DIFFERENCE_LABELS = ("multinode_contrast", "multinode_policy")
+tests/studies/canonical_hazard_time_varying_multinode.py:196 DIFFERENCE_ARMS = ("paired_difference", "hazard_fit", "iterated_fit", "isotonic_difference")
+tests/studies/canonical_hazard_time_varying_multinode.py:203 DOUBLE_ROBUST_ARMS: tuple[tuple[str, str], ...] = (
+tests/studies/canonical_hazard_time_varying_multinode.py:233 UNTARGETED_ARMS: tuple[tuple[str, str], ...] = (
+tests/studies/canonical_hazard_time_varying_multinode.py:237 UNTARGETED_SUFFIX = "_untargeted"
+tests/studies/canonical_hazard_time_varying_multinode.py:239 PROPERTY_CELLS: dict[str, tuple[str, ...]] = {
+tests/studies/canonical_hazard_time_varying_multinode.py:273 STUDY = StudyRecord(
+tests/studies/canonical_hazard_time_varying_multinode.py:282 seed=SEED,
+tests/studies/canonical_hazard_time_varying_multinode.py:283 resampling_seed=RESAMPLING_SEED,
+tests/studies/canonical_hazard_time_varying_multinode.py:287 modules=(
+tests/studies/canonical_hazard_time_varying_multinode.py:306 property_cells=PROPERTY_CELLS,
+tests/studies/canonical_hazard_time_varying_multinode.py:310 CONFIGURATION = {
+tests/studies/canonical_hazard_time_varying_multinode.py:335 G63_MULTINODE_FITS = {
+tests/studies/canonical_hazard_time_varying_multinode.py:340 G63_MULTINODE_CELLS: dict[str, tuple[str, ...]] = {
+tests/studies/canonical_hazard_time_varying_multinode.py:351 G63_MULTINODE_BANDED = ("G63.multinode.in_sample",)
+tests/studies/canonical_hazard_time_varying_multinode.py:354 def support_rows() -> tuple[Any, ...]:
+tests/studies/canonical_hazard_time_varying_multinode.py:364 CONFIGURATIONS: dict[str, tuple[bool, bool, bool]] = {
+tests/studies/canonical_hazard_time_varying_multinode.py:373 def learners(configuration: str = "both_correct") -> dict[str, Any]:
+tests/studies/canonical_hazard_time_varying_multinode.py:384 FitRecord = held.FitRecord
+tests/studies/canonical_hazard_time_varying_multinode.py:385 HeldCellError = held.HeldCellError
+tests/studies/canonical_hazard_time_varying_multinode.py:390 def _estimator(fit_label: str, configuration: str, simultaneous: bool) -> LTMLE:
+tests/studies/canonical_hazard_time_varying_multinode.py:404 def fit_recorded(
+tests/studies/canonical_hazard_time_varying_multinode.py:425 def fit(
+tests/studies/canonical_hazard_time_varying_multinode.py:439 def untargeted_fit(
+tests/studies/canonical_hazard_time_varying_multinode.py:451 def exact_fit(configuration: str = "both_correct", *, targeted: bool = True) -> Any:
+tests/studies/canonical_hazard_time_varying_multinode.py:459 def draw_from_seed(scenario: str, n: int, seed: int) -> tuple[pd.DataFrame, dict[str, float]]:
+tests/studies/canonical_hazard_time_varying_multinode.py:464 def draw_scenario(scenario: str, n: int, replicate: int) -> tuple[pd.DataFrame, dict[str, float
+tests/studies/canonical_hazard_time_varying_multinode.py:468 def _draw(key: tuple[str, int, int]) -> tuple[pd.DataFrame, dict[str, float]]:
+tests/studies/canonical_hazard_time_varying_multinode.py:473 def _reference_input(
+tests/studies/canonical_hazard_time_varying_multinode.py:490 def initial_estimates(result: Any) -> dict[str, float]:
+tests/studies/canonical_hazard_time_varying_multinode.py:506 def walk_steps(result: Any) -> int:
+tests/studies/canonical_hazard_time_varying_multinode.py:512 def subject_rows(
+tests/studies/canonical_hazard_time_varying_multinode.py:543 def _replicate(
+tests/studies/canonical_hazard_time_varying_multinode.py:553 def draw_and_fit(*, replicates: int, n: int, n_jobs: int = STUDY_JOBS) -> replication.PhaseResu
+tests/studies/canonical_hazard_time_varying_multinode.py:572 def truth_table() -> Mapping[str, Mapping[str, float]]:
+tests/studies/canonical_hazard_time_varying_multinode.py:580 SMOKE_OUTPUT = STUDY.artifacts / "smoke.json"
+tests/studies/canonical_hazard_time_varying_multinode.py:588 SMOKE_CELLS: dict[str, tuple[str, str, str, int]] = {
+tests/studies/canonical_hazard_time_varying_multinode.py:605 COST_SECONDS: dict[str, float] = {
+tests/studies/canonical_hazard_time_varying_multinode.py:622 COST_FACTOR = 2.0
+tests/studies/canonical_hazard_time_varying_multinode.py:625 _PROPERTIES = "tests.studies.hazard_time_varying_multinode_properties"
+tests/studies/canonical_hazard_time_varying_multinode.py:628 def _smoke_fit(
+tests/studies/canonical_hazard_time_varying_multinode.py:649 def _smoke_cell(name: str, replicate: int) -> dict[str, Any]:
+tests/studies/canonical_hazard_time_varying_multinode.py:688 def smoke_cleared(name: str, run: Mapping[str, Any]) -> bool:
+tests/studies/canonical_hazard_time_varying_multinode.py:716 def SMOKE_GATE(
+tests/studies/canonical_hazard_time_varying_multinode.py:755 __all__ = ["SMOKE_GATE", "STUDY", "TRUTH", "draw_and_fit", "fit"]
+tests/studies/canonical_mtp_policy_variance.py:170 SLUG = "mtp-policy-variance"
+tests/studies/canonical_mtp_policy_variance.py:171 SEED = 20265005
+tests/studies/canonical_mtp_policy_variance.py:172 RESAMPLING_SEED = 2026500501
+tests/studies/canonical_mtp_policy_variance.py:173 FAILURE_BOUND = 0.01
+tests/studies/canonical_mtp_policy_variance.py:175 PRIMARY_REPLICATES = 1_800
+tests/studies/canonical_mtp_policy_variance.py:177 TWIN_SE_SCREEN = (0.1, 10.0)
+tests/studies/canonical_mtp_policy_variance.py:180 CONTROL_SE_FACTOR = 0.65
+tests/studies/canonical_mtp_policy_variance.py:182 CONTROL_COVERAGE_CEILING = 0.90
+tests/studies/canonical_mtp_policy_variance.py:184 TAIL_OPTION_REPLICATES = 400
+tests/studies/canonical_mtp_policy_variance.py:185 CRITICAL = float(norm.ppf(0.975))
+tests/studies/canonical_mtp_policy_variance.py:187 STEP = 400
+tests/studies/canonical_mtp_policy_variance.py:189 DIAGNOSTIC = ROOT / "tests" / "diagnostics" / "fix5_heavy_ratios"
+tests/studies/canonical_mtp_policy_variance.py:190 SCREEN_ROWS = ROOT / "tests" / "studies" / "mtp_policy_variance_screen.csv.gz"
+tests/studies/canonical_mtp_policy_variance.py:192 P_REF = law_p.REFERENCE
+tests/studies/canonical_mtp_policy_variance.py:193 B_REF = law_b.REFERENCE
+tests/studies/canonical_mtp_policy_variance.py:194 DOWN = "price_down"
+tests/studies/canonical_mtp_policy_variance.py:195 UP = "price_up"
+tests/studies/canonical_mtp_policy_variance.py:198 def ey(label: str) -> str:
+tests/studies/canonical_mtp_policy_variance.py:202 def ate(label: str, reference: str) -> str:
+tests/studies/canonical_mtp_policy_variance.py:210 def _law_p_tails() -> dict[tuple[int, str, str, str], int]:
+tests/studies/canonical_mtp_policy_variance.py:219 def _law_b_eif() -> dict[tuple[str, str], int]:
+tests/studies/canonical_mtp_policy_variance.py:226 def _law_b_own() -> dict[tuple[str, str, str, str], int]:
+tests/studies/canonical_mtp_policy_variance.py:235 def gated_size(n_kappa: int) -> int:
+tests/studies/canonical_mtp_policy_variance.py:240 def pricing_tail(tau: int, estimator: str, quantity: str) -> int:
+tests/studies/canonical_mtp_policy_variance.py:246 def boundaries_tail(plan: str, quantity: str, learners: str, estimator: str) -> int:
+tests/studies/canonical_mtp_policy_variance.py:254 def up_oracle_tail(tau: int) -> int:
+tests/studies/canonical_mtp_policy_variance.py:259 def twin_sizes() -> dict[str, dict[str, int]]:
+tests/studies/canonical_mtp_policy_variance.py:292 def twin_n(name: str) -> int:
+tests/studies/canonical_mtp_policy_variance.py:299 Variance = Literal["influence_curve", "policy_weighted"]
+tests/studies/canonical_mtp_policy_variance.py:300 OPTION: Variance = "policy_weighted"
+tests/studies/canonical_mtp_policy_variance.py:301 DEFAULT: Variance = "influence_curve"
+tests/studies/canonical_mtp_policy_variance.py:304 def pricing_fit(
+tests/studies/canonical_mtp_policy_variance.py:345 def default_pseudo() -> Any:
+tests/studies/canonical_mtp_policy_variance.py:350 def boundaries_fit(
+tests/studies/canonical_mtp_policy_variance.py:404 class Config:
+tests/studies/canonical_mtp_policy_variance.py:501 def readings(result: Any, names: Sequence[str]) -> dict[str, dict[str, float]]:
+tests/studies/canonical_mtp_policy_variance.py:533 TWINS: dict[str, tuple[Config, tuple[str, ...]]] = {
+tests/studies/canonical_mtp_policy_variance.py:559 OPTION_TWINS: tuple[str, ...] = (
+tests/studies/canonical_mtp_policy_variance.py:566 LARGE_TWINS: tuple[str, ...] = tuple(name for name in TWINS if name not in OPTION_TWINS)
+tests/studies/canonical_mtp_policy_variance.py:569 def policy_scenario(twin: str) -> str:
+tests/studies/canonical_mtp_policy_variance.py:573 REPORTED: frozenset[str] = frozenset(policy_scenario(twin) for twin in OPTION_TWINS)
+tests/studies/canonical_mtp_policy_variance.py:575 SCENARIOS: dict[str, tuple[str, ...]] = {
+tests/studies/canonical_mtp_policy_variance.py:579 SCENARIO_N: dict[str, int] = {
+tests/studies/canonical_mtp_policy_variance.py:584 PRIMARY_N = min(SCENARIO_N.values())
+tests/studies/canonical_mtp_policy_variance.py:587 def owner(scenario: str) -> str:
+tests/studies/canonical_mtp_policy_variance.py:592 def _draw(key: tuple[str, int, int]) -> tuple[pd.DataFrame, dict[str, float]]:
+tests/studies/canonical_mtp_policy_variance.py:597 def draw_from_seed(scenario: str, n: int, seed: int) -> tuple[pd.DataFrame, dict[str, float]]:
+tests/studies/canonical_mtp_policy_variance.py:602 def draw_scenario(scenario: str, n: int, replicate: int) -> tuple[pd.DataFrame, dict[str, float
+tests/studies/canonical_mtp_policy_variance.py:606 def _row(
+tests/studies/canonical_mtp_policy_variance.py:628 def twin_rows(
+tests/studies/canonical_mtp_policy_variance.py:650 def _replicate(
+tests/studies/canonical_mtp_policy_variance.py:659 def draw_and_fit(*, replicates: int, n: int, n_jobs: int = STUDY_JOBS) -> replication.PhaseResu
+tests/studies/canonical_mtp_policy_variance.py:678 CONTROL_COLUMNS = (
+tests/studies/canonical_mtp_policy_variance.py:687 CONTROL_AUDIT = "coverage-floor control"
+tests/studies/canonical_mtp_policy_variance.py:690 def clopper_pearson(covered: int, total: int, level: float = 0.99) -> tuple[float, float]:
+tests/studies/canonical_mtp_policy_variance.py:701 def coverage_controls(rows: pd.DataFrame) -> pd.DataFrame:
+tests/studies/canonical_mtp_policy_variance.py:726 def extra_artifacts(rows: pd.DataFrame) -> dict[str, pd.DataFrame]:
+tests/studies/canonical_mtp_policy_variance.py:731 def scientific_failures(artifacts: Mapping[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+tests/studies/canonical_mtp_policy_variance.py:737 def account_failures(failures: pd.DataFrame, artifacts: Mapping[str, pd.DataFrame]) -> pd.DataF
+tests/studies/canonical_mtp_policy_variance.py:748 CONTRAST_COLUMNS = (
+tests/studies/canonical_mtp_policy_variance.py:763 def _wilson(covered: int, total: int, z: float) -> tuple[float, float]:
+tests/studies/canonical_mtp_policy_variance.py:770 def newcombe(a: int, n_a: int, b: int, n_b: int, level: float = 0.99) -> tuple[float, float]:
+tests/studies/canonical_mtp_policy_variance.py:783 def regime_contrast(primary: pd.DataFrame, properties: pd.DataFrame) -> pd.DataFrame:
+tests/studies/canonical_mtp_policy_variance.py:824 def _property_cells() -> dict[str, tuple[str, ...]]:
+tests/studies/canonical_mtp_policy_variance.py:883 PROPERTY_CELLS: dict[str, tuple[str, ...]] = _property_cells()
+tests/studies/canonical_mtp_policy_variance.py:885 STUDY = StudyRecord(
+tests/studies/canonical_mtp_policy_variance.py:895 seed=SEED,
+tests/studies/canonical_mtp_policy_variance.py:896 resampling_seed=RESAMPLING_SEED,
+tests/studies/canonical_mtp_policy_variance.py:901 modules=(
+tests/studies/canonical_mtp_policy_variance.py:921 property_cells=PROPERTY_CELLS,
+tests/studies/canonical_mtp_policy_variance.py:928 CONFIGURATION = {
+tests/studies/canonical_mtp_policy_variance.py:941 CANDIDATES: dict[str, dict[str, Any]] = {
+tests/studies/canonical_mtp_policy_variance.py:947 SCREEN_CONFIGS: dict[str, tuple[Config, Config, int]] = {
+tests/studies/canonical_mtp_policy_variance.py:963 SCREEN_DRAWS = 400
+tests/studies/canonical_mtp_policy_variance.py:965 SCREEN_BAND = (0.93, 1.25)
+tests/studies/canonical_mtp_policy_variance.py:966 SCREEN_TIE = 0.01
+tests/studies/canonical_mtp_policy_variance.py:969 SCREEN_CHOICE = "d5"
+tests/studies/canonical_mtp_policy_variance.py:971 SCREEN_FIT_CANDIDATE = "d5"
+tests/studies/canonical_mtp_policy_variance.py:974 def quiet() -> contextlib.AbstractContextManager[None]:
+tests/studies/canonical_mtp_policy_variance.py:987 def both_candidates(store: dict[str, list[Any]]) -> Iterator[None]:
+tests/studies/canonical_mtp_policy_variance.py:1016 def _candidate_se(estimate: Any, used: Any, other: Any) -> float:
+tests/studies/canonical_mtp_policy_variance.py:1039 def screen_rows(config_name: str, replicate: int) -> list[dict[str, Any]]:
+tests/studies/canonical_mtp_policy_variance.py:1070 def learner_screen(
+tests/studies/canonical_mtp_policy_variance.py:1090 def option_se(se_ic: np.ndarray, se_pw: np.ndarray) -> np.ndarray:
+tests/studies/canonical_mtp_policy_variance.py:1096 def screen_summary(rows: pd.DataFrame) -> pd.DataFrame:
+tests/studies/canonical_mtp_policy_variance.py:1120 def screen_choice(summary: pd.DataFrame) -> str:
+tests/studies/canonical_mtp_policy_variance.py:1135 def committed_screen() -> pd.DataFrame:
+tests/studies/canonical_mtp_policy_variance.py:1140 __all__ = ["STUDY", "draw_and_fit", "learner_screen"]
+tests/studies/correlated_contrast_interval.py:34 TILTS = {
+tests/studies/correlated_contrast_interval.py:41 SUBSETS = {
+tests/studies/correlated_contrast_interval.py:48 SIZES = {
+tests/studies/correlated_contrast_interval.py:57 FLOOR_ONLY = x334_gates.FLOOR_ONLY
+tests/studies/correlated_contrast_interval.py:58 PRIMARY_N = SIZES["primary"]
+tests/studies/correlated_contrast_interval.py:59 PRIMARY_REPLICATES = 4000
+tests/studies/correlated_contrast_interval.py:60 PROPERTY_CELLS = {"contrast_interval": tuple(cell for cell in SIZES if cell != "primary")}
+tests/studies/correlated_contrast_interval.py:61 PROPERTY_WITNESS = property_verdicts.SAMPLE_WITNESS
+tests/studies/correlated_contrast_interval.py:62 FAILURE_BOUND = 0.01
+tests/studies/correlated_contrast_interval.py:63 CONFIGURATION = {"sizes": SIZES, "tilts": TILTS, "subsets": SUBSETS}
+tests/studies/correlated_contrast_interval.py:64 STUDY = StudyRecord(
+tests/studies/correlated_contrast_interval.py:73 property_cells=PROPERTY_CELLS,
+tests/studies/correlated_contrast_interval.py:78 seed=3341026,
+tests/studies/correlated_contrast_interval.py:79 resampling_seed=3341027,
+tests/studies/correlated_contrast_interval.py:81 modules=("tests/studies/correlated_contrast_interval.py", "tests/studies/x334_gates.py"),
+tests/studies/correlated_contrast_interval.py:87 def _logistic():
+tests/studies/correlated_contrast_interval.py:91 def _interactions(model):
+tests/studies/correlated_contrast_interval.py:96 def _policy_truth():
+tests/studies/correlated_contrast_interval.py:108 def _longitudinal(cell, rng, n):
+tests/studies/correlated_contrast_interval.py:156 def _fit_longitudinal(frame, truth, plans, outcome, pseudo, treatment):
+tests/studies/correlated_contrast_interval.py:170 def _point(cell, rng, n):
+tests/studies/correlated_contrast_interval.py:261 def _fit_point(frame, truth, reverse, cov, outcome, treatment, kwargs, known):
+tests/studies/correlated_contrast_interval.py:279 def _sample(cell, n, seed):
+tests/studies/correlated_contrast_interval.py:284 def draw_from_seed(scenario, n, seed):
+tests/studies/correlated_contrast_interval.py:289 def draw_scenario(scenario, n, replicate):
+tests/studies/correlated_contrast_interval.py:293 def _row(cell, replicate, drawn):
+tests/studies/correlated_contrast_interval.py:301 def measure(cell, replicate, drawn, e, truth):
+tests/studies/correlated_contrast_interval.py:365 def _seed(key):
+tests/studies/correlated_contrast_interval.py:372 def _draw(key):
+tests/studies/correlated_contrast_interval.py:376 def _primary(key, drawn):
+tests/studies/correlated_contrast_interval.py:380 def draw_and_fit(*, replicates, n, n_jobs=STUDY_JOBS) -> replication.PhaseResult:
+tests/studies/correlated_contrast_interval.py:395 def _property(key, drawn):
+tests/studies/correlated_contrast_interval.py:411 def _cell(key):
+tests/studies/correlated_contrast_interval.py:415 def declared_cells():
+tests/studies/correlated_contrast_interval.py:433 def synthetic_columns(spec, rng):
+tests/studies/correlated_contrast_interval.py:457 def generate_property_rows(*, n_jobs=STUDY_JOBS):
+tests/studies/correlated_contrast_interval.py:474 def _limits(cell):
+tests/studies/correlated_contrast_interval.py:495 def _readings(cell, rows, requested):
+tests/studies/correlated_contrast_interval.py:543 def _judge(cell, name, value):
+tests/studies/correlated_contrast_interval.py:549 def gates(cell, rows):
+tests/studies/correlated_contrast_interval.py:558 def extra_artifacts(rows):
+tests/studies/correlated_contrast_interval.py:568 def scientific_failures(frames):
+tests/studies/correlated_contrast_interval.py:573 def account_failures(records, extra_frames):
+tests/studies/correlated_contrast_interval.py:579 def summarize_properties(rows):
+tests/studies/correlated_contrast_interval.py:598 def _clause(name):
+tests/studies/correlated_contrast_interval.py:613 def _x334_limits(cell):
+tests/studies/correlated_contrast_interval.py:622 def _x334_clause(name):
+tests/studies/correlated_contrast_interval.py:638 PROPERTY_RULES = (
+tests/studies/hazard_time_varying_multinode_law.py:85 Density = Callable[[int, int, int, int | None], float]
+tests/studies/hazard_time_varying_multinode_law.py:88 def _flag(l: int | None) -> float:
+tests/studies/hazard_time_varying_multinode_law.py:93 class Coefficients:
+tests/studies/hazard_time_varying_multinode_law.py:124 COEFFICIENTS = Coefficients(
+tests/studies/hazard_time_varying_multinode_law.py:133 def always(node: int, w1: int, previous: int, l: int | None) -> float:
+tests/studies/hazard_time_varying_multinode_law.py:139 def never(node: int, w1: int, previous: int, l: int | None) -> float:
+tests/studies/hazard_time_varying_multinode_law.py:145 def rule(node: int, w1: int, previous: int, l: int | None) -> float:
+tests/studies/hazard_time_varying_multinode_law.py:153 POLICY_LATER = (0.05, 0.3, 0.6)
+tests/studies/hazard_time_varying_multinode_law.py:156 def policy(node: int, w1: int, previous: int, l: int | None) -> float:
+tests/studies/hazard_time_varying_multinode_law.py:165 REGIMENS: dict[str, Density] = {
+tests/studies/hazard_time_varying_multinode_law.py:171 REFERENCE = "never"
+tests/studies/hazard_time_varying_multinode_law.py:175 class Law:
+tests/studies/hazard_time_varying_multinode_law.py:451 def _q_bar(
+tests/studies/hazard_time_varying_multinode_law.py:469 def _keys(law: Law, frame: pd.DataFrame) -> list[tuple[Any, ...]]:
+tests/studies/hazard_time_varying_multinode_law.py:490 class Target:
+tests/studies/hazard_time_varying_multinode_law.py:509 def efficiency_sd(law: Law, target: Target) -> float:
+tests/studies/hazard_time_varying_multinode_law.py:515 def positivity(law: Law) -> dict[str, float]:
+tests/studies/hazard_time_varying_multinode_law.py:562 def follower_mass(law: Law, density: Density, node: int) -> float:
+tests/studies/hazard_time_varying_multinode_law.py:594 def _l_columns(matrix: np.ndarray) -> np.ndarray:
+tests/studies/hazard_time_varying_multinode_law.py:598 class Window(BaseEstimator):
+tests/studies/hazard_time_varying_multinode_law.py:660 class NewtonLogistic(Logistic):
+tests/studies/hazard_time_varying_multinode_law.py:681 def hazard_learner(correct: bool) -> Window:
+tests/studies/hazard_time_varying_multinode_law.py:686 def continuation_learner(correct: bool) -> BaseEstimator:
+tests/studies/hazard_time_varying_multinode_law.py:693 def treatment_learner(correct: bool) -> Window:
+tests/studies/hazard_time_varying_multinode_law.py:698 def censoring_learner(correct: bool) -> Window:
+tests/studies/hazard_time_varying_multinode_law.py:703 LAW = Law()
+tests/studies/hazard_time_varying_multinode_law.py:705 __all__ = [
+tests/studies/hazard_time_varying_multinode_pilot.py:64 OUTPUT = study.STUDY.artifacts / "pilot.csv.gz"
+tests/studies/hazard_time_varying_multinode_pilot.py:65 PILOT_N = 2_000
+tests/studies/hazard_time_varying_multinode_pilot.py:66 FITS_DIFFER_DRAWS = 200
+tests/studies/hazard_time_varying_multinode_pilot.py:67 WRONG_LEARNER_DRAWS = 800
+tests/studies/hazard_time_varying_multinode_pilot.py:68 CALIBRATION_DRAWS = 8_000
+tests/studies/hazard_time_varying_multinode_pilot.py:69 UNTARGETED_DRAWS = 800
+tests/studies/hazard_time_varying_multinode_pilot.py:70 BOUND_N = 40_000
+tests/studies/hazard_time_varying_multinode_pilot.py:71 IC_GAP_JOBS: tuple[tuple[str, int, int], ...] = (
+tests/studies/hazard_time_varying_multinode_pilot.py:82 WRONG_LEARNER_LABELS: dict[str, str] = {
+tests/studies/hazard_time_varying_multinode_pilot.py:85 JOINT_ROWS = ("joint_band", "joint_pointwise")
+tests/studies/hazard_time_varying_multinode_pilot.py:87 UNTARGETED_LABEL = "untargeted_outcome_correct_n8000"
+tests/studies/hazard_time_varying_multinode_pilot.py:90 PILOTS: dict[str, tuple[str, int]] = {
+tests/studies/hazard_time_varying_multinode_pilot.py:98 PILOT_SIZES: dict[str, int] = {UNTARGETED_LABEL: properties.UNTARGETED_N}
+tests/studies/hazard_time_varying_multinode_pilot.py:101 def pilot_n(label: str) -> int:
+tests/studies/hazard_time_varying_multinode_pilot.py:106 COLUMNS = (
+tests/studies/hazard_time_varying_multinode_pilot.py:133 def _row(label: str, replicate: int, **values: Any) -> dict[str, Any]:
+tests/studies/hazard_time_varying_multinode_pilot.py:140 def _estimate_rows(label: str, replicate: int, fit_label: str, result: Any) -> list[dict]:
+tests/studies/hazard_time_varying_multinode_pilot.py:165 def _fits_differ(
+tests/studies/hazard_time_varying_multinode_pilot.py:195 def _calibration(
+tests/studies/hazard_time_varying_multinode_pilot.py:222 def _wrong_learner(
+tests/studies/hazard_time_varying_multinode_pilot.py:236 def _untargeted(
+tests/studies/hazard_time_varying_multinode_pilot.py:262 def _ic_gap(replicate: int) -> list[dict[str, Any]]:
+tests/studies/hazard_time_varying_multinode_pilot.py:289 def _one(job: tuple[str, int]) -> list[dict[str, Any]]:
+tests/studies/hazard_time_varying_multinode_pilot.py:319 def run(
+tests/studies/hazard_time_varying_multinode_properties.py:97 STUDY = study.STUDY
+tests/studies/hazard_time_varying_multinode_properties.py:100 DOUBLE_ROBUST_REPLICATES = 1_200
+tests/studies/hazard_time_varying_multinode_properties.py:101 DOUBLE_ROBUST_N = 2_000
+tests/studies/hazard_time_varying_multinode_properties.py:102 DOUBLE_ROBUST_ARMS = study.DOUBLE_ROBUST_ARMS
+tests/studies/hazard_time_varying_multinode_properties.py:103 UNTARGETED_ARMS = study.UNTARGETED_ARMS
+tests/studies/hazard_time_varying_multinode_properties.py:104 UNTARGETED_SUFFIX = study.UNTARGETED_SUFFIX
+tests/studies/hazard_time_varying_multinode_properties.py:107 WRONG_LEARNER_ARMS: dict[str, str] = {
+tests/studies/hazard_time_varying_multinode_properties.py:120 WRONG_LEARNER_REPLICATES: dict[str, int] = {
+tests/studies/hazard_time_varying_multinode_properties.py:132 UNTARGETED_N = 8_000
+tests/studies/hazard_time_varying_multinode_properties.py:133 UNTARGETED_REPLICATES = 1_200
+tests/studies/hazard_time_varying_multinode_properties.py:134 UNTARGETED_STREAM = f"outcome_correct{UNTARGETED_SUFFIX}"
+tests/studies/hazard_time_varying_multinode_properties.py:135 NECESSITY_CONFIGURATION = "mechanism_correct"
+tests/studies/hazard_time_varying_multinode_properties.py:136 NECESSITY_N = DOUBLE_ROBUST_N
+tests/studies/hazard_time_varying_multinode_properties.py:137 RATE_REPLICATES = 800
+tests/studies/hazard_time_varying_multinode_properties.py:138 RATE_SIZES = study.RATE_SIZES
+tests/studies/hazard_time_varying_multinode_properties.py:139 CALIBRATION_N = 2_000
+tests/studies/hazard_time_varying_multinode_properties.py:145 CALIBRATION_REPLICATES = 15_600
+tests/studies/hazard_time_varying_multinode_properties.py:146 POWER_REPLICATES = CALIBRATION_REPLICATES
+tests/studies/hazard_time_varying_multinode_properties.py:147 POWER_N = CALIBRATION_N
+tests/studies/hazard_time_varying_multinode_properties.py:148 DIFFERENCE_REPLICATES = 800
+tests/studies/hazard_time_varying_multinode_properties.py:149 DIFFERENCE_N = 2_000
+tests/studies/hazard_time_varying_multinode_properties.py:151 EFFICIENCY_RATIO_BAND = held.EFFICIENCY_RATIO_BAND
+tests/studies/hazard_time_varying_multinode_properties.py:152 SHRUNKEN_SE_FACTOR = held.SHRUNKEN_SE_FACTOR
+tests/studies/hazard_time_varying_multinode_properties.py:153 CRITICAL = float(norm.ppf(1.0 - STUDY.margins.alpha / 2.0))
+tests/studies/hazard_time_varying_multinode_properties.py:154 TARGETING_DISPLACEMENT = held.TARGETING_DISPLACEMENT
+tests/studies/hazard_time_varying_multinode_properties.py:155 IC_GAP_SIZES = held.IC_GAP_SIZES
+tests/studies/hazard_time_varying_multinode_properties.py:156 IC_GAP_DRAWS = held.IC_GAP_DRAWS
+tests/studies/hazard_time_varying_multinode_properties.py:157 IC_GAP_BOUND = held.IC_GAP_BOUND
+tests/studies/hazard_time_varying_multinode_properties.py:158 IC_GAP_FALL = held.IC_GAP_FALL
+tests/studies/hazard_time_varying_multinode_properties.py:159 CONFIGURATIONS = tuple(study.CONFIGURATIONS)
+tests/studies/hazard_time_varying_multinode_properties.py:160 DIFFERENCE_FAMILY = "iterated_mean_difference"
+tests/studies/hazard_time_varying_multinode_properties.py:161 CONTRAST = study.CONTRAST_LABEL
+tests/studies/hazard_time_varying_multinode_properties.py:162 FITS = study.FITS
+tests/studies/hazard_time_varying_multinode_properties.py:163 INFLUENCE_COLUMNS = held.INFLUENCE_COLUMNS
+tests/studies/hazard_time_varying_multinode_properties.py:164 CONVERGENCE_COLUMNS = held.CONVERGENCE_COLUMNS
+tests/studies/hazard_time_varying_multinode_properties.py:165 CONVERGENCE_SUMMARY = held.CONVERGENCE_SUMMARY
+tests/studies/hazard_time_varying_multinode_properties.py:166 STALLED_SCORE = held.STALLED_SCORE
+tests/studies/hazard_time_varying_multinode_properties.py:167 NONCONVERGED_SUSPECT_SHARE = held.NONCONVERGED_SUSPECT_SHARE
+tests/studies/hazard_time_varying_multinode_properties.py:170 COEFFICIENTS = {
+tests/studies/hazard_time_varying_multinode_properties.py:174 ESTIMAND = {label: name for pairs in COEFFICIENTS.values() for label, name in pairs}
+tests/studies/hazard_time_varying_multinode_properties.py:175 FIT_OF = {label: fit_label for fit_label, pairs in COEFFICIENTS.items() for label, _ in pairs}
+tests/studies/hazard_time_varying_multinode_properties.py:176 CALIBRATION_LABELS = study.CALIBRATION_LABELS
+tests/studies/hazard_time_varying_multinode_properties.py:177 CONTROLLED_LABELS = study.CONTROLLED_LABELS
+tests/studies/hazard_time_varying_multinode_properties.py:178 JOINT_LABELS = study.JOINT_LABELS
+tests/studies/hazard_time_varying_multinode_properties.py:179 JOINT_FIT = {label: label.removesuffix("_curve") for label in JOINT_LABELS}
+tests/studies/hazard_time_varying_multinode_properties.py:182 def target(label: str) -> law.Target:
+tests/studies/hazard_time_varying_multinode_properties.py:187 def _exact() -> tuple[dict[str, float], dict[str, float]]:
+tests/studies/hazard_time_varying_multinode_properties.py:196 TRUTHS, EFFICIENCY_SD = _exact()
+tests/studies/hazard_time_varying_multinode_properties.py:199 def _kurtosis() -> dict[str, float]:
+tests/studies/hazard_time_varying_multinode_properties.py:210 EIF_KURTOSIS = _kurtosis()
+tests/studies/hazard_time_varying_multinode_properties.py:213 def predicted_se_ratio(label: str, n: int) -> float:
+tests/studies/hazard_time_varying_multinode_properties.py:227 EXPECTED_RATIO_SEED = stream_seed(STUDY, "expected_se_ratio")
+tests/studies/hazard_time_varying_multinode_properties.py:230 EXPECTED_RATIO_DRAWS = 40_000
+tests/studies/hazard_time_varying_multinode_properties.py:234 def _expected_ratios(n: int) -> dict[str, float]:
+tests/studies/hazard_time_varying_multinode_properties.py:249 def expected_se_ratio(label: str, n: int) -> float:
+tests/studies/hazard_time_varying_multinode_properties.py:270 def finite_sample_red(label: str, low: float, high: float) -> bool:
+tests/studies/hazard_time_varying_multinode_properties.py:281 def large_fit_tolerance(label: str, n: int) -> float:
+tests/studies/hazard_time_varying_multinode_properties.py:290 def iterated_fit(
+tests/studies/hazard_time_varying_multinode_properties.py:322 def largest_decrease(result: Any) -> tuple[float, float]:
+tests/studies/hazard_time_varying_multinode_properties.py:338 def draw(fit_label: str, n: int, seed: int) -> pd.DataFrame:
+tests/studies/hazard_time_varying_multinode_properties.py:349 def configuration_replicates(configuration: str) -> int:
+tests/studies/hazard_time_varying_multinode_properties.py:355 CONFIGURATION_ARMS: dict[str, tuple[str, ...]] = {
+tests/studies/hazard_time_varying_multinode_properties.py:367 FIT_SETS: tuple[tuple[str, str, str, int, int, str], ...] = (
+tests/studies/hazard_time_varying_multinode_properties.py:402 def _seed(family: str, label: str, replicate: int) -> int:
+tests/studies/hazard_time_varying_multinode_properties.py:406 class DeclaredEstimates:
+tests/studies/hazard_time_varying_multinode_properties.py:423 class DeclaredDifference:
+tests/studies/hazard_time_varying_multinode_properties.py:432 def declared_cells() -> tuple[PropertyCell, ...]:
+tests/studies/hazard_time_varying_multinode_properties.py:576 DERIVED_CELLS = calibration_derived(CONTROLLED_LABELS)
+tests/studies/hazard_time_varying_multinode_properties.py:578 _Payload = tuple[str, str, str, int, int, int, str]
+tests/studies/hazard_time_varying_multinode_properties.py:579 _Key = tuple[_Payload]
+tests/studies/hazard_time_varying_multinode_properties.py:582 def _draw(key: _Key) -> pd.DataFrame:
+tests/studies/hazard_time_varying_multinode_properties.py:588 def cells_of(key: _Key) -> list[str]:
+tests/studies/hazard_time_varying_multinode_properties.py:627 def cell_of(key: _Key) -> str:
+tests/studies/hazard_time_varying_multinode_properties.py:631 def replicate_of(key: _Key) -> int:
+tests/studies/hazard_time_varying_multinode_properties.py:635 def fit_set_rows(payload: _Payload) -> list[dict[str, Any]]:
+tests/studies/hazard_time_varying_multinode_properties.py:640 def _paired_row(cell: str, hazard: Any, other: float, common_row: dict[str, Any]) -> dict[str, 
+tests/studies/hazard_time_varying_multinode_properties.py:657 def _reading_row(
+tests/studies/hazard_time_varying_multinode_properties.py:676 class FitRecords:
+tests/studies/hazard_time_varying_multinode_properties.py:718 def _difference_rows(
+tests/studies/hazard_time_varying_multinode_properties.py:754 def fit_drawn(payload: _Payload, frame: pd.DataFrame) -> list[dict[str, Any]]:
+tests/studies/hazard_time_varying_multinode_properties.py:765 def _fit_drawn(payload: _Payload, frame: pd.DataFrame, records: FitRecords) -> list[dict[str, A
+tests/studies/hazard_time_varying_multinode_properties.py:859 def _payloads(
+tests/studies/hazard_time_varying_multinode_properties.py:872 FAILURE_BOUND = 0.01
+tests/studies/hazard_time_varying_multinode_properties.py:875 PROPERTY_WITNESS = property_verdicts.SAMPLE_WITNESS
+tests/studies/hazard_time_varying_multinode_properties.py:878 def _fit_key(key: _Key, frame: pd.DataFrame) -> list[dict[str, Any]]:
+tests/studies/hazard_time_varying_multinode_properties.py:882 def generate_property_rows(*, n_jobs: int = STUDY_JOBS, budget: int | None = None) -> pd.DataFr
+tests/studies/hazard_time_varying_multinode_properties.py:916 def synthetic_scale(cell: PropertyCell) -> float:
+tests/studies/hazard_time_varying_multinode_properties.py:923 TARGETING_NECESSITY = property_verdicts.Necessity(
+tests/studies/hazard_time_varying_multinode_properties.py:932 def difference_readings(summary: pd.DataFrame) -> None:
+tests/studies/hazard_time_varying_multinode_properties.py:951 def summarize_properties(rows: pd.DataFrame) -> pd.DataFrame:
+tests/studies/hazard_time_varying_multinode_properties.py:969 PROPERTY_RULES = (
+tests/studies/mtp_policy_variance_properties.py:130 STUDY = study.STUDY
+tests/studies/mtp_policy_variance_properties.py:131 CRITICAL = study.CRITICAL
+tests/studies/mtp_policy_variance_properties.py:132 FAILURE_BOUND = 0.01
+tests/studies/mtp_policy_variance_properties.py:133 PROPERTY_WITNESS = property_verdicts.SAMPLE_WITNESS
+tests/studies/mtp_policy_variance_properties.py:137 CLAUSE_FLOOR = 0.93
+tests/studies/mtp_policy_variance_properties.py:138 CLAUSE_CEILING = 1.25
+tests/studies/mtp_policy_variance_properties.py:139 CALIBRATED_CEILING = 1.07
+tests/studies/mtp_policy_variance_properties.py:141 WALD_CONTROL_CEILING = 0.95
+tests/studies/mtp_policy_variance_properties.py:143 FLOOR_CONTROL_CEILING = study.CONTROL_COVERAGE_CEILING
+tests/studies/mtp_policy_variance_properties.py:145 FLOOR_FACTORS: tuple[float, ...] = (0.70, 0.65, 0.60, 0.55, 0.50)
+tests/studies/mtp_policy_variance_properties.py:148 COVERAGE_FLOOR_FACTOR = 0.60
+tests/studies/mtp_policy_variance_properties.py:149 SHRUNKEN_SE_FACTOR = 0.70
+tests/studies/mtp_policy_variance_properties.py:150 INFLATED_SE_FACTOR = 1.40
+tests/studies/mtp_policy_variance_properties.py:153 NOMINAL_SETS: frozenset[str] = frozenset({"pricing_ltmle_tau5", "pricing_sdr_tau5"})
+tests/studies/mtp_policy_variance_properties.py:156 TRIGGER_DETECTS = 0.92
+tests/studies/mtp_policy_variance_properties.py:158 QUARTILE_SETS: frozenset[str] = frozenset(
+tests/studies/mtp_policy_variance_properties.py:163 CONTROL_POWER = 0.95
+tests/studies/mtp_policy_variance_properties.py:164 FAMILY_TARGET = 0.95
+tests/studies/mtp_policy_variance_properties.py:166 PILOT_DRAWS = 400
+tests/studies/mtp_policy_variance_properties.py:167 PILOT_ROWS = ROOT / "tests" / "studies" / "mtp_policy_variance_pilot.csv.gz"
+tests/studies/mtp_policy_variance_properties.py:168 PROBE5_ROWS = study.DIAGNOSTIC / "probe5_rows.csv.gz"
+tests/studies/mtp_policy_variance_properties.py:170 QUANTITIES = ("ey", "ate")
+tests/studies/mtp_policy_variance_properties.py:176 OPTION_SETS: dict[str, Config] = {
+tests/studies/mtp_policy_variance_properties.py:192 REPORTING_SETS: frozenset[str] = frozenset(
+tests/studies/mtp_policy_variance_properties.py:196 WALD_CONTROL_SETS: frozenset[str] = frozenset({"pricing_ltmle_tau5", "pricing_sdr_tau5"})
+tests/studies/mtp_policy_variance_properties.py:198 RMS_SETS: frozenset[str] = frozenset({"boundaries_ltmle_p4", "boundaries_sdr_p4"})
+tests/studies/mtp_policy_variance_properties.py:200 CALIBRATION_SETS: dict[str, Config] = {
+tests/studies/mtp_policy_variance_properties.py:204 CALIBRATION_N = 4_000
+tests/studies/mtp_policy_variance_properties.py:206 TWIN_SETS: dict[str, tuple[Config, int]] = {
+tests/studies/mtp_policy_variance_properties.py:237 REPORTING_TWINS: frozenset[str] = frozenset({"up_learned_classifier_tau5_twin"})
+tests/studies/mtp_policy_variance_properties.py:238 GATED_TWINS: tuple[str, ...] = tuple(t for t in TWIN_SETS if t not in REPORTING_TWINS)
+tests/studies/mtp_policy_variance_properties.py:241 TWIN_NOISE_SD: dict[str, float] = {
+tests/studies/mtp_policy_variance_properties.py:250 SUPERLEARNER = Config("boundaries", "sdr", 2, "p4", outcome="correct", pseudo="default")
+tests/studies/mtp_policy_variance_properties.py:251 SUPERLEARNER_CELL = "p4_sdr__superlearner"
+tests/studies/mtp_policy_variance_properties.py:255 REPLICATES: dict[str, int] = {
+tests/studies/mtp_policy_variance_properties.py:277 FIT_SETS: tuple[tuple[str, str, int], ...] = (
+tests/studies/mtp_policy_variance_properties.py:293 def config_of(family: str, label: str) -> Config:
+tests/studies/mtp_policy_variance_properties.py:307 def _quantity_name(config: Config, quantity: str) -> str:
+tests/studies/mtp_policy_variance_properties.py:315 def option_cells(label: str) -> dict[str, str]:
+tests/studies/mtp_policy_variance_properties.py:325 def option_derived(label: str) -> dict[str, tuple[str, ...]]:
+tests/studies/mtp_policy_variance_properties.py:340 CALIBRATION_CONTROLS = (
+tests/studies/mtp_policy_variance_properties.py:348 def own_cells(family: str, label: str) -> dict[str, str]:
+tests/studies/mtp_policy_variance_properties.py:370 DERIVED_CELLS: dict[str, tuple[str, ...]] = {
+tests/studies/mtp_policy_variance_properties.py:382 def declared_cell_names() -> dict[str, set[str]]:
+tests/studies/mtp_policy_variance_properties.py:395 def _seed(family: str, label: str, replicate: int) -> int:
+tests/studies/mtp_policy_variance_properties.py:399 def pilot_seed(family: str, label: str, replicate: int) -> int:
+tests/studies/mtp_policy_variance_properties.py:403 def _row(
+tests/studies/mtp_policy_variance_properties.py:431 def fit_rows(
+tests/studies/mtp_policy_variance_properties.py:475 def draw_frame(family: str, label: str, n: int, seed: int) -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:480 _Key = tuple[str, str, int, int, int]
+tests/studies/mtp_policy_variance_properties.py:483 def _draw(key: _Key) -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:488 def _fit(key: _Key, frame: pd.DataFrame) -> list[dict[str, Any]]:
+tests/studies/mtp_policy_variance_properties.py:492 def _cells_of(key: _Key) -> list[str]:
+tests/studies/mtp_policy_variance_properties.py:501 def _cell_of(key: _Key) -> str:
+tests/studies/mtp_policy_variance_properties.py:505 def _replicate_of(key: _Key) -> int:
+tests/studies/mtp_policy_variance_properties.py:509 def _seed_of(key: _Key) -> int:
+tests/studies/mtp_policy_variance_properties.py:514 def _recompute(rows: pd.DataFrame) -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:523 def _scaled(base: pd.DataFrame, cell: str, factor: float) -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:531 def derived_rows(rows: pd.DataFrame) -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:585 def generate_property_rows(
+tests/studies/mtp_policy_variance_properties.py:614 READING_COLUMNS = (
+tests/studies/mtp_policy_variance_properties.py:625 OPTION_FAMILIES = frozenset({"policy_variance", "policy_calibration"})
+tests/studies/mtp_policy_variance_properties.py:628 def kind_of(cell: str) -> str:
+tests/studies/mtp_policy_variance_properties.py:632 def reading(lo: float, hi: float, floor_met: bool, bias_met: bool, nominal_met: bool = True) ->
+tests/studies/mtp_policy_variance_properties.py:651 def rms_interval(group: pd.DataFrame, seed: int, replicates: int) -> tuple[float, float, float]
+tests/studies/mtp_policy_variance_properties.py:667 def q1_coverage(group: pd.DataFrame) -> tuple[float, float, float]:
+tests/studies/mtp_policy_variance_properties.py:676 def rms_label(low: float, high: float) -> str:
+tests/studies/mtp_policy_variance_properties.py:683 def learned_label(coverage_low: float, ratio_point: float) -> str:
+tests/studies/mtp_policy_variance_properties.py:689 def red_route(se_low: float, se_high: float, cov_low: float, cov_high: float) -> str:
+tests/studies/mtp_policy_variance_properties.py:695 def _se_interval(rows: pd.DataFrame, family: str, cell: str) -> Interval:
+tests/studies/mtp_policy_variance_properties.py:705 def policy_verdicts(summary: pd.DataFrame, rows: pd.DataFrame) -> None:
+tests/studies/mtp_policy_variance_properties.py:765 def summarize_properties(rows: pd.DataFrame) -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:781 def red_routes(summary: pd.DataFrame) -> None:
+tests/studies/mtp_policy_variance_properties.py:798 def _cell_seed(ctx: pf.Context, row: pd.Series) -> int:
+tests/studies/mtp_policy_variance_properties.py:802 def _kind(*names: str, role: str | None = None) -> pf.Applies:
+tests/studies/mtp_policy_variance_properties.py:809 def _nominal(ctx: pf.Context, row: pd.Series) -> bool:
+tests/studies/mtp_policy_variance_properties.py:818 def _clause_judge(ctx: pf.Context, row: pd.Series, iv: Interval) -> pf.Judged:
+tests/studies/mtp_policy_variance_properties.py:823 def policy_rule() -> pf.FamilyRule:
+tests/studies/mtp_policy_variance_properties.py:880 PROPERTY_RULES = (
+tests/studies/mtp_policy_variance_properties.py:891 def probe5() -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:896 PROBE5_ROWS_OF: dict[tuple[str, str, str], str] = {
+tests/studies/mtp_policy_variance_properties.py:911 def max_covered(replicates: int, ceiling: float, level: float = 0.99) -> int:
+tests/studies/mtp_policy_variance_properties.py:919 def min_covered(replicates: int, floor: float, level: float = 0.99) -> int:
+tests/studies/mtp_policy_variance_properties.py:927 _JEFFREYS = 20_000
+tests/studies/mtp_policy_variance_properties.py:930 def jeffreys_below(covered: int, draws: int, replicates: int, ceiling: float) -> float:
+tests/studies/mtp_policy_variance_properties.py:936 def jeffreys_floor(covered: int, draws: int, replicates: int, floor: float) -> float:
+tests/studies/mtp_policy_variance_properties.py:942 def floor_control_power(factor: float, replicates: Mapping[str, int] = REPLICATES) -> pd.DataFr
+tests/studies/mtp_policy_variance_properties.py:964 def chosen_floor_factor(replicates: Mapping[str, int] = REPLICATES) -> float | None:
+tests/studies/mtp_policy_variance_properties.py:975 PILOT_SETS: tuple[tuple[str, str, int, bool], ...] = (
+tests/studies/mtp_policy_variance_properties.py:987 def pilot_rows(
+tests/studies/mtp_policy_variance_properties.py:1026 ROUND_TWO: dict[str, int] = {
+tests/studies/mtp_policy_variance_properties.py:1038 EXTENDED: dict[str, int] = {"p4_sdr_twin": 2_000, "up_oracle_tau5_twin": 2_000}
+tests/studies/mtp_policy_variance_properties.py:1041 def pilot_draws(label: str) -> int:
+tests/studies/mtp_policy_variance_properties.py:1046 def run_pilots(parts: Path, *, n_jobs: int = 1) -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:1065 def committed_pilot() -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:1072 def _pilot_ratio(group: pd.DataFrame, seed: int) -> tuple[float, float]:
+tests/studies/mtp_policy_variance_properties.py:1083 def ratio_probability(
+tests/studies/mtp_policy_variance_properties.py:1114 def bias_probability(standardized: float, draws: int, replicates: int) -> float:
+tests/studies/mtp_policy_variance_properties.py:1127 def pilot_cells(pilot: pd.DataFrame) -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:1150 def _covered_at(group: pd.DataFrame, factor: float) -> int:
+tests/studies/mtp_policy_variance_properties.py:1155 def pass_table(
+tests/studies/mtp_policy_variance_properties.py:1313 def wald_control_draws(label: str, cell: str) -> tuple[int, int]:
+tests/studies/mtp_policy_variance_properties.py:1329 def family_wise(table: pd.DataFrame) -> float:
+tests/studies/mtp_policy_variance_properties.py:1337 def budget_hours(cells: pd.DataFrame, seconds: Mapping[str, float]) -> dict[str, float]:
+tests/studies/mtp_policy_variance_properties.py:1344 def main(argv: list[str] | None = None) -> None:
+tests/studies/mtp_policy_variance_properties.py:1372 PUBLISHED: dict[str, float] = {
+tests/studies/mtp_policy_variance_properties.py:1379 S2_LEVEL = 0.99
+tests/studies/mtp_policy_variance_properties.py:1380 S2_CAP = 8_000
+tests/studies/mtp_policy_variance_properties.py:1381 S3_LEVEL = 0.90
+tests/studies/mtp_policy_variance_properties.py:1383 PRIMARY_FLOOR = 1_000
+tests/studies/mtp_policy_variance_properties.py:1384 R_STEP = 400
+tests/studies/mtp_policy_variance_properties.py:1385 R_CAP = 40_000
+tests/studies/mtp_policy_variance_properties.py:1387 ROUND_TWO_RATIO = 2_000
+tests/studies/mtp_policy_variance_properties.py:1388 ROUND_TWO_COVERAGE = 3_000
+tests/studies/mtp_policy_variance_properties.py:1391 def row_kind(family: str) -> str:
+tests/studies/mtp_policy_variance_properties.py:1400 def configuration(label: str) -> str:
+tests/studies/mtp_policy_variance_properties.py:1406 def _min_covered(replicates: int, floor: float) -> int:
+tests/studies/mtp_policy_variance_properties.py:1411 def _max_covered(replicates: int, ceiling: float) -> int:
+tests/studies/mtp_policy_variance_properties.py:1415 def nominal_pass(coverage: float, r: int) -> float:
+tests/studies/mtp_policy_variance_properties.py:1420 def plugin_pass(
+tests/studies/mtp_policy_variance_properties.py:1464 def at_target(kind: str, r: int, c: float, nominal: bool = False) -> float:
+tests/studies/mtp_policy_variance_properties.py:1474 def in_margin(kind: str, ratio: float, coverage: float) -> bool:
+tests/studies/mtp_policy_variance_properties.py:1483 def in_region(kind: str, ratio: float, coverage: float, bias: float) -> bool:
+tests/studies/mtp_policy_variance_properties.py:1500 def _counts(start: int, stop: int) -> range:
+tests/studies/mtp_policy_variance_properties.py:1504 def sizing_table(pilot: pd.DataFrame) -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:1555 def round_one(pilot: pd.DataFrame) -> pd.DataFrame:
+tests/studies/mtp_policy_variance_properties.py:1560 def round_two_sets(pilot: pd.DataFrame) -> dict[str, int]:
+tests/studies/mtp_policy_variance_properties.py:1571 def sized_replicates(pilot: pd.DataFrame) -> tuple[dict[str, int], int, pd.DataFrame]:
+tests/studies/mtp_policy_variance_properties.py:1586 def at_target_product(table: pd.DataFrame, replicates: Mapping[str, int], primary: int) -> floa
+tests/studies/mtp_policy_variance_properties.py:1595 def plugin_product(table: pd.DataFrame, replicates: Mapping[str, int], primary: int) -> float:
+tests/studies/mtp_policy_variance_properties.py:1612 def twin_floor_power(factor: float, pilot: pd.DataFrame, primary: int) -> float:
+tests/studies/mtp_policy_variance_properties.py:1621 def trigger_power(coverage: float, replicates: int) -> float:
+tests/studies/mtp_policy_variance_properties.py:1626 def trigger_replicates() -> int:
+tests/studies/mtp_policy_variance_properties.py:1633 def chosen_twin_floor_factor(pilot: pd.DataFrame, primary: int) -> float | None:
+tests/studies/x334_driver.py:18 SHARDS = {c.STUDY.slug: 8, h.STUDY.slug: 32, m.STUDY.slug: 128}
+tests/studies/x334_driver.py:21 def identity(slug: str, smoke: bool) -> dict[str, Any]:
+tests/studies/x334_driver.py:35 def key_name(key: tuple[Cell, int]) -> str:
+tests/studies/x334_driver.py:39 def index(key: tuple[Cell, int]) -> int:
+tests/studies/x334_driver.py:43 def seed(key: tuple[Cell, int]) -> int:
+tests/studies/x334_driver.py:47 def smoke_seed(key: tuple[Cell, int]) -> int:
+tests/studies/x334_driver.py:51 def timed(key: tuple[Cell, int], draw: int) -> Any:
+tests/studies/x334_driver.py:57 def scenarios(key: tuple[Cell, int]) -> str:
+tests/studies/x334_driver.py:74 def validate(value: Any) -> Any:
+tests/studies/x334_driver.py:79 def execute(spec: Cell, directory: Path, ids: range, smoke: bool, jobs: int) -> None:
+tests/studies/x334_driver.py:119 def collect(root: Path, slug: str) -> None:
+tests/studies/x334_driver.py:168 def main() -> None:
+tests/studies/x334_fits.py:28 LAWS = {
+tests/studies/x334_fits.py:39 def sample(cell: str, seed: int, n: int = 3000) -> tuple[Any, ...]:
+tests/studies/x334_fits.py:88 def fitted(
+tests/studies/x334_fits.py:105 SIZES = {**c.SIZES, **dict.fromkeys(LAWS, 3000)}
+tests/studies/x334_fits.py:106 RECORDS = {}
+tests/studies/x334_fits.py:125 class Cell:
+tests/studies/x334_fits.py:147 def cells(slug: str) -> Iterator[Cell]:
+tests/studies/x334_fits.py:170 def bare(e: Any) -> Any:
+tests/studies/x334_fits.py:176 def detail(e: Any, truth: float, cell: str, i: int, check: bool) -> dict[str, Any]:
+tests/studies/x334_fits.py:201 def correlated(spec: Cell, i: int, seed: int) -> tuple[Any, ...]:
+tests/studies/x334_fits.py:216 class Family:
+tests/studies/x334_fits.py:238 class HazardRecords(hp.FitRecords):
+tests/studies/x334_fits.py:252 def hazard(spec: Cell, i: int, seed: int) -> tuple[Any, ...]:
+tests/studies/x334_fits.py:336 def mtp(spec: Cell, i: int, seed: int) -> tuple[Any, ...]:
+tests/studies/x334_fits.py:374 def fit_one(key: tuple[Cell, int], seed: int) -> tuple[Any, ...]:
+tests/studies/x334_gates.py:21 MULTI = {"policy_pair", "none_hidden", "two_stochastic", "half_hidden"}
+tests/studies/x334_gates.py:22 LENGTH = {
+tests/studies/x334_gates.py:31 CONDITIONAL = (set(LENGTH) | {"half_hidden"}) - {"two_stochastic"}
+tests/studies/x334_gates.py:33 HAZARD = "hazard-time-varying-multinode"
+tests/studies/x334_gates.py:34 CORRELATED = "correlated-contrast-interval"
+tests/studies/x334_gates.py:35 POLICY = "mtp-policy-variance"
+tests/studies/x334_gates.py:36 FLOOR_ONLY = {
+tests/studies/x334_gates.py:47 CONTROLS = {"two_stochastic", "half_hidden"}
+tests/studies/x334_gates.py:48 BAND = "simultaneous_coverage"
+tests/studies/x334_gates.py:49 PRIMARY = {"primary_rule", "primary_policy"}
+tests/studies/x334_gates.py:52 def cp(k: Any, n: int) -> Interval:
+tests/studies/x334_gates.py:56 def conditional(cell: str) -> str:
+tests/studies/x334_gates.py:60 def supplementary_rule() -> pf.FamilyRule:
+tests/studies/x334_gates.py:102 def matrix(x: pd.DataFrame, n: int) -> pd.DataFrame:
+tests/studies/x334_gates.py:117 def extra(
+tests/studies/x334_gates.py:199 def check_supplementary(
+tests/studies/x334_gates.py:214 def contrast(
+tests/studies/x334_gates.py:284 def original_rules(module: Any, record: StudyRecord) -> Iterator[None]:
+tests/studies/x334_gates.py:294 def inherited(
+tests/studies/x334_gates.py:321 def _draw_frame(key: Any, module: Any) -> Any:
+tests/studies/x334_gates.py:328 def account(
+tests/studies/x334_gates.py:366 def control_accounting(audit: pd.DataFrame) -> dict[str, Any]:
+tests/studies/x334_gates.py:371 def summarize(
+tests/canonical/correlated_contrast_interval/regenerate.py:1 """Run the declared primary and properties with resumable parallel checkpoi
+tests/canonical/correlated_contrast_interval/manifest.json:9 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/correlated_contrast_interval/manifest.json:24 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/correlated_contrast_interval/manifest.json:37 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/correlated_contrast_interval/manifest.json:50 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/correlated_contrast_interval/manifest.json:63 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/correlated_contrast_interval/manifest.json:76 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/correlated_contrast_interval/manifest.json:89 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/correlated_contrast_interval/manifest.json:102 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/correlated_contrast_interval/manifest.json:115 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/correlated_contrast_interval/manifest.json:130 "seed": 33419501,
+tests/canonical/correlated_contrast_interval/manifest.json:131 "resampling_seed": 33419502,
+tests/canonical/hazard_time_varying_multinode/regenerate.py:1 """Regenerate the ``hazard-time-varying-multinode`` evidence under the decl
+tests/canonical/hazard_time_varying_multinode/manifest.json:9 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:24 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:37 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:50 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:63 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:76 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:89 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:102 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:115 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:128 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:141 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:154 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:167 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:180 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:193 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:206 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:219 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:232 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:245 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:258 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:271 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:284 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:297 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:310 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:323 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:336 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:349 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:362 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:375 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:388 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:401 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:414 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:427 "cleverly_commit": "d14599928a623e604ed672e0abc268757b14a1b0",
+tests/canonical/hazard_time_varying_multinode/manifest.json:442 "seed": 33419503,
+tests/canonical/hazard_time_varying_multinode/manifest.json:443 "resampling_seed": 33419504,
+tests/canonical/hazard_time_varying_multinode/run.log:3 commit: 6fe1bac59025fe460078e82410bd2f0881b3d2da; upstream 6fe1bac59025fe46
+tests/canonical/mtp_policy_variance/regenerate.py:1 """Regenerate the ``mtp-policy-variance`` evidence under the declared run f
+tests/canonical/mtp_policy_variance/manifest.json:9 "cleverly_commit": "58538bfa7ce7a5395afa2137aa447db1b707e81e",
+tests/canonical/mtp_policy_variance/manifest.json:34 "seed": 20265005,
+tests/canonical/mtp_policy_variance/manifest.json:35 "resampling_seed": 2026500501,
+tests/canonical/mtp_policy_variance/run.log:3 commit: 58538bfa7ce7a5395afa2137aa447db1b707e81e; upstream 58538bfa7ce7a539
+tests/canonical/recorded-before.md:199 | `hazard_time_varying_multinode` | `83a8c6cf03e2ffe68077939a56d04fbf1
+tests/canonical/recorded-before.md:259 | `mtp_policy_variance` | `40b0098a44d70f2369bee88d01596b908
+tests/canonical/provenance-revisions.md:69 | `hazard-time-varying-multinode` | `tests/studies/x334_gates.py` | re
+tests/canonical/provenance-revisions.md:70 | `mtp-policy-variance` | `tests/studies/x334_gates.py` | re
+tests/canonical/provenance-revisions.md:118 | `mtp-policy-variance` | `tests/studies/canonical_mtp_tunin
+tests/canonical/provenance-revisions.md:119 | `mtp-policy-variance` | `tests/law_q_tuned.py` | result-ne
+tests/canonical/provenance-revisions.md:120 | `mtp-policy-variance` | `tests/studies/canonical_ltmle.py`
+tests/canonical/provenance-revisions.md:121 | `mtp-policy-variance` | `tests/studies/categorical_longitu
+tests/canonical/provenance-revisions.md:122 | `mtp-policy-variance` | `tests/studies/canonical_categoric
+tests/canonical/provenance-revisions.md:123 | `mtp-policy-variance` | `tests/discrete_law_longitudinal.p
+tests/canonical/provenance-revisions.md:124 | `mtp-policy-variance` | `tests/discrete_law_longitudinal_m
+tests/canonical/provenance-revisions.md:323 | `hazard-time-varying-multinode` | `tests/studies/canonical_hazard_ti
+tests/canonical/provenance-revisions.md:330 ocument`, and with `extra_artifacts` and `account_failures` still defined
+tests/canonical/provenance-revisions.md:336 neutral: #963 adds `property_sample`, and `ladder_set`, `drift_set`, `stu
+tests/canonical/provenance-revisions.md:1047 s/studies/canonical_hazard_time_varying_multinode.py` | the record's `anchor` follows t
+tests/canonical/provenance-revisions.md:1056 s/studies/canonical_mtp_policy_variance.py` | the record's `anchor` follows t
+tests/canonical/provenance-revisions.md:1582 e same command, so `extra_artifacts` also received the
+tests/canonical/clause-bindings.csv:2056 tests.studies.correlated_contrast_interval,contrast_interval,above,coverage/0.96
+tests/canonical/clause-bindings.csv:2057 tests.studies.correlated_contrast_interval,contrast_interval,below,coverage/0.96
+tests/canonical/clause-bindings.csv:2058 tests.studies.correlated_contrast_interval,contrast_interval,ceiling,coverage/0.
+tests/canonical/clause-bindings.csv:2059 tests.studies.correlated_contrast_interval,contrast_interval,floor,coverage/0.5
+tests/canonical/clause-bindings.csv:2060 tests.studies.correlated_contrast_interval,contrast_interval,length,extra|length
+tests/canonical/clause-bindings.csv:2061 tests.studies.correlated_contrast_interval,contrast_interval,mover,coverage/0.96
+tests/canonical/clause-bindings.csv:2062 tests.studies.correlated_contrast_interval,contrast_interval,none,coverage/0.96
+tests/canonical/clause-bindings.csv:2063 tests.studies.correlated_contrast_interval,contrast_interval,plain,coverage/0.96
+tests/canonical/clause-bindings.csv:2064 tests.studies.correlated_contrast_interval,contrast_interval,reverse_above,extra
+tests/canonical/clause-bindings.csv:2065 tests.studies.correlated_contrast_interval,contrast_interval,wald_above,extra|wa
+tests/canonical/clause-bindings.csv:2382 hazard-time-varying-multinode,double_robustness,bias discriminated,
+tests/canonical/clause-bindings.csv:2383 hazard-time-varying-multinode,double_robustness,bias equivalent,bia
+tests/canonical/clause-bindings.csv:2384 hazard-time-varying-multinode,double_robustness,se ratio in union b
+tests/canonical/clause-bindings.csv:2385 hazard-time-varying-multinode,interval_calibration,coverage in cali
+tests/canonical/clause-bindings.csv:2386 hazard-time-varying-multinode,interval_calibration,efficiency above
+tests/canonical/clause-bindings.csv:2387 hazard-time-varying-multinode,interval_calibration,efficiency empir
+tests/canonical/clause-bindings.csv:2388 hazard-time-varying-multinode,interval_calibration,efficiency repor
+tests/canonical/clause-bindings.csv:2389 hazard-time-varying-multinode,interval_calibration,se ratio below b
+tests/canonical/clause-bindings.csv:2390 hazard-time-varying-multinode,interval_calibration,se ratio in cali
+tests/canonical/clause-bindings.csv:2391 hazard-time-varying-multinode,power,rejection floor,rejection/0.01
+tests/canonical/clause-bindings.csv:2392 hazard-time-varying-multinode,root_n_and_efficiency,bias equivalent
+tests/canonical/clause-bindings.csv:2393 hazard-time-varying-multinode,root_n_and_efficiency,coverage floor,
+tests/canonical/clause-bindings.csv:2394 hazard-time-varying-multinode,root_n_and_efficiency,se ratio sanity
+tests/canonical/clause-bindings.csv:2395 hazard-time-varying-multinode,root_n_rate,slope in root-n band,cont
+tests/canonical/clause-bindings.csv:2396 hazard-time-varying-multinode,simultaneous_coverage,joint coverage
+tests/canonical/clause-bindings.csv:2397 hazard-time-varying-multinode,simultaneous_coverage,joint coverage
+tests/canonical/clause-bindings.csv:2398 hazard-time-varying-multinode,targeting_necessity,bias discriminate
+tests/canonical/clause-bindings.csv:2399 hazard-time-varying-multinode,targeting_necessity,bias equivalent,b
+tests/canonical/clause-bindings.csv:2400 hazard-time-varying-multinode,targeting_necessity,least displacemen
+tests/canonical/clause-bindings.csv:2477 mtp-policy-variance,policy_calibration,se ratio above cla
+tests/canonical/clause-bindings.csv:2478 mtp-policy-variance,policy_variance,se ratio above clause
+tests/canonical/clause-bindings.csv:2479 mtp-policy-variance,interval_calibration,noise se ratio b
+tests/canonical/clause-bindings.csv:2480 mtp-policy-variance,interval_calibration,se ratio below b
+tests/canonical/clause-bindings.csv:2481 mtp-policy-variance,policy_calibration,coverage floor con
+tests/canonical/clause-bindings.csv:2482 mtp-policy-variance,policy_calibration,se ratio below cla
+tests/canonical/clause-bindings.csv:2483 mtp-policy-variance,policy_calibration,se ratio clause,se
+tests/canonical/clause-bindings.csv:2484 mtp-policy-variance,policy_variance,coverage floor contro
+tests/canonical/clause-bindings.csv:2485 mtp-policy-variance,policy_variance,se ratio clause,se_hi
+tests/canonical/clause-bindings.csv:2486 mtp-policy-variance,policy_variance,wald coverage below n
+tests/canonical/clause-bindings.csv:2487 mtp-policy-variance,interval_calibration,coverage in cali
+tests/canonical/clause-bindings.csv:2488 mtp-policy-variance,policy_calibration,bias equivalent,bi
+tests/canonical/clause-bindings.csv:2489 mtp-policy-variance,policy_variance,bias equivalent,bias
+tests/canonical/clause-bindings.csv:2490 mtp-policy-variance,interval_calibration,se ratio in cali
+tests/canonical/clause-bindings.csv:2491 mtp-policy-variance,policy_calibration,coverage floor,cov
+tests/canonical/clause-bindings.csv:2492 mtp-policy-variance,policy_variance,coverage floor,covera
+tests/canonical/clause-bindings.csv:2493 mtp-policy-variance,policy_variance,coverage reaches nomi
+tests/canonical/asymmetric-audit-screen.csv:105 hazard-time-varying-multinode,current,0,0,0,0.0,,,0,,,0,,0,"regener
+tests/canonical/asymmetric-audit-screen.csv:173 mtp-policy-variance,current,0,0,0,0.0,,,0,,,0,,0,regenera
+tests/canonical/interval-audit-screen.csv:105 hazard-time-varying-multinode,neutral,13,0,0.0,,,1,
+tests/canonical/interval-audit-screen.csv:173 mtp-policy-variance,neutral,20,18,0.005556,,,0,
+tests/studies/evidence/band_rerun.py:190 "hazard-time-varying-multinode": (
+tests/studies/evidence/asymmetric_audit.py:180 "hazard-time-varying-multinode": "regenerated under the shipped inte
+tests/studies/evidence/asymmetric_audit.py:185 "mtp-policy-variance": "regenerated under the shipped inte
+tests/studies/evidence/asymmetric_audit.py:356 "hazard-time-varying-multinode": "moved at the R_a bound; a full reg
+tests/unit/test_method_evidence.py:682 } | set(study.extra_artifacts) | set(study.property_artifacts) | (
+tests/unit/test_method_evidence.py:793 ) for name in study.extra_artifacts}
+tests/unit/test_method_evidence.py:2652 # ``mtp-policy-variance``: restated from the declaration in t
+tests/unit/test_method_evidence.py:3319 # ``mtp-policy-variance``: an option positive answers to its
+tests/unit/test_method_evidence.py:3654 # ``hazard-time-varying-multinode`` (X70 (b2)): the same pairs as ``haz
+tests/unit/test_method_evidence.py:3657 "hazard-time-varying-multinode": (
+tests/unit/test_method_evidence.py:3849 # ``mtp-policy-variance``: the learned-classifier Wald twin,
+tests/unit/test_method_evidence.py:4248 # ``mtp-policy-variance``: its truth rows are tail-size twins
+tests/unit/test_method_evidence.py:6589 "tests.studies.correlated_contrast_interval",
+tests/unit/test_hazard_time_varying_multinode_study_design.py:1 eclared design of ``hazard-time-varying-multinode`` (plan X70 section 5, (b2)).
+tests/unit/test_hazard_time_varying_multinode_study_design.py:3 :mod:`tests.studies.hazard_time_varying_multinode_law` and the
+tests/unit/test_hazard_time_varying_multinode_study_design.py:9 ``tests/canonical/hazard_time_varying_multinode/pilot.csv.gz``, as in
+tests/unit/test_hazard_time_varying_multinode_study_design.py:46 es import canonical_hazard_time_varying_multinode as study
+tests/unit/test_hazard_time_varying_multinode_study_design.py:47 ests.studies import hazard_time_varying_multinode_law as law
+tests/unit/test_hazard_time_varying_multinode_study_design.py:48 ests.studies import hazard_time_varying_multinode_pilot as pilot
+tests/unit/test_hazard_time_varying_multinode_study_design.py:49 ests.studies import hazard_time_varying_multinode_properties as properties
+tests/unit/test_hazard_time_varying_multinode_study_design.py:56 rom tests.unit.test_hazard_time_varying_multinode import (
+tests/unit/test_hazard_time_varying_multinode_study_design.py:757 ata:`~tests.studies.hazard_time_varying_multinode_properties.
+tests/unit/test_hazard_time_varying_multinode_study_design.py:920 unc:`~tests.studies.hazard_time_varying_multinode_properties.expected_se_ratio`, an
+tests/unit/test_hazard_time_varying_multinode_study_design.py:989 / "tests/canonical/hazard_time_varying_multinode/regenerate.py").read_text(
+tests/unit/test_hazard_time_varying_multinode_study_design.py:1195 s.studies.canonical_hazard_time_varying_multinode``, holds every cell at the
+tests/unit/test_hazard_time_varying_multinode_study_design.py:1254 y_provenance import DECLARED_GAPS, _recorded, _required_from
+tests/unit/test_hazard_time_varying_multinode_study_design.py:1262 == DECLARED_GAPS[old.slug]
+tests/unit/test_hazard_time_varying_multinode_study_design.py:1263 == {"tests/studies/x334_gates.py"}
+tests/unit/test_hazard_time_varying_multinode_study_design.py:1301 _seed(study.STUDY, "property_sample", family, stream, r)
+tests/unit/test_mtp_policy_variance_registration.py:1 gime contrast the ``mtp-policy-variance`` page publishes, from the committed
+tests/unit/test_mtp_policy_variance_registration.py:13 s.studies.canonical_mtp_policy_variance import regime_contrast
+tests/unit/test_mtp_policy_variance_registration.py:17 s" / "canonical" / "mtp_policy_variance"
+tests/unit/test_mtp_policy_variance_registration.py:21 PUBLISHED = {
+tests/unit/test_mtp_policy_variance_registration.py:65 en(contrast) == len(PUBLISHED)
+tests/unit/test_mtp_policy_variance_registration.py:67 ow, high, reading = PUBLISHED[(row.scenario, row.estimand)]
+tests/unit/test_mtp_policy_variance_registration.py:87 method-evidence" / "mtp-policy-variance.md"
+tests/unit/test_correlated_contrast_interval_design.py:9 ests.studies import correlated_contrast_interval as study
+tests/unit/test_correlated_contrast_interval_design.py:97 for cell in study.SIZES:
+tests/unit/test_correlated_contrast_interval_design.py:133 artifacts = study.extra_artifacts(rows)
+tests/unit/test_correlated_contrast_interval_design.py:137 ailures(None, study.extra_artifacts(rows)).passed.all()
+docs/technical-reference/index.md:54 dy](method-evidence/mtp-policy-variance.md) for `variance="policy_weighted"`;
+docs/technical-reference/index.md:74 dy](method-evidence/hazard-time-varying-multinode.md) and [thin-node study](method-evid
+docs/technical-reference/inference.md:183 on](method-evidence/correlated-contrast-interval.md) tests this construction.
+docs/technical-reference/inference.md:276 `hazard-time-varying-multinode` got a flag. Two almost identical sam
+docs/technical-reference/method-evidence/correlated-contrast-interval.md:5 # Correlated contrast interval
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:1 # Covariates after baseline beside a tr
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:3 The recorded study needs a new run because the interval for several trea
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:42 ## The estimand and the law
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:61 e in `tests/studies/hazard_time_varying_multinode_law.py`.
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:72 r. `tests/unit/test_hazard_time_varying_multinode_study_design.py` checks the
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:98 ## The fits
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:121 ## Accuracy against known truth
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:154 ## Theory properties
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:249 ### The lost replicate
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:266 ### Agreement with the iterated-mean fi
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:275 ## The pilot
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:277 lot (`tests/studies/hazard_time_varying_multinode_pilot.py`) draws from its own seed
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:278 es `tests/canonical/hazard_time_varying_multinode/pilot.csv.gz`. Every fit of
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:302 ### Calibration
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:348 ### Robustness arms
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:383 ### The pilot's agreement reading
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:391 ## What each component is checked by
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:426 in `tests/unit/test_hazard_time_varying_multinode.py`.
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:428 ## Measured values and declared margins
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:485 ## Limitations
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:489 of `tests/unit/test_hazard_time_varying_multinode.py` |
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:500 ## Reproduction
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:502 s.studies.canonical_hazard_time_varying_multinode`, which runs
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:504 `tests/canonical/hazard_time_varying_multinode/smoke.json`. It fits two draws of eve
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:514 on -m tests.studies.hazard_time_varying_multinode_pilot --jobs N --labels LABEL`, and w
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:515 `tests/canonical/hazard_time_varying_multinode/pilot.csv.gz`. The declared run is
+docs/technical-reference/method-evidence/hazard-time-varying-multinode.md:516 hon tests/canonical/hazard_time_varying_multinode/regenerate.py --output DIR`, with an
+docs/technical-reference/method-evidence/mtp-policy-variance.md:1 # Policy-weighted variance for heavy de
+docs/technical-reference/method-evidence/mtp-policy-variance.md:3 The recorded study needs a new run because the interval for several trea
+docs/technical-reference/method-evidence/mtp-policy-variance.md:41 ## What was compared
+docs/technical-reference/method-evidence/mtp-policy-variance.md:71 (`tests/studies/mtp_policy_variance_screen.csv.gz`). The gated laws were
+docs/technical-reference/method-evidence/mtp-policy-variance.md:73 ## Accuracy against known truth
+docs/technical-reference/method-evidence/mtp-policy-variance.md:106 s/studies/canonical_mtp_policy_variance.py`, recomputed from the committed ro
+docs/technical-reference/method-evidence/mtp-policy-variance.md:107 `tests/unit/test_mtp_policy_variance_registration.py`).
+docs/technical-reference/method-evidence/mtp-policy-variance.md:121 ## Agreement with the canonical impleme
+docs/technical-reference/method-evidence/mtp-policy-variance.md:126 ## Theory properties
+docs/technical-reference/method-evidence/mtp-policy-variance.md:267 ## Measured values and declared margins
+docs/technical-reference/method-evidence/mtp-policy-variance.md:309 ## Limits
+docs/technical-reference/method-evidence/index.md:195 mtp-policy-variance
+docs/technical-reference/method-evidence/index.md:307 hazard-time-varying-multinode
+docs/technical-reference/method-evidence/validation-grid.md:136 = 5,600 to 104,400](mtp-policy-variance.md#accuracy-against-known-truth) | [0
+docs/technical-reference/method-evidence/validation-grid.md:209 confidence bounds](hazard-time-varying-multinode.md#accuracy-against-known-truth) | [0

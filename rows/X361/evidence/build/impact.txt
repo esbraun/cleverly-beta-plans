@@ -1,0 +1,35 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/development/pull-requests.md` | routed: tests/tiers.py (CI) | waived: the added test uses the existing interpreter tier without changing CI policy |  |
+| `docs/development/testing-strategy.md` | routed: tests/tiers.py (CI) | waived: one module borrows study helpers under the existing tier rule |  |
+| `docs/technical-reference/cv-tmle.md` | routed: src/cleverly/estimators/_nuisance.py (cross-fitting) | waived: the new optional nuisance record is absent on CV-TMLE and changes no fold calculation |  |
+| `docs/technical-reference/dr-tmle/index.md` | routed: src/cleverly/estimators/drtmle.py (DR-TMLE) | ok |  |
+| `docs/technical-reference/dr-tmle/supported-estimands.md` | routed: src/cleverly/estimators/drtmle.py (DR-TMLE) | ok |  |
+| `docs/technical-reference/index.md` | routed: src/cleverly/_support.py (support labels) | ok | tests/unit/test_method_evidence.py, tests/unit/test_reruns_pending.py |
+| `docs/technical-reference/point-treatment-tmle.md` | routed: src/cleverly/estimators/tmle.py (point-treatment TMLE) | ok | tests/unit/test_point_memory_guard.py |
+| `docs/user-guide/assessment.md` | routed: src/cleverly/sensitivity/positivity.py (balance and overlap checks); src/cleverly/validation/_weight_calibration.py (post-fit assessment) | ok |  |
+| `docs/user-guide/methods-learners.md` | routed: src/cleverly/validation/_learner_assessment.py (learner assessment) | ok | tests/unit/test_documentation_capability_map.py, tests/unit/test_documentation_settings.py |
+| `docs/user-guide/refutation.md` | routed: src/cleverly/validation/_fit_record.py (refutation); src/cleverly/validation/_learner_assessment.py (learner assessment) | ok |  |
+| `docs/user-guide/sensitivity.md` | routed: src/cleverly/sensitivity/positivity.py (sensitivity analyses) | ok |  |
+
+Also worth a look (never fails):
+- `docs/api/sensitivity-validation.md`: src/cleverly/sensitivity/positivity.py (sensitivity analyses); src/cleverly/validation/_fit_record.py (refutation); src/cleverly/validation/_learner_assessment.py (learner assessment); src/cleverly/validation/_weight_calibration.py (post-fit assessment)
+- `docs/examples/cross-fitting.ipynb`: src/cleverly/estimators/_nuisance.py (cross-fitting)
+- `docs/examples/point-treatment-tmle.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/examples/randomized-pilot.ipynb`: src/cleverly/estimators/drtmle.py (DR-TMLE)
+- `docs/examples/sampling-weights.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/examples/survey-nonresponse.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/technical-reference/dr-tmle/diagnostics.md`: src/cleverly/estimators/drtmle.py (DR-TMLE)
+- `docs/technical-reference/dr-tmle/nuisance-conditions.md`: src/cleverly/estimators/drtmle.py (DR-TMLE)
+- `docs/technical-reference/dr-tmle/targeting.md`: src/cleverly/estimators/drtmle.py (DR-TMLE)
+- `docs/technical-reference/scope-and-refusals.md`: src/cleverly/_support.py (support labels)
+- `docs/technical-reference/validation-methods.md`: src/cleverly/sensitivity/positivity.py (sensitivity analyses); src/cleverly/validation/_fit_record.py (refutation); src/cleverly/validation/_learner_assessment.py (learner assessment); src/cleverly/validation/_weight_calibration.py (post-fit assessment)
+- `docs/user-guide/estimands.md`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/user-guide/reading-output.md`: src/cleverly/_support.py (support labels); src/cleverly/estimators/_method_summary.py (printed summaries)
+- `docs/user-guide/results-assessment.md`: src/cleverly/estimators/_method_summary.py (printed summaries)
+- `docs/user-guide/settings.md`: src/cleverly/estimators/_nuisance.py (cross-fitting)
+
+
+PASS
