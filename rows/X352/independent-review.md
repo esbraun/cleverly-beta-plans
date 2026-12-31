@@ -83,3 +83,13 @@ All three majors are closed, and no new finding is open.
 - The change edits shared evidence code, so its pull request takes the label `full-ci`.
 
 **Design review of the study: cleared to run** on `9b71f4c2`, by [runner-brief.md](runner-brief.md). The truths of the two new laws are .010 and .0076 for the two means, and 0, .0004 and .0004 for the direct, indirect and total effect.
+
+## Refits of the static, incremental and extension studies (2026-12-31)
+
+Run on `eee5c462`, 120 of 120 shards, no row missing or extra ([static](evidence-review/refits/out-static.txt), [incremental](evidence-review/refits/out-incremental.txt), [ext](evidence-review/refits/out-ext.txt)). Later commits do not touch these fits: the repair changed repeated tilts, fold-evaluated `par` and `paf`, and labels.
+
+- **One verdict turns red: `mediation_incremental`, power, `S_ie_x2__alternative`.** Rejection falls from .880 to .795, 99% interval .760 to .827, against a floor of .80 for the lower end. Every other verdict of the three studies stands.
+- **Diagnosis: no defect.** The wider standard error alone gives .864. The rest is the skewness term. In the 8,000 calibration fits of the same effect, the old interval missed 3.64% on the side away from zero and 2.24% on the other. The new one misses 2.42% and 1.69%, and coverage goes from .941 to .959. So part of the old power came from a tail that missed too often. The other effects show the same: the direct effect at odds 2 missed 3.57% on its heavy side and now 2.49%.
+- **Route.** The study declared before its run that a red power row withdraws the power statement. The plan (2a.4) sends a red registered cell at a `supported` row to the owner, and no merge goes ahead before the answer. The question was put to the owner on 2026-12-31.
+- **Rows that differ in cells outside the list.** Static: only `calibration_reading` of the indirect effect at 8,000 rows, which takes the same new interval and was missing from the list. Ext: standard errors of the arm means and contrasts, by mean factors of .998 to 1.002. That is the change of X151 (F5 and F18), which `recorded-before.md` already records for this study with factors .993 to 1.008. The estimates that move are the simulated critical values of the bands. No verdict changes.
+- **Rerun.** The probe projects a failed verdict, so the committed result is false for the new code and the study reruns whole ([brief](rerun-brief.md)), declared in `5047b1ab`. A splice would leave its primary rows on the old interval. The study stays gated, and the red row needs the owner's named exception, or the study goes to reporting. The other two studies keep their results with a **Recorded before** note.

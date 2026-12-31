@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: repaired and read; study and refits running; statistical
+status: repaired and read; refits read, one question with the owner; study running; statistical
 owner: local builds (build), cleverly-tmle branch codex/x352
 next: read the [study](runner-brief.md) and the [refits](refits-brief.md), then the pull request from claude/project-thread-dkwaqq
-hold: no merge before the study and the refits are read. Both runs may go on
+hold: no merge before the study is read and the owner has answered on the red power cell of mediation_incremental
 ---
 
 ## Log
@@ -31,3 +31,4 @@ hold: no merge before the study and the refits are read. Both runs may go on
 - 2026-12-31: [independent review](independent-review.md) of the build: 0 blockers, 3 majors, 5 minors. The rule is built as planned. Confirmed majors, found by this review: repeated splits show tilted bounds that every split withholds (they cover .467), a fold-evaluated `par` or `paf` adds variance where nothing is hidden, and no mediation cell of the study reads `supported`. The three open questions are answered there. The scope of X399 is not in this build and goes back to a row of its own when this one closes.
 - 2026-12-31: the repair (`72af7f51`) closes the three majors ([review](independent-review.md)). The study is cleared to run on `9b71f4c2`, which adds one line of the reviewer.
 - 2026-12-31: the reading of `9b71f4c2` had one major, closed by a ruling and the test in `70762fcd` ([review](independent-review.md)). The branch to merge is now at `70762fcd`.
+- 2026-12-31: the static, incremental and extension refits are read ([review](independent-review.md)). One power cell of `mediation_incremental` turns red (.88 to .795), because the corrected interval no longer misses too often on one side. The question is with the owner.
