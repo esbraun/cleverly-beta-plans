@@ -1,2 +1,0 @@
-1e-13 in-place mutation rejected at hook
-770401 index 26 log1p 0.0

@@ -1,2 +1,0 @@
-BASE red assert frame.loc[("always", 2), "std_err"] == total.std_error
-BASE plus table passed
