@@ -1,0 +1,29 @@
+base src\cleverly\__init__.py
+clusters
+24 {'experimental'}
+heavy
+40 difference 1000.0 [] ('experimental', -0.00034840781968130266, 3.2197327879032843e-16)
+40 difference 10000.0 [] ('experimental', -4.194892844856984e-05, 3.2274280191757767e-16)
+40 log_ratio 1000.0 [] ('experimental', -8.350967568448997e-05, 6.11430888565622e-18)
+40 log_ratio 10000.0 [] ('experimental', -9.120002875007138e-06, 8.082552381522389e-18)
+80 difference 1000.0 [] ('experimental', -0.00029766243841268416, 3.8875478357291974e-16)
+80 difference 10000.0 [] ('experimental', -4.268170544798457e-05, 3.8769886100709994e-16)
+80 log_ratio 1000.0 [] ('experimental', -7.72664645264376e-05, 5.231235475313064e-17)
+80 log_ratio 10000.0 [] ('experimental', -8.9444332447286e-06, 5.89253533620052e-17)
+missing
+difference 1e-12 {'columns': 3.0, 'rank': 2.0, 'out_of_span': 8.307288579652722e-13, 'score_norm': 1.292669675005224e-14, 'reduced': 0.0} -5.288131044167699e-14 9.957712949849882e-15
+difference 0.3 DataError the targeting step of the score assessment did not converge (singular_hessian): the N
+log_ratio 1e-12 {'columns': 8.0, 'rank': 5.0, 'out_of_span': 8.408908325827244e-13, 'score_norm': 2.4424906541753444e-17, 'reduced': 0.0} -8.881784197001252e-15 2.5124275709075814e-15
+log_ratio 0.3 DataError the targeting step of the score assessment did not converge (singular_hessian): the N
+target
+zero DataError wt sums to zero
+jk CapabilityError the targeting curve's intervals and band come from half-sample draws of the independent units, and on a replicate design
+base\src\cleverly\estimators\tmle.py:3241: OutcomeTailWarning: Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label.
+  return resolved._fit_prepared(prepared)
+plain ok
+base\src\cleverly\estimators\tmle.py:3241: OutcomeTailWarning: Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label.
+  return resolved._fit_prepared(prepared)
+copy ok
+base\src\cleverly\estimators\tmle.py:3241: OutcomeTailWarning: Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label.
+  return resolved._fit_prepared(prepared)
+near ok

@@ -1,6 +1,6 @@
 # X381: independent review of the finished change
 
-**Verdict: merge after fixes.** 0 blockers, 1 major, 2 minors, all repaired in cleverly-tmle bd5f8c44, which a second reader checks before the merge.
+**Verdict: merge after fixes.** 0 blockers, 1 major, 2 minors, all repaired in cleverly-tmle bd5f8c44, which a second reader checks before the merge. The repair of the major was wrong and has been replaced: such comparisons are now refused by name ([check](repair-reading-check.md)).
 
 Reviewed: PR 1380 at 0d8a2302 against [plan rev 4](plan.md), 2026-12-30.
 
