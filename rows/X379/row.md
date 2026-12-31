@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Fit ParametricMechanism where its Newton steps stall at rounding size](scope.md)
-status: plan rev 1 waits for its independent review; statistical
+status: plan rev 1 reviewed, amend M1 before the build; statistical
 owner: local builds (plan)
-next: independent review of [the plan](plan.md), with its three questions
+next: amend the plan by [its review](independent-plan-review.md), then a short reading of the amendment
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: independent review of [the plan](plan.md), with its three questions
 - 2026-12-29: taken out of batch N. A retry can change a fit that succeeds today: a Super Learner keeps a candidate that it dropped, and a bootstrap keeps a draw ([probe](probes/parents.py), [the plan of batch N](https://github.com/esbraun/cleverly-beta-plans/blob/63bd14e092a4d46af44beb8e0366fd2ab3738ef6/rows/X363/batch-n-plan.md)).
 - 2026-12-31: claimed for the plan.
 - 2026-12-31: [plan](plan.md) ready. A retry on centred and scaled logits, only after a numerical failure, recovers all 555 and 636 false refusals of 2,400 fits on two processor types; fits that succeed today stay equal bit for bit. Three studies reach the path, none moves.
+- 2026-12-31: [independent plan review](independent-plan-review.md): 0 blockers, 1 major, 3 minors. The check on raw coefficients still refuses 15 to 22 percent of ordinary cross-fitted binary fits; a tried repair recovers them. Amend M1 before the build.
