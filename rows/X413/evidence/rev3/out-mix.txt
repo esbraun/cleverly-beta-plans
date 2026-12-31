@@ -1,0 +1,4 @@
+all                                        n  3000 covers 0.893 limits_bind 0.572 no caution 1285 covers 0.923
+shown                                      n  1110 covers 0.921 limits_bind 0.100 no caution 999 covers 0.926
+small reach, 12 or fewer clipped followers n   302 covers 0.877 limits_bind 0.245 no caution 228 covers 0.882
+small reach, more                          n   743 covers 0.934 limits_bind 0.050 no caution 706 covers 0.936
