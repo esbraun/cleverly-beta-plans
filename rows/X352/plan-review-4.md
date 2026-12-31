@@ -2,7 +2,7 @@
 
 **Verdict: implement, after the text edits below.** The rule is right on the log scale and I could not break it. Five minor findings, one of them on how the limit is stated. No repeat review is needed.
 
-Read: `git diff ed3bb843 11d7672c -- rows/X352/`, plan rev 6 at plans commit `11d7672c`, X334's plan rev 8 and its [checked challenge](../X334/independent-plan-review-check.md). X334's rev 9 is not on main, so I could not compare the text with it.
+Read: `git diff ed3bb843 11d7672c -- rows/X352/`, plan rev 6 at plans commit `11d7672c`, X334's plan rev 8 and its checked challenge (`8269e88d63:rows/X334/independent-plan-review-check.md`). X334's rev 9 is not on main, so I could not compare the text with it.
 Counts: 0 blockers, 0 majors, 5 minors, 2 nits. My scripts are in `/tmp/x352-review`: `own.py`, `confirm.py`, `law.py`, `second.py`, `pack.py`, `few.py`.
 
 ## The rule on the log scale

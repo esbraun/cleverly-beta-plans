@@ -1,6 +1,6 @@
 # X384 The median over repeated splits leaves out the hidden variance of a policy contrast
 
-Opened on 2026-12-29 from the second challenge round of [X334](../X334/independent-challenge-rev-17-check.md). **S1** since 2026-12-30: a repeated fit that reads `supported` covers too little ([below](#supported-cases)). It was S2 while every such fit seen read `experimental`.
+Opened on 2026-12-29 from the second challenge round of X334 (`8269e88d63:rows/X334/independent-challenge-rev-17-check.md`). **S1** since 2026-12-30: a repeated fit that reads `supported` covers too little ([below](#supported-cases)). It was S2 while every such fit seen read `experimental`.
 
 ## Finding
 
@@ -8,8 +8,8 @@ X334 adds a variance for outcomes that the deciding rows of a policy contrast di
 
 | law | fits | the median covers | one split covers |
 | --- | ---: | ---: | ---: |
-| `two_stochastic`, two treatment nodes, three splits ([median.py](../X334/evidence-review/rev-17/median.py)) | 400 | .655 | 1.000 |
-| `hidden_side`, one node, three splits ([median_one_node.py](../X334/evidence/median_one_node.py)) | 200 | .82 | at least .98 |
+| `two_stochastic`, two treatment nodes, three splits (median.py (`8269e88d63:rows/X334/evidence-review/rev-17/median.py`)) | 400 | .655 | 1.000 |
+| `hidden_side`, one node, three splits (median_one_node.py (`8269e88d63:rows/X334/evidence/median_one_node.py`)) | 200 | .82 | at least .98 |
 
 After X334 a flagged median with several nodes says so in its label. With one node it says nothing.
 
