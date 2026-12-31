@@ -1,0 +1,4 @@
+main import verified
+585 separated_score_plugin experimental () psi 0.1666666666 node variance 0.0000000000 CI withheld
+468 influence_curve experimental (2,) psi 0.1666666666 node variance 0.0289241969 CI 0.017396 0.693198
+cut, mass/n, followers [(3.33333333, 0.5, 117), (3.33333334, 0.333333, 0)]

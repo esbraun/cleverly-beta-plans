@@ -1,0 +1,14 @@
+main import verified
+floors 628 396
+plain {'risk_regimen[a @ t=2]': ('influence_curve', 'experimental', True, True), 'risk_regimen[b @ t=2]': ('influence_cur
+empty ('LongitudinalError', "no unit of positive weight followed regimen 'a' through time 2 while remaining in the study,
+one {'risk_regimen[a @ t=2]': ('sparse_arm_plugin', 'experimental', True, True), 'risk_regimen[b @ t=2]': ('influence_c
+39 {'risk_regimen[a @ t=2]': ('unmeasured_estimand_plugin', 'experimental', True, True), 'risk_regimen[b @ t=2]': ('un
+40 {'risk_regimen[a @ t=2]': ('influence_curve', 'experimental', True, True), 'risk_regimen[b @ t=2]': ('influence_cur
+unequal {'risk_regimen[a @ t=2]': ('influence_curve', 'experimental', True, True), 'risk_regimen[b @ t=2]': ('influence_cur
+compete {'cif_regimen[a, y @ t=2]': ('influence_curve', 'experimental', True, True), 'cif_regimen[a, d @ t=2]': ('influence
+hazard {'risk_regimen[a @ t=2]': ('influence_curve', 'experimental', True, True), 'risk_regimen[b @ t=2]': ('influence_cur
+fixed {'risk_regimen[a @ t=2]': ('influence_curve', 'experimental', True, True), 'risk_regimen[b @ t=2]': ('influence_cur
+redraw {'risk_regimen[a @ t=2]': ('influence_curve', 'experimental', True, True), 'risk_regimen[b @ t=2]': ('influence_cur
+sdr {'risk_regimen[a @ t=2]': ('constant_node_plugin', 'experimental', False, False), 'risk_regimen[b @ t=2]': ('influe
+edge {'risk_regimen[a @ t=2]': ('influence_curve', 'experimental', True, True), 'risk_regimen[b @ t=2]': ('influence_cur
