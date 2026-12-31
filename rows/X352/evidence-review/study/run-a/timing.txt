@@ -1,0 +1,4 @@
+separable_ratio 1000 928.3837 930.7928
+separable_ratio 1000 875.3506 877.5967
+separable_ratio 1000 916.3942 919.5524
+separable_ratio 1000 995.3203 997.3907
