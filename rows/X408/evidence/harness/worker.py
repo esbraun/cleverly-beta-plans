@@ -1,6 +1,5 @@
 """One B member. A failure leaves partial rows and no completion manifest."""
 
-import importlib.machinery
 import os
 import sys
 from pathlib import Path
@@ -27,19 +26,11 @@ assert run in RUNS and part in (0, 1)
 build = run == "build"
 root = ROOT / ("tmle" if build else "base")
 assert list(map(Path, sys.path[1:3])) == [root / "src", root]
-if mode == "dev" and not build:
-    sys.path.append(str(HERE.parent / "build"))
-    from overlay import original, overlay
-
-    importlib.machinery.SourceFileLoader.get_code = overlay
-
 import cleverly
 import cleverly.longitudinal.estimator as E
 from cleverly._inference_status import is_labelled
 from cleverly.inference import results as R
 
-if mode == "dev" and not build:
-    importlib.machinery.SourceFileLoader.get_code = original
 assert Path(cleverly.__file__).resolve().is_relative_to(root / "src")
 assert hasattr(E, "_with_incidence") == build
 sys.path.append(str(HERE.parent))
@@ -136,6 +127,8 @@ def display(k, v):
     if isinstance(v, (int, float, np.number)):
         if k in ("plugin_interval_lower", "plugin_interval_upper") and np.isnan(v):
             return "NaN"
+        if k == "p_value" and np.isnan(v):
+            return "NaN"  # A zero SE has no test. validate() allows it only there.
         assert np.isfinite(v), (k, v)
         return float(v)
     return v

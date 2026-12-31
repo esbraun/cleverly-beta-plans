@@ -11,6 +11,7 @@ from comparator import (
     gaps,
     preflight,
     read,
+    validate,
 )
 from schedule import RUNS, a_seed, b_seed, index_list
 
@@ -138,6 +139,19 @@ for label, engine, se, gap in (
 ):
     a = dict(e, se=se)
     fail(label, lambda: gaps(engine, a, dict(a, psi=a["psi"] + gap), Counter()))
+e = next(
+    f["off"]
+    for f in normal[0]["causes"]["functions"].values()
+    if f["off"]["shown"] and f["off"]["se"] > 0
+)
+n = normal[0]["input"]["n"]
+validate(e, n)
+for label, changes in (
+    ("p-value missing beside a positive SE", {"p_value": "NaN"}),
+    ("limit missing", {"ci_lower": "NaN"}),
+):
+    a = dict(e, display=dict(e["display"], **changes))
+    fail(label, lambda: validate(a, n), (AssertionError, TypeError))
 assert list(index_list("hazard", "dev"))[:3] == [0, 1, 2]
 assert a_seed("dev", 100, 0.2, 0.5, 3) == [408993, 100, 2, 5, 3]
 assert b_seed("dev", 1, 2) == [409000, 2]
