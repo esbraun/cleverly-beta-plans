@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: waiting for independent review of plan rev 1.
+- State: plan rev 1 reviewed, amendment needed.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: review the additional four-cluster prerequisite and the reading of withheld intervals.
-- Next step: independent challenge of [plan.md](plan.md) before implementation. The draft is uncommitted.
+- Next step: amend [plan.md](plan.md) for the major in [independent-plan-review.md](independent-plan-review.md). The reviewer then reads the amendment only.
 
 ## Log
 
