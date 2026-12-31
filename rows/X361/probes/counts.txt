@@ -1,0 +1,19 @@
+tree 200 141 0.5216793451462064 200 {'seed': '36100', 'k': 'tree', 'psi': '0.6221331737174699', 'se': '0.1239067384639286', 'lo': '0.376978703471608', 'hi': '0.8702665421475877', 'hit': '0', 'label': 'experimental', 'pass': '1', 'warnings': ''} {('experimental', '')}
+cubic 200 191 1.1255386969618488 199 {'seed': '36100', 'k': 'cubic', 'psi': '0.763759238204749', 'se': '0.10112622301882973', 'lo': '0.5618365450431098', 'hi': '0.9633019542007547', 'hit': '0', 'label': 'experimental', 'pass': '1', 'warnings': ''} {('experimental', '')}
+known cubic 200 180 168.0 180.0 {'seed': '50100', 'k': 'cubic', 'target': 'ate', 'psi': '0.06662526883041053', 'se': '0.030646853836693307', 'lo': '0.006049695404084503', 'hi': '0.1265300525423797', 'hit': '1', 'label': 'supported', 'status': 'influence_curve', 'warn': 'FutureWarning', 'score': '1', 'cpu': '0.171875'}
+known s100 200 181 145.0 181.0 {'seed': '50100', 'k': 's100', 'target': 'ate', 'psi': '0.06143690601616436', 'se': '0.027549144383814998', 'lo': '0.006992869637467973', 'hi': '0.1153408999614789', 'hit': '1', 'label': 'supported', 'status': 'influence_curve', 'warn': 'FutureWarning', 'score': '1', 'cpu': '1.21875'}
+known tree 200 0 0 0 {'seed': '50100', 'k': 'tree', 'target': 'ate', 'psi': '0.01650756163904682', 'se': '0.03203677516092478', 'lo': '-0.04654590479421371', 'hi': '0.07936825240623584', 'hit': '0', 'label': 'experimental', 'status': 'influence_curve', 'warn': 'FutureWarning', 'score': '1', 'cpu': '1.265625'}
+estimated cubic 200 166 155.0 166.0 {'seed': '50100', 'k': 'cubic', 'target': 'ate', 'psi': '0.06611240283183883', 'se': '0.030543647233035397', 'lo': '0.005615440682004695', 'hi': '0.1259289775510984', 'hit': '1', 'label': 'supported', 'status': 'influence_curve', 'warn': 'FutureWarning', 'score': '1', 'cpu': '0.109375'}
+estimated s100 200 167 136.0 167.0 {'seed': '50100', 'k': 's100', 'target': 'ate', 'psi': '0.07411034433697078', 'se': '0.029551661415527855', 'lo': '0.015530353978908604', 'hi': '0.13196423674954746', 'hit': '1', 'label': 'supported', 'status': 'influence_curve', 'warn': 'FutureWarning', 'score': '1', 'cpu': '1.203125'}
+estimated tree 200 0 0 0 {'seed': '50100', 'k': 'tree', 'target': 'ate', 'psi': '0.08988922748140715', 'se': '0.03160534187098117', 'lo': '0.027239333503543836', 'hi': '0.15173719256238458', 'hit': '1', 'label': 'experimental', 'status': 'influence_curve', 'warn': 'FutureWarning', 'score': '1', 'cpu': '1.265625'}
+residual r100 120 105 57.0 105.0 {'seed': '50100', 'k': 'r100', 'target': 'ate', 'psi': '0.047241498879951216', 'se': '0.029529338680772482', 'lo': '-0.011018471189948427', 'hi': '0.10508661155169086', 'hit': '1', 'label': 'supported', 'status': 'influence_curve', 'warn': 'FutureWarning', 'score': '1', 'cpu': '1.53125'}
+pricetwo Qg 200 0.4122602930049891 191
+pricetwo plain 200 0.6071650491035198 193
+priceD06 Qg 200 0.0912660921652314 191
+priceD06 plain 200 0.0925954248161361 193
+priceL Qg 200 0.059606071202663896 192
+priceL plain 200 0.06290739637566328 189
+known-binary-50100 plain 200 0.12510511123613743 188
+known-binary-50100 oracle 200 0.11966559178867671 186
+cubic oracle 3000 0 0.9543 0.9550 0.9447 0.9944 1.0103 0.9994 0.0229 0.0219 0.0304 0.11957 70.11 gain 0.3904 need 0.3657
+cubic plain 3000 0 0.9500 0.9507 0.9490 0.9855 1.0056 0.9830 0.0238 0.0226 0.0323 0.12502 69.3 gain 0.3947 need 0.3657

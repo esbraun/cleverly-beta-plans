@@ -1,0 +1,24 @@
+columns 0.275 0.01523444 influence_curve supported scores [] active ()
+mapping 0.275 0.01523444 influence_curve supported scores [] active ()
+matrix 0.275 0.01523444 influence_curve supported scores [] active ()
+vector 0.275 0.01523444 influence_curve supported scores [] active ()
+covariates 0.355 0.01559576 influence_curve experimental scores [] active ()
+treatment 0.359157912 0.01434573 influence_curve experimental scores [] active ()
+study 0.23348883 0.04230289 sparse_arm_plugin experimental scores [] active ()
+fit 0.23348883 0.04230289 sparse_arm_plugin experimental scores [] active ()
+initial declaration discrepancy 0.0
+iterative 0.249386002 0.04245825 sparse_arm_plugin experimental scores [('mean', False), ('ate', False), ('ey1', False)] active ()
+converged False
+one_step 0.232744274 0.04233034 sparse_arm_plugin experimental scores [] active ()
+converged True
+jackknife CapabilityError cluster_variance='jackknife' refits every nuisance with one cluster left out and redoes the targetin
+fold CapabilityError DRTMLE supports the canonical cvFolds mapping only: cross-fitted primary and reduced regressions fol
+inherited outcome 0.230491007 0.04470871 sparse_arm_plugin experimental scores [] active ('Q', 'g')
+inherited treatment 0.230508597 0.04468013 sparse_arm_plugin experimental scores [] active ('Q', 'g')
+inherited residual 0.230491007 0.04470871 sparse_arm_plugin experimental scores [] active ('Q', 'g')
+BRR True 0.215293458 0.04599067 sparse_arm_plugin experimental scores [] active ()
+df 16 interval True
+refit CapabilityError replicate_variance='refit' refits every nuisance under each replicate weight column and re
+BRR False 0.20608037 0.05641345 reduced_regression_plugin experimental scores [] active ('Q', 'g')
+df None interval False
+refit CapabilityError replicate_variance='refit' refits every nuisance under each replicate weight column and re
