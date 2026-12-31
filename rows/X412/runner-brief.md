@@ -1,0 +1,24 @@
+# X412 interval screen
+
+Commit `<REVIEWED_LIBRARY_COMMIT>`. Wait for design review and the exact commit before drawing anything. Use the reviewed environment, record the commit and dependency versions, verify the library import, and use a fresh scratch directory OUT per commit and seed root. Keep one numerical thread per process including OpenBLAS, MKL and OpenMP. No nested workers.
+
+## Order and checkpoints
+
+Run from the library root. Each command takes explicit zero-based data set slots. For example, the first job is `python -m tests.studies.interval_screen run OUT A grid 0`. Use `python -m tests.studies.interval_screen read OUT A grid` to read that law. Replace part and law together. The reader requires all slots. Each complete slot writes one JSON file by atomic rename. Keep the JSON files across jobs. Resume an interrupted batch with the same slot list, with only one writer per slot. A partial file has no standing. An exception stops the job. Save the traceback and investigate before resuming.
+
+1. Run A grid, empty and ten, slot 0 each, in order. Read each before continuing. Require identical positions and ordered scenarios, truths within 1e-10, no rate discrepancy and detection of all three controls. Stop at any discrepancy. Preserve the checkpoints. Explain it before any more draws. A fault needs repair and a freshly seeded A.
+2. Run B tiny and one, then C small and ten. Use slots 0 through 59 per law. Read each complete law. For a criterion B law only, an `extend` calls for exactly slots 60 through 119 and a new reading over all 120.
+3. Finish B empty, high, low, two, cancel and C mean, ate, att, rr, three with the same first 60 slots and the same B extension rule. For description only, run B outside30 and outside40 with 10 each, weak with 60 and opposite with 20, then C dr with 10 and poor, poor_ate and sound with 60 each. Start each at 0. Report replacements and both counts per law. A B or C criterion miss goes back for the one group-rule repair and a complete new screen with fresh seeds. A second miss ends the row. Keep failed results.
+4. Run `python -m tests.studies.interval_screen table OUT`. Preserve the log, checkpoints, configuration and timings. Deliver `interval-screen.csv` for `tests/canonical/interval-screen.csv`, one line per data set and scenario. Count replacements, low rows and alarms at the data set level only. For grid the failed, withheld and shown comparisons are exact equality indicators. The coverage comparison is the exact binomial p-value.
+
+## Capacity
+
+Use 4 cores and 14 GB per shard. Allow 45 CPU-hours initially across two runners, plus up to 14 for extensions at the same contingency factor. The two-draw smoke projects 20.93 plus at most 5.22 CPU-hours at local speeds, including setup repeated for each pair and allowing five rows except grid. The prototype took much longer on opposite. These are estimates. Keep every shard under eight hours wall time, stop launching slots at six hours and enforce the eight-hour cutoff. Resume from the last completed slot.
+
+| Shard | Slots per shard | Allocation |
+| --- | ---: | --- |
+| A | 1 | one process, under 1 CPU-hour projected per law |
+| B opposite, C dr | 4 or fewer | one slot per core, about 1.4 to 2 CPU-hours per full shard at prototype speeds |
+| All other B and C | 20 or fewer | split consecutive slots evenly over four processes by stride 4, under 1 CPU-hour projected per shard |
+
+Keep the phase barriers even with spare cores. Never change law order in the code, seed roots, slot numbers, replacement rule, learners, bounds, fold settings, counts, group rule, denominators, tests, controls or thresholds. Never substitute smoke output, select favorable seeds, discard a failed draw or extend an unrequested law. A change of seeds for a repair needs a newly reviewed revision.
