@@ -2,11 +2,11 @@
 
 ## Current state
 
-- State: two plans stopped by review. [Scope](scope.md) lists what a fresh plan must solve.
+- State: [Rev 3](plan.md) awaits independent challenge after two stopped plans.
 - Open PRs: none. cleverly-tmle #1375, the documented limit, merged as 9a4ef451.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: a fresh plan, by a new owner.
+- Next step: independent challenge against main f692d5fe before implementation.
 
 ## Log
 
@@ -20,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-30: review findings run again and confirmed. Small rule [declared](probes/declared-small.md), 4,800 fits, then 2,000 more that were not declared (`small2.py`). Raw draws in `probes/settle/draws-small.tar.xz`. Verdict: documented limit.
 - 2026-12-30: PR 1375's review found the failing case. `bound.py` (declared, 4,800 samples), `alpha.py`, `excluded.py` (both not declared), `refit_rule.py` (declared, 1,800 samples). Plan rev 2. Draws of `bound.py` in `probes/settle/draws-bound.tar.xz`.
 - 2026-12-30: second review checked, all scripts run again. Docs text corrected and read in a fresh context.
+- 2026-12-30 (local) · Replayed the mean and hazard losses, compared a recorded warning with truth, tested its limits and screened all 250 studies. [Rev 3](plan.md) and [timed smoke](probes/smoke3.txt) are ready for review.

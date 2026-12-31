@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [A working model refuses a covariate in extreme units as collinear](scope.md)
-status: plan rev 2 final, ready to build
-owner: local builds (plan)
-next: the build from [plan](plan.md) rev 2 with the two minors of the [repeat](independent-plan-review-repeat.md), then the independent review of the change. Statistical
+status: building plan rev 2; statistical
+owner: local builds (build), cleverly-tmle branch codex/x388
+next: the finished change, then its independent review
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: the build from [plan](plan.md) rev 2 with the two minors of the [repeat](i
 - 2026-12-31: [independent review](independent-plan-review.md) of rev 1: 1 blocker, 1 major, 4 minors. The bootstrap decision is upheld. No study can be affected, checked on the full data. The placebo check of a rescued fit reports a false exact null, and a repair without a flag does as well.
 - 2026-12-30: [Rev 2](plan.md) answers all six findings. [Checks](independent-plan-review-check.md) support local refinement and the saved-fit fixes. Ready for implementation.
 - 2026-12-31: [repeat](independent-plan-review-repeat.md) of the independent review: rev 2 is cleared, 2 minors for the build.
+- 2026-12-31: the reviewer cleared rev 2, with two minors that the build takes in: room for rounding in T1 at 45000.13, and a relative tolerance in `working_model_means`. Claimed for the build.
