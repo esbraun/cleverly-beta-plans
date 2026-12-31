@@ -53,7 +53,9 @@ def one(z):
     for a in arms:
         h=np.ones(n) if est!="att" else raw[:,1]/L["a"].mean()
         gb,gr=G[:,a],np.clip(raw[:,a],1e-9,1); c=h/gb
-        best=max(best,scan(c,gr,h,Q[:,a],D,R),key=lambda v:v[0])
+        DA=D
+        if est=="ate" and os.environ.get("ARM"): y0=Q[:,a] if binary else np.asarray(N.outcome.arms[float(a)]); DA=(L["a"]==a)/gb*(L["y"]-y0)+y0-y0.mean()  # the mean's own curve
+        best=max(best,scan(c,gr,h,Q[:,a],DA,R),key=lambda v:v[0])
         b=np.abs(h*(1-gr/gb)); 
         if b.sum()>1e-12: qq=(b*Q[:,a]).sum()/b.sum(); bias=max(bias,b.mean()*R*max(qq,1-qq))
         o=np.argsort(-c*c*gr); v=np.cumsum((c*c*gr)[o]); dec=min(dec,gr[o][:np.searchsorted(v,v[-1]/2)+1].sum())
@@ -70,6 +72,6 @@ def report(o):
         return pd.Series(x)
     pd.set_option("display.width",250,"display.max_columns",40); print(o.groupby("law",sort=False).apply(s,include_groups=False).round(3).to_string())
 if __name__=="__main__":
-    S,n,seed=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); keys=list(SETS[S])
+    S,n,seed=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); keys=[k for k in SETS[S] if len(sys.argv)<5 or k.split()[0] in sys.argv[4].split(",")]
     with Pool(4) as p: o=pd.DataFrame(p.map(one,[(S,k,i,seed) for k in keys for i in range(n)],chunksize=10),columns="law cover r m share bias dec width today msg".split())
-    o.to_csv(f"{S}-{seed}.csv.gz",index=False); report(o); print(o.msg[o.msg!=""].value_counts().head())
+    o.to_csv(f"{S}-{seed}{os.environ.get('ARM','')}.csv.gz",index=False); report(o); print(o.msg[o.msg!=""].value_counts().head())
