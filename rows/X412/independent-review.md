@@ -48,3 +48,11 @@ answer an `experimental` label (plan, section 3), so that advice must stay. Put 
 **The plasmode question.** Accepted as built. Section 6 of the plan says that the sentences offering plasmode as a coverage check go. The test itself keeps its full description in `docs/user-guide/refutation.md` ("Check against a known answer", the two tables), and the new pointer there names the difference.
 
 Verified, no finding: the group rule, moves, truths and refusals as described agree with the code; the X82 part; the Petersen section; the map entry; the waivers of the draft body.
+
+## Reading of the repair (f1ec3921)
+
+**Clear.** 0 blockers, 0 majors, 0 minors. The diff against 8d5cf77d is one commit and touches what the seven findings name.
+
+- 1: the patch is in as it was written, with one new test for the warning's line and one changed fragment. 2, 3, 4, 6, 7: done.
+- 5: the coverage action is written. Its laws, true values and own seed are right; the numbers and the text follow after the run.
+- `interval_check.py` changed only in refusal texts and in the line a warning points to, and the existing actions of the screen are the same code. So the screen's result at 8d5cf77d holds for f1ec3921.

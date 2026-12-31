@@ -1,9 +1,9 @@
 ---
 priority: S1.1
 title: [Check an interval on data simulated from the user's own fit](scope.md)
-status: reviewed, no blocker; its findings are repaired at f1ec3921, waiting for the reading; the screen runs at 8d5cf77d; statistical, first of the three rows for cautions
+status: reviewed and repaired at f1ec3921, no finding open but the results on the docs page; run 1 of the screen is going at 8d5cf77d; statistical, first of the three rows for cautions
 owner: Plan interval check on own data (plan), local builds (build)
-next: reading of the repair, runs 1 and coverage of the screen ([brief](runner-brief.md)), its numbers in the docs, then the pull request
+next: read run 1 of the screen, start runs 2 and 3 ([brief](runner-brief.md)) and the coverage action at f1ec3921; then the docs numbers and the pull request
 ---
 
 ## Log
@@ -20,3 +20,4 @@ next: reading of the repair, runs 1 and coverage of the screen ([brief](runner-b
 - 2026-12-31: the screen and the docs are [built](build-report.md) at 8d5cf77d. The code of steps 1 and 2 agrees with rev 4 as it was. The screen needs about 21 CPU-hours, by a rough smoke test.
 - 2026-12-31: the [screen's design](design-review.md) is cleared to run at 8d5cf77d. The review of the docs adds 1 major (no results on the technical page yet) and 2 minors. The review found no blocker, so no hold is set.
 - 2026-12-31: the seven findings are [repaired](build-report.md) at f1ec3921. Laws, seeds, thresholds and output of the check are unchanged, so the screen at 8d5cf77d stays valid.
+- 2026-12-31: the repair at f1ec3921 is [read and clear](independent-review.md). The screen's result at 8d5cf77d will hold for it.
