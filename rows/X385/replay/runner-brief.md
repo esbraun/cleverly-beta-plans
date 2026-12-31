@@ -45,6 +45,8 @@ Five studies of [follow-up.json](follow-up.json) run here and not in the first r
 4. Each hour copy every database through SQLite's backup call, and the `.json`, `.jsonl.gz` and `.stop` files, to a place off the machine. From `reduce` on also copy `assessment.jsonl`, `changed.txt`, `extended.jsonl` and a global `STOP` file if there is one. The copy is for recovery only. After a restore, tell the reviewer before continuing, because the time since the copy must be charged.
 5. Take the verdicts of these five studies from this run only, and all others from the first run. Together they must give the full inventory of 56 studies. A study that the first run stopped for another reason stays stopped. Report the sum of both ledgers.
 
+6. Two changes were made while this run was going, both recorded in [replay-room](../replay-room/README.md). Every command starts through `replay_room2.py` of that folder instead of `replay.py`, and the limit is 150 CPU-hours in place of the 110 named above.
+
 ## Recovery and return
 
 After an infrastructure interruption keep the same directory, pins, commits, lock files, databases, sidecars, partials and ledger. Restore the shell setup through the import check, skip initialization and repeat only the interrupted command, then continue in order. Never clear a stop or reset a reservation. No second copy may spend the balance. On Linux verify a conflicting writer loses the nonblocking shard or extension lock, ledger reservations serialize, CPU limits take effect, a killed process leaves its precharge, SQLite survives interruption and resumed passes skip committed keys. Check the full committed row files and manifest parts are present before launch.
