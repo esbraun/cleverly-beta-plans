@@ -1,0 +1,26 @@
+import verified tmle\src\cleverly\__init__.py
+rule survivors 5 positive 0 final events [70 68]
+static survivors 0 positive 0 final events [100 100]
+hazard converged False ['ConvergenceWarning', 'DataWarning']
+regimen  time    total      support  std_err       excess
+   rule     1 0.454723 experimental 0.031296 0.000000e+00
+   rule     2 0.999859 experimental 0.000008 0.000000e+00
+ static     1 0.390248 experimental 0.026944 0.000000e+00
+ static     2 1.000000 experimental 0.011549 1.598721e-14
+    ctl     1 0.421349 experimental 0.028956 0.000000e+00
+    ctl     2 0.740821 experimental 0.021517 0.000000e+00
+cif_regimen[rule, P @ t=2] 0.552489455 0.03124 influence_curve experimental (0.49077528, 0.61262779)
+cif_regimen[rule, Q @ t=2] 0.447369696 0.03124 influence_curve experimental (0.3872335, 0.50908605)
+rule sum 0.999859151 7.504e-06 influence_curve experimental (0.99984444, 0.99987386)
+rule diff 0.259037772 0.02152 influence_curve experimental (0.21686484, 0.3012107)
+rule rmst 1.54541769 0.0313 influence_curve experimental (1.48407792, 1.60675747)
+cif_regimen[static, P @ t=2] 0.490850514 0.02821 influence_curve experimental (0.43589114, 0.54603195)
+cif_regimen[static, Q @ t=2] 0.509149486 0.02821 influence_curve experimental (0.45396805, 0.56410886)
+static sum 1 0.01155 influence_curve experimental (0.97736367, 1.02263633)
+static diff 0.259178621 0.02442 influence_curve experimental (0.21131465, 0.30704259)
+static rmst 1.60975177 0.02932 influence_curve experimental (1.55229465, 1.66720888)
+iterated_mean converged False ['ConvergenceWarning', 'DataWarning']
+rule any 1 5.331e-14 separated_score_plugin experimental CapabilityError
+rule rmst 1.54527684 0.0313 separated_score_plugin experimental CapabilityError
+static any 1 0.008189 out_of_range_plugin experimental CapabilityError
+static rmst 1.60975177 0.02816 out_of_range_plugin experimental CapabilityError
