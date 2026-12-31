@@ -1,10 +1,10 @@
 # X350: limits, written before the final test
 
-2026-12-30. The rule and the prototype ([prototype.patch](probes/prototype.patch), on cleverly-tmle `3896fb6b`) are fixed. The pilots ([pilot.out](probes/pilot.out), `routes-prototype.out`, `routes2-prototype.out`) used other seeds. The final test is [final.sh](probes/final.sh), run once, seed 20261231.
+2026-12-30. The rule and the prototype (prototype.patch (`probes/prototype.patch` in the X350 commit), on cleverly-tmle `3896fb6b`) are fixed. The pilots (pilot.out (`probes/pilot.out` in the X350 commit), `routes-prototype.out`, `routes2-prototype.out`) used other seeds. The final test is final.sh (`probes/final.sh` in the X350 commit), run once, seed 20261231.
 
 **The rule under test.** At the last horizon H, all followers at risk of a regimen have failed ("full"). A function of the estimates changes by A(j, s) when a follower fails of cause j at visit s, and by 0 when nobody fails. If the A of all the pairs (j, s) that the followers show are above 0, or all below 0, or all 0 while another A is not, the function has no interval (`constant_node_plugin`). Otherwise nothing changes.
 
-**Part A: is what stays shown sound?** Closed form of the saturated estimator, equal to the library within 1.3e-4 ([closed.out](probes/closed.out)). 24 cells: 100, 600 and 2,000 people; 2,000 full samples each; an expected 1 or 3 non-failures at the last visit, so full samples are 37% or 5% of all.
+**Part A: is what stays shown sound?** Closed form of the saturated estimator, equal to the library within 1.3e-4 (closed.out (`probes/closed.out` in the X350 commit)). 24 cells: 100, 600 and 2,000 people; 2,000 full samples each; an expected 1 or 3 non-failures at the last visit, so full samples are 37% or 5% of all.
 
 **Part B: does the prototype do what the rule says?** 400 random fits by the iterated mean and 60 by the hazard model, on main and on the prototype, each beside a fit of "any event" on the same rows. 1 to 3 visits, 2 or 3 causes, weights with zeros, static and dynamic plans. Each is one sample drawn once.
 
@@ -24,4 +24,4 @@
 
 ## Result, 2026-12-30: B1 is missed, the plan stops
 
-The test ran once ([final-closed.out](probes/final-closed.out), [iterated mean](probes/final-library-iterated_mean.out), [hazard](probes/final-library-hazard.out)). A1, A2, A3, B2, B3 and B4 hold. **B1 is missed:** in 8 of the 60 hazard fits a reported number differs by more than 1e-9 between main and the prototype. In the 400 fits by the iterated mean none does.
+The test ran once (final-closed.out (`probes/final-closed.out` in the X350 commit), iterated mean (`probes/final-library-iterated_mean.out` in the X350 commit), hazard (`probes/final-library-hazard.out` in the X350 commit)). A1, A2, A3, B2, B3 and B4 hold. **B1 is missed:** in 8 of the 60 hazard fits a reported number differs by more than 1e-9 between main and the prototype. In the 400 fits by the iterated mean none does.

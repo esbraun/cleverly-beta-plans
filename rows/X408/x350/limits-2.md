@@ -1,6 +1,6 @@
 # X350: the second and last test, written before any of its draws
 
-2026-12-30. The first test missed its limit B1. That stays on record as a miss ([limits.md](limits.md), [stopped.md](stopped.md)). I found the reason only afterwards, so an independent reader judges this page **before** the test runs. The coordinator allowed this rerun; Eric can still stop it. The rule and the [prototype](probes/prototype.patch) have not changed since the first test.
+2026-12-30. The first test missed its limit B1. That stays on record as a miss ([limits.md](limits.md), [stopped.md](stopped.md)). I found the reason only afterwards, so an independent reader judges this page **before** the test runs. The coordinator allowed this rerun; Eric can still stop it. The rule and the prototype (`probes/prototype.patch` in the X350 commit) have not changed since the first test.
 
 **Questions to the reader**
 
@@ -11,7 +11,7 @@ If you disagree on either, the row closes with a documented limit.
 
 ## Why the old limit was wrong
 
-It asked that two runs of the hazard fit, on main and on the prototype, agree to 1e-9. Main does not agree with itself to 1e-9. On 200 new random samples (seeds 77000 to 77003, three runs of main, [spread.out](probes/spread.out)):
+It asked that two runs of the hazard fit, on main and on the prototype, agree to 1e-9. Main does not agree with itself to 1e-9. On 200 new random samples (seeds 77000 to 77003, three runs of main, spread.out (`probes/spread.out` in the X350 commit)):
 
 - two runs differ by more than 1e-9 standard errors in 17 to 24 of the 200 samples, by up to .0036;
 - where two runs agree, a third departs in 3 of 176, 3 of 176 and 10 of 183;
@@ -31,7 +31,7 @@ Over 200 samples the iterated mean repeats itself exactly.
 
 B1a is the strict one: it has no run-to-run noise, and it covers the only step at which the prototype touches an estimate. B1c to B1e guard the fit itself, which the patch does not edit.
 
-**Deliberate faults** ([controls.out](probes/controls.out), seeds 77011 and 77012):
+**Deliberate faults** (controls.out (`probes/controls.out` in the X350 commit), seeds 77011 and 77012):
 
 | fault | caught by |
 | --- | --- |
@@ -48,6 +48,6 @@ A1, A2, A3, B2, B3 and B4 as in [limits.md](limits.md). One change of wording: t
 
 ## The rerun
 
-[final2.sh](probes/final2.sh), once, seed **20270101**: 24 cells of 2,000 full samples, 400 fits by the iterated mean and 60 by the hazard model, with a second run of main on the same samples. All seven limits are judged again. The rows are kept.
+final2.sh (`probes/final2.sh` in the X350 commit), once, seed **20270101**: 24 cells of 2,000 full samples, 400 fits by the iterated mean and 60 by the hazard model, with a second run of main on the same samples. All seven limits are judged again. The rows are kept.
 
 **Any miss closes the row** with a documented limit, however small it is and whatever its reason. There is no third test. A crash of a script is repaired and the same seeds run again.
