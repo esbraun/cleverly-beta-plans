@@ -20,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-31: independent review of rev 1 landed: 1 blocker, 1 major, 4 minors.
 - 2026-12-30: [Checked the findings](independent-plan-review-check.md) and completed [rev 2](plan.md). The decision now states the solve-level equality rule.
 - 2026-12-31: rev 2 cleared.
+- 2026-12-31: build cleared by the independent review. Tests added in 82ad4d0a.
