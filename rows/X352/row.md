@@ -3,8 +3,7 @@ priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
 status: study passed and registered; the registration is repaired at f5f31e6d ([report](registration-repair-report.md)) and waits for its reading; one rerun still runs; statistical
 owner: local builds (build), cleverly-tmle branch codex/x352
-next: read the rerun of mediation-incremental ([brief](rerun-brief.md)), register it, then the pull request from claude/project-thread-dkwaqq
-hold: no merge before the owner has answered on the red power cell of mediation_incremental and its rerun is registered
+next: read the registration of the rerun (`ad1c307b`) and the merge with main (`aa07f609`), then the pull request from claude/project-thread-dkwaqq
 ---
 
 ## Log
@@ -34,3 +33,4 @@ hold: no merge before the owner has answered on the red power cell of mediation_
 - 2026-12-31: the static, incremental and extension refits are read ([review](independent-review.md)). One power cell of `mediation_incremental` turns red (.88 to .795), because the corrected interval no longer misses too often on one side. The question is with the owner.
 - 2026-12-31: [the study](independent-review.md) passes all 44 gated readings and is registered in `3d3b8861`. `mediation_incremental` reruns, declared in `5047b1ab`.
 - 2026-12-31: the [reading](registration-reading.md) of the registration: all 44 gated readings reproduce. Two majors: the missingness-tilt refit was not scored by the declared rule, and the test accepts a changed verdict file.
+- 2026-12-31: the owner accepts the lower power of the indirect effect at doubled odds and drops its power claim. The rerun of `mediation_incremental` is registered (`ad1c307b`) with that row printed as failed, so the hold is lifted.

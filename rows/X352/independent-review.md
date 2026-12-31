@@ -110,3 +110,14 @@ Registered in `3d3b8861` (rows, verdicts, a test that recomputes them, the page 
 **Reading of the registration** ([report](registration-reading.md)): every number holds, 2 majors, 4 minors. The first major is closed by data: the tilt refit was scored again by the study's full rule, on the same 8,400 draws, and no verdict changes ([output](evidence-review/refits/out-tilt-verdicts.txt)). The earlier score read the coverage floor and a point ratio only. The second, a test that accepts a changed file, and the minors go back to the builder with [rulings](registration-repair-brief.md).
 
 **Reading of the registration repair** `f5f31e6d`: clear, 0 findings. All six points are done as ruled. The changed test compares the whole verdict file and the digest of the rows. It passes here with the ledger tests, and so does the static tier. The branch to merge stands at `f5f31e6d`; only the rerun of `mediation_incremental` and the owner's answer are open.
+
+## Rerun of mediation_incremental, read and registered 2026-12-31
+
+Run whole on `5047b1ab`, registered in `ad1c307b`.
+
+- **One verdict changes, the projected one:** power, `S_ie_x2__alternative`, .795 (99% interval .760 to .827). The owner accepted it on 2026-12-31 ("Accept it and drop the power claim"). The row is printed as failed, by a named exception pinned to the run's rows, with the owner `X352-incremental-power` on the roadmap.
+- The standard errors and coverage of the interval, power and type-I cells equal the refit exactly. The direct and indirect effects on law S now read standard-error ratios of 1.004 to 1.022 and coverage of .957 to .963 (before: ratios of .964 to .986).
+- 73 property fits are lost, the same number in every cell as before. The log has three new divide warnings. They match the three refusals "a fitted probability reached 0 or 1", all in robustness cells with a wrong nuisance.
+- 476 of 1.6 million estimates moved by more than 1e-5, all in robustness cells, by at most .0015.
+- The branch took in main at `d8769362` (`aa07f609`). Two files conflicted, and both sides are kept.
+- Checks on `ad1c307b`: static tier (12,475 tests), documentation build, linter and type check pass.
