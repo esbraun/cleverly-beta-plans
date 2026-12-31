@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [An arm mean of DR-TMLE with declared probabilities undercovers with flexible reduced regressions](scope.md)
-status: independent review done, amend
+status: plan rev 2 waits for its independent review and for the owner; statistical
 owner: local builds (plan)
-next: amend plan.md for the findings of [the review](independent-plan-review.md): leave foldwise cross-fitted fits out, and state what the default does. No build before the owner answers the direction. Statistical
+next: review of [rev 2](plan.md), the changed parts only, and the owner's answer on assumption A. No build before both
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: amend plan.md for the findings of [the review](independent-plan-review.md)
 
 - 2026-12-30: [Rev 1](plan.md) ready for independent challenge against f692d5fe2474410363e82ca6718dda70aaa77f76 under assumption A. S1 retained.
 - 2026-12-31: independent review of Rev 1: 1 blocker, 1 major, 4 minor. Cross-fitted fits with flexible reductions cover .97 to 1.00 on screens of 60 to 110 draws where in-sample ones cover .52 to .77, so the rule reaches too far, the default fit included. See [the review](independent-plan-review.md).
+- 2026-12-30: [Review check](independent-plan-review-check.md) and [rev 2](plan.md) complete on 0f6148eb. Exempt foldwise fits, keep pooled caution and the four-coefficient limit. No build or study rerun.
