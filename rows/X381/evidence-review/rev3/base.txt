@@ -1,5 +1,0 @@
-3880 1e-12 [True, 2.0, nan, nan, nan, np.float64(0.3740377192214879), np.float64(1.03831025171414), True, True]
-<class 'cleverly.exceptions.CapabilityError'> .std_error is not defined here. A coefficient of a projection, a marginal structural model or a structural nested mean model, or a function of such coefficients, reports no confidence interval, no p-v
-1e-12 53 mean [ 1.          2.                 nan         nan         nan -0.06120112
-  1.29793624  0.94339623  0.94339623] sd 1.0112560590593562 minmax [nan nan nan] [nan nan nan] supported misses 3.0
-Counter({'.std_error is not defined here. A c': 7})

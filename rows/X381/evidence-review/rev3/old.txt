@@ -1,2 +1,0 @@
-<class 'cleverly.exceptions.CapabilityError'> a cross-fitted fit of a continuous outcome (Y, family='gaussian') needs a declared q_bounds. With q_bounds=None the outcome scale is taken from every observed outcome, held-out rows included, so each 
-Counter({'a cross-fitted fit of a continuous ': 60})
