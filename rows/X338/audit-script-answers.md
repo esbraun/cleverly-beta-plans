@@ -27,3 +27,18 @@ The reading found 3 blockers, 4 majors and 1 minor. All stand and all are repair
 - A synthetic complete audit gives exit 0. A missing pair gives 1, and so did a missing family, a missing screen and an unresolved draw, added in turn. CPU time over the cap gives 2.
 
 The strict bound on CPU time stays as it was: the watchdog looks twice a second and keeps a reserve of one CPU minute.
+
+## Second reading
+
+The [second reading](audit-script-reading-2.md) lets the base side run and found six points in the two helper scripts, none in a fit. All are repaired.
+
+| Finding | Repair |
+| --- | --- |
+| A save could join two histories, and an old part of another group passed | A save compares every row of the ledger with the stored rows first. A part may hold only families of its group |
+| The projection underpriced work to come | A family without a clip is priced at the upper 95% limit of its share of clips, an unstarted one at 5%. A slow pair raises the price at once. The output says that this is a forecast. The hard limit is the four caps, which add up to 100 hours |
+| Exit 0 missed unresolved calculations inside a result and absent fields | Both count as unresolved, and so does a pair without its four comparisons |
+| A refused save could spoil the parts | The new part is checked before it is written |
+| A restore lost the lists of requests | Each part carries them |
+| A family with an error printed `done` | It prints `open` |
+
+The checkpoints of 2026-12-30 23:17Z restore, save and read with the repaired scripts: 79,158 screens, no unresolved result, 49 CPU-hours projected. One draw of `blip_projection_ladder` clips outside the expected designs (`l_2000`, draw 24). Its clipped coefficient has ratio .9955 and reach .002, far from the rule.

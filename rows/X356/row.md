@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [A doubly robust projection depends on the coding of its basis](scope.md)
-status: plan rev 5 final, waits for the merge of X359
+status: plan rev 5 final, X359 has merged (cleverly-tmle PR #1372), ready to build
 owner: thread "Plan coding-invariant DR-TMLE targeting"
-next: the build from [plan](plan.md) rev 5 once X359 has merged, starting with its two witnesses on main; then the independent review of the change
+next: the build from [plan](plan.md) rev 5, starting with its two witnesses on main; then the independent review of the change
 ---
 
 ## Log

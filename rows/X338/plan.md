@@ -1,5 +1,5 @@
 # X338 plan for cumulative clipping in working-model and blip coefficients
-Rev 10, 2026-12-30
+Rev 11, 2026-12-30 (section 5 alone, after the [design review](design-review.md) of the study: quotas, pilot sizes, two claims. No null rate, error or law moved)
 
 Changes since rev 9
 
@@ -237,16 +237,16 @@ Each line specifies the only rung for each listed stream. LTMLE in sample unless
 
 | Stream | Setting | Rows | Pilot / declared pairs **each** |
 |---|---|---:|---:|
-| C1,C2,C3 | F stratified S1, a −.15,d .8, .08. In sample, five folds, SDR five folds respectively. Also report always:S1 | 16000 | 6000 / 16000 |
+| C1,C2,C3 | F stratified S1, a −.15,d .8, .08. In sample, five folds, SDR five folds respectively. Also report always:S1 | 16000 | C1 12000, others 6000 / 16000 |
 | C4,C5 | F four indicators never, then dose slope, a .4,d 0, .12 | 6000 | 6000 / 16000 |
-| C6,C7 | H W, .35, (c,b)=(1.5,−1) for downstream, (−1,coin) for prefix | 12000 | 6000 / 16000 |
-| C8,I8 | Q W, then inner W, .30 | 8000 | 6000 / 16000 |
+| C6,C7 | H W, .35, (c,b)=(1.5,−1) for downstream, (−1,coin) for prefix | 12000 | C6 6000, C7 12000 / 16000 |
+| C8,I8 | Q W, then inner W, .30 | 8000 | C8 6000, I8 12000 / 16000 |
 | C9 | G always:b1, .07 | 4000 | 6000 / 16000 |
 | S1–S3,S4 | C1–C3 always:S0, C4 second. Detect blanket withholding | as C | 6000 / 16000 |
-| N1,N2 | C1 always:S1 and H W (1.5,−.5), auto | 16000,12000 | 6000 / 16000 |
-| O | Ordinary always, a −.9, auto. Audit all five | 4000 | 6000 / 16000 |
-| E1,E2 | C5 dose .055 and C7 intercept .125, selection near the ratio cut | 6000,12000 | 12000 / 30000 |
-| Mix | Saturated always .4, selection near the reach cut | 5000 | 30000 / 80000 |
+| N1,N2 | C1 always:S1 and H W (1.5,−.5), auto | 16000,12000 | N1 16000, N2 6000 / 16000 |
+| O | Ordinary always, a −.9, auto. Audit all five | 4000 | 16000 / 16000 |
+| E1,E2 | C5 dose .055 and C7 intercept .125, selection near the ratio cut | 6000,12000 | E1 30000, E2 20000 / 30000 |
+| Mix | Saturated always .4, selection near the reach cut | 5000 | 150000 / 80000 |
 | Rare | O at −2.2, reported only, include separate plan contrast | 4000 | 0 / 4000 |
 
 **Gates.** Freeze all before the pilot. C includes I8. For every draw independently reconstruct section 2 and compare status and numerical diagnostics as T1–T7. Any unexplained mismatch, unexpected exception, nonfinite point or missing required diagnostic is a defect stop. No retries or replacement draws.
@@ -257,10 +257,11 @@ Use fixed counts for conditional gates. Take the first K qualifying IDs in ascen
 Publish the all-qualifying and complementary results too, including reference hits in exactly those sets, the paired four counts, and all low-R additions alone. Show both sides of the reach split even on E1 with few additions. A conflicting full-sample diagnosis blocks release for review.
 
 - C caught and S/N/O kept each need at least 15,872/16,000. In first 15,000 caught per C require at least 13,958 reference hits and 1,673 bounded misses. This places the reference above .925 and bounded below .895, giving a gain over .03 on identical draws by two one-sided .005 errors. It tests whether the withheld group really undercovers.
-- S/N/O first 15,000 kept need 13,958 hits and at least 14,813 without a lost reference hit (reference covers, bounded misses is a loss). Bounding this one discordance by .015 bounds net loss too. This gate catches over-withholding and spurious changes without a fitted paired-score approximation.
-- E each require at least 9,000 shown and 4,500 withheld. On first 9,000 shown require 8,174 bounded hits and 8,390 reference hits. Mix requires at least 12,000 withheld and 20,000 shown **and** 20,000 shown with low R. On first 20,000 of each shown set require 18,110 hits. These are .90 lower-limit tests on selected intervals.
-  Price against the reference is reported, including selection relative to all draws. No claim every hidden subset misses. Mix hides 99 hits in 104 in the screen.
-- **Ordinary stop throughout**, including pilots, registered ordinary designs at declared settings and X54. In each configuration divide chargeable interval losses by all previously public coefficient intervals. Separately divide chargeable supported-label losses by all previously supported coefficient labels. Stop above 1% on either. Report empty denominators as unassessed. Keep the separate availability quotas above.
+- S/N/O first 15,000 kept need 13,958 hits. O also needs at least 14,813 without a lost reference hit (reference covers, bounded misses is a loss). Bounding this one discordance by .015 bounds net loss too. On S1–S4, N1 and N2 the bound does not touch the gated coefficient, so this count cannot fail there and is reported alone.
+- E each require at least 12,000 shown and 4,500 withheld. On first 12,000 shown require 10,885 bounded hits and 11,175 reference hits. Mix requires at least 12,000 withheld, 29,000 shown **and** 27,000 shown with low R. Require 26,232 hits on the first 29,000 shown and 24,427 on the first 27,000 with low R. These are .90 lower-limit tests on selected intervals.
+  The claim is **at least .90** and not the nominal level. Mix intervals shown with low R cover .912 and the reference .957 on the same draws. The page prints this loss beside the claim. No claim every hidden subset misses. Mix hides 99 hits in 104 in the screen.
+- When all draws of a gated group fall on the wrong side of the null rate, the gate is red whatever its first draws say.
+- **Ordinary stop throughout**, including pilots, registered ordinary designs at declared settings and X54. In each configuration divide chargeable interval losses by all previously public coefficient intervals. Separately divide chargeable supported-label losses by all previously supported coefficient labels. Stop above 1% on either. Report empty denominators as unassessed. Every label of these streams was experimental before the rule, so the study cannot test the loss of a supported label and claims nothing about it. Keep the separate availability quotas above.
   For either loss, including refit effects, charge it only if **no** mean or contrast of the plans read by that coefficient is withheld by the joint rule on that draw. Use nonzero section 2 loadings, matched horizons and the same data, weights, split, seeds and bounds. Read the corresponding unprojected means and pairwise plan differences on the base, including both arms at the relevant blip node. Require an actual joint hit, never T2 alone or an unrelated refusal. Resolve missing comparisons before clearance.
   A term that reads many plans is rarely chargeable. So a gross loss above 1% of any term's intervals in an ordinary design at the default bound, other than the two designs named in section 1, goes to the owner with its paired coverage before release.
   Publish eligible counts, gross losses, losses shared with the plans and chargeable losses by design and term. Separate rare, thin, raised-bound and misspecified stress cells. No automatic floor raise or label downgrade.
@@ -269,7 +270,7 @@ Publish the all-qualifying and complementary results too, including reference hi
 
 **Sizing and risk.** [Calculation](probes/sizing.md), [script](probes/sizing.py). For a lower gate p use the smallest k with binomial upper tail at p at most .005 (exact two-sided 99% lower endpoint), complement for upper gates. Quotas are counts.
 At the design alternatives in the table, sum failures over every gate, including nested subsets. For pilot h/m integrate the same binomial tail against Beta(h+.5,m−h+.5), using actual eligible counts, no independence assumption across gates.
-At .999 availability, .942 reference or ordinary shown, .86 harmful coverage, .93 edge shown, .945 edge reference and .915 Mix, whole pass at least .9999977 fixed and .96405 predictive at the assumed pilot counts, false red at most .03595 predictive. Each cell clears .90.
+The figures in the next two paragraphs are those of rev 10. The [design review](design-review.md) replaces them: the declared run passes with .996 and the pilot lets it start with .93. At .999 availability, .942 reference or ordinary shown, .86 harmful coverage, .93 edge shown, .945 edge reference and .915 Mix, whole pass at least .9999977 fixed and .96405 predictive at the assumed pilot counts, false red at most .03595 predictive. Each cell clears .90.
 At .92 harmful coverage the control passes with probability below $10^{-41}$, at .88 edge coverage below $10^{-17}$ and at .89 Mix below $10^{-12}$. Conditional on valid fits and deterministic invariants. These are design scenarios, **not pilot results**.
 With the small screens alone E1 shown predicts .4664 pass, its reference .3984, Mix additions .6472 and I8 reference .3236. They cannot authorize launch.
 
@@ -284,9 +285,8 @@ No SE-ratio calibration gate. Distinct equal-length `SeedSequence([338903,phase,
 An ordinary stop or failed sibling quota, hidden good groups in C, selection failure or added-only failure reopen the rule. No red ships. Separate a reference miss on the same selected draws from excess loss at the bound. Check follower counts, censoring and raw zeros. Confirm any narrated undercoverage on ≥3,000 disjoint draws.
 Repair confirmed defects here, review and redeclare with fresh seeds for all affected cells. Never buy extra draws on a red, weaken gates, drop cells or turn a defect into a reporting result.
 
-**Budget.** Recorded pair costs give 79.77 pilot + 211.85 declared CPU h, 379.11 with 30% reserve. O uses rare timing. Start with 20 pilot and 28 declared shards as in the sizing table. Use equal contiguous ID blocks per stream and phase (earlier blocks get the remainder one ID each).
-Pack at most 20 reserved CPU h per shard with four single-thread workers, no nested jobs, giving a five-hour target. Measure peak RSS and elapsed on first 20 IDs, keep summed peaks below 12 GB plus 2 GB overhead. Reduce workers and shard work together to ≤5 reserved hours per worker, single worker for the largest histories.
-Checkpoint IDs and stop dispatch before 7 h with time for the measured longest fit, enforce 8 h wall and 14 GB, resume unseen IDs only. Use digests of declaration, code, phase, seeds and cell. Store pilot and run separately. Commit declared outputs through the study workflow.
+**Budget.** Recorded pair costs give 118 pilot + 211.85 declared CPU h, 429 with 30% reserve. O uses rare timing. The pilot runs in 8 shards of about 15 CPU-hours. Shard $i$ holds every eighth block of 50 IDs, so the shards cost the same and one needs 4 to 5 hours on four single-thread workers. The declared run splits the IDs of every stream into equal contiguous parts, one part a shard, with at most 20 reserved CPU-hours each.
+A pilot shard sends no block past 7 h, 21 CPU-hours, 12 GB for all workers or 5 failed draws. It resumes unseen blocks only. A block counts once its record names its IDs, failures, code digest and row digest. The declared run adds 400 fits of one stream for its sanity row, outside every gate. Its runner's brief sets the same limits. Commit declared outputs through the study workflow.
 
 ### Registered studies and X54
 

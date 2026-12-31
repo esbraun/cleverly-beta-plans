@@ -1,0 +1,23 @@
+src\cleverly\__init__.py
+0 1 ate[a vs a vs b] (0.0, 1.0) expected (0, 1)
+0 1 ate[b vs c vs a vs b] (2.0, 1.0) expected (2, 1)
+0 1 ate[c vs a vs b] (3.0, 1.0) expected (3, 1)
+1 1 ate[a vs a vs b] (0.0, 1.0) expected (0, 1)
+1 1 ate[b vs c vs a vs b] (2.0, 1.0) expected (2, 1)
+1 1 ate[c vs a vs b] (3.0, 1.0) expected (3, 1)
+TMLE ref a vs b clustered True moved 0 of 6
+0 2 ate[a vs b vs c] (1.0, 3.0) expected (0, 2)
+0 2 ate[a vs b vs b vs c] (1.0, 2.0) expected (1, 2)
+0 2 ate[c vs b vs c] (3.0, 2.0) expected (3, 2)
+1 2 ate[a vs b vs c] (1.0, 3.0) expected (0, 2)
+1 2 ate[a vs b vs b vs c] (1.0, 2.0) expected (1, 2)
+1 2 ate[c vs b vs c] (3.0, 2.0) expected (3, 2)
+TMLE ref b vs c clustered True moved 0 of 6
+0 3 ate[a vs c] (0.0, 3.0) expected (0, 3)
+0 3 ate[a vs b vs c] (1.0, 3.0) expected (1, 3)
+0 3 ate[b vs c vs c] (2.0, 3.0) expected (2, 3)
+1 3 ate[a vs c] (0.0, 3.0) expected (0, 3)
+1 3 ate[a vs b vs c] (1.0, 3.0) expected (1, 3)
+1 3 ate[b vs c vs c] (2.0, 3.0) expected (2, 3)
+TMLE ref c clustered True moved 0 of 6
+correct 16 of 18

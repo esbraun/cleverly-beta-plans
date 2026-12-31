@@ -1,0 +1,39 @@
+src\cleverly\__init__.py
+......F........                                                          [100%]
+================================== FAILURES ===================================
+_____________________ test_stratum_aliases[AdaptiveIPTW] ______________________
+tests\unit\test_parameter_owners.py:89: in test_stratum_aliases
+    _same(model("a][S=9").fit(f,**cols).single(),model("b").fit(f,**cols).single())
+tests\unit\test_parameter_owners.py:37: in _same
+    np.testing.assert_allclose(getattr(a,field), getattr(b,field), rtol=0, atol=1e-10)
+                               ^^^^^^^^^^^^^^^^
+src\cleverly\inference\influence.py:3645: in std_error
+    refuse_inference(self.inference, operation=".std_error")
+src\cleverly\exceptions.py:391: in refuse_inference
+    raise CapabilityError.from_refusal(inference_refusal(operation, status))
+E   cleverly.exceptions.CapabilityError: .std_error is not defined here. An AdaptiveIPTW fit with an estimated treatment or missingness mechanism reports no confidence interval, no p-value and no standard error. Van der Laan (2012, WP302) Theorem 1 then needs P_0[(Q_0 - Qr_0)(g_0 - g_n)/g_0] = o_P(n^(-1/2)), where g is that mechanism and Qr_0 is the regression of the outcome on the true g. That term is linear in g_n - g_0. It vanishes when the outcome regression is a function of the true g, or when the fitted g is a function of the true one, and no fit can check either. The point estimate stands. The plug-in standard error of the Theorem 1 curve remains as a diagnostic under plugin_std_error and plugin_interval, but it is not valid inference here: when the outcome regression is not a function of the true g, it can be too wide under a parametric mechanism, and under a learner whose error is not a function of the true g the estimate it is centred on can be biased at first order. X36 in docs/roadmap.md reopens this for a declared parametric mechanism. On complete data, pass the known treatment probabilities (treatment_probabilities=) and fit those estimates on their own to get an interval, or fit tmle or drtmle for an interval.
+============================== warnings summary ===============================
+tests/unit/test_parameter_owners.py::test_panel_rows
+  tmle\src\cleverly\survival\longitudinal.py:2730: UserWarning: An estimated 0.058 of regime 'a-b''s followers visit more than K* = 3 times before 20. Visits after the cap are not modelled, and that share bounds the gap between the reported risk and the risk under the regime at every visit.
+    _warn(
+
+tests/unit/test_parameter_owners.py::test_panel_rows
+tests/unit/test_parameter_owners.py::test_panel_rows
+  tmle\src\cleverly\survival\longitudinal.py:2730: UserWarning: An estimated 0.062 of regime 'a''s followers visit more than K* = 3 times before 20. Visits after the cap are not modelled, and that share bounds the gap between the reported risk and the risk under the regime at every visit.
+    _warn(
+
+tests/unit/test_parameter_owners.py::test_panel_rows
+tests/unit/test_parameter_owners.py::test_panel_rows
+  tmle\src\cleverly\survival\longitudinal.py:2678: UserWarning: 29 units follow regime 'a' at every decision visit and are at risk at the last target time 20, fewer than 30: their inverse weights are large, and the regime's estimates read experimental.
+    _warn(
+
+tests/unit/test_parameter_owners.py::test_panel_rows
+  tmle\src\cleverly\survival\longitudinal.py:2730: UserWarning: An estimated 0.058 of regime 'other''s followers visit more than K* = 3 times before 20. Visits after the cap are not modelled, and that share bounds the gap between the reported risk and the risk under the regime at every visit.
+    _warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ lean checkout ================================
+15313 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ===========================
+FAILED tests/unit/test_parameter_owners.py::test_stratum_aliases[AdaptiveIPTW]
+1 failed, 14 passed, 64 deselected, 6 warnings in 25.51s

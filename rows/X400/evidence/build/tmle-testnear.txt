@@ -1,0 +1,210 @@
+src\cleverly\__init__.py
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+...............................................s........................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+..............................................................FFF....... [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+...s.............s...................................................... [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................F............... [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+.......................................................                  [100%]
+================================== FAILURES ===================================
+_ test_every_committed_property_truth_is_its_law_s_own[mediation_incremental] _
+[gw0] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_mediation_incremental_design.py:1175: in test_every_committed_property_truth_is_its_law_s_own
+    assert _truth_findings(_replicate_truths(record)) == []
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_mediation_incremental_design.py:1124: in _replicate_truths
+    return pd.read_parquet(
+..\env\Lib\site-packages\pandas\io\parquet.py:760: in read_parquet
+    return impl.read(
+..\env\Lib\site-packages\pandas\io\parquet.py:296: in read
+    pa_table = self.api.parquet.read_table(
+..\env\Lib\site-packages\pyarrow\parquet\core.py:1936: in read_table
+    dataset = ParquetDataset(
+..\env\Lib\site-packages\pyarrow\parquet\core.py:1504: in __init__
+    self._dataset = ds.dataset(path_or_paths, filesystem=filesystem,
+..\env\Lib\site-packages\pyarrow\dataset.py:793: in dataset
+    return _filesystem_dataset(source, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\env\Lib\site-packages\pyarrow\dataset.py:474: in _filesystem_dataset
+    fs, paths_or_selector = _ensure_single_source(source, filesystem)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\env\Lib\site-packages\pyarrow\dataset.py:439: in _ensure_single_source
+    raise FileNotFoundError(path)
+E   FileNotFoundError: tmle/tests/canonical/mediation_incremental/property-replicates.parquet
+_ test_every_committed_property_truth_is_its_law_s_own[mediation_incremental_slow_g] _
+[gw0] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_mediation_incremental_design.py:1175: in test_every_committed_property_truth_is_its_law_s_own
+    assert _truth_findings(_replicate_truths(record)) == []
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_mediation_incremental_design.py:1124: in _replicate_truths
+    return pd.read_parquet(
+..\env\Lib\site-packages\pandas\io\parquet.py:760: in read_parquet
+    return impl.read(
+..\env\Lib\site-packages\pandas\io\parquet.py:296: in read
+    pa_table = self.api.parquet.read_table(
+..\env\Lib\site-packages\pyarrow\parquet\core.py:1936: in read_table
+    dataset = ParquetDataset(
+..\env\Lib\site-packages\pyarrow\parquet\core.py:1504: in __init__
+    self._dataset = ds.dataset(path_or_paths, filesystem=filesystem,
+..\env\Lib\site-packages\pyarrow\dataset.py:793: in dataset
+    return _filesystem_dataset(source, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\env\Lib\site-packages\pyarrow\dataset.py:474: in _filesystem_dataset
+    fs, paths_or_selector = _ensure_single_source(source, filesystem)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\env\Lib\site-packages\pyarrow\dataset.py:439: in _ensure_single_source
+    raise FileNotFoundError(path)
+E   FileNotFoundError: tmle/tests/canonical/mediation_incremental_slow_g/property-replicates.parquet
+__________________ test_a_perturbed_committed_truth_is_found __________________
+[gw0] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_mediation_incremental_design.py:1181: in test_a_perturbed_committed_truth_is_found
+    rows = _replicate_truths(incremental.STUDY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_mediation_incremental_design.py:1124: in _replicate_truths
+    return pd.read_parquet(
+..\env\Lib\site-packages\pandas\io\parquet.py:760: in read_parquet
+    return impl.read(
+..\env\Lib\site-packages\pandas\io\parquet.py:296: in read
+    pa_table = self.api.parquet.read_table(
+..\env\Lib\site-packages\pyarrow\parquet\core.py:1936: in read_table
+    dataset = ParquetDataset(
+..\env\Lib\site-packages\pyarrow\parquet\core.py:1504: in __init__
+    self._dataset = ds.dataset(path_or_paths, filesystem=filesystem,
+..\env\Lib\site-packages\pyarrow\dataset.py:793: in dataset
+    return _filesystem_dataset(source, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\env\Lib\site-packages\pyarrow\dataset.py:474: in _filesystem_dataset
+    fs, paths_or_selector = _ensure_single_source(source, filesystem)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\env\Lib\site-packages\pyarrow\dataset.py:439: in _ensure_single_source
+    raise FileNotFoundError(path)
+E   FileNotFoundError: tmle/tests/canonical/mediation_incremental/property-replicates.parquet
+______ test_cluster_samples_count_levels_but_share_repeats_and_strata[1] ______
+[gw1] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_point_memory_guard.py:693: in test_cluster_samples_count_levels_but_share_repeats_and_strata
+    engine._planned_fits(data)
+src\cleverly\estimators\tmle.py:3375: in _planned_fits
+    return engine._plan_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3447: in _plan_prepared
+    self._plan_single(
+src\cleverly\estimators\tmle.py:3508: in _plan_single
+    estimands = self._single_preflight(data, intermediate_value).estimands
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:6529: in _single_preflight
+    preflight = self._preflight_fit_configuration(data)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:5189: in _preflight_fit_configuration
+    _check_point_names(self, data, estimands, reference)
+src\cleverly\estimators\_estimand_kinds.py:168: in _check_point_names
+    _check_parameter_names(entries())
+src\cleverly\targets\base.py:135: in _check_parameter_names
+    for name, owner in entries:
+                       ^^^^^^^
+src\cleverly\estimators\_estimand_kinds.py:164: in entries
+    label = data.stratum_label(code)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\data\causal_data.py:1426: in stratum_label
+    return ", ".join(
+src\cleverly\data\causal_data.py:1427: in <genexpr>
+    f"{name}={value!r}" for name, value in zip(self.strata_names, values, strict=True)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: zip() argument 2 is longer than argument 1
+================================ lean checkout ================================
+15313 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\test_longitudinal_memory_guard_joint.py:35: could not import 'torch': No module named 'torch'
+SKIPPED [1] tests\unit\_study_support.py:26: could not import 'catboost': No module named 'catboost'
+SKIPPED [1] tests\unit\test_available_memory.py:78: this platform has no sysconf
+SKIPPED [1] tests\unit\test_available_memory.py:237: needs glibc's malloc_trim
+FAILED tests/unit/test_mediation_incremental_design.py::test_every_committed_property_truth_is_its_law_s_own[mediation_incremental]@mediation_incremental_design]
+FAILED tests/unit/test_mediation_incremental_design.py::test_every_committed_property_truth_is_its_law_s_own[mediation_incremental_slow_g]@mediation_incremental_design]
+FAILED tests/unit/test_mediation_incremental_design.py::test_a_perturbed_committed_truth_is_found@mediation_incremental_design
+FAILED tests/unit/test_point_memory_guard.py::test_cluster_samples_count_levels_but_share_repeats_and_strata[1]
+4 failed, 6456 passed, 4 skipped, 8664 warnings in 3055.61s (0:50:55)

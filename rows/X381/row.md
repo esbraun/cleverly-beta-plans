@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: built from plan rev 4 (cleverly-tmle a9954439, branch codex/x381), waits for the review of the change
+status: the reading of the repairs is answered (cleverly-tmle f00c0d6c, PR 1382), waits for one more reading
 owner: local builds (build)
-next: independent review of the change with the two open questions at the top of the [build report](build-report.md); main is being merged in meanwhile (X380 changed the same functions)
-hold: no merge until the finished change is reviewed and the case of a paired standard error of zero is settled
+next: a reading of commit f00c0d6c only, then CI and the merge of PR 1382 ([check](repair-reading-check.md))
+hold: no merge until the repairs of the [review](independent-review.md) are read by someone who did not write them
 ---
 
 ## Log
@@ -32,3 +32,6 @@ hold: no merge until the finished change is reviewed and the case of a paired st
 - 2026-12-30: [plan rev 4](plan.md). The refusal also reads the error that the lost part can leave, in standard errors of the row. It refuses every wrong fit of the closing read and none of 6,442 practical comparisons. If the next read finds this rule wrong too, there is no further round on it: `compare=` is refused for every pair whose gap is so small that a direction was dropped, by a plain threshold on the gap, and the finer rule gets a row of its own.
 - 2026-12-30: the [read of plan rev 4](independent-plan-read-rev4.md): the blocker is closed and the hold can be cleared, 0 blockers, 0 majors, 3 minors. The [check](independent-plan-read-rev4-check.md) reran its scripts and confirms the three. They are wording, and are in the plan. Hold lifted on that finding.
 - 2026-12-30: built ([report](build-report.md)). The replay of 38,400 fits changes no verdict in 49 cells, and 32 mutations are caught. Two questions are open: 80 identical clusters now raise `ZeroDivisionError` where main answers, and a second pair outside the ordinary set goes from `supported` to `experimental`.
+- 2026-12-30: main merged in ([report](build-report-merge.md)), PR 1380 opened. One clash that git did not show is repaired: a replicate covariance could be mapped back twice. 1,800 replayed fits change no verdict in 49 cells. 80 identical clusters still raise `ZeroDivisionError`.
+- 2026-12-30: the [independent review](independent-review.md) of the finished change: 0 blockers, 1 major, 2 minors, all repaired in bd5f8c44. Identical clusters keep the answer of main. The hold stays until the repairs are read.
+- 2026-12-30: the [reading of the repairs](repair-reading.md): 1 blocker, 1 major, 1 minor, all [confirmed](repair-reading-check.md). The shortcut of bd5f8c44 let a wrong comparison read `supported`. It is replaced in f00c0d6c: the rule of rev 4 is read wherever the row has a standard error, and without one the directions of the scores are counted.

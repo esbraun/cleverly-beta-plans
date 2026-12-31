@@ -1,0 +1,124 @@
+verified cleverly source
+953 912 912 True
+look
+1000    722
+2000     92
+8000     92
+3000      5
+5000      1
+Name: count, dtype: int64 lost
+0    907
+1      5
+Name: count, dtype: int64
+cell
+ltmle_cross_fitted_known-k2_l2_censored_end-ey_regimen[always]__equal40__j9                       0.900156
+ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[adverse vs always]__equal40__j19      0.900719
+ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[adverse vs always]__unequal40__j14    0.900719
+ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[adverse vs never]__equal40__j18       0.900719
+ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[always vs never]__equal40__j18        0.900719 cell
+ltmle_cross_fitted_estimated-k2_l2_censored_end-ey_regimen[rule]__unequal40__j11               1.188085
+ltmle_cross_fitted_estimated-k2_l2_censored_end-ey_regimen[adverse]__unequal40__j20            1.174641
+ltmle_cross_fitted_estimated-k2_l2_censored_end-ey_regimen[adverse]__unequal40__j13            1.170917
+ltmle_cross_fitted_estimated-k2_l2_censored_end-ey_regimen[always]__unequal40__j11             1.164421
+ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[adverse vs never]__equal40__j10    1.162550
+look 0
+decision 0
+lost 0
+G1_pass_bound -5.3655887888082177e-05 5.249505399074206e-05 85 0
+G1_pass_bound
+ 0.00001    157
+-0.00004    138
+-0.00001    120
+ 0.00003     99
+Name: count, dtype: int64
+G2-_pass_bound -5.494763770076683e-05 5.4925830874727466e-05 47 0
+G2-_pass_bound
+-0.00002    102
+ 0.00004    102
+-0.00004     91
+-0.00003     90
+Name: count, dtype: int64
+G2+_pass_bound -5.460213998157576e-05 5.486744652904996e-05 47 0
+G2+_pass_bound
+-0.00003    104
+-0.00001     99
+-0.00002     93
+ 0.00000     92
+Name: count, dtype: int64
+C1_pass_bound -5.479420080983788e-05 5.4712357932085176e-05 33 0
+C1_pass_bound
+ 0.00003    112
+ 0.00004    104
+-0.00003     96
+ 0.00002     93
+Name: count, dtype: int64
+C2_pass_bound -5.4972733735558776e-05 5.498004237058929e-05 48 0
+C2_pass_bound
+ 0.00002    108
+-0.00004     95
+ 0.00001     93
+ 0.00004     93
+Name: count, dtype: int64
+lost_pass_bound -5.2194299417889986e-05 3.8118675159478635e-05 722 0
+lost_pass_bound
+-0.00005    722
+-0.00004    179
+ 0.00001      5
+ 0.00004      4
+Name: count, dtype: int64
+look  lost
+1000  0       [0.0098]
+2000  0       [0.0049]
+      1       [0.0062]
+3000  0       [0.0033]
+5000  0        [0.002]
+8000  0       [0.0012]
+      1       [0.0016]
+Name: lost_pass_bound, dtype: object
+Index(['cell', 'block', 'present', 'withheld', 'nonfinite', 'nb', 'be1', 'be2',
+       'psi_sum', 'truth_sum', 'np', 'pe1', 'pe2', 'pe3', 'pe4', 'ps1', 'ps2',
+       'pse1', 'pse2', 'pd1', 'pd2', 'pd3', 'pd4', 'nq', 'qi1', 'qi2', 'qc1',
+       'qc2', 'qic', 'rid1', 'rid2', 'shown__t_reference', 'hits__t_reference',
+       'rejections__t_reference', 'half__t_reference', 'shown__iid_t_control',
+       'hits__iid_t_control', 'rejections__iid_t_control',
+       'half__iid_t_control', 'shown__normal_reference',
+       'hits__normal_reference', 'rejections__normal_reference',
+       'half__normal_reference', 'shown__t_j_minus_1_reference',
+       'hits__t_j_minus_1_reference', 'rejections__t_j_minus_1_reference',
+       'half__t_j_minus_1_reference', 'shown__wang_inflated',
+       'hits__wang_inflated', 'rejections__wang_inflated',
+       'half__wang_inflated', 'emin', 'emax', 'truth_min', 'truth_max',
+       'scmin', 'scmax', 'sitmax', 'shift'],
+      dtype='str')
+                                                             estimate_cell              family                       fit          design    sizes  clusters            estimand                   kind regimen  hits  lost  withheld  standardized_bias  se_ratio  paired_ratio  se_kurtosis  se_spread  draws
+0   ltmle_cross_fitted_known-k1_l2_none_end-ey_regimen[never]__equal40__j4  ltmle_cross_fitted  ltmle_cross_fitted_known  k1_l2_none_end  equal40         4   ey_regimen[never]  arm_mean_always_never   never   363     0         0          -0.007629  0.925214      0.413712     2.853881   1.956721    400
+1  ltmle_cross_fitted_known-k1_l2_none_end-ey_regimen[always]__equal40__j4  ltmle_cross_fitted  ltmle_cross_fitted_known  k1_l2_none_end  equal40         4  ey_regimen[always]  arm_mean_always_never  always   377     0         0           0.061396  1.064126      0.377289     3.267984   1.801742    400
+                                                                  sum  size
+design             sizes          estimand                                 
+k1_l2_none_end     equal40        ate_regimen[always vs never]     34    34
+                                  ey_regimen[always]               22    22
+                                  ey_regimen[never]                22    22
+                   unequal40      ate_regimen[always vs never]     34    34
+                                  ey_regimen[always]               22    22
+                                  ey_regimen[never]                22    22
+k2_l2_censored_end equal40        ate_regimen[adverse vs always]    0    36
+                                  ate_regimen[adverse vs never]     0    36
+                                  ate_regimen[always vs never]      0    36
+                                  ate_regimen[rule vs always]       0    36
+                                  ate_regimen[rule vs never]        0    36
+                                  ey_regimen[adverse]               0    36
+                                  ey_regimen[always]               36    36
+                                  ey_regimen[never]                36    36
+                                  ey_regimen[rule]                 36    36
+                   equal40_step   ate_regimen[always vs never]     36    36
+                                  ate_regimen[rule vs never]       36    36
+                   unequal40      ate_regimen[adverse vs always]    0    36
+                                  ate_regimen[adverse vs never]     0    36
+                                  ate_regimen[always vs never]     36    36
+                                  ate_regimen[rule vs always]       0    36
+                                  ate_regimen[rule vs never]       36    36
+                                  ey_regimen[adverse]               0    36
+                                  ey_regimen[always]               36    36
+                                  ey_regimen[never]                36    36
+                                  ey_regimen[rule]                 36    36
+                   unequal40_step ate_regimen[always vs never]     36    36
