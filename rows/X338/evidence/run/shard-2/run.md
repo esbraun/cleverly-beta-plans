@@ -1,17 +1,27 @@
-# X338 declared run, shard 2/8: stopped on a failed draw (exit code 4)
+# X338 declared run, shard 2/8: complete
 
-Stopped as the brief says. Nothing was started again, and no draw was repeated or replaced.
+A record of the run. It judges no number.
 
-- Commit of cleverly-tmle: ba043e627006ed15107854b74f3cadec5e528454 (local branch x338-run, lean fresh worktree). Fresh output folder, no earlier results or caches.
-- Plans base: 27f03de05e02776236ceb11a91c0afeb0eccc567
-- Start: 2026-12-31T08:09:23Z. The run stopped within four minutes.
-- CPU-hours 0.204, hours 0.056, peak memory 1.75 GB (shard-2.limits.json). 375 files read.
-- Versions: Python 3.13.14 numpy 2.5.4 scipy 1.18.1 pandas 3.1.1 scikit-learn 1.9.1 joblib 1.6.0
+- Exit code 0 on 2026-12-31 at 13:20:38 UTC. shard-2.log ends with `complete: True`; 52,000 keys, 52,000 files read.
+- Commit of cleverly-tmle: ba043e627006ed15107854b74f3cadec5e528454, local branch x338-run in a fresh lean worktree. Fresh output folder; no earlier results or caches.
+- Start: 2026-12-31 08:09:23 UTC.
+- CPU-hours 19.41 of 20 and hours 4.90 of 7 (shard-2.limits.json). `--limits` was never passed.
+- Peak memory of all processes: 2.16 GB.
+- Versions: Python 3.13.14 numpy 2.5.4 scipy 1.18.1 pandas 3.1.1 scikit-learn 1.9.1 joblib 1.6.0. Linux, 4 cores.
+- Failed draws: 501 and 858 of Rare, both in the list of run_shard.py. None repeated or replaced.
 
-The printed line:
+## Calls
 
-```text
-stopped: a failed draw {"implementation": "cleverly-msm-cumulative-bound", "group_id": "properties/msm_cumulative_bound/Rare__bounded/r000000501", "scenarios": "msm_cumulative_bound/Rare__bounded;msm_cumulative_bound/Rare__open", "replicates": "501", "attempt": 1, "class": "fitting_failure", "stage": "cleverly fit", "call": "cleverly.longitudinal.sequential:_naming_fit", "message": "DataError: the outcome regression of regimen 'always' at node 2: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row", "seed": "NA"}
-```
+| call | run_shard.py from plans main | end |
+| --- | --- | --- |
+| 1, 08:09 | 27f03de0 | exit 4 at Rare draw 501 |
+| 2, 08:29, on the row thread's word | 4433701b | ended by a restart of the machine at 10:48 |
+| 3, 10:48, the same command at once | 4433701b | exit 4 at Rare draw 858 (did not converge) |
+| 4, 13:20, on the row thread's word | bfaed282 (script equal to c7670530) | exit 0 |
 
-Files: archive-1.tar.gz (the shard folder with its checkpoints, the limits file and the log), shard.json, run.log, shard-2.log.
+## Archives
+
+Unpack `archive-1.tar.gz` to `archive-11.tar.gz` in order. Every file of the shard folder, except the
+transient `.started` marks, is in at least one. Two checkpoint attempts (10:09 and 10:19) failed because a
+`.started` mark vanished while `tar` read it; their partial archives 3 and 4 were committed with archive 5
+and are readable.
