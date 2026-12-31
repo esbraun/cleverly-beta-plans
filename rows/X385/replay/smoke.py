@@ -1,7 +1,12 @@
-"""Two declared draws per representative route. No registered study dispatch."""
+"""Selected declared draws, including the refused primary reader. No registered study dispatch."""
 
-import json, sqlite3, sys, time, traceback
+import json
+import sqlite3
+import sys
+import time
+import traceback
 from pathlib import Path
+
 import inject
 
 on = sys.argv[1] == "on"
@@ -16,6 +21,7 @@ inject.observe(on)
 db = sqlite3.connect(sys.argv[2])
 db.execute("create table if not exists draws(id text primary key,data text)")
 studies = sys.argv[3:] or [
+    "learned-rule-fold-covariance",
     "default-simultaneous-bands",
     "longitudinal-repeated-sdr",
     "learned-regimen-fold-covariance",
@@ -31,13 +37,14 @@ studies = sys.argv[3:] or [
 failed = []
 for s in studies:
     a, b = {
+        "learned-rule-fold-covariance": (23, 24),
         "default-simultaneous-bands": (1082, 1083),
         "longitudinal-repeated-sdr": (8, 95),
     }.get(s, (0, 2))
     try:
         worker.run(s, a, b, on, db, True)
         worker.run(s, a, b, on, db, True)
-    except Exception:
+    except Exception:  # noqa: BLE001 - record the study error
         traceback.print_exc()
         failed.append(s)
 if len(sys.argv) == 3:
@@ -56,7 +63,19 @@ if len(sys.argv) == 3:
     )
 for (data,) in db.execute("select data from draws"):
     r = json.loads(data)
+    if r["study"] == "learned-rule-fold-covariance":
+        assert r["index"] == 23 and r["flag"] and r["pair"]
+        assert r["on"]["withheld"] == {
+            "name": "ey_learned_rule[learned rule]",
+            "status": "constant_arm_cell_plugin",
+        }
+        assert not r["on"]["rows"] and "failure" not in r["on"]
+        if not on:
+            assert r["off"]["rows"] and "failure" not in r["off"]
+            assert r["off"]["sample_seeds"] == r["on"]["sample_seeds"]
+        print("DRAW 23", r)
     if r["study"] == "default-simultaneous-bands":
         print(r)
+db.close()
 print("cpu", time.process_time(), "failures", failed)
 assert not failed

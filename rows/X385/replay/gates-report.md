@@ -1,16 +1,8 @@
 # X385 sampled gates
 
-## Open question
+## Fixed-size question resolved
 
-Should the fixed-size checks in `working-model-few-events` intentionally leave a gate unresolved when omission alone makes its sample too short? BASE requires the full count. This example returns `[True, False]` even with zero losses. I kept the registered count. The private reader reports a priced unresolved gate if it cannot close both readings. It neither replaces draws nor extends that stream.
-
-```python
-from tests.studies import working_model_few_events as m
-n = m.LOSS_SAMPLE
-cell = m.CELLS["loss_confounded"]
-print([m._share_gate("loss", "example", [0] * size, n, (0., cell.loss_limit))[-1]
-       for size in (n, n - 1)])
-```
+The [withheld-draw ruling](../evidence-review/withheld-draws/README.md) replaces the earlier full-count check after deliberate omissions. See the [current report](withheld-report.md) and [runner brief](runner-brief.md). The implementation and tests below describe the prior build.
 
 ## Implementation and departures
 
@@ -67,41 +59,9 @@ The subset tests enumerate small binary samples, bias ends, SD, both ratios, wid
 
 `git diff --check` passed. `tools/plans_check.py` reported zero errors and five warnings for unavailable commits in `archive/INDEX.md`.
 
-## Frozen driver
+## Restart
 
-`test_checkpoint.py` extracted the run files with path-specific `git show` at `974c68013e44e1b7802a36148b27d2cc87aaee78`. It compared whole files including `worker.py`, `streams.py`, `inject.py`, `injection.diff`, masks, bands, declarations and pins. AST line ranges selected the original **bytes** of `worker.run`, the `run` dispatch, `execute`, `Budget` and `stamp`. All matched. The old SHA-256 reader inventory is separate from the reduction stamp.
-
-The snapshot ran screen, pair and pair resume on three registered keys of `canonical-stratified-incremental-msm`. Only the snapshot's plans HEAD lookup was supplied from the extraction revision. Windows used lock and resource stand-ins. The new checker accepted the shard, rejected a changed commit, NumPy version, seed and key, then accepted the restored shard. Seed and key edits had recomputed compressed digests. Disabling each corresponding check made its negative test fail.
-
-## Runner commands
-
-Finish or resume original shards only at the run commit. After all writers exit, preserve the complete idle `plans/rows/X385/evidence/replay/` directory, including all 114 metadata and compressed-draw pairs, `budget.sqlite`, shard databases, sidecars, locks, partials and any STOP or errors. Never reset a hold or spend from two copies. Set `SNAPSHOT` to that idle copy. Use the reviewed reduction checkout in `plans`, full BASE in `base`, and the pinned Linux CPython 3.13.7 environment. Run from their parent.
-
-```sh
-set -eu
-D="$PWD/plans/rows/X385/evidence/replay"
-test ! -e "$D"
-mkdir -p "$D"
-cp -a "$SNAPSHOT/." "$D/"
-. env/bin/activate
-R="$PWD/plans/rows/X385/replay"
-export R D PYTHONPATH="$PWD/base/src:$PWD/base" PYTHONDONTWRITEBYTECODE=1
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-git -C plans rev-parse HEAD
-test "$(git -C base rev-parse HEAD)" = edd7cb45c590c772503660c31868caca9dd77a6e
-test -s "$D/budget.sqlite"
-test ! -e "$D/STOP"
-python -c 'import cleverly,pathlib; print(cleverly.__file__); assert pathlib.Path(cleverly.__file__).resolve()==pathlib.Path("base/src/cleverly/__init__.py").resolve()'
-python "$R/replay.py" check
-python "$R/replay.py" reduce
-python "$R/replay.py" extend
-```
-
-After an interruption keep the original directory, commits and environment. Repeat only the interrupted command. Stop on a hold, mismatched input, changed control or failure, unexpected member, lost pass, split actual band verdict, unresolved final gate or cap. Report committed reds with both readings and any green reversal. Return the stamps, counts, flags, `assessment.jsonl`, `queue.json`, `reduction.json`, `extended.jsonl`, `changed.txt`, band diagnostics, unresolved prices, report-only rows and errors. Keep large files and recovery databases on the runner. Report charged seconds after all writers stop.
-
-```sh
-python -c 'import os,sqlite3; print(sqlite3.connect("file:"+os.environ["D"]+"/budget.sqlite?mode=ro",uri=True).execute("select sum(n) from cpu").fetchone()[0])'
-```
+The former compatibility check and transfer instructions are withdrawn. Start from empty output with the reviewed driver. Shards from the earlier build are invalid.
 
 ## Limits
 

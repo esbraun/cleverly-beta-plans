@@ -246,8 +246,7 @@ The build also turns around one expectation of X345's T14a: a dynamic rule with 
 Trace all direct, indirect and uncertain inputs, including reader exceptions, shared denominators, selection and stopping. Record why any gate is independent. Apply these five steps.
 
 1. *Leave out* the three floor studies. Default 40 decides their entries. Entries not reachable by the rule are unaffected.
-2. *Class A, fixed values.* Every gate input is a longitudinal estimate read through `reported_inference` or a reader that will be switched to it, with no use of status, availability, bands, or design inference. No gate can move. Fit only the flagged draws found, twice, rule off and
-   on, and require equal rows.
+2. *Class A, fixed values.* Every gate input is a longitudinal estimate read through `reported_inference` or a reader that will be switched to it, with no use of status, availability, bands, or design inference. Fit flagged draws twice and require equal rows unless the [withheld-draw ruling](evidence-review/withheld-draws/README.md) applies. A qualifying refusal outside a band family requires a successful off fit on identical sample seeds. Read the affected gate as class B. For fixed windows apply rule 6 of that ruling.
 3. *Class B, all others*, including every one-visit rule mean, band, replicate or jackknife design, and any input whose class is uncertain. For a known rule, evaluate the data mask on **all** registered draws, without fits. No flag means no effect. Where the flag needs a fit (learned rules,
    tuned policies, tilts, working-model loadings), fit the first 400 registered draws of the cell.
 4. *Worst case first.* Apply the [sampled-gate rule](evidence-review/sampled-gates/README.md) to the committed class B rows. Use the known flags where available. Otherwise take k as the one-sided 99% upper share times the draw count, rounded up. Count k misses, hits first, keeping estimates and SEs. Then omit each clause's own worst k and reread with the original study settings. Both readings must pass. Keep a committed red gate red and report both readings, including any reversal.
@@ -260,7 +259,7 @@ For paired and full fits use identical data, folds, seeds and settings. Inject t
 
 Run replay in independent shards by study and block of draws. Sum CPU time across shards. Stop and report at 160 CPU-hours for the screen, flagged pairs and screen extensions. This is in addition to the floor hours. A full fit under step 5 is outside both caps and needs a separate decision.
 
-**Stop** when a gated cell loses its pass, a required gate cannot be computed, or a gated input stays unresolved, and report it. A reporting row that stays unresolved is listed in the PR as unresolved, never as unchanged.
+**Stop only that study** and withhold all its verdicts when a gated cell loses its pass, a required gate cannot be computed, or a gated input stays unresolved, and report all stops together after the other studies finish. The shared cap still ends all fitting. A reporting row that stays unresolved is listed in the PR as unresolved, never as unchanged.
 
 For an incomplete simultaneous band apply all four conditions.
 

@@ -10,6 +10,7 @@ from contextlib import closing
 from importlib import import_module
 from unittest.mock import patch
 
+import holds
 import inject
 import worker
 
@@ -20,10 +21,11 @@ def observe_only():
     inject.observe(True)
     from importlib.machinery import SourceFileLoader
 
-    import bands
     import cleverly._model_scope as scope
     import cleverly.longitudinal.estimator as e
     import cleverly.longitudinal.sequential as seq
+
+    import bands
 
     # The loader sees the untouched file, including BASE's final-outcome scale.
     original = SourceFileLoader(seq.__name__, seq.__file__).get_code(seq.__name__)
@@ -66,8 +68,9 @@ def observe_only():
 
 
 def fit(key, loop):
-    import bands
     from tests.studies.evidence.replication import recordable
+
+    import bands
 
     inject.flags.clear()
     inject.availability.clear()
@@ -109,9 +112,12 @@ def registered(slug, lookup):
     with patch.object(streams, "gates", lambda: iter(rows)):
         for i, phase, key, seed, loop, cells in streams.binding(slug, 400, 2**63):
             names = {
-                lookup[phase, r["family"], r["cell"]]
-                for r in cells
-                if (phase, r["family"], r["cell"]) in lookup
+                lookup[phase, *q]
+                for q in (
+                    [(r["family"], r["cell"]) for r in cells]
+                    + ([] if phase else streams.outputs(loop, key))
+                )
+                if (phase, *q) in lookup
             }
             if names:
                 (token,) = names
@@ -143,7 +149,8 @@ def plan(assessment, jobs, out):
                     d = json.loads(line)
                     cells = sorted(
                         targets.intersection(
-                            source_id(d["primary"], c) for c in d["cells"]
+                            source_id(d["primary"], c)
+                            for c in d["cells"] + d.get("outputs", [])
                         )
                     )
                     if not cells:
@@ -188,9 +195,12 @@ def available(budget):
 
 
 def export(out, items):
+    stops = holds.stopped(out)
     temp = out / "extended.partial"
     with temp.open("w", encoding="utf8", newline="\n") as f:
         for a in items:
+            if a["row"]["study"] in stops:
+                continue
             f.write(json.dumps(a, default=worker.convert) + "\n")
     temp.replace(out / "extended.jsonl")
 
@@ -208,7 +218,11 @@ def checkpoint(db, stamp):
         db.commit()
 
 
-def finish(db, items, tasks, out, budget):
+class Unresolved(SystemExit):
+    """The final report has priced open streams."""
+
+
+def finish(db, items, tasks, out, budget, *, final=False):
     import streams
     from reduce_gates import decide
     from sampled import Study
@@ -231,16 +245,20 @@ def finish(db, items, tasks, out, budget):
         ).fetchone()[0]
         return (task["count"] - done) * task["seconds"]
 
+    stops = holds.stopped(out)
     completed = {}
     for token in sorted(tasks, key=lambda t: (price(t), t)):
         task = tasks[token]
         slug = task["study"]
         due = price(token)
-        if budget is None or due > available(budget):
+        if slug in stops or (due and (budget is None or due > available(budget))):
             continue
         lookup = {tuple(cell): token for cell in task["cells"]}
-        if due:
+        if task["count"] or final:
+            count = 0
             for _, i, key, seed, loop in registered(slug, lookup):
+                assert i == 400 + count
+                count += 1
                 saved = db.execute(
                     "select data from flags where stream=? and i=?", (token, i)
                 ).fetchone()
@@ -250,18 +268,26 @@ def finish(db, items, tasks, out, budget):
                         json.dumps([worker.stable(key), seed], default=worker.convert)
                     )
                     continue
+                assert budget is not None and not final
                 if available(budget) < max(91, due):
                     break
                 budget.tick()
-                data = dict(key=worker.stable(key), seed=seed, **fit(key, loop))
+                try:
+                    data = dict(key=worker.stable(key), seed=seed, **fit(key, loop))
+                except Exception as exc:  # noqa: BLE001 - record the study error
+                    holds.record(out, slug, "extend", f"{token} {i} {exc!r}")
+                    stops = holds.stopped(out)
+                    break
                 db.execute(
                     "insert into flags values(?,?,?)",
                     (token, i, json.dumps(data, default=worker.convert)),
                 )
                 db.commit()
                 due -= task["seconds"]
-        if price(token):
+        if slug in stops or price(token):
             continue
+        if final:
+            assert count == task["count"]
         ids = set(task["flags"])
         for i, data in db.execute("select i,data from flags where stream=?", (token,)):
             if json.loads(data)["flag"]:
@@ -272,20 +298,29 @@ def finish(db, items, tasks, out, budget):
             if not all(t in completed for t in sources.values()):
                 continue
             a = items[j]
-            study = study or Study(
-                *(import_module("tests.studies." + m) for m in streams.modules[slug])
-            )
-            loss = {q: completed[t] for q, t in sources.items()}
-            a["exact_flags"] = {"/".join(q): sorted(ids) for q, ids in loss.items()}
-            a["state"] = decide(a, study.read(a["row"], loss, True), exact=True)
-            del waiting[j]
-            if a["state"] != "closed":
-                export(out, items)
-                raise RuntimeError(
-                    "STOP exact gate " + a["state"] + " " + str(a["row"])
+            if a["row"]["study"] != slug:
+                continue
+            try:
+                study = study or Study(
+                    *(
+                        import_module("tests.studies." + m)
+                        for m in streams.modules[slug]
+                    )
                 )
+                loss = {q: completed[t] for q, t in sources.items()}
+                a["exact_flags"] = {"/".join(q): sorted(ids) for q, ids in loss.items()}
+                a["state"] = decide(a, study.read(a["row"], loss, True), exact=True)
+                del waiting[j]
+                if a["state"] != "closed":
+                    raise RuntimeError("exact gate " + a["state"] + " " + str(a["row"]))
+            except Exception as exc:  # noqa: BLE001 - record the study error
+                holds.record(out, slug, "exact", repr(exc))
+                stops = holds.stopped(out)
+                break
         export(out, items)
     for j, sources in waiting.items():
+        if items[j]["row"]["study"] in stops:
+            continue
         prices = {
             t: price(t) / 3600 for t in sorted(set(sources.values()) - completed.keys())
         }
@@ -295,15 +330,22 @@ def finish(db, items, tasks, out, budget):
             price_cpu_hours=sum(prices.values()),
         )
     export(out, items)
+    holds.report(out)
+    if final and stops:
+        raise SystemExit(
+            "Stopped studies have no verdict. See *.stop and extended.jsonl"
+        )
     if any(a["state"] == "unresolved" for a in items):
-        raise SystemExit("Unresolved gates with prices in extended.jsonl")
+        raise Unresolved("Unresolved gates with prices in extended.jsonl")
 
 
-def command(driver):
+def command(driver, *, final=False):
     import fcntl
 
     out = driver.OUT
     assert (out / "budget.sqlite").is_file()
+    if final:
+        assert (out / "extension.sqlite").is_file()
     with (
         (out / "extension.lock").open("a") as lock,
         closing(sqlite3.connect(out / "extension.sqlite")) as db,
@@ -311,14 +353,19 @@ def command(driver):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if (out / "STOP").exists():
             raise RuntimeError("review hold")
-        jobs = driver.shards()
+        stops = holds.stopped(out)
+        jobs = [
+            s
+            for s in driver.shards()
+            if stops.get(s["study"], {}).get("stage", "extend") in ("extend", "exact")
+        ]
         st = driver.stamp()
         # The reduction has already checked every key. Verify that its exact
         # inputs and queue survived the transfer before starting the probes.
         for s in jobs:
             path = out / driver.name(s)
             done = json.loads(path.with_suffix(".json").read_text())
-            assert done["stamp"] == driver.run_stamp(st)
+            assert done["stamp"] == st
             assert done["sha256"] == driver.digest(path.with_suffix(".jsonl.gz"))
         seal = driver.seal(jobs)
         assert json.loads((out / "reduction.json").read_text()) == seal
@@ -328,15 +375,24 @@ def command(driver):
         with closing(sqlite3.connect(out / "budget.sqlite")) as ledger:
             used = ledger.execute("select sum(n) from cpu").fetchone()[0]
         assert used and used > 0
-        if not tasks or 160 * 3600 - used - time.process_time() < 91:
-            return finish(db, items, tasks, out, None)
-        budget = driver.Budget()
+        if final:
+            assert db.execute("select 1 from finished").fetchone()
+            return finish(db, items, tasks, out, None, final=True)
+        db.execute("create table if not exists finished(done integer)")
+        if db.execute("select 1 from finished").fetchone():
+            return holds.report(out)
+        budget = None
         try:
-            observe_only()
-            finish(db, items, tasks, out, budget)
-        except Exception as exc:
-            if not (out / "STOP").exists():
-                (out / "STOP").write_text("extend " + repr(exc) + "\n")
-            raise
+            if tasks and 160 * 3600 - used - time.process_time() >= 91:
+                budget = driver.Budget()
+                observe_only()
+            try:
+                finish(db, items, tasks, out, budget)
+            except Unresolved as exc:
+                # A priced unresolved gate is carried into the mandatory second reduction.
+                print(exc)
+            db.execute("insert into finished values(1)")
+            db.commit()
         finally:
-            budget.tick(True)
+            if budget:
+                budget.tick(True)

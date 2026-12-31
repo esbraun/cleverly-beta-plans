@@ -9,13 +9,9 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import cleverly
-import extend
 import numpy as np
-import other_readers as other
 import pandas as pd
 import pytest
-import reduce_gates as reduce
-import sampled as s
 from scipy.stats import t
 from tests.studies import canonical_incremental_interventions as inc
 from tests.studies import default_band_properties as bands
@@ -23,6 +19,11 @@ from tests.studies import learned_regimen_fold_covariance as lc
 from tests.studies import projection_thin_cells as thin
 from tests.studies import working_model_few_events as events
 from tests.studies.evidence import property_failures as pf
+
+import extend
+import other_readers as other
+import reduce_gates as reduce
+import sampled as s
 
 print(Path(cleverly.__file__).resolve().parents[2].name)
 E = np.array([2.0, -5.0, 1.0, 3.0, -2.0, 8.0, 0.0, -1.0])
@@ -256,7 +257,7 @@ def test_events():
             "withheld": 0,
         }
     )
-    assert other.working(events, x, name, 25) == (True, False, False)
+    assert other.working(events, x, name, 25) == (True, False, True)
 
 
 def extension(tmp_path, mode):
@@ -317,8 +318,8 @@ def extension(tmp_path, mode):
                 a["state"] = "step 2"
             mode = "resume"
         if mode == "fail":
-            with pytest.raises(RuntimeError, match="could turn"):
-                extend.finish(db, items, tasks, tmp_path, budget)
+            extend.finish(db, items, tasks, tmp_path, budget)
+            assert "could turn" in (tmp_path / (slug + ".stop")).read_text()
         else:
             extend.finish(db, items, tasks, tmp_path, budget)
     assert calls == [400, 401, 402]
@@ -327,7 +328,7 @@ def extension(tmp_path, mode):
         for line in (tmp_path / "extended.jsonl").read_text().splitlines()
     ]
     assert [a["state"] for a in final] == (
-        ["could turn", "step 2"] if mode == "fail" else ["closed", "closed"]
+        [] if mode == "fail" else ["closed", "closed"]
     )
 
 
@@ -568,10 +569,7 @@ def test_sealed_reduction(tmp_path):
         assessment = tmp_path / "assessment.jsonl"
         assessment.write_text("one")
         first = replay.seal([])
-        assert (
-            first["runs"] == replay.RUN_COMMIT
-            and first["reduction"]["plans"] == "reduction"
-        )
+        assert first["reduction"]["plans"] == "reduction"
         assessment.write_text("two")
         assert first != replay.seal([])
         assessment.write_text("one")

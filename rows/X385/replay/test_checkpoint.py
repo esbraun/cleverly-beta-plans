@@ -1,6 +1,5 @@
 """Run as a script with a fresh scratch directory, BASE first on PYTHONPATH."""
 
-import ast
 import gzip
 import json
 import os
@@ -19,53 +18,8 @@ SHARD = {
 }
 
 
-def original(path):
-    return subprocess.check_output(
-        ["git", "-C", replay.HERE, "show", replay.RUN_COMMIT + ":rows/X385/" + path]
-    )
-
-
-def snapshot(tmp):
-    old = tmp / "replay"
-    old.mkdir()
-    readers = json.loads((replay.HERE / "run-readers.json").read_text())["readers"]
-    for name in [*readers, "requirements.txt"]:
-        file = (tmp if name.startswith("replay_gates.") else old) / name
-        file.write_bytes(original(file.relative_to(tmp).as_posix()))
-        if name not in ("checks.py", "reduce_gates.py", "replay.py"):
-            assert (
-                file.read_bytes()
-                == (replay.HERE.parent / file.relative_to(tmp)).read_bytes()
-            )
-
-    def parts(file):
-        data = file.read_bytes()
-        lines = data.splitlines(True)
-        return {
-            getattr(n, "name", "dispatch"): b"".join(lines[n.lineno - 1 : n.end_lineno])
-            for n in ast.walk(ast.parse(data))
-            if (
-                isinstance(n, (ast.FunctionDef, ast.ClassDef))
-                and n.name in ("execute", "Budget", "stamp", "run")
-            )
-            or (isinstance(n, ast.If) and ast.unparse(n.test) == "action == 'run'")
-        }
-
-    for name in ("replay.py", "worker.py"):
-        assert parts(old / name) == parts(replay.HERE / name)
-        print(name, sorted(parts(old / name)), "identical")
-    return old
-
-
 def make(tmp, on):
-    # The byte snapshot has no .git. Resolve only its HEAD from the object used above.
-    sys.path.insert(0, str(tmp / "replay"))
-    sys.modules.pop("replay")
-    import replay as driver
-
-    assert driver.HERE == tmp / "replay"
-    commit = driver.commit
-    driver.commit = lambda p: replay.RUN_COMMIT if p == driver.HERE else commit(p)
+    driver = replay
     driver.OUT = tmp
     if os.name == "nt":
         sys.modules["fcntl"] = SimpleNamespace(
@@ -99,10 +53,14 @@ def verify(tmp):
     data = path.with_suffix(".jsonl.gz")
     good = meta.read_bytes(), data.read_bytes()
     replay.check(SHARD, st)
-    for mutation in ("plans", "numpy", "seed", "key"):
+    for mutation in ("plans", "base", "numpy", "reader", "seed", "key"):
         done = json.loads(good[0])
         if mutation == "plans":
-            done["stamp"]["plans"] = "0" * 40
+            done["stamp"]["plans"] = "974c68013e44e1b7802a36148b27d2cc87aaee78"
+        elif mutation == "base":
+            done["stamp"]["base"] = "0" * 40
+        elif mutation == "reader":
+            done["stamp"]["readers"]["worker.py"] = "0" * 64
         elif mutation == "numpy":
             done["stamp"]["versions"]["numpy"] = "0.0"
         else:
@@ -135,7 +93,6 @@ if __name__ == "__main__":
             make(tmp, sys.argv[2] == "screen")
     else:
         tmp.mkdir()
-        snapshot(tmp)
         for stage in ("screen", "pair", "pair"):
             subprocess.run([sys.executable, __file__, tmp, stage], check=True)
         verify(tmp)

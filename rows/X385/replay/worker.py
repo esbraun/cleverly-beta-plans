@@ -1,16 +1,27 @@
 """Single interpreter, one status policy. Intercept registered loops before dispatch."""
 
-import json, sys, time, warnings
+import json
+import sys
+import time
+import warnings
 from collections import Counter
 from contextlib import contextmanager
+from pathlib import Path
+
 import inject
+
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[1] / "evidence-review/withheld-draws")
+)
+import withheld
 
 
 @contextmanager
 def seeds():
     # Also catch draws whose key carries a stream label instead of a seed.
-    import numpy as np
     from unittest.mock import patch
+
+    import numpy as np
 
     seen = []
     old = np.random.default_rng
@@ -43,9 +54,12 @@ def stable(key):
 
 
 def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
-    import bands, masks, streams
-    from tests.studies.evidence import simultaneous as S
     import pandas as pd
+    from tests.studies.evidence import simultaneous as S
+
+    import bands
+    import masks
+    import streams
 
     count = 0
     selected = set()
@@ -62,14 +76,20 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
                 i not in (8, 94) or rows[0]["family"] != "correction_necessity"
             ):
                 continue
-            if slug not in ("default-simultaneous-bands", "longitudinal-repeated-sdr"):
+            if slug == "learned-rule-fold-covariance":
+                if i != 23 or not primary or rows[0]["family"] != "exceptional":
+                    continue
+            elif slug not in (
+                "default-simultaneous-bands",
+                "longitudinal-repeated-sdr",
+            ):
                 if i >= 2 or (primary, i) in selected:
                     continue
                 selected.add((primary, i))
         tick()
         count += 1
         identity = json.dumps(
-            [slug, primary, i, sorted(set((r["family"], r["cell"]) for r in rows))]
+            [slug, primary, i, sorted({(r["family"], r["cell"]) for r in rows})]
         )
         saved = db.execute("select data from draws where id=?", (identity,)).fetchone()
         if saved and json.loads(saved[0]).get("stop"):
@@ -83,16 +103,17 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
         record = (
             json.loads(saved[0])
             if saved
-            else dict(
-                index=i,
-                study=slug,
-                primary=primary,
-                seed=seed,
-                key=stable(key),
-                known=known,
-                streams=sorted(set(r["stream"] for r in rows)),
-                classes=sorted(set(r["class"] for r in rows)),
-            )
+            else {
+                "index": i,
+                "study": slug,
+                "primary": primary,
+                "seed": seed,
+                "key": stable(key),
+                "known": known,
+                "streams": sorted({r["stream"] for r in rows}),
+                "outputs": [] if primary else streams.outputs(loop, key),
+                "classes": sorted({r["class"] for r in rows}),
+            }
         )
         t = time.process_time()
         inject.availability.clear()
@@ -106,6 +127,7 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
                 ):
                     module.joint_coverage_rows = bands.joint
         side = {}
+        fitting = mask = False
         try:
             with seeds() as seen, warnings.catch_warnings():
                 warnings.simplefilter("ignore")
@@ -113,7 +135,9 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
                 side["sample_seeds"] = seen.copy()
                 mask = known and masks.flag(slug, key, x, rows)
                 if not known or mask or smoke:
+                    fitting = True
                     fitted = loop["fit_one"](key, x)
+                    fitting = False
                     pos = loop["rows_at"]
                     values = fitted if pos is None else fitted[pos]
                     if isinstance(values, pd.DataFrame):
@@ -140,20 +164,39 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
                     a, b = side["rows"], record["on"]["rows"]
                     if side["sample_seeds"] != record["on"]["sample_seeds"]:
                         raise AssertionError("random streams changed")
-                    if "A" in record["classes"] and json.dumps(
-                        a, default=convert, sort_keys=True
-                    ) != json.dumps(b, sort_keys=True):
-                        raise AssertionError("Class A rows differ")
-                    if any(row.get("property") == S.FAMILY for row in a + b):
-                        bands.controls(a, b)
-                    record["changed"] = json.dumps(
-                        a, default=convert, sort_keys=True
-                    ) != json.dumps(b, sort_keys=True)
-        except Exception as exc:
+                    if "withheld" not in record["on"]:
+                        if "A" in record["classes"] and json.dumps(
+                            a, default=convert, sort_keys=True
+                        ) != json.dumps(b, sort_keys=True):
+                            raise AssertionError("Class A rows differ")
+                        if any(row.get("property") == S.FAMILY for row in a + b):
+                            bands.controls(a, b)
+                        record["changed"] = json.dumps(
+                            a, default=convert, sort_keys=True
+                        ) != json.dumps(b, sort_keys=True)
+        except Exception as exc:  # noqa: BLE001 - record the study error
             from tests.studies.evidence.replication import recordable
 
             failure = type(exc).__name__ + " " + str(exc)
-            if not isinstance(exc, AssertionError) and recordable(exc):
+            held = withheld.refused(exc) if on and fitting else None
+            if (
+                held
+                and (mask or inject.flags)
+                and not bands.observations
+                and all(r["family"] != S.FAMILY for r in rows)
+                and all(family != S.FAMILY for family, _ in record["outputs"])
+            ):
+                side.update(
+                    withheld={"name": held[0], "status": held[1]},
+                    seeds=seen,
+                    rows=[],
+                    bands=[],
+                    hits=sorted(set(inject.flags)),
+                )
+                record["flag"] = record["pair"] = True
+            elif not on and "withheld" in record["on"]:
+                record["stop"] = failure
+            elif not isinstance(exc, AssertionError) and recordable(exc):
                 side.update(
                     failure=failure,
                     seeds=seen,

@@ -7,10 +7,11 @@ from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
-from sampled import bias_sets, binary_sets, combine, ratios, remaining
 from tests.studies.evidence import comparison, performance
 from tests.studies.evidence.pairing import paired_wide
 from tests.studies.evidence.seeds import stream_seed
+
+from sampled import bias_sets, binary_sets, combine, ratios, remaining
 
 
 def pair_read(record, frame):
@@ -193,12 +194,22 @@ def paired_drop(rows, x, cut):
 
 
 def thin(m, rows, name, k, working=False):
+    if working:
+        cell, _, _ = m.cell_of(name)
+        rows = (
+            rows.sort_values("replicate", kind="stable").groupby("cell").head(cell.kept)
+        )
+        if (rows.groupby("cell").size() < cell.kept).any():
+            return False, False, False
     x = rows.loc[rows.cell == name]
 
-    def read(frame):
+    def read(frame, removed=0):
         if working:
-            # Only this target, retaining the study's full kept-count check.
-            with patch.object(m, "CELLS", {}):
+            expected = dataclasses.replace(cell, kept=cell.kept - removed)
+            with (
+                patch.object(m, "CELLS", {}),
+                patch.object(m, "THIN_CELLS", {cell.name: expected}),
+            ):
                 table = m.gate_table(frame)
         else:
             table = m.gate_table(frame)
@@ -241,71 +252,131 @@ def thin(m, rows, name, k, working=False):
             omitted.append(None)
             continue
         for cut in sets:
-            omitted.append(read(paired_drop(rows, x, cut))[gate])
+            omitted.append(read(paired_drop(rows, x, cut), len(cut))[gate])
     return all(base.values()), all(read(miss).values()), combine(omitted)
 
 
+def window(m, gate, name, hits, owners, size, band, loss, *, withhold=False):
+    """Use only the committed prefix. Owners are draw IDs, including repeats."""
+    z = np.asarray(hits, dtype=int)[:size]
+    owners = np.asarray(owners)[:size]
+    assert len(owners) == len(z)
+
+    def passed(values, count):
+        return bool(m._share_gate(gate, name, values, count, band)[-1])
+
+    if len(z) < size:
+        return False, False, False
+    before = passed(z, size)
+    ids, group = np.unique(owners, return_inverse=True)
+    if isinstance(loss, set):
+        drop = np.isin(owners, list(loss))
+        miss = np.where(drop, int(withhold), z)
+        return before, passed(miss, size), passed(z[~drop], size - int(drop.sum()))
+
+    # Each replicate ends in at most one shown fit. At a decision gate
+    # these are zeros. Partition by whether that fit is in the prefix.
+    k = min(loss, len(ids))
+    miss = z.copy()
+    miss[np.flatnonzero(z != int(withhold))[:k]] = int(withhold)
+    if len(ids) == size:
+        cuts = binary_sets(z, k)
+        omit = all(passed(np.delete(z, cut), size - k) for cut in cuts)
+    else:
+        ones = np.bincount(group, weights=z).astype(int)
+        zeros = np.bincount(group) - ones
+        assert zeros.max() <= 1
+        # For each possible number of removed zeros, the lower limit
+        # is worst after losing the most ones, the upper after the least.
+        # Evaluate those counts with the study's exact limits.
+        omit = True
+        for largest in (True, False):
+            sums = []
+            for j in (0, 1):
+                a = np.sort(ones[zeros == j])
+                sums.append(np.r_[0, np.cumsum(a[::-1] if largest else a)])
+            for b in range(max(0, k - len(sums[0]) + 1), min(k + 1, len(sums[1]))):
+                a = sums[0][k - b] + sums[1][b]
+                n = size - a - b
+                if not passed(np.arange(n) < z.sum() - a, n):
+                    omit = False
+                    break
+    return before, passed(miss, size), omit
+
+
 def working(m, rows, name, k):
-    cell, target, _arm = m.cell_of(name)
+    cell, _, arm = m.cell_of(name)
     rows = rows.sort_values("replicate", kind="stable")
     x = rows.loc[rows.cell == name]
     today = rows.loc[rows.cell.str.endswith("__" + m.TODAY)]
+    readings = []
 
-    def read(frame):
-        with patch.object(
-            m, "CELLS", {cell.name: dataclasses.replace(cell, targets=(target,))}
-        ):
-            table = m.gate_table(frame)
-        return table.loc[table.cell == name].set_index("gate").passed.to_dict()
-
-    base = read(rows)
-    assert base
-    miss = rows.copy()
-    miss_failed = False
-    omitted = []
-    for gate in base:
-        if gate in (m.SILENT, m.VARIES):
-            # The study takes a fixed prefix of the attempts of each class.
-            size, band = (
-                (cell.silent_sample, (cell.silent_limit, 1.0))
-                if gate == m.SILENT
-                else (cell.varies_sample, (0.0, m.VARIES_LIMIT))
+    def share(gate, frame, field, size, band):
+        readings.append(
+            window(
+                m,
+                gate,
+                name,
+                frame[field],
+                frame.replicate,
+                size,
+                band,
+                k,
+                withhold=field != "covered",
             )
-            decisions = m.decisions(x, gate)[:size].copy()
-            decisions[np.flatnonzero(decisions == 0)[:k]] = 1
-            base_miss = m._share_gate(gate, name, decisions, size, band)[-1]
-            if not base_miss:
-                miss_failed = True
-            continue
-        if gate == "classes":
-            continue
-        field, frame, size = {
-            "coverage": ("covered", x, m.SAMPLE),
-            "control": ("covered", x, m.SAMPLE),
-            "bystander": ("bystander_today", x, cell.replicates),
-            "loss": ("withheld", today, m.LOSS_SAMPLE),
-        }[gate]
-        z = frame[field].to_numpy(float)
-        hits, zeros = binary_sets(z[:size], k)
-        if field == "covered":
-            miss.loc[frame.index[hits], field] = 0
+        )
+
+    if cell.coverage:
+        if arm == m.KEPT:
+            share("coverage", x, "covered", m.SAMPLE, (m.COVERAGE_FLOOR, 1.0))
         else:
-            miss.loc[frame.index[zeros], field] = 1
-        # A full prefix shorter than the frame may acquire replacement draws.
-        for cut in (hits, zeros):
-            if len(cut) >= len(x):
-                omitted.append(None)
-            else:
-                omitted.append(read(paired_drop(rows, frame, cut))[gate])
-    # Every sampled decision cell also has a fixed-size bystander sample. If
-    # underfilled, no omission can pass, regardless of the attempt classes.
-    if "classes" in base and "bystander" not in base:
-        omitted.append(None)
-    return (
-        all(base.values()),
-        all(read(miss).values()) and not miss_failed,
-        combine(omitted),
-    )
+            share("control", x, "covered", m.SAMPLE, (0.0, m.NOMINAL))
+    if arm == m.KEPT and cell.loss_limit is not None:
+        share("loss", today, "withheld", m.LOSS_SAMPLE, (0.0, cell.loss_limit))
+    if arm == m.KEPT and cell.silent_limit is not None:
+        if cell.bystander is not None:
+            share(
+                "bystander",
+                x,
+                "bystander_today",
+                cell.replicates,
+                (0.0, m.VARIES_LIMIT),
+            )
+        counts = {}
+        for gate in m.CLASSES:
+            counts[gate] = x["withheld_" + gate].to_numpy(int).clip(min=0) + (
+                x["case"] == m.CLASSES.index(gate)
+            ).to_numpy(int)
+        for gate, size, band in (
+            (m.SILENT, cell.silent_sample, (cell.silent_limit, 1.0)),
+            (m.VARIES, cell.varies_sample, (0.0, m.VARIES_LIMIT)),
+        ):
+            owners = np.repeat(x.replicate.to_numpy(), counts[gate])
+            readings.append(
+                window(
+                    m,
+                    gate,
+                    name,
+                    m.decisions(x, gate),
+                    owners,
+                    size,
+                    band,
+                    k,
+                    withhold=True,
+                )
+            )
+        # The class balance uses all decisions, without a fixed prefix.
+        total = sum(counts.values())
+        for gate in (m.SILENT, m.VARIES):
+            a = counts[gate]
+            before = bool(a.sum() >= m.CLASS_FLOOR * total.sum())
+            # Minimize the remaining slack against the registered floor.
+            cut = np.argsort(a - m.CLASS_FLOOR * total)[::-1][:k]
+            n = np.delete(total, cut).sum()
+            omit = bool(n and np.delete(a, cut).sum() >= m.CLASS_FLOOR * n)
+            readings.append((before, before, omit))
+    assert readings
+    return tuple(map(all, zip(*readings, strict=True)))
 
 
 @lru_cache(maxsize=4)
@@ -374,9 +445,9 @@ def special(study, r, k):
     family = r["family"]
     cells = [cell for f, cell in study.p._reads(None, pd.Series(r)) if f == family]
     frame = target_rows(study.path, tuple(cells))
-    assert int((frame.cell == name).sum()) == int(r["draws"])
     if study.record.slug == "working-model-few-events":
         if family == m.FAMILY:
             return working(m, frame, name, k)
         return thin(m, frame, name, k, working=True)
+    assert int((frame.cell == name).sum()) == int(r["draws"])
     return thin(m, frame, name, k)

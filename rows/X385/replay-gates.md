@@ -29,6 +29,8 @@ For an incomplete simultaneous band apply all four conditions.
 
 ## Open work and price
 
+The [withheld-draw ruling](evidence-review/withheld-draws/README.md) applies to both classes. Read a class A gate with a withheld record as class B. Keep fixed windows in stream order and reduce the count only by intentional in-window omissions. A study stop suppresses that study’s verdicts while the others continue. Start from empty output.
+
 The frozen counts above predate the four additional registrations. The [runner brief](replay/runner-brief.md) gives the updated projection of 84.777 CPU-hours for the original screen and pairs. Use the [sampled-gate rule](evidence-review/sampled-gates/README.md) for all sampled readings. Take the adverse sets separately for each clause. Extend eligible streams left open, cheapest first, and reread with the exact flags. The original work and extensions share 160 CPU-hours. Keep red gates red and report both readings. Report unresolved private summaries and unaffordable streams with prices. A full fit requires a separate decision.
 
 Run [replay_gates.py](replay_gates.py) with `all` to rebuild from the frozen registry. It saves the table after each study. The adapters use the declared scenarios, shared plans and property cells. Recheck them if the registry changes.

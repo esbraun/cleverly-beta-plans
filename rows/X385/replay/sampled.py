@@ -184,6 +184,9 @@ def linked(c, ctx, row, loss, exact):
             judge(c, dataclasses.replace(ctx, rows=x), row)
             for x in ladder_sets(ctx, frames, loss, spread)
         )
+    if c.statistic in ("S7", "S9"):
+        # Paired gain and spread need exact flags, just like other non-bias pairs.
+        return None
     assert c.statistic == "S12"
     threshold = worst.row_value(row, c, ctx) - c.read(ctx, row).slack
     for a, b in zip(cells[::2], cells[1::2], strict=True):
@@ -210,7 +213,22 @@ def properties(ctx, module, row, loss, exact, raw=None):
             continue
         base = bool(c.read(ctx, row).passed)
         if c.reads:
-            pairs.append((base, linked(c, ctx, row, loss, exact)))
+            miss = base
+            if c.statistic == "S7":
+                miss = None
+                if exact:
+                    parts = []
+                    for q in c.reads(ctx, row):
+                        arm = ctx.cell(*q)
+                        parts.append(
+                            arm.assign(
+                                covered=arm.covered.mask(flagged(arm, loss[q]), 0)
+                            )
+                        )
+                    miss = judge(
+                        c, dataclasses.replace(ctx, rows=pd.concat(parts)), row
+                    )
+            pairs.append((miss, linked(c, ctx, row, loss, exact)))
             continue
         ids = loss[key] if exact else None
         k = 0 if exact else loss[key]
@@ -369,6 +387,31 @@ class Study:
         from other_readers import paired, special
 
         self.details = {}
+        if r["gate"] == "parity":
+            # G1 reads the largest absolute paired difference. Misses change
+            # neither quantity. Removing the smallest differences keeps the worst.
+            from tests.studies.evidence import parity
+
+            gate, field = r["role"].split()
+            assert gate == "G1"
+            wide = parity._paired(self.primary_rows, self.record, *q)
+            delta = (
+                wide[field][self.record.implementation]
+                - wide[field][self.record.reference]
+            )
+            kept = (
+                delta.loc[~delta.index.isin(loss[q])]
+                if exact
+                else delta.loc[delta.abs().sort_values().index[loss[q] :]]
+            )
+            before = r["before"] == "True"
+            return (
+                before,
+                before,
+                parity._row(gate, *q, field, kept, parity.G1_TOLERANCE)["passed"]
+                if len(kept)
+                else None,
+            )
         if r["gate"] == "paired":
             return paired(self, r, loss[q], exact)
         if self.record.slug in SPECIAL and r["gate"] != "performance":
