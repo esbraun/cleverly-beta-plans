@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: plan rev 12 final (`cedec28e13f9`), independent review closed. Waits for X334 to merge
-owner: free
-next: list the registered cells of plan section 5, then build. If X334's added variance or flag changed before its merge, run the fits of section 2a.1 again first
-hold: no build until X334 is merged
+status: being built from main `83bee4ba`; statistical
+owner: local builds (build), cleverly-tmle branch codex/x352
+next: the build of [rev 12](plan.md): first compare X334 as merged with the build the plan cites, then list the registered cells of section 5, then code; then its independent review
 ---
 
 ## Log
@@ -30,3 +29,4 @@ hold: no build until X334 is merged
 - 2026-12-30: the [closing read](independent-plan-read-rev10.md) of rev 10 closes both blockers and finds a new one: with few responders of one outcome value the tilted bounds of `par` and `paf` are too short (.885 to .894 of `targeted` ones). The [check](independent-plan-read-rev10-check.md) confirms it and its mirror. Plan rev 11 withholds those bounds by a condition fixed before the draws; the shown ones cover .950 or more at 15 laws. The exact interval is the new row [X399](../X399/scope.md). One study control and the labels of `paf_missing` are corrected.
 - 2026-12-30: the [comparison](independent-plan-compare-rev11.md) of rev 11 finds the table and the rule right, and corrects wording and study rules. Plan rev 12 takes them. The main one: a withheld bound can lower the coverage of a registered tilted study, so its counts are computed again.
 - 2026-12-30: rev 12 agrees with the comparison line by line. The review hold is lifted and the plan is final.
+- 2026-12-31: X334 is on main (`83bee4ba`), so the hold is lifted. Claimed for the build.
