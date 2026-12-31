@@ -1,5 +1,5 @@
 # X396 and X384 — policy differences on one split and across splits
-Rev 1, 2026-12-31
+Rev 2, 2026-12-31
 
 ## 0. Sources read
 
@@ -13,8 +13,7 @@ All library anchors are at the hash in §1, relative to src/cleverly unless spec
 
 ## 1. Scope
 
-Reproduced at cleverly-tmle `145084bbcbb9960febbd10caf3a717d89adf3e9f`. From the workspace root use the specified interpreter, put absolute tmle/src and tmle first on
-PYTHONPATH, disable bytecode and use one numerical thread. Run [reproduce.py](probes/reproduce.py)
+At cleverly-tmle `145084bbcbb9960febbd10caf3a717d89adf3e9f`, use the checkout first on PYTHONPATH and one numerical thread. Run [reproduce.py](probes/reproduce.py)
 with arguments `0 100` ([baseline](probes/baseline.txt)), [ordinary.py](probes/ordinary.py) with `30` ([ordinary](probes/ordinary.txt)), then [count.py](probes/count.py).
 Each row below shows 100 displayed experimental 95% intervals. Seed index 0 is shown. Hits are diagnostic counts on these draws only, with no population coverage claim.
 
@@ -27,12 +26,17 @@ Each row below shows 100 displayed experimental 95% intervals. Seed index 0 is s
 
 None adds variance to the displayed result. No emitted warning about the omission. A learner FutureWarning throughout and one convergence warning (AdaptiveIPTW 5).
 AdaptiveIPTW gives the reason in support, one-node TMLE has no omission note, several decisions can give the median flag. Five folds also miss the ten-fold AdaptiveIPTW evidence.
-S2 for both after X334, superseding the scopes' S1. X352 owns the separate supported paf failure. Ordinary here means broad overlapping policies (half-sample rule, two_ways, policy_pair),
+Both rows are S2. X352 owns the separate supported paf failure. Ordinary here means broad overlapping policies (half-sample rule, two_ways, policy_pair),
 not a prevalence estimate for users. All 180 such fits show experimental identity intervals, including both AdaptiveIPTW forms at 1 and 5 splits. At least one split had T added in
 23/30 point and 1/30 longitudinal fits, 0/120 AdaptiveIPTW where there is no check.
 
 Ship marginal inference for known, complete, binary AdaptiveIPTW (AI) policy differences with shared followers, and the missing part of the repeated-split calculation for all
-X334 policy differences and X352's corresponding statistics. No new refusal, option, point, curve, estimator, support key or caution implementation. Leave estimated mechanisms
+X334 differences and X352's corresponding statistics. This includes supported repeated static `ate` and regimen differences.
+For eligible disjoint arms, when the implied correlation of the two means exceeds .3 in every split,
+the median takes the same skew-widened t as one split, even when no split adds variance.
+Users can see wider limits and different p-values with the same estimate, SE and supported label.
+For such arms a split at or below .3 keeps MOVER and rules out implicit skew for the median. A split with added variance can also raise the median SE.
+No new refusal, option, point, curve, estimator, support key or caution implementation. Leave estimated mechanisms
 and weight statuses, bands' eligibility, and the terms in each existing X334 solve alone.
 
 ## 2. Theory and rule
@@ -128,7 +132,7 @@ credit and calls the package interval on the original point and curve with the t
 `0 30 ordait1 ordaio1 ordait5 ordaio5 ordpoint ordlong`. Files named for each case resume by i. t and o denote targeted and one_step. All trials retain fit status, fitted df caps and skew,
 except for explicit normal and current controls.
 
-First 15 paired draws, before designing the rest. To reach 14 hits, t1 and t5 need 0 more, point needs 4, long 5. Replacing each pre-addition variance by the larger of itself and the
+First 15 paired draws. To reach 14 hits, t1 and t5 need 0 more, point needs 4, long 5. Replacing each pre-addition variance by the larger of itself and the
 true first-order variance, keeping displacement, gives 15 in each. So does the trial. Replacing outright (no safeguard or displacement) gives 14,14,14,15.
 For AI with risk r, the known-index regressions are (.2,r) for the rule and .95×.2+.05r for never. Conditional noise on S gives .05r(1−r)/.09, random assignment against
 never's pooled regression adds .05×.95(r−.2)²/9. Divide by 4000. For point the conditional noise plus variance of the conditional effect gives
@@ -161,7 +165,6 @@ No coverage guarantee, especially after selecting fits by the flag. X334's own f
 ### 2. Which routes reach the code?
 
 [attack.py](probes/attack.py) and [results](probes/attack.txt) exercise both forms. T numbers there are candidates before eligibility, even when the shipped interval must skip T.
-The checks in §4 cover the following routes.
 
 | route | disposition |
 |---|---|
@@ -172,12 +175,25 @@ The checks in §4 cover the following routes.
 | estimated mechanism or response, estimated weight status, failed solve, single outcome | preserve all refusals and withholding. Cap alone can still show inference, then use the actual iterate. Constant treated arm gave constant_arm_cell_plugin, no T applied |
 | zero deciding rows, empty follower group, empty training complement | respectively no gap, full reach, existing preflight error (iptw.py:1231–1262), B |
 | replay, positivity sweep, retarget, bootstrap, saved results, bands, tests and exports | covered E,F. No migration |
-| learned split mean, generic delta of derived inputs, static arms, unbounded differences | untouched. Keep existing warnings on losing input supplements |
+| repeated static arms and regimens | C checks the same split eligibility as for other X334 differences, including supported fits |
+| learned split mean, unbounded differences | unchanged |
+| generic delta of derived inputs | no pair calculation. E checks the notice when an input loses added variance |
+
+[Static ate](evidence-review/static3.py), 40 fits per row, five folds and three splits.
+Independent normal covariates X and Z predict risk by logit b + a(X + Z/2), with independent treatment chance g.
+[Lengths](evidence-review/static3.txt) divide by main's median interval length on the same data.
+
+| n, a, b, g | all splits skew | any addition | median, maximum length ratio | supported |
+|---|---:|---:|---:|---:|
+| 1000, 2, 0, .5 | 3/40 | 0 | 1.000, 1.002 | 40/40 |
+| 1000, 3, −2, .5 | 40/40 | 0 | 1.001, 1.003 | 40/40 |
+| 500, 3, −3, .3 | 33/40 | 1/40 | 1.012, 1.034 | 28/40 |
+| 1000, 3, −5, .1 | 1/40 | 1/40 | 1.000, 1.343 | 0/40 |
 
 [Support scan](probes/support.py), run normally then with `retry` then `weighted`, reads X334's archived 215 ids plus G41 from tests/studies/support_cases.py:4029, one case each.
 [Audit](probes/audit.txt) filters displayed binary differences without cluster, transform or own t. The four `AI.known_regimes.{targeted,one_step}{,.repeated}` rows give eight experimental
 differences without records. Supported cases without report records are all G44 medians: law_d.sdr static and dynamic, law_d.tmle dynamic and law_s at horizons 1–3.
-Only eligible splits change. G41.ltmle_repeated_classifier has no such difference. Of 222 cases, retry used five folds for G48/G49, the declared runner for T20 and the
+Only eligible splits contribute the new terms. G41.ltmle_repeated_classifier has no such difference. Of 222 cases, retry used five folds for G48/G49, the declared runner for T20 and the
 first intermediate result for T48–50. Two G65 logistic failures, G68 missing torch, and T16.dose_logit missing dose range remain unread. T49.weighted completed with the longer `weighted` retry.
 No claim of exhaustive option coverage. Retry and weighted outputs override the corresponding first attempts.
 
@@ -186,7 +202,7 @@ No claim of exhaustive option coverage. Retry and weighted outputs override the 
 | shared AI, both forms, one or repeated | experimental → experimental | thin_data/few_rows on deciding rows, few_events when scarce → same |
 | fixed one-node TMLE hidden_side median | experimental → experimental | thin_data/few_events → same |
 | two_stochastic flagged median | experimental → experimental | thin_data/few_events on distinguishing paths → same |
-| ordinary G44 supported above | supported → supported unless existing flag | none by route → same |
+| supported static ate and ordinary G44 above | supported → supported unless existing flag | none by route → same |
 | X352 sparse repeated paf, par or ratio | retain current per-fit label including supported | thin_data/few_events → same |
 
 Apply only when measured, also poor_overlap or few_clusters where triggered, fit_setting for binding limits, not_solved for failed equations, union input cautions. Unchecked counts
@@ -206,18 +222,29 @@ say “not checked”. Learned rules retain experimental as a theory caution. Se
 2. Set the 15 treated S weights to zero, leaving 176 positive S rows among 3985. T=.0005077763882 even after multiplying all weights by 100. The other arm supplies
    no substitute events. This deliberately invalidates the declared target law, testing arithmetic only. Restricting to baseline strata instead gives T=.000088545 and
    .000090870 versus .000028212 pooled. Never reuse the pooled T.
-3. Two stochastic decisions, i=2. V=1.22806e−11, repaired SE=.00091647 and limits [−.00179682,.00181782] for truth .000126. Length grows 263-fold. The mean length
-   ratio over 100 is 63.91. This is expensive protection against near cancellation. Even one-decision AI i=4 has T=.000053343 and .000028212 in two splits.
+3. Two stochastic decisions, i=2. V=1.22806e−11, repaired SE=.00091647 and limits [−.00179682,.00181782] for truth .000126. Length grows 263-fold here.
+   At i=24 it grows 298-fold, the maximum. Main gives 1.1% of the first-order length there, the repair 3.21 times that length. Even one-decision AI i=4 has T=.000053343 and .000028212 in two splits.
    Merging their points first would lose both records.
    The several-decision rule is the same reducer applied after a different split gate.
    Below the gate a positive raw T does not become part of C_j. For example take equal points,
    V=(1,4,9) and raw T=(8,1,1). Only the first split crosses, so the median factor
    is below 1.3 but the complete median is 9. Gating after aggregation would give 4.
 
+[Length ratios](evidence-review/price.txt), median (range) over the same 100 fits per law.
+The benchmark is 3.92 times the true first-order SE in §2a.1. The repaired length typically matches main's first split.
+With two decisions the typical length is still over four times the benchmark.
+
+| numerator / denominator | two decisions | one decision |
+|---|---:|---:|
+| repaired median / main median | 6.14 (1.86–298) | 1.59 (1.18–5.16) |
+| repaired median / main first split | 1.00 (.53–1.85) | 1.00 (.67–1.45) |
+| repaired median / benchmark | 4.31 (2.52–9.47) | 1.64 (1.14–2.44) |
+| main median / benchmark | 1.03 (.009–2.29) | .93 (.37–1.66) |
+
 ### 4. What ends the row?
 
 Stop without shipping if the independent reconstruction disagrees, the oracle cannot repair the deficit, an ordinary user loses inference or support, or the screen clearly fails.
-Diagnose before any new declaration. No threshold search. Independent challenge before implementation and independent review after it, following guide/early-challenge.md.
+Diagnose before any new declaration. No threshold search.
 
 ## 3. Code
 
@@ -239,13 +266,18 @@ Diagnose before any new declaration. No threshold search. Independent challenge 
    the difference of the two medians (:4806). Update the stored base too. No change to the existing split gate.
    At :6230 set skew_interval if already all explicit or all parts have an eligible X334 difference taking skew
    or an eligible AI pair, requiring each draw to qualify. Do not infer eligibility from nonzero T.
-   For implicit X334 require _difference_arms() and no _mover_arms() (:3113–3164).
+   For implicit X334 require _difference_arms() and no _mover_arms() (:3113–3164), including static arms.
    Preserve :2887–2904 support replacement and results.py:1650–1669 draw restamping.
    No new record or lookup on the coordinatewise median of levels. Use per-draw inputs for contrast().
 4. Preserve fitted additions through interval_reference (:5137–5158) once, clearing AI pair context on transported endpoints. Use X352's loss notices for genuinely
-   dropped supplements (results.py:1100,1788–1801), bootstrap diagnostics (:2629,2960). Keep curve critical values and full widths (inference/multiplier.py:1552,1826,1988).
+   dropped supplements (results.py:1100,1788–1801), bootstrap diagnostics (:2629,2960). Read median provenance as well as _added. Subtracting two AI differences loses their supplements.
+   Keep the notice even when the median's _added is zero. Preserve stronger input flags. Subtracting the two levels directly
+   uses their own pair instead (§3.2).
+   In inference/multiplier.py:1537–1556 use the stored base from item 3 for _critical_std_error on a median,
+   before undoing leverage once. Preserve switched and ordinary split paths. Use the full SE for widths.
+   Keep the repeated band reading its splits (:1826,1988).
 5. Call sites share the reducer. Exercise estimators/base.py:1162,1256,1713,2419, estimators/tmle.py:5690,5916,7050,7091,10000, longitudinal/estimator.py:2977,10065,16757,
-   longitudinal/structural.py:2397,5029, sensitivity/_derived.py:73, positivity.py:1782, missingness.py:971. No policy input means no behavior change.
+   longitudinal/structural.py:2397,5029, sensitivity/_derived.py:73, positivity.py:1782, missingness.py:971. Check eligibility on each split, even for default static arms.
 
 ## 4. Tests
 
@@ -257,22 +289,34 @@ X352 tests and the serialization tests. For exact comparisons use atol 1e−13, 
   cuts by putting an event below the top tie in only that order. Reverse outcome and sign. Check w×100, strata, no shared rows, clusters and status guards against §2a.
 - C. Use §2 synthetic triples and even pair, nonzero displacement, all-zero central curve, mixed flags, existing node credit and held nodes. Pin 1.3 and 1.3000000013
   off, 1.300000002 on. Drop a split, gate twice, add node roots as variances or transform after taking the median as failing controls. Keep support/status precedence.
+  Fit the second static law in §2a.2 at [index 0](evidence/witnesses.py) (correlations .4043–.4085). Assert supported, implied correlation >.3 in every split, no MOVER,
+  and skew limits and inversion even at T=0. Check .3 itself and a mixed triple against the old route.
 - D. Assert interval, both tails, inversion, one-name covariance, joint candidate diagonal, band and bootstrap source, leverage and base-only resample. Compare same split repeated
   with itself and a reversed contrast. Keep disjoint MOVER and learned mean controls.
+  Call simultaneous_bands directly on two medians, then check the split-based band separately.
+  [Seed 5](evidence-review/band.py), rule minus always and the always mean, with multiplier seed 1 must keep the base critical value (about 2.20)
+  and use the larger SE (.00361 vs .00095) for width. Dividing by full SE gives 1.96 here.
+  A single name cannot detect this error.
 - E. Run custom difference, direct fit, altered-bound replay and retarget back, saved reload (estimators/serialize.py:322,347), resampled refit, omitted means and strata.
   Mutate to draw zero's record or pre-retarget weights. Verify summaries and exports.
+  Use AI with never, d=S and h=S·1{X>0} ([seed 4](evidence/witnesses.py)), once and with five splits.
+  Compare contrast(ate[d], ate[h]) with contrast(ey[d], ey[h]) using subtraction.
+  Check equal points per split, then each median from its draws. The first keeps delta inference with the
+  dropped-variance notice, the second gets the d vs h calculation. Test against the fitted T
+  ([one split](evidence/witnesses.txt) T=3.2392e−5, SE .00110 → .00580).
+  Require positive input additions and check the median notice with _added=0. Fail a reader using only _added.
 - F. Keep X352 ratio/log, par/paf, mediation, tilt-status and derived-input regressions. Check one-node agreement and several-node signed slopes. Preserve all unsupported statuses.
 
 ## 5. Studies
 
-Run probes/inventory.py, replay.py 3, paired.py 150 and audit.py in order. For a fresh replay, run a copy of the probes in an empty directory with the support results alongside. [Inventory](probes/inventory.txt) reads registered()
+Run probes/inventory.py, replay.py 3, paired.py 150 and audit.py in order, then [static.py](evidence/static.py). For a fresh replay, run a copy of the probes in an empty directory with the support results alongside. [Inventory](probes/inventory.txt) reads registered()
 (tests/studies/evidence/registry.py:652), both modules and committed summary, properties, performance and equivalence tables. 252 studies, 430604 rows, 20 candidates by source
 and table vocabulary. [Audit](probes/audit.txt) joins changed intervals from declared seed replays to 16 committed primary or calibration cells of four studies. This counts
-exposed cells, not changed coverage indicators. Missing replicates.parquet and property-replicates.parquet (S) in all four, also sizing-replicates.parquet for AI repeats,
-prevent an exact all-draw recount. No full verdict replay. Four stand with Recorded before entries in tests/canonical/recorded-before.md and on the corresponding evidence pages.
+cells with observed interval changes. It does not count changed coverage indicators or bound the number of affected cells. Missing replicates.parquet and property-replicates.parquet (S) in all four, also sizing-replicates.parquet for AI repeats,
+prevent an exact all-draw recount. No full verdict replay. All four studies stand. List those cells under Recorded before in tests/canonical/recorded-before.md and on the corresponding evidence pages.
 
 - adaptive-iptw and adaptive-iptw-repeats, four PD calibration cells each. Rule and stochastic vs never, both forms, replicates 0–2. Committed ratios .988–1.006,
-  upper 99% limits ≤1.029. No red repair or projected invalidation. Means, arm primaries, missingness and point-only gates do not read these limits.
+  upper 99% limits ≤1.029. No projected invalidation. Means, missingness and point-only gates do not read these limits. See the arm replays below.
 - adaptive-iptw-pairing, same four PD primary cells. [150 paired subject fits](probes/paired.txt) per form give a mean SE multiplier ≤1.00441, but deterministic q99 factors 1.094 and 1.111
   exceed the permitted .05 and .0001 relative differences from a matched curve. This is a projection, not a rerun of R. R drtmle 1.1.2 reconstructs only curves (tests/studies/canonical_adaptive_iptw_pairing.py:383,969–999,1075–1136).
   Preserve that instrument on future runs. Store the variance multiplier as existing leverage multiplier × (V+T)/V for positive V, 1 for V=T=0, fail the comparison
@@ -283,33 +327,101 @@ prevent an exact all-draw recount. No full verdict replay. Four stand with Recor
   both scales on the same paired rows before deciding the change is result-neutral for agreement.
   Any persistent breach after isolating curve agreement invalidates the relevant verdict.
 - longitudinal-repeated-crossfit, law D dynamic vs never under LTMLE and SDR, primary and calibration. Width grows about .5% on seed 0, unchanged SE, committed calibration
-  ratio 1.011. Replayed D and S primary and calibration and S increment 0–2, I calibration and ipsi_primary 0. S and I show no movement there. Unrun gates include bands D/I/S/C/M,
-  stability D/I, static rate ladder, C and M calibration and primaries, derived controls and floors. D/I band widths can move with T. No evidence for a failed verdict.
-- [Cell index](probes/cells.txt) gives every candidate's committed cells and support references.
-  Treat all entries outside the fitted sets above as untested, including all floor revalidations.
-  The join against _support.py:4061,4356 for repeated and AI support sources found no extra study.
-  No other measured movement. Other 16 candidates stand without a rerun reason. No fits of their gated cells or floors in this screen. [Full list](probes/audit.txt) includes
-  repeated outcomes, static-arm, projection, continuous, split-mean and point-only routes. The source filter can miss indirect calls. Preserve the inventory and repeat on merged
-  code before handoff, including X352 several-decision ratios. Diagnose any additional hit.
+  ratio 1.011. Replayed D, S and C primary and calibration and S increment 0–2, I calibration and ipsi_primary 0. No movement for S, C, I or D static there. Unrun gates include bands D/I/S/C/M,
+  stability D/I, static rate ladder, M calibration and primary, derived controls and floors. D/I band widths can move with T. No evidence for a failed verdict.
 
-**Screen, no new registration.** Reuse existing terms only. Commit draws after review. Use [smoke.py](probes/smoke.py) fresh with root 39638402 instead of 39638401, i=0..999,
-each j and thin flag independently. AI n=4000, g=.1, S=.5 ordinary or .25 thin, risk .3 or .1 in S, .2 outside, deterministic S and .9S vs never (truth 0), both forms,
-first and five splits. Point n=6000 two_ways and hidden_side with S risks .16/.05, truth as in reproduce.py with updated signed .011. Long n=3000 policy_pair and
-two_stochastic with risks 01=.014 and 10=.024 (truth .0014). Use c._policy_truth for policy_pair. Record status, estimate, SE, limits, caution counts and endpoints by side.
-For each pairing ordinary coverage ≥.925 and mean SE/sample SD in [.93,1.07]. Thin coverage ≥.90 among silent fits by X413's frozen rules. Report all fits and failures.
-Without frozen counts, fewer than 200 silent or a 95% Wilson or bootstrap interval touching a limit, declare inconclusive. Await counts if missing. For sampling ambiguity use the confirmation below.
-Compute Wilson on hits and percentile limits on the SE ratio with 9999 paired resamples of
-estimate and SE (seed [39638403,j,thin,coordinate], coordinates in sorted report-name order,
-first split before median). Treat an unavailable fit as a failure in the ordinary denominator,
-report withholding separately and diagnose any undefined spread. Use the first 1000 for the
-prespecified decision. One inconclusive result triggers an independent 3000-draw confirmation
-starting at i=1000 at the same thresholds. If still ambiguous return for review.
-No clearance by repeated looks. Diagnose a clear miss before repair or registration. No coverage shortfall narrative before 3000 disjoint confirmation draws. No new registered
-gate, ladder, control power or sizing claim. Follow guide/studies.md Red cells on any invalidated verdict. Never alter a floor or add draws to rescue a red cell.
+[Static and regimen replays](evidence/static.txt), declared replicates 0, 1 and 2 in each set below.
+Of 66 fits only D dynamic moved (both estimators on all three draws, length ×1.0050–1.0056).
+No additional cell identified. The other 16 candidates stand. No indication that a passing verdict is false.
 
-[Smoke](probes/smoke.txt), three draws per combination including inversion, one thread, peak 257 MiB. Seconds per ordinary/thin draw by j are .677/.599, .500/.729, .109/.135,
-.365/.271. Total .94 CPU-h per block, reserve 2. Eight shards by j and law, each under .41 CPU-h with reserve, one core each, at most three concurrent on 4 cores/14 GB.
-Confirmation, if needed, costs up to 2.82 CPU-h more in three such blocks. Registered reruns 0 CPU-h. Replay and pairing fit time .086 CPU-h excluding imports.
+| study | fits checked |
+|---|---|
+| repeated-crossfit-tmle | binary and continuous primaries, correctly_specified calibration |
+| adaptive-iptw-repeats | known_arms_repeated primary and both pd_repeats arm calibrations |
+| longitudinal-repeated-crossfit | D LTMLE and SDR, S and C primaries, calibration_c |
+| structural-nested-mean-repeated | s2, h, p, m primaries |
+| ctmle-oat-per-arm | binary_repeats__correctly_specified, inference withheld |
+| ctmle-oat-per-arm-parametric-crossfit | repeats group |
+| longitudinal-repeated-outcome, longitudinal-repeated-sdr, longitudinal-repeated-ipsi | censored_repeated_outcome for the first, repeated_folds_1 and repeated_folds_5 for both others. One split each |
+
+[Cell index](probes/cells.txt) lists cells and support references. Every gate outside these fitted sets and every floor remains untested.
+The source filter can miss indirect calls. Repeat the inventory on merged code, including X352 ratios.
+Add any further moving cells to recorded-before.md and their evidence pages. Rerun only to fix a study or on strong evidence against its verdict.
+
+### Screen
+
+Commit draws after implementation review. No new registration. The thin laws alone cannot detect the omission.
+In [200 draws per law](evidence-review/screen.txt) main covered .935–.950 and only 0–12.5% of fits
+had an addition in any split. Keep those laws for X413 and test the fault separately.
+
+Use the laws and fit settings in [smoke.py](probes/smoke.py) for ordinary and thin and [fault.py](evidence/fault.py) for the fault.
+Replace their development seeds and read the built intervals.
+For each j and law use NumPy default_rng([39638402,i,j,law]), i=0…999, law=0,1,2 in that order.
+Draw the split seed first as in fresh(). Fit once per draw. Read each of the ten comparisons separately at 95%.
+
+| j, fit | ordinary | thin | fault |
+|---|---|---|---|
+| 0 targeted AI, 1 one_step AI, n=4000 | P(S)=.5, risk in S .3 | .25, .1 | .05, .1 |
+| 2 TMLE, n=6000 | two_ways, two minus one −.0114 | hidden_side with risks .16/.05, rule minus always −.011 | original hidden_side, .03/.05, +.002 |
+| 3 LTMLE, n=3000 | policy_pair, c._policy_truth() | two_stochastic with risks 01=.014, 10=.024, truth .0014 | original two_stochastic, .0007/.0016, truth .000126 |
+
+AI has g=.1, risk .2 outside S, five folds. Compare S and .9S against never (truth 0),
+first split and median of five for each form. For j=2,3 take the median of three two-fold splits.
+Keep the original outcomes on fault laws. Record points, SEs, limits, misses by side, split additions,
+statuses, cautions and failures. Count withholding separately.
+
+- Ordinary coverage ≥.925 over all attempts (unavailable counts as a miss). Require mean SE divided by sample SD
+  of estimates in [.93,1.07]. Use paired available rows. Diagnose missing pairs or undefined spread before clearance.
+- Thin coverage ≥.90 among shown fits without a caution under frozen X413 rules. Also report all shown.
+  Await missing caution counts. Fewer than 200 silent fits is inconclusive.
+- Fault coverage ≥.925 over **all shown fits**, including cautions. On those same draws main's upper
+  95% Wilson limit must be below .90. Reproduce §1 main from the same fits, before the AI addition or skew
+  change and with the old median variance and reference (influence.py:6182,6230). Check against main on development data.
+  Require matching display status. Investigate any loss or failure before clearance. Also report skew alone with T removed.
+
+Require the whole uncertainty interval strictly inside the allowed range. Use two-sided 95% Wilson limits for coverage. For the ratio use 95% percentile limits from 9999 paired resamples
+of point and SE, seed [39638403,j,law,coordinate,stage], sorted names from zero, first split before median,
+stage 0 then 1. An interval wholly on the wrong side stops the screen.
+Touching or straddling a threshold is inconclusive. Confirm only unresolved checks once on 3000 independent
+draws (i=1000…3999), same rules, no pooling. Return remaining ambiguity for review.
+Diagnose a clear miss before repair or registration. Require disjoint confirmation before claiming a shortfall.
+Follow guide/studies.md on red cells. Never relax a floor or add draws to rescue one.
+
+[Exact binomial probabilities](evidence/limits.txt) from [limits.py](evidence/limits.py), conditional on the indicated
+denominator. Each row gives the chance of clearing that check at its boundary and at a design rate.
+Overall probabilities include confirmation only after ambiguity.
+
+| check | hits to clear at 1000 / 3000 | boundary, first / overall | design rate, first / overall |
+|---|---|---|---|
+| ordinary or fault repair | ≥942 / ≥2804 | .925, .0208 / .0422 | .95, .8894 / .99999 |
+| thin, if all silent | ≥919 / ≥2733 | .90, .0231 / .0445 | .935, .9802 / >.99999 |
+| fault main | ≤881 / ≤2667 | .90, .0278 / .0518 | .86, .9769 / >.99999 |
+
+At .98 repair and .86 main with all fits shown, the chance of clearing both fault checks at 1000 exceeds .976
+by the union bound, without assuming independence. Across ten such pairs the bound is .768 initially and >.99999 after confirmation.
+A .90 repair clears the .925 check with probability
+.00000136. These are per comparison. At 200 silent fits require 189 hits.
+For roughly normal estimates and stable SEs the ratio's half-width near 1 is about .044 at 1000.
+Even a ratio outside roughly .975–1.025 but inside the target range often needs confirmation.
+[Ordinary ratios](evidence-review/screen.txt) were .989 (200 point fits) and 1.020 (1300 longitudinal).
+At 1.020 the approximate chance of clearing on 1000 is .57, on a fresh 3000 .96. Use the bootstrap to decide.
+
+[Development hits](evidence/fault.txt), root 39638971, i=0…119, 120 shown per comparison.
+Each entry gives main / skew alone / repair. These draws have no vote in the screen.
+
+| comparison | first split | median |
+|---|---|---|
+| targeted S | 100/101/120 | 101/101/120 |
+| targeted .9S | 101/101/119 | 101/101/119 |
+| one_step S | 97/100/118 | 98/99/117 |
+| one_step .9S | 101/101/119 | 101/101/119 |
+| hidden_side | — | 101/101/120 |
+| two_stochastic | — | 85/87/120 |
+
+[Ordinary and thin timings](probes/smoke.txt) give .94 CPU-hours. Fault draws took 1.023, 1.138, .175 and .340
+CPU-seconds by j, adding .74 hours. Estimate 1.68 CPU-hours for 12 sets of 1000 and up to 5.05 more
+for confirmation (6.74 total rounded up). Reserve twice that for timing variation and resampling.
+One thread per set, at most two at once, peak measured 257 MiB each. Registered reruns cost zero.
 
 ## 6. Plots and assessment
 
@@ -320,16 +432,14 @@ availability. Exercise a forest display, interval-dependent refuter, positivity 
 
 Update docs/technical-reference/inference.md:137–287, adaptive-iptw.md:207,491, method-evidence/{adaptive-iptw,adaptive-iptw-repeats,adaptive-iptw-pairing,repeated-cross-fitted-longitudinal}.md
 and the median, covariance, contrast and variance-source docstrings. State assumptions, user responsibility for learner validation, limits and screen results. Remove stale
-omission language. There is no X396 or X384 entry to remove in docs/roadmap.md.
+omission language. Explain the .3 boundary for eligible static arms, unchanged support, and why a repeated
+ate can widen at unchanged SE. Give the first-split and benchmark comparisons in §2a.3 and the cost on thin data.
+Show which subtraction retains the check and how a direct band uses the base.
 
 ## 8. Order and dependencies
 
-X334 landed. Land reviewed X352 first. It finds main's curve-only median and supplies the common helper, signed slopes, natural-course records, median provenance and transform readers.
-Its build report leaves tilted exact changes, scoring and rejection boundaries under review. Do not settle those by collapsing splits here. X396 then adds the separate AI regime records,
-X384 in the same change extends that helper to implicit differences and several decisions. If X352 review already generalized it, verify §4 instead of duplicating it. X413 owns cautions.
-
-## 9. Open questions
-
-Use one complete-variance rule? Yes, even for several decisions. Restore supported or tune the flag? No. Does the pairing test validate the supplement? No, it checks the curve.
-Run the independent challenge on this plan before coding. Review the implementation before
-launching the screen. Withhold any new coverage claim until that screen has a reading.
+Wait for independent reading of this plan and merge of X352. Use its common helper, signed slopes,
+natural-course records, median provenance and transform readers. Leave tilt and scoring decisions to X352.
+Build X396's AI records and X384's extension to implicit differences and several decisions together.
+Test any part X352 already covers. X413 owns cautions. Review the implementation before launching the
+screen. Withhold new coverage claims until the screen has a reading.
