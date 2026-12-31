@@ -27,7 +27,9 @@ def law(n,K,b,grp=None,wrong=False,base=-1.):
     return dict(draw=draw,K=K,t=t,grp=bool(grp))
 LAWS={"V1 good n300 k2":lambda:law(300,2,.4),"V2 good n1000 k3":lambda:law(1000,3,.4),"V3 fair n500 k2":lambda:law(500,2,.9),"V4 poor n1000 k2":lambda:law(1000,2,1.8),
  "V5 group at visit 2 n2000":lambda:law(2000,2,.4,(.06,2,.02,.6),base=-2.),"V6 group at visit 1 n2000":lambda:law(2000,2,.4,(.04,1,.03,.6),base=-2.),"V7 fair n600 k3":lambda:law(600,3,.9),
- "V8 wrong fair n1000 k2":lambda:law(1000,2,.9,wrong=True),"V9 fair n3000 k3":lambda:law(3000,3,.9),"V10 group .1 weak n3000 k3":lambda:law(3000,3,.3,(.1,3,.05,.4),base=-1.5)}
+ "V8 wrong fair n1000 k2":lambda:law(1000,2,.9,wrong=True),"V9 fair n3000 k3":lambda:law(3000,3,.9),"W1 group visit 1 n3000 k3":lambda:law(3000,3,.3,(.05,1,.06,.5),base=-2.),"W2 group visit 2 n4000 k3":lambda:law(4000,3,.3,(.02,2,.04,.7),base=-2.),
+ "W3 fair n1500 k2":lambda:law(1500,2,.8),"W4 good n600 k4":lambda:law(600,4,.3),"W5 group weak n1000 k2":lambda:law(1000,2,.3,(.15,1,.08,.4),base=-1.5),"W6 wrong good n1500 k3":lambda:law(1500,3,.5,wrong=True),
+ "V10 group .1 weak n3000 k3":lambda:law(3000,3,.3,(.1,3,.05,.4),base=-1.5)}
 C={}
 def dec(c,g): v=c*c/g; i=np.argsort(-v); s=v[i].cumsum(); return g[i][:s.searchsorted(s[-1]/2)+1].sum()
 def one(z):
@@ -46,14 +48,20 @@ def one(z):
     rows=[]; Dn={}
     for key,e in E.items(): Dn[key]=np.asarray(e.influence_curve)
     def cnt(a,D):
-        c=np.ones(n); on=np.ones(n,bool); m=np.inf; R=0.
+        c=np.ones(n); on=np.ones(n,bool); m=np.inf; R=0.; ag=[g if a else 1-g for g in G]
+        # rho[t]: the chance to stay on the plan after visit t, a weighted harmonic mean over the rows still on it
+        st=[np.ones(n,bool)]; cw=[np.ones(n)]
+        for t in range(K): st.append(st[-1]&(d[f"A{t+1}"].values==a)); cw.append(np.where(st[-1],cw[-1]/ag[t],0))
+        rho=[1.]*K
+        for t in range(K-2,-1,-1):
+            z=st[t+1]; rho[t]=rho[t+1]*(cw[t+1][z].sum()/(cw[t+1][z]/ag[t+1][z]).sum() if z.any() else 0.)
         for t in range(K):
             g=G[t] if a else 1-G[t]; z=on
             if not z.any(): return 0.,99.
             q=np.full(z.sum(),d.Y[on].mean() if t else d.Y.mean()); full=np.zeros(z.sum())
             m=min(m,dec(c[z],g[z])); 
             # curve of the rows still at risk; rows off the plan keep their part in the rest
-            Dz=D[z]; s,_,_=scan_sub(c[z],g[z],q,Dz,D,n); R=max(R,s)
+            Dz=D[z]; s,_,_=scan_sub(c[z],g[z],q,Dz,D,n,rho[t]); R=max(R,s)
             on=on&(d[f"A{t+1}"].values==a); c=np.where(on,c/g,0)
         return m,R
     for key,e in E.items():
@@ -64,9 +72,9 @@ def one(z):
         rows.append((k,key.split("_")[0]+(":"+("always" if "always" in key and "vs" not in key else "never") if key.startswith("ey") else ""),float(ci[0]<=T<=ci[1]) if ci is not None and np.isfinite(ci[0]) else np.nan,v[0],v[1],""))
     return rows
 from reach import I
-def scan_sub(c,g,q,Dz,D,n):
+def scan_sub(c,g,q,Dz,D,n,rho=1.):
     w=c/g; k=np.argsort(-w,kind="stable"); h,w,g2,q=c[k],w[k],g[k],q[k]; D2=Dz[k]**2; tot=(D**2).sum()
-    a=h.cumsum(); m=a*a/np.maximum((w*w*g2).cumsum(),1e-300); s=a/n; rest=np.sqrt(np.maximum(tot-D2.cumsum(),1e-12*tot))/n
+    a=h.cumsum(); m=rho*a*a/np.maximum((w*w*g2).cumsum(),1e-300); s=a/n; rest=np.sqrt(np.maximum(tot-D2.cumsum(),1e-12*tot))/n
     qb=(q*h).cumsum()/a; qb=np.clip(np.minimum(qb,1-qb),.01,.5); ok=m<=25
     if not ok.any(): return 0.,0,0
     return float((s[ok]/rest[ok]/np.exp(I(np.c_[m[ok],qb[ok]]))).max()),0,0
