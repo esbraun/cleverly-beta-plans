@@ -3,9 +3,9 @@
 ## Current state
 
 - State: built, reviewed and repaired. [Review](independent-review.md).
-- Branches, PRs and running jobs: cleverly-tmle PR 1382 (branch `claude/project-thread-sm9yay`, head f00c0d6c), which replaces PR 1380.
+- Branches, PRs and running jobs: cleverly-tmle PR 1382 (branch `claude/project-thread-sm9yay`, head 831dd8b5), which replaces PR 1380.
 - Open decisions: none.
-- Next step: a reading of f00c0d6c, then clear the hold, green CI, merge, close the row.
+- Next step: a reading of 831dd8b5, then clear the hold, green CI, merge, close the row.
 
 ## Log
 
