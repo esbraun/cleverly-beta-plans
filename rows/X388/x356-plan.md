@@ -1,14 +1,16 @@
+A copy of the plan of X356, rev 5, kept because this row builds on it. X356 is [closed](../../archive/closed/2026-12-31-X356.md); its other files are at plans `4603ade11`, folder `rows/X356`.
+
 # X356 plan: reduced regressions that do not depend on where a modifier starts
 
-Rev 5, 2026-12-30, after the second round of the [independent review](independent-plan-review-repeat.md) and its [check](independent-plan-review-repeat-check.md). The rule of rev 4 is unchanged. The promise is narrower, the condition for the interval is sharper, and the numbers of law `two` in 2a.1 are corrected: rev 4 had measured them at a tenth of the stated SD.
-Rev 4, 2026-12-30, after the [first round](independent-plan-review.md) and its [check](independent-plan-review-check.md): 5 blockers, 5 majors. It replaced the rule of rev 3 (`e9edc62ea`).
-Code read at cleverly-tmle `fcae02df9`. It builds on [X359](x359-plan.md) rev 5, which is final and being built. **S2 today, S3 once X359 has merged** (what is left hits only reduced learners that the user chooses, whose fits read `experimental` or have no interval), statistical ([early challenge](../../guide/early-challenge.md)): it changes the estimate and standard error of guarded `DRTMLE(effect_modification=)` fits whose reduced learner is not linear in its target.
+Rev 5, 2026-12-30, after the second round of the independent review and its check. The rule of rev 4 is unchanged. The promise is narrower, the condition for the interval is sharper, and the numbers of law `two` in 2a.1 are corrected: rev 4 had measured them at a tenth of the stated SD.
+Rev 4, 2026-12-30, after the first round and its check: 5 blockers, 5 majors. It replaced the rule of rev 3 (`e9edc62ea`).
+Code read at cleverly-tmle `fcae02df9`. It builds on X359 rev 5, which is final and being built. **S2 today, S3 once X359 has merged** (what is left hits only reduced learners that the user chooses, whose fits read `experimental` or have no interval), statistical (early challenge): it changes the estimate and standard error of guarded `DRTMLE(effect_modification=)` fits whose reduced learner is not linear in its target.
 
 ## 0. Sources
 
 | source | locator read | what it gives |
 | --- | --- | --- |
-| [X359 plan](x359-plan.md) rev 5 | sections 1 to 5 | the two forms this row changes, their argument, and their conditions |
+| X359 plan rev 5 | sections 1 to 5 | the two forms this row changes, their argument, and their conditions |
 | cleverly-tmle `docs/technical-reference/conditional-effects.md` | "The DR-TMLE projection" | each term is a known-weight mean of an arm regression |
 
 No paper is needed: section 2 uses only that the treatment probabilities are declared, or claims no interval.
@@ -40,15 +42,15 @@ No paper is needed: section 2 uses only that the treatment probabilities are dec
 - the intercept of a repeated fit at another origin, which is another parameter whose median over splits is taken by itself, as for every projection;
 - simultaneous bands, which depend on the set of coefficients;
 - a pass of `score_check` when (8) was stopped before it was solved. Its bar compares raw scores with the largest standard error, for every projection and also with `guard=()`;
-- designs that the rank check refuses ([X388](../X388/scope.md)).
+- designs that the rank check refuses (X388).
 
-**Unchanged, bit for bit:** `guard=()`, arm means, every other estimator. Reduced learners that are linear in their targets move by rounding only, as far as this transform goes. The separate repair of the pooled training index (`c9936ea6`, [review](independent-review.md)) moves pooled fits with declared probabilities by more, also linear ones.
+**Unchanged, bit for bit:** `guard=()`, arm means, every other estimator. Reduced learners that are linear in their targets move by rounding only, as far as this transform goes. The separate repair of the pooled training index (`c9936ea6`, review) moves pooled fits with declared probabilities by more, also linear ones.
 
 ## 2. Theory
 
 **The transform.** Weights `w` with mean 1. Put the constant column first when there is one, keep the declared order otherwise. Scale each column to unit weighted length, take `R` from the QR factors of `√(w/n) φ` with a positive diagonal, and `T = R⁻¹` with the scales, all in the order with the constant first. If `φ' = φB` with `B` upper triangular and a positive diagonal in that order, then `R' = RB` and `φ'T' = φT`: the same columns. No division by a weight, so a row of weight zero is evaluated and takes no part. No eigenvector, tie, sign rule or rounding.
 
-**Declared probabilities.** With `Q̃_r,a` fitted to `Z(Y − Q̄¹)`, the fit reads `Q_r,a = Q̃_r,a T⁻¹` in `C`. X359's argument asks nothing of `Q_r` but that it is a function of `W` and the training rows with an `L_2` limit, right or wrong, cross-fitted or in a Donsker class: `E[1{A = a} − g_0,a | W] = 0` gives `P_0 C = 0` for each such function. So the point, the curve and the remainder keep their form, and the linear-remainder condition holds because the probabilities are declared.
+**Declared probabilities.** With `Q̃_r,a` fitted to `Z(Y − Q̄¹)`, the fit reads `Q_r,a = Q̃_r,a T⁻¹` in `C`. X359's argument asks nothing of `Q_r` but that it is a function of `W` and the training rows with an `L_2` limit, right or wrong, cross-fitted or in a Donsker class: `E1{A = a} − g_0,a | W = 0` gives `P_0 C = 0` for each such function. So the point, the curve and the remainder keep their form, and the linear-remainder condition holds because the probabilities are declared.
 `T` adds one thing: with folds it reads held-out rows, through `p(p + 1)/2` weighted means of products of the basis. These converge, and `T` is a smooth function of them when the terms are not collinear, so it has a fixed limit `T_0`. A vanishing `L_2` distance between the fitted functions at `T̂` and at `T_0` is not enough by itself, since `T̂` depends on the rows that the sum runs over. What is needed, for each fold `k` and arm `a`, is
 
 `n^{-1/2} Σ_{i in k} w_i (1{A_i = a} − g_0,a(W_i))/g_0,a(W_i) · {q_{-k,T̂}(W_i) − q_{-k,T_0}(W_i)} → 0` in probability.
@@ -60,7 +62,7 @@ No paper is needed: section 2 uses only that the treatment probabilities are dec
 
 The shared coefficients of (8) read outcomes and treatments, so conditioning on the covariates does not cover them. They need the same display with their own vector, whatever this row does. X359 states that condition as a vanishing change in `L_2`, which is too weak in the same way. The docs state the display once, for both vectors.
 
-**Estimated mechanism.** `Q_r` and `g_r2` are mapped back in the same way. The regression functions of two bases are linear combinations of each other, since `E[φ_j r | ·]` is linear in `φ`. The learner must be consistent for the *orthonormal* targets. A class that is closed under linear combinations is so for one basis when it is for the other; a monotone learner is not. (9) and (10) are solved on the span of their columns, which `T⁻¹` does not change in exact arithmetic. X359 drops directions below 1e-9 of the largest after it scales the user's columns, so two codings can keep different directions when a direction is that thin. In 600 fits none did (2a.3). The interval stays withheld.
+**Estimated mechanism.** `Q_r` and `g_r2` are mapped back in the same way. The regression functions of two bases are linear combinations of each other, since `Eφ_j r | ·` is linear in `φ`. The learner must be consistent for the *orthonormal* targets. A class that is closed under linear combinations is so for one basis when it is for the other; a monotone learner is not. (9) and (10) are solved on the span of their columns, which `T⁻¹` does not change in exact arithmetic. X359 drops directions below 1e-9 of the largest after it scales the user's columns, so two codings can keep different directions when a direction is that thin. In 600 fits none did (2a.3). The interval stays withheld.
 
 **Why this basis.**
 
@@ -74,7 +76,7 @@ The shared coefficients of (8) read outcomes and treatments, so conditioning on 
 
 ## 2a. Early challenge
 
-Prototype: the corrected form of X359 with the nearest index, Q_r on the user's columns or on `Z` ([after359.py](evidence/after-X359/after359.py)), and its one-pass form ([est356.py](evidence/after-X359/est356.py)). All numbers: [results.txt](evidence/after-X359/results.txt). The modifier is recoded to have the mean and SD of the named measurement, so the data are the same in each row. Every coding in the tables passes the rank check in every draw (smallest reciprocal condition 7e-9).
+Prototype: the corrected form of X359 with the nearest index, Q_r on the user's columns or on `Z` (after359.py), and its one-pass form (est356.py). All numbers: results.txt. The modifier is recoded to have the mean and SD of the named measurement, so the data are the same in each row. Every coding in the tables passes the rank check in every draw (smallest reciprocal condition 7e-9).
 
 1. **Can it work at all?** Slope of the continuous modifier, trees with 40 rows a leaf, 1,000 rows, in sample; spread relative to the TMLE projection, and the mean SE over the spread:
 
@@ -115,17 +117,17 @@ Prototype: the corrected form of X359 with the nearest index, Q_r on the user's 
    | strata, missing outcomes, missing treatment, log ratio, bivariate, `one_step`, `evaluation=` | refused today, unchanged |
 
 3. **Which input would break the rule?**
-   - A balanced factor of 3, sorted or cycled, 600 to 60,000 rows, shifts of 2 to 300, permuted rows, weights with zeros: at most 5e-12 ([basis.py](evidence/after-X359/basis.py)). The designs that broke rev 3 are among them.
+   - A balanced factor of 3, sorted or cycled, 600 to 60,000 rows, shifts of 2 to 300, permuted rows, weights with zeros: at most 5e-12 (basis.py). The designs that broke rev 3 are among them.
    - A modifier and a near copy of it at reciprocal condition 1e-14, past what the rank check admits: 2e-9.
-   - *Tied tree splits.* With a continuous index, 800 tree fits with (8) solved again in each coding move by at most 1e-9 standard errors, and 32 boosting fits by 5e-10 ([gsinv.py](evidence/after-X359/gsinv.py)). A trial built with three probabilities and two exactly equal gains moves by 0.68 standard errors, in 13 of 20 row orders here and 7 of 20 in the review (`s1.py`). It does so today as well (10 of 20). Rounding the targets hides this case and creates others, so nothing is rounded.
+   - *Tied tree splits.* With a continuous index, 800 tree fits with (8) solved again in each coding move by at most 1e-9 standard errors, and 32 boosting fits by 5e-10 (gsinv.py). A trial built with three probabilities and two exactly equal gains moves by 0.68 standard errors, in 13 of 20 row orders here and 7 of 20 in the review (`s1.py`). It does so today as well (10 of 20). Rounding the targets hides this case and creates others, so nothing is rounded.
    - *A product before its factors* (`1, VU, V, U`, `V` shifted by 5, trees, five folds, three arms): the interaction moves by 0.0002 to 0.028 standard errors in 10 of 10 draws, against 0.004 to 0.55 on the user's columns, and by 0 with the factors first (`s0.py`).
-   - *The rank cut of the estimated form*: 600 fits with linear, cubic and tree reductions, solved wholly in the coded columns, keep the same number of directions at each origin and move by at most 2e-10 standard deviations ([estinv.py](evidence/after-X359/estinv.py)). The review gives two columns that differ by 1e-8 where the cut does depend on the coding.
+   - *The rank cut of the estimated form*: 600 fits with linear, cubic and tree reductions, solved wholly in the coded columns, keep the same number of directions at each origin and move by at most 2e-10 standard deviations (estinv.py). The review gives two columns that differ by 1e-8 where the cut does depend on the coding.
    - A learner that is not antisymmetric in its target: section 1 excludes it.
-4. **What ends the row?** Before any change, two fixed witnesses run on main with X359 merged: law `score`, continuous outcome, 1,000 rows, in sample, centred against 98.2 ± 0.9 ([witness.py](evidence/after-X359/witness.py)). In the prototype the slope moves by 0.99 standard errors under boosting at seed 9 and by 1.9 under trees at seed 5; over seeds 1 to 10 boosting moves it by 0.09 to 0.99, with a median of 0.35. Both witnesses must move by more than 0.5. If one does not, first check the fixture and X359's merged form. The row closes only if the median over the ten boosting seeds is below 0.05. If the probe of section 5 moves a registered cell by more than 1e-6 standard errors, a path was missed and the row stops until it is found.
+4. **What ends the row?** Before any change, two fixed witnesses run on main with X359 merged: law `score`, continuous outcome, 1,000 rows, in sample, centred against 98.2 ± 0.9 (witness.py). In the prototype the slope moves by 0.99 standard errors under boosting at seed 9 and by 1.9 under trees at seed 5; over seeds 1 to 10 boosting moves it by 0.09 to 0.99, with a median of 0.35. Both witnesses must move by more than 0.5. If one does not, first check the fixture and X359's merged form. The row closes only if the median over the ten boosting seeds is below 0.05. If the probe of section 5 moves a registered cell by more than 1e-6 standard errors, a path was missed and the row stops until it is found.
 
 ## 3. Code
 
-1. `effect_modification.py`: `orthonormal_terms(design, weights) -> (columns, transform)`, pure `numpy`, as in [basis.py](evidence/after-X359/basis.py), `gs`. When the constant is not declared first, `T` is a triangular matrix with its rows permuted. The function therefore returns the triangular factor, the scales and the order, and one helper maps back with them. A triangular solve on `T` itself would be wrong.
+1. `effect_modification.py`: `orthonormal_terms(design, weights) -> (columns, transform)`, pure `numpy`, as in basis.py, `gs`. When the constant is not declared first, `T` is a triangular matrix with its rows permuted. The function therefore returns the triangular factor, the scales and the order, and one helper maps back with them. A triangular solve on `T` itself would be wrong.
 2. `estimators/reduced.py`, `fit_reduced` (`:471`): `terms` (`:641-645`) becomes the first output, for `Q_r` and `g_r2`. `np.stack(term_values, 1)` and `np.stack(term_slabs, -1)` (after `:843`) are multiplied by `T⁻¹` on the term axis by that helper. `gr1` and carried families are left alone. `ReducedSet`, its slabs and every reader keep the user's columns. The docstring of `basis` says it.
 3. Nothing else. `drtmle.py` passes the same design.
 
@@ -165,9 +167,9 @@ No result class, option, family, estimand, engine or support-key value is added.
 
 | row | how they fit |
 | --- | --- |
-| [X359](x359-plan.md), merged as cleverly-tmle PR #1372 | **landed first.** On today's main the alternation reads the columns too and would hide the gain. X359 needs no edit for this row: its plan, tests and studies use a centred modifier or reductions that are linear in their targets, and its label for trees is `experimental` |
-| [X388](../X388/scope.md), free | any order, better after this row. It will admit body temperature in kelvin and calendar years, whose origins are 600 SDs away, where the fault is largest |
-| [X361](../X361/scope.md), free | arm means have no basis. No overlap |
+| X359, merged as cleverly-tmle PR #1372 | **landed first.** On today's main the alternation reads the columns too and would hide the gain. X359 needs no edit for this row: its plan, tests and studies use a centred modifier or reductions that are linear in their targets, and its label for trees is `experimental` |
+| X388, free | any order, better after this row. It will admit body temperature in kelvin and calendar years, whose origins are 600 SDs away, where the fault is largest |
+| X361, free | arm means have no basis. No overlap |
 
 ## 9. Open questions
 
