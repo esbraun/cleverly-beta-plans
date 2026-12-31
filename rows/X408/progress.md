@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: waiting for independent review of [Rev 1](plan.md) against f692d5fe.
+- State: [independent review](independent-plan-review.md) done, amendment due.
 - Branches: none created.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: the opening assumption in the plan.
-- Next step: independent challenge before implementation. Do not draw the reserved test.
+- Next step: amend the plan. Do not draw the reserved test.
 
 ## Log
 
