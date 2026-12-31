@@ -2,7 +2,7 @@
 
 2026-12-31. Read: cleverly-tmle `codex/x408` at `d0b9d0d0` with its table commit `4ec8bde8`, the [build report](build-report.md) and the [harness](evidence/harness/README.md), against [plan rev 3](plan.md).
 
-**Verdict: the library code follows the plan. 0 blockers, 1 major, 1 minor, both in the test harness and both repaired by the reviewer.** The major would have made a correct build fail the single final test. The reserved seed 40827031 is not drawn.
+**Verdict: the library code follows the plan. 0 blockers, 1 major, 1 minor, both in the test harness and both repaired by the reviewer.** A [later reading](reading-of-review-changes.md) found a blocker and a major in the harness that this review missed, so the harness is not cleared here. The major would have made a correct build fail the single final test. The reserved seed 40827031 is not drawn.
 
 **Before the draw** an independent reader who did not write them checks the two things the reviewer wrote: the merge with main and the harness repair. Then the plan names the three commits.
 
