@@ -1,7 +1,0 @@
-('msm[one]', 'msm[a]', 'msm[V]') -0.03923007440532007 (-0.17542086148148922, 0.09696071267084909)
-parent rcond 1.0171358707859159e-10 weighted failures [3, 13, 23, 24, 29]
-reciprocals [9.89903915e-11 9.96690881e-11 9.84948893e-11 9.97166779e-11
- 9.99546467e-11]
-unequal indices [3, 13, 23, 24, 29]
-max mapped change [6.37989661e-13 3.01536573e-13 2.35634290e-11] endpoint moves [-6.90619784e-12  6.90622559e-12]
-5 refinements suppressed for control, BASE values and endpoints restored

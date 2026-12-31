@@ -1,7 +1,0 @@
-('MSM', 0) 3
-('MSM', 2) 21
-('difference', 0) 1
-('difference', 2) 7
-('observed blip', 0) 3
-('observed blip', 2) 18
-condition failure, QR failure, invalid lengths, nonfinite loadings and relative zero boundary passed

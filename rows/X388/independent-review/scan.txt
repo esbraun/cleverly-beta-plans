@@ -1,8 +1,0 @@
-npcausal_stratified_incremental 711153 0 93953 []
-small_sample_wald 166986 0 13986 []
-asymmetric_wald 284970 0 23970 []
-hazard_multinode 310763 0 61963 []
-in_sample_design_width_longitudinal 3640249 0 255849 []
-structural_nested_mean_study 1741528 0 95928 []
-structural_nested_mean_repeated 2645468 0 273468 []
-directories 68 rows, nonfinite, with a failed replicate [71403223, 0, 819117]

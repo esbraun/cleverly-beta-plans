@@ -36,7 +36,7 @@ No external source supplies a premise. The influence curves are those of `docs/t
 
 The last one is decided in the fit, by the rule of section 2. The limits of 16 roundings and of 30 powers are policy. A score of single precision that was converted to double passes, whatever it lost before.
 
-**Out of scope:** working models that refuse a covariate in extreme units ([X388](../X388/scope.md)), and the Jacobian of the log-ratio interval ([X392](../X392/scope.md)). No estimand, option, stopping rule or shared tolerance changes. One label rule and one bound change, both for a fit that drops a direction (section 2, "The rank").
+**Out of scope:** working models that refuse a covariate in extreme units ([X388](../../archive/closed/2026-12-31-X388.md)), and the Jacobian of the log-ratio interval ([X392](../X392/scope.md)). No estimand, option, stopping rule or shared tolerance changes. One label rule and one bound change, both for a fit that drops a direction (section 2, "The rank").
 
 ## 2. Theory
 
