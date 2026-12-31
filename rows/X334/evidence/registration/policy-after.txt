@@ -1,0 +1,232 @@
+src\cleverly\_support_rows.py:344:#: The ``mtp-policy-variance`` option cells that license ``wald_policy`` on each row (Fix-5 plan,
+src\cleverly\_support_rows.py:352:#: ``mtp-policy-variance`` rows: the licence's reading and condition where :data:`POLICY_CELLS`
+src\cleverly\_support_rows.py:356:#: Notes of the default Wald interval from the ``mtp-policy-variance`` tail-size twins (Fix-5
+src\cleverly\_support_families\_exempt.py:14:    "correlated-contrast-interval": (
+src\cleverly\_support_families\_sdr.py:61:        "variance='policy_weighted' (mtp-policy-variance): conservative under plan p4, SE ratio "
+src\cleverly\_support_families\_build.py:392:POLICY_STUDY: Final[str] = "mtp-policy-variance"
+src\cleverly\_support_families\_mtp.py:37:        "variance='policy_weighted' is supported on this row (mtp-policy-variance)."
+src\cleverly\_support_families\_mtp.py:42:        "variance='policy_weighted' is supported on this row (mtp-policy-variance)."
+src\cleverly\_support_families\_mtp.py:73:    # mtp-policy-variance fits LTMLE at the number of R lmtp, so its LTMLE rows also cite the
+src\cleverly\_support_families\_mtp.py:107:        "With a learned classifier ratio, at submodel_alpha=0.99999, mtp-policy-variance reads "
+src\cleverly\_support_families\_mtp.py:111:        "variance='policy_weighted' (mtp-policy-variance): conservative, SE ratio 1.143 to "
+src\cleverly\_support_families\_mtp.py:121:        "variance='policy_weighted' (mtp-policy-variance): calibrated, SE ratio 0.992 to "
+src\cleverly\_support_families\_mtp.py:135:        "variance='policy_weighted' (mtp-policy-variance): conservative under plan p4, SE ratio "
+docs\user-guide\inference.md:617:| `variance="policy_weighted"` | for a continuous-dose policy, reports the larger of the usual standard error and one read at each row's policy dose. Not combined with `n_bootstrap` | `supported` where a support row licenses it ([policy-weighted variance study](../technical-reference/method-evidence/mtp-policy-variance.md)), otherwise `experimental` |
+docs\development\release-notes-0.2.6.md:69:  as the default's. The registered `mtp-policy-variance` study supports it as conservative or
+docs\roadmap.md:49:| 3 | heavy inverse weights | `X40-sdr-heavy-ratios`, `mtp-pricing-calibration`. Done on 2026-11-14 by the policy-weighted variance option ([study](technical-reference/method-evidence/mtp-policy-variance.md)); both stay as standing records |
+docs\roadmap.md:557:[`mtp-policy-variance`](technical-reference/method-evidence/mtp-policy-variance.md) study licenses
+docs\roadmap.md:559:The [new policy study](technical-reference/method-evidence/mtp-policy-variance.md#reported-intervals-for-policy-contrasts)
+docs\roadmap.md:625:[Omitted long matching line]
+docs\roadmap.md:642:[Omitted long matching line]
+docs\roadmap.md:644:[Omitted long matching line]
+tests\end_of_study_targets.py:31:_VARIANCE = "mtp-policy-variance"
+tests\tiers.py:315:        "mtp_policy_variance_design",
+tests\tiers.py:316:        "mtp_policy_variance_registration",
+src\cleverly\longitudinal\policy_variance.py:76:#: these settings are measured (``mtp-policy-variance``).
+src\cleverly\longitudinal\estimator.py:13765:        The registered study ``mtp-policy-variance`` measures it, and an estimate reads
+docs\technical-reference\longitudinal-tmle.md:4113:([`mtp-policy-variance`](method-evidence/mtp-policy-variance.md)). The
+docs\technical-reference\longitudinal-tmle.md:4174:**What it was validated against.** In [`mtp-policy-variance`](method-evidence/mtp-policy-variance.md)
+docs\technical-reference\longitudinal-tmle.md:4177:[reported contrast intervals](method-evidence/mtp-policy-variance.md#reported-intervals-for-policy-contrasts)
+docs\technical-reference\longitudinal-tmle.md:4187:pseudo-outcome learner that projects onto [0, 1]; the re-run in `mtp-policy-variance` reads 0.952
+docs\technical-reference\method-evidence\validation-grid.md:136:[Omitted long matching line]
+docs\technical-reference\method-evidence\validation-grid.md:241:[Omitted long matching line]
+docs\technical-reference\inference.md:183:The [correlated contrast study](method-evidence/correlated-contrast-interval.md) tests this construction.
+tests\unit\test_asymmetric_audit.py:810:    """``mtp-policy-variance`` publishes ``<twin>_policy`` from the twin's own fit, and no key
+tests\unit\test_asymmetric_audit.py:823:    record = band_rerun.record_for("mtp-policy-variance")
+docs\technical-reference\index.md:54:[Omitted long matching line]
+docs\technical-reference\index.md:90:[Omitted long matching line]
+tests\diagnostics\x337_outcome_floor\studies.csv:131:mtp-policy-variance,gated,screen,"its primary fits set .99999, the bound of R lmtp; its other fits follow the outcome",6,20,1e-05,23
+tests\unit\_recorded_floor.py:28:        "mtp-policy-variance",
+docs\technical-reference\method-evidence\index.md:195:mtp-policy-variance
+docs\technical-reference\method-evidence\index.md:343:correlated-contrast-interval
+docs\technical-reference\method-evidence\red-cells.md:53:| [policy-weighted variance for heavy density ratios](mtp-policy-variance.md) | `gated` | the coverage-floor controls of the tail-size twins that do not fail the 0.90 floor | `coverage-controls.csv`. The test requires every row to pass |
+tests\studies\x334_gates.py:34:CORRELATED = "correlated-contrast-interval"
+tests\studies\x334_gates.py:35:POLICY = "mtp-policy-variance"
+tests\studies\x334_fits.py:18:from tests.studies import canonical_mtp_policy_variance as m
+tests\studies\x334_fits.py:21:from tests.studies import mtp_policy_variance_properties as mp
+docs\technical-reference\method-evidence\mtp-policy-variance.md:47:Run `python -m tests.canonical.mtp_policy_variance.regenerate DIR --shard J`
+docs\technical-reference\method-evidence\mtp-policy-variance.md:216:(`tests/studies/mtp_policy_variance_screen.csv.gz`). The gated laws were held out of the screen.
+docs\technical-reference\method-evidence\mtp-policy-variance.md:250:`tests/studies/canonical_mtp_policy_variance.py`, recomputed from the committed rows by
+docs\technical-reference\method-evidence\mtp-policy-variance.md:251:`tests/unit/test_mtp_policy_variance_registration.py`).
+src\cleverly\inference\sparse.py:433:#: (``mtp-policy-variance``) and the BCa reading of the Fix-5 probes, which is no better than
+docs\technical-reference\method-evidence\mtp-boundaries.md:225:[`mtp-policy-variance`](mtp-policy-variance.md) study runs a gated twin of each.
+docs\technical-reference\method-evidence\mtp-boundaries.md:291:| the `p4_sdr` cell reports | the `SDR` interval runs short of nominal under heavy cumulative density ratios at n = 4,000, below twice the tail size. The cell stays red as the standing record `X40-sdr-heavy-ratios`. `variance="policy_weighted"` reads conservative on the same configuration ([`mtp-policy-variance`](mtp-policy-variance.md)) |
+docs\technical-reference\method-evidence\mtp-boundaries.md:292:| the `p4` standard error is short at n = 5,000 | the two `p4` rows of `boundaries_ltmle` read an SE ratio of 0.911 to 0.917 and coverage of 0.929 to 0.937, below twice the tail size. The rows pass the declared rule, and the re-run of this configuration in [`mtp-policy-variance`](mtp-policy-variance.md) reads the shortfall as chance. The twins at 104,400 rows pass |
+docs\technical-reference\method-evidence\mtp-pricing.md:71:[`mtp-policy-variance`](mtp-policy-variance.md) study runs a gated twin of each at the first
+docs\technical-reference\method-evidence\mtp-pricing.md:75:The [reported contrast intervals](mtp-policy-variance.md#reported-intervals-for-policy-contrasts)
+docs\technical-reference\method-evidence\mtp-pricing.md:330:[Omitted long matching line]
+tests\studies\support_cases.py:3153:    # Fix-5: the option fits of ``mtp-policy-variance`` that license ``wald_policy``.  Its LTMLE
+tests\studies\support_cases.py:3157:        (5, "mtp-policy-variance", "pricing_ltmle_tau5__option"),
+tests\studies\support_cases.py:3159:        (2, "mtp-policy-variance", "pricing_ltmle_tau2__option"),
+tests\studies\support_cases.py:3167:                "canonical_mtp_policy_variance.py:304",
+tests\studies\support_cases.py:3168:                "canonical_mtp_policy_variance",
+tests\studies\support_cases.py:3180:    policy = "mtp_policy_variance_properties"
+tests\studies\support_cases.py:3190:                "mtp-policy-variance",
+tests\studies\canonical_mtp_policy_variance.py:1:r"""Declaration and driver of the ``mtp-policy-variance`` study.
+tests\studies\canonical_mtp_policy_variance.py:41:The property families are in :mod:`tests.studies.mtp_policy_variance_properties`.
+tests\studies\canonical_mtp_policy_variance.py:50:``tests/studies/mtp_policy_variance_screen.csv.gz``, and
+tests\studies\canonical_mtp_policy_variance.py:119:  :mod:`tests.studies.mtp_policy_variance_properties`) re-read both on the pilot stream, inside
+tests\studies\canonical_mtp_policy_variance.py:170:SLUG = "mtp-policy-variance"
+tests\studies\canonical_mtp_policy_variance.py:175:    return named_seed(2026500501, "diagnostic", *labels)
+tests\studies\canonical_mtp_policy_variance.py:197:SCREEN_ROWS = ROOT / "tests" / "studies" / "mtp_policy_variance_screen.csv.gz"
+tests\studies\canonical_mtp_policy_variance.py:834:    :mod:`tests.studies.mtp_policy_variance_properties` declares the fit sets; the design test
+tests\studies\canonical_mtp_policy_variance.py:889:#: Every published property cell (:mod:`tests.studies.mtp_policy_variance_properties`).
+tests\studies\canonical_mtp_policy_variance.py:895:    artifacts=ROOT / "tests" / "canonical" / "mtp_policy_variance",
+tests\studies\canonical_mtp_policy_variance.py:896:    document="docs/technical-reference/method-evidence/mtp-policy-variance.md",
+tests\studies\canonical_mtp_policy_variance.py:906:    implementation="cleverly-mtp-policy-variance",
+tests\studies\canonical_mtp_policy_variance.py:921:    runner_module="tests.studies.canonical_mtp_policy_variance",
+tests\studies\canonical_mtp_policy_variance.py:922:    properties_module="tests.studies.mtp_policy_variance_properties",
+tests\studies\canonical_mtp_policy_variance.py:926:    failure_bound={"cleverly-mtp-policy-variance": FAILURE_BOUND},
+tests\studies\evidence\registry.py:43:    "tests/studies/canonical_mtp_policy_variance.py",
+tests\studies\evidence\registry.py:44:    "tests/studies/mtp_policy_variance_properties.py",
+tests\studies\evidence\registry.py:57:    "tests/studies/mtp_policy_variance_screen.csv.gz",
+tests\studies\evidence\registry.py:58:    "tests/studies/mtp_policy_variance_pilot.csv.gz",
+tests\studies\evidence\registry.py:779:    from tests.studies.canonical_mtp_policy_variance import STUDY as MTP_POLICY_VARIANCE
+tests\studies\evidence\red_cells.py:1105:    # (``mtp-policy-variance``); the rows stay red as standing records of the default interval.
+tests\studies\evidence\red_cells.py:1141:    # ``variance="policy_weighted"`` (``mtp-policy-variance``); the cell stays as a standing record.
+tests\studies\evidence\red_cells.py:1347:    "mtp-policy-variance": "the coverage-floor controls of the tail-size twins in coverage-controls.csv",
+tests\studies\correlated_contrast_interval.py:82:    slug="correlated-contrast-interval",
+tests\studies\correlated_contrast_interval.py:84:    document="docs/technical-reference/method-evidence/correlated-contrast-interval.md",
+tests\studies\correlated_contrast_interval.py:85:    anchor="correlated-contrast-interval",
+tests\studies\evidence\document.py:754:        # ``mtp-policy-variance``: an option row is judged on its coverage floor and its SE-ratio
+tests\studies\evidence\document.py:1832:#: The ``mtp-policy-variance`` families whose rows print coverage and the SE-ratio interval.
+tests\studies\evidence\asymmetric_refit.py:532:        # A key can also write a reported scenario of another name (``mtp-policy-variance``
+tests\studies\evidence\asymmetric_audit.py:185:    "mtp-policy-variance": "reported and unadjusted intervals checked on the same fits (X334)",
+tests\studies\evidence\descriptions.py:13707:#: ``mtp-policy-variance`` (Fix-5): ``variance="policy_weighted"`` on ``LTMLE`` and ``SDR``, and
+tests\studies\evidence\descriptions.py:13709:#: ``tests/studies/canonical_mtp_policy_variance.py`` and its properties module.
+tests\studies\evidence\descriptions.py:13710:_PV_SLUG = "mtp-policy-variance"
+tests\studies\evidence\descriptions.py:13711:IMPLEMENTATIONS["cleverly-mtp-policy-variance"] = (
+tests\studies\evidence\descriptions.py:21861:_CONTRAST_SLUG = "correlated-contrast-interval"
+tests\studies\longitudinal_width_cells.csv:70:G10.continuous,wald,wald,mtp-policy-variance,interval_calibration/p4_twin__correctly_specified,ate_regimen[p4 vs natural],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:71:G10.continuous,wald,wald,mtp-policy-variance,primary/p4_ltmle_tail,ate_regimen[p4 vs natural],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:72:G10.continuous,wald,wald,mtp-policy-variance,primary/p4_ltmle_tail,ey_regimen[p4],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:73:G10.continuous,wald_policy,policy,mtp-policy-variance,policy_variance/boundaries_ltmle_p4__ate__option,ate_regimen[p4 vs natural],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:74:G10.continuous,wald_policy,policy,mtp-policy-variance,policy_variance/boundaries_ltmle_p4__ey__option,ey_regimen[p4],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:199:G24.mtp.in_sample,wald,wald,mtp-policy-variance,interval_calibration/p4_sdr_twin__correctly_specified,ate_regimen[p4 vs natural],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:200:G24.mtp.in_sample,wald,wald,mtp-policy-variance,primary/p4_sdr_tail,ate_regimen[p4 vs natural],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:201:G24.mtp.in_sample,wald,wald,mtp-policy-variance,primary/p4_sdr_tail,ey_regimen[p4],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:202:G24.mtp.in_sample,wald_policy,policy,mtp-policy-variance,policy_variance/boundaries_sdr_p4__ate__option,ate_regimen[p4 vs natural],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:203:G24.mtp.in_sample,wald_policy,policy,mtp-policy-variance,policy_variance/boundaries_sdr_p4__ey__option,ey_regimen[p4],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:474:G39.ltmle.tau2,wald_policy,policy,mtp-policy-variance,policy_variance/pricing_ltmle_tau2__ate__option,ate_regimen[price_down vs natural_prices],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:475:G39.ltmle.tau2,wald_policy,policy,mtp-policy-variance,policy_variance/pricing_ltmle_tau2__ey__option,ey_regimen[price_down],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:484:G39.ltmle.tau5,wald,wald,mtp-policy-variance,interval_calibration/up_oracle_tau5_twin__correctly_specified,ate_regimen[price_up vs natural_prices],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:485:G39.ltmle.tau5,wald,wald,mtp-policy-variance,primary/pricing_ltmle_tau5_tail,ate_regimen[price_down vs natural_prices],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:486:G39.ltmle.tau5,wald,wald,mtp-policy-variance,primary/pricing_ltmle_tau5_tail,ey_regimen[price_down],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:493:G39.ltmle.tau5,wald_policy,policy,mtp-policy-variance,policy_variance/pricing_ltmle_tau5__ate__option,ate_regimen[price_down vs natural_prices],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:494:G39.ltmle.tau5,wald_policy,policy,mtp-policy-variance,policy_variance/pricing_ltmle_tau5__ey__option,ey_regimen[price_down],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:500:G39.sdr.tau2,wald_policy,policy,mtp-policy-variance,policy_variance/pricing_sdr_tau2__ate__option,ate_regimen[price_down vs natural_prices],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:501:G39.sdr.tau2,wald_policy,policy,mtp-policy-variance,policy_variance/pricing_sdr_tau2__ey__option,ey_regimen[price_down],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:507:G39.sdr.tau5,wald,wald,mtp-policy-variance,primary/pricing_sdr_tau5_tail,ate_regimen[price_down vs natural_prices],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:508:G39.sdr.tau5,wald,wald,mtp-policy-variance,primary/pricing_sdr_tau5_tail,ey_regimen[price_down],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:513:G39.sdr.tau5,wald_policy,policy,mtp-policy-variance,policy_variance/pricing_sdr_tau5__ate__option,ate_regimen[price_down vs natural_prices],10,1.0,1.0
+tests\studies\longitudinal_width_cells.csv:514:G39.sdr.tau5,wald_policy,policy,mtp-policy-variance,policy_variance/pricing_sdr_tau5__ey__option,ey_regimen[price_down],10,1.0,1.0
+tests\studies\mtp_boundary_pilot.py:18:from tests.studies import mtp_policy_variance_properties as study
+tests\studies\mtp_policy_variance_properties.py:1:r"""Property families of the ``mtp-policy-variance`` study.
+tests\studies\mtp_policy_variance_properties.py:3:The driver and the record are :mod:`tests.studies.canonical_mtp_policy_variance`.  Each fit set
+tests\studies\mtp_policy_variance_properties.py:46::data:`~tests.studies.canonical_mtp_policy_variance.CONTROL_SE_FACTOR`, chosen by the same rule
+tests\studies\mtp_policy_variance_properties.py:50:``tests/unit/test_mtp_policy_variance_design.py`` from the committed pilot (:data:`PILOT_ROWS`).
+tests\studies\mtp_policy_variance_properties.py:92:from tests.studies import canonical_mtp_policy_variance as study
+tests\studies\mtp_policy_variance_properties.py:97:from tests.studies.canonical_mtp_policy_variance import (
+tests\studies\mtp_policy_variance_properties.py:167:PILOT_ROWS = ROOT / "tests" / "studies" / "mtp_policy_variance_pilot.csv.gz"
+tests\studies\mtp_policy_variance_properties.py:1361:# Rules S1 to S4 (the module docstring of :mod:`tests.studies.canonical_mtp_policy_variance`).
+tests\studies\outcome_floor_targeting_law.py:49:from tests.studies import canonical_mtp_policy_variance as policy_variance
+tests\studies\outcome_floor_targeting_law.py:722:    """``pricing``: the plan ``price_down`` of ``mtp-policy-variance``, at the shipped floor.
+tests\studies\outcome_floor_targeting.py:79:  ``mtp-policy-variance`` on its option rows: a bias inside ±.25 SD, a coverage of at least .90, a lower
+tests\studies\outcome_floor_targeting.py:866:        "tests/studies/canonical_mtp_policy_variance.py",
+tests\unit\test_method_evidence.py:2664:        # ``mtp-policy-variance``: restated from the declaration in the driver's docstring
+tests\unit\test_method_evidence.py:3332:        # ``mtp-policy-variance``: an option positive answers to its bias, the coverage floor,
+tests\unit\test_method_evidence.py:3862:        # ``mtp-policy-variance``: the learned-classifier Wald twin, SDR's default pseudo
+tests\unit\test_method_evidence.py:4261:            # ``mtp-policy-variance``: its truth rows are tail-size twins, declared to pass on
+tests\unit\test_mtp_policy_variance_design.py:1:"""The declaration of the ``mtp-policy-variance`` study, before its run.
+tests\unit\test_mtp_policy_variance_design.py:23:from tests.studies import canonical_mtp_policy_variance as study
+tests\unit\test_mtp_policy_variance_design.py:26:from tests.studies import mtp_policy_variance_properties as properties
+tests\unit\test_mtp_tail_size.py:389:    twins of check 2 belong to mtp-policy-variance, which declares them.
+tests\unit\test_mtp_policy_variance_registration.py:1:"""The regime contrast the ``mtp-policy-variance`` page publishes, from the committed rows.
+tests\unit\test_mtp_policy_variance_registration.py:16:from tests.studies.canonical_mtp_policy_variance import regime_contrast
+tests\unit\test_mtp_policy_variance_registration.py:20:ARTIFACTS = ROOT / "tests" / "canonical" / "mtp_policy_variance"
+tests\unit\test_mtp_policy_variance_registration.py:83:        ROOT / "docs" / "technical-reference" / "method-evidence" / "mtp-policy-variance.md"
+tests\unit\test_outcome_floor_targeting_design.py:23:from tests.studies import canonical_mtp_policy_variance as policy_variance
+tests\unit\test_outcome_floor_targeting_design.py:24:from tests.studies import mtp_policy_variance_properties as policy_properties
+tests\unit\test_point_only_scenarios.py:132:    from tests.studies import adaptive_tmle_trial, canonical_mtp_policy_variance
+tests\unit\test_point_only_scenarios.py:146:    for record in (adaptive_tmle_trial.STUDY, canonical_mtp_policy_variance.STUDY):
+tests\unit\test_policy_variance.py:619:        assert "mtp-policy-variance" in estimate.support.evidence
+tests\unit\test_support_rows.py:65:    # Fix-5: ``variance="policy_weighted"``, licensed from ``mtp-policy-variance``.
+tests\unit\test_regenerated_study_routes.py:35:    "mtp-policy-variance": ("canonical_mtp_policy_variance", "mtp_policy_variance_properties"),
+tests\canonical\asymmetric-audit-screen.csv:61:correlated-contrast-interval,neutral,0,0,0,0.0,,,0,,,0,,0,
+tests\canonical\asymmetric-audit-screen.csv:174:mtp-policy-variance,current,0,0,0,0.0,,,0,,,0,,0,reported and unadjusted intervals checked on the same fits (X334)
+tests\canonical\clause-bindings.csv:2467:mtp-policy-variance,interval_calibration,coverage in calibration band,bias
+tests\canonical\clause-bindings.csv:2468:mtp-policy-variance,interval_calibration,noise se ratio below band,se_high
+tests\canonical\clause-bindings.csv:2469:mtp-policy-variance,interval_calibration,se ratio below band,se_high
+tests\canonical\clause-bindings.csv:2470:mtp-policy-variance,interval_calibration,se ratio in calibration band,se/0.05
+tests\canonical\clause-bindings.csv:2471:mtp-policy-variance,policy_calibration,bias equivalent,bias
+tests\canonical\clause-bindings.csv:2472:mtp-policy-variance,policy_calibration,coverage floor,coverage/0.5
+tests\canonical\clause-bindings.csv:2473:mtp-policy-variance,policy_calibration,coverage floor control below ceiling,se_high
+tests\canonical\clause-bindings.csv:2474:mtp-policy-variance,policy_calibration,se ratio above clause,se_low
+tests\canonical\clause-bindings.csv:2475:mtp-policy-variance,policy_calibration,se ratio below clause,se_high
+tests\canonical\clause-bindings.csv:2476:mtp-policy-variance,policy_calibration,se ratio clause,se_high
+tests\canonical\clause-bindings.csv:2477:mtp-policy-variance,policy_variance,bias equivalent,bias
+tests\canonical\clause-bindings.csv:2478:mtp-policy-variance,policy_variance,coverage floor,coverage/0.5
+tests\canonical\clause-bindings.csv:2479:mtp-policy-variance,policy_variance,coverage floor control below ceiling,se_high
+tests\canonical\clause-bindings.csv:2480:mtp-policy-variance,policy_variance,coverage reaches nominal,coverage/0.925
+tests\canonical\clause-bindings.csv:2481:mtp-policy-variance,policy_variance,se ratio above clause,se_low
+tests\canonical\clause-bindings.csv:2482:mtp-policy-variance,policy_variance,se ratio clause,se_high
+tests\canonical\clause-bindings.csv:2483:mtp-policy-variance,policy_variance,wald coverage below nominal,se_high
+tests\canonical\clause-bindings.csv:2595:correlated-contrast-interval,contrast_interval,above,extra|above|contrast_interval|rare_tilt|shift
+tests\canonical\clause-bindings.csv:2596:correlated-contrast-interval,contrast_interval,below,extra|below|contrast_interval|rare_tilt|shift
+tests\canonical\clause-bindings.csv:2597:correlated-contrast-interval,contrast_interval,ceiling,se_high
+tests\canonical\clause-bindings.csv:2598:correlated-contrast-interval,contrast_interval,floor,se_low
+tests\canonical\clause-bindings.csv:2599:correlated-contrast-interval,contrast_interval,length,extra|length|contrast_interval|hidden_side|scale
+tests\canonical\clause-bindings.csv:2600:correlated-contrast-interval,contrast_interval,mover,extra|mover_covered|contrast_interval|low_correlation|scale
+tests\canonical\clause-bindings.csv:2601:correlated-contrast-interval,contrast_interval,none,extra|none_covered|contrast_interval|empty_side|scale
+tests\canonical\clause-bindings.csv:2602:correlated-contrast-interval,contrast_interval,plain,extra|plain_covered|contrast_interval|two_stochastic|scale
+tests\canonical\clause-bindings.csv:2603:correlated-contrast-interval,contrast_interval,reverse_above,extra|reverse_above|contrast_interval|thin_tilt|floor
+tests\canonical\clause-bindings.csv:2604:correlated-contrast-interval,contrast_interval,wald_above,extra|wald_above|contrast_interval|thin_tilt|floor
+tests\canonical\interval-audit-screen.csv:61:correlated-contrast-interval,neutral,5,5,0.00675,,,0,
+tests\canonical\interval-audit-screen.csv:174:mtp-policy-variance,neutral,20,19,0.005556,,,0,
+tests\canonical\mtp_policy_variance\performance-tests.csv:2:cleverly-mtp-policy-variance,atom_ltmle_tail,ate_regimen[p5 vs natural],1800,0.99,identity,0.0004600366065650908,-0.00036616125866243033,0.001286234471792612,0.003398460694866633,0.03384154238270101,True,0.9511111111111111,0.9365009991743507,0.9632720457571653,0.9,True,False,0.9825259727185416,0.9429456510541234,1.0260561799783545,0.057054348945876576,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:3:cleverly-mtp-policy-variance,atom_ltmle_tail_policy,ate_regimen[p5 vs natural],1800,0.99,identity,0.0004600366065650908,-0.00036616125866243033,0.001286234471792612,0.003398460694866633,0.03384154238270101,True,0.9616666666666667,0.9484519463935699,0.9723667506635522,0.9,True,False,1.0210782739719715,0.9794499037097171,1.0682715649674666,0.06827156496746656,0.1,10.0,True,True,True
+tests\canonical\mtp_policy_variance\performance-tests.csv:4:cleverly-mtp-policy-variance,atom_ltmle_tail_policy,ey_regimen[p5],1800,0.99,identity,0.00040846127199368684,-0.0004988838679752356,0.0013158064119626093,0.0037322497728960857,0.027360258346049562,True,0.9555555555555556,0.941509331134884,0.9671254327877459,0.9,True,False,1.0199723638145064,0.9768325945728261,1.0657867442387499,0.06578674423874986,0.1,10.0,True,True,True
+tests\canonical\mtp_policy_variance\performance-tests.csv:5:cleverly-mtp-policy-variance,atom_sdr_tail,ate_regimen[p5 vs natural],1800,0.99,identity,-0.0007130406304515026,-0.0014960373673027967,6.995610639979157e-05,0.0032207583030551216,-0.05534726323418402,True,0.9572222222222222,0.9433958920647963,0.9685618818007314,0.9,True,False,1.0425234268984507,1.0001822019977702,1.0895819043213006,0.08958190432130064,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:6:cleverly-mtp-policy-variance,atom_sdr_tail_policy,ate_regimen[p5 vs natural],1800,0.99,identity,-0.0007130406304515026,-0.0014960373673027967,6.995610639979157e-05,0.0032207583030551216,-0.05534726323418402,True,0.9655555555555555,0.9529099109305821,0.9756614550056667,0.9,True,False,1.0800629916511029,1.0363213828201145,1.1282252670480968,0.12822526704809678,0.1,10.0,True,True,True
+tests\canonical\mtp_policy_variance\performance-tests.csv:7:cleverly-mtp-policy-variance,atom_sdr_tail_policy,ey_regimen[p5],1800,0.99,identity,-0.0008392687427998958,-0.0017007688227935933,2.2231337193801687e-05,0.003543671901980503,-0.05920897631146676,True,0.97,0.9580505651627323,0.9793800236982841,0.9,True,False,1.077164872914391,1.0314460398934568,1.1259719556177545,0.12597195561775454,0.1,10.0,True,True,True
+tests\canonical\mtp_policy_variance\performance-tests.csv:8:cleverly-mtp-policy-variance,p4_ltmle_tail,ate_regimen[p4 vs natural],1800,0.99,identity,-7.157774234858028e-05,-0.0003939536935647391,0.0002507982088675785,0.0013260528080360676,-0.01349451204258402,True,0.95,0.9352536682960606,0.962303874887438,0.9,True,False,0.9866771231708426,0.9448851077811385,1.0333114593324755,0.055114892218861455,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:9:cleverly-mtp-policy-variance,p4_ltmle_tail,ey_regimen[p4],1800,0.99,identity,-7.671224098232515e-05,-0.0004129993782256416,0.00025957489626099125,0.001383274716881419,-0.013864245483224086,True,0.95,0.9352536682960606,0.962303874887438,0.9,True,False,0.9887308633402305,0.9461531678255927,1.0370720458773166,0.05384683217440733,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:10:cleverly-mtp-policy-variance,p4_sdr_tail,ate_regimen[p4 vs natural],1800,0.99,identity,-9.131453083830953e-05,-0.0004122235555690353,0.0002295944938924162,0.001320018790989037,-0.01729417252649321,True,0.9516666666666667,0.9371253503628115,0.9637554353435772,0.9,True,False,0.9933397638926583,0.952865227750083,1.0383446136350198,0.04713477224991702,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:11:cleverly-mtp-policy-variance,p4_sdr_tail,ey_regimen[p4],1800,0.99,identity,-5.832642410759629e-05,-0.0003942117595787204,0.0002775589113635278,0.0013816219559782575,-0.01055397676897409,True,0.9472222222222222,0.9321430166209302,0.959875662444458,0.9,True,False,0.9919688937507432,0.9503864928632819,1.037409033930417,0.04961350713671808,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:12:cleverly-mtp-policy-variance,pricing_ltmle_tau3_tail,ate_regimen[price_down vs natural_prices],1800,0.99,identity,-7.802183229926262e-05,-0.0007147202797884293,0.0005586766151899039,0.0026189787450959664,-0.007447734393163593,True,0.9538888888888889,0.9396275032733932,0.9656841736752966,0.9,True,False,1.0234245668209907,0.9824367680419842,1.0687300217319282,0.06873002173192821,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:13:cleverly-mtp-policy-variance,pricing_ltmle_tau3_tail,ey_regimen[price_down],1800,0.99,identity,-7.243131619682973e-05,-0.0007441701587445318,0.0005993075263508723,0.0027631129898706584,-0.006553416062097071,True,0.9516666666666667,0.9371253503628115,0.9637554353435772,0.9,True,False,1.0210270296964614,0.9792668042668006,1.065250037214611,0.06525003721461098,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:14:cleverly-mtp-policy-variance,pricing_ltmle_tau3_tail_policy,ate_regimen[price_down vs natural_prices],1800,0.99,identity,-7.802183229926262e-05,-0.0007147202797884293,0.0005586766151899039,0.0026189787450959664,-0.007447734393163593,True,0.9672222222222222,0.9548314723200803,0.9770622398399487,0.9,True,False,1.0619181810140599,1.0196956119752782,1.1070467659831311,0.10704676598313112,0.1,10.0,True,True,True
+tests\canonical\mtp_policy_variance\performance-tests.csv:15:cleverly-mtp-policy-variance,pricing_ltmle_tau3_tail_policy,ey_regimen[price_down],1800,0.99,identity,-7.243131619682973e-05,-0.0007441701587445318,0.0005993075263508723,0.0027631129898706584,-0.006553416062097071,True,0.965,0.9522709240729773,0.9751929606675744,0.9,True,False,1.0611444538121078,1.0175093049204338,1.109215242370587,0.109215242370587,0.1,10.0,True,True,True
+tests\canonical\mtp_policy_variance\performance-tests.csv:16:cleverly-mtp-policy-variance,pricing_ltmle_tau5_tail,ate_regimen[price_down vs natural_prices],1800,0.99,identity,1.8217227110469938e-06,-0.0003208336746119168,0.00032447712003401077,0.00132720227434466,0.0003431509172078755,True,0.9494444444444444,0.9346306743055408,0.9618191082638614,0.9,True,False,0.9994522950367126,0.9595781673485726,1.0433548449366425,0.043354844936642545,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:17:cleverly-mtp-policy-variance,pricing_ltmle_tau5_tail,ey_regimen[price_down],1800,0.99,identity,-9.428488068325025e-05,-0.0004157894393412281,0.0002272196779747276,0.0013224684446729864,-0.017823654141434837,True,0.9555555555555556,0.941509331134884,0.9671254327877459,0.9,True,False,1.0115236646352983,0.971924828909077,1.0560585568144367,0.05605855681443672,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:18:cleverly-mtp-policy-variance,pricing_sdr_tau3_tail,ate_regimen[price_down vs natural_prices],1800,0.99,identity,-0.000490433136417201,-0.0011473645824772397,0.0001664983096428377,0.002702204632351758,-0.04537342680727807,True,0.9466666666666667,0.9315221496626647,0.9593887390381197,0.9,True,False,0.9948053641403733,0.954961598817248,1.0387110765496772,0.04503840118275204,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:19:cleverly-mtp-policy-variance,pricing_sdr_tau3_tail,ey_regimen[price_down],1800,0.99,identity,-0.0004545846837853573,-0.0011473539313762774,0.0002381845638055628,0.002849618908058694,-0.039881182225787834,True,0.9422222222222222,0.9265693813440293,0.9554789971286722,0.9,True,False,0.99288927646943,0.9534472966191917,1.0366450627611543,0.0465527033808083,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:20:cleverly-mtp-policy-variance,pricing_sdr_tau3_tail_policy,ate_regimen[price_down vs natural_prices],1800,0.99,identity,-0.000490433136417201,-0.0011473645824772397,0.0001664983096428377,0.002702204632351758,-0.04537342680727807,True,0.9577777777777777,0.9440258422383399,0.9690395832317827,0.9,True,False,1.0303736252608784,0.9889209341928142,1.07668350530009,0.07668350530009005,0.1,10.0,True,True,True
+tests\canonical\mtp_policy_variance\performance-tests.csv:21:cleverly-mtp-policy-variance,pricing_sdr_tau3_tail_policy,ey_regimen[price_down],1800,0.99,identity,-0.0004545846837853573,-0.0011473539313762774,0.0002381845638055628,0.002849618908058694,-0.039881182225787834,True,0.9538888888888889,0.9396275032733932,0.9656841736752966,0.9,True,False,1.0295130135488044,0.9877493773528523,1.074451385985623,0.07445138598562306,0.1,10.0,True,True,True
+tests\canonical\mtp_policy_variance\performance-tests.csv:22:cleverly-mtp-policy-variance,pricing_sdr_tau5_tail,ate_regimen[price_down vs natural_prices],1800,0.99,identity,6.535532832858903e-05,-0.0002519154893980759,0.000382626146055254,0.0013050534854327411,0.012519664722192965,True,0.9583333333333334,0.9446563576830587,0.9695167097135783,0.9,True,False,1.011936223778132,0.9726070948774064,1.055342598583647,0.055342598583647096,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\performance-tests.csv:23:cleverly-mtp-policy-variance,pricing_sdr_tau5_tail,ey_regimen[price_down],1800,0.99,identity,3.4291592893338436e-05,-0.00028755566300209083,0.00035613884878876766,0.0013238780865284484,0.006475594928695414,True,0.955,0.9408815415789133,0.9666455349041299,0.9,True,False,1.005726941697803,0.9660083742130061,1.0505093149406983,0.050509314940698324,0.1,10.0,True,True,False
+tests\canonical\mtp_policy_variance\summary.csv:2:cleverly-mtp-policy-variance,atom_ltmle_tail,ate_regimen[p5 vs natural],6400,1800,-0.02685794801370245,-0.02639791140713736,0.0004600366065650868,0.0003204099470581523,0.036802928525206946,0.013597850295471725,0.013593842779466531,0.013356303599878277,0.9825259727185416,0.9511111111111111,0.005082582755083982,0.0004600366065650868,0.03384154238270072
+tests\canonical\mtp_policy_variance\summary.csv:3:cleverly-mtp-policy-variance,atom_ltmle_tail_policy,ate_regimen[p5 vs natural],6400,1800,-0.02685794801370245,-0.02639791140713736,0.0004600366065650868,0.0003204099470581523,0.036802928525206946,0.013597850295471725,0.013593842779466531,0.013880377521904033,1.0210782739719715,0.9616666666666667,0.004525476579500211,0.0004600366065650868,0.03384154238270072
+tests\canonical\mtp_policy_variance\summary.csv:4:cleverly-mtp-policy-variance,atom_ltmle_tail_policy,ey_regimen[p5],6400,1800,0.5880694953764237,0.5884779566484174,0.00040846127199367643,0.0003518798831329032,0.032676901759494115,0.01493043988083041,0.014928999091584343,0.0152271664928279,1.0199723638145064,0.9555555555555556,0.004857361869853332,0.00040846127199367643,0.027360258346048865
+tests\canonical\mtp_policy_variance\summary.csv:5:cleverly-mtp-policy-variance,atom_sdr_tail,ate_regimen[p5 vs natural],6400,1800,-0.02685794801370245,-0.027570988644153947,-0.0007130406304514982,0.0003036560048870872,-0.05704325043611985,0.012899176900816068,0.012883033212220486,0.013430863933250657,1.0425234268984507,0.9572222222222222,0.0047695701824851675,-0.0007130406304514982,-0.05534726323418367
+tests\canonical\mtp_policy_variance\summary.csv:6:cleverly-mtp-policy-variance,atom_sdr_tail_policy,ate_regimen[p5 vs natural],6400,1800,-0.02685794801370245,-0.027570988644153947,-0.0007130406304514982,0.0003036560048870872,-0.05704325043611985,0.012899176900816068,0.012883033212220486,0.013914487392731377,1.0800629916511029,0.9655555555555555,0.004298450928426172,-0.0007130406304514982,-0.05534726323418367
+tests\canonical\mtp_policy_variance\summary.csv:7:cleverly-mtp-policy-variance,atom_sdr_tail_policy,ey_regimen[p5],6400,1800,0.5880694953764237,0.5872302266336237,-0.0008392687428000478,0.0003341005909587525,-0.06714149942400383,0.014195580918015992,0.014174687607922011,0.015268475575788506,1.077164872914391,0.97,0.004020779360604941,-0.0008392687428000478,-0.059208976311477486
+tests\canonical\mtp_policy_variance\summary.csv:8:cleverly-mtp-policy-variance,p4_ltmle_tail,ate_regimen[p4 vs natural],104400,1800,-0.11148632112351742,-0.111557898865866,-7.157774234863024e-05,0.00012502145770316888,-0.023127476344199073,0.0053032207010003775,0.0053042112321442705,0.005233543879222579,0.9866771231708426,0.95,0.005137011669140816,-7.15777423485886e-05,-0.013494512042585588
+tests\canonical\mtp_policy_variance\summary.csv:9:cleverly-mtp-policy-variance,p4_ltmle_tail,ey_regimen[p4],104400,1800,0.5180225756143666,0.5179458633733842,-7.671224098260154e-05,0.00013041639100676706,-0.02478648362495562,0.005532093582965426,0.005533098867525676,0.005470745620235513,0.9887308633402305,0.95,0.005137011669140816,-7.67122409823795e-05,-0.013864245483233908
+tests\canonical\mtp_policy_variance\summary.csv:10:cleverly-mtp-policy-variance,p4_sdr_tail,ate_regimen[p4 vs natural],104400,1800,-0.11148632112351742,-0.11157763565435573,-9.13145308383545e-05,0.0001244525651202688,-0.029504627871042303,0.005279398037617902,0.005280075163956148,0.005244908616699689,0.9933397638926583,0.9516666666666667,0.005055097659361194,-9.131453083831287e-05,-0.01729417252649384
+tests\canonical\mtp_policy_variance\summary.csv:11:cleverly-mtp-policy-variance,p4_sdr_tail,ey_regimen[p4],104400,1800,0.5180225756143666,0.517964249190259,-5.832642410785738e-05,0.00013026056721445966,-0.018845844385898102,0.005525260339951154,0.00552648782391303,0.00548210401301396,0.9919688937507432,0.9472222222222222,0.005270056079746807,-5.832642410763533e-05,-0.010553976768981154
+tests\canonical\mtp_policy_variance\summary.csv:12:cleverly-mtp-policy-variance,pricing_ltmle_tau3_tail,ate_regimen[price_down vs natural_prices],5600,1800,0.11493842229095441,0.11486040045865514,-7.802183229926873e-05,0.0002469196840587723,-0.005838619303043931,0.010473295219374403,0.010475914980383865,0.010721308750852884,1.0234245668209907,0.9538888888888889,0.004943282565664791,-7.802183229926873e-05,-0.007447734393164177
+tests\canonical\mtp_policy_variance\summary.csv:13:cleverly-mtp-policy-variance,pricing_ltmle_tau3_tail,ey_regimen[price_down],5600,1800,0.8450017801875289,0.8449293488713321,-7.243131619671939e-05,0.0002605087909762905,-0.005420263385624282,0.011049618807092921,0.011052451959482634,0.011284852195053388,1.0210270296964614,0.9516666666666667,0.005055097659361194,-7.243131619683041e-05,-0.0065534160620971315
+tests\canonical\mtp_policy_variance\summary.csv:14:cleverly-mtp-policy-variance,pricing_ltmle_tau3_tail_policy,ate_regimen[price_down vs natural_prices],5600,1800,0.11493842229095441,0.11486040045865514,-7.802183229926873e-05,0.0002469196840587723,-0.005838619303043931,0.010473295219374403,0.010475914980383865,0.011124564580427175,1.0619181810140599,0.9672222222222222,0.004196784156531735,-7.802183229926873e-05,-0.007447734393164177
+tests\canonical\mtp_policy_variance\summary.csv:15:cleverly-mtp-policy-variance,pricing_ltmle_tau3_tail_policy,ey_regimen[price_down],5600,1800,0.8450017801875289,0.8449293488713321,-7.243131619671939e-05,0.0002605087909762905,-0.005420263385624282,0.011049618807092921,0.011052451959482634,0.01172824809782976,1.0611444538121078,0.965,0.00433173047278901,-7.243131619683041e-05,-0.0065534160620971315
+tests\canonical\mtp_policy_variance\summary.csv:16:cleverly-mtp-policy-variance,pricing_ltmle_tau5_tail,ate_regimen[price_down vs natural_prices],72800,1800,0.13932844877651784,0.1393302704992289,1.8217227110428613e-06,0.00012512983042604238,0.0004915276601531769,0.005307334535962605,0.005308809097378641,0.005305901436286862,0.9994522950367126,0.9494444444444444,0.005163961192621669,1.8217227110428613e-06,0.00034315091720709697
+tests\canonical\mtp_policy_variance\summary.csv:17:cleverly-mtp-policy-variance,pricing_ltmle_tau5_tail,ey_regimen[price_down],72800,1800,0.8696531115457695,0.8695588266650862,-9.42848806833041e-05,0.00012468352068446603,-0.025439451629582034,0.005289244582441597,0.005289873778691946,0.005350832510080649,1.0115236646352983,0.9555555555555556,0.004857361869853332,-9.42848806833041e-05,-0.017823654141445017
+tests\canonical\mtp_policy_variance\summary.csv:18:cleverly-mtp-policy-variance,pricing_sdr_tau3_tail,ate_regimen[price_down vs natural_prices],5600,1800,0.11493842229095441,0.11444798915453722,-0.0004904331364171954,0.0002547662959586173,-0.03670065535188223,0.010816939345184122,0.010808818529407032,0.010752670653073977,0.9948053641403733,0.9466666666666667,0.005296166794583549,-0.0004904331364171954,-0.04537342680727756
+tests\canonical\mtp_policy_variance\summary.csv:19:cleverly-mtp-policy-variance,pricing_sdr_tau3_tail,ey_regimen[price_down],5600,1800,0.8450017801875289,0.8445471955037435,-0.0004545846837853418,0.0002686646471580943,-0.03401800279999441,0.011404372550945077,0.011398475632234777,0.011317424223344016,0.99288927646943,0.9422222222222222,0.005499469983191286,-0.0004545846837854528,-0.03988118222579621
+tests\canonical\mtp_policy_variance\summary.csv:20:cleverly-mtp-policy-variance,pricing_sdr_tau3_tail_policy,ate_regimen[price_down vs natural_prices],5600,1800,0.11493842229095441,0.11444798915453722,-0.0004904331364171954,0.0002547662959586173,-0.03670065535188223,0.010816939345184122,0.010808818529407032,0.011137121532932079,1.0303736252608784,0.9577777777777777,0.004739872605697773,-0.0004904331364171954,-0.04537342680727756
+tests\canonical\mtp_policy_variance\summary.csv:21:cleverly-mtp-policy-variance,pricing_sdr_tau3_tail_policy,ey_regimen[price_down],5600,1800,0.8450017801875289,0.8445471955037435,-0.0004545846837853418,0.0002686646471580943,-0.03401800279999441,0.011404372550945077,0.011398475632234777,0.01173487899800464,1.0295130135488044,0.9538888888888889,0.004943282565664791,-0.0004545846837854528,-0.03988118222579621
+tests\canonical\mtp_policy_variance\summary.csv:22:cleverly-mtp-policy-variance,pricing_sdr_tau5_tail,ate_regimen[price_down vs natural_prices],73600,1800,0.13932844877651784,0.13939380410484642,6.535532832857571e-05,0.00012304162258141736,0.01773045611519581,0.005219172891895401,0.005220213941730964,0.005282523583509189,1.011936223778132,0.9583333333333334,0.004709951377170323,6.535532832857571e-05,0.012519664722190415
+tests\canonical\mtp_policy_variance\summary.csv:23:cleverly-mtp-policy-variance,pricing_sdr_tau5_tail,ey_regimen[price_down],73600,1800,0.8696531115457695,0.8696874031386629,3.429159289336514e-05,0.00012481642299313824,0.009303075945991831,0.005294152225025077,0.0052955123461137935,0.005325839436579983,1.005726941697803,0.955,0.004886205071423018,3.429159289336514e-05,0.006475594928700457
+tests\canonical\mtp_policy_variance\regenerate.py:6:from tests.studies.canonical_mtp_policy_variance import STUDY
+tests\canonical\outcome_floor_targeting\README.md:13:| policy-weighted interval, and three controls | positive, control | the rules of `mtp-policy-variance` on the default floor |
+tests\canonical\provenance-revisions.md:395:The `mtp-policy-variance` collection records a clean run at `d1459992`. Its manifest omitted

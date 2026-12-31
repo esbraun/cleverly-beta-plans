@@ -1,0 +1,214 @@
+In each tree put its src and root first on PYTHONPATH, use the shared interpreter, set PYTHONDONTWRITEBYTECODE=1 and verify cleverly.__file__ is under its src. Set TMP and TEMP to tmp, OPENBLAS_NUM_THREADS and OMP_NUM_THREADS to 1. All pytest runs serial.
+
+red (tmle)
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/red --tb=short tests/unit/test_x334_registration.py -k test_one_wrong_fit
+5 passed, 3 deselected in 4.72s
+
+three (tmle)
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/three --tb=short tests/unit/test_x334_design.py tests/unit/test_x334_registration.py tests/unit/test_correlated_contrast_interval_design.py tests/unit/test_hazard_time_varying_multinode_study_design.py tests/unit/test_mtp_policy_variance_design.py tests/unit/test_mtp_policy_variance_registration.py tests/unit/test_study_provenance.py
+4 failed, 425 passed, 4 skipped, 5 warnings in 189.95s (0:03:09)
+tests/unit/test_mtp_policy_variance_design.py::test_the_at_target_product_reaches_the_target
+tests/unit/test_mtp_policy_variance_design.py::test_the_replication_counts_are_the_sizing_rule
+tests/unit/test_study_provenance.py::test_the_manifest_names_every_study_specific_module[mtp-policy-variance]
+tests/unit/test_study_provenance.py::test_the_manifest_names_every_study_specific_module[outcome-floor-targeting]
+
+basefour (base)
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/basefour --tb=short tests/unit/test_mtp_policy_variance_design.py::test_the_replication_counts_are_the_sizing_rule tests/unit/test_mtp_policy_variance_design.py::test_the_at_target_product_reaches_the_target tests/unit/test_study_provenance.py::test_the_manifest_names_every_study_specific_module[outcome-floor-targeting] tests/unit/test_study_provenance.py::test_the_manifest_names_every_study_specific_module[mtp-policy-variance]
+4 passed in 31.42s
+
+slugs (tmle)
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/slugs --tb=short tests/unit/test_method_evidence.py tests/unit/test_interval_audit.py tests/unit/test_asymmetric_audit.py -k "(correlated-contrast-interval or hazard-time-varying-multinode or mtp-policy-variance) and not test_each_study_draws_from_the_seed_it_publishes"
+8 failed, 168 passed, 45 skipped, 18599 deselected, 1 warning in 144.57s (0:02:24)
+tests/unit/test_method_evidence.py::TestArtifacts::test_the_manifest_hashes_every_published_result[mtp-policy-variance]
+tests/unit/test_method_evidence.py::TestArtifacts::test_the_subject_side_is_identified_rather_than_described[mtp-policy-variance]
+tests/unit/test_method_evidence.py::TestPropertyFailures::test_each_paired_clause_reads_one_positive_and_one_control[correlated-contrast-interval]
+tests/unit/test_method_evidence.py::TestPropertyTruthsAreTheDeclaredLawsOwn::test_each_committed_truth_is_the_declared_laws_integral[correlated-contrast-interval]
+tests/unit/test_method_evidence.py::TestPublishedVerdicts::test_no_property_row_publishes_another_row_s_verdict[correlated-contrast-interval]
+tests/unit/test_method_evidence.py::TestPublishedVerdicts::test_paper_property_verdicts_are_recomputed_from_the_replication_rows[mtp-policy-variance]
+tests/unit/test_method_evidence.py::TestThePublishedTestTables::test_a_study_without_a_comparator_publishes_no_agreement_table[correlated-contrast-interval]
+tests/unit/test_method_evidence.py::TestTheQuantityVocabulary::test_every_declared_threshold_is_published_in_the_study_s_own_table[correlated-contrast-interval]
+
+baseSlugs (base)
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/baseSlugs --tb=short tests/unit/test_method_evidence.py -k "(correlated-contrast-interval or mtp-policy-variance) and (test_the_manifest_hashes_every_published_result or test_the_subject_side_is_identified_rather_than_described or test_paper_property_verdicts_are_recomputed_from_the_replication_rows or test_each_committed_truth_is_the_declared_laws_integral or test_no_property_row_publishes_another_row_s_verdict or test_a_study_without_a_comparator_publishes_no_agreement_table or test_every_declared_threshold_is_published_in_the_study_s_own_table or test_each_paired_clause_reads_one_positive_and_one_control)"
+6 passed, 1 skipped, 18405 deselected in 73.66s (0:01:13)
+
+repair1 (tmle)
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/repair1 --tb=short tests/unit/test_x334_design.py tests/unit/test_x334_registration.py tests/unit/test_correlated_contrast_interval_design.py tests/unit/test_hazard_time_varying_multinode_study_design.py tests/unit/test_mtp_policy_variance_design.py tests/unit/test_mtp_policy_variance_registration.py tests/unit/test_study_provenance.py tests/unit/test_method_evidence.py -k "(correlated-contrast-interval or hazard-time-varying-multinode or mtp-policy-variance or not test_method_evidence) and not test_each_study_draws_from_the_seed_it_publishes"
+4 failed, 597 passed, 50 skipped, 18268 deselected, 6 warnings in 218.18s (0:03:38)
+tests/unit/test_method_evidence.py::TestArtifacts::test_the_manifest_hashes_every_published_result[mtp-policy-variance]
+tests/unit/test_method_evidence.py::TestArtifacts::test_the_subject_side_is_identified_rather_than_described[mtp-policy-variance]
+tests/unit/test_method_evidence.py::TestPublishedVerdicts::test_paper_property_verdicts_are_recomputed_from_the_replication_rows[mtp-policy-variance]
+tests/unit/test_study_provenance.py::test_the_manifest_names_every_study_specific_module[mtp-policy-variance]
+
+static (tmle)
+CLEVERLY_TEST_TIER=static
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/static --tb=short tests/unit
+17 failed, 12277 passed, 1 skipped in 281.25s (0:04:41)
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[by-hand]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[draft]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[labelled-draft]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[labelled]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[library-change]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[push-without-a-recent-full-run]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[push]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[schedule-already-run]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[schedule]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[study-change]
+tests/unit/test_ci_scope_sites.py::test_the_differential_check_passes_only_when_every_part_did[false-skipped--skipped-True]
+tests/unit/test_ci_scope_sites.py::test_the_differential_check_passes_only_when_every_part_did[true-success-[1, 2]-success-True]
+tests/unit/test_ci_scope_sites.py::test_the_differential_check_passes_only_when_every_part_did[true-success-[]-skipped-True]
+tests/unit/test_method_evidence_pages.py::test_the_implementation_matrix_names_each_study_s_publication_policy
+tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+tests/unit/test_red_cell_ledger.py::test_every_scientific_failures_hook_is_declared
+
+baseStatic (base)
+CLEVERLY_TEST_TIER=static
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/baseStatic --tb=short tests/unit/test_ci_scope_sites.py tests/unit/test_method_evidence_pages.py::test_the_implementation_matrix_names_each_study_s_publication_policy tests/unit/test_red_cell_ledger.py::test_every_scientific_failures_hook_is_declared tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal] tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+15 failed, 10 passed in 47.77s
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[by-hand]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[draft]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[labelled-draft]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[labelled]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[library-change]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[push-without-a-recent-full-run]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[push]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[schedule-already-run]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[schedule]
+tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[study-change]
+tests/unit/test_ci_scope_sites.py::test_the_differential_check_passes_only_when_every_part_did[false-skipped--skipped-True]
+tests/unit/test_ci_scope_sites.py::test_the_differential_check_passes_only_when_every_part_did[true-success-[1, 2]-success-True]
+tests/unit/test_ci_scope_sites.py::test_the_differential_check_passes_only_when_every_part_did[true-success-[]-skipped-True]
+tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+
+near (tmle)
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/near --tb=short tests/unit/test_asymmetric_default.py tests/unit/test_available_memory.py tests/unit/test_baseline_memory_guard.py tests/unit/test_blip_memory_guard.py tests/unit/test_continuous_longitudinal_exact.py tests/unit/test_continuous_longitudinal_memory.py tests/unit/test_continuous_survival_memory.py tests/unit/test_correlated_contrast_interval.py tests/unit/test_ctmle_search_memory.py tests/unit/test_evidence_framework.py tests/unit/test_fold_average_record.py tests/unit/test_hazard_refusals.py tests/unit/test_hazard_time_varying_multinode.py tests/unit/test_hazard_walk_blocks.py tests/unit/test_hidden_flag.py tests/unit/test_longitudinal_memory_guard.py tests/unit/test_longitudinal_memory_guard_drift.py tests/unit/test_longitudinal_memory_guard_joint.py tests/unit/test_longitudinal_memory_guard_pooled.py tests/unit/test_longitudinal_mixed_node_sites.py tests/unit/test_longitudinal_record_memory.py tests/unit/test_measured_target_inventory.py tests/unit/test_memory_budget.py tests/unit/test_method_evidence_pages.py tests/unit/test_mtp_tail_size.py tests/unit/test_plotting_result_matrix.py tests/unit/test_point_memory_guard.py tests/unit/test_point_only_scenarios.py tests/unit/test_policy_variance.py tests/unit/test_property_loops.py tests/unit/test_recorded_before.py tests/unit/test_regenerated_study_routes.py tests/unit/test_riesz_hidden_variance.py tests/unit/test_riesz_memory_guard.py tests/unit/test_scenario_sizes.py tests/unit/test_separable_contrast_variance.py tests/unit/test_structural_memory_guard.py tests/unit/test_support_rows.py tests/unit/test_survival_ctmle_memory_guard.py tests/unit/test_survival_memory.py tests/unit/test_targeting_curve_memory.py tests/unit/test_test_tiers.py tests/unit/test_correlated_contrast_interval_design.py tests/unit/test_red_cell_ledger.py::test_every_scientific_failures_hook_is_declared tests/unit/test_study_seed_roots.py -k "not test_paired_studies_share_their_samples"
+37 failed, 5410 passed, 3 skipped, 4 deselected, 502 warnings in 2955.05s (0:49:15)
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[fold]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[fold_strata]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[missing]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[numeric]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[stacked]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[strata]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[three]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-1-False]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-1-True]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-2-False]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-2-True]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-1-False]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-1-True]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-2-False]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-2-True]
+tests/unit/test_fold_average_record.py::test_point_parts[copy-False]
+tests/unit/test_fold_average_record.py::test_point_parts[copy-True]
+tests/unit/test_fold_average_record.py::test_point_parts[dose-False]
+tests/unit/test_fold_average_record.py::test_point_parts[dose-True]
+tests/unit/test_fold_average_record.py::test_point_parts[levels-False]
+tests/unit/test_fold_average_record.py::test_point_parts[levels-True]
+tests/unit/test_fold_average_record.py::test_point_parts[ordinary-False]
+tests/unit/test_fold_average_record.py::test_point_parts[ordinary-True]
+tests/unit/test_fold_average_record.py::test_point_parts[randomized-False]
+tests/unit/test_fold_average_record.py::test_point_parts[randomized-True]
+tests/unit/test_fold_average_record.py::test_point_parts[stratum-False]
+tests/unit/test_fold_average_record.py::test_point_parts[stratum-True]
+tests/unit/test_fold_average_record.py::test_static_parts[False-False]
+tests/unit/test_fold_average_record.py::test_static_parts[False-True]
+tests/unit/test_fold_average_record.py::test_static_parts[True-False]
+tests/unit/test_fold_average_record.py::test_static_parts[True-True]
+tests/unit/test_hazard_walk_blocks.py::test_the_one_block_fits_are_the_golden_fits
+tests/unit/test_scenario_sizes.py::TestAPerScenarioRecord::test_the_row_check_reads_each_scenarios_size
+tests/unit/test_scenario_sizes.py::TestASingleSizeRecord::test_the_row_check_is_unchanged
+tests/unit/test_support_rows.py::TestCases::test_a_case_classifies_to_its_own_row[C09.learners-canonical-ctmle-sequences-binary_learners]
+tests/unit/test_support_rows.py::TestCases::test_every_registered_study_is_row_evidence_or_exempt
+tests/unit/test_support_rows.py::test_a_collaborative_fit_that_sets_submodel_alpha_matches_no_row[C09.learners-canonical-ctmle-sequences-binary_learners]
+
+basenear (base)
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/basenear --tb=short tests/unit/test_fold_average_record.py::test_point_parts[levels-False] tests/unit/test_fold_average_record.py::test_point_parts[levels-True] tests/unit/test_fold_average_record.py::test_point_parts[dose-False] tests/unit/test_fold_average_record.py::test_point_parts[dose-True] tests/unit/test_fold_average_record.py::test_point_parts[ordinary-False] tests/unit/test_fold_average_record.py::test_point_parts[ordinary-True] tests/unit/test_fold_average_record.py::test_point_parts[copy-False] tests/unit/test_fold_average_record.py::test_point_parts[copy-True] tests/unit/test_fold_average_record.py::test_point_parts[stratum-False] tests/unit/test_fold_average_record.py::test_point_parts[stratum-True] tests/unit/test_fold_average_record.py::test_point_parts[randomized-False] tests/unit/test_fold_average_record.py::test_point_parts[randomized-True] tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-1-False] tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-1-True] tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-2-False] tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-2-True] tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-1-False] tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-1-True] tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-2-False] tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-2-True] tests/unit/test_fold_average_record.py::test_static_parts[False-False] tests/unit/test_fold_average_record.py::test_static_parts[False-True] tests/unit/test_fold_average_record.py::test_static_parts[True-False] tests/unit/test_fold_average_record.py::test_static_parts[True-True] tests/unit/test_fold_average_record.py::test_calibrated_residuals[stacked] tests/unit/test_fold_average_record.py::test_calibrated_residuals[fold] tests/unit/test_fold_average_record.py::test_calibrated_residuals[strata] tests/unit/test_fold_average_record.py::test_calibrated_residuals[fold_strata] tests/unit/test_fold_average_record.py::test_calibrated_residuals[missing] tests/unit/test_fold_average_record.py::test_calibrated_residuals[numeric] tests/unit/test_fold_average_record.py::test_calibrated_residuals[three] tests/unit/test_hazard_walk_blocks.py::test_the_one_block_fits_are_the_golden_fits tests/unit/test_scenario_sizes.py::TestASingleSizeRecord::test_the_row_check_is_unchanged tests/unit/test_scenario_sizes.py::TestAPerScenarioRecord::test_the_row_check_reads_each_scenarios_size tests/unit/test_support_rows.py::TestCases::test_a_case_classifies_to_its_own_row[C09.learners-canonical-ctmle-sequences-binary_learners] tests/unit/test_support_rows.py::TestCases::test_every_registered_study_is_row_evidence_or_exempt tests/unit/test_support_rows.py::test_a_collaborative_fit_that_sets_submodel_alpha_matches_no_row[C09.learners-canonical-ctmle-sequences-binary_learners]
+36 failed, 1 passed in 67.13s (0:01:07)
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[fold]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[fold_strata]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[missing]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[numeric]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[stacked]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[strata]
+tests/unit/test_fold_average_record.py::test_calibrated_residuals[three]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-1-False]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-1-True]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-2-False]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[False-2-True]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-1-False]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-1-True]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-2-False]
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-2-True]
+tests/unit/test_fold_average_record.py::test_point_parts[copy-False]
+tests/unit/test_fold_average_record.py::test_point_parts[copy-True]
+tests/unit/test_fold_average_record.py::test_point_parts[dose-False]
+tests/unit/test_fold_average_record.py::test_point_parts[dose-True]
+tests/unit/test_fold_average_record.py::test_point_parts[levels-False]
+tests/unit/test_fold_average_record.py::test_point_parts[levels-True]
+tests/unit/test_fold_average_record.py::test_point_parts[ordinary-False]
+tests/unit/test_fold_average_record.py::test_point_parts[ordinary-True]
+tests/unit/test_fold_average_record.py::test_point_parts[randomized-False]
+tests/unit/test_fold_average_record.py::test_point_parts[randomized-True]
+tests/unit/test_fold_average_record.py::test_point_parts[stratum-False]
+tests/unit/test_fold_average_record.py::test_point_parts[stratum-True]
+tests/unit/test_fold_average_record.py::test_static_parts[False-False]
+tests/unit/test_fold_average_record.py::test_static_parts[False-True]
+tests/unit/test_fold_average_record.py::test_static_parts[True-False]
+tests/unit/test_fold_average_record.py::test_static_parts[True-True]
+tests/unit/test_hazard_walk_blocks.py::test_the_one_block_fits_are_the_golden_fits
+tests/unit/test_scenario_sizes.py::TestAPerScenarioRecord::test_the_row_check_reads_each_scenarios_size
+tests/unit/test_scenario_sizes.py::TestASingleSizeRecord::test_the_row_check_is_unchanged
+tests/unit/test_support_rows.py::TestCases::test_a_case_classifies_to_its_own_row[C09.learners-canonical-ctmle-sequences-binary_learners]
+tests/unit/test_support_rows.py::test_a_collaborative_fit_that_sets_submodel_alpha_matches_no_row[C09.learners-canonical-ctmle-sequences-binary_learners]
+
+post (tmle)
+PROPERTY_DIFFERENTIAL_SUBJECTS=correlated-contrast-interval,hazard-time-varying-multinode,mtp-policy-variance GIT_NO_LAZY_FETCH=1
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/post --tb=short tests/unit/test_x334_registration.py tests/unit/test_x334_design.py tests/unit/test_correlated_contrast_interval_design.py tests/unit/test_method_evidence.py tests/unit/test_interval_audit.py tests/unit/test_asymmetric_audit.py tests/unit/test_band_rerun.py::test_the_committed_plan_holds_against_the_tree tests/unit/test_documentation_links.py tests/canonical/property_differential.py -k "(test_x334 or test_correlated_contrast_interval_design or test_the_committed_plan_holds_against_the_tree or test_the_screen_lists_every_registered_study_once or test_a_key_writes_the_reported_scenarios_its_study_owner_names or test_each_binding_witness_decides_its_clause or test_each_candidate_at_no_loss_reproduces_the_complete_case or test_each_clause_a_subject_uses_has_its_own_binding_witness or ((correlated-contrast-interval or hazard-time-varying-multinode or mtp-policy-variance) and not property_differential)) and not test_each_study_draws_from_the_seed_it_publishes"
+4 failed, 289 passed, 50 skipped, 27424 deselected, 4 warnings in 242.05s (0:04:02)
+tests/unit/test_method_evidence.py::TestArtifacts::test_the_manifest_hashes_every_published_result[mtp-policy-variance]
+tests/unit/test_method_evidence.py::TestArtifacts::test_the_subject_side_is_identified_rather_than_described[mtp-policy-variance]
+tests/unit/test_method_evidence.py::TestPublishedVerdicts::test_paper_property_verdicts_are_recomputed_from_the_replication_rows[mtp-policy-variance]
+tests/unit/test_x334_registration.py::test_one_wrong_fit[primary_rule-shown-reported]
+
+finalreg (tmle)
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/finalreg --tb=short tests/unit/test_x334_registration.py -v
+7 passed, 1 skipped in 61.48s (0:01:01)
+
+ledgerlast (tmle)
+python -m pytest -q -p no:cacheprovider --basetemp=../tmp/ledgerlast --tb=short tests/unit/test_study_provenance.py tests/unit/test_method_evidence.py::test_no_provenance_revision_outlives_the_manifest_it_explains tests/unit/test_recorded_before.py tests/unit/test_method_evidence_pages.py tests/unit/test_red_cell_ledger.py::test_every_scientific_failures_hook_is_declared
+1 failed, 902 passed in 63.57s (0:01:03)
+tests/unit/test_study_provenance.py::test_the_manifest_names_every_study_specific_module[mtp-policy-variance]
+
+python -m ruff check .
+All checks passed!
+
+python -m ruff format --check .
+4104 files already formatted
+
+python -m mypy
+Success: no issues found in 415 source files
+
+python -m sphinx -W --keep-going -q -b html docs ../tmp/site-final
+sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')
+
+python -m tests.prose --path FILE for each edited docs page
+docs/technical-reference/inference.md:175  paragraph-length  11 sentences: For group $g$ take the largest reach $R_g$....
+docs/technical-reference/inference.md:213  paragraph-length  9 sentences: Multiply the absolute difference by the obse...
+docs/technical-reference/inference.md:228  paragraph-length  7 sentences: The large-sample argument requires uniformly...
+docs/technical-reference/inference.md:331  paragraph-length  8 sentences: On both asymmetric intervals the test invert...
+docs/technical-reference/inference.md:2145  paragraph-length  9 sentences: A contrast inherits the status of its inputs...
+docs/technical-reference/inference.md:2717  paragraph-length  7 sentences: An entry is keyed on the fit family, the pan...
+238 sentence(s) over 30 words.
+27 sentence(s) over 30 words.
+1 sentence(s) over 30 words.
+9 sentence(s) over 30 words.
+3 sentence(s) over 30 words.
+correlated-contrast-interval: 161.6s, 6 of 10 clauses bound, 279 targeted kinds
+hazard-time-varying-multinode: 1087.0s, 19 of 20 clauses bound, 11 targeted kinds
+correlated-contrast-interval: 160.5s, 10 of 10 clauses bound, 0 targeted kinds
+BASE differences
+tests/unit/test_method_evidence_pages.py::test_the_implementation_matrix_names_each_study_s_publication_policy
+tests/unit/test_red_cell_ledger.py::test_every_scientific_failures_hook_is_declared
+tests/unit/test_support_rows.py::TestCases::test_every_registered_study_is_row_evidence_or_exempt

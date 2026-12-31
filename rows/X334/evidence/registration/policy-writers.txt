@@ -1,0 +1,6 @@
+['intervals reading updated', 'accuracy table: 24 line(s)', 'properties table: 96 line(s)', 'max_standardized_bias: 0.0514 -> 0.0592', 'min_coverage: 0.9289 -> 0.9422']
+interval-audit-screen.csv 251 other rows identical
+asymmetric-audit-screen.csv 251 other rows identical
+mtp-policy-variance: 102.2s, 17 of 17 clauses bound, 0 targeted kinds
+2603 witnesses written to tmle\tests\canonical\clause-bindings.csv
+2586 other witnesses identical

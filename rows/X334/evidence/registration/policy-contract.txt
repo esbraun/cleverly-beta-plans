@@ -1,0 +1,18 @@
+citing support rows [] exempt False
+canonical-tmle ['T01.binary', 'T01.continuous']
+incremental-interventions ['T23']
+canonical-ltmle ['G01']
+verified 9 results and 43 module names. Original provenance preserved.
+G39.sdr.tau5 SE ratio 1.113 to 1.120 quoted? False
+G39.sdr.tau5 coverage 0.981 to 0.982 quoted? False
+G39.sdr.tau2 SE ratio 1.009 to 1.019 quoted? False
+G39.sdr.tau2 coverage 0.948 to 0.954 quoted? False
+G10.continuous SE ratio 1.044 to 1.072 quoted? False
+G10.continuous coverage 0.961 to 0.970 quoted? False
+G24.mtp.in_sample SE ratio 1.042 to 1.084 quoted? False
+G24.mtp.in_sample coverage 0.964 to 0.972 quoted? False
+summary.csv 22 reproduced
+coverage-controls.csv 14 reproduced
+performance-tests.csv 22 reproduced
+properties.csv 94 reproduced
+accuracy, properties and intervals tables match
