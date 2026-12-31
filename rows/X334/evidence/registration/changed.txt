@@ -1,0 +1,55 @@
+ M docs/technical-reference/index.md
+ M docs/technical-reference/inference.md
+ M docs/technical-reference/method-evidence/correlated-contrast-interval.md
+ M docs/technical-reference/method-evidence/hazard-time-varying-multinode.md
+ M docs/technical-reference/method-evidence/index.md
+ M docs/technical-reference/method-evidence/mtp-policy-variance.md
+ M docs/technical-reference/method-evidence/validation-grid.md
+ M tests/canonical/asymmetric-audit-screen.csv
+ M tests/canonical/clause-bindings.csv
+ M tests/canonical/correlated_contrast_interval/details.parquet
+ D tests/canonical/correlated_contrast_interval/losses.csv
+ M tests/canonical/correlated_contrast_interval/manifest.json
+ M tests/canonical/correlated_contrast_interval/regenerate.py
+ M tests/canonical/correlated_contrast_interval/replicates.parquet
+ M tests/canonical/hazard_time_varying_multinode/details.parquet
+ D tests/canonical/hazard_time_varying_multinode/losses.csv
+ M tests/canonical/hazard_time_varying_multinode/manifest.json
+ D tests/canonical/hazard_time_varying_multinode/old-performance-tests.csv
+ D tests/canonical/hazard_time_varying_multinode/old-properties.csv
+ M tests/canonical/hazard_time_varying_multinode/regenerate.py
+ M tests/canonical/hazard_time_varying_multinode/replicates.parquet
+ D tests/canonical/hazard_time_varying_multinode/run.log
+ M tests/canonical/hazard_time_varying_multinode/summary.csv
+ M tests/canonical/interval-audit-screen.csv
+ M tests/canonical/mtp_policy_variance/regenerate.py
+ M tests/canonical/property_differential.py
+ M tests/canonical/provenance-revisions.md
+ M tests/canonical/recorded-before.md
+ M tests/studies/canonical_hazard_time_varying_multinode.py
+ M tests/studies/canonical_mtp_policy_variance.py
+ M tests/studies/correlated_contrast_interval.py
+ M tests/studies/evidence/asymmetric_audit.py
+ M tests/studies/evidence/band_rerun.py
+ M tests/studies/evidence/descriptions.py
+ M tests/studies/evidence/document.py
+ M tests/studies/evidence/interval_audit.py
+ M tests/studies/evidence/registry.py
+ M tests/studies/evidence/seeds.py
+ M tests/studies/hazard_time_varying_multinode_properties.py
+ M tests/studies/mtp_policy_variance_properties.py
+ M tests/studies/x334-declarations.md
+ M tests/studies/x334_driver.py
+ M tests/studies/x334_fits.py
+ M tests/studies/x334_gates.py
+ M tests/tiers.py
+ M tests/unit/test_correlated_contrast_interval_design.py
+ M tests/unit/test_hazard_time_varying_multinode_study_design.py
+ M tests/unit/test_method_evidence.py
+ M tests/unit/test_mtp_policy_variance_registration.py
+?? tests/canonical/correlated_contrast_interval/equivalence.csv
+?? tests/canonical/correlated_contrast_interval/performance-tests.csv
+?? tests/canonical/correlated_contrast_interval/properties.csv
+?? tests/canonical/correlated_contrast_interval/property-replicates.parquet
+?? tests/canonical/correlated_contrast_interval/summary.csv
+?? tests/unit/test_x334_registration.py
