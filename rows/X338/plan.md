@@ -286,7 +286,7 @@ An ordinary stop or failed sibling quota, hidden good groups in C, selection fai
 Repair confirmed defects here, review and redeclare with fresh seeds for all affected cells. Never buy extra draws on a red, weaken gates, drop cells or turn a defect into a reporting result.
 
 **Budget.** Recorded pair costs give 118 pilot + 211.85 declared CPU h, 429 with 30% reserve. O uses rare timing. The pilot runs in 8 shards of about 15 CPU-hours. Shard $i$ holds every eighth block of 50 IDs, so the shards cost the same and one needs 4 to 5 hours on four single-thread workers. The declared run splits the IDs of every stream into equal contiguous parts, one part a shard, with at most 20 reserved CPU-hours each.
-A pilot shard sends no block past 7 h, 21 CPU-hours, 12 GB for all workers or 5 failed draws. It resumes unseen blocks only. A block counts once its record names its IDs, failures, code digest and row digest. The declared run adds 400 fits of one stream for its sanity row, outside every gate. Its runner's brief sets the same limits. Commit declared outputs through the study workflow.
+A pilot shard sends no block past 7 h, 21 CPU-hours, 12 GB for all workers or 5 failed draws. It resumes unseen blocks only. A block counts once its record names its code and row digests and each of its IDs is there once, as a pair or a failure. An interrupted block is fitted again from its first ID, and its lost CPU time is not counted. The declared run adds 400 fits of one stream for its sanity row, outside every gate. Its runner's brief sets the same limits. Commit declared outputs through the study workflow.
 
 ### Registered studies and X54
 
