@@ -1,0 +1,7 @@
+clean exit 0 fits 0 [[16000, 0, 'declare'], [16000, 0, 'declare']] [16000, 16000, 16000, 16000, 16000]
+loss exit 1 fits 0 [[16000, 0, 'reopen the plan'], [16000, 0, 'stop']] [16000, 16000, 16000, 16000, 16000]
+blank losses exit 0 fits 0 [[16000, 0, 'declare'], [16000, 0, 'declare']] [15680, 15680, 15680, 15680, 15680]
+failure exit 1 fits 0 [[5999, 1, 'failed draw'], [5999, 1, 'stop']] [5999, 5999, 5999, 5999]
+one whole failed block exit 1 fits 0 [[5950, 50, 'failed draw'], [5950, 50, 'stop']] [5950, 5950, 5950, 5950]
+no successes ValueError No objects to concatenate
+equal estimates ZeroDivisionError float division by zero

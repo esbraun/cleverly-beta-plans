@@ -1,0 +1,10 @@
+pairs 1
+bounded actual prefix (total, clipped, zeros, min) 12000 8039 0 0.1000971817298348
+detail keys ['terms', 'history', 'converged', 'warnings'] row clipped 5248 node histories [[[1, 1749, 0, 1749, 0.05896686], [2, 877, 0, 877, 0.02274709]], [[1, 1757, 0, 1757, 0.05076392], [2, 865, 0, 865, 0.02538196]], [[1, 1742, 0, 0, 0.3809524]], [[1, 1764, 0, 0, 0.421875]]] warnings ['node 1 (A1) of BlipProjection: Cumulative mechanism truncation exceeded 5% of sc', 'node 1 (A1) of BlipProjection: Of the units still following a plan at a node, ma', 'Cumulative bound: visit 1 outer, 1 withheld: blip_projection[A1:1:intercept] (bo']
+terms 9 0 plug_in -1
+open actual prefix (total, clipped, zeros, min) 12000 0 0 0.1000971817298348
+detail keys ['terms', 'history', 'converged', 'warnings'] row clipped 0 node histories [[[1, 1749, 0, 0, 0.05896686], [2, 877, 0, 0, 0.02274709]], [[1, 1757, 0, 0, 0.05076392], [2, 865, 0, 0, 0.02538196]], [[1, 1742, 0, 0, 0.3809524]], [[1, 1764, 0, 0, 0.421875]]] warnings []
+terms 9 1 plug_in 1
+public hit True [0.09747172, 0.1974717]
+public hit False [0.09747172, 0.1974717]
+same detail True

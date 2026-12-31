@@ -1,0 +1,24 @@
+cf96cd29e97c
+1 340000
+2 416000
+6800 850
+off {'withheld': 'red', 'reference': 'red', 'miss': 'red'}
+all hidden S1 {'shown': 'red', 'coverage': 'red'}
+all hidden Mix {'withheld': 'pass', 'shown': 'red', 'added': 'red', 'shown_coverage': 'red', 'added_coverage': 'red'}
+wrong status ValueError C4 breaks a rule of its rows: the interval it reads
+wrong term {'C4__open': False, 'C4__bounded': False}
+C4 as C5 {'C5__open': False, 'C5__bounded': False}
+bad coverage {'S1__bounded': False}
+missing hits and ratio {'S1__bounded': False}
+O missing terms {'O__bounded': False}
+('C4 alone', 0) {'C4__open': False, 'C4__bounded': False}
+('C4 alone', 1) {'C4__open': False, 'C4__bounded': False}
+('C4 alone', 2) {'C4__open': True, 'C4__bounded': True}
+('C4 alone', 3) {'C4__open': False, 'C4__bounded': False}
+('C4 alone', 4) {'C4__open': False, 'C4__bounded': False}
+partial {'C4__open': False, 'C4__bounded': False}
+repeat {'C4__open': False, 'C4__bounded': False}
+mixed stream phases {'S1__bounded': False, 'C4__open': False, 'C4__bounded': False}
+shift id {'C4__open': False, 'C4__bounded': False}
+mixed phase {'C4__open': False, 'C4__bounded': False}
+failed metadata [True, True]

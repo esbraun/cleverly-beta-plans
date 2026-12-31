@@ -1,0 +1,42 @@
+3.1.2
+S1 bounded accepted missing ['label', 'before_label', 'status', 'before', 'zeros', 'clipped', 'followers', 'empty', 'warned', 'terms', 'seconds'] refused ['stream', 'replicate', 'n', 'truth', 'se', 'phase', 'identity', 'target', 'reads', 'low', 'high', 'other_low', 'other_high', 'other_covered', 'omission_mean', 'ratio', 'reach', 'eligible', 'shown', 'converged', 'psi', 'covered', 'arm']
+S1 open accepted missing ['reads', 'label', 'before_label', 'status', 'before', 'zeros', 'clipped', 'followers', 'empty', 'warned', 'terms', 'seconds'] refused ['stream', 'replicate', 'n', 'truth', 'se', 'phase', 'identity', 'target', 'low', 'high', 'other_low', 'other_high', 'other_covered', 'omission_mean', 'ratio', 'reach', 'eligible', 'shown', 'converged', 'psi', 'covered', 'arm']
+C4 bounded accepted missing ['reads', 'other_low', 'other_high', 'label', 'before_label', 'before', 'zeros', 'clipped', 'followers', 'empty', 'warned', 'terms', 'seconds'] refused ['stream', 'replicate', 'n', 'truth', 'se', 'phase', 'identity', 'target', 'low', 'high', 'other_covered', 'omission_mean', 'ratio', 'reach', 'status', 'eligible', 'shown', 'converged', 'psi', 'covered', 'arm']
+C4 open accepted missing ['reads', 'label', 'before_label', 'status', 'before', 'zeros', 'clipped', 'followers', 'empty', 'warned', 'terms', 'seconds'] refused ['stream', 'replicate', 'n', 'truth', 'se', 'phase', 'identity', 'target', 'low', 'high', 'other_low', 'other_high', 'other_covered', 'omission_mean', 'ratio', 'reach', 'eligible', 'shown', 'converged', 'psi', 'covered', 'arm']
+zero smoke ValueError a smoke of 0 draws
+baseline ['declare', 'declare']
+shift ValueError C4 breaks a rule of its rows: the seed of its draw
+repeat ValueError C4 repeats a draw or misses a fit
+short ValueError C4 does not hold each pilot draw once
+missing hits ValueError C4 breaks a rule of its rows: covered is 0 or 1
+missing status ValueError C4 holds a status that its ratio and reach do not give
+missing terms ['declare', 'declare']
+only first withheld, never shown in code ValueError C4 holds a code that its gated row contradicts
+wrong open other_covered ['declare', 'declare']
+wrong open status ['declare', 'declare']
+wrong open before ['declare', 'declare']
+one failure ['failed draw', 'stop']
+unknown failure ValueError the pilot has no stream ['bad']
+O intact ({'interval': 'clear', 'support': 'unassessed', 'review': 'stop'}, ['reopen the plan', 'stop'], [16000, 16000, 16000, 16000, 16000])
+O missing ({'interval': 'clear', 'support': 'unassessed', 'review': 'clear'}, ['declare', 'declare'], [15680, 15680, 15680, 15680, 15680])
+O invalid ({'interval': 'clear', 'support': 'unassessed', 'review': 'clear'}, ['declare', 'declare'], [16000, 16000, 16000, 16000, 16000])
+C6 expected names / known (9, np.int64(4))
+I8 expected names / known (9, np.int64(4))
+E2 expected names / known (9, np.int64(4))
+C5 expected names / known (2, np.int64(2))
+Mix expected names / known (2, np.int64(2))
+C4 parquet 4
+('C4', 'csv', 0.46241509064464437, 0.46241509064464437) 4
+C4 one ulp ValueError C4 breaks a rule of its rows: the truth
+C9 parquet 4
+('C9', 'csv', -0.006435961714480413, -0.006435961714480413) 4
+C9 one ulp ValueError C9 breaks a rule of its rows: the truth
+O parquet 4
+('O', 'csv', 0.2138521884183021, 0.2138521884183021) 4
+O one ulp ValueError O breaks a rule of its rows: the truth
+E2 parquet 4
+('E2', 'csv', 0.09747171808548202, 0.09747171808548202) 4
+E2 one ulp ValueError E2 breaks a rule of its rows: the truth
+Mix parquet 4
+('Mix', 'csv', 0.024, 0.024) 4
+Mix one ulp ValueError Mix breaks a rule of its rows: the truth

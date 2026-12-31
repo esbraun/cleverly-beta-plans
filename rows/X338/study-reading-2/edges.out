@@ -1,0 +1,20 @@
+[('Haswell', 1), (None, 1), ('Haswell', 1)]
+digest cf96cd29e97c408fbf68b311362a943d6465efb79cd1cff9d1387ab055198b57
+('C8', 0.08953206460046204, 0.08953206460046202) ValueError C8 breaks a rule of its rows: the truth
+('I8', 0.08953206460046204, 0.08953206460046202) ValueError I8 breaks a rule of its rows: the truth
+('C9', -0.006435961714480425, -0.006435961714480413) ValueError C9 breaks a rule of its rows: the truth
+('S4', 0.5730906799299409, 0.5730906799299411) ValueError S4 breaks a rule of its rows: the truth
+('O', 0.21385218841830236, 0.2138521884183021) ValueError O breaks a rule of its rows: the truth
+('C4', 0.46241509064464437, 0.46241509064464437) 50
+shared accounting passed None
+recorded property failure (1x): DataError: no fit
+shared accounting passed 7
+180 ['risk, reopen the plan', 'stop']
+181 ['risk', 'stop']
+all failed C4 [['C4', 0.0, 'failed draw, risk, reopen the plan'], ['S1', 0.9999999909519683, 'declare'], ['whole', 0.9999999909519683, 'stop']]
+both edges [10, 10]
+withheld [10, 0, 0]
+equal centers decision ['declare', 'declare']
+equal centers tables ZeroDivisionError float division by zero
+E2 {'blip_projection[A1:1:intercept]': '1100---00', 'blip_projection[A2:1.0:intercept]': '110011-00', 'blip_projection[A2:1.0:W]': '110011-00', 'node1:msm_regimen[reference:intercept]': '1100---00', 'node1:msm_regimen[1:intercept]': '1100---00', 'node2:msm_regimen[reference:intercept]': '1100---00', 'node2:msm_regimen[reference:W]': '1100---00', 'node2:msm_regimen[1.0:intercept]': '110011-00', 'node2:msm_regimen[1.0:W]': '110011-00'}
+missing required name ValueError E2 misses a coefficient
