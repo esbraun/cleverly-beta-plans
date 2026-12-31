@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: study passed and registered at 3d3b8861; the [reading](registration-reading.md) asks for two repairs (0 blockers, 2 majors); one refit still runs; statistical
+status: study passed and registered; the registration is repaired at f5f31e6d ([report](registration-repair-report.md)) and waits for its reading; one rerun still runs; statistical
 owner: local builds (build), cleverly-tmle branch codex/x352
 next: read the rerun of mediation-incremental ([brief](rerun-brief.md)), register it, then the pull request from claude/project-thread-dkwaqq
 hold: no merge before the owner has answered on the red power cell of mediation_incremental and its rerun is registered
