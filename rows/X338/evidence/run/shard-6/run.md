@@ -17,3 +17,15 @@ stopped: a failed draw {"implementation": "cleverly-msm-cumulative-bound", "grou
 ```
 
 `checkpoint-01.tar.gz` holds all of `<out>` but the lock file.
+
+## Second call, with `run_shard.py` of plans main `4433701b` (on the X338 thread's word)
+
+2026-12-31 08:29:13 to 08:29:14 UTC, the same command and folder. It exited 4 on reading the recorded draws, before it
+fitted anything. Draw 2517 of `Rare__bounded` was already recorded by the first call. Its message is not the one that
+the script expects:
+
+> DataError: the outcome regression of regimen 'always' at node 2: GLM: the binomial fit did not converge in 100
+> Newton steps. The usual cause is separation: [...]
+
+The recorded failures in the folder are two: replicate 2516 (singular information matrix) and 2517 (no convergence).
+Nothing else was started.
