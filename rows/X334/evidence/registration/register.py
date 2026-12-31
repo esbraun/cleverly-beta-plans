@@ -10,7 +10,12 @@ out=[]
 for name in sys.argv[1:] or [g.CORRELATED,g.HAZARD]:
  r=driver.RECORDS[name]
  dest=r.artifacts
- src=Path('../scratch/arrival')/name if name==g.POLICY else Path('../base/tests/canonical')/dest.name
+ if name==g.POLICY:
+    import runpy
+    runpy.run_path(str(Path(__file__).with_name('policy-register.py')))
+    if len(sys.argv)==2: sys.exit(0)
+    continue
+ src=Path('../base/tests/canonical')/dest.name
  run=json.loads((src/'manifest.json').read_text())
  assert run['configuration']['seed']==r.seed
  assert run['configuration']['resampling_seed']==r.resampling_seed

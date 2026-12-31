@@ -1,97 +1,106 @@
 # X334 registration report
 
-## Open questions
+## Open question
 
-**Five checks pass on BASE and still fail here.** Four concern the pending policy collection. One concerns the correlated study’s support exemption. The two completed studies pass all 200 declared gates.
+**May the numerical support notes in `src/cleverly/_support_families/_mtp.py` and `_sdr.py` be refreshed separately?** The new results disagree with four `POLICY_NOTES` entries. The registration test fails on BASE and here. The only authorized source edit is the correlated-study exemption, so I left the notes, support rows and test intact. The related `TAIL_NOTES` also quote earlier results.
 
-1. **Where should the correlated study’s exemption be recorded?** `test_support_rows.py::TestCases::test_every_registered_study_is_row_evidence_or_exempt` requires a support row or an entry in `src/cleverly/_support_families/_exempt.py`. The plan licenses no row and the task forbids edits under `src/`. I left both the registry check and the support code intact.
-2. **How should the policy run account for seven omitted module hashes?** The historical manifest lacks eight required hashes. The reviewed module list adds `x334_gates.py` but still omits seven transitive dependencies. Removing the old ledger entries exposes this in `test_study_provenance.py`. Should the new run carry a separate provenance judgement for those imports? I did not supply unrecorded hashes or reinstate the old exemptions.
-3. **How should the old policy bundle be checked while replacement files are pending?** The new declaration requires different roots, modules, `details.parquet` and `gates.csv`. The old bundle fails three checks in `test_method_evidence.py` for published hashes, subject identification and property recomputation. I left those checks active. The historical results remain identified as earlier results.
+| Row | New SE / SD range | New normal coverage |
+| --- | ---: | ---: |
+| `G39.sdr.tau5` | 1.113–1.120 | .981–.982 |
+| `G39.sdr.tau2` | 1.009–1.019 | .948–.954 |
+| `G10.continuous` | 1.044–1.072 | .961–.970 |
+| `G24.mtp.in_sample` | 1.042–1.084 | .964–.972 |
 
-Run this from `tmle` with the worktree import paths set. The script and output list the missing modules and both pairs of roots.
+Reproduce from `tmle` with the worktree import paths set.
 
 ```sh
-python ../plans/rows/X334/evidence/registration/questions.py
+python ../plans/rows/X334/evidence/registration/policy-contract.py
+python -m pytest -q tests/unit/test_mtp_policy_variance_registration.py::test_the_policy_notes_quote_the_committed_option_rows
 ```
 
-**Policy handoff.** The single artifact destination is `tests/canonical/mtp_policy_variance/`. The single place for the new readings is **Replacement study** in `docs/technical-reference/method-evidence/mtp-policy-variance.md`, including its generated intervals block. No new policy number or verdict is published. The grid identifies the old run. The replay recognizes only the historical commit as pending. The publication script expects the incoming collection under `scratch/arrival/mtp-policy-variance/` and refuses a nonempty loss table. Loss accounting for a policy collection with failures remains unverified.
+**All 330 declared gates passed. No fit was lost.** The three earlier questions are resolved.
 
-## Scope and inventory
+1. No support row cites `correlated-contrast-interval`. The only source file changed for the exemption is `src/cleverly/_support_families/_exempt.py`. The previously red `test_every_registered_study_is_row_evidence_or_exempt` and both related checks passed after this edit (3 passed). The plan’s `static_pair` cell used both choices, 3,638 skew-t and 362 MOVER. Other studies license TMLE and LTMLE. I qualified the experimental label to several treatment decisions because `inference/influence.py:2865–2879,2923–2929` and `_support.py:285–288` apply it through the flag. A single-decision addition alone does not set that flag.
+2. The new policy manifest supplied `x334_gates.py` but still lacked seven transitive hashes. Following the completed-provenance procedure, I compared each blob at the clean study commit `d1459992` with `0eb23bc2` and the worktree. All seven were byte-identical. I added their SHA-256 values to the policy manifest, their paths to its declaration and the verification to `provenance-revisions.md`. The original hashes and runtime records stand. All 43 module names match and provenance tests pass.
+3. The new collection replaces the old bundle. All nine published result hashes check out. The primary schema, 22 summary rows, 22 performance rows, 14 coverage controls, 94 property rows and generated tables reproduce. Equivalence is empty. No pending skip, historical execution log or empty loss file remains.
 
-BASE was `0a9a8bf6f3423a9887a63240b5f62c2244985708`. The completed collections identify `d14599928a623e604ed672e0abc268757b14a1b0`. I made no registered study draw, library or support edit, commit or push. BASE stayed clean. Existing tests used fixed examples and diagnostic fixtures.
+## Studies and readings
 
-All evidence below is in `plans/rows/X334/evidence/registration/`. `inventory.txt` holds the initial search and `footprint.txt` the expanded BASE file-and-line index. The main sites were as follows.
+The first registration used `0a9a8bf6`. Completion used BASE `9b4f319dc1d740c7f41c80593e3d27f203e27251` and the merged worktree at `0eb23bc2`. All runs identify `d14599928a623e604ed672e0abc268757b14a1b0`. No registered sample was drawn, no tutorial was run or edited, and no commit or push was made. BASE stayed clean.
 
-| Study | BASE sites |
-| --- | --- |
-| Correlated | `tests/studies/correlated_contrast_interval.py:64,78–79,380,457,495,558`, design test lines 97, 133–137, `test_method_evidence.py:6589`, `property_differential.py:116`, `clause-bindings.csv:2056–2065`, page line 5 and `inference.md:183`. No registered grid row. |
-| Hazard | `canonical_hazard_time_varying_multinode.py:70–71`, study design test lines 1254–1262 and 1301, `band_rerun.py:190–193`, `asymmetric_audit.py:180`, both screens line 105, `recorded-before.md:199`, `provenance-revisions.md:69,323,1047`, page line 3 and grid line 209. |
-| Policy | `canonical_mtp_policy_variance.py:171–172`, registration test lines 21 and 65–67, both screens line 173, `recorded-before.md:259`, `provenance-revisions.md:70,118–124,1056`, page line 3 and grid line 136. |
-| Shared | `x334_fits.py:106–119,141`, `x334-declarations.md:5` and each canonical `regenerate.py:1`. |
+| Study | Draw / analysis roots | Sets | Shards | Fits | Passed |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `correlated-contrast-interval` | 33419501 / 33419502 | 18 | 8 | 88,000 | 107/107 |
+| `hazard-time-varying-multinode` | 33419503 / 33419504 | 13 | 32 | 45,600 | 93/93 |
+| `mtp-policy-variance` | 33419505 / 33419506 | 29 | 128 | 82,400 | 130/130 |
 
-## Definitions, reads and departures
+Each driver reads its module’s `STUDY` directly. `streams.py` matched the original and registered seed digests. `dry.py` exercised the entry points and collector with index tokens. `policy-dry.py` repeated the 128-shard check against the arrival, with 3,840 shard files simulated in memory and all 82,400 ordered keys recovered.
 
-Each `STUDY` supplies its record directly. The three entry points use the shard driver and collector. `streams.py` produced identical BASE and worktree SHA-256 digests for every cell definition and ordered seed assignment. `dry.py` passed index tokens through all three entry points and the actual collector, replacing fitting and filesystem writes in memory.
+**Correlated contrasts.** Seven withheld `empty_side` intervals counted as misses. `thin_tilt` covered .9711 with a 99% interval of .9679–.9741, below .98 but above nominal. The interval is somewhat too long.
 
-| Study | Draw and resampling roots | Sets | Shards | Ordered keys | Verdicts |
-| --- | --- | ---: | ---: | ---: | --- |
-| Correlated | 33419501, 33419502 | 18 | 8 | 88,000 | 107/107 |
-| Hazard | 33419503, 33419504 | 13 | 32 | 45,600 | 93/93 |
-| Policy | 33419505, 33419506 | 29 | 128 | 82,400 | Pending |
+**Hazard at visit three.** Each contrast used 15,600 fits.
 
-Neither completed collection lost a fit. Seven `empty_side` intervals were withheld and counted as misses. The thin-tilt coverage was 0.9711 with a 99% interval of 0.9679–0.9741. It cleared the ceiling but was above nominal.
-
-| Hazard contrast at visit three | Flagged | Reported coverage | Supported coverage | Supported fits | Mean SE factor (limit) |
+| Contrast vs never | Flagged | Reported | Supported | Supported fits | Mean SE factor (limit) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Rule vs never | 63% | .984 | .961 | 5,768 | 1.387 (1.50) |
-| Policy vs never | 44% | .982 | .973 | 8,697 | 1.243 (1.35) |
-| Cross-fitted policy vs never | 48% | .987 | .979 | 8,142 | 1.268 (1.40) |
+| Rule | 63% | .984 | .961 | 5,768 | 1.387 (1.50) |
+| Policy | 44% | .982 | .973 | 8,697 | 1.243 (1.35) |
+| Cross-fitted policy | 48% | .987 | .979 | 8,142 | 1.268 (1.40) |
 
-The band covered .947 overall and .946 on 5,663 supported bands. Always vs never covered .94577 at 2,000 subjects. Eight former hazard checks fail on the reported intervals. The calibration checks read the unadjusted intervals. Flagged contrasts remain experimental with no calibrated length claim. The 1.3 limits remain in force.
+Band coverage was .947 overall and .946 on 5,663 supported bands. Always vs never covered .94577 at 2,000 subjects. Eight former checks fail on reported intervals.
 
-- The historical policy screen and sizing pilot still need diagnostic entropy `2026500501`. Using the new analysis root changed the sizing calculation from 3,600 to 4,000 and the projected product from about .9599 to .96336. I isolated the original diagnostic stream and left the declared counts and registered roots unchanged.
-- Two historical hazard replicate files named by the raw manifest, `old-replicates.parquet` and `old-property-replicates.parquet`, were unavailable. For the former pointwise joint control, simultaneous success requires all nine contrasts to cover. Their joint upper bound already clears the negative control. This establishes the decision. The exact historical all-member count remains unavailable.
-- The lean checkout required scoped official writers. Other subjects’ rows were retained. All 2,574 unrelated binding witnesses matched in order. The hazard coverage-resolution clause retains its documented fixed-size reason. Policy screens and witnesses still describe its earlier files.
-- I confirmed the row mutations after the first compaction and repeated the changed checks after repairs. I used the large-list exception for BASE comparisons. The five unresolved checks above and the unavailable docs build prevent a clean sign-off.
+**Policy contrasts with natural treatment.** Four former checks fail on the reported intervals. The five-visit SE-ratio lower limits are 1.363 and 1.328, above 1.25. Both coverage-floor controls also fail. All four current checks pass on the option normal interval without added variance. The Wald controls use the influence curve alone.
 
-## Mutation results
+| Contrast | Flagged / fits | Reported | Selected coverage (fits) | Mean SE factor (limit) |
+| --- | ---: | ---: | --- | ---: |
+| Five visits, LTMLE | 2,743 / 6,000 (46%) | .996 | .993 unflagged (3,257) | 1.239 (1.35) |
+| Five visits, SDR | 2,779 / 6,000 (46%) | .997 | .993 supported (3,221) | 1.239 (1.35) |
+| Four boundaries, LTMLE | 19 / 3,600 (0.5%) | .970 | .970 supported (3,581) | 1.002 (1.10) |
+| Four boundaries, SDR | 18 / 3,600 (0.5%) | .974 | .973 supported (3,582) | 1.002 (1.10) |
 
-Each registration control changed one committed row in memory. Each comparison passed, raised an assertion on the mutation and passed after restoration. Both completed replays also rejected a flipped published verdict.
+**At five visits the reported interval is far too long**, even without a flag. The unadjusted policy-weighted SE averages 1.143 and 1.113 times the empirical SD. The normal interval covers .98233 and .98117, or .98175 pooled. The asymmetric interval before adding variance covers .98467 for both. The flag further increases the SE. A flagged contrast reads `experimental` and is too long on average. No calibrated length is claimed. The 1.3 rule and its stated limitations stand. Five-visit pricing LTMLE is independently experimental under the study submodel.
 
-| Reading | Mutation |
-| --- | --- |
-| Reported coverage | Flip `primary_rule.shown` |
-| Length | Multiply one `multinode_rule.reported` SE by 100,000 |
-| Supported subset | Change one supported `multinode_rule` label to experimental |
-| Flag share | Flip `none_hidden.flag` |
-| Parts | Flip `half_hidden.parts` |
+**Difference from `registration.md`.** The four headline rows agree at the stated precision, including SDR .9965 rounded half up. The .982 figure describes pooled normal coverage. At two visits no fit is flagged, but .946 and .948 are normal coverage. Reported asymmetric coverage is .94778 and .95250. The page distinguishes these quantities. All four five-visit Wald twins now show a coverage gain over n = 5,000.
 
-`section4.py` exercised one mutation per section 4 witness. Each row below passed, failed at the named assertion under mutation, and passed again after restoration. This was not an exhaustive injection of every variant listed in the plan.
+## Red and restore controls
 
-| Test | In-memory mutation | Result |
+Each row mutation passed initially, failed the comparison in memory and passed after restoration. Each replay also rejected a flipped published verdict. The policy flag share is descriptive. Its control checks the printed value without adding a gate.
+
+| Reading | First registration | Policy, `pricing_sdr_tau5__ate__option` |
+| --- | --- | --- |
+| Reported coverage | Flip `primary_rule.shown` | Flip `shown` |
+| Length | Scale `multinode_rule.reported` by 100,000 | Scale one flagged SE by 100,000 |
+| Supported subset | Change a supported `multinode_rule` label | Change one supported label to experimental |
+| Flag share | Flip `none_hidden.flag` | Flip `flag` |
+| Parts | Flip `half_hidden.parts` | Flip one checked `parts` result |
+
+`policy-roundtrip.py` also doubled an unflagged SE, observed publication reject it and restored it. The new checks read stored rows only. They introduce no estimator, bootstrap or option-dependent fitting path. Earlier route tests covered strata, clusters, weights, missing outcomes, saved fits, bootstrap and replay, without an exhaustive Cartesian product.
+
+The earlier `section4.py` witnesses each passed, turned red and passed after restoration. One mutation was exercised per witness.
+
+| Test | Mutation | Result |
 | --- | --- | --- |
 | T1 scale identity | Read MOVER for the tilt | Red, restored |
-| T2 both faults | Read MOVER for both odds ratios | Red, restored |
-| T3 indexed rows | Compare positions alone | Red, restored |
+| T2 both faults | Use MOVER for both odds ratios | Red, restored |
+| T3 indexed rows | Compare positions only | Red, restored |
 | T4 options | Drop stopping margin | Red, restored |
-| T5 endpoints | Lose added variance at an end | Red, restored |
+| T5 endpoints | Lose added variance at one end | Red, restored |
 | T6 inversion | Ignore the tested null | Red, restored |
 | T7 sign | Reverse skew direction | Red, restored |
-| T8 choice | Drop the correlation branch | Red, restored |
+| T8 choice | Drop correlation branch | Red, restored |
 | T9 no gap | Reuse prior support when policies agree | Red, restored |
-| T10 live choice | Cache the previous components | Red, restored |
+| T10 live components | Cache previous components | Red, restored |
 | T11 cancellation | Sum plain residual squares | Red, restored |
 | T12 bands | Use curve-only covariance diagonal | Red, restored |
 | T13 supplements | Add both parts | Red, restored |
-| T14 flag | Drop the part and keep the flag | Red, restored |
+| T14 flag | Drop the part and retain the flag | Red, restored |
 
-## Bit comparison and file sizes
+## Bit comparison and files dropped
 
-`independent.py` used the raw fits without study or library imports. Its decision differences were empty for 107 and 93 gates. Both `gates.csv` files stayed byte-identical. All 63 correlated and 220 hazard supplementary rows matched bit for bit before and after compaction. The retained numeric projections matched exactly. `readings.py` verified the printed highlights directly from BASE.
+`independent.py` and `policy-independent.py` read raw fits without study or library imports. All 107, 93 and 130 decisions matched. All three `gates.csv` files remained byte-identical. The 63, 220 and 36 supplementary readings matched bit for bit. For policy, all 195 replay rows matched before and after writing. The ten contrast cells reproduced estimates, truths, SEs, coverage and tails from the compact files. No printed result moved through compaction.
 
-Local recomputation against the collected CSVs differed in 11 correlated values and 15 upper limits by at most 1.11e-16, and 32 hazard upper limits by at most 1.39e-17. No printed reading or verdict moved. Hazard summary serialization changed from 7,054 to 7,070 bytes with equal numeric values. The original run metadata and source hashes stayed intact.
+Local recomputation against collection differed in 11 correlated values and 15 upper bounds by at most 1.11e-16 and 32 hazard upper bounds by at most 1.39e-17. No policy gate numeric difference was observed. Hazard summary serialization went from 7,054 to 7,070 bytes with equal numbers. Policy’s stale summary was replaced from the new primary fits, 8,019 to 8,053 bytes. The 665-byte empty equivalence file reproduced exactly.
 
-| File | BASE bytes | Registered bytes |
+| File | Collected bytes | Registered bytes |
 | --- | ---: | ---: |
 | Correlated details | 6,436,306 | 239,495 |
 | Correlated replicates | 11,898,564 | 192,792 |
@@ -99,40 +108,50 @@ Local recomputation against the collected CSVs differed in 11 correlated values 
 | Hazard details | 24,552,103 | 5,407,694 |
 | Hazard replicates | 2,880,102 | 2,879,068 |
 | Hazard property replicates | 9,251,124 | 9,251,124 |
+| Policy details | 2,900,607 | 96,731 |
+| Policy replicates | 1,628,101 | 1,627,229 |
+| Policy property replicates | 4,353,576 | 4,353,576 |
 
-I removed repeated fit fields, unused interval endpoints, raw variance terms, reason and scale copies, unused paired-control fields and duplicate primary counts. The retained indicators, errors, SEs and keyed fit tables supply the readings. `bits.txt` lists columns and `register.txt` lists table sizes. Both empty loss files were 21 bytes. Hazard also dropped the superseded performance and property tables of 7,646 and 28,659 bytes and the stale 1,918-byte execution log. I did not fabricate a replacement log. The specification identifies the runner branches as the source for dropped inputs. I did not inspect those branches.
+- Details dropped redundant fit data, raw variance terms, endpoints, reasons and scales. Policy dropped `T`, `applied`, `curve`, `estimate`, `truth`, `se`, `lower`, `upper`, `lo`, `hi`, `reason` and `scale`. Only flagged SEs need separate storage. Error and the opposite tail are reconstructed. Primary tables omit repeated requested and failed counts. `bits.txt` lists the correlated control columns split out or dropped.
+- Each empty loss file was 21 bytes. Removed hazard and policy `old-performance-tests.csv` (7,646 and 8,806 bytes), `old-properties.csv` (28,659 and 48,280 bytes) and obsolete `run.log` (1,918 and 1,652 bytes). No substitute log was created.
+- Both rerun manifests named two unavailable `old-` replicate files each. Policy former verdicts reproduce from the retained paired inputs. For the hazard pointwise joint control, all nine contrasts must cover for joint success. Their upper bound establishes the decision. The exact historical all-member count remains unavailable. Runner branches were not inspected. No collection with losses was available to verify end to end.
 
-## Files and shared tests
+## Inventory, changes and departures
 
-`changed.txt` lists all 55 library paths and their status. The changes comprise the following files, relative to `tmle`.
+Evidence is under `plans/rows/X334/evidence/registration/`. `inventory.txt` and `footprint.txt` index the first search by file and line. `policy-before.txt` and `policy-after.txt` record the completion searches. The pending declaration at `x334-declarations.md:5`, skip at `test_x334_registration.py:33–38`, Fix-9 audit description at `asymmetric_audit.py:185`, screens at line 174, policy page at line 3 and grid at line 136 were addressed. The old ledger rows were already gone. The historical diagnostic seed `2026500501` stays isolated because changing it alters the pilot sizing from 3,600 to 4,000. Dated roadmap decisions retain their original readings with a link to the new study.
 
-- `docs/technical-reference/` contains edits to `index.md`, `inference.md`, the three study pages, `method-evidence/index.md` and `method-evidence/validation-grid.md`.
-- `tests/canonical/` contains the three regeneration scripts, both completed manifests and compact tables, correlated summary, equivalence, properties and performance tables, the deletions above, both audit screens, `clause-bindings.csv`, `property_differential.py`, `recorded-before.md` and `provenance-revisions.md`.
-- `tests/studies/` contains the three study modules, hazard and policy property modules, `x334-declarations.md`, `x334_driver.py`, `x334_fits.py`, `x334_gates.py` and the evidence modules `asymmetric_audit.py`, `band_rerun.py`, `descriptions.py`, `document.py`, `interval_audit.py`, `registry.py` and `seeds.py`.
-- `tests/tiers.py` schedules the new `tests/unit/test_x334_registration.py`. The correlated design test keeps the historical pilot cells and checks the lost-fit tail directly. The hazard design test checks the actual stream and requires complete provenance. The policy registration test replaces four fixed historical tuples with independent coverage and Wilson/Newcombe calculations from the artifacts.
-- Shared `tests/unit/test_method_evidence.py` now checks the correlated endpoints and the two paired tail indicators on each fit. It removes the study from the uncommitted list. Existing two-cell pairs keep their role checks. The band audit pin follows the hazard manifest. No acceptance threshold changed.
+`changed.txt` lists the first 55 paths. `policy-changed.txt` lists the completion paths. The earlier phase changed the three studies and regeneration scripts, shared drivers, gates, registry, seeds, audit and page tools, the first two bundles, ledgers, pages, indexes and tier list. Shared `test_method_evidence.py` gained correlated endpoint, paired-tail and registration checks. Design tests verify seed assignments, loss handling and provenance. The policy registration test replaced four old tuples with independent Wilson/Newcombe calculations.
 
-## Commands and remaining limits
+Completion updated the policy bundle, `canonical_mtp_policy_variance.py`, `x334_gates.py`, `x334-declarations.md`, `evidence/asymmetric_audit.py` and shared `test_x334_registration.py` to require the arrival and test the five readings. Documentation changes cover the policy page, grid, technical index, longitudinal reference, pricing and boundary citations and roadmap. No limit, law, seed, count, label or support row changed. No shared check was weakened.
 
-`checks.txt` records the exact pytest arguments, environment selections, last lines and failure IDs. Runs used Python 3.13, worktree-specific imports, disabled bytecode, fresh temporary directories and serial pytest. Counts overlap across reruns.
+Only the official scoped writers updated the screens and bindings. Each screen retained 251 other rows. Policy bound 17/17 clauses with 2,586 unrelated witnesses unchanged. Earlier correlated and hazard results were 10/10 and 19/20, with the documented fixed-size reason for hazard coverage resolution.
+
+## Checks and remaining limits
+
+`checks.txt` and `policy-checks.txt` give commands, selections and failure IDs. Python 3.13 used the appropriate tree’s `src` and root first, verified `cleverly.__file__`, disabled bytecode and ran serial pytest with fresh temporary directories. Counts overlap. The search found 370 candidate files this time, including generic names. I used the large-list rule, selected the nearest files and compared all failures on BASE. Neither full suite ran.
 
 | Command or selection | Last result |
 | --- | --- |
 | `python -m ruff check .` | All checks passed |
 | `python -m ruff format --check .` | 4,104 files already formatted |
 | `python -m mypy` | Success, 415 source files |
-| `CLEVERLY_TEST_TIER=static python -m pytest tests/unit` | 12,277 passed, 17 failed, 1 skipped. BASE reproduced 15. Matrix and obsolete hook repaired and retested. |
-| Design, registration and provenance | 425 passed, 4 failed, 4 skipped. BASE passed the four failures. |
-| Three-slug evidence and audits | 168 passed, 8 failed, 45 skipped. BASE selection 6 passed, 1 skipped. |
-| Combined repair run | 597 passed, 4 policy failures, 50 skipped |
-| Nearest files, memory guards and reviewed functions | 5,410 passed, 37 failed, 3 skipped. BASE reproduced 36. |
-| Post-compaction checks including binding witnesses and band plan | 289 passed, 4 failed, 50 skipped. Fixed the primary mutation fixture’s table selection. |
-| Final registration file | 7 passed, 1 pending policy skip |
-| Final ledgers, pages and provenance | 902 passed, 1 pending policy provenance failure |
-| `python -m tests.canonical.property_differential --bindings DIR --subjects …` and scoped writer | Correlated 10/10 bound, hazard 19/20 bound, 2,603 total witnesses |
-| `python -m tests.prose --path FILE` | All seven edited pages scanned. Long-sentence advisories remain. |
-| `python -m sphinx -W --keep-going -q -b html docs ../tmp/site-final` | Could not import extension `myst_nb` |
+| `CLEVERLY_TEST_TIER=static python -m pytest tests/unit` | 12,280 passed, 15 failed, 1 skipped |
+| Three replays and mutation controls | 13 passed |
+| Designs, registration and provenance | 421 passed, 1 failed, 3 skipped |
+| Scoped screens, band plan and binding tests | 57 passed |
+| Nearby files, memory guards and reviewed functions | 11,558 passed, 5 failed, 3 skipped before exemption |
+| Exemption references in eight additional files | 10 passed |
+| Final pages, links and registration | 8,679 passed, 1 failed |
+| Same 21 failing cases on BASE | 20 failed, 1 passed |
+| `python -m tests.prose --path FILE` | Seven pages scanned, long-sentence advice remains |
+| `python -m tests.docs_impact --base HEAD --worktree` | PASS |
+| `python -m tests.docs_impact --base 9b4f319d --worktree --body-file ../plans/rows/X334/evidence/registration/registration-body.md` | PASS |
+| `python -m sphinx -W --keep-going -q -b html docs ../tmp/policy-site` | Both trees lack `myst_nb` |
 
-The search found 1,348 candidate test files, including common helper names. `selection.py`, `candidates.txt`, `nearest.txt`, `selected.txt` and `checks.txt` distinguish search hits from actual runs. I excluded unrelated study draws, paired-sample draws and the published-seed draw test. The dry checks verified assignments without fitting. No new estimator guard or fitting path was introduced. The route tests included strata, clusters, weights, missing outcomes, saved fits, bootstrap and replay witnesses. I did not run a full option-by-path Cartesian product or either full suite.
+The older draft body had stale waivers on both trees. Against BASE, `tests/tiers.py` routes to two development pages. The registration draft explains why adding a test to the existing once tier changes neither procedure nor strategy. No waiver was needed against HEAD.
 
-**BASE failures unrelated to absent data** included 13 Bash checks, 31 fold-average fixtures refused by the fold minimum and the hazard golden-fit discrepancy. **Missing data** blocked two continuous-time ledger checks on `continuous_time_longitudinal/longitudinal-rows.csv.gz`, two size checks on `longitudinal_sdr/replicates.parquet` and two support cases on `ctmle_sequences/r_folds.csv.gz`, all under `tests/canonical/`. Three external pilot projections lacked their diagnostic tables. Torch, sysconf and glibc-specific memory checks skipped. The offline environment could not build HTML. No replacement policy result was inferred.
+**BASE failures.** Thirteen Bash scope checks and the support-note test fail on both trees. Six more fail on missing `tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz`, `ctmle_sequences/r_folds.csv.gz` and `outcome_floor_targeting/property-replicates.parquet`, two per file. The lean checkout also prevented the full size check. External pilot projections, Torch, sysconf and glibc-specific checks skipped.
+
+The earlier checks recorded the hazard golden-fit discrepancy, 31 fold-average failures and two missing `longitudinal_sdr/replicates.parquet` checks on the original BASE. The merged fold repair passed here. The earlier slug checks exposed three policy bundle failures. I verified their contracts directly with `policy-contract.py` and left `test_method_evidence.py` to CI as directed. I excluded registered draws and paired-sample draw checks.
+
+The report and small scripts and outputs are in `plans/rows/X334/` and its registration evidence directory. After the exemption, every remaining observed test failure also failed on BASE. The support-note discrepancy and unavailable full documentation build prevent a clean sign-off.
