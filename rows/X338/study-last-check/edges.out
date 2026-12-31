@@ -1,0 +1,20 @@
+[('Haswell', 1), (None, 1), ('Haswell', 1)]
+digest 7155f57cedc37e293d98a566be22e241c9b7a9bf47ce0d9f252bd3364243693f
+('C8', 0.08953206460046204, 0.08953206460046202) 50
+('I8', 0.08953206460046204, 0.08953206460046202) 50
+('C9', -0.006435961714480425, -0.006435961714480413) 50
+('S4', 0.5730906799299409, 0.5730906799299411) 50
+('O', 0.21385218841830236, 0.2138521884183021) 50
+('C4', 0.46241509064464437, 0.46241509064464437) 50
+shared accounting passed None
+recorded property failure (1x): DataError: no fit
+shared accounting passed 7
+180 ['risk, reopen the plan', 'stop']
+181 ['risk', 'stop']
+all failed C4 [['C4', 0.0, 'failed draw, risk, reopen the plan'], ['S1', 0.9999999909519683, 'declare'], ['whole', 0.0, 'stop']]
+both edges [10, 10]
+withheld [10, 0, 0]
+equal centers decision ['declare', 'declare']
+equal centers tables ['gates', 'readings', 'terms', 'ordinary', 'failures', 'decisions']
+E2 {'blip_projection[A1:1:intercept]': '1100---00', 'blip_projection[A2:1.0:intercept]': '110011-00', 'blip_projection[A2:1.0:W]': '110011-00', 'node1:msm_regimen[reference:intercept]': '1100---00', 'node1:msm_regimen[1:intercept]': '1100---00', 'node2:msm_regimen[reference:intercept]': '1100---00', 'node2:msm_regimen[reference:W]': '1100---00', 'node2:msm_regimen[1.0:intercept]': '110011-00', 'node2:msm_regimen[1.0:W]': '110011-00'}
+missing required name ValueError E2 misses a coefficient

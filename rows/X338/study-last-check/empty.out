@@ -1,0 +1,5 @@
+exit 1 fits 0
+stream  draws  failures  predictive                           decision
+    C4      0      6000         0.0 failed draw, risk, reopen the plan
+ whole      0      6000         0.0                               stop
+headers [('decisions.csv', 'stream,draws,failures,shown,caught,plug_in,predictive,decision,code'), ('failures.csv', 'stream,replicate,error,code'), ('gates.csv', 'code'), ('ordinary.csv', 'interval,support,review,code'), ('readings.csv', 'code'), ('terms.csv', 'code')]

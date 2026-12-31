@@ -1,0 +1,16 @@
+E2 data identity 3812367129669256 split and learner [3913875501, 3227859022]
+C3 data identity 2736258372890248 split and learner [3913875501, 3227859022]
+repeat read 8 2
+repeat pairs ValueError C5 repeats a draw or misses a fit
+two equal shown [[0.46241509064464437, 0.44281545079924384, 0.4820147304900449, 0.01], [0.46241509064464437, 0.44281545079924384, 0.4820147304900449, 0.01]] ['declare', 'declare']
+equal diagnostic (7, 25)
+reference mismatch before ['risk', 'stop']
+reference mismatch after ValueError C4 holds a code that its gated rows contradict
+C4 near cut survives [True, False, False]
+S1 near cut survives [True, False, False]
+E2 near cut survives [True, False, False]
+O near cut survives [True, False, False]
+Mix near cut survives [True, False, False]
+smoke test passed
+short test passed
+mixed test passed

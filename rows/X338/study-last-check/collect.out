@@ -1,0 +1,8 @@
+clean exit 0 fits 0 [[16000, 0, 'declare'], [16000, 0, 'declare']] [16000, 16000, 16000, 16000, 16000]
+loss exit 1 fits 0 [[16000, 0, 'reopen the plan'], [16000, 0, 'stop']] [16000, 16000, 16000, 16000, 16000]
+blank losses ValueError O misses the codes of a draw
+failure exit 1 fits 0 [[5999, 1, 'failed draw'], [5999, 1, 'stop']] [5999, 5999, 5999, 5999]
+one whole failed block exit 1 fits 0 [[5950, 50, 'failed draw'], [5950, 50, 'stop']] [5950, 5950, 5950, 5950]
+no successes AttributeError 'DataFrame' object has no attribute 'draws'
+tie exit 0 fits 0 [[6000, 0, 'declare'], [6000, 0, 'declare']] [6000, 6000, 6000, 6000]
+equal estimates None

@@ -1,0 +1,12 @@
+shuffled 50
+equal totals, opposite references ValueError C4 holds a code that its gated rows contradict
+W shown despite joint hit ValueError O holds a code against the rule for msm_regimen[W]
+inside -9.999999717180685e-10 local hits 0 accepted 6
+('outside', np.float64(-1.0000000272292198e-09)) ValueError C4 breaks a rule of its rows: the truth
+inside 9.999999717180685e-10 local hits 0 accepted 6
+('outside', np.float64(1.0000000272292198e-09)) ValueError C4 breaks a rule of its rows: the truth
+unfinished ValueError no finished block ('C7', 11, 12)
+replay failures []
+private phase 846731, fits 2 pairs 1 all columns except seconds identical
+duplicated arm record None
+duplicated arm read ValueError no finished block ('C7', 11, 12)
