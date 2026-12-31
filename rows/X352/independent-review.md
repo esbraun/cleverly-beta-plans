@@ -106,3 +106,5 @@ Run on `9b71f4c2`, 108 of 108 shards, scored once, exit 0 ([verdicts](evidence-r
 - Four shards of `separable_ratio` were cut off by a restart of the machine and ran again with the same keys and seeds.
 
 Registered in `3d3b8861` (rows, verdicts, a test that recomputes them, the page and the notes of five refitted studies). The static tier (12,434 tests) and the documentation build pass on it. It waits for its own reading.
+
+**Reading of the registration** ([report](registration-reading.md)): every number holds, 2 majors, 4 minors. The first major is closed by data: the tilt refit was scored again by the study's full rule, on the same 8,400 draws, and no verdict changes ([output](evidence-review/refits/out-tilt-verdicts.txt)). The earlier score read the coverage floor and a point ratio only. The second, a test that accepts a changed file, and the minors go back to the builder with [rulings](registration-repair-brief.md).
