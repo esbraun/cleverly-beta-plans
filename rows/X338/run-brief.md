@@ -6,31 +6,57 @@ You fit draws and push the results. You change no code, seed, size or limit, and
 
 ## What runs
 
-`tests/canonical/msm_cumulative_bound/regenerate.py` in cleverly-tmle, 416,000 pairs of fits and 400 primary fits. The pilot's times give 131 CPU-hours. Stop and report before 200 CPU-hours in all.
+`tests/canonical/msm_cumulative_bound/regenerate.py` in cleverly-tmle, 416,000 pairs of fits and 400 primary fits, in 8 shards. The pilot's times give 131 CPU-hours, so about 16.5 a shard and 4 to 5 hours on 4 cores. Shards can run on any mix of Linux machines.
 
-Split it into 8 shards of about 16.5 CPU-hours, 4 to 5 hours each on 4 cores. Shards can run on any mix of Linux machines.
+## Limits
+
+[run_shard.py](run_shard.py) starts a shard and stops it at any of these. It reads them every 20 seconds.
+
+| Limit of one shard, over all its calls | Value |
+| --- | --- |
+| CPU-hours | 20, so 160 for the run |
+| Hours | 7 |
+| Memory of all its processes | 12 GB |
+| Failed draws | stops at the first |
 
 ## Setup of one machine
 
-1. A lean checkout at the commit (`docs/development/contributing.md`, "Keep checkouts small"), with a clean tree. Then `git sparse-checkout add 'tests/canonical/msm_cumulative_bound/**'` and `uv sync --locked --extra dev`.
+1. A lean checkout of cleverly-tmle (`docs/development/contributing.md`, "Keep checkouts small") on a local branch that tracks the pushed branch and stands at the commit. A detached checkout is refused:
+
+   ```bash
+   git fetch origin claude/project-thread-v9m2dt
+   git switch -c x338-run --track origin/claude/project-thread-v9m2dt
+   git rev-parse HEAD   # must be the commit you were sent, else stop and report
+   git sparse-checkout add 'tests/canonical/msm_cumulative_bound/**'
+   uv sync --locked --extra dev
+   ```
+
+   Don't fetch this branch again during the run.
 2. A plans branch `claude/x338-run-<i>` for shard `i`, cut from plans main.
 
 ## Run shard i
 
+From the cleverly-tmle checkout:
+
 ```bash
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"
-python -W ignore tests/canonical/msm_cumulative_bound/regenerate.py --output <out>/shard-<i> --jobs 4 --shard <i>/8 >> <out>/shard-<i>.log 2>&1
+.venv/bin/python <plans>/rows/X338/run_shard.py <i>/8 <out>
 ```
 
-- `<out>` is outside the repository. Never pass `--replicates`.
-- The run refuses an unclean or unpushed tree and other thread settings. Repair the machine, not the check.
-- It ends with `complete: True`. The same command into the same folder resumes and fits only missing draws.
-- A failed draw does not stop the run. Report it at once with its stream, number and message. Never repeat it.
-- Stop and report at 25 CPU-hours of the shard or 12 GB for all workers. The program does not enforce these two, so read them from the system at each checkpoint.
+`<out>` is outside both repositories. Never pass `--smoke` or `--limits`. The program refuses an unclean or unpushed tree and other thread settings. Repair the machine, not the check.
 
-Checkpoint at least hourly: `tar` the new files under `<out>/shard-<i>` since the last checkpoint, with a compression, each archive below 90 MB. Commit them to `rows/X338/evidence/run/shard-<i>/` with `git add -f` and push. A lost machine unpacks the archives and runs the same command.
+| Exit code | Meaning | What you do |
+| --- | --- | --- |
+| 0, and `shard-<i>.log` ends with `complete: True` | Finished | Go to the end of the shard |
+| 3 | A limit was reached | Push what is there, report the printed line, and wait |
+| 4 | A fit failed and was recorded | The same. The draw is never repeated or replaced |
+| Any other | An exception. A failed comparison of the study's second calculation ends this way | The same, with the last 40 lines of the log. It is a defect stop: don't start the shard again |
+| No code, because the machine or the shell died | Interrupted | Run the same command into the same folder. It fits only the missing draws and goes on counting |
 
-Never end your turn while a run is going. Wait in the foreground with commands under 10 minutes.
+A shard that stops with 3, 4 or another code goes on only when this row's thread says so. Tell it at once, because the other shards may have to stop too.
+
+Checkpoint at least hourly: `tar` the new files under `<out>` since the last checkpoint, `shard-<i>.limits.json` and the log included, with a compression, each archive below 90 MB. Commit them to `rows/X338/evidence/run/shard-<i>/` with `git add -f` and push. A lost machine unpacks the archives in order and runs the same command.
+
+Never end your turn while a run is going. Start the program in the background and wait in the foreground with commands under 10 minutes.
 
 ## At the end of a shard
 

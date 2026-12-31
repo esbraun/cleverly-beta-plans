@@ -3,7 +3,7 @@ priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
 status: built and reviewed (cleverly-tmle PR 1377), audit clear, pilot read, the declared run is left
 owner: local builds (build)
-next: independent reading of the [pilot](pilot-result.md), the amended start rule and the merge of main (cleverly-tmle 7d548cbf), then the [declared run](run-brief.md)
+next: short reading of the repairs after the [pilot's reading](pilot-reading.md) (cleverly-tmle 11bdbb20, [answers](pilot-answers.md)), then the [declared run](run-brief.md)
 hold: no merge until the study has passed
 ---
 
@@ -41,3 +41,4 @@ hold: no merge until the study has passed
 - 2026-12-31: the [audit](audit-result.md) of the registered studies is clear: 300,910 draws, no verdict turns, the ordinary stop reads .85% against 1%.
 - 2026-12-31: the [pilot](pilot-result.md) passes every gate with a probability of .9993 for the whole study, but reads `stop` by a start rule that can't hold for a control. Plan rev 12 amends that rule. An independent reading decides.
 - 2026-12-31: main is merged into the branch (cleverly-tmle 7d548cbf). Main now fits features in any unit, and there the rule's ratio moved with the unit of a blip's feature. Repaired with a test. The first 50 pilot pairs of each of the 20 streams are identical in every value before and after the merge.
+- 2026-12-31: [independent reading of the pilot](pilot-reading.md): 1 blocker, 2 majors, 2 minors. The numbers, the amended rule, the audit and the repair in the merge hold. The run's limits differed from the plan, and the study's second calculation could still stop a valid draw. All [answered](pilot-answers.md) in cleverly-tmle 11bdbb20 and here. Only the repairs are read before the run.
