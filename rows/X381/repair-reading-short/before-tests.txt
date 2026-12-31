@@ -1,0 +1,17 @@
+before src\cleverly\__init__.py
+970 {'cells': 8, 'scale': 'difference'} FAIL Failed DID NOT RAISE DataError 162
+970 {'cells': 30, 'scale': 'difference'} FAIL Failed DID NOT RAISE DataError 162
+970 {'cells': 8, 'scale': 'log_ratio'} FAIL Failed DID NOT RAISE DataError 162
+970 {'cells': 30, 'scale': 'log_ratio'} FAIL Failed DID NOT RAISE DataError 162
+1004 {'form': 'apart', 'scale': 'difference'} FAIL AssertionError Regex pattern did not match.
+  Expected regex: 'no stand 711
+1004 {'form': 'close', 'scale': 'difference'} FAIL AssertionError Regex pattern did not match.
+  Expected regex: 'no stand 711
+1004 {'form': 'apart', 'scale': 'log_ratio'} FAIL AssertionError Regex pattern did not match.
+  Expected regex: 'no stand 711
+1004 {'form': 'close', 'scale': 'log_ratio'} FAIL AssertionError Regex pattern did not match.
+  Expected regex: 'no stand 711
+1025 {} PASS
+1038 {} PASS
+1052 {} PASS
+1061 {} PASS
