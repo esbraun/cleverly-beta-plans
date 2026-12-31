@@ -1,9 +1,9 @@
 ---
 priority: S4
 title: The interval of a log-ratio calibration divides by a Jacobian that reads wrong outcome regressions
-status: build reviewed and cleared, waits for its study run; statistical
-owner: local builds (build), cleverly-tmle branch codex/x392
-next: run the study of the [runner brief](studies/runner-brief.md) at 42b7b1aa, then read it, register it with the two minors of the [review](independent-review.md), and open the pull request
+status: study run and registered on a branch, waits for the reading of the registration; statistical
+owner: the reviewer of the build, cleverly-tmle branch claude/project-thread-fkq6tl
+next: an independent reading of the registration commit 87f12b08, then open the library pull request, merge it and close the row
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: run the study of the [runner brief](studies/runner-brief.md) at 42b7b1aa, 
 - 2026-12-31: the [independent review](independent-plan-review.md) of Rev 1: amend, then implement, 0 blockers, 1 major, 5 minors, text only. The rule and the rerun of 63 keys stand. The major that the review found: 5 of 703 is the cost in one design. On the scope's own law 74 of 387 shown intervals go at 120 rows (31 come back), and 5 of 211 at 600. At 9 and 10 clusters slope coverage falls by .5 to 1 point, which is why the rerun is needed.
 - 2026-12-31: [built](build-report.md) as codex/x392 at 42b7b1aa. Points, labels and fit status equal the base in 30,920 pairs. Of 27,630 intervals 182 are lost and 47 gained, as the review of the plan priced. The study is written and not run; slope coverage may fall by 0.5 to 1 point at 9 and 10 clusters.
 - 2026-12-31: the [independent review](independent-review.md) of the build at 42b7b1aa: cleared, 0 blockers, 0 majors, 2 minors for the registration. A separate version of the rule agrees with the build to rounding on about 30 kinds of fit. Hold lifted.
+- 2026-12-31: the study ran (63 keys, 26.6 CPU-hours) and is [read and registered](study-reading.md) on a branch. The entries stay 9 and 10. 48 cells below them turn red through intervals that X319, X336 and X343 withhold, not through this change.
