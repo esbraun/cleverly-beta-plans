@@ -1,0 +1,9 @@
+
+46 sentence(s) over 30 words.
+    46  longest  68w at line 352   docs/technical-reference/blip-projections.md
+    line 352, 68w: The measured fits span 5,000 to 300,000 units, 1 to 8 declared nodes with the last at node
+    line 93, 67w: Under consistency, sequential exchangeability of $(A_s, C_s)$ for $s \ge t$ and of $C_s$ f
+    line 237, 59w: $$ \mathrm{IC}_{\beta_{t,a}} = M_t^{-1}\, w^{\mathrm{obs}} w_t\varphi_t \big[\gamma_t - \v
+    line 293, 53w: A correctly specified parametric retention does not excuse a stage-B library whose limit m
+    line 372, 50w: The pre-node stage solves each node's targeting fluctuation over its $q$ components withou
+  Split one only where it carries more than one idea.

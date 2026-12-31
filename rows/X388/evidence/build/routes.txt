@@ -1,0 +1,17 @@
+LTMLE materialized refits equal, saved references correct ['msm_regimen[1]', 'msm_regimen[high]']
+SDR materialized refits equal, saved references correct ['msm_regimen[1]', 'msm_regimen[high]']
+replay matched 1 cause(s)
+wrong hazard 16 steps, mapped gap 9.311662552136113e-12
+replay matched 2 cause(s)
+first order P/Q 1 1 passed
+first order P/Q 3 1 passed
+first order P/Q 1 2 passed
+first order P/Q 3 2 passed
+first order P/Q 1 3 passed
+first order P/Q 3 3 passed
+P saved records, labels and status matched
+Q saved records, labels and status matched
+18 of 60 bootstrap replicates failed and were dropped; in 18 of them the resample did not identify the working model's terms msm[V][S=1] (0.5371270760551935, 1.2765025676055233) (0.5371270760551935, 1.2765025676055233)
+continuous tile bytes 131072 maximum gap 6.058318291479736e-10
+continuous tile bytes 1099511627776 maximum gap 1.8514711541683937e-08
+CPU seconds 18.78125
