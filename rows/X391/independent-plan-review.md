@@ -147,3 +147,16 @@ Contrasts of two withheld estimates were read in the plan, not run, because the 
 
 Change the inequality, the block minimum and section 5, correct step 3, and rerun count.py and cost.py. The rule changes, so I
 read the amendment, and nothing else.
+
+## Reading of rev 2, 2026-12-31
+
+**Cleared: build from rev 2 (`87ba7d26`) once the owner has answered on withholding.** 0 blockers, 0 majors, 0 minors open. I read only the amendment.
+
+- All six findings are closed. The inequality, the average over random folds, the smallest count for supplied folds, the floor of two
+  rows and the separate update test are as asked. I worked tests B and G by hand (one fold of 1 beside 255 of 17, 9/11, 7/13), and they fall as stated.
+- Correction to finding 3: my 32 for `fold-targeted-cvtmle` came from another study's ten folds. The plan's 209, from its own two folds, is right. The result, none hidden, is the same.
+- **The lognormal limit is acceptable.** The .673 is at an outcome equal to the weight plus slight noise, among the 11% of fits just inside the line. The stacked
+  interval fails there too (.731), so hiding the fold interval would not lead to a sound one. The wrong intervals shown are 4% of all fits, against 11%
+  today. It fades with rows and with the tie: at correlation .3 the shown fits cover .901, at 80 rows per fold .938 (stacked .912 and .942; rev2_reading.py). Do not tune
+  the line for it. The docs state the limit, as section 7 plans.
+- ATT at 1,000 rows, 10% treated, ten folds: 24.5% hidden in the plan's count, 24.9% in mine. With five folds, 20% treated or 2,000 rows it is below .1%.
