@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Repair the risk ratio of two static arms when a risk is near 1](scope.md)
-status: plan rev 1 reviewed (0 blockers, 1 major), rev 2 due
+status: plan rev 2 final, independent review closed. Waits for X334 and X352 to merge
 owner: free
-next: plan rev 2 answers the [independent review](independent-plan-review.md), then the reviewer reads the amendment before code. Statistical
+next: finish the replay of registered studies ([brief](audit-run/runner-brief.md)), then build. Statistical
+hold: no build until X334 and X352 are merged and the replay is read
 ---
 
 ## Log
@@ -13,3 +14,4 @@ next: plan rev 2 answers the [independent review](independent-plan-review.md), t
 - 2026-12-30: raised to S1. 2,661/2,985 shown supported intervals covered at 15 folds ([search](probes/search.txt)).
 - 2026-12-30: S1 confirmed in a second stream (2,706/3,060). Plan rev 1 ready for independent challenge.
 - 2026-12-30: [independent review](independent-plan-review.md) of rev 1: amend, then implement. 0 blockers, 1 major, 6 minors. The rank S1 holds on fresh draws (.889 of 2,897 `supported` fits). M1: the wider t on both sides is not needed. Without it the coverage holds and the added length is about half.
+- 2026-12-31: [second round](independent-plan-review.md#second-round-rev-2) on rev 2: cleared, 0 blockers, 0 majors, 1 minor (a note for the builder). All seven findings are answered. About a third of the replay is done, with four `experimental` readings moved and no verdict. The rest has a script and a brief for two runners.
