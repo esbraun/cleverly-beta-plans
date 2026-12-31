@@ -1,0 +1,3 @@
+family,cell,role,rows,flagged,minimum,need,kept_measured,covered,error,sq_error,se,sq_se
+primary,exceptional:ey_learned_rule[learned rule],primary,6000,0,200,8,6000,5363,-0.6392317777163784,2.2322399832861777,95.03316148468105,1.5064047711949842
+primary,weak_blip:ey_learned_rule[learned rule],primary,6000,0,200,8,6000,5369,0.653747997365673,2.1059610813321115,93.46220508670525,1.4568663450640602

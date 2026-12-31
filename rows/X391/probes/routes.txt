@@ -1,0 +1,63 @@
+base (8, 1.0, True) treated (4, 1.0, False) ref (4, 1.0, False) refit (4, 1.0, False) (4, 1.0, False) False False
+[('ate', 1.0053, 'influence_curve', 'experimental'), ('att', 1.0053, 'influence_curve', 'experimental')]
+loaded fold_evaluated influence_curve
+detail SE leak ['ate', 'att']
+contrast 1.0052647895170979 out_of_range_plugin False
+mixed 0.4062
+base (8, 1.0, True) treated (4, 1.0, False) ref (4, 1.0, False) refit (4, 1.0, False) (4, 1.0, False) False False
+[('ate', 0.9982, 'influence_curve', 'experimental'), ('att', 1.0052, 'influence_curve', 'experimental')]
+loaded pooled influence_curve
+detail SE leak ['ate', 'att']
+side 0.0625
+base (20, 1.0, True) treated (6, 1.0, False) ref (8, 1.0, True) refit (6, 1.0, False) (8, 1.0, True) False True
+base (20, 1.0, True) treated (7, 1.0, False) ref (5, 1.0, False) refit (7, 1.0, False) (5, 1.0, False) False False
+base (20, 1.0, True) treated (6, 1.0, False) ref (6, 1.0, False) refit (6, 1.0, False) (6, 1.0, False) False False
+[('ate', 0.9594, 'influence_curve', 'experimental'), ('att', 0.9437, 'influence_curve', 'experimental')]
+loaded fold_evaluated influence_curve
+detail SE leak ['ate', 'att']
+contrast 0.9593621485962789 out_of_range_plugin False
+repeats 0.2188
+base (8, 1.0, True) treated (4, 1.0, False) ref (4, 1.0, False) refit (4, 1.0, False) (4, 1.0, False) False False
+[('ey_obs', 5.5374, 'influence_curve', 'experimental')]
+base (7, 1.0, False) treated (4, 1.0, False) ref (3, 1.0, False) refit (4, 1.0, False) (3, 1.0, False) False False
+[('ey_obs', 5.5429, 'influence_curve', 'experimental')]
+cached 5.542947793027634 (7, 1.0, False)
+refit _WeightlessFoldError cv_evaluation=True averages one estimate from every validation fold, and validation fold 9 holds no row of positive weight. Drop the rows of weig
+refit 0.0625
+msm CapabilityError cv_evaluation=True does not yet support ['msm']: averaging a nonlinear parameter over folds changes its gradient fold by fold, so the ordinary me
+msm 0.0
+base (24, 1.0, True) treated (12, 1.0, True) ref (12, 1.0, True) refit (12, 1.0, True) (12, 1.0, True) True True
+strata [(7, 1.0, False), (17, 1.0, True)]
+[('ate', 1.0733, 'influence_curve', 'experimental'), ('ate[s=1.0]', 1.1249, 'influence_curve', 'experimental'), ('ate[s=0.0]', 1.052, 'influence_curve', 'experimental'), ('ey[0]', 5.0501, 'influence_curve', 'experimental'), ('ey[1]', 6.1233, 'influence_curve', 'experimental'), ('ey[0][s=1.0]', 5.0886, 'influence_curve', 'experimental')]
+strata 0.125
+base (20, 1.0, True) treated (9, 1.0, True) ref (8, 1.0, True) refit (9, 1.0, True) (8, 1.0, True) True True
+base (20, 1.0, True) treated (9, 1.0, True) ref (9, 1.0, True) refit (9, 1.0, True) (9, 1.0, True) True True
+[('ey_learned_rule[learned rule]', 0.4283, 'influence_curve', 'experimental')]
+learned 0.3594
+base (7, 1.0, False) treated (3, 1.0, False) ref (3, 1.0, False) refit (3, 1.0, False) (3, 1.0, False) False False
+[('ate', 0.9177, 'constant_arm_cell_plugin', 'supported'), ('ey1', 6.0159, 'constant_arm_cell_plugin', 'supported'), ('ey0', 5.0982, 'influence_curve', 'supported')]
+constant 0.0625
+ratio CapabilityError cv_evaluation=True does not yet support ['rr']: averaging a nonlinear parameter over folds changes its gradient fold by fold, so the ordinary mea
+ratio 0.0156
+cluster1 CapabilityError cv_evaluation=True needs at least 2 clusters in every validation fold, because each fold's variance compares cluster totals inside the fold. This
+cluster1 0.0156
+base (2, 1.0, True) treated (2, 2.5, False) ref (2, 4.0, False) refit (2, 2.5, False) (2, 4.0, False) False False
+[('ey_obs', 5.7507, 'influence_curve', 'experimental')]
+cluster2 0.0312
+base (8, 1.0, True) treated (8, 5.0, False) ref (8, 5.0, False) refit (8, 5.0, False) (8, 5.0, False) True True
+[('ey_obs', 5.4678, 'influence_curve', 'experimental')]
+cluster8 0.0469
+base (1, 1.0, False) treated (0, 1.0, False) ref (0, 1.0, False) refit (0, 1.0, False) (0, 1.0, False) False False
+[('ey_obs', 5.649, 'influence_curve', 'experimental')]
+loaded fold_evaluated influence_curve
+detail SE leak ['ey_obs']
+contrast 5.649002070839687 out_of_range_plugin False
+looey_obs 0.0156
+base (1, 1.0, False) treated (0, 1.0, False) ref (0, 1.0, False) refit (0, 1.0, False) (0, 1.0, False) False False
+[('ate', 0.6067, 'sparse_arm_plugin', 'experimental')]
+loaded fold_evaluated influence_curve
+detail SE leak ['ate']
+contrast 0.6066526081465795 out_of_range_plugin False
+looate 0.125
+looatt DataError cv_evaluation=True reads the arm shares of every validation fold for att, and validation fold 0 holds no row in arm(s) [0]; validation fold 1 hol
+looatt 0.0156
