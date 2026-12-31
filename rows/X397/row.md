@@ -13,3 +13,4 @@ next: write the four texts in [scope.md](scope.md#what-is-left), then a docs rev
 - 2026-12-30: plan rev 1. `main` has the fault without a weightless fold too: 164 of 200 at one row per arm in 20 folds. The plan repairs the scale of the lost share first, then gives the weightless fold's interval back. Opened X402 for the average effect.
 - 2026-12-30: [independent review](independent-plan-review.md) of rev 1: stop, 1 blocker and 7 majors, all found by the challenge and all [confirmed](independent-plan-review-check.md). The rule is parked: it withholds sound intervals, and the weightless fold's interval covers .83 in one small skewed case. The row is documentation only now.
 - 2026-12-30: the four texts go into X402's docs PR.
+- 2026-12-31: the four texts merged with cleverly-tmle PR 1378 (bb8265cc). No interval changes.
