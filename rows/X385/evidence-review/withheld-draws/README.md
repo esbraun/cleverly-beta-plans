@@ -40,6 +40,7 @@ Such a draw is a **flagged draw, not a failure and not a reason to stop**. No ga
    - Both sides must refuse the same estimate, with the same status, the same two numbers and the same sample seeds. The draw is recorded as `earlier`. It counts as a loss only if the rule flags another part of the draw. The band family can't take this route. All else stays a stop, also a draw where the older check shows up on one side only.
    - The committed verdicts at BASE stay as they are. Whether that older check moves this study was a question of its own row, not of this one.
    - The extension fits once with the rule off and stops if the rule also hits the refused estimate, because that hit can change which reason comes first.
+   - "No hit, no change" had one exception, found by an independent reading of the driver. `constant_last_outcome` had come to judge rounding against the scored rows alone, so an arm whose outcomes differ by 1e-15 beside outcomes near 1 lost the withheld status that BASE gives it. That was a fault: the plan leaves a wholly constant visit to X345's rule. PR 1392 at `ea5f5ec6bfba` has BASE's scale back, with a test. The frozen injection keeps the fault. It can only show an interval that BASE and the package withhold, so it hides no loss that the rule causes.
    - [Tests](../../replay/test_earlier.py). Draw 350 of all 28 streams ran through the driver on both sides. The one of `exceptional` came out unaffected.
 
 ## Restart after draw 23 (history)
