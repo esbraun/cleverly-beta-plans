@@ -3,7 +3,7 @@ priority: S3
 title: [A declared node bound can make a jackknife or refitted replicate standard error too small](scope.md)
 status: plan rev 3 cleared by its independent review; ready to build
 owner: none
-next: build [rev 3](plan.md) with the four minors of its [review](independent-plan-review-3.md), after cleverly-tmle PR 1385 (X369)
+next: build [rev 3](plan.md) with the four minors of its [review](independent-plan-review-3.md), on main from `810f4aeb`, which has X369 (cleverly-tmle PR 1385)
 ---
 
 ## Log
