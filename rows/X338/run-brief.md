@@ -17,7 +17,7 @@ You fit draws and push the results. You change no code, seed, size or limit, and
 | CPU-hours | 20, so 160 for the run. The row's thread adds up the eight |
 | Hours | 7 |
 | Memory of all its processes | 12 GB |
-| Failed draws | stops at the first |
+| Failed draws | stops at the first, except for up to 15 separated draws of the stream Rare, which it records and prints ([why](rare-failures.md)) |
 
 ## Setup of one machine
 
@@ -49,7 +49,7 @@ From the cleverly-tmle checkout:
 | 0, and `shard-<i>.log` ends with `complete: True` | Finished | Go to the end of the shard |
 | 3 | A limit was reached | Push what is there, report the printed line, and wait |
 | 5 | Another call holds this shard | Leave that call alone |
-| 4 | A fit failed and was recorded | The same. The draw is never repeated or replaced |
+| 4 | A fit failed and was recorded, and it isn't one of the expected draws of Rare | The same. The draw is never repeated or replaced |
 | Any other | An exception. A failed comparison of the study's second calculation ends this way | The same, with the last 40 lines of the log. It is a defect stop: don't start the shard again |
 | No code, because the machine or the shell died | Interrupted | Run the same command into the same folder at once. It ends any worker that is left, charges the time since the last reading, and fits only the missing draws |
 
