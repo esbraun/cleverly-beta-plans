@@ -3,8 +3,11 @@
 A plan can have varying outcomes overall while every scored person at one
 treatment level has the same outcome. The estimate remains available.
 The package withholds the interval for the affected mean or coefficient
-and functions that read it. An interval that would have covered can also
-be lost. For an event, inspect followers still at risk at the horizon.
+and usually for functions that read it. A direct difference of two
+yes/no means can keep its interval if the fit accounts for the missing
+variation. Sparse events can still make that interval too narrow.
+Ratios and later functions of such a difference have no interval. For an
+event, inspect followers still at risk at the horizon.
 If the value is fixed by design, use the known value. Otherwise inspect
 a clinically relevant regimen or longer horizon where outcomes vary.
 
