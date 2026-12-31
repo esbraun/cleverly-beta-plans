@@ -4,48 +4,174 @@
  
  flags = []
  availability = []
-+held = {}
++reads = []
  
  
  def observe(on):
-@@ -63,6 +64,8 @@
-     def init(self):
-         original(self)
+@@ -65,6 +66,24 @@
          availability.append((self.inference, bool(self.supplies_inference)))
-+        if self.inference in ("constant_node_plugin", "constant_arm_cell_plugin"):
-+            held[self.name] = self.inference
  
      ParameterEstimate.__post_init__ = init
++    interval = ParameterEstimate.plugin_interval.fget
++
++    def limits(self):
++        low, high = interval(self)
++        reads.append(
++            (
++                self.name,
++                float(self.psi),
++                float(self.plugin_std_error),
++                float(low),
++                float(high),
++                self.inference,
++                None if self.reference_df is None else float(self.reference_df),
++            )
++        )
++        return low, high
++
++    ParameterEstimate.plugin_interval = property(limits)
      if not on:
+         return
+     from importlib import import_module
 --- a/rows/X385/replay/replay.py
 +++ b/rows/X385/replay/replay.py
-@@ -4,6 +4,7 @@
- import gzip
- import hashlib
- import json
-+import os
- import platform
- import sqlite3
- import subprocess
-@@ -67,7 +68,14 @@
+@@ -67,7 +67,71 @@
  
  def shards():
      with (HERE / "shards.csv").open() as f:
 -        return list(csv.DictReader(f))
 +        jobs = list(csv.DictReader(f))
-+    # A follow-up run in its own directory names the studies that the first run stopped.
-+    only = os.environ.get("X385_STUDIES")
-+    if only is None:
++    first = OUT / "first.json"
++    if not first.exists():
 +        return jobs
-+    names = only.split(",")
-+    assert set(names) <= {s["study"] for s in jobs}, names
-+    return [s for s in jobs if s["study"] in names]
++    stopped = json.loads(first.read_text())["stops"]
++    return [s for s in jobs if s["study"] in stopped]
++
++
++def follow(source):
++    """Move the finished first run's ledger here and take over its stopped studies.
++
++    The first run ends for good. Its STOP file blocks every command there.
++    """
++    from contextlib import closing
++
++    source = Path(source).resolve()
++    first = OUT / "first.json"
++    OUT.mkdir(parents=True, exist_ok=True)
++    assert source != OUT.resolve() and not (source / "first.json").exists()
++    if first.exists():
++        assert json.loads(first.read_text())["source"] == str(source)
++    else:
++        assert not list(OUT.iterdir()), "the follow-up directory is not empty"
++        assert not (source / "STOP").exists(), "the first run is on hold"
++        assert (source / "extended.jsonl").is_file(), "the first run is not final"
++        stops = holds.stopped(source)
++        jobs = shards()
++        assert stops and stops.keys() <= {s["study"] for s in jobs}
++        for s in jobs:
++            if s["study"] not in stops:
++                assert (source / name(s)).with_suffix(".json").is_file(), name(s)
++        with closing(
++            sqlite3.connect(source / "extension.sqlite", isolation_level=None)
++        ) as db:
++            assert db.execute("select 1 from finished").fetchone()
++        with closing(
++            sqlite3.connect(source / "budget.sqlite", isolation_level=None)
++        ) as db:
++            # A writer that is still open would hold or take this lock.
++            db.execute("begin exclusive")
++            (source / "STOP").write_text("retired: the ledger moved to a follow-up\n")
++            charged = db.execute("select sum(n) from cpu").fetchone()[0]
++            db.rollback()
++        assert charged
++        temp = OUT / "first.partial"
++        temp.write_text(
++            json.dumps(
++                {
++                    "source": str(source),
++                    "charged": charged,
++                    "stops": stops,
++                    "reduction": digest(source / "extended.jsonl"),
++                },
++                indent=2,
++            )
++            + "\n"
++        )
++        temp.replace(first)
++    if (source / "budget.sqlite").exists():
++        assert not (OUT / "budget.sqlite").exists()
++        (source / "budget.sqlite").replace(OUT / "budget.sqlite")
++    with closing(sqlite3.connect(OUT / "budget.sqlite")) as db:
++        total = db.execute("select sum(n) from cpu").fetchone()[0]
++    assert total >= json.loads(first.read_text())["charged"]
++    print("FOLLOW", sorted(holds.stopped(source)), "charged", total)
  
  
  def name(s):
+@@ -82,6 +146,7 @@
+     """Precharge CPU slices. A crash leaves the last reservation charged."""
+ 
+     def __init__(self):
++        assert not (OUT / "first.json").exists() or (OUT / "budget.sqlite").is_file()
+         self.db = sqlite3.connect(
+             OUT / "budget.sqlite", timeout=60, isolation_level=None
+         )
+@@ -269,6 +334,9 @@
+ 
+         extend.command(sys.modules[__name__], final=action == "final")
+         return
++    if action == "follow":
++        (source,) = args
++        return follow(source)
+     jobs = shards()
+     if action == "list":
+         for s in jobs:
+--- a/rows/X385/replay/runner-brief.md
++++ b/rows/X385/replay/runner-brief.md
+@@ -1,6 +1,6 @@
+ # X385 replay from an empty directory
+ 
+-After the commit, replace the placeholder below with the full reviewed plans hash. Run from the parent of a clean plans checkout at that commit, a full BASE checkout and the pinned Linux CPython 3.13.7 environment in `env`. Use one local volume with working SQLite, flock and CPU limits. Leave Python assertions enabled. Start with an empty directory. Never import the former run's outputs, ledger or stamps.
++After the commit, replace the placeholder below with the full reviewed plans hash. Run from the parent of a clean plans checkout at that commit, a full BASE checkout and the pinned Linux CPython 3.13.7 environment in `env`. Use one local volume with working SQLite, flock and CPU limits. Leave Python assertions enabled. Start with an empty directory. Never import another run's outputs, ledger or stamps, except through `follow` below.
+ 
+ ```sh
+ set -eu
+@@ -27,11 +27,31 @@
+ 
+ - `run` walks [shards.csv](shards.csv) in order, starting fresh screen and pair interpreters for each shard. Use this one dispatcher. `list` shows the individual shard commands and prices. A complete screen has 114 shards across 56 studies, 153,600 sampled keys and 68,800 known masks before any stops. The screen and pairs still project to **84.777 CPU-hours**. This includes 45 seconds per shard, 0.01 seconds per mask, 5% sampled pairs, 2.5% known flags and both sides of every thin-node mask. Planning rates are 14 seconds for longitudinal incremental, 2.7 for learned-regimen fold covariance, 0.28 for thin nodes and 1.1 elsewhere. No floor study, full gate fit or study regeneration is authorized.
+ - `check` must print COMPLETE for each unstopped shard with matching key and pair counts. The driver compares the checkout's plans HEAD, BASE HEAD, Python and pinned package versions, hashes of the driver and its inputs including both ruling helpers, compressed digest, registered keys, seeds, outputs and pair completion. No version override exists. A mismatch, missing input, lock error, global STOP or nonzero infrastructure exit ends dispatch. Investigate before continuing.
+-- The [withheld-draw ruling](../evidence-review/withheld-draws/README.md) governs study errors. The on pass applies the repaired rule in memory. Only a flagged fit with a refusal recognized by the supplied traceback reader outside a simultaneous family may record `on.withheld`. Keep the estimate name and status, empty rows, flag and pair. Require a successful off fit on identical sample seeds. Skip row comparison only for that refusal. Other class A pairs require equal rows. Retain the [band controls](../evidence-review/build-questions/README.md), including the exact missing members, unchanged controls, complete and partial coverage, and a stop on a split actual verdict.
++- The [withheld-draw ruling](../evidence-review/withheld-draws/README.md) governs study errors. The on pass applies the repaired rule in memory. Only a flagged fit with a refusal recognized by the supplied traceback reader outside a simultaneous family may record `on.withheld`. Keep the estimate name and status, empty rows, flag and pair. Require a successful off fit on identical sample seeds. Skip row comparison only for that refusal. Rule 7 of the ruling is the one exception for class A rows. Other class A pairs require equal rows. Retain the [band controls](../evidence-review/build-questions/README.md), including the exact missing members, unchanged controls, complete and partial coverage, and a stop on a split actual verdict.
+ - `reduce` reads committed rows. It writes `assessment.jsonl`, `changed.txt`, `queue.json` and the input seal `reduction.json`. Follow the [sampled rule](../evidence-review/sampled-gates/README.md) for every affected class B gate and every class A gate with a withheld draw. Count flags as misses and omit them separately. Use exact IDs on known screens. Otherwise use the one-sided 99% upper count rounded up and each clause's own worst set. Preserve paired draws. Keep a red baseline red and report both readings and any reversal. In a fixed window first require the committed prefix to be full. Misses retain it. Omission removes all in-window contributions of the selected draws, reduces the required size by that number and never backfills. Keep limits and bands unchanged.
+ - `extend` is mandatory even for an empty queue. It checks the seal and completes eligible open screens once per shared stream, cheapest remaining cost first, with the rule off and probes recording flags. Charge remaining keys at the greater of 1.1 CPU-seconds and the sampled mean on-side time for planning. Use the same ledger throughout. The **160 CPU-hour** cap covers screens, pairs and extensions. It ends all fitting. A stream that cannot fit stays unresolved with its remaining price. Open private summaries also stay priced. No selectors or discretionary extensions.
+ - `final` is the mandatory second reduction. It rechecks the seal, reads completed extension keys and seeds and recomputes exact readings without fitting. Use `extended.jsonl` for verdicts. The first assessment is provisional. A study stop persists in `<study>.stop`. Skip every remaining shard or stream of that study and continue the others through final. A failed off pass, changed control or failure, invalid band, other fatal reader error, known lost pass or failed exact reading requires review. The final command lists all stops together, suppresses every verdict of stopped studies and exits unsuccessfully for stops or unresolved gates. A committed red alone does not stop a study.
+ 
++## Studies that the first run stopped
++
++A class A study can write the diagnostic limits of an interval that the rule withholds. The driver of the first run stops it. Rule 7 of the [withheld-draw ruling](../evidence-review/withheld-draws/README.md) reads such a draw as withheld, and this driver records it. Do not restart the first run for it.
++
++1. Finish the first run: `run`, `check`, `reduce`, `extend` and `final`. The last command exits unsuccessfully because of the stops. Record its stops, stamp and charged seconds. The reviewer names the stops that a changed driver settles. All others stay stopped.
++2. Check out the plans commit of the changed driver in a new checkout, so that `D` is new and empty, on the same volume. `OLD` is the first run's directory. Then, with the shell setup above:
++
++```sh
++python "$R/replay.py" follow "$OLD"
++python "$R/replay.py" run
++python "$R/replay.py" check
++python "$R/replay.py" reduce
++python "$R/replay.py" extend
++python "$R/replay.py" final
++```
++
++- `follow` refuses a first run that is not final, that is on hold, or that still has a writer. It moves the ledger, so only one run can spend from the 160 CPU-hours, and it blocks the first run for good. Repeat it after an interruption. It copies no shard, stop or verdict.
++- Every later command then reads only the studies that the first run stopped, each from its first shard.
++- Take each study's verdicts from one run only: the follow-up for the studies in `first.json`, the first run for all others. Together they must give the full inventory of 56 studies. Keep both directories, and report the final ledger total once, because it includes the first run's charges.
++
+ ## Recovery and return
+ 
+ After an infrastructure interruption keep the same directory, pins, commits, lock files, databases, sidecars, partials and ledger. Restore the shell setup through the import check, skip initialization and repeat only the interrupted command, then continue in order. Never clear a stop or reset a reservation. No second copy may spend the balance. On Linux verify a conflicting writer loses the nonblocking shard or extension lock, ledger reservations serialize, CPU limits take effect, a killed process leaves its precharge, SQLite survives interruption and resumed passes skip committed keys. Check the full committed row files and manifest parts are present before launch.
 --- a/rows/X385/replay/test_diagnostic.py
 +++ b/rows/X385/replay/test_diagnostic.py
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,240 @@
 +"""A class A study that writes the diagnostic limits of a withheld interval."""
 +
 +import json
@@ -54,108 +180,283 @@
 +
 +import numpy as np
 +import pytest
++from cleverly.inference.influence import ParameterEstimate
 +
 +import bands
++import holds
 +import inject
++import replay
 +import streams
 +import worker
 +
 +NAME = "ey_regimen[rule]"
-+ROW = {"estimand": NAME, "estimate": 0.5, "std_error": 0.1, "covered": 1}
-+OFF = dict(ROW, ci_lower=0.29, ci_upper=0.71)
-+ON = dict(ROW, ci_lower=0.304, ci_upper=0.696)
++HELD = "constant_node_plugin"
 +
 +
-+def draw(on_row, flag=True, held=NAME, family="few_equal_j20"):
++@pytest.fixture(scope="module", autouse=True)
++def reads():
++    old = ParameterEstimate.__post_init__, ParameterEstimate.plugin_interval
++    inject.observe(False)
++    yield
++    ParameterEstimate.__post_init__, ParameterEstimate.plugin_interval = old
++
++
++def estimate(status="influence_curve", df=18, name=NAME, value=0.5, variance=0.01):
++    return ParameterEstimate(
++        name=name,
++        psi=value,
++        influence_curve=np.linspace(-1, 1, 50),
++        variance=variance,
++        n=50,
++        n_clusters=20,
++        inference=status,
++        reference_df=df,
++    )
++
++
++def row(e, truth=0.5, **change):
++    low, high = e.plugin_interval
++    out = {
++        "estimand": e.name,
++        "truth": truth,
++        "estimate": e.psi,
++        "std_error": e.plugin_std_error,
++        "ci_lower": low,
++        "ci_upper": high,
++        "covered": int(low <= truth <= high),
++    }
++    return dict(out, **change)
++
++
++def shown(**change):
++    return row(estimate(), **change)
++
++
++def withheld(**change):
++    return row(estimate(HELD, None), **change)
++
++
++def draw(on_rows, off_rows=lambda: [shown()], flag=True, band=False, family="equal"):
 +    db = sqlite3.connect(":memory:")
 +    db.execute("create table draws(id text primary key,data text)")
 +    r = {"family": family, "cell": NAME, "stream": "s", "state": "wait", "class": "A"}
 +
 +    def fit(key, x):
 +        if not on:
-+            return [OFF]
++            return off_rows()
 +        if flag:
 +            inject.flags.append("level")
-+        if held:
-+            inject.held[held] = "constant_node_plugin"
-+        return [on_row]
++        if band:
++            bands.observations.append({"cell": NAME, "covers": True})
++        return on_rows()
 +
 +    # An unflagged fit is paired only in the smoke run.
 +    for on in (True, False):
 +        loop = {"draw": np.random.default_rng, "fit_one": fit, "rows_at": None}
-+        with patch.object(
-+            streams, "binding", return_value=[(0, True, 0, 0, loop, [r])]
-+        ):
++        binding = [(0, True, 0, 0, loop, [r])]
++        with patch.object(streams, "binding", return_value=binding):
 +            worker.run("study", 0, 1, on, db, smoke=not flag)
 +    return json.loads(db.execute("select data from draws").fetchone()[0])
 +
 +
-+def test_limits():
-+    d = draw(ON)
-+    assert d["on"]["withheld"] == {"name": NAME, "status": "constant_node_plugin"}
-+    assert d["on"]["rows"] == [] and d["on"]["diagnostic_rows"] == [ON]
-+    assert d["off"]["rows"] == [OFF] and d["flag"] and d["pair"] and "stop" not in d
++@pytest.mark.parametrize("truth", [0.5, 0.298])
++def test_limits(truth):
++    d = draw(lambda: [withheld(truth=truth)], lambda: [shown(truth=truth)])
++    assert d["on"]["withheld"] == {"name": NAME, "status": HELD}
++    assert d["on"]["rows"] == [] and d["off"]["rows"] == [shown(truth=truth)]
++    assert d["on"]["diagnostic_rows"] == [withheld(truth=truth)]
++    assert d["flag"] and d["pair"] and "stop" not in d
++    assert d["off"]["rows"][0]["covered"] == 1
++    assert d["on"]["diagnostic_rows"][0]["covered"] == int(truth == 0.5)
 +
 +
 +def test_equal_rows():
-+    assert "withheld" not in draw(OFF)["on"]
++    assert "withheld" not in draw(lambda: [shown()])["on"]
 +
 +
-+@pytest.mark.parametrize(
-+    "case",
-+    [
-+        {"on_row": dict(ON, std_error=0.11)},
-+        {"on_row": dict(ON, estimate=0.51)},
-+        {"on_row": dict(ON, ci_lower=float("nan"))},
-+        {"on_row": ON, "held": None},
-+        {"on_row": ON, "held": "ey_regimen[never]"},
-+        {"on_row": ON, "flag": False},
-+        {"on_row": ON, "family": bands.S.FAMILY},
-+    ],
-+)
++def test_other_rows_stay():
++    other = estimate(name="other")
++    d = draw(lambda: [row(other), withheld()], lambda: [row(other), shown()])
++    assert d["on"]["moved"] == {NAME: HELD}
++
++
++def twice(first, second):
++    # The study reads two estimates of one name and writes one row.
++    first.plugin_interval  # noqa: B018
++    return [row(second)]
++
++
++CONTROLS = {
++    "standard error": {"on_rows": lambda: [row(estimate(HELD, None, variance=0.02))]},
++    "estimate": {"on_rows": lambda: [row(estimate(HELD, None, value=0.51))]},
++    "edited error": {"on_rows": lambda: [withheld(std_error=0.11)]},
++    "coverage alone": {"on_rows": lambda: [shown(covered=0)]},
++    "wrong coverage": {"on_rows": lambda: [withheld(covered=0)]},
++    "limit not finite": {"on_rows": lambda: [withheld(ci_lower=float("nan"))]},
++    "limit infinite before": {
++        "on_rows": lambda: [withheld()],
++        "off_rows": lambda: [shown(ci_lower=float("-inf"))],
++    },
++    "one limit": {"on_rows": lambda: [withheld(ci_lower=shown()["ci_lower"])]},
++    "wider": {"on_rows": lambda: [row(estimate(HELD, 5))]},
++    "status shown": {"on_rows": lambda: [row(estimate(df=None))]},
++    "no t before": {
++        "on_rows": lambda: [withheld(ci_lower=0.4)],
++        "off_rows": lambda: [row(estimate(df=None))],
++    },
++    "swapped twins": {
++        "on_rows": lambda: [withheld(), shown()],
++        "off_rows": lambda: [shown(), withheld()],
++    },
++    "shown twin": {"on_rows": lambda: twice(estimate(), estimate(HELD, None))},
++    "withheld twin": {"on_rows": lambda: twice(estimate(HELD, None), estimate(df=30))},
++    "another name": {
++        "on_rows": lambda: [
++            dict(shown(), ci_lower=0.31, ci_upper=0.69),
++            row(estimate(HELD, None, name="b")),
++        ],
++        "off_rows": lambda: [shown(), row(estimate(name="b"))],
++    },
++    "no flag": {"on_rows": lambda: [withheld()], "flag": False},
++    "band family": {"on_rows": lambda: [withheld()], "family": bands.S.FAMILY},
++    "band seen": {"on_rows": lambda: [withheld()], "band": True},
++}
++
++
++@pytest.mark.parametrize("case", CONTROLS.values(), ids=CONTROLS)
 +def test_controls(case):
 +    with pytest.raises(RuntimeError, match="Class A rows differ"):
 +        draw(**case)
++
++
++JOBS = [{"study": s, "start": "0"} for s in ("a", "b", "c")]
++
++
++@pytest.fixture
++def first(tmp_path):
++    old = tmp_path / "old"
++    old.mkdir()
++    (tmp_path / "shards.csv").write_text("study,start\na,0\nb,0\nc,0\n")
++    for s in "ac":
++        (old / (s + "-0.json")).write_text("{}")
++    holds.record(old, "b", "b-0 pair", "Class A rows differ")
++    (old / "extended.jsonl").write_text("{}\n")
++    for file, table in (("extension", "finished"), ("budget", "cpu")):
++        db = sqlite3.connect(old / (file + ".sqlite"))
++        db.execute(f"create table {table}(n real)")
++        db.execute(f"insert into {table} values(3600)")
++        db.commit()
++        db.close()
++    with (
++        patch.object(replay, "OUT", tmp_path / "new"),
++        patch.object(replay, "HERE", tmp_path),
++    ):
++        yield old
++
++
++def test_follow(first):
++    assert replay.shards() == JOBS
++    replay.follow(first)
++    assert replay.shards() == [JOBS[1]]
++    db = sqlite3.connect(replay.OUT / "budget.sqlite")
++    assert db.execute("select sum(n) from cpu").fetchone()[0] == 3600
++    db.close()
++    replay.follow(first)
++    # The first run can spend nothing more.
++    assert not (first / "budget.sqlite").exists()
++    with (
++        patch.object(replay, "OUT", first),
++        patch.object(replay.sys, "argv", ["replay.py", "run"]),
++        pytest.raises(holds.BudgetStop),
++    ):
++        replay.main()
++
++
++def test_follow_interrupted(first):
++    replay.follow(first)
++    (replay.OUT / "budget.sqlite").replace(first / "budget.sqlite")
++    with pytest.raises(AssertionError):
++        replay.Budget()
++    replay.follow(first)
++    assert (replay.OUT / "budget.sqlite").is_file()
++
++
++@pytest.mark.parametrize(
++    "spoil",
++    [
++        lambda p: (p / "extended.jsonl").unlink(),
++        lambda p: (p / "a-0.json").unlink(),
++        lambda p: (p / "b.stop").unlink(),
++        lambda p: (p / "STOP").touch(),
++        lambda p: (replay.OUT.mkdir(), (replay.OUT / "a-0.json").touch()),
++    ],
++)
++def test_follow_refuses(first, spoil):
++    spoil(first)
++    with pytest.raises(AssertionError):
++        replay.follow(first)
++    assert (first / "budget.sqlite").exists()
++
++
++def test_follow_open_writer(first):
++    db = sqlite3.connect(first / "budget.sqlite", isolation_level=None)
++    db.execute("begin immediate")
++    with (
++        patch.object(
++            replay.sqlite3,
++            "connect",
++            lambda p, connect=sqlite3.connect, **kw: connect(p, timeout=0, **kw),
++        ),
++        pytest.raises(sqlite3.OperationalError),
++    ):
++        replay.follow(first)
++    db.close()
++    assert not (first / "STOP").exists() and (first / "budget.sqlite").exists()
 --- a/rows/X385/replay/worker.py
 +++ b/rows/X385/replay/worker.py
 @@ -118,6 +118,7 @@
          t = time.process_time()
          inject.availability.clear()
          inject.flags.clear()
-+        inject.held.clear()
++        inject.reads.clear()
          bands.observations.clear()
          if on and count == 1:
              for name, module in list(sys.modules.items()):
-@@ -158,6 +159,7 @@
+@@ -155,6 +156,8 @@
+                     hits=sorted(set(inject.flags)),
+                     bands=list(bands.observations),
+                 )
++                if "A" in record["classes"]:
++                    side["reads"] = [list(r) for r in inject.reads]
                  if on:
                      record["flag"] = bool(mask or inject.flags or bands.observations)
                      record["pair"] = record["flag"] or smoke
-+                    side["held"] = dict(inject.held)
-                 else:
-                     if "failure" in record["on"]:
-                         raise AssertionError("failure changed")
-@@ -168,7 +170,28 @@
+@@ -168,7 +171,32 @@
                          if "A" in record["classes"] and json.dumps(
                              a, default=convert, sort_keys=True
                          ) != json.dumps(b, sort_keys=True):
 -                            raise AssertionError("Class A rows differ")
-+                            names = record["on"]["held"]
 +                            limits = (
 +                                record["flag"]
++                                and not record["on"]["bands"]
++                                and not side["bands"]
 +                                and all(r["family"] != S.FAMILY for r in rows)
 +                                and all(f != S.FAMILY for f, _ in record["outputs"])
 +                                and withheld.moved(
-+                                    json.loads(json.dumps(a, default=convert)), b, names
++                                    json.loads(json.dumps(a, default=convert)),
++                                    b,
++                                    side["reads"],
++                                    record["on"]["reads"],
 +                                )
 +                            )
 +                            if not limits:
 +                                raise AssertionError("Class A rows differ")
-+                            # The study wrote the diagnostic limits of a withheld interval.
++                            # The study wrote a withheld interval's diagnostic limits.
 +                            # Read the draw as one its reader refused.
 +                            record["on"].update(
 +                                withheld={
-+                                    "name": limits[0],
-+                                    "status": names[limits[0]],
++                                    "name": next(iter(limits)),
++                                    "status": next(iter(limits.values())),
 +                                },
 +                                moved=limits,
 +                                diagnostic_rows=b,
