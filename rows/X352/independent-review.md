@@ -67,4 +67,5 @@ On `eee5c462`, scored by each study's own summary ([refits/](evidence-review/ref
 
 - **`tmle3_stratified`**: 2,400 keys. No verdict changes. The three `par` cells cover .9521, .9525 and .9521 (before: .9492, .9521 and .9508), the band .9388.
 - **`missingness_tilt_inference`**, tilted `par`, 8,400 fits: .9564, .9562 and .9543 at gamma -1, 1 and 2 (before: .9499, .9492 and .9476). One bound of 25,200 is withheld. All three cells pass.
-- `mar`, `ext`, `static` and `incremental` follow. The brief is [refits-brief.md](refits-brief.md).
+- **`tmle_mar_attributable`**: 13,600 keys. No verdict changes. `par` covers .9502 and `paf` .9530 (before: .9475 and .9485).
+- `ext`, `static` and `incremental` follow. The brief is [refits-brief.md](refits-brief.md).
