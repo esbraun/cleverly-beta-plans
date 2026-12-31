@@ -3,7 +3,7 @@ priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
 status: built and reviewed (cleverly-tmle PR 1377), the registered audit and the study are left
 owner: local builds (build)
-next: finish the registered audit ([brief](audit-brief.md)), short reading of the repaired study (cleverly-tmle d41222c4), then [pilot](pilot-brief.md), declaration and run
+next: finish the registered audit ([brief](audit-brief.md)) and the [pilot](pilot-brief.md) (both running), then declaration and run
 hold: no merge until the registered audit and the study have passed
 ---
 
@@ -36,3 +36,5 @@ hold: no merge until the registered audit and the study have passed
 - 2026-12-30: the study is repaired after its design review (cleverly-tmle 3b2ab9d2): larger quotas and pilot at the same nulls, a pilot module with rules that decide, a sharded run with a verdict, and tables by reach and by coefficient. [Plan](plan.md) rev 11 records it. A shared test that held the old status of a clipped silent coefficient now reads the new rule (e7f08e4c).
 - 2026-12-30: [independent reading of the study](study-reading.md): 2 blockers, 4 majors, 4 minors, none in a gate, law or quota. All [answered](study-answers.md) in cleverly-tmle 05dc4009. The pilot waits for a short reading of that commit.
 - 2026-12-31: [second reading of the study](study-reading-2.md): 2 blockers, 4 majors, 3 minors, none in a gate, law or quota. All [answered](study-answers.md) in cleverly-tmle d41222c4. Only that commit is checked before the pilot, without a third full reading.
+- 2026-12-31: a [last check](study-last-check.md) cleared cleverly-tmle d41222c4, and the 8 pilot shards run there.
+- 2026-12-31: one pilot draw of I8 [failed](pilot-failed-draw.md) in the study's second calculation. The library was right. The comparison is repaired in 477fd17a, and the reading of the pilot is fixed before its tables.
