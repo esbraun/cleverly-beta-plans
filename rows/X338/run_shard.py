@@ -1,15 +1,24 @@
 """Run one shard of the declared run of X338 and stop it at the limits of the plan.
 
 ``python <plans>/rows/X338/run_shard.py <i>/8 <out>`` from a clean checkout of cleverly-tmle, with
-the Python of its environment, on Linux.  The same command resumes the shard.
+the Python of its environment, on Linux.  After an interruption the same command goes on with the
+missing draws.  After a limit or a failed draw it only repeats its answer.
+
+One program holds the lock of a shard.  A run whose program is killed dies with it, and a new call
+first ends any process that is left of it.
 
 It returns 0 when every draw of the shard is there, 3 when a limit stopped it, 4 when a draw was
-recorded as failed, and the code of the run otherwise (an exception, such as a failed comparison).
+recorded as failed, 5 when another call holds the shard, and the code of the run otherwise (an
+exception, such as a failed comparison).
 ``<out>/shard-<i>.limits.json`` keeps the hours and CPU hours over all calls.
+A call that was interrupted is charged for the time that its last reading can have missed.  For a
+lost machine, ``--lost-hours`` adds the hours since the archive that was unpacked.
 """
 
 import argparse
 import contextlib
+import ctypes
+import fcntl
 import gzip
 import json
 import os
@@ -20,12 +29,37 @@ import sys
 import time
 from pathlib import Path
 
-#: Hours and CPU hours of the shard over all calls, and GB of all its processes.
-HOURS, CPU_HOURS, MEMORY = 7.0, 20.0, 12.0
+#: Hours and CPU hours of the shard over all calls, and GB of all its processes.  The stops lie
+#: below the limits of the plan, 7, 20 and 12, by more than two readings can miss.
+HOURS, CPU_HOURS, MEMORY = 6.95, 19.9, 11.5
 #: Seconds between two readings.
-STEP = 20.0
+STEP = 10.0
 THREADS = ("OMP", "OPENBLAS", "MKL")
 TICK, PAGE = os.sysconf("SC_CLK_TCK"), os.sysconf("SC_PAGE_SIZE")
+
+
+MARK = "X338_SHARD"
+
+
+def left(folder: Path) -> list[int]:
+    """The processes of an earlier call on ``folder``, which carry its mark."""
+    mark, found = f"{MARK}={folder}".encode(), []
+    for path in Path("/proc").glob("[0-9]*/environ"):
+        with contextlib.suppress(OSError):
+            if mark in path.read_bytes().split(b"\0"):
+                found.append(int(path.parent.name))
+    return found
+
+
+def die_with_parent() -> None:
+    """Have the kernel kill this process when the program that started it ends."""
+    ctypes.CDLL(None).prctl(1, signal.SIGKILL)
+
+
+def save(book: Path, value: dict[str, float]) -> None:
+    fresh = book.with_suffix(".tmp")
+    fresh.write_text(json.dumps(value))
+    fresh.replace(book)
 
 
 def usage(session: int) -> tuple[float, float]:
@@ -63,16 +97,38 @@ def main() -> int:
     parser.add_argument("shard")
     parser.add_argument("output", type=Path)
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--lost-hours", type=float, default=0.0)
     parser.add_argument("--smoke", type=int, help="a trial of this many draws, never for the run")
     parser.add_argument("--limits", type=float, nargs=3, default=(HOURS, CPU_HOURS, MEMORY))
     given = parser.parse_args()
     hours, cpu_hours, most = given.limits
     name = f"shard-{given.shard.split('/')[0]}"
     given.output.mkdir(parents=True, exist_ok=True)
-    folder, book = given.output / name, given.output / f"{name}.limits.json"
-    start = {"hours": 0.0, "cpu_hours": 0.0, "peak_gb": 0.0}
+    output = given.output.resolve()
+    folder, book = output / name, output / f"{name}.limits.json"
+    lock = (output / f"{name}.lock").open("w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("stopped: another call holds this shard")
+        return 5
+    start = {"hours": 0.0, "cpu_hours": 0.0, "peak_gb": 0.0, "open": 0.0}
+    missed = given.lost_hours
     if book.exists():
         start = json.loads(book.read_text())
+        orphans = left(folder)
+        if start["open"]:
+            since = time.time() - book.stat().st_mtime
+            missed += (since if orphans else min(since, 3 * STEP)) / 3600
+        while orphans:
+            for process in orphans:
+                with contextlib.suppress(ProcessLookupError):
+                    os.kill(process, signal.SIGKILL)
+            time.sleep(1.0)
+            orphans = left(folder)
+    start["hours"] += missed
+    start["cpu_hours"] += given.jobs * missed
+    save(book, {**start, "open": 0.0})
     if start["cpu_hours"] >= cpu_hours or start["hours"] >= hours:
         print(f"stopped: a limit was reached before, {start}")
         return 3
@@ -86,14 +142,17 @@ def main() -> int:
     command += [] if given.smoke is None else ["--replicates", str(given.smoke)]
     threads = {f"{library}_NUM_THREADS": "1" for library in (*THREADS, "NUMEXPR")}
     threads |= {"VECLIB_MAXIMUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+    kept = {name: value for name, value in os.environ.items() if name != "PYTHONOPTIMIZE"}
+    save(book, {**start, "open": 1.0})
     begun, used, now, stop, code = time.monotonic(), 0.0, dict(start), "", 0
     with (given.output / f"{name}.log").open("a") as log:
         run = subprocess.Popen(
             command,
-            env={**os.environ, **threads, "PYTHONPATH": os.getcwd()},
+            env={**kept, **threads, "PYTHONPATH": os.getcwd(), MARK: str(folder)},
             stdout=log,
             stderr=subprocess.STDOUT,
             start_new_session=True,
+            preexec_fn=die_with_parent,
         )
         while run.poll() is None:
             time.sleep(STEP if given.smoke is None else 1.0)
@@ -103,8 +162,9 @@ def main() -> int:
                 "hours": start["hours"] + (time.monotonic() - begun) / 3600,
                 "cpu_hours": start["cpu_hours"] + used / 3600,
                 "peak_gb": max(now["peak_gb"], memory),
+                "open": 1.0,
             }
-            book.write_text(json.dumps(now))
+            save(book, now)
             if text := failed(folder / "checkpoints", seen):
                 stop, code = f"a failed draw {text}", 4
             elif now["cpu_hours"] >= cpu_hours:
@@ -120,6 +180,8 @@ def main() -> int:
                 with contextlib.suppress(ProcessLookupError):
                     os.killpg(run.pid, signal.SIGKILL)
                 run.wait()
+    now["open"] = 0.0
+    save(book, now)
     if not stop and (text := failed(folder / "checkpoints", seen)):
         stop, code = f"a failed draw {text}", 4
     print(f"stopped: {stop}" if stop else f"the run returned {run.returncode}")
