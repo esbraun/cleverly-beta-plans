@@ -19,7 +19,7 @@ The names here are reason codes. The user sees four cautions: `few_clusters` is 
 | continuous longitudinal: followers | `thin_data` |
 | continuous longitudinal: share past the cap, weight floor, bounded visits | `limits_bind` |
 | score assessment: small top group, few deciding rows | `thin_data` |
-| score assessment: tied cut | a note on the table: the group is not the one asked for |
+| score assessment: tied cut | a note on the table: the group is not the one asked for; `experimental` where a block's edge is near the cut (below) |
 | `estimated_weight` | `fixed_weights` |
 | `working_model_projection` | `experimental` |
 | learned and optimal rules, longitudinal learned regimens | `experimental` |
@@ -55,9 +55,9 @@ The names here are reason codes. The user sees four cautions: `few_clusters` is 
 | refits of a bootstrap that failed | `inference/results.py:2943` | `not_solved` on the bootstrap column, with the number of failed refits |
 | percentile interval outside the average effect | `inference/results.py:2951` | nothing printed |
 | score assessment: configuration, weights, clusters, missing outcomes, pairs of arms, folds | `targeting_curves.py:176` | nothing printed |
-| score assessment: cut at the edge of a tied block, where the limit is not normal | `targeting_curves.py:176` (`tied_edge`) | `experimental`: an open gap in the theory of that interval |
-| score assessment: tie rule for a continuous score with atoms | `targeting_curves.py:176` (`atoms`) | `experimental`: it rests on a statement that its source does not prove |
+| score assessment: cut at the edge of a tied block, where the limit is not normal | `targeting_curves.py:176` (`tied_edge`) | `experimental`, by a new condition: the edge within two standard errors of the cut. Today's reads the sample's edge and nearly never fires |
+| score assessment: tie rule for a continuous score with atoms | `targeting_curves.py:176` (`atoms`) | nothing printed: the independent review proved the missing step |
 | retained label in sweeps of the bounds and in simulated studies | `sensitivity/positivity.py:1844`, `survival/diagnostics.py:1805`, `validation/simulation.py:998` | columns with the names of the cautions |
 | tilt or omitted-confounder limits, licensed between studied values only for a `supported` estimate | `validation/_interpretation.py:4762`, `sensitivity/omitted_variable.py:1887` | unchanged. The private record decides until X414 |
 
-The two rows that say `experimental` for the score assessment add to the uses that the rule lists. Both are gaps in the theory and not missing studies, so they fit its definition. They are added for now, and the owner can change that before the merge.
+The row on the tied edge adds one use to those that the rule lists for `experimental`. It is a gap in the theory and not a missing study, so it fits the definition. The owner can change that before the merge.

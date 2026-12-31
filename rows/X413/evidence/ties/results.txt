@@ -1,0 +1,31 @@
+ties.py, seeds in the script. Areas: nominal 0.95, half-sample standard error with 400 draws, 1,500 fits at 400 rows and 600 at 1,500.
+atoms equal 400   AUTOC, Qini cover 0.943 0.950   SE/SD 0.999 1.015
+atoms equal 1500  0.958 0.958   1.010 1.018
+atoms weights 400  0.941 0.952   0.993 1.004
+atoms weights 1500 0.957 0.962   1.014 1.007
+small equal 400   0.946 0.957   1.011 1.016
+small equal 1500  0.958 0.957   1.018 1.017
+small weights 400  0.942 0.951   1.003 1.010
+small weights 1500 0.957 0.963   1.027 1.011
+many equal 400    0.948 0.949   0.996 0.975
+many equal 1500   0.948 0.955   1.019 1.015
+many weights 400   0.945 0.944   0.990 0.980
+many weights 1500  0.955 0.960   1.012 0.998
+
+Cut at q = 0.5, distance of the block's edge in standard errors sqrt(q(1-q)/n), 8,000 fits each
+rows distance  covers  today's flag fires  2 SE rule fires  covers where that is silent
+500  0    0.937  0.034  0.955  0.000
+500  0.5  0.975  0.030  0.933  0.629
+500  1    0.973  0.023  0.836  0.833
+500  2    0.891  0.006  0.506  0.943
+500  3    0.932  0.001  0.154  0.967
+500  4    0.946  0.000  0.023  0.969
+4000 0    0.939  0.012  0.955  0.000
+4000 0.5  0.971  0.011  0.926  0.611
+4000 1    0.975  0.007  0.846  0.835
+4000 2    0.898  0.002  0.509  0.951
+4000 3    0.927  0.000  0.165  0.968
+4000 4    0.942  0.000  0.025  0.966
+
+worst_edge.py: the report's own script gives 0.9353 (interval), 0.9081 (band), 311 flags of 40,000.
+Exactly at the edge, with a regular part a Z1 and a slope c Z beside |Z|, the lowest coverage on the grid is 0.923 (a=0.6, c=0).
