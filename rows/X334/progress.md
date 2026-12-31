@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: the flag is built, reviewed ([review](build-review-flag.md)) and repaired at `d88a7dde`. The study designs are [reviewed a second time](design-review-2.md): repair, then clear. Hold set until the studies are read.
-- Branches: `codex/x334` in cleverly-tmle, at `d88a7dde`. The declarations are at `b1acab7d`, the pilots on the plans branch `codex/x334-pilots` at `20f63fd3`.
-- Open PRs: cleverly-tmle 1361. Red: the hold, one test (a property module must read `x334_gates`) and one docs link, which the [review patch](evidence-review/repair-d1-review.patch) repairs.
-- Running jobs: none.
+- State: the flag is built, reviewed ([review](build-review-flag.md)) and repaired. The three study designs are [cleared](design-review-3.md). Hold set until the studies are read.
+- Branches: `codex/x334` in cleverly-tmle, at `f01fc632`. The study commit `d1459992` is one commit on top of it, carried by `claude/project-thread-8cr0rq`. `codex/x334` moves forward to it before main is merged.
+- Open PRs: cleverly-tmle 1361, in conflict with main in `recorded-before.md` and `test_longitudinal_mixed_node_sites.py`, so its CI does not run.
+- Running jobs: the three studies, by the [brief](studies/runner-brief.md).
 - Open decisions: none.
-- Next step: the repair of the declarations, their clearance here, the three runs, `recorded-before.md`, the merge.
+- Next step: join and read the shards, register the results, `recorded-before.md`, merge main, clear the hold, merge.
 
 ## Plan review passes
 
@@ -37,3 +37,5 @@ Moved from the log of row.md, 2026-12-30.
 - 2026-12-29: full CI at `e33d5e535` found 17 failing tests, seven tutorials with moved limits and a docs error. All repaired, PR 1361 at `5e7583586` with main merged in; the fold weights of rev 13 are in. Open: the rule for direct Riesz fits (RZ01, RZ02), which keep main's label and add nothing until it is settled ([report](build-report-ci-2.md)).
 - 2026-12-29: plan rev 14 answers the last question of the build. Arm differences from a direct Riesz fit share no row, so they keep MOVER and their label. Above r of .3 the rule holds with the size of the representer. The build at `5e7583586` keeps no record for them, and needs one for that case.
 - 2026-12-29: claimed for plan rev 16.
+- 2026-12-27: claimed for the plan and the plan review.
+- 2026-12-28: claimed for the build. The gates that read an SE or a length, and the groups with a low r, are listed before any library code (plan section 5).

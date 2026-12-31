@@ -1,6 +1,0 @@
-fit 38 results 255 estimates
-replay 37 results 239 estimates
-Compared order, names, scale, support label, inference status, estimate, influence curve, SE, CI (plug-in diagnostics where inference unavailable). All digests match.
-Saved round trips checked against each fit in both trees.
-Without replay: ['panel']
-Different from own replay: []

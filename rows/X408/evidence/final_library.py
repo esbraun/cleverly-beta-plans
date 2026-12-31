@@ -23,7 +23,7 @@ def status(call):
     try: e = call()
     except Exception as x: return ["error", type(x).__name__, str(x)[:80]]
     return [e.psi, e.plugin_std_error, e.inference, e.support.label]
-fh = open(out, "w")
+fh = open(out, "w"); np.random.seed(88002)
 def same(x, y):
     """Bit for bit: every field of the two estimates but the record and, for a function, its status and label."""
     import dataclasses, pickle
@@ -44,7 +44,7 @@ for i in range(R):
     keep = f & (d.wt > 0); last = keep & ((d[f"E{K-1}"] == 0) if K > 1 else True)
     full = bool(last.any() and (d.loc[last, f"E{K}"] == 1).all())
     ends = [c for c in cs if (d.loc[keep, f"{c}{K}"] == 1).any()]
-    base = dict(reference="ctl", horizons=list(range(1, K + 1)), n_folds=1, treatment_learner=LogisticRegression(), outcome_learner=T2())
+    base = dict(reference="ctl", horizons=list(range(1, K + 1)), n_folds=1, treatment_learner=LogisticRegression(random_state=88004), outcome_learner=T2().set_params(random_state=88003), random_state=88005)
     base.update(dict(survival_model="hazard") if model == "hazard" else dict(pseudo_learner=LinearRegression()))
     if len(sys.argv) > 6: base["tol"] = float(sys.argv[6])   # a deliberate change of the fit, for control.py
     row = dict(i=i, n=len(d), K=K, declared=cs, static=static, wt=wt, full=full, seen=ends)
@@ -67,7 +67,7 @@ for i in range(R):
         if which == "proto" and tag == "causes":
             off = dataclasses.replace(r, estimates={k: dataclasses.replace(e, all_failed=()) for k, e in r.estimates.items()}) if any(e.all_failed for e in r.estimates.values()) else r
             H = [k for k in r.estimates if "ate" not in k and k.startswith("cif")]
-            fs = [lambda x: float(x.sum()), lambda x: float(np.log(x[0] + x[1])), lambda x: float(x[0] - x[-1]), lambda x: float((x ** 2).sum())]
+            fs = [lambda x: float(x.sum()), lambda x: float(np.log1p(x[0] + x[1])), lambda x: float(x[0] - x[-1]), lambda x: float((x ** 2).sum())]
             row["exact"] = bool(SEEN and all(SEEN) and all(same(r.contrast(h, H), off.contrast(h, H)) for h in fs) and same(r.rmst(lab, K + 1), off.rmst(lab, K + 1)))
             SEEN.clear()
     fh.write(json.dumps(row) + "\n"); fh.flush()

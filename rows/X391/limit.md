@@ -1,0 +1,7 @@
+# Pre-check choice
+
+Keep existing arithmetic. decision.md, gate.md and units.txt rule out a general variance-only correction, even true variance leaves bias. Try withholding inference with the fold point retained. Existing experimental label showed (3,3). No opt-in.
+
+Test independent fixed linear components against loss 1−.93²=.1351 from the existing RMS lower diagnostic (guide/studies.md Sizing). For normalized positive weights h in a local mean the variance of row i's independent innovation contributes h_i² sigma_i² to the true variance. It contributes h_i² sigma_i² (1−2h_i+sum h²) to the expected diagonal residual sum. Hence test the largest removed fraction 2 max h−sum h² in every such block, allowing arbitrary concentration of innovation variance. Equal weights require eight. Add local residual arm blocks when refitting the arm intercept in a fold. This is a stress test for a specified reference law, no coverage guarantee. Compare counting eight instead.
+
+Feasibility endpoint is false publication under that loss budget. Need all offending intervals gone including original 0 and .596 examples, keep both points and stacked, retain nontrivial passing designs. Compare with knowing the actual component variances (including same other vetoes). Also check retained coverage against .92 on the prior balanced laws and weighted example. Examine selection near threshold. No claim to cure finite-sample bias.

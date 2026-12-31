@@ -1,103 +1,384 @@
-# X393 plan rev 2: a refit whose data a declared node bound excludes counts as failed
+# X393 Warn about node bounds in longitudinal variance refits
+Rev 3, 2026-12-30
 
-**Stopped by its [second review](independent-plan-review-2.md). Do not build or amend.** [Scope](scope.md) says what a fresh plan must solve.
+Keep every estimate and interval. Tell the user when targeting stopped short
+in a variance refit with a declared node bound. This repairs silent reporting.
+The interval can still miss badly. There is no calibration claim.
 
-2026-12-30. Library anchors at cleverly-tmle `17615947`, under `src/cleverly/`. It replaces [rev 1](plan-rev1.md), dropped after [its review](independent-plan-review.md).
+## 0. Sources read
 
-## The change in short
+Library at `f692d5fe2474410363e82ca6718dda70aaa77f76`. Below, E, S and H
+mean `src/cleverly/longitudinal/estimator.py`, `sequential.py` and
+`hazard.py` in that directory. Other source paths start at `src/cleverly/`.
 
-Under `cluster_variance="jackknife"` and `replicate_variance="refit"`, a refit in which a declared node bound excludes the data of a node counts as a failed refit, for each estimate that reads the node. The library already names the case: `failure="bound_excludes_data"` on the iterated mean, and the cells of `HazardFit.bound_excludes_data` on hazards. Every other refit that stops early still counts, and the docs say so.
+- `docs/technical-reference/longitudinal-tmle.md:52-86,469-491,2034-2048`
+  gives the fixed-plan recursion, score, scales and held hazard cells.
+  `docs/technical-reference/inference.md:2773-2805,2897-2904` gives the
+  documented limit, existing exceptions and sensitivity check (PR 1375).
+- `CLAUDE.md:19-48`, `docs/architecture-invariants.md:10-42`,
+  `docs/roadmap.md:228-237,367-385` and
+  `docs/development/testing-strategy.md:140-158,315-330` set evidence,
+  saved-result and testing requirements. No external theorem is used.
+- [Scope](scope.md), [first check](independent-plan-review-check.md),
+  [second check](independent-plan-review-2-check.md) and
+  [second review](independent-plan-review-2.md) establish the two stops.
+  [X369 build report](../X369/build-report.md) lines 11, 17, 44 and
+  [later check](../X369/independent-review-2-check.md) describe pending changes.
+  Their implementation is unavailable here. No claim below depends on it.
+- Run the named scripts under [probes](probes/) from the workspace root with
+  absolute `tmle/src` then `tmle` on PYTHONPATH, Python 3.13, one numerical
+  thread. Matching text files contain the results. The trial runs in memory.
 
-**What a user sees.** Only a fit with `node_bounds=` and one of the two refit variances can change. Where a refit loses its events and falls outside the bound, the interval of that regimen and of its contrasts goes, with the shipped status `jackknife_refit_plugin` or `replicate_refit_plugin` and a warning that names the bound. No estimate and no shown number changes. A fit without `node_bounds=`, so every default fit, is the same in every bit. The remedy in the warning: widen or drop the bound, or use the influence-curve variance.
+## 1. Scope
 
-## 1. Why this case and no other
+One recorded `DataWarning` per qualifying LTMLE variance calculation,
+including calls through a study. No new option, refusal, label, support
+reason or change to an estimate, failure, interval, covariance or band.
+Keep all targeting controls and the original centre. A different solve
+estimates the spread of a different statistic. No change to full-fit status,
+influence-curve inference or point TMLE. This supersedes both stopped plans.
 
-When the bound excludes the data, the node takes no step and keeps the bounded initial regression. All such refits sit at nearly one value, the bound. Their spread is lost to the jackknife. A capped walk loses nothing of that kind: it stops at a point that moves with the data.
+**S3 stays.** A silent risk with two opt-ins can be large. This is a documented finite-sample limit of opt-in inference, with no evidence of incorrect covariance arithmetic. No usage data.
+[replay3.txt](probes/replay3.txt) on main gives these converged fits,
+both labelled `experimental`, neither with any warning.
 
-| silent samples: full fit converged, some refits did not | number | SE over the default fit's, median | coverage of the arm |
-| --- | ---: | ---: | --- |
-| step bound .1, 5 steps (contrast) | 234 | 1.00 | .954 and .963 |
-| `alpha=.99`, 1.2% to 3.3% events | 53 and 34 | 1.00 | .853 to 1, the same as the default's on those samples |
-| **node bound .03**, 8 clusters, risk .05, .08, .10 | 164, 116, 85 | .61 to .68 | .988, **.733**, **.424** (unbounded 1.000, 1.000, .871) |
-| **node bound .03**, 20 clusters, risk .05 | 119 | .61 | **.613** (unbounded 1.000) |
+| seed and target | estimate | SE | 95% interval | SE without bound |
+|---|---:|---:|---|---:|
+| 90000, mean one, truth .08 | .041900 | .015618 | [.003684, .080116] | .028258 |
+| 412, risk one at 1, truth .10 | .066801 | .010744 | [.040511, .093091] | .017255 |
 
-**The refits cause it, not the bound alone.** In those samples the bounded and the unbounded full fit give the same estimate (they differ by .0016 at most), so the shorter interval comes from the refits. Where all refits converge under the same bound, the standard error ratio is 1.00 and coverage is within .01 of the unbounded fit's ([declared](probes/declared-bound.md), [output](probes/output-bound.txt), 4,800 samples). Part of the low coverage is selection: the group holds the samples with few events, so the unbounded fit is the measure beside it.
+[frequency3.txt](probes/frequency3.txt) finds no exposure in 648 archived
+default fits (288 longitudinal). In [rates3.py](probes/rates3.py), seeds
+39310 onward, eight balanced clusters, the predicate fires on 0/12 unbounded
+means, 0/12 bounded common means (.32), 6/24 bounded rare means (.10)
+and 6/24 hazards (.10). Of the last two groups 6 and 5 previously had no
+warning. All 12 have an interval. These small screens measure frequency
+on these laws only. See [counts](probes/adjacent3.txt) at end.
 
-**Why refits only.** Withholding the full fit too was tried ([output](probes/output-excluded-indep.txt)). With the influence curve and independent rows it takes 99 and 31 intervals that all cover. So a full fit keeps its status and its `ConvergenceWarning`.
+## 2. Theory and exact rule
 
-## 2. The rule, tested
+For a fixed regimen, identify its mean by backward conditional expectation
+from the final outcome (event indicator through the horizon for a risk)
+under consistency, sequential exchangeability including censoring and
+positivity. Write Q_t for the conditional mean under that plan, Q_{T+1}=Y,
+psi=E Q_1 and H_t for cumulative treatment and observation ratios.
+The curve is Q_1 minus psi plus the sum of H_t times (Q_{t+1} minus Q_t).
+A difference subtracts curves. The targeted intercept solves the corresponding
+weighted residual equation. A declared range can preclude a root. S:5011-5042
+then keeps the initial predictions. In hazards the bounded walk can stall
+even with events left (H:4034-4051). This can compress the spread.
+There is no general sign or coverage guarantee.
 
-[Declared](probes/declared-refit-rule.md) before its draws. Law D at 8 and 20 clusters and a two-node hazard, 200 samples a cell, node bound .03 ([1](probes/output-refit-rule-1.txt), [2](probes/output-refit-rule-2.txt), [3](probes/output-refit-rule-3.txt)).
+Keep the existing targets including fold-specific policies, nuisance assumptions,
+weights, score checks and variance conditions. Smooth inference still needs
+regular fits, adequate overlap, representative independent clusters without
+a dominant unit or a valid replicate design, and bounds that do not disrupt
+the expansion. For fixed plans the usual product errors and any unsolved
+score remain. The change adds identically zero to the estimator, curve and
+remainder on every sample. There is no new estimated-index regression or
+linear remainder, and no extension of inference to active constraints.
 
-| arm that reads the bound | taken of 200 | they cover (unbounded) | kept intervals cover |
-| --- | ---: | --- | ---: |
-| 8 clusters, risk .05 | 125 | .792 (1.000) | .973 |
-| risk .08 | 63 | .587 (.814) | .985 |
-| risk .10 | 38 | .395 (.750) | .994 |
-| risk .15 | 10 | .100 (.300) | .974 |
-| 20 clusters, risk .05 | 85 | .318 (.774) | .974 |
-| risk .08 | 13 | .077 (.385) | .936 |
-| risk .15 | 0 | | .965 |
-| hazard, 8 clusters, .05 at the bounded node | 89 | .921 (.955) | .955 |
-| hazard, .10 | 17 | .824 (.882) | .967 |
+For deletion vectors z_g keep (J−1)/J times the sum of outer products about
+their mean. For replicate vectors keep scale times the sum of rscale-weighted
+outer products about the full estimate for MSE, otherwise the arithmetic
+mean over positive scales (`inference/cluster_jackknife.py:484-509`,
+`inference/replicate.py:308-319`). Keep every failure check, boundary
+supplement, df and critical value. Dropping the private payload restores
+precisely the old ordered inputs to both variance routines.
 
-The rule stands by its declared reading. The other arm loses nothing. The hazard group of 89 passes by a hair (.034 below the unbounded fit, limit .03), because most of the risk there comes from a node without a bound.
+**Predicate and output.** Use these steps in order.
 
-**Intervals that are right and go.** The contrast of the two arms reads the held refit too, and its interval was sound: 334 contrasts taken on the iterated mean, coverage .95 to .98 in the four groups of 38 or more. The held arm has little weight in it. The rule takes them all the same, as every failed refit does today. How much the arm weighs in the contrast is not known from the fit's settings, and a threshold on it would be a new constant without a source. All of these fits declared a bound that some refits break.
+1. Inspect only returned inner results of the two variance workers.
+   For the jackknife use the existing positive-mass cluster tasks. For
+   replicates inspect only `rw.rscales[r] > 0`. A raised refit or a
+   no-follower short circuit supplies no witness. Keep processing zero-scale
+   columns exactly as today for all other purposes. Count returned results
+   even if some or all of their estimates are withheld. The message describes
+   targeting attempts and makes no claim that any particular SE used them.
+2. In repeat order take B = `draw.replay_recipe.node_bounds` of the refit.
+   Skip empty B. These are resolved pairs, excluding the outcome range
+   (E:1944-1946,12621-12738). In `draw.fits.values()` order do the following.
+   Return the first witness only. No match gives None.
+   - Without a hazard record, scan stored steps in order. Match when
+     `s.time in B.get(f.cause, {})`, `s.fluctuation is not None` and
+     `not s.fluctuation.converged`. Use that bound, `f.regimen.label`,
+     `f.cause`, `f.horizon` and `s.time`. Fold conjunction at S:6932-6940
+     already sees a later failure. Ignore the joined reason.
+   - With a hazard record h, require `not h.converged`. Scan B in stored
+     cause order then node order within cause. Match the first node
+     `t <= f.horizon` across causes. A shared record can match through any
+     horizon carrying it. Use that bound and its cause and node. Report
+     `tuple(dict.fromkeys(target[0] for target in h.targets))` as the
+     targeting set (H:1539-1549), without ranking or assigning failure.
+     Joint scores can couple causes. Never read exclusion, pinning or
+     failure codes as an arm locator. No threshold on the event fraction.
+3. Count each matching task once. If zero, emit nothing. Otherwise after the
+   existing failed-refit warning, call `_warn(..., DataWarning, stacklevel=3)`
+   once in the parent variance method. Use the first match in task order.
+   No gate on full convergence, separation, constant outcomes, status,
+   reporting subset or projection. No change to warning suppression.
+4. Exact message, joining these parts with one space. Choose the lead by route and the detail by the first witness. Format counts and
+   one-based node indices in decimal. Use Python repr for strings, tuples,
+   cause (None means no named cause), `float(bound.time)` and `bound.reported`
+   (S:570-590). Never convert an internal cluster code to a user ID.
 
-**Fitted policies.** X369 drew them ([results](../X369/probes/results.md), item 13): 12 clusters, node bound .03, two designs. The rule takes all 437 silent intervals of the fitted policy, and as groups they were sound: coverage .955 (245) and .990 (192). In 168 of these samples the fit without the bound shows an interval, so those are a real loss. In the first design coverage falls with the number of refits the bound excludes: 1.000 with one (167), .887 with two or three (71), 4 of 7 with more. The fixed plan of the same samples covers .581 (93) and .885 (191). The rule stays the same for both kinds of plan, and this is its largest cost. A limit on the number of excluded refits was seen only after the draws, so it is no basis for a rule.
+   - For the jackknife start with “Targeting did not converge in {count} returned
+     cluster jackknife refit(s) with node_bounds. The first such refit omitted
+     internal cluster code {code}.”
+   - For replicates start with “Targeting did not converge in {count} returned
+     positive-scale replicate refit(s) with node_bounds. The first such refit
+     used column {rw.columns[r]}.”
+   - For a mean add “The solve for regimen {label}, cause {cause}, horizon
+     index {horizon} stopped short at node {t} (grid time {time}, outcome
+     bounds {pair}).”
+   - For a hazard add “Hazard targeting for regimens {labels} stopped short.
+     The refit declared hazard bounds {pair} for cause {cause} at node {t}
+     (grid time {time}). This does not locate the failure within the walk.”
+   - Finish with “A bound can reduce refit variation and make standard
+     errors too small. This fit-wide check cannot establish the cause or
+     identify affected intervals. If scientifically reasonable, repeat
+     with the same design and seed without node_bounds and compare estimates
+     and standard errors. Report sensitivity before relying on intervals.”
 
-## 2a. The four questions
+The user can check the indicated deletion or weight column for sparse follow-up,
+and compare the entire curve, contrasts and bands. If removal changes the
+scientific assumptions, report that limitation. If the comparison withholds,
+report its status. Never select by significance or promise a sound fallback.
+This gives the user observed information beyond a general warning in a manual.
+A cap on a bounded solve can alert too. A converged but distorted refit can
+escape. Silence certifies nothing.
 
-1. *Can it work at all?* Yes, section 2.
-2. *Routes.*
+## 2a. Early challenge
 
-| route | state |
-| --- | --- |
-| iterated mean, `LTMLE`, jackknife | covered, T1 |
-| iterated mean, replicate refits (JK1, BRR, Fay) | covered, T2. Same recursion and same status path; not drawn |
-| hazard, iterative and one-step, held and backward engines | covered, T3. A regimen is affected if a cell it reads at or before its horizon is excluded, for any cause, since a risk reads the hazards of all causes. Backward and competing risks not drawn |
-| cross-fitted and fold-targeted nodes | covered, T1 with two folds; T1 has a node that only a later fold excludes. The shipped joined solve hides that (section 3, item 0) |
-| policy, dynamic and fitted regimens | the cells the plan can draw (`inputs.excluded` against the plan's support). X369's held policies use the same path |
-| working models (`msm=`) | refused with `node_bounds=` (R-i3) |
-| `SDR`, `IPSI`, sequential baselines | refuse `node_bounds=` (R-i4) |
-| point `TMLE`, `CTMLE`, `DRTMLE` | no node bounds, untouched |
-| full fit, bootstrap, influence-curve variance | untouched |
-| stored results | the status is shipped; nothing new is stored |
+**1. Can it work at all?** [Choice](probes/choice3.md) and
+[first check](probes/check3.txt) preceded the remaining work.
+The gain required is an observable alert on both silent witnesses with no
+numerical loss and silence on converged and unbounded controls. A truth
+oracle with the same fits, statuses and availability could flag a miss
+where the comparison covers. At 412 the unbounded interval [.02459,.10903]
+covers .10. At 90000 both intervals cover .08. We catch the former and
+also alert on the latter. Both bounded controls and four unbounded controls
+are quiet. The oracle and warning each improve coverage by exactly zero
+under the preserve-all rule. A rule claiming to correct SEs would fail.
 
-3. *What would break it silently?* A refit marked for a regimen that does not read the cell (the other arm loses its interval), a mark that leaks into the full fit, and a fold whose failure the joined solve hides. T1 to T4.
-4. *What is not claimed.* That intervals under a bound are right when no refit is excluded near the bound. That a full fit outside its bound has a good interval: it covers 0 to .35 under the jackknife here, and the rule takes those too when a refit is excluded as well.
+[oracle3.txt](probes/oracle3.txt) rereads all eight archived J by p cells,
+600 each, .03 floor, 12 rows per cluster. Both intervals show in 4,732,
+bounded alone in 68, unbounded alone and neither in zero each for the
+mean and difference. The archive's open-refit-only flag selects 530
+(164,116,85,13 at J=8 and 119,25,8,0 at J=20 in increasing p order).
+It is a proxy, since it omits some failures and lacks per-node records.
+Among those 530, both cover 361 means, unbounded alone 125, bounded alone
+zero and neither 44. For differences the counts are 493,11,0,26.
+These are descriptive paired counts, with no post-selection coverage claim.
+Zero intervals removed, including the 334 contrasts (320 covers) and
+437 policy intervals (424 covers) lost under rev 2
+([review](independent-plan-review-2.md), lines 303-307).
 
-## 3. The code
+**2. Which routes reach the code?** Searching both worker names finds
+only E:9495-9508 for longitudinal fits. The point workers
+(`estimators/tmle.py:5527-5536`) are separate. Test IDs below refer to §4.
 
-0. **A shipped fault to repair first**, found by [X369](../X369/probes/results.md) (item 13) and confirmed by reading. `_fluctuate_by_fold` (`longitudinal/sequential.py`, `combined = replace(solves[0], ...)`) keeps the `failure` of the first fold only, and `FoldFluctuation` has no `failure`. If only a later fold is excluded, the step says `converged=False` and `failure=None`, and a mark that reads `failure` misses it (179 of 437 samples there). So `FoldFluctuation` gets `failure`, filled from each solve, and the joined `failure` is the first one of any fold that is not `None`. This changes the record and the text of a warning, no number.
-1. `longitudinal/estimator.py:7174`, beside `_separated`: `_bound_excluded(fit)`, true if a step has a fluctuation, or a fold of one, with `failure == "bound_excludes_data"`, or if `fit.hazard_bound_excluded`.
-2. `RegimenFit` gets `hazard_bound_excluded: bool = False`, set where `hazard_limit_excluded` is set (`hazard.py:5987`, `hazard_backward.py:1803`): any excluded cell with node at or before the horizon and a level that the plan's support holds.
-3. `_parameter_status` (7145) reads it only in a refit. The two refit loops (`_jackknife` 8323, `_replicate_refit` 8198) set a private attribute on their `refitter` copy, and the fit passes it on to the five calls of `_parameter_status`. The refit's estimate then takes `separated_score_plugin`, `refit_withheld` (`inference/cluster_jackknife.py:628`) counts it, and the full estimate takes the shipped status. No public option and no new status.
-4. The warnings of both loops add, if a bound was the cause: "a declared node bound excludes the data of a node in the refit without cluster(s) [...]. Widen or drop node_bounds, or use the influence-curve variance". The two texts of each status in `_inference_status.py` name the case.
+| route | disposition |
+|---|---|
+| Direct fit, study options, nested or saved-estimator refit | covered T1,T6 via `methods.py:2007-2010`, E:9085-9091,9244,12032-12049,12102-12138 |
+| One split, weighted and grouped folds, static, dynamic, fold-average, policy and mixed arms | covered T1,T4. Use the returned fits, never relearn for the warning |
+| Configured repeats, replicate cross-fitting, competing variances, missing design, inadmissible learners, continuous treatment, learned regimen, invalid fold mass | existing refusals T4 per E:8080-8209,10025-10041. No new refusal |
+| Supplied folds and seeds | E:12162-12182 accepts overrides. T4 checks the actual worker draw. Multiple supplied splits on main still use draw zero for variance. X369 owns this and the supplied cross-fit replicate refusal |
+| Iterated means, survival, repeated outcomes, competing causes, projection, hazard per horizon, one-step and backward walks | covered T2,T3. S:1316-1321,1445-1449, H:4220-4230,5284-5292 and `longitudinal/hazard_backward.py:1220-1248` supply convergence |
+| Zero mass, zero scale, no followers, empty cells, separated, constant or unconverged, exception | covered T1,T4,T5. Existing failures keep precedence for inference |
+| Contrasts, ratios, restricted means, stored draws, bands, replay | values untouched T3,T6 per E:2968,3085,3374,9553-9580,11927,15846. The warning belongs to the whole fit only |
+| SDR, IPSI, baselines, working models with bounds, separable effects and other constructions unable to request both options | existing refusals or outside workers, E:8117-8127,13636-13642,13809-13812,14132-14135 and `methods.py:232-244` |
+| Planning calls, point estimators, influence curve, linearized variance, bootstrap and truncation replay without these workers | untouched T6, E:9467,10464-10467,12184,15883 |
+
+**3. Hardest inputs.** [attack3.txt](probes/attack3.txt),
+[detail3.txt](probes/detail3.txt) and [final3.txt](probes/final3.txt).
+
+- Hazard 412. Deletions 5 and 7 leave 6/105 events below .065 with
+  no exclusion (second review line 73). SE falls 37.7%. Both algorithms
+  alert twice by task, once by fit. Iterative gives `bounds_pinned`,
+  one-step `max_iter_reached`. Adding zero gives a joint target list for both
+  regimens. The list is truthful, naming one as the culprit would be a guess.
+- Isotonic 400. Deletion 6 averages .33893 and .33362 into .33627
+  (second review line 15). The later fit alone gives the witness, horizon
+  2 at node 1. Both intervals stay, SEs .0588025 and .0360113.
+  Projection replaces levels while preserving steps (E:5100-5124).
+- Custom replicate 408. Absent or zero-scale extra column gives no alert
+  and SE .0219978 (MSE) or .0219972 (live centre). Scale one yields
+  exactly one match and .0220745 or .0220645. Counting columns regardless
+  of scale would give a spurious warning.
+
+**4. Stop.** Retain the documented limit alone if a faithful implementation
+cannot surface both primary examples and the pooled witness, assigns a joint
+failure to a particular arm, warns on the zero-scale-only or full-range controls,
+or requires changing statistical output. Diagnose a failed test first.
+Do not fall back to either stopped rule.
+
+## 3. Code
+
+- In E near `_SequentialEstimator` (E:7755) add a private pure witness
+  function taking a returned LongitudinalResult, returning the detail string
+  or None. Build it inside each worker after the existing exception handler,
+  outside suppression. Never turn an error in diagnostics into a failed refit.
+  [final3.py](probes/final3.py) gives the exact fields. Earlier
+  [check3.py](probes/check3.py) used the largest fitted horizon across
+  records. Use the carrying fit instead to avoid associating an early
+  per-horizon stop with a later declaration. Single-horizon counts coincide.
+- E:8213-8316 and 8339-8420 only. Wrap each existing worker triple with
+  that optional string, None on all early exits including errors. Keep
+  KeepingError propagating. In the parent strip the payloads in input order,
+  passing all triples unchanged to `refit_estimates` or `jackknife_estimates`
+  (`inference/replicate.py:1052-1096`, `inference/cluster_jackknife.py:750-775`).
+  Reuse worker code for cluster and `rw.columns[code]` for column.
+  Never mutate shared state. No extra fits, RNG, score evaluation or
+  result fields. [trial3.py](probes/trial3.py) prototypes transport with
+  abbreviated text. No runtime patching in the library.
+- Use existing task ordering (`utils/parallel.py:143-205`), recording
+  (`_warnings.py:126-156,250-272,327-358,403-426`, E:2695) and summary
+  (`longitudinal/_summary.py:1092-1105`). Respect filters, including
+  warning-as-error. Keep suppression of inner messages. The parent result
+  saves the record even under an ordinary ignore filter. No migration.
 
 ## 4. Tests
 
-| test | fails if |
-| --- | --- |
-| T1 jackknife of law D, one seed whose full fit converges and some refits are excluded, both asserted, in sample and with two folds where only the second fold is excluded: the arm and the contrast are withheld, `failed_refits` equals the clusters found by hand refits, the other arm equals the fit without the rule | the mark is dropped, or reaches the other arm |
-| T2 the same with `replicate_variance="refit"`, JK1 and one BRR design | one loop only |
-| T3 hazard with an excluded cell at node 2: horizon 2 withheld, horizon 1 kept; the backward engine; a competing cause | the horizon or the arm is not read |
-| T4 a full fit with an excluded node and the influence-curve variance keeps its interval, and a jackknife fit with a wide bound equals the fit without the rule in every bit | the mark leaks |
-| T5 a capped walk whose refits stop early keeps its interval | the rule widens to every flag |
+Add `tests/unit/test_longitudinal_bound_refit_warning.py` with compact
+parametric fits. Use `tests.conftest.FAST_KWARGS` where compatible.
+Test information and behaviour, never snapshot prose. Re-run each positive
+fixture with the helper returning None and compare all numbers, support,
+failure lists and previous warning records. Use exact equality on the same
+deterministic path, absolute tolerance 1e-10 plus relative 1e-8 for independent
+arithmetic. A mutation that always returns None must fail each positive test.
+
+- **T1.** Recreate `replay3.py` mean. Assert full convergence, two matches
+  and one recorded DataWarning with count, cluster code, regimen and grid
+  time. Directly count raw events on deletions as an independent witness
+  (one of 42 below .03 versus two of 48). Recover the covariance from
+  the eight returned vectors. Include the other arm and difference. Reflect
+  Y and swap to upper .97, then use 10+20Y with declared range [10,30]
+  and lower 10.6. [limits3.txt](probes/limits3.txt) shows two matches
+  and SE .312361 on that scale. Require reported units. Check None, {},
+  full range, tiny floor and converged control. A short capped bounded
+  walk can warn even when no exclusion is recorded. No message here for a
+  cap without node bounds.
+- **T2.** Seed 412 with one and two regimens. Require empty exclusion
+  lists on the two witnesses and the actual targeting set. Test the
+  one-step branch with a small step budget or a copied nonconverged record
+  to keep CI fast. Mutate a copied pair of per-horizon records so only the
+  first fails with only a later bound. Require silence, then attach the
+  failed shared record to the later fit and require a match. Test another
+  cause's bound, non-integer grid time and a backward record whose first
+  node converges but another fails. Require the aggregate verdict.
+- **T3.** Seed 400 from `attack3.py`. Check the actual pooled deletion,
+  single alert, witness horizon 2 and both retained intervals. Check an
+  unpooled control, stored risks, restricted means and a derived difference.
+  The diagnostic scans all fits even when only earlier levels are reported.
+- **T4.** `rates3.py` policy 39310, five folds, 20 clusters. Three of 20
+  returned refits have a later failure with first fold converged and
+  joined failure None. Require three matches on this base and unchanged
+  joined records. With X369 remeasure counts against the actual returned
+  folds. Include a mixed fixed plan, a single frozen grouped split,
+  repeat and cross-fit refusals, and a zero-mass cluster (seven tasks
+  and two hits in `limits3.txt`). Constant-zero outcomes give eight hits
+  and keep their supplement. Exercise a lost arm, separation and injected
+  exception, including the no-return branch and KeepingError propagation.
+- **T5.** Custom design 408, both centres and all three scales of §2a.
+  Require the column name and zero extra alerts for absent and zero.
+  Change only the extra scale to one. Check the outer-product sum directly.
+  Include a zero-weight follower failure and an existing failed-refit
+  warning beside a successful match. Check a replicate band with t reference.
+- **T6.** Through the study and direct APIs compare serial and parallel
+  ordering. Check filtered and muted records, nested suppression, summary,
+  same-version dumps/loads and saved-estimator refit. Recompute contrast
+  and ratio (`detail3.txt`, SEs .057464 and .351011). No duplicate warning
+  on access, replay without the workers, or load. Include negative point,
+  unbounded, influence-curve and linearized controls. Exercise a refutation
+  that reruns the estimator and check its existing warning collection.
 
 ## 5. Studies
 
-None. No registered study joins `node_bounds=` with a refit variance (a search of `tests/studies` for both in one file finds none). No shipped number moves. CPU-hours: 0. The full property grid is not needed: a rule that withholds is judged by what it takes, section 2.
+**Zero studies move, zero stand with changed numbers, zero rerun.**
+[studies3.py](probes/studies3.py) reads the registry
+(`tests/studies/evidence/registry.py:610`), manifest study modules, runner
+and property sources and committed summaries. [Inventory](probes/studies3.txt)
+covers 250 studies, 4,257 summary and 420,984 property rows. No source
+set in this screen names both node_bounds and either variance keyword.
+The only study declaring node bounds uses the default variance
+(`tests/studies/canonical_survival_node_bounds.py:205-224`).
+The source scan is a filter. Its broad jackknife string count includes
+reference and aggregate rows and its initial detail list omits the mixed
+point and longitudinal study. Use the following executed check for paths.
 
-## 6. Docs
+[smoke3.py](probes/smoke3.py) instruments the trial on property draw 0
+of each adjacent fit cell from committed rows. [adjacent3.txt](probes/adjacent3.txt)
+lists every row of these four, including all unfitted primary, aggregate,
+reference, floor and control rows. Draw means the source fit ran, including
+the source of derived controls. No verdict was regenerated.
 
-PR 1375 (draft) has the first text, which is wrong on one point: it says that such refits alone made no interval too short. The build corrects it on that branch: `inference.md`, "Cluster jackknife" and "Replicate weights" (refits use the fit's targeting controls; one that stops early counts, without a warning; a declared bound that excludes the data of a refit withholds the interval, and why; the limits with a fixed `alpha` and rare events), `longitudinal-tmle.md`, "Node bounds" (the refit row), `point-treatment-tmle.md` (one sentence), the status table, release notes.
+| study directory under tests/canonical | draw sets | returned variance refits | CPU s |
+|---|---:|---:|---:|
+| few_cluster_floor_tmle, in-sample LTMLE | 38 | 546 | 8.09 |
+| few_cluster_floor_ltmle, cross-fitted | 26 | 468 | 45.06 |
+| replicate_weight_ltmle, L31 BRR and JKn | 2 | 94 | 3.45 |
+| survival_node_bounds, sources for 26 property rows | 2 | 0 | 2.08 |
 
-## 7. Limits of the evidence
+None of 1,108 returned refits resolved a bound. See
+`tests/studies/few_cluster_floor_tmle.py:612-642`,
+`few_cluster_floor_ltmle.py:264-298,346-358`, `replicate_weight_ltmle.py:215-226,581-590`
+and `survival_node_bounds_properties.py:350-363,496-508` in that directory.
+The other 246 have no fit in the smoke. All their rows screen outside the
+intersection. No absent replicate table was needed. No new statistical
+claim, gate, comparator, supported label or floor. No fix to a measured
+quantity or evidence invalidating a verdict. All 250 are unaffected.
+No Recorded before entry. Repeat the screen at build and investigate
+any hit or runner error before classifying. Never treat a failed call as clearance.
 
-One law with one bound for the iterated mean, one for hazards, 8 and 20 clusters, fixed plans; X369 adds two designs with fitted policies. Bounds from above, two or more bounded nodes, BRR and Fay were not drawn. The rule for them rests on section 1: a refit without a step sits at the bound. A probability near an upper bound is the mirror image.
+Registered budget 0 CPU-hours, no study shards. Inventory 41.77 CPU s,
+smoke 58.69 CPU s, together .028 CPU-hours. One serial verification shard
+per tree fits the 8-hour, four-core, 14 GB budget. Budget .1 CPU-hours
+for two checks. No calibration sizing, power, .92 gate or red-cell
+reinterpretation applies. If a number or availability changes, stop at
+the first discrepancy, diagnose and return to review. Never drop a cell
+or infer calibration from retained intervals.
 
-## 8. X369
+## 6. Plots and assessment
 
-X369's item 3.5 and T7 withheld on every flag, which takes the sound capped walks above. Its rev 6 drops them, after its own declared check found no unsound group for fitted policies. This rule covers the `LTMLE` jackknife too. Neither build waits for the other.
+No result class, fitted method, engine, target, estimand, support key, kind,
+plot matrix entry or exemption added. Every plot and assessment keeps the
+same numerical inputs and eligibility. Existing calls that refit can collect
+the warning, including `validation/refute.py:4026,6870-6918,7218` and
+`sensitivity/_simulated_confounding_longitudinal.py:825` under their own
+filters. Learner checks switching to linearized variance bypass the replicate
+worker (`validation/_learner_assessment.py:496-500,633-634,724`).
+Never promote a nested alert to a statement about the original fit.
+
+## 7. Docs
+
+- Update `docs/technical-reference/inference.md:2773-2805,2897-2904`.
+  Keep the measured table and selection caveat. Replace blanket silence
+  claims with §2, including the distinction between slow targeting and a
+  binding constraint, exceptions, missed cases and the sensitivity workflow.
+- Update `docs/technical-reference/longitudinal-tmle.md:489,2048` and
+  `docs/technical-reference/replicate-weights.md:76-81` with the warning,
+  units, hazard scope and link to that workflow. Add the same pointer
+  to E:13429-13454. Keep learner choice and validation with the user.
+  No X393 entry exists in `docs/roadmap.md` at this pin.
+
+## 8. Order and dependencies
+
+Independent challenge before code. Recheck X369 on the build base and
+preserve its split guards and policy handling if present. No dependency
+on unmerged fields. Run failing tests, implement, check both variance suites,
+node-bound tests, serialization, summaries, assessment and the screen.
+Run Ruff, mypy, static tier, docs impact, prose and docs build per
+`docs/development/contributing.md:152-166`. Use targeted tests in a lean
+checkout and full fast suite in CI. Independent finished-change review
+before handoff. Rechallenge a change to the rule.
+
+## 9. Open questions
+
+- **Withhold instead?** No. The observed event warrants a sensitivity
+  check. It cannot select invalid intervals. Keep all intervals and labels.
+- **Warn on a full-fit warning too?** Yes. A count of returned variance
+  refits is additional information, including when another status withholds.
+- **Identify a particular hazard arm?** Only name the targeting set.
+  Identifying the binding cause would need information the record lacks.
+  No unresolved decision blocks review.
