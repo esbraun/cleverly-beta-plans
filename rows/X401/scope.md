@@ -1,17 +1,17 @@
 # X401: a working model of `SDR` never reads that a visit had no event
 
-Opened on 2026-12-30 by the [independent plan review of X382](../X382/independent-plan-review.md). Checked on cleverly-tmle main `fcae02df`.
+Opened on 2026-12-30 by the independent plan review of X382. Checked on cleverly-tmle main `fcae02df`.
 
 **What is wrong.** When no follower of a regimen has the event at the last visit, `SDR` withholds that regimen's risk and its difference
 (`constant_node_plugin`), because the curve holds no variance for that visit. With `msm=` the same difference is a coefficient, and
 it is shown: `project_sdr_cells` (`longitudinal/msm.py:1480`) projects the curves and never asks `constant_nodes`. Weights play no part. In the 14 samples of
-[X382's screen](../X382/probes/ordinary.py) 10 of 14 are shown with the rows of weight 0 and the same 10 without them (`sparse_arm_plugin` withholds four).
+[X382's screen](evidence/ordinary.py) 10 of 14 are shown with the rows of weight 0 and the same 10 without them (`sparse_arm_plugin` withholds four).
 `IPSI` working models use the same builder.
 
 **`LTMLE` goes the other way.** One such visit refuses the whole working model (`msm.py:718`), also the coefficients that do not read it. With
 rows of weight 0 that hide the visit it reports instead, in 14 of 200 ordinary samples: the intercept with its interval, the difference as `separated_score_plugin`.
 
-**Severity.** S3. No weights, a difference that reads such a visit, shown intervals only ([script](../X382/evidence-review/cover.py)):
+**Severity.** S3. No weights, a difference that reads such a visit, shown intervals only ([script](evidence/cover.py)):
 
 | rows, share treated, hazards of the treated | folds | covers |
 | --- | --- | --- |

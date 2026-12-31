@@ -1,6 +1,0 @@
-All checks passed!
-4046 files already formatted
-Success: no issues found in 412 source files
-__('Could not import extension %s') % extname, err
-sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')
-nox > Session docs failed.
