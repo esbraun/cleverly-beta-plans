@@ -43,3 +43,11 @@ Development seeds only. The scripts are in [independent-review/](independent-rev
 **Not checked:** the full suite, which CI runs.
 
 **Docs.** The pages are true and state the limits: one survivor or one early event can keep an interval that is not reliable, and a combination can lose an interval that would have covered. `docs/user-guide/longitudinal.md` and `longitudinal-plans.md` do not speak of totals and need nothing. The pull request says so in two waivers.
+
+## Second look, at the repaired harness
+
+`e999d218`, after the [reading](reading-of-review-changes.md) and the builder's [repair](harness-repair-report.md). **0 blockers, 0 majors, 0 minors. The final test may run, once, as [final-run.md](final-run.md) says.**
+
+- Every displayed value and every undefined or infinite mark is now compared in every pair. A limit or p-value may differ by 1e-9 only when point or SE moved, and must be equal otherwise. That is section 4 B1's own limit. A derived bound with a rounding term, which the reviewer first asked for, is valid for symmetric intervals only, and about a third of the results use another scale.
+- Rehearsed on Linux at full size with development seeds: part A 288,000 decisions, part B 400 and 60 samples in three runs each, no disagreement, every gap 0.
+- The launch script passed every launch check of the final mode without a draw, and its short rehearsal passed.
