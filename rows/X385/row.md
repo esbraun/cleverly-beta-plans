@@ -3,8 +3,8 @@ priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
 status: built with its floors, cleverly-tmle PR 1392 (draft); its contrast rule is built and reviewed; waits for the replays; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
-hold: waits for the two replays to end and for their reading
-next: read both replays ([brief](replay/runner-brief.md), [contrast gates](contrasts-build-report.md#what-the-running-replays-must-read)), then the full CI of PR 1392 and the merge
+hold: waits for the three replays to end and for their reading
+next: read the replays ([brief](replay/runner-brief.md), [contrast gates](contrasts-build-report.md#what-the-running-replays-must-read)), then the full CI of PR 1392 and the merge
 ---
 
 ## Log
@@ -35,3 +35,4 @@ next: read both replays ([brief](replay/runner-brief.md), [contrast gates](contr
 - 2026-12-31: the [plan revision for contrasts](plan.md#revision-of-2026-12-31-contrasts) is [approved](evidence-review/x334-overlap/revision-review.md), 3 minors for the build. A yes/no difference keeps its interval when the bound of X334 is fully in it.
 - 2026-12-31: the contrast rule is [built](contrasts-build-report.md) at 88afc139: 1,952 of 1,953 candidate draws equal the earlier interval, the last stays withheld, and 16 mutations are caught.
 - 2026-12-31: the [contrast build](contrasts-build-report.md) is [reviewed](evidence-review/contrasts-build/README.md): 0 blockers, 0 majors, 1 minor, repaired. PR 1392 at `949bff4d269c` holds everything but the reading of the replays.
+- 2026-12-31: the first replay stopped `learned-rule-fold-covariance` at draw 350, which an [older check hides on both sides](evidence-review/withheld-draws/README.md). A [third run](replay/runner-brief.md#the-third-run) takes it, after the first run's queue ends.

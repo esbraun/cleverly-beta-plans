@@ -290,7 +290,7 @@ def extension(tmp_path, mode):
         for i in range(400, 403):
             yield "one", i, i, 123, None
 
-    def fit(key, _):
+    def fit(slug, key, _):
         calls.append(key)
         return {"flag": key == 401}
 
@@ -650,7 +650,7 @@ def test_pipeline(tmp_path):
         db = sqlite3.connect(":memory:")
         extend.checkpoint(db, {"stamp": 1})
         with (
-            patch.object(extend, "fit", lambda key, loop: {"flag": key == 400}),
+            patch.object(extend, "fit", lambda slug, key, loop: {"flag": key == 400}),
             patch.object(extend, "available", lambda _: 100),
         ):
             extend.finish(db, a, tasks, tmp_path, SimpleNamespace(tick=lambda: None))

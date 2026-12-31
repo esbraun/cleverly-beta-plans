@@ -73,7 +73,7 @@ def shards():
 
 
 def follow():
-    """The studies and the CPU limit of this second run, fixed by the commit."""
+    """The studies and the CPU limit of this third run, fixed by the commit."""
     return json.loads((HERE / "follow-up.json").read_text())
 
 
@@ -165,6 +165,15 @@ def verify_keys(s, path, done):
                 assert all(
                     f != simultaneous.FAMILY for f, _ in d["cells"] + d["outputs"]
                 )
+            if any("earlier" in d.get(side, {}) for side in ("on", "off")):
+                import withheld
+
+                assert d["pair"] and d["on"]["earlier"] == d["off"]["earlier"]
+                assert s["study"] in withheld.EARLIER
+                assert d["on"]["earlier"][1] not in withheld.RULE
+                assert d["on"]["rows"] == d["off"]["rows"] == []
+                assert d["flag"] == bool(d["on"]["hits"])
+                assert d["on"]["sample_seeds"] == d["off"]["sample_seeds"]
             pairs += d["pair"]
     assert not expected and pairs == done["pairs"]
 
