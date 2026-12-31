@@ -3,8 +3,9 @@ order: 205
 priority: S3
 title: [Require positive evidence for G46 learned treatment rows](scope.md)
 status: S3 EFA-039 fix queued
-owner: none
+owner: local builds (plan)
 next: Trace the third-arm control.
 ---
 
 ## Log
+- 2026-12-31: claimed for the plan of the eight evidence texts, in X211.
