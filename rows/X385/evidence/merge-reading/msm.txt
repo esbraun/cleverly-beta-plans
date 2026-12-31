@@ -1,0 +1,19 @@
+0.001 constant_node_plugin without levels separated_score_plugin 1.0 0.0 Support(label='experimental', reason='No registered study covers this configuration. Nearest row: G10.rr_tilt (longitudinal-mtp), differing on family.', evidence=(), row=None, limits=(), derives=())
+replay 0.001 0.001 constant_node_plugin
+replay 0.001 0.12 truncated_cumulative_plugin
+replay 0.001 0.001 constant_node_plugin
+replay 0.001 0.12 truncated_cumulative_plugin
+0.12 truncated_cumulative_plugin without levels truncated_cumulative_plugin 0.8791000425455355 2.067939008241353 Support(label='experimental', reason='No registered study covers this configuration. Nearest row: G10.rr_tilt (longitudinal-mtp), differing on family.', evidence=(), row=None, limits=(), derives=())
+replay 0.12 0.001 constant_node_plugin
+replay 0.12 0.12 truncated_cumulative_plugin
+replay 0.12 0.001 constant_node_plugin
+replay 0.12 0.12 truncated_cumulative_plugin
+all four coefficients match fresh fits
+deferred decision constant_node_plugin truncated_cumulative_plugin
+varying 0.001 influence_curve
+varying 0.12 truncated_cumulative_plugin
+msm_regimen[rule] constant_node_plugin influence_curve 1.0
+msm_regimen[other] influence_curve influence_curve 1.0
+jackknife second report verified
+warning 0.001 constant_node_plugin mentions msm_regimen[a0] 1
+warning 0.12 truncated_cumulative_plugin mentions msm_regimen[a0] 1
