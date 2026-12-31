@@ -1,0 +1,2 @@
+the run returned 0
+{'hours': 3.3989645146266665, 'cpu_hours': 13.504083333333332, 'peak_gb': 2.1058807373046875, 'open': 0.0}, 52000 files read
