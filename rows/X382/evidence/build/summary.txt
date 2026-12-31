@@ -1,6 +1,0 @@
-tmle-static 15 failed, 12109 passed, 1 skipped in 304.01s (0:05:04)
-tmle-near 12 failed, 4296 passed, 2 skipped, 7354 warnings in 2581.78s (0:43:01)
-base-failures 27 failed, 5 warnings in 56.26s
-tmle-final-focus 8565 passed, 92 warnings in 65.24s (0:01:05)
-Same 27 failure IDs, four absent files
-Portable files, LF, each below 1 MB

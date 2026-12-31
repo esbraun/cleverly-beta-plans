@@ -1,2 +1,0 @@
-controls 25
-attack cases 36
