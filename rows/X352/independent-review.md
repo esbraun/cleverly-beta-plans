@@ -93,3 +93,16 @@ Run on `eee5c462`, 120 of 120 shards, no row missing or extra ([static](evidence
 - **Route.** The study declared before its run that a red power row withdraws the power statement. The plan (2a.4) sends a red registered cell at a `supported` row to the owner, and no merge goes ahead before the answer. The question was put to the owner on 2026-12-31.
 - **Rows that differ in cells outside the list.** Static: only `calibration_reading` of the indirect effect at 8,000 rows, which takes the same new interval and was missing from the list. Ext: standard errors of the arm means and contrasts, by mean factors of .998 to 1.002. That is the change of X151 (F5 and F18), which `recorded-before.md` already records for this study with factors .993 to 1.008. The estimates that move are the simulated critical values of the bands. No verdict changes.
 - **Rerun.** The probe projects a failed verdict, so the committed result is false for the new code and the study reruns whole ([brief](rerun-brief.md)), declared in `5047b1ab`. A splice would leave its primary rows on the old interval. The study stays gated, and the red row needs the owner's named exception, or the study goes to reporting. The other two studies keep their results with a **Recorded before** note.
+
+## Study policy-ratio-interval, read 2026-12-31
+
+Run on `9b71f4c2`, 108 of 108 shards, scored once, exit 0 ([verdicts](evidence-review/study/verdicts.csv)). **All 44 gated readings pass**, so section 2a.4 of the plan asks for nothing.
+
+- The lowest 99% lower end of coverage is .940 (`large`), against .92. The largest lower end of a tail is .026 (`part_first`, above), against .04.
+- Every floor control fails as declared: today's interval has lower ends of .695 to .894, the mutations .761 to .891. Every paired control exceeds its margin. The closest is `paf_rare`, .030 against .02.
+- `hidden_side` has a length ratio of 1.434, inside 1.34 to 1.51. `large` costs 1.003 and `two_ways` 1.024.
+- 153 of 108,000 samples were lost, 97 in `natural`, and count as misses. `tilt_few` withheld 20.8%, as forecast (21.2%).
+- By label, among fits that read `supported`: `mediation_rare` .974 and .987, `incremental_rare` .983 to 1.000, `mediation_plain` .965 and .981, `incremental_plain` .959 to .984. The 387 experimental fits of `incremental_plain` cover the total effect .791. That effect has no added variance and those fits are not shown as supported. It is descriptive.
+- Four shards of `separable_ratio` were cut off by a restart of the machine and ran again with the same keys and seeds.
+
+Registered in `3d3b8861` (rows, verdicts, a test that recomputes them, the page and the notes of five refitted studies). The static tier (12,434 tests) and the documentation build pass on it. It waits for its own reading.
