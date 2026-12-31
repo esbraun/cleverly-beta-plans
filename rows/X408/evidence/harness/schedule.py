@@ -63,7 +63,7 @@ def settings(mode):
 def index_list(method, mode):
     if mode == "dev":
         return (
-            [0, 1, 2, 3, 4, 5, 12, 57, 64, 197, 222]
+            [0, 1, 2, 3, 4, 5, 12, 39, 50, 57, 64, 197, 222]
             if method == "iterated_mean"
             else [0, 1, 2, 3, 4, 5, 12, 57, 64]
         )

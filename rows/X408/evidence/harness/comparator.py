@@ -91,7 +91,11 @@ def validate(e, n):
     assert d["psi"] == e["psi"] and d["support"] == e["label"] == e["support"]["label"]
     assert d["std_err" if e["shown"] else "plugin_std_err"] == e["se"]
     if e["shown"]:
-        assert all(math.isfinite(d[k]) for k in ("ci_lower", "ci_upper", "p_value"))
+        assert all(math.isfinite(d[k]) for k in ("ci_lower", "ci_upper"))
+        if d["p_value"] == "NaN":
+            assert e["se"] == 0 and d["ci_lower"] == d["ci_upper"] == e["psi"]
+        else:
+            assert math.isfinite(d["p_value"])
     else:
         assert d["inference"] == e["status"]
         assert not set(d) & {"ci_lower", "ci_upper", "std_err", "p_value"}
