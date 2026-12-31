@@ -7,9 +7,13 @@ missing draws.  After a limit or a failed draw it only repeats its answer.
 One program holds the lock of a shard.  A run whose program is killed dies with it, and a new call
 first ends any process that is left of it.
 
-It returns 0 when every draw of the shard is there, 3 when a limit stopped it, 4 when a draw was
-recorded as failed, 5 when another call holds the shard, and the code of the run otherwise (an
-exception, such as a failed comparison).
+It returns 0 when every draw of the shard is there, 3 when a limit stopped it, 4 when a draw
+failed, 5 when another call holds the shard, and the code of the run otherwise (an exception, such
+as a failed comparison).
+A draw of the stream ``Rare`` whose followers separate the outcome has no maximum likelihood fit.
+``SEPARATED`` lists these draws, found from the data alone (``rare-failures.md``).  The run records
+their failures and goes on.  It stops at any other failure.
+
 ``<out>/shard-<i>.limits.json`` keeps the hours and CPU hours over all calls.
 A call that was interrupted is charged for the time that its last reading can have missed.  For a
 lost machine, ``--lost-hours`` adds the hours since the archive that was unpacked.
@@ -38,6 +42,41 @@ THREADS = ("OMP", "OPENBLAS", "MKL")
 TICK, PAGE = os.sysconf("SC_CLK_TCK"), os.sysconf("SC_PAGE_SIZE")
 
 
+#: The draws of ``Rare`` in the declared run that ``rare_separated.py 2 4000`` prints.
+SEPARATED = frozenset(
+    [
+        "150",
+        "352",
+        "501",
+        "858",
+        "1195",
+        "1323",
+        "1667",
+        "1690",
+        "1764",
+        "1864",
+        "1901",
+        "2516",
+        "2517",
+        "2639",
+        "2805",
+        "3024",
+        "3112",
+        "3382",
+        "3387",
+        "3485",
+        "3498",
+    ]
+)
+#: The two messages with which the library refuses a separated fit at the last visit.
+WHERE = "DataError: the outcome regression of regimen 'always' at node 2: GLM: the "
+REFUSALS = (
+    WHERE + "information matrix is singular, so the Newton step is undefined. The usual cause is "
+    "separation or a design cell with no row",
+    WHERE + "binomial fit did not converge in 100 Newton steps. The usual cause is separation: a "
+    "design cell whose rows all hold one label, where no maximum-likelihood estimate exists. Pool "
+    "sparse covariate levels or lower interactions=",
+)
 MARK = "X338_SHARD"
 
 
@@ -76,8 +115,17 @@ def usage(session: int) -> tuple[float, float]:
     return cpu, memory
 
 
-def failed(checkpoints: Path, seen: set[Path]) -> str:
-    """The first recorded failure among the draws that were not read yet."""
+def separated(record: dict[str, str]) -> bool:
+    """Whether a failure is one that the data of the stream without a gate predict."""
+    return (
+        "/Rare__" in record["group_id"]
+        and record["replicates"] in SEPARATED
+        and record["message"] in REFUSALS
+    )
+
+
+def failed(checkpoints: Path, seen: set[Path], rare: list[str]) -> str:
+    """The first failure that stops the run among the draws that were not read yet."""
     for path in checkpoints.rglob("*.pkl.gz"):
         if path in seen:
             continue
@@ -88,7 +136,9 @@ def failed(checkpoints: Path, seen: set[Path]) -> str:
             continue  # not finished yet
         seen.add(path)
         if record is not None:
-            return json.dumps(record)
+            if not separated(record):
+                return json.dumps(record)
+            rare.append(record["replicates"])
     return ""
 
 
@@ -133,7 +183,8 @@ def main() -> int:
         print(f"stopped: a limit was reached before, {start}")
         return 3
     seen: set[Path] = set()
-    if text := failed(folder / "checkpoints", seen):
+    rare: list[str] = []
+    if text := failed(folder / "checkpoints", seen, rare):
         print(f"stopped: a failed draw {text}")
         return 4
     command = [sys.executable, "-W", "ignore"]
@@ -165,7 +216,7 @@ def main() -> int:
                 "open": 1.0,
             }
             save(book, now)
-            if text := failed(folder / "checkpoints", seen):
+            if text := failed(folder / "checkpoints", seen, rare):
                 stop, code = f"a failed draw {text}", 4
             elif now["cpu_hours"] >= cpu_hours:
                 stop, code = f"{now['cpu_hours']:.2f} CPU hours", 3
@@ -182,10 +233,10 @@ def main() -> int:
                 run.wait()
     now["open"] = 0.0
     save(book, now)
-    if not stop and (text := failed(folder / "checkpoints", seen)):
+    if not stop and (text := failed(folder / "checkpoints", seen, rare)):
         stop, code = f"a failed draw {text}", 4
     print(f"stopped: {stop}" if stop else f"the run returned {run.returncode}")
-    print(f"{now}, {len(seen)} files read")
+    print(f"{now}, {len(seen)} files read, separated draws of Rare: {sorted(rare, key=int)}")
     return code if stop else run.returncode
 
 
