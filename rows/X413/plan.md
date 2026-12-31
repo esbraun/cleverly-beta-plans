@@ -20,7 +20,7 @@ No outside theorem is used. The counts are derived here from the binomial law of
 **Does not change.** Every estimate, standard error, interval, p-value, status, refusal and withheld interval. The registry of support rows, its floors and its classifier stay in the code as a private record until X414 deletes them, because a few places decide something other than text from it (section 3.5).
 
 **Out of scope, each with its place.**
-- X395's repair of the risk-ratio interval. It changes intervals, and this row must be bit-identical, so it cannot travel here. It returns as its own row (section 8). Its cleared plan and audit stay valid.
+- X395's repair of the risk-ratio interval. It changes intervals, and this row must be bit-identical, so it cannot travel here. It is its own row again, [X395](../X395/scope.md) (section 8). Its cleared plan and audit stay valid.
 - Deleting the registry (X414). `check_interval()` (X412). A repaired interval for thin folds (X406): a new row only if ordinary data gain from it.
 
 **Refusals.** None is added and none is removed.
@@ -264,12 +264,12 @@ The build starts from a main that has X352, X385 and X392. It rechecks the ancho
 
 One pull request, five commits. It merges after X412, whose command some cautions name. Until then the texts of step 4 are written against X412's plan, and the commit that merges checks that each named call runs.
 
-**X395 is not lost.** Its plan rev 2 was cleared, and its audit moved 53 of 444,600 readings and no verdict. This plan opens it again as its own row, S2, waiting for X352: carry out [plan.md](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X395/plan.md) as written, with `few_events` named beside its label.
+**X395 is not lost.** Its plan rev 2 was cleared, and its audit moved 53 of 444,600 readings and no verdict. It is open again as its own row, S1, waiting for X352 only: its [plan](../X395/plan.md) is built as written, with `few_events` named beside its label. Neither row waits for the other. Whichever merges second takes the first as the base of its replay.
 
 **X414** then deletes the registry, the floors, the classifier, `_support` and the tests that read it, and settles the six places of 3.5.
 
 ## 9. Open questions
 
 1. **The 160 rows for arms of a fit without cross-fitting.** It marks most small analyses. My runs with three covariates and no flexible learner show no shortfall from 10 rows up (`out-insample.txt`, 250 draws per setting), but an earlier selection saw a standard error 13% too small at 40 rows in three-arm fits, and the committed study marks every fit under 160, so its report has no coverage there. Recommendation: keep 160 here. A lower line is its own small row with a screen on the settings that failed.
-2. **Two more uses of `experimental`.** The score assessment has two real gaps in its theory: a cut at the edge of a tied block, and the tie rule for a score with atoms. The rule's list does not name them. Recommendation: add both to the list. This needs the owner, since the list is closed.
+2. **Two more uses of `experimental`.** The score assessment has two real gaps in its theory: a cut at the edge of a tied block, and the tie rule for a score with atoms. The rule's list does not name them. Taken for now: both are added. The list is the owner's, who can change this at any time before the merge: the other form shows the interval with a plain sentence about the missing proof. The review of this plan judges whether both are gaps in the theory. If one is not, it leaves the list.
 3. **Contrasts over few clusters fire in 19% of cells that cover 0.94 or more.** Recommendation: accept. A line of 10 for contrasts alone would give 15% and a second number to explain.
