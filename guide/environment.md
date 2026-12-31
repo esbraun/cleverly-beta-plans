@@ -105,8 +105,18 @@ checkouts and second clones filled the local disk in 2026-12: a full cleverly-tm
   That command deletes ignored files without a warning, uncommitted `.gz` results included.
 - **No caches or scratch inside a clone.** They go to a folder that a `Scratch:` line names
   ([scratch and caches](studies.md#scratch-and-caches)), or the weekly sweep cannot clear them.
-- **Environments.** Build each worktree's `.venv` with `uv` on the same drive as the uv cache: the
-  files are hard links, so a new one costs about 0.1 GB. `pip` copies them instead.
+- **Environments.** A copied environment costs 0.7 to 2 GB, and one per run filled the local disk in
+  2026-12. So builds, tests and reviews on one machine share an environment that holds the
+  dependencies and tools of cleverly-tmle's main, but not `cleverly` itself. Each run imports
+  `cleverly` from its own worktree: set `PYTHONPATH` to its `src` and top folders, and set
+  `PYTHONDONTWRITEBYTECODE=1`. Without `PYTHONPATH` the import fails, so a run can't test the wrong
+  code. Never install into the shared environment or change it. When main's dependencies change,
+  make a new one beside it, and delete the old one when no run uses it.
+- **A worktree's own `.venv`** is for a run that changes dependencies, and for a study run, which
+  needs `cleverly` installed at its commit. Make it with `uv` on the same drive as the uv cache and
+  delete it when the run ends. `uv` then hard-links the files, which costs about 0.1 GB, but a run
+  that writes into linked packages changes them for every environment. If a run may do that, use
+  `--link-mode copy`.
 
 ### Throwaway clones for bulk data
 
@@ -158,8 +168,8 @@ through Remote Control. The clones are `C:/Users/erics/Documents/Projects/clever
   sentence to add, and start a fresh session after he saves it.
 - One heavy job at a time: a study, a determinism check, Docker smoke tests or a full suite.
 - The clone uses `autocrlf=true`. Verify `git ls-files --eol` before committing hashed artifacts.
-- Each worktree has its own `.venv` (`.venv/Scripts/python.exe`). The main checkout's venv imports
-  the main checkout's `cleverly` even under `PYTHONPATH=.`; check `cleverly.__file__`.
+- An environment with `cleverly` installed (`.venv/Scripts/python.exe`) can import the checkout it
+  was made for, not the one you are in. Check `cleverly.__file__`.
 - `/tmp` in Windows Python and in Git Bash are different directories.
 - The Bash tool collapses `\` inside a heredoc, even with a quoted delimiter. Write generated code
   with backslashes using the Write tool.
