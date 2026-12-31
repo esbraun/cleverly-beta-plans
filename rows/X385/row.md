@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: built with its floors, cleverly-tmle PR 1392 (draft), review found the contrast rule too wide; statistical
+status: built with its floors, cleverly-tmle PR 1392 (draft), the contrast rule is being built; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
-hold: the rule for contrasts must take in the bound of X334 ([review](evidence-review/x334-overlap/README.md)); also waits for the replay
-next: plan revision and build for contrasts of a yes/no outcome ([points](evidence-review/x334-overlap/README.md#what-the-plan-must-change)), then the reading of both replays ([brief](replay/runner-brief.md))
+hold: waits for the build of the contrast rule and its independent review, and for the replay
+next: build the [contrast revision](plan.md#revision-of-2026-12-31-contrasts) from cleverly-tmle `2c39f4a019a3`, then the reading of both replays ([brief](replay/runner-brief.md))
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: plan revision and build for contrasts of a yes/no outcome ([points](eviden
 - 2026-12-31: the [repaired study readers](readers-report.md#part-ii-final-reader-report-after-review) are [reviewed](evidence-review/readers/README.md#second-part-reviewed-on-2026-12-31): no findings, in PR 1392 at `830b94d61c45`.
 - 2026-12-31: the [second reading of the basis rows](evidence-review/basis-rows-2/report.md) found 2 majors in the review's repair. [Decision](evidence-review/basis-rows-2/decision.md): the rule of the build ships, with less memory, and [X417](../X417/scope.md) takes the finer rule.
 - 2026-12-31: the [final basis-rows fix](basis-build-report.md) at `38f358859c16` is reviewed with no findings. The rule is that of the build and only the workspace is smaller. On the merge with today's main (cleverly-tmle PR 1392 at `2c39f4a019a3`) its tests and the memory guard pass on Python 3.11 with SciPy 1.17.1 and on 3.13 with SciPy 1.18.1, and so does the static tier.
+- 2026-12-31: the [plan revision for contrasts](plan.md#revision-of-2026-12-31-contrasts) is [approved](evidence-review/x334-overlap/revision-review.md), 3 minors for the build. A yes/no difference keeps its interval when the bound of X334 is fully in it.
