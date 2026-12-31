@@ -1,0 +1,25 @@
+censored ate 885 0
+10 bad flagged/all 40 40 other flagged/all 335 845 min unmarked 0.91312 flagged >=.94 71 510
+20 bad flagged/all 40 40 other flagged/all 481 845 min unmarked 0.928 flagged >=.94 183 510
+bad lowest fire                  d  j        c   k                        e      r     b     cov      cnt  fire
+k3_l3_censored_end 30 censored ate ltmle_cross_fitted_known always never 0.84100 0.205012   1.0
+k3_l3_censored_end 39 censored ate ltmle_cross_fitted_known always never 0.84475 0.316165   1.0
+low count high cov                  d  j        c   k                            e      r     b      cov      cnt  fire
+k2_l2_censored_end  4 censored ate ltmle_cross_fitted_estimated always never 0.980827 5.641892   1.0
+censored ey 959 0
+10 bad flagged/all 147 155 other flagged/all 123 804 min unmarked 0.887 flagged >=.94 1 337
+20 bad flagged/all 155 155 other flagged/all 296 804 min unmarked 0.90525 flagged >=.94 22 337
+bad lowest fire                  d  j        c  k                            e      r      b      cov      cnt  fire
+k2_l3_censored_end  6 censored ey ltmle_cross_fitted_estimated always always 0.897551 2.182068   1.0
+k2_l3_censored_end  9 censored ey ltmle_cross_fitted_estimated always always 0.897717 2.521243   1.0
+low count high cov                  d  j        c  k                            e      r      b     cov       cnt  fire
+k2_l3_censored_end 16 censored ey ltmle_cross_fitted_estimated middle middle 0.94725 19.531968  0.65
+none ey 943 0
+10 bad flagged/all 173 179 other flagged/all 162 764 min unmarked 0.888 flagged >=.94 1 320
+20 bad flagged/all 179 179 other flagged/all 284 764 min unmarked 0.9164 flagged >=.94 14 320
+bad lowest fire              d  j    c  k                            e     r     b      cov      cnt  fire
+k2_l3_none_end 10 none ey ltmle_cross_fitted_estimated never never 0.897531 1.278751   1.0
+k2_l3_none_end  7 none ey ltmle_cross_fitted_estimated never never 0.889932 1.444609   1.0
+low count high cov              d  j    c  k                            e     r     b    cov       cnt  fire
+k2_l2_none_end 10 none ey ltmle_cross_fitted_estimated never never 0.9495 17.418129  0.85
+over20 480 376
