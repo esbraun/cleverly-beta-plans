@@ -1,6 +1,6 @@
 # X411: first independent review, of draft 1
 
-2026-12-31, in a fresh context, with the library runnable. Condensed from the report by the row's author; numbers unchanged. Answers are in [section 10 of the proposal](proposal.md#10-what-the-first-review-changed).
+2026-12-31, in a fresh context, with the library runnable. Condensed from the report by the row's author; numbers unchanged. Answers are in [section 10 of the proposal](proposal.md#10-what-the-reviews-changed).
 
 **Verdict: amend, then put to the owner.** The direction is right, and dropping "no study matched" as a reason is sound. 1 blocker, 7 majors, 6 minors.
 

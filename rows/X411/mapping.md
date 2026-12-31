@@ -1,6 +1,7 @@
 # Where each reason of today goes
 
 Every way the code marks an estimate at cleverly-tmle `810f4aeb`, and its outcome under [proposal.md](proposal.md). Line numbers are in `src/cleverly/`. The plan of X413 checks this list against the code again.
+The names here are reason codes. The user sees four cautions: `few_clusters` is part of `thin_data`, and `same_rows`, `limits_bind` and `fixed_weights` are parts of `fit_setting`.
 
 | reason today | outcome |
 | --- | --- |
@@ -30,10 +31,11 @@ Every way the code marks an estimate at cleverly-tmle `810f4aeb`, and its outcom
 | in-sample learner outside the Donsker classes; design width | `same_rows` |
 | reduced regressions of DR-TMLE with over four coefficients in sample | `same_rows` |
 | mediation in sample | `same_rows` |
-| `g_bounds`, `nuisance_bound`, mediation bounds | `limits_bind`, by the share of rows changed and not by the setting |
+| `g_bounds`, `nuisance_bound`, mediation bounds | `limits_bind`, by the bias they can leave and not by the setting |
 | score unsolved; separation; dropped collinear direction | `not_solved` |
 | quadrature shift of a continuous working model (`estimators/tmle.py:6215`) | `not_solved` |
-| undeclared outcome bounds; cluster population; tied policies; one-sided rule; rate condition | sentence among the assumptions |
+| undeclared outcome bounds | `heavy_tail` where a few rows hold the variance, and a sentence under the table for every such fit |
+| cluster population; tied policies; one-sided rule; rate condition | sentence among the assumptions |
 | row shortfalls (`T16`, two bands, `G39` at five visits) | evidence page |
 | policy map, density bins, shift grid, submodel, stopping or kernel option not studied | nothing printed |
 | bands: option, draws or family not studied | nothing printed |
