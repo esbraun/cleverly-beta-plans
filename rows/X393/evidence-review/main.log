@@ -1,5 +1,0 @@
-relative (0.0, 0.04133893449360373, True)
-scaled_var (0.0, 0.04133893449360373, True)
-sample_size (0.0, 0.041311554864694566, True)
-limited False first [0.03125    0.05935368 1.        ] converged 32.0 SD,mean SE,RMS SE,sec [0.056954 0.076428 0.077557 1.058594]
-limited True first [0.01529134 0.02902897 0.        ] converged 1.0 SD,mean SE,RMS SE,sec [0.027845 0.037339 0.037888 0.995117]

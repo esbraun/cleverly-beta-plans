@@ -1,6 +1,0 @@
-90000 {} 2 2 ["Bounded variance refits 2 first (1, ('one', None, 1, 1, 1.0, (0.03, 1.0)))"]
-412 {} 2 2 ["Bounded variance refits 2 first (5, ('hazard', ('one',), None, 1, 1.0, (0.065, 1.0)))"]
-412 {'regimens': {'zero': [0], 'one': [1]}} 2 2 ["Bounded variance refits 2 first (5, ('hazard', ('zero', 'one'), None, 1, 1.0, (0.065, 1.0)))"]
-412 {'horizons': [1, 2], 'node_bounds': {2: (0.001, 1.0)}, 'max_iter': 1} 8 8 ["Bounded variance refits 8 first (0, ('hazard', ('one',), None, 2, 2.0, (0.001, 1.0)))"]
-412 {'horizons': [1], 'node_bounds': {2: (0.001, 1.0)}, 'max_iter': 1} 0 0 []
-CPU seconds 1.421875

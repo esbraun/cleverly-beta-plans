@@ -1,6 +1,0 @@
-12 ('named node', 1, 'failed record horizons', (1,), 'max_iter_reached')
-2 ('named node', 1, 'failed record horizons', (3,), 'bounds_pinned')
-6 ('named node', 1, 'failed record horizons', (1,), 'bounds_pinned')
-5 ('named node', 1, 'failed record horizons', (2,), 'bounds_pinned')
-5 ('named node', 1, 'failed record horizons', (2,), 'max_iter_reached')
-1 ('named node', 1, 'failed record horizons', (3,), 'max_iter_reached')

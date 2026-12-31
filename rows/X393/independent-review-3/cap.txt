@@ -1,3 +1,0 @@
-hazloose max_iter 2 fits 12 alert 12 alert with converged full fit 0 ratios None
-hazloose max_iter 3 fits 12 alert 8 alert with converged full fit 1 ratios [1.0, 1.0]
-hazloose max_iter 5 fits 12 alert 1 alert with converged full fit 1 ratios [1.0, 1.0]
