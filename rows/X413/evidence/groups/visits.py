@@ -30,7 +30,9 @@ LAWS={"V1 good n300 k2":lambda:law(300,2,.4),"V2 good n1000 k3":lambda:law(1000,
  "V8 wrong fair n1000 k2":lambda:law(1000,2,.9,wrong=True),"V9 fair n3000 k3":lambda:law(3000,3,.9),"W1 group visit 1 n3000 k3":lambda:law(3000,3,.3,(.05,1,.06,.5),base=-2.),"W2 group visit 2 n4000 k3":lambda:law(4000,3,.3,(.02,2,.04,.7),base=-2.),
  "W3 fair n1500 k2":lambda:law(1500,2,.8),"W4 good n600 k4":lambda:law(600,4,.3),"W5 group weak n1000 k2":lambda:law(1000,2,.3,(.15,1,.08,.4),base=-1.5),"W6 wrong good n1500 k3":lambda:law(1500,3,.5,wrong=True),
  "V10 group .1 weak n3000 k3":lambda:law(3000,3,.3,(.1,3,.05,.4),base=-1.5)}
-C={}
+HOLD={"Y1 group visit 1 n1000 k2":lambda:law(1000,2,.4,(.08,1,.05,.5),base=-1.8),"Y2 group visit 3 n2000 k3":lambda:law(2000,3,.3,(.07,3,.04,.5),base=-1.6),"Y3 group drop n1500 k2":lambda:law(1500,2,.5,(.1,2,.07,-.35),base=.6),
+ "Y4 good n800 k2 rare":lambda:law(800,2,.4,base=-2.),"Y5 fair n2000 k3":lambda:law(2000,3,.6),"Y6 wrong n2500 k2":lambda:law(2500,2,.8,wrong=True),"Y7 group visit 1 n6000 k2":lambda:law(6000,2,.5,(.015,1,.03,.6),base=-1.5),"Y8 good n400 k3":lambda:law(400,3,.25)}
+LAWS.update(HOLD); C={}; NEW=True  # a contrast carries the caution of each mean it compares
 def dec(c,g): v=c*c/g; i=np.argsort(-v); s=v[i].cumsum(); return g[i][:s.searchsorted(s[-1]/2)+1].sum()
 def one(z):
     k,i,seed=z
@@ -67,7 +69,7 @@ def one(z):
     for key,e in E.items():
         ci=e.ci if e.supplies_inference else None; nm=key
         if key.startswith("ey"): a=1 if "always" in key else 0; T=L["t"][a]; v=cnt(a,Dn[key])
-        elif key.startswith("ate"): T=L["t"][1]-L["t"][0]; u,w=cnt(1,Dn[key]),cnt(0,Dn[key]); v=(min(u[0],w[0]),max(u[1],w[1]))
+        elif key.startswith("ate"): T=L["t"][1]-L["t"][0]; u,w=((cnt(1,Dn[next(k for k in Dn if k.startswith("ey") and "always" in k)]),cnt(0,Dn[next(k for k in Dn if k.startswith("ey") and "never" in k)])) if NEW else (cnt(1,Dn[key]),cnt(0,Dn[key]))); v=(min(u[0],w[0]),max(u[1],w[1]))
         else: continue
         rows.append((k,key.split("_")[0]+(":"+("always" if "always" in key and "vs" not in key else "never") if key.startswith("ey") else ""),float(ci[0]<=T<=ci[1]) if ci is not None and np.isfinite(ci[0]) else np.nan,v[0],v[1],""))
     return rows
