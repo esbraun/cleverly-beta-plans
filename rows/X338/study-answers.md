@@ -14,3 +14,19 @@ The [reading](study-reading.md) of cleverly-tmle e7f08e4c confirmed the laws, tr
 | Minor 2, 32-bit seeds | Kept. The learners take no longer seed. Equal split seeds on different data make no draws equal |
 | Minor 3, a stream without a fit | It has probability 0, and its block is read |
 | Minor 4, a loss on the line | Counts are compared as integers |
+
+## Second reading
+
+The [second reading](study-reading-2.md) of 05dc4009 found 2 blockers, 4 majors and 3 minors. Commit d41222c4 repairs them. No gate, law, size or seed changed.
+
+| Finding | Answer |
+| --- | --- |
+| Blocker 1, missing or contradictory codes | Each bounded row needs its codes, with known characters only. Every coefficient's code must follow the rule. The code of the gated one must agree with its row and with the hit of the small-bound row. Statuses, labels, counts and the other interval are checked on both arms |
+| Blocker 2, lost evidence | `detail` keeps every number unrounded, so each coverage can be read again. It adds the clipped, zero and least retention of the prefix, and each row counts the clipped prefix values |
+| Major, exact truths | The stored truth may differ from the local one by the shared tolerance of 1e-9. Coverage reads the stored one. Blocks fitted on one processor kernel were read on another |
+| Major, equal estimates | The ratio of the errors is undefined there, and the table is built |
+| Major 3, resume | A block is finished only when each of its draws is there once, as a pair or a failure. Resume and collection use this one check. An interrupted block is fitted again from its first ID, with the same seeds |
+| Major 4, limits | Too many failures return 3 on a complete shard too. A resumed shard reads its CPU hours and longest block before it sends one. A worker's peak counts once. Unfinished blocks add no CPU time. The pilot runs on Linux only, and its module can be imported on Windows |
+| Minor 1, citation | On the study page at registration |
+| Minor 2, 32-bit seeds | Kept, as before |
+| Minor 3, no fit at all | Collection writes its tables and returns 1. A stream without a fit gives the whole study probability 0 |

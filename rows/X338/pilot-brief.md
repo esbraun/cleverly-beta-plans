@@ -23,11 +23,11 @@ python -W ignore -m tests.studies.msm_cumulative_bound_pilot --output <out> --jo
 ```
 
 - The first line prints the digest of the code. **It must be the same on every machine.** If it differs, stop.
-- The program stops by itself after 7 hours, at 21 CPU-hours of the shard, at 12 GB for all workers, or after more than 5 failed draws. It then prints the limit and returns 3. After the limit on hours, run the same command again. After any other limit, stop and report.
+- The program stops by itself after 7 hours, at 21 CPU-hours of the shard, at 12 GB for all workers, or after more than 5 failed draws. It then prints the limit and returns 3. It also returns 3 when the last block brings the sixth failed draw. After the limit on hours, run the same command again. After any other limit, stop and report.
 - It ends with `shard complete` and returns 0.
 - The same command resumes and fits only missing blocks of 50 draws. Never delete or edit a block.
 
-Checkpoint at least hourly: `tar` the finished pairs of `<block>.parquet` and `<block>.json` that are new since the last one, commit the archive to `rows/X338/evidence/pilot/shard-<i>/` with `git add -f`, and push. A shard gives about 40 MB in all. A lost machine unpacks the archives into `<out>/blocks` and runs the same command.
+Checkpoint at least hourly: `tar` the finished pairs of `<block>.parquet` and `<block>.json` that are new since the last one, commit the archive to `rows/X338/evidence/pilot/shard-<i>/` with `git add -f`, and push. A shard gives about 50 MB in all. A lost machine unpacks the archives into `<out>/blocks` and runs the same command.
 
 Never end your turn while a run is going. Wait in the foreground with commands under 10 minutes.
 
