@@ -34,3 +34,4 @@ hold: no merge before the owner has answered on the red power cell of mediation_
 - 2026-12-31: the static, incremental and extension refits are read ([review](independent-review.md)). One power cell of `mediation_incremental` turns red (.88 to .795), because the corrected interval no longer misses too often on one side. The question is with the owner.
 - 2026-12-31: [the study](independent-review.md) passes all 44 gated readings and is registered in `3d3b8861`. `mediation_incremental` reruns, declared in `5047b1ab`.
 - 2026-12-31: the [reading](registration-reading.md) of the registration: all 44 gated readings reproduce. Two majors: the missingness-tilt refit was not scored by the declared rule, and the test accepts a changed verdict file.
+- 2026-12-31: the [reading](rerun-reading.md) of the registered `mediation_incremental` rerun (`ad1c307b`): the result holds; two majors and two minors, all sentences on the evidence pages. No new run.
