@@ -1,0 +1,33 @@
+censored ate half20 bad caught 40 / 40 good flagged 179 / 510 lowest silent 0.928
+censored ate reach1 bad caught 36 / 40 good flagged 10 / 510 lowest silent 0.893
+censored ate reach1|j<20 bad caught 39 / 40 good flagged 408 / 510 lowest silent 0.893
+censored ate half10|reach bad caught 40 / 40 good flagged 69 / 510 lowest silent 0.913
+censored ate half10|reach|j<20 bad caught 40 / 40 good flagged 418 / 510 lowest silent 0.919
+censored ey half20 bad caught 155 / 155 good flagged 20 / 337 lowest silent 0.905
+censored ey reach1 bad caught 72 / 155 good flagged 1 / 337 lowest silent 0.842
+censored ey reach1|j<20 bad caught 145 / 155 good flagged 251 / 337 lowest silent 0.842
+censored ey half10|reach bad caught 147 / 155 good flagged 2 / 337 lowest silent 0.887
+censored ey half10|reach|j<20 bad caught 154 / 155 good flagged 252 / 337 lowest silent 0.887
+none ate half20 bad caught 60 / 60 good flagged 187 / 554 lowest silent 0.933
+none ate reach1 bad caught 60 / 60 good flagged 16 / 554 lowest silent 0.902
+none ate reach1|j<20 bad caught 60 / 60 good flagged 442 / 554 lowest silent 0.902
+none ate half10|reach bad caught 60 / 60 good flagged 81 / 554 lowest silent 0.913
+none ate half10|reach|j<20 bad caught 60 / 60 good flagged 454 / 554 lowest silent 0.926
+none ey half20 bad caught 188 / 188 good flagged 17 / 358 lowest silent 0.915
+none ey reach1 bad caught 122 / 188 good flagged 0 / 358 lowest silent 0.809
+none ey reach1|j<20 bad caught 173 / 188 good flagged 258 / 358 lowest silent 0.809
+none ey half10|reach bad caught 181 / 188 good flagged 1 / 358 lowest silent 0.888
+none ey half10|reach|j<20 bad caught 185 / 188 good flagged 258 / 358 lowest silent 0.888
+                       d   j         c   k                          e       r       b       cov       half     reach
+3504  k2_l3_censored_end  11  censored  ey      ltmle_in_sample_known  middle  middle  0.898630  13.999352  0.257059
+3620      k2_l3_none_end   8      none  ey      ltmle_in_sample_known  middle  middle  0.899250  12.500120  0.279530
+3619      k2_l3_none_end   7      none  ey      ltmle_in_sample_known  middle  middle  0.890843  11.613500  0.287559
+2708      k2_l3_none_end   7      none  ey  ltmle_in_sample_estimated  middle  middle  0.897199  11.613500  0.287559
+2609  k2_l3_censored_end   9  censored  ey  ltmle_in_sample_estimated  middle  middle  0.898742  11.358088  0.295569
+3519  k2_l3_censored_end   9  censored  ey      ltmle_in_sample_known  middle  middle  0.892630  11.358088  0.295569
+3901      k3_l3_none_end  39      none  ey      ltmle_in_sample_known  middle  middle  0.899120  15.145536  0.302088
+3696  k3_l2_censored_end  15  censored  ey      ltmle_in_sample_known   first   first  0.893500  11.400450  0.325590
+
+real	0m8.796s
+user	0m8.806s
+sys	0m0.140s

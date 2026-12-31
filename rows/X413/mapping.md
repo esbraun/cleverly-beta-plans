@@ -1,6 +1,6 @@
 # Where each reason of today goes
 
-Every way the code marks an estimate at cleverly-tmle `810f4aeb`, and its outcome under [the rule](../../guide/cautions.md). Line numbers are in `src/cleverly/`. The plan of X413 checks this list against the code again.
+Every way the code marks an estimate at cleverly-tmle `83bee4ba`, and its outcome under [the rule](../../guide/cautions.md). Line numbers are in `src/cleverly/`. [The plan](plan.md) checked the first list, made at `810f4aeb`, against the code again. The second table holds what that check added.
 The names here are reason codes. The user sees four cautions: `few_clusters` is part of `thin_data`, and `same_rows`, `limits_bind` and `fixed_weights` are parts of `fit_setting`.
 
 | reason today | outcome |
@@ -41,3 +41,23 @@ The names here are reason codes. The user sees four cautions: `few_clusters` is 
 | bands: option, draws or family not studied | nothing printed |
 | dose response: in sample, weights, kernel, band not studied | nothing printed, or `same_rows` for a flexible learner |
 | estimate built outside a fit; E-values, contrasts, ratios, restricted means | the cautions of their inputs |
+
+## Added by the check of 2026-12-31
+
+| reason today | where | outcome |
+| --- | --- | --- |
+| variance that no deciding row could show, added or only flagged, and its three forms for medians, dropped and derived contrasts | `inference/influence.py:526-545` | `few_events`, with the count of deciding rows of the rarer outcome |
+| contrast of policies in `AdaptiveIPTW` that share most rows | `estimators/iptw.py:2306` | `few_rows`, by the 24 deciding rows |
+| fold-evaluated or pooled side report of a fit | `estimators/base.py:441` | the cautions of its own estimate, no other text |
+| C-TMLE with a patience, folds or repeats that no study used | `estimators/ctmle.py:1195`, `estimators/_option_support.py` | nothing printed |
+| Riesz fits: form of the policy, bounded ratio, unbounded or unchecked bound | `_support.py:4214-4225` | `limits_bind` where a limit applies, else nothing printed |
+| sieve chosen by the user or by cross-validation, custom final learner | `_support.py` | the rate condition among the assumptions |
+| refits of a bootstrap that failed | `inference/results.py:2943` | `not_solved` on the bootstrap column, with the number of failed refits |
+| percentile interval outside the average effect | `inference/results.py:2951` | nothing printed |
+| score assessment: configuration, weights, clusters, missing outcomes, pairs of arms, folds | `targeting_curves.py:176` | nothing printed |
+| score assessment: cut at the edge of a tied block, where the limit is not normal | `targeting_curves.py:176` (`tied_edge`) | `experimental`: an open gap in the theory of that interval |
+| score assessment: tie rule for a continuous score with atoms | `targeting_curves.py:176` (`atoms`) | `experimental`: it rests on a statement that its source does not prove |
+| retained label in sweeps of the bounds and in simulated studies | `sensitivity/positivity.py:1844`, `survival/diagnostics.py:1805`, `validation/simulation.py:998` | columns with the names of the cautions |
+| tilt or omitted-confounder limits, licensed between studied values only for a `supported` estimate | `validation/_interpretation.py:4762`, `sensitivity/omitted_variable.py:1887` | unchanged. The private record decides until X414 |
+
+The two rows that say `experimental` for the score assessment add to the uses that the rule lists. Both are gaps in the theory and not missing studies, so they fit its definition. The plan puts them to the owner.

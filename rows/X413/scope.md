@@ -11,6 +11,8 @@ The second of three rows for [cautions](../../guide/cautions.md), which holds th
 
 ## The numbers
 
+**[The plan](plan.md), section 2, sets the final numbers.** It replaces the count of 20 followers for one visit, and solves the small groups below. This section is the starting point it was given.
+
 Simpler than today where the evidence allows it, and unchanged elsewhere. The user sees the count and, in the detailed view, the threshold.
 
 | count | today | proposed |
