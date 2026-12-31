@@ -1,9 +1,9 @@
 ---
 priority: S1.1
 title: [Check an interval on data simulated from the user's own fit](scope.md)
-status: plan rev 4 cleared but for its section 5, whose corrected text is being compared; the build of steps 1 and 2 has started; statistical, first of the three rows for cautions
-owner: Plan interval check on own data (plan)
-next: build steps 1 and 2 of [the plan](plan.md), then the screen from rev 4
+status: steps 1 and 2 built and wait for review; the screen and docs are being built from rev 4; statistical, first of the three rows for cautions
+owner: Plan interval check on own data (plan), local builds (build)
+next: independent review of cleverly-tmle `codex/x412` at 797dfede ([report](build-report.md)); then the screen, its design read before it runs
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: build steps 1 and 2 of [the plan](plan.md), then the screen from rev 4
 - 2026-12-31: plan rev 2. The first version covers yes/no outcomes without strata, with a simpler group rule. Waiting for round two.
 - 2026-12-31: [round two](independent-plan-review-2.md) found no blocker, 4 majors and 2 minors, all confirmed by the [check](independent-plan-review-check.md). Confirmed majors, found by the challenge: the printed text claimed too much; ATT and ATC with zero weight were not refused; the screen could certify a wrong group; a difference outside the group stays hidden. Plan rev 3 takes the form the review says it would clear. The library's part of the zero weight is [X419](../X419/scope.md).
 - 2026-12-31: the text comparison found three gaps in the screen of rev 3 and none in the rule or the call. Rev 4 closes them. The build of steps 1 and 2 may start from rev 3.
+- 2026-12-31: plan rev 4 cleared by a last comparison of the texts. Steps 1 and 2 are [built](build-report.md) as `codex/x412` at 797dfede: 270 new tests, 23 mutations caught, no question about the rule.
