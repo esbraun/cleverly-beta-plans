@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: flag built, reviewed and repaired, PR 1361; all three studies pass ([results](registration.md))
+status: docs-only PR 1393 is in CI; the repair is on main (cleverly-tmle PR 1361, `83bee4ba`)
 owner: review thread (claude/project-thread-8cr0rq)
-next: CI on the merged head, then merge PR 1361
+next: merge PR 1393, then close the row
 ---
 
 ## Log
@@ -32,4 +32,5 @@ next: CI on the merged head, then merge PR 1361
 - 2026-12-30: [second design review](design-review-2.md): the low coverage of one hazard contrast in the pilots (.9205) is chance. 2,000 fresh draws cover .944, as the committed 17,600 do. Plan rev 20: `thin_tilt` gets 20,000 replicates, and no limit moves. The declarations are repaired before any run.
 - 2026-12-30: the declarations are repaired at `f01fc632` and [checked](design-review-3.md): all six points closed, one crash of the reading step repaired at `d1459992`. All three studies cleared, with chances to pass of .9985, .954 and .993.
 - 2026-12-31: `correlated-contrast-interval` (107 of 107 gates), `hazard-time-varying-multinode` (93 of 93) and `mtp-policy-variance` (130 of 130) pass, no fit lost. After the merge of main `265cd6cf` trial fits of all 60 fit sets are equal. The reading of it missed `test_fold_average_record.py`, which main's refusal of three folds turned red; repaired at `67952ad1`. The [registration](registration.md) is specified for one build.
-- 2026-12-31: the [registration build](build-report-registration.md) is [reviewed](registration-review.md): 0 blockers, 0 majors, 1 minor, repaired. The hold is lifted.
+- 2026-12-31: the [registration build](build-report-registration.md) is [reviewed](registration-review.md): 0 blockers, 0 majors, 2 minors, repaired. The hold is lifted.
+- 2026-12-31: PR 1361 merged as `83bee4ba`, CI green. The [88 open groups](open-groups-reading.md) were read first: no verdict changes. PR 1393 adds the ten missing **Recorded before** notes.
