@@ -18,14 +18,14 @@ def table():
     if not os.path.exists(F): np.save(F,np.array([[solve(m,q) for q in QS] for m in MS]))
     return np.load(F)
 T=table(); I=RegularGridInterpolator((MS,QS),np.log(np.minimum(T,400)))
-def scan(c,g,q,D,R,n=None,lo=None):
-    """c: weight/clever covariate size H of a follower divided by scale (so estimate = mean of c*follow*(Y-Q)); g: chance to follow;
-    q: prediction scaled to [0,1]; D: curve; R: outcome range on the scale of the estimate. Returns largest d/d*, with its m, share."""
-    n=len(D) if n is None else n
-    k=np.argsort(-c,kind="stable"); c,g,q,D2=c[k],g[k],q[k],D[k]**2
-    a=np.cumsum(c*g); m=a**2/np.maximum(np.cumsum(c*c*g),1e-300); s=a/n
+def scan(c,g,h,q,D,R):
+    """c: weight of a follower as the fit applies it (h over the limited chance); g: fitted chance to follow before any limit;
+    h: the row's part of the target (1 for a mean); q: prediction scaled to [0,1]; D: curve; R: outcome range on the scale of the estimate. Returns largest d/d*, with its m, share."""
+    n=len(D)
+    k=np.argsort(-c,kind="stable"); c,g,h,q,D2=c[k],g[k],h[k],q[k],D[k]**2
+    a=np.cumsum(c*g); m=a**2/np.maximum(np.cumsum(c*c*g),1e-300); s=np.cumsum(h)/n
     rest=np.sqrt(np.maximum(D2.sum()-np.cumsum(D2),1e-12*D2.sum()))/n
-    qb=np.cumsum(q*c*g)/a; qb=np.clip(np.minimum(qb,1-qb),.01,.5)
+    qb=np.cumsum(q*h)/np.maximum(np.cumsum(h),1e-300); qb=np.clip(np.minimum(qb,1-qb),.01,.5)
     ok=np.flatnonzero(m<=25)
     if not len(ok): return 0.,np.nan,np.nan
     d=s[ok]*R/rest[ok]; r=d/np.exp(I(np.c_[m[ok],qb[ok]])); j=int(np.argmax(r))

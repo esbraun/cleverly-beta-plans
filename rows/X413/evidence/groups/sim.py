@@ -53,7 +53,7 @@ def one(z):
     for a in arms:
         h=np.ones(n) if est!="att" else raw[:,1]/L["a"].mean()
         gb,gr=G[:,a],np.clip(raw[:,a],1e-9,1); c=h/gb
-        best=max(best,scan(c,gr,Q[:,a],D,R),key=lambda v:v[0])
+        best=max(best,scan(c,gr,h,Q[:,a],D,R),key=lambda v:v[0])
         b=np.abs(h*(1-gr/gb)); 
         if b.sum()>1e-12: qq=(b*Q[:,a]).sum()/b.sum(); bias=max(bias,b.mean()*R*max(qq,1-qq))
         o=np.argsort(-c*c*gr); v=np.cumsum((c*c*gr)[o]); dec=min(dec,gr[o][:np.searchsorted(v,v[-1]/2)+1].sum())
