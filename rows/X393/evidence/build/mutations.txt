@@ -1,0 +1,115 @@
+none restored 1 20 failed, 10 passed in 13.16s
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   TypeError: argument of type 'NoneType' is not iterable
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:248: TypeError: argument of type 'NoneType' is not iterable
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_mean[binary-pair0]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_mean[upper-pair1]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_mean[units-pair2]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard[arms0]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard[arms1]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_pooled - Val...
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_cap - ValueE...
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard_records
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_held_policy
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_frozen_split
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_cluster_edges[zero_mass]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_cluster_edges[constant]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_cluster_edges[separated]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_replicates[True]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_replicates[False]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_lost_follower
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_order[False]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_order[True]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_filters_and_saved
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_refutation
+scaled restored 1 1 failed, 2 passed, 27 deselected in 1.04s
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_mean[units-pair2]
+cap restored 1 1 failed, 29 deselected in 0.63s
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_cap - ValueE...
+exclusion restored 1 3 failed, 27 deselected in 1.07s
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   TypeError: argument of type 'NoneType' is not iterable
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:248: TypeError: argument of type 'NoneType' is not iterable
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard[arms0]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard[arms1]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard_records
+one_arm restored 1 1 failed, 2 passed, 27 deselected in 1.64s
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard[arms1]
+first_bound restored 1 1 failed, 29 deselected in 0.51s
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard_records
+first_node restored 1 1 failed, 29 deselected in 0.48s
+E   AssertionError: assert None
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:255: AssertionError: assert None
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard_records
+all_horizons restored 1 1 failed, 29 deselected in 0.46s
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard_records
+first_horizon restored 1 1 failed, 29 deselected in 0.57s
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_pooled - Val...
+reason restored 1 1 failed, 29 deselected in 1.24s
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_held_policy
+full_gate restored 1 2 failed, 2 passed, 26 deselected in 0.93s
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_cluster_edges[constant]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_cluster_edges[separated]
+zero_scale restored 1 2 failed, 28 deselected in 1.05s
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_replicates[True]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_replicates[False]
+failed_gate restored 1 1 failed, 29 deselected in 0.54s
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_lost_follower
+last restored 1 2 failed, 28 deselected in 1.28s
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_order[False]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_order[True]
+unrecorded restored 1 2 failed, 28 deselected, 2 warnings in 0.82s
+E   ValueError: not enough values to unpack (expected 1, got 0)
+tmle\tests\unit\test_longitudinal_bound_refit_warning.py:94: ValueError: not enough values to unpack (expected 1, got 0)
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_filters_and_saved
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_refutation

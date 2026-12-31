@@ -1,0 +1,54 @@
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+___________________________ test_mean[binary-pair0] ___________________________
+tests\unit\test_longitudinal_bound_refit_warning.py:92: in test_mean
+    check(result,2,"cluster code 1","'one'","grid time 1.0",repr(pair))
+tests\unit\test_longitudinal_bound_refit_warning.py:63: in check
+    record, = alerts(result)
+    ^^^^^^^
+E   ValueError: not enough values to unpack (expected 1, got 0)
+___________________________ test_mean[upper-pair1] ____________________________
+tests\unit\test_longitudinal_bound_refit_warning.py:92: in test_mean
+    check(result,2,"cluster code 1","'one'","grid time 1.0",repr(pair))
+tests\unit\test_longitudinal_bound_refit_warning.py:63: in check
+    record, = alerts(result)
+    ^^^^^^^
+E   ValueError: not enough values to unpack (expected 1, got 0)
+___________________________ test_mean[units-pair2] ____________________________
+tests\unit\test_longitudinal_bound_refit_warning.py:92: in test_mean
+    check(result,2,"cluster code 1","'one'","grid time 1.0",repr(pair))
+tests\unit\test_longitudinal_bound_refit_warning.py:63: in check
+    record, = alerts(result)
+    ^^^^^^^
+E   ValueError: not enough values to unpack (expected 1, got 0)
+_____________________________ test_hazard[arms0] ______________________________
+tests\unit\test_longitudinal_bound_refit_warning.py:111: in test_hazard
+    check(result,2,"cluster code 5",repr(tuple(arms)),"horizons (1,)","(0.065, 1.0)")
+tests\unit\test_longitudinal_bound_refit_warning.py:63: in check
+    record, = alerts(result)
+    ^^^^^^^
+E   ValueError: not enough values to unpack (expected 1, got 0)
+_____________________________ test_hazard[arms1] ______________________________
+tests\unit\test_longitudinal_bound_refit_warning.py:111: in test_hazard
+    check(result,2,"cluster code 5",repr(tuple(arms)),"horizons (1,)","(0.065, 1.0)")
+tests\unit\test_longitudinal_bound_refit_warning.py:63: in check
+    record, = alerts(result)
+    ^^^^^^^
+E   ValueError: not enough values to unpack (expected 1, got 0)
+_________________________________ test_pooled _________________________________
+tests\unit\test_longitudinal_bound_refit_warning.py:129: in test_pooled
+    check(result,1,"cluster code 6","horizon 2","node 1")
+tests\unit\test_longitudinal_bound_refit_warning.py:63: in check
+    record, = alerts(result)
+    ^^^^^^^
+E   ValueError: not enough values to unpack (expected 1, got 0)
+================================ lean checkout ================================
+15318 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ===========================
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_mean[binary-pair0]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_mean[upper-pair1]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_mean[units-pair2]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard[arms0]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_hazard[arms1]
+FAILED tests/unit/test_longitudinal_bound_refit_warning.py::test_pooled - Val...
+6 failed in 3.76s
