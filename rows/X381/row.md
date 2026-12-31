@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: a second reading of the repairs found 1 major (cleverly-tmle f00c0d6c, PR 1382), waits for its repair
+status: the second reading is answered (cleverly-tmle 831dd8b5, PR 1382), waits for the independent reading of the final commit
 owner: local builds (build)
-next: repair the count of directions ([reading](repair-reading-same-side.md), finding 1), then the owner's word on who reads it, CI and the merge of PR 1382
+next: the independent reading of the repairs up to 831dd8b5, with the rule ([check](repair-reading-check.md)), then CI and the merge of PR 1382
 hold: no merge until the repairs of the [review](independent-review.md) are read by someone who did not write them
 ---
 
@@ -36,3 +36,4 @@ hold: no merge until the repairs of the [review](independent-review.md) are read
 - 2026-12-30: the [independent review](independent-review.md) of the finished change: 0 blockers, 1 major, 2 minors, all repaired in bd5f8c44. Identical clusters keep the answer of main. The hold stays until the repairs are read.
 - 2026-12-30: the [reading of the repairs](repair-reading.md): 1 blocker, 1 major, 1 minor, all [confirmed](repair-reading-check.md). The shortcut of bd5f8c44 let a wrong comparison read `supported`. It is replaced in f00c0d6c: the rule of rev 4 is read wherever the row has a standard error, and without one the directions of the scores are counted.
 - 2026-12-31: a [second reading](repair-reading-same-side.md), of f00c0d6c, by the same kind of agent as the author: 0 blockers, 1 major, 2 minors. The choice of rule is right and no wrong comparison passes. The count of directions is too high for three distinct values or four pairs on the log-ratio scale, so sound pairs in identical clusters are refused. The hold stays: the owner decides whether this reading may stand in for an independent one.
+- 2026-12-31: the second reading is [checked](repair-reading-check.md): all three findings are right. The count of directions and the ratio of two roundings are repaired in 831dd8b5, the text on pairs a constant apart is corrected.
