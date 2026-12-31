@@ -11,7 +11,8 @@ It returns 0 when every draw of the shard is there, 3 when a limit stopped it, 4
 failed, 5 when another call holds the shard, and the code of the run otherwise (an exception, such
 as a failed comparison).
 A draw of the stream ``Rare`` whose followers separate the outcome has no maximum likelihood fit.
-The run records it and goes on, up to ``SEPARATED`` such draws a shard (``rare-failures.md``).
+``SEPARATED`` lists these draws, found from the data alone (``rare-failures.md``).  The run records
+their failures and goes on.  It stops at any other failure.
 
 ``<out>/shard-<i>.limits.json`` keeps the hours and CPU hours over all calls.
 A call that was interrupted is charged for the time that its last reading can have missed.  For a
@@ -41,8 +42,41 @@ THREADS = ("OMP", "OPENBLAS", "MKL")
 TICK, PAGE = os.sysconf("SC_CLK_TCK"), os.sysconf("SC_PAGE_SIZE")
 
 
-#: Recorded failures of ``Rare`` that a shard may hold.  About 2.5 are expected.
-SEPARATED = 15
+#: The draws of ``Rare`` in the declared run that ``rare_separated.py 2 4000`` prints.
+SEPARATED = frozenset(
+    [
+        "150",
+        "352",
+        "501",
+        "858",
+        "1195",
+        "1323",
+        "1667",
+        "1690",
+        "1764",
+        "1864",
+        "1901",
+        "2516",
+        "2517",
+        "2639",
+        "2805",
+        "3024",
+        "3112",
+        "3382",
+        "3387",
+        "3485",
+        "3498",
+    ]
+)
+#: The two messages with which the library refuses a separated fit at the last visit.
+WHERE = "DataError: the outcome regression of regimen 'always' at node 2: GLM: the "
+REFUSALS = (
+    WHERE + "information matrix is singular, so the Newton step is undefined. The usual cause is "
+    "separation or a design cell with no row",
+    WHERE + "binomial fit did not converge in 100 Newton steps. The usual cause is separation: a "
+    "design cell whose rows all hold one label, where no maximum-likelihood estimate exists. Pool "
+    "sparse covariate levels or lower interactions=",
+)
 MARK = "X338_SHARD"
 
 
@@ -82,8 +116,12 @@ def usage(session: int) -> tuple[float, float]:
 
 
 def separated(record: dict[str, str]) -> bool:
-    """Whether a failure is the one that is expected in the stream without a gate."""
-    return "/Rare__" in record["group_id"] and "information matrix is singular" in record["message"]
+    """Whether a failure is one that the data of the stream without a gate predict."""
+    return (
+        "/Rare__" in record["group_id"]
+        and record["replicates"] in SEPARATED
+        and record["message"] in REFUSALS
+    )
 
 
 def failed(checkpoints: Path, seen: set[Path], rare: list[str]) -> str:
@@ -101,8 +139,6 @@ def failed(checkpoints: Path, seen: set[Path], rare: list[str]) -> str:
             if not separated(record):
                 return json.dumps(record)
             rare.append(record["replicates"])
-            if len(rare) > SEPARATED:
-                return f"of Rare, number {len(rare)}: {json.dumps(record)}"
     return ""
 
 
