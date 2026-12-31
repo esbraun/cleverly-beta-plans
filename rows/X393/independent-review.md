@@ -23,3 +23,7 @@ Read: `828d34e3...2189f0ed`, the [plan](plan.md) rev 3 and the [build report](bu
 2. **The list of hazard bounds had no limit.** Three visits gave 470 characters, and each bound adds about 60. It now stops after ten, as the other warnings of the module do, and says how many are left. `result.config.node_bounds` has them all.
 3. **No test covered the cause or the node of an iterated mean.** Reading another cause's bound, or any node, passed all 30 tests. The code was right. A new test on two causes and a grid fails for both.
 4. **The page said "horizon index"**, which goes with 1.
+
+## Reading of the repair
+
+A second reader cleared `f3b98af6`: 0 blockers, 0 majors, 2 minors. Closed since: the wording for one bound left over, and tests in which the horizon, the bound's time and the bound's values differ. Seven mutations of the warning text each fail one of the two new tests ([script](independent-build-review/mutate_own.py)).
