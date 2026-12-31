@@ -1,9 +1,9 @@
 ---
 priority: S4
 title: The interval of a log-ratio calibration divides by a Jacobian that reads wrong outcome regressions
-status: plan reviewed, waits for a text amendment
-owner: local builds (plan)
-next: amend the text of plan Rev 1 by the [review](independent-plan-review.md) (M1, m1 to m5), then build after PR 1382. No second reading of the plan. Statistical
+status: being built from main `828d34e3`; statistical
+owner: local builds (build), cleverly-tmle branch codex/x392
+next: the build, whose first step amends the text of the [plan](plan.md) by its [review](independent-plan-review.md) (M1, m1 to m5); then its independent review
 ---
 
 ## Log
