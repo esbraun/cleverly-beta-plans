@@ -1,8 +1,0 @@
-cell,total,shown,changed_scale,covered_before,covered_without_added,new_rule_miss_keys
-d1_ate,4000,3993,0,3820,3820,[]
-d2_ate,4000,4000,0,3812,3812,[]
-ho_sparse_treat_ate,4000,3999,0,3845,3845,[]
-d1_ate_v0,4000,4000,0,3815,3815,[]
-rare_ate,4000,3930,0,3801,3801,[]
-boundary_1000_ate,4000,3959,0,3829,3829,[]
-boundary_2000_ate,4000,4000,0,3825,3825,[]
