@@ -60,3 +60,11 @@ These laws expect 20 to 30 treated events. Coverage does not suffer, but the int
 3. **`refits.py` prints rows and reaches no verdict.** [registered.py](evidence-review/build/registered.py) replaces it: whole rows, spliced into the committed table and judged by each study's own summary.
 4. **The scope of X399 is not in this build**, as the row's log says: the exact interval in place of a withheld bound. It goes back to a row of its own when this row closes.
 5. **Main conflicts in `tests/canonical/recorded-before.md`.** Take main in with the repair, in the same push.
+
+## Refits done by the review
+
+On `eee5c462`, scored by each study's own summary ([refits/](evidence-review/refits/)):
+
+- **`tmle3_stratified`**: 2,400 keys. No verdict changes. The three `par` cells cover .9521, .9525 and .9521 (before: .9492, .9521 and .9508), the band .9388.
+- **`missingness_tilt_inference`**, tilted `par`, 8,400 fits: .9564, .9562 and .9543 at gamma -1, 1 and 2 (before: .9499, .9492 and .9476). One bound of 25,200 is withheld. All three cells pass.
+- `mar`, `ext`, `static` and `incremental` follow. The brief is [refits-brief.md](refits-brief.md).

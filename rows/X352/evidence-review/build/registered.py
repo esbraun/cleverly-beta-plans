@@ -25,20 +25,29 @@ def keys(s,m,want):
     else: ks=list(m.payloads() if s in("static","incremental") else m._payloads())
     names={"/".join(w) for w in want}
     return [k for k in ks if set(m._cells_of(k))&names]
+def controls(s,m,rows):
+    """The controls that the study derives from its positive rows, by its own function and settings."""
+    if s=="strata": a=dict(labels=(*m.CALIBRATION_LABELS,*m.CROSSFIT_LABELS),efficiency_bounds=m.EFFICIENCY_SD,calibration_n=m.CALIBRATION_N)
+    elif s=="mar": a=dict(labels=(m.TARGET,),efficiency_bounds={m.TARGET:m.EFFICIENCY_SD[m.TARGET]},calibration_n=m.CALIBRATION_N)
+    elif s=="ext": a=dict(labels=m.CONTROL_LABELS,efficiency_bounds=m.control_bounds(),calibration_n=m.CALIBRATION_N,positive_suffix="corrected")
+    else: a=dict(labels=m.study.CALIBRATION_LABELS,efficiency_bounds=m.study.EFFICIENCY_BOUNDS,calibration_n=m.study.N,positive_suffix=m.study.POSITIVE)
+    have=set(rows.loc[rows.property=="interval_calibration","cell"]);a["labels"]=tuple(x for x in a["labels"] if x+"__"+a.get("positive_suffix","correctly_specified") in have)
+    return m.calibration_controls(rows,m.STUDY,shrunken_se_factor=m.SHRUNKEN_SE_FACTOR,critical=m.CRITICAL,**a)
 def score(s,out,shards):
     m=importlib.import_module(P+STUDIES[s][0]);d=m.STUDY.artifacts;new=pd.concat(map(pd.read_parquet,shards),ignore_index=True);key=["scenario","estimand","replicate"] if s=="tilt" else KEY
     assert not new.duplicated(key).any(),"doubled rows"
+    if s!="tilt": new=new.sort_values(KEY,ignore_index=True);new=pd.concat([new,controls(s,m,new)],ignore_index=True)
     old=pd.read_parquet(d/("replicates.parquet" if s=="tilt" else "property-replicates.parquet"))
     if s=="tilt": mine=(old.implementation==m.STUDY.implementation)&(old.scenario=="natural_course")&old.estimand.isin(new.estimand.unique());want=set(new.estimand)
     else:
-        want=wanted(s);ran={tuple(x) for x in new[["property","cell"]].drop_duplicates().to_numpy()};assert want<=ran,want-ran;mine=pd.Series([(a,b) in ran for a,b in zip(old.property,old.cell)],index=old.index)
+        have={tuple(x) for x in old[["property","cell"]].drop_duplicates().to_numpy()};want=wanted(s)&have;print("read from the summary alone",sorted(wanted(s)-have));ran={tuple(x) for x in new[["property","cell"]].drop_duplicates().to_numpy()};assert want<=ran,want-ran;mine=pd.Series([(a,b) in ran for a,b in zip(old.property,old.cell)],index=old.index)
     i=old[mine].set_index(key).sort_index();j=new.set_index(key).sort_index();print("committed rows",len(i),"rerun rows",len(j),"missing",len(i.index.difference(j.index)),"extra",len(j.index.difference(i.index)))
     assert i.index.equals(j.index),"incomplete run"
     print("largest move of an estimate",float((i.estimate-j.estimate).abs().max()))
     a=i.reset_index();b=j.reset_index();a["wider"]=(b.std_error/a.std_error).to_numpy();a["now"]=b.covered.to_numpy();a["rej"]=b.rejected.to_numpy() if "rejected" in b else 0;a["wh"]=b.withheld.to_numpy() if "withheld" in b else False
     if s!="tilt": a["wanted"]=[(x,y) in want for x,y in zip(a.property,a.cell)];q=a[~a.wanted];print("untouched cells: rows",len(q),"largest relative move of a standard error",float((q.wider-1).abs().max()) if len(q) else 0,"changed cover flags",int((q.covered!=q.now).sum()))
     g=a.groupby(["estimand"] if s=="tilt" else ["property","cell"]).agg(n=("now","size"),covered_before=("covered","mean"),covered_now=("now","mean"),se_factor=("wider","mean"),withheld=("wh","mean"));Path(out).mkdir(exist_ok=True,parents=True);g.to_csv(Path(out)/(s+"-cells.csv"));print(g.round(4).to_string())
-    spliced=old.copy();pos=spliced.index[mine];o=spliced.loc[pos,key].apply(tuple,axis=1);look=j.loc[list(o)]
+    spliced=old.copy();pos=spliced.index[mine];look=j.reindex(pd.MultiIndex.from_frame(spliced.loc[pos,key]))
     for c in old.columns:
         if c not in key and c in look: spliced.loc[pos,c]=look[c].to_numpy()
     spliced.to_parquet(Path(out)/(s+"-spliced.parquet"))
