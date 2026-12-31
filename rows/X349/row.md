@@ -1,7 +1,7 @@
 ---
 title: [Show averages of a saturated working model whose constant cells hold little of the variance](scope.md)
 priority: S3
-status: done, no change
+status: stopped, no change needed
 owner: local builds (plan)
 next: close. Reopen only with a method that accounts for the selection of silent cells
 ---
