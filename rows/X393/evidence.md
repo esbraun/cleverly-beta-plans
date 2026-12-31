@@ -76,4 +76,4 @@ Read but not run. To be checked first: the witness of section 6 (it must be abov
 
 The bound of section 7 was not adopted. It withholds an interval that can be repaired. [Plan rev 1](plan-rev1.md) solves the refits instead, and keeps sections 1 to 6 as its evidence.
 
-**Corrected later the same day.** Plan rev 1 is dropped. Sections 1 to 6 compare main's standard error with that of a solved fit, which is the wrong measure for a limited one. [The check of the review](independent-plan-review-check.md) has the right measure, and [plan rev 2](plan.md) the rule that came of it.
+**Corrected later the same day.** Plan rev 1 is dropped. Sections 1 to 6 compare main's standard error with that of a solved fit, which is the wrong measure for a limited one. [The check of the review](independent-plan-review-check.md) has the right measure, and [plan rev 2](plan-rev2.md) the rule that came of it.
