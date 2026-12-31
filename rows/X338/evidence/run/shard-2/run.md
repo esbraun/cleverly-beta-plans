@@ -19,6 +19,8 @@ A record of the run. It judges no number.
 | 3, 10:48, the same command at once | 4433701b | exit 4 at Rare draw 858 (did not converge) |
 | 4, 13:20, on the row thread's word | bfaed282 (script equal to c7670530) | exit 0 |
 
+`run.log` is the run's own log from the shard folder. `calls.log` holds what run_shard.py printed at each call.
+
 ## Archives
 
 Unpack `archive-1.tar.gz` to `archive-11.tar.gz` in order. Every file of the shard folder, except the

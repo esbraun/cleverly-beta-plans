@@ -1,0 +1,9 @@
+stopped: a failed draw {"implementation": "cleverly-msm-cumulative-bound", "group_id": "properties/msm_cumulative_bound/Rare__bounded/r000000501", "scenarios": "msm_cumulative_bound/Rare__bounded;msm_cumulative_bound/Rare__open", "replicates": "501", "attempt": 1, "class": "fitting_failure", "stage": "cleverly fit", "call": "cleverly.longitudinal.sequential:_naming_fit", "message": "DataError: the outcome regression of regimen 'always' at node 2: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row", "seed": "NA"}
+{'hours': 0.055599034472222225, 'cpu_hours': 0.20414444444444443, 'peak_gb': 1.7488441467285156, 'open': 0.0}, 375 files read
+interrupted by a machine restart, resumed 2026-12-31T10:48:34Z
+stopped: a failed draw {"implementation": "cleverly-msm-cumulative-bound", "group_id": "properties/msm_cumulative_bound/Rare__bounded/r000000858", "scenarios": "msm_cumulative_bound/Rare__bounded;msm_cumulative_bound/Rare__open", "replicates": "858", "attempt": 1, "class": "fitting_failure", "stage": "cleverly fit", "call": "cleverly.longitudinal.sequential:_naming_fit", "message": "DataError: the outcome regression of regimen 'always' at node 2: GLM: the binomial fit did not converge in 100 Newton steps. The usual cause is separation: a design cell whose rows all hold one label, where no maximum-likelihood estimate exists. Pool sparse covariate levels or lower interactions=", "seed": "NA"}
+{'hours': 4.881421005275909, 'cpu_hours': 19.37131879146364, 'peak_gb': 2.1627578735351562, 'open': 0.0}, 51818 files read, separated draws of Rare: ['501']
+exit 4 2026-12-31T13:18:35Z
+the run returned 0
+{'hours': 4.9011747902522975, 'cpu_hours': 19.412074347019196, 'peak_gb': 2.1627578735351562, 'open': 0.0}, 52000 files read, separated draws of Rare: ['501', '858']
+exit 0 2026-12-31T13:20:38Z
