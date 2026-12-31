@@ -67,4 +67,18 @@ On `eee5c462`, scored by each study's own summary ([refits/](evidence-review/ref
 
 - **`tmle3_stratified`**: 2,400 keys. No verdict changes. The three `par` cells cover .9521, .9525 and .9521 (before: .9492, .9521 and .9508), the band .9388.
 - **`missingness_tilt_inference`**, tilted `par`, 8,400 fits: .9564, .9562 and .9543 at gamma -1, 1 and 2 (before: .9499, .9492 and .9476). One bound of 25,200 is withheld. All three cells pass.
-- `mar`, `ext`, `static` and `incremental` follow. The brief is [refits-brief.md](refits-brief.md).
+- **`tmle_mar_attributable`**: 13,600 keys. No verdict changes. `par` covers .9502 and `paf` .9530 (before: .9475 and .9485).
+- `ext`, `static` and `incremental` follow. The brief is [refits-brief.md](refits-brief.md).
+
+## The repair, read on `72af7f51`
+
+All three majors are closed, and no new finding is open.
+
+- **Major 1.** On the 300 fits the rule withholds exactly the 75 whose median ratio is over 1.1. The other 225 cover .969.
+- **Major 2.** The fold-evaluated factors are 1.00 at the three laws for `par`, `paf` and `ate`. The pooled part takes each row's own fold slopes. Only fits that are averaged over folds take this path.
+- **Major 3.** 27 laws. On the smoke stream, 280 fits of `mediation_plain` and 200 of `incremental_plain`: 91% and 90% read `supported`, the ratio covers .982 (today .936), the difference .982, and the three incremental effects .990, .960 and .955.
+- **Minors 1 and 2.** The mutations fail now. A withheld row of the tilt study counts as a miss and leaves the standard-error ratio. The refit above agrees: its margins are wide of any effect of one withheld row in 25,200.
+- **The red static test.** `ratio_contrast` wrote its reason with `replace`, which left the row's own record without it. The reviewer's commit `9b71f4c2` uses `experimental_for`, the step that writes both. The label and the text stay as they were. It gets a reading of its own before the merge.
+- The change edits shared evidence code, so its pull request takes the label `full-ci`.
+
+**Design review of the study: cleared to run** on `9b71f4c2`, by [runner-brief.md](runner-brief.md). The truths of the two new laws are .010 and .0076 for the two means, and 0, .0004 and .0004 for the direct, indirect and total effect.
