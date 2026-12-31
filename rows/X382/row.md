@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [Read a node as constant from its rows of positive weight only](scope.md)
-status: X353 merged in, its reading found one major, repaired in cleverly-tmle `ef7968fa`; pull request 1386 open
+status: read twice after the merge with X353, pull request 1386 at `c09fec43` waits for full CI
 owner: review thread (claude/project-thread-rqstxs)
-next: a short reading of `ef7968fa` and full CI, then merge
-hold: no merge until `ef7968fa` is read by somebody other than its author
+next: merge on green CI, close the row
 ---
 
 ## Log
@@ -19,3 +18,5 @@ hold: no merge until `ef7968fa` is read by somebody other than its author
 - 2026-12-31: X353 merged into the branch. The [comparison](evidence-review/build/compare.txt) was repeated on the merged tree against main `edd7cb45`: affected fits agree with deletion, all others equal main bit for bit, also at five folds (main now refuses one split of fewer). PR 1386 opened with `full-ci`.
 - 2026-12-31: [reading of the merge](merge-reading.md): 0 blockers, 1 major, 3 minors. Major, reproduced: the weights sum to all rows, so rows of weight 0 rescale the orders before they are rounded to nine digits. A group with a third of the mass and no follower could be lost, and the interval came out as .119 to .228 instead of .017 to .693. Repaired in `ef7968fa` in `boundary_loadings`, so for the iterated mean, the hazard fit and the cuts by cluster: the order is multiplied by the share of rows with positive weight. The factor is exactly 1 without such rows. A test on both algorithms fails without it.
 - 2026-12-31: minors. The scope page now separates a visit without events from a horizon without events. The one-bin control now expects zero iterations and unmoved predictions, and fails when the shared solve ignores the weights. The cluster cutoff at 39.5 is left as it is: both fits have the same count up to the last bit, main does the same, and it needs one exact weight. A tolerance would only move that point.
+- 2026-12-31: [second reading](merge-reading-2.md), of `ef7968fa`: 0 blockers, 1 major, 2 minors. The repair is right. The major is not this change's: on main `810f4aeb`, without any row of weight 0, shuffling the rows alone moves the standard error from .172 to .031 ([script](../X410/evidence/row_order.py)). It is the rounding that came with X353, and [X410](../X410/scope.md) takes it.
+- 2026-12-31: the scope page now asks for a fitted risk strictly between 0 and 1. The other minor, the count of all rows in the unclustered variance, is documented and stays. Main merged in again (`c09fec43`). Hold cleared.
