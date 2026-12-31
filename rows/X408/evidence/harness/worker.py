@@ -114,16 +114,18 @@ def freeze(v):
     return freeze(vars(v))
 
 
-def df(v):
+def df(v, key):
     if v is None:
         return None
-    if np.isposinf(v):
+    if key in ("small_sample_df", "effective_df") and np.isposinf(v):
         return "infinite"
     assert np.isfinite(v)
     return float(v)
 
 
 def display(k, v):
+    if k == "effective_df":
+        return df(v, k)
     if isinstance(v, (int, float, np.number)):
         if k in ("plugin_interval_lower", "plugin_interval_upper") and np.isnan(v):
             return "NaN"
@@ -151,7 +153,7 @@ def snapshot(e):
         label=e.support.label,
         support=standard["support"],
         dfs={
-            k: df(getattr(e, k))
+            k: df(getattr(e, k), k)
             for k in (
                 "reference_df",
                 "small_sample_df",
