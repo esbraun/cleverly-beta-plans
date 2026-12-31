@@ -3,7 +3,7 @@
 ## Current state
 
 - State: two plans stopped by review. [Scope](scope.md) lists what a fresh plan must solve.
-- Open PRs: cleverly-tmle #1375, the documented limit.
+- Open PRs: none. cleverly-tmle #1375, the documented limit, merged as 9a4ef451.
 - Running jobs: none.
 - Open decisions: none.
 - Next step: a fresh plan, by a new owner.

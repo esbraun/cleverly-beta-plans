@@ -45,7 +45,7 @@ When that has ended, the same from the root of `BASE` with `--side base` and the
   python rows/X338/evidence/build/audit_status.py <out>
   ```
 
-  It ends with 0 when every request is screened and paired, 1 while work is open, and 2 when the whole audit is projected over 100 CPU-hours. **On 2, or when a process stops with "projected cost exceeds cap", stop and report.** Don't raise a cap.
+  The figure is a forecast, and the caps of the groups are the hard limit. It ends with 0 when every request is screened and paired, 1 while work is open, and 2 when the whole audit is projected over 100 CPU-hours. **On 2, or when a process stops with "projected cost exceeds cap", stop and report.** Don't raise a cap.
 - A line with "unresolved" or "fallback" is a result. Keep it and go on.
 
 ## Checkpoints

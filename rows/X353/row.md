@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: study run and registered, all gates pass (cleverly-tmle `76bac3d8`); the six floors are being measured
+status: study registered, all gates pass; the six floors [keep their number](six-floors.md); closing reading clear
 owner: build thread (claude/project-thread-qe7h19)
-next: read the six floors by the [brief](floor-measure-brief.md) when the run ends; one reading of the short diff and the six verdicts, then the PR and the merge ([progress](progress.md))
-hold: no merge until the diff `ff246d6b..5555df3d` of the tool and the six verdicts are read independently
+next: the PR and the merge
 ---
 
 ## Log
@@ -36,3 +35,4 @@ hold: no merge until the diff `ff246d6b..5555df3d` of the tool and the six verdi
 - 2026-12-30: The study `thin-node-supplement` ran on `71d6b412` (43 minutes, no error). All 37 gates pass. Results on cleverly-tmle `68569d25`.
 - 2026-12-30: [Third independent review](independent-review-3.md), of the tool for the six floors: 0 blockers, 3 majors, 4 minors, all confirmed and repaired at `5555df3d` ([check](independent-review-3-check.md)). The reviewer asks for the run without another reading once each repair was tried. The short diff and the six verdicts are read once, before the merge.
 - 2026-12-30: The repairs `ff246d6b..5555df3d` read by a session that did not build them: the three majors are closed, and the six floors may run ([progress](progress.md)).
+- 2026-12-30: [Closing reading](independent-review-4.md) by a session that built neither part: 0 blockers, 0 majors, 3 minors. **Hold lifted** ([progress](progress.md)).
