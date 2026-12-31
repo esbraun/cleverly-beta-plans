@@ -1,0 +1,12 @@
+known True min/max [514  38  69   0 514] [594  73 115   0 594]
+known False min/max [2763  248  195    0 2763] [2995  332  300    9 2993]
+0.88 0.1643319689214392
+0.89 0.32921335744824826
+0.9 0.5484187202537795
+0.92 0.9131638733659262
+0.95 0.9998741628196279
+point_estimands True 7404 1 [(0.899, 'tmle_in_sample_estimated-msm_identity-msm[W1]__equal10_share__j20__t_reference', 1.0), (0.902375, 'tmle_in_sample_known-msm_identity-msm[W1]__equal10_share__j20__t_reference', 1.0)]
+longitudinal_designs True 21437 452 [(0.66333, 'ltmle_in_sample_known-k3_l3_censored_end-ey_regimen[never]__equal40__j20__t_reference', 1.0), (0.6676676676676677, 'ltmle_in_sample_known-k3_l3_censored_end-ey_regimen[never]__unequal40__j20__t_reference', 0.999)]
+longitudinal_designs False 877 361 [(0.6108893829905503, 'ltmle_in_sample_estimated-k3_l3_censored_end-ey_regimen[never]__equal40__j20__t_reference', 0.5996666666666667), (0.6364615384615385, 'ltmle_in_sample_estimated-k3_l3_censored_end-ey_regimen[never]__unequal40__j20__t_reference', 0.585)]
+longitudinal_msm True 8374 167 [(0.76067, 'ltmle_in_sample_estimated_identity-k3_l3_censored_end-msm_regimen[1]__unequal40__j39__t_reference', 1.0), (0.76733, 'ltmle_in_sample_estimated_log-k3_l3_censored_end-msm_regimen[1]__unequal40__j39__t_reference', 1.0)]
+longitudinal_msm False 2384 50 [(0.7965367965367964, 'ltmle_in_sample_estimated_identity-k3_l3_censored_competing-msm_regimen[t, relapse]__unequal40__j39__t_reference', 0.231), (0.8138528138528138, 'ltmle_in_sample_known_identity-k3_l3_censored_competing-msm_regimen[t, relapse]__unequal40__j39__t_reference', 0.231)]

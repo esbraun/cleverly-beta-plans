@@ -1,7 +1,0 @@
-<class 'cleverly.exceptions.DataError'> the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
-Counter({"the scores 'S' and 'Z' are too clos": 60})
-3880 1e-08 [True, 3.0, 0.0, 0.0, np.float64(4.249894707739729e-09), np.float64(0.3293232432760942), np.float64(1.0070969661986329), True, True]
-1e-08 60 mean [ 1.00000000e+00  3.00000000e+00  0.00000000e+00  0.00000000e+00
-  2.34482287e-08 -8.80474815e-02  1.00674576e+00  9.50000000e-01
-  9.50000000e-01] sd 0.9654282167979696 minmax [0.00000000e+00 0.00000000e+00 2.95787159e-11] [0.00000000e+00 0.00000000e+00 2.48662347e-07] supported misses 3.0
-Counter()

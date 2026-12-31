@@ -1,0 +1,8 @@
+10 3 ltmle_in_sample 40 [0.66 2.24 0.46] [40 40 40]
+10 3 ltmle_cross_fitted 40 [0.46 1.87 0.43] [40 40 40]
+10 2 ltmle_in_sample 40 [11.54 20.74 11.48] [38 18 38]
+10 2 ltmle_cross_fitted 40 [11.08 19.29 10.97] [38 24 38]
+39 2 ltmle_in_sample 40 [53.62 80.01 53.62] [0 0 0]
+39 2 ltmle_cross_fitted 40 [52.77 78.65 52.77] [0 0 0]
+20 3 ltmle_in_sample 40 [1.48 5.18 1.36] [40 40 40]
+20 3 ltmle_cross_fitted 40 [1.31 4.94 1.16] [40 40 40]

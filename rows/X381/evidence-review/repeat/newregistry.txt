@@ -1,4 +1,0 @@
-CapabilityError
-reject masked True
-pass
-reject masked True
