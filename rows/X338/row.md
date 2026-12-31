@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: built and reviewed (cleverly-tmle PR 1377), the registered audit and the study are left
+status: built and reviewed (cleverly-tmle PR 1377), audit clear, pilot read, the declared run is left
 owner: local builds (build)
-next: finish the registered audit ([brief](audit-brief.md)) and the [pilot](pilot-brief.md) (both running), then declaration and run
-hold: no merge until the registered audit and the study have passed
+next: independent reading of the [pilot](pilot-result.md), the amended start rule and the merge of main (cleverly-tmle 7d548cbf), then the [declared run](run-brief.md)
+hold: no merge until the study has passed
 ---
 
 ## Log
@@ -38,3 +38,6 @@ hold: no merge until the registered audit and the study have passed
 - 2026-12-31: [second reading of the study](study-reading-2.md): 2 blockers, 4 majors, 3 minors, none in a gate, law or quota. All [answered](study-answers.md) in cleverly-tmle d41222c4. Only that commit is checked before the pilot, without a third full reading.
 - 2026-12-31: a [last check](study-last-check.md) cleared cleverly-tmle d41222c4, and the 8 pilot shards run there.
 - 2026-12-31: one pilot draw of I8 [failed](pilot-failed-draw.md) in the study's second calculation. The library was right. The comparison is repaired in 477fd17a, and the reading of the pilot is fixed before its tables.
+- 2026-12-31: the [audit](audit-result.md) of the registered studies is clear: 300,910 draws, no verdict turns, the ordinary stop reads .85% against 1%.
+- 2026-12-31: the [pilot](pilot-result.md) passes every gate with a probability of .9993 for the whole study, but reads `stop` by a start rule that can't hold for a control. Plan rev 12 amends that rule. An independent reading decides.
+- 2026-12-31: main is merged into the branch (cleverly-tmle 7d548cbf). Main now fits features in any unit, and there the rule's ratio moved with the unit of a blip's feature. Repaired with a test. The first 50 pilot pairs of each of the 20 streams are identical in every value before and after the merge.

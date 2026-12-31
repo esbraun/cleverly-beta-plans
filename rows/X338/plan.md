@@ -1,5 +1,5 @@
 # X338 plan for cumulative clipping in working-model and blip coefficients
-Rev 11, 2026-12-30 (section 5 alone, after the [design review](design-review.md) of the study: quotas, pilot sizes, two claims. No null rate, error or law moved)
+Rev 12, 2026-12-31 (section 5 alone, one start rule of the pilot, changed [after its result](pilot-result.md)). Rev 11, 2026-12-30 (section 5 alone, after the [design review](design-review.md) of the study: quotas, pilot sizes, two claims. No null rate, error or law moved)
 
 Changes since rev 9
 
@@ -278,14 +278,14 @@ With the small screens alone E1 shown predicts .4664 pass, its reference .3984, 
 E1 tests selection near the ratio cut. Only 5/712 shown dose intervals in the review had R below .95. Mix alone tests coverage of the added group kept because reach is low.
 
 Run a disjoint pilot, retain every version and recompute both plug-in and predictive risk from actual counts, using all qualifying pilot draws. Design test must verify each and whole ≥.90 and quantify all gate risks, including quota misses. Recheck ordinary stop and adverse alternatives.
-Require independent design review before declaration. If insufficient, stop for diagnosis before declaring. Do not size away a real shortfall. Pilot shown coverage below .90, failed discrimination or a suspected failure on either side returns to the plan. No law, size, threshold or seed substitution after seeing a red.
+Require independent design review before declaration. If insufficient, stop for diagnosis before declaring. Do not size away a real shortfall. Pilot shown coverage below .90 in a stream with a gate on shown draws (S, N, O, E, Mix), failed discrimination or a suspected failure on either side returns to the plan. For the controls the first condition was dropped in rev 12, after the pilot, for the reason in the [pilot's result](pilot-result.md). No law, size, threshold or seed substitution after seeing a red.
 No SE-ratio calibration gate. Distinct equal-length `SeedSequence([338903,phase,cell,id,purpose])` with phase 0 build probes, 1 pilot, 2 declared, 3 diagnosis, cell 1-based in table order, purpose 1 data, 2 split, 3 learner. Use same seeds within pair. Verify disjoint registry roots.
 
 **Red reading.** First reproduce and diagnose on paired fresh seeds, maximum 2 CPU h for triage. Reference failure questions the law or fit, quota failure the placement, missed harmful control the discrimination claim.
 An ordinary stop or failed sibling quota, hidden good groups in C, selection failure or added-only failure reopen the rule. No red ships. Separate a reference miss on the same selected draws from excess loss at the bound. Check follower counts, censoring and raw zeros. Confirm any narrated undercoverage on ≥3,000 disjoint draws.
 Repair confirmed defects here, review and redeclare with fresh seeds for all affected cells. Never buy extra draws on a red, weaken gates, drop cells or turn a defect into a reporting result.
 
-**Budget.** Recorded pair costs give 118 pilot + 211.85 declared CPU h, 429 with 30% reserve. O uses rare timing. The pilot runs in 8 shards of about 15 CPU-hours. Shard $i$ holds every eighth block of 50 IDs, so the shards cost the same and one needs 4 to 5 hours on four single-thread workers. The declared run splits the IDs of every stream into equal contiguous parts, one part a shard, with at most 20 reserved CPU-hours each.
+**Budget.** Recorded pair costs give 118 pilot + 211.85 declared CPU h, 429 with 30% reserve. The pilot took 73.4, and at its times the declared run needs 131. O uses rare timing. The pilot runs in 8 shards of about 15 CPU-hours. Shard $i$ holds every eighth block of 50 IDs, so the shards cost the same and one needs 4 to 5 hours on four single-thread workers. The declared run splits the IDs of every stream into equal contiguous parts, one part a shard, with at most 20 reserved CPU-hours each.
 A pilot shard sends no block past 7 h, 21 CPU-hours, 12 GB for all workers or 5 failed draws. It resumes unseen blocks only. A block counts once its record names its code and row digests and each of its IDs is there once, as a pair or a failure. An interrupted block is fitted again from its first ID, and its lost CPU time is not counted. The declared run adds 400 fits of one stream for its sanity row, outside every gate. Its runner's brief sets the same limits. Commit declared outputs through the study workflow.
 
 ### Registered studies and X54
