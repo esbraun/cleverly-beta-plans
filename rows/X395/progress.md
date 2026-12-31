@@ -3,7 +3,7 @@
 ## Current state
 
 - State: built, reviewed, study passed and registered. Waits for X352.
-- Branch: cleverly-tmle `claude/project-thread-szgcdo` at baa00fec. It holds everything of `codex/x395`.
+- Branch: cleverly-tmle `claude/project-thread-szgcdo` at 49c7f44d. It holds everything of `codex/x395`.
 - Open PRs: none. Running jobs: none.
 - Next step: once X352 is on main, merge main, run `tests.docs_impact`, the docs build, the static tier and the four nearest test modules, then open the PR. The [draft waivers](evidence/build/notes.md) go in its body.
 

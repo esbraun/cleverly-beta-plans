@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the risk ratio of two static arms when a risk is near 1](scope.md)
-status: built, reviewed, study passed and registered (baa00fec on claude/project-thread-szgcdo); waits for X352; statistical
+status: built, reviewed, study passed and registered (49c7f44d on claude/project-thread-szgcdo); waits for X352; statistical
 owner: local builds (build), cleverly-tmle branch codex/x395
-next: another reader checks the registration; when X352 is on main, take it in, run the docs checks and open the PR
-hold: no merge until X352 is on main and taken in, and the registration is read
+next: when X352 is on main, take it in, run the docs checks and open the PR
+hold: no merge until X352 is on main and taken in
 ---
 
 ## Log
@@ -22,3 +22,4 @@ hold: no merge until X352 is on main and taken in, and the registration is read
 - 2026-12-31: [built](build-report.md) at 71983abf. The pilots go from 90.2, 90.9 and 84.6% to 95.8, 96.3 and 95.7%, ordinary data stay at 96.1%. No verdict of a registered study changes. Open: section 6 of the plan names an omitted-variable bound for `rr`, which the library refuses.
 - 2026-12-31: [build review](independent-review.md): 0 blockers, 1 major (five planted faults passed the tests, the code is right; tests added in cbdf0d02), 0 minors. The refusal of the omitted-variable bound for `rr` is right, the sentence in plan section 6 was not. [Design review](design-review.md) of the study: cleared.
 - 2026-12-31: [the study passes](study-reading.md), all 8 cells. Coverage .960 to .966, today's interval .844 to .915 in the three laws near 1. Registered at baa00fec. The added tests are read and complete (`1ef352e7`).
+- 2026-12-31: [registration read](registration-reading.md): clear, 0/0/3. The three minors are taken (49c7f44d).
