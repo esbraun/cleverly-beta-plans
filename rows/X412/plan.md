@@ -1,6 +1,6 @@
 # X412 plan: check an interval on data simulated from the user's own fit
 
-Rev 3, 2026-12-31
+Rev 4, 2026-12-31
 
 Row: [scope.md](scope.md). Rule it serves: [cautions](../../guide/cautions.md). Code is cited at cleverly-tmle `83bee4ba`.
 Paths without a folder are under `src/cleverly/`. Statistical row. No library code exists yet.
@@ -9,7 +9,7 @@ Challenge: [round one](independent-plan-review.md), [round two](independent-plan
 **In short.** `result.check_interval()` builds a population from the user's own fit, draws 400 samples from it, runs the same
 analysis on each and counts how often the interval holds the known truth. It does the same in four more populations, in which the
 people least likely to get a treatment have a higher or lower risk than fitted: moved to a limit computed from their own data, or half as far. It
-prints five rows. It never says "pass". The first version covers yes/no outcomes only.
+prints up to five rows. It never says "pass". The first version covers yes/no outcomes only.
 
 ## 0. Sources
 
@@ -110,7 +110,7 @@ Everything is a running sum over the sorted people, so all candidates cost one p
 - For a mean, its group is at `L` or `U`.
 - For a comparison both groups move at once, in opposite directions: treated group up and reference group down for "highest", the reverse for "lowest".
 - "Halfway" uses half of each move.
-- A row is left out, and the output says so, when no group can move that way or when a ratio has no value there.
+- A row is left out, and the output says so, when no group can move that way or when a ratio has no value there. So five is the most, and 2,000 refits at 400 draws.
 
 Halfway is needed because the limit is not always the worst place (section 2a).
 
@@ -118,8 +118,8 @@ Halfway is needed because the limit is not always the worst place (section 2a).
 
 - A wrong model for the other people, a missing confounder, dependence between rows, a gap in the theory of the method.
 - Differences *inside* the chosen group: the check moves the whole group one way.
-- A difference between the chosen group and everyone else that the outcome model leaves out. The others stay at their fitted risk, also where their own data
-  contradict it. With an outcome model that knows only the treatment and a limit that binds for everyone, two laws with two covariate cells cover 0.67 and 0.76
+- A difference between the chosen group and everyone else that the outcome model leaves out. The others stay at their fitted risk, however different
+  the risk seen among them. With an outcome model that knows only the treatment and a limit that binds for everyone, two laws with two covariate cells cover 0.67 and 0.76
   while every row reads above 0.90 (challenge, round two). Moving the others to their own observed rate shows both. That is a new rule with no evidence on ordinary data yet, so it is not built.
 - A thin group that the treatment model does not see.
 - A draw repeats people. With cross-fitting, a copy of a person can sit in the training folds, and a learner that remembers people then predicts
@@ -137,7 +137,7 @@ the law, each checked with 150 draws a row (simulation error 1.8 points; the low
 Output: [run1.txt](evidence/plan-2/run1.txt), and [run3.txt](evidence/plan-2/run3.txt) for the opposite groups.
 
 **1. Can it work at all?** Yes. The check shows the miss in 95 of 96 data sets of eight failing laws and in half of those of the weakest, while the "as fitted" row alone shows it on almost none of their data sets.
-On ordinary laws no data set of 107 has a row under 90.
+In nine ordinary fits no data set of 107 has a row under 90. That counts low coverage only. In the fit with 6% treated 506 draws were withheld, about 6%.
 
 | law, estimate `ey1` unless named | the interval's true coverage | "as fitted" row under 90 | lowest row: 10%, median, 90% of data sets | data sets with a row under 90 |
 | --- | ---: | ---: | --- | ---: |
@@ -156,12 +156,12 @@ On ordinary laws no data set of 107 has a row under 90.
 | fair overlap, 1,000 rows | 0.98 | 0 | 93, 94, 96 | 0 |
 | 6% treated, about 4 events among them, ATE | 0.97 | 0 | 94, 95, 96 | 0 of 11 |
 | poor overlap, 1,000 rows: `ey1`; ATE | 0.97; 0.99 | 0; 0 | medians 94, 96 | 2 of 12; 0 |
-| a sound interval over an open group (challenge, finding 11) | 0.94 | 0 | 48, 54, 59 | 12 of 12 |
+| a sound interval, with a group of one expected follower (challenge, finding 11) | 0.94 | 0 | 48, 54, 59 | 12 of 12 |
 
 True coverage is exact for the two laws of findings 5 and 11, and otherwise from 200 to 600 data sets (error 0.005 to 0.026). It was not measured for the odds ratio and the ten folds.
 DR-TMLE, three arms with a risk ratio, and a declared 1:1 design with three repeats also ran, one data set each with 25 or 40 draws, without a failed refit ([run](evidence/plan-2/routes.txt)).
 
-The last line is not a mistake of the check. Its interval is sound because the open group happens to be like everyone else. The data do not show that.
+The last line is not a mistake of the check. Its interval is sound because the group has the same risk as everyone else. The row says what would happen if it had another.
 
 **Is the table itself right?** On one data set the coverage of each population is known exactly, by binomial sums
 (the challenge's `exact.py`). The prototype against it, with 4,000 draws a row ([run](evidence/plan-2/exact_rows.txt)):
@@ -187,7 +187,7 @@ There are three rows, because the people seen in this group have a higher risk t
 
 | route | answer |
 | --- | --- |
-| folds drawn anew in each refit, fold-evaluated fits, repeats | covered; a refit runs the stored estimator (`TMLE.refit`, `estimators/tmle.py:4465`), test in section 4 |
+| folds drawn anew in each refit, fold-evaluated fits, repeats | covered; a refit runs the stored estimator (`TMLE.refit`, `estimators/tmle.py:4465`), test 12 |
 | declared probabilities | covered, but not by itself: `with_treatment` drops the declaration (`data/causal_data.py:2441`), and the refit would then estimate the probabilities without a word. Each draw puts the declaration of the drawn rows back, as `PlasmodeLaw.draw` does. Test 3 asserts it on the refit |
 | `conditional_form="known_score"` | covered: the ATT's population value is the same sum |
 | three or more arms | covered; the other arms stay in the draw |
@@ -195,7 +195,7 @@ There are three rows, because the people seen in this group have a higher risk t
 | loaded results | covered when the estimator is stored, otherwise refused |
 | direct `TMLE(...).fit(...)` | returns a set, which forwards nothing: the call is `.single().check_interval()` |
 | contrasts made afterwards with `result.contrast()` or `.ratio()` | not in `result.estimates`, so not reachable. A name that is unknown gets the list of names |
-| a draw with an empty arm, or with one kind of outcome only | the refit fails or withholds; it is counted and never redrawn. The shipped plasmode redraws (`_point_generated.py:1081`), which hides these samples |
+| a draw with an empty arm, or with one kind of outcome only | the refit fails (an empty arm raises `DataError`) or withholds; it is counted as that and never redrawn. The shipped plasmode redraws (`_point_generated.py:1081`), which hides these samples |
 | an arm with 1 to 4 people | the refit raises `DataError`, withholds or shows an interval: TMLE showed one in 3 of 4 samples with two people ([run](evidence/plan-2/thin_errors.txt)). Each is counted as what it is |
 | unconverged fits | the refit's own status decides: shown or withheld |
 | a refit error that is not a numerical failure | stops the check (`recordable`, `validation/_failures.py:71`) |
@@ -205,16 +205,17 @@ There are three rows, because the people seen in this group have a higher risk t
 - A group with three expected followers: the weakest detection of the known laws. The interval there covers 0.84.
 - Low- and high-risk people *inside* one group, or opposite groups whose risks also cancel within the arm. The check moves each group one way and sees part of it.
 - A group the treatment model does not see. By construction nothing is shown.
-- A sound interval whose data leave a thin group open. With 4% of 20,000 people at a chance of 0.00125 and no difference between them and the others, the
+- A sound interval with a group that has hardly any followers. With 4% of 20,000 people at a chance of 0.00125 and no difference between them and the others, the
   interval covers 0.94, and most data sets still show a low row. That is the answer to the question the row asks, and not a fault: the text under the table says so.
 - A visible difference between the chosen group and the others (section 2, "What it cannot show"): all rows reassure at 0.67. Printed as a limit and reported in the screen.
 - A flexible learner: an in-sample forest with leaves of 2 rows on 400 rows covers 0.92 and the "as fitted" row reads 87, because a population
   built from a forest is rougher than the smooth truth ([run](evidence/plan/forest.txt)).
 - Few rows in a fold: a fold-evaluated fit with about 20 treated of 400 in ten folds covers 0.98 and the "as fitted" row reads 97 to 100 ([run](evidence/plan-2/thinfold.txt)).
-  The failing laws of X391 and X406 were not tried. They are in the screen.
+  The failing laws of X391 and X406 have an outcome that is not yes/no, which this version refuses. Two yes/no laws with folds as thin cover 0.98 and 0.94 ([run](evidence/plan-2/thin_laws.txt)), so the
+  screen has no such law.
 
-**4. What ends the row?** The screen of section 5 fails on a law that the scope names, after one repair of the group rule. Then the command
-does not ship, and X413's cautions point to `CoverageStudy` alone.
+**4. What ends the row?** The screen of section 5 misses a law that carries a criterion in B or C, and misses any of them again after the one repair of the group rule. There is one repair in all, not one a
+law. Reported laws never end it. Then the command does not ship, and X413's cautions point to `CoverageStudy` alone.
 
 ## 3. Code
 
@@ -224,12 +225,12 @@ does not ship, and X413's cautions point to `CoverageStudy` alone.
 - `interval_check_refusal(result, estimand=None) -> Refusal | None`: every rule of section 1, no fit, no random number. It takes any result object. The first rule that
   refuses wins, in the order of the table.
 - `interval_check_call(result, name) -> str`: the exact call to print.
-- `IntervalCheck` (frozen dataclass): `estimand`, `estimate`, `interval`, `groups` (one or two `ThinGroup`: arm label, people, expected followers,
-  followers seen, their events, limits), `rows` (tuple of `IntervalCheckRow`), `seed`, `n_draws`, `level`. Methods `summary()`, `to_frame()`,
+- `IntervalCheck` (frozen dataclass): `estimand`, `estimate`, `interval`, `groups` (one or two `ThinGroup`: arm label, number of people, their row positions, which are
+  not printed, expected followers, followers seen, their events, limits), `rows` (tuple of `IntervalCheckRow`), `seed`, `n_draws`, `level`. Methods `summary()`, `to_frame()`,
   `__repr__`, `_repr_html_`, by the summary contract. No `passed`, no verdict.
 - `IntervalCheckRow`: `population`, `group_risks` (the plain mean of `m'` over the people of each group), `truth`, `requested`, `failed`, `withheld`, `shown`, `covered`,
   `too_low`, `too_high`, and the derived `coverage` (covered / shown), `coverage_range` and `coverage_all` (covered / requested). `coverage` is `nan` when
-  nothing was shown, and prints as "none shown".
+  nothing was shown, and prints as "none shown". The group limits and `coverage_range` are always 95%, whatever the level of the fit. `level` is the fit's own, and is what a row is meant to reach.
 
 **Method.** One mixin with `check_interval(...)`, inherited by every class that `_saved_result_classes()` lists (`estimators/serialize.py:84`), so that a fit it can't check
 answers with the reason and not with an `AttributeError`. `RieszResult` inherits from `TMLEResult` and is refused by `fitted_method`. An exposure ranking is no saved class; its
@@ -249,7 +250,7 @@ result's `ParameterKey`, and for a direct fit from the same alias builder that `
 
 **Time.** The first refit is timed. When the whole check would take over 10 minutes at the given `n_jobs`, a `CostWarning` gives the expected time and
 names `n_jobs=` and `n_draws=`. Measured on one core with logistic models at 1,000 rows: 0.03 s a refit in-sample, 0.09 s
-with ten folds. The 2,000 refits then take 1 to 3 minutes. DR-TMLE took 0.9 s a refit at 400 rows, so half an hour. A stacked learner library can need hours, and the warning says so before they are spent.
+with ten folds. The 2,000 refits of five rows then take 1 to 3 minutes. DR-TMLE took 0.9 s a refit at 400 rows, so half an hour. A stacked learner library can need hours, and the warning says so before they are spent.
 
 **What is printed** (numbers for illustration):
 
@@ -292,8 +293,8 @@ When any draw failed or was withheld, the table adds the column "Covers, of all 
 | `few_clusters`, `fixed_weights` | no | such fits are refused |
 | `experimental` | no | the check cannot stand in for a missing theorem |
 
-- `check_interval()` reads no caution and no label, changes neither, and has no field that says "pass". X413 can be built against these
-  functions and this table before X412 merges.
+- `check_interval()` reads no caution and no label, changes neither, and has no field that says "pass". X413 can be written against these
+  two functions and this table now. It merges after X412.
 
 ## 4. Tests
 
@@ -312,13 +313,15 @@ Fast tests, in `tests/unit/test_interval_check.py`:
 6. **The group.** Tied people stay together, also when all chances are equal. On a sample from the empty-group law the group is that covariate cell. On the challenge's data set (`grid.py`) it is
    the first two cells. In a comparison each arm has its own group and they move in opposite directions. Mutations: no divisor; doubling steps; one arm only.
 7. **The numbers are right.** For the arm-only fit of `grid.py` the exact coverage of each of its three populations is a binomial sum, written in the test. The rows agree within 3.5
-   simulation errors at a fixed seed. Mutation: the truth of the fitted population used in every row.
-8. **Counting.** A stub estimator that fails, withholds, covers or misses on given draws gives the exact counts, both coverages and the ranges, at 0, at all, and with none shown, and at a level of 90%.
-   A real draw with an empty arm is counted as failed, and a real draw with two people in an arm that shows an interval as shown. A `TypeError` stops the call.
+   simulation errors at a fixed seed (a unit test of its own; the screen uses the exact tests of section 5). Mutation: the truth of the fitted population used in every row.
+8. **Counting.** A stub estimator that fails, withholds, covers or misses on given draws gives the exact counts, both coverages and the ranges, at 0, at all, and with none shown. A fit at level 90% changes
+   `level` and leaves the 95% limits and ranges.
+   A real draw with an empty arm, which raises, is counted as failed, one whose refit shows no interval as withheld, and a real draw with two people in an arm that shows an interval as shown. A `TypeError` stops the call.
 9. **Nothing changes.** The result's estimates, standard errors, intervals, statuses, labels, random state and saved bytes are identical before and after. Same seed gives the same table for `n_jobs` 1 and 2.
 10. **Refusals.** One fit for each row of the table in section 1, with code and text, and no refit made. `interval_check_refusal` agrees with the call on every kind of
     `tests/unit/_capability_sweep_support.py:3758`, and every class of `_saved_result_classes()` has the method, also after a load.
 11. **Print.** Summary fixtures for the summary contract; no output holds the words "pass", "valid" or "supported".
+12. **Folds and repeats.** A fold-evaluated fit and a fit with three repeats run. The populations use the first split's predictions, and each refit keeps the folds, repeats and evaluation of the fit.
 
 ## 5. Evidence
 
@@ -331,12 +334,20 @@ new module and takes nothing from the command's output. From the fit's stored pr
 
 1. finds the groups itself, by scoring every candidate set in a plain loop;
 2. builds the populations and their truths by its own sums;
-3. draws 4,000 samples of its own per population and refits (for `grid.py`: the exact binomial sum).
+3. draws 4,000 samples of its own per population and refits. For `grid.py` it needs no draws: the coverage of the interval is the binomial sum, and an empty arm or a single kind of
+   outcome among about 1,900 treated people has a probability under 1e-15. The prototype showed all 4,000 intervals in each row.
 
-The command runs with `n_draws=4000`. **Criterion:** the same people in each group, the same list of rows, and truths equal to 1e-10. Then, row by row, four rates agree: failed, withheld, shown and covered among all draws,
-and also covered among shown. Each pair is compared by Fisher's exact test (an exact binomial test for `grid.py`) at level 0.0005, which also works at 0 and at all. With at most 13 rows and five rates, right code
-misses somewhere with probability under 0.035. A row that covers 3 points less than it should near 95% is found with probability about 0.97, one that covers 3 points more with over 0.99, and a loss of half the intervals always.
-A miss is a discrepancy to explain before anything else runs. *Controls that must fail:* a copy whose truth leaves out the group's move; one that considers only "everyone" as a group; one that drops half of the shown intervals.
+The command runs with `n_draws=4000`. **Criterion, structure:** the same people in each group (by row position), the same list of rows, and truths equal to 1e-10. **Criterion, rates:** for each row five rates agree.
+
+| rate | the two simulated data sets | `grid.py` |
+| --- | --- | --- |
+| failed, withheld, shown, each of all draws | Fisher's exact test, two-sided, at 0.0005 | exactly 0, 0 and 4,000 |
+| covered, of all draws | the same | exact binomial test against the sum, two-sided, at 0.0005 |
+| covered, of shown | the same, on the two counts of shown draws. Skipped when either side shows none: then the rate of shown draws decides | the same number as the line above |
+
+With at most 13 rows and five rates, right code misses somewhere with probability at most 0.033. With 4,000 shown on each side, a row that covers 0.92 where 0.95 is right is found with probability 0.97, and one that covers
+0.98 with over 0.99. With 2,000 shown the two are 0.63 and 0.96. A random loss of half the intervals is found with probability 1 to every printed digit. A miss is a discrepancy to explain before anything else runs.
+*Controls that must fail:* a copy whose truth leaves out the group's move; one that considers only "everyone" as a group; one that drops half of the shown intervals.
 
 **B. Does it find the known failures?** Each law: 60 data sets, the command at its default 400 draws. **Criterion:** a row under 90% in at least 48 of 60. With 42 to 47 the result is open: 60 more data sets, and 96 of 120 are needed.
 
@@ -353,22 +364,21 @@ A miss is a discrepancy to explain before anything else runs. *Controls that mus
 | a visible difference outside the group: both laws of the challenge's round two, 30,000 and 40,000 rows, 10 data sets each | 0.67, 0.76 | reported: expected to show no low row. The docs quote it as the known blind spot |
 | 5% of 2,000, chance 0.03 | 0.84 | reported: the share of data sets with a low row. The weakest known case |
 | opposite groups, ATE: the challenge's law of finding 8, 10,000 rows, 20 data sets (0.6 s a refit) | 0.68 | reported |
-| the thinnest-fold law of X391 and one of X406 | measured in the run | reported, "as fitted" row only: the fault there is in the formula |
 
 **C. Does it cry wolf?** Each ordinary law: 60 data sets. **Criterion, each law:** at most 6 of 60 have an alarm. An alarm is a row under 90%, or a row in which fewer than 90% of the draws show an interval.
 
 | law | true coverage |
 | --- | ---: |
-| good overlap: `ey1` at 200 rows; `ey1`, ATE, ATT, risk ratio at 1,000 rows; ATE with ten folds; three arms, 1,000 rows | 0.95 to 0.98 |
+| good overlap: `ey1` at 200 rows; `ey1`, ATE, ATT, risk ratio at 1,000 rows; ATE with ten folds; three arms with chances 0.5, 0.3, 0.2, 1,000 rows, difference of the second and the first | 0.95 to 0.98 |
 | DR-TMLE, 400 rows, five folds, 10 data sets (0.9 s a refit) | reported, no criterion |
-| poor overlap at 1,000 rows (`ey1` and ATE); the sound law with 4% at a chance of 0.00125 | about 0.97, 0.94. Reported, no criterion: a thin group is really open there. The docs quote the share |
+| poor overlap at 1,000 rows (`ey1` and ATE); the sound law with 4% at a chance of 0.00125 | about 0.97, 0.94. Reported, no criterion: a group there has hardly any followers. The docs quote the share |
 
-**Chance to pass, computed.** B: a law found in 90% of data sets passes with probability over 0.999, one found in 80% with 0.69, in 75% with 0.27, in 50% with under 0.0001. The prototype found
-the seven criterion laws in 83 of 84 checks. C: a law with an alarm in 3% of data sets passes with probability 0.998, at 5% with 0.97, at 10% with 0.61, at 20% with 0.03. All seven laws together pass with 0.98 at 3% each and 0.81 at 5% each. The prototype had 0 in 107, at 150 draws,
-which is noisier than 400.
+**Chance to pass, computed.** These are exact binomial sums for independent data sets. B: a law found in 90% of data sets passes with probability over 0.999, one found in 80% with 0.69, in 75% with 0.27, in 50% with under 0.0001. The prototype found
+the seven criterion laws in 83 of 84 checks. C: a law with an alarm in 3% of data sets passes with probability 0.998, at 5% with 0.97, at 10% with 0.61, at 20% with 0.03. All seven laws together, each with its own seeds, pass with 0.99 at 3% each and 0.81 at 5% each. The prototype had no low row in 107 data sets, at 150 draws,
+which is noisier than 400. It did not count draws without an interval as an alarm.
 
-**Reading.** A law that misses B gets one repair of the group rule and a full new screen with new seeds, and otherwise ends the row (section 2a). A miss in A is explained and, if it is a fault, repaired and A run again with new seeds before
-anything ships. A miss in C counts like a miss in B. No criterion is moved after the run. The cheap parts run first: A, then the two most doubtful laws of B and C, then the rest.
+**Reading.** If one or more criterion laws miss B or C, the group rule gets its one repair and the full screen runs again with new seeds. A second miss, of any criterion law, ends the row (section 2a). A miss in A is explained and, if it is a fault, repaired and A run again with new seeds before
+anything ships. No criterion is moved after the run. The cheap parts run first: A; then 0.4% of 6,000 and 1% of 4,000 from B, and 200 rows and ten folds from C; then the rest.
 **Budget.** One refit took 0.015 to 0.05 s in-sample and 0.09 s with ten folds, so a law costs 0.5 to 3 CPU-hours. The three-arm law of finding 8 and DR-TMLE take about 7 and 5 more. In all about 45 CPU-hours: two cloud runners with 4 cores, in shards by law. The script and a table
 of one line per data set and row are committed under `tests/studies/` and `tests/canonical/` by the pattern of a non-registered table, and the docs page quotes them. No R comparator.
 
@@ -402,15 +412,17 @@ No page calls a result of the check a pass, and none says that it lifts a label 
 ## 8. Order of work
 
 1. Target mapping in one function, then truth, draws, group, move, with tests 1 to 7.
-2. The call, refusals, the three functions for X413, print, with tests 8 to 11.
+2. The call, refusals, `interval_check_refusal` and `interval_check_call`, print, with tests 8 to 12.
 3. The screen: design read by the reviewer, then run.
 4. Docs, docs review, pull request.
 
 It waits for no row. X413 merges after it. No shared file with X352, X385 or X392, apart from one mixin in the result classes.
 
-## 9. Open questions
+## 9. Choices made
 
-| question | recommended answer |
+None is open. The challenge raised no objection to them.
+
+| question | answer |
 | --- | --- |
 | other outcomes in a later version? | when a user asks. A score with declared ends could follow with 0 and 1 replaced by its ends and only two values drawn. A cost cannot get the four extra rows |
 | five rows, or three? | five. With three, the group of three expected followers is missed |

@@ -1,6 +1,6 @@
 # X412: check an interval on data simulated from the user's own fit
 
-The first of three rows for [cautions](../../guide/cautions.md) (owner, 2026-12-31). Statistical. It has no wait. Library code cited at cleverly-tmle `810f4aeb`.
+The first of three rows for [cautions](../../guide/cautions.md) (owner, 2026-12-31). Statistical. It has no wait. **Where this page and [the plan](plan.md) differ, the plan holds:** the first version covers yes/no outcomes and independent rows only, prints up to five scenarios, and makes no claim about what the data allow. Library code cited at cleverly-tmle `810f4aeb`.
 
 **`result.check_interval()`** is new and comes first (X412). It draws rows or clusters from the user's data, treatments from the fitted treatment model and outcomes from the fitted outcome model with the fitted effect. It refits the same analysis each time and prints coverage with its simulation error, the failed and withheld refits, and what it assumed. It never prints a pass and never removes a caution.
 
