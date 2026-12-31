@@ -915,3 +915,14 @@
 {"study": 16, "n": 10, "first": 10729, "last": 10801, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.13125215, "switches": [], "errors": [], "cpu": 21.104}
 {"study": 16, "n": 10, "first": 10809, "last": 10881, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.10950881, "switches": [], "errors": [], "cpu": 34.6}
 {"study": 16, "n": 10, "first": 10889, "last": 10961, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.11818057, "switches": [], "errors": [], "cpu": 30.414}
+{"study": 16, "n": 10, "first": 10969, "last": 11041, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.14498209, "switches": [], "errors": [], "cpu": 29.548}
+{"study": 16, "n": 10, "first": 11049, "last": 11121, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.11661025, "switches": [], "errors": [], "cpu": 41.476}
+{"study": 16, "n": 10, "first": 11129, "last": 11201, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.12224256, "switches": [], "errors": [], "cpu": 43.128}
+{"study": 16, "n": 10, "first": 11209, "last": 11281, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.09362193, "switches": [], "errors": [], "cpu": 48.445}
+{"study": 16, "n": 10, "first": 11289, "last": 11361, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.24234308, "switches": [], "errors": [], "cpu": 52.918}
+{"study": 16, "n": 10, "first": 11369, "last": 11441, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.0913521, "switches": [], "errors": [], "cpu": 52.055}
+{"study": 16, "n": 10, "first": 11449, "last": 11521, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.17633317, "switches": [], "errors": [], "cpu": 53.145}
+{"study": 16, "n": 10, "first": 11529, "last": 11601, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.09373847, "switches": [], "errors": [], "cpu": 50.211}
+{"study": 16, "n": 10, "first": 11609, "last": 11681, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.09301378, "switches": [], "errors": [], "cpu": 51.486}
+{"study": 16, "n": 10, "first": 11689, "last": 11761, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.09634434, "switches": [], "errors": [], "cpu": 52.169}
+{"study": 16, "n": 10, "first": 11769, "last": 11841, "reads": 50, "empty": 0, "eligible": 40, "maximum": 0.10853931, "switches": [], "errors": [], "cpu": 49.684}
