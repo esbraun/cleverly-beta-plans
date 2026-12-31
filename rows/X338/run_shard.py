@@ -7,9 +7,11 @@ missing draws.  After a limit or a failed draw it only repeats its answer.
 One program holds the lock of a shard.  A run whose program is killed dies with it, and a new call
 first ends any process that is left of it.
 
-It returns 0 when every draw of the shard is there, 3 when a limit stopped it, 4 when a draw was
-recorded as failed, 5 when another call holds the shard, and the code of the run otherwise (an
+It returns 0 when every draw of the shard is there, 3 when a limit stopped it, 4 when a draw failed, 5 when another call holds the shard, and the code of the run otherwise (an
 exception, such as a failed comparison).
+A draw of the stream ``Rare`` whose followers separate the outcome has no maximum likelihood fit.  The
+run records it and goes on, up to ``SEPARATED`` such draws a shard (``rare-failures.md``).
+
 ``<out>/shard-<i>.limits.json`` keeps the hours and CPU hours over all calls.
 A call that was interrupted is charged for the time that its last reading can have missed.  For a
 lost machine, ``--lost-hours`` adds the hours since the archive that was unpacked.
@@ -38,6 +40,8 @@ THREADS = ("OMP", "OPENBLAS", "MKL")
 TICK, PAGE = os.sysconf("SC_CLK_TCK"), os.sysconf("SC_PAGE_SIZE")
 
 
+#: Recorded failures of ``Rare`` that a shard may hold.  About 2.5 are expected.
+SEPARATED = 15
 MARK = "X338_SHARD"
 
 
@@ -76,8 +80,13 @@ def usage(session: int) -> tuple[float, float]:
     return cpu, memory
 
 
-def failed(checkpoints: Path, seen: set[Path]) -> str:
-    """The first recorded failure among the draws that were not read yet."""
+def separated(record: dict[str, str]) -> bool:
+    """Whether a failure is the one that is expected in the stream without a gate."""
+    return "/Rare__" in record["group_id"] and "information matrix is singular" in record["message"]
+
+
+def failed(checkpoints: Path, seen: set[Path], rare: list[str]) -> str:
+    """The first failure that stops the run among the draws that were not read yet."""
     for path in checkpoints.rglob("*.pkl.gz"):
         if path in seen:
             continue
@@ -88,7 +97,11 @@ def failed(checkpoints: Path, seen: set[Path]) -> str:
             continue  # not finished yet
         seen.add(path)
         if record is not None:
-            return json.dumps(record)
+            if not separated(record):
+                return json.dumps(record)
+            rare.append(record["replicates"])
+            if len(rare) > SEPARATED:
+                return f"of Rare, number {len(rare)}: {json.dumps(record)}"
     return ""
 
 
@@ -133,7 +146,8 @@ def main() -> int:
         print(f"stopped: a limit was reached before, {start}")
         return 3
     seen: set[Path] = set()
-    if text := failed(folder / "checkpoints", seen):
+    rare: list[str] = []
+    if text := failed(folder / "checkpoints", seen, rare):
         print(f"stopped: a failed draw {text}")
         return 4
     command = [sys.executable, "-W", "ignore"]
@@ -165,7 +179,7 @@ def main() -> int:
                 "open": 1.0,
             }
             save(book, now)
-            if text := failed(folder / "checkpoints", seen):
+            if text := failed(folder / "checkpoints", seen, rare):
                 stop, code = f"a failed draw {text}", 4
             elif now["cpu_hours"] >= cpu_hours:
                 stop, code = f"{now['cpu_hours']:.2f} CPU hours", 3
@@ -182,10 +196,10 @@ def main() -> int:
                 run.wait()
     now["open"] = 0.0
     save(book, now)
-    if not stop and (text := failed(folder / "checkpoints", seen)):
+    if not stop and (text := failed(folder / "checkpoints", seen, rare)):
         stop, code = f"a failed draw {text}", 4
     print(f"stopped: {stop}" if stop else f"the run returned {run.returncode}")
-    print(f"{now}, {len(seen)} files read")
+    print(f"{now}, {len(seen)} files read, separated draws of Rare: {sorted(rare, key=int)}")
     return code if stop else run.returncode
 
 
