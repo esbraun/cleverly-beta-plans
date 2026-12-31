@@ -36,4 +36,4 @@ Two points of the second attempt the plan still has to settle:
 
 **Location as well as unit.** The scope's own example, a time stamp in nanoseconds, has a large level and a small spread. The witness $1+10^{-8}B$ fails for the same reason. Dividing by the largest absolute value does not help either. Try the centred and scaled score, $z=(s-\bar s)/\mathrm{sd}(s)$ over the rows of positive weight, in the fit, the projection and the correction. The span of $(1,s)$ is that of $(1,z)$. The slope and its curve convert by the spread alone. The intercept converts through $\bar s$ and is badly determined when the level is far from 0; say what is reported then. When the spread is lost in the rounding of the input itself, the score counts as constant.
 
-**Not in this row:** the working models that refuse a covariate in extreme units ([X388](../X388/scope.md)).
+**Not in this row:** the working models that refuse a covariate in extreme units ([X388](../../archive/closed/2026-12-31-X388.md)).
