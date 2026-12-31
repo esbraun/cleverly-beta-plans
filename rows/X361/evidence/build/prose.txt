@@ -1,0 +1,149 @@
+
+3 sentence(s) over 30 words.
+     3  longest  42w at line 83    docs/technical-reference/dr-tmle/diagnostics.md
+    line 83, 42w: The constructions do not fit the same regressions, so they cannot report under the same na
+    line 91, 42w: **Where you cannot argue the rate conditions, do not treat the interval as settled.** Use 
+    line 56, 41w: *And a row that is neither.* A fit guarding one nuisance solves one of the two extra equat
+  Split one only where it carries more than one idea.
+
+12 sentence(s) over 30 words.
+    12  longest  73w at line 141   docs/technical-reference/dr-tmle/index.md
+    line 141, 73w: $$ \begin{aligned} Q_r(a, w) &= E[\,Y - \hat Q(a, W) \mid A = a,\ \hat g(a\mid W) = \hat g
+    line 239, 47w: They are an independent solve of the canonical package's own mechanism score equation arm 
+    line 254, 44w: Its *evidence* is that it has since been checked against Theorem 1's own appendices at a n
+    line 3, 38w: The pages beneath it carry the production contract: the supported estimands and refusals, 
+    line 168, 38w: ** is crossed, and the crossing runs through to the curve.** guards against a misspecified
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  39w at line 67    docs/technical-reference/dr-tmle/nuisance-conditions.md
+    line 67, 39w: **A flexible primary nuisance does not buy a flexible reduction.** The reductions are on o
+    line 34, 33w: **A flexible learner for the consistent nuisance does not buy the one-wrong interval.** It
+  Split one only where it carries more than one idea.
+
+7 sentence(s) over 30 words.
+     7  longest  45w at line 15    docs/technical-reference/dr-tmle/supported-estimands.md
+    line 15, 45w: The targeted margins are **not renormalised**, and the reason is that what this estimator 
+    line 8, 40w: For multiple levels, the univariate implementation follows R 's armwise construction ( , )
+    line 26, 39w: Because the two-arm route differs from the armwise one, the estimator is not continuous in
+    line 15, 38w: They are not inert, and the estimate does see them: the next round's equation (8) divides 
+    line 157, 37w: The mechanism they condition on and divide by must be the mechanism, which holds because t
+  Split one only where it carries more than one idea.
+
+21 sentence(s) over 30 words.
+    21  longest  53w at line 182   docs/technical-reference/dr-tmle/targeting.md
+    line 182, 53w: Measured on the paper law at over 120 draws per nuisance regime, under the package's drawn
+    line 117, 46w: The theorem's hypotheses are conditions on the returned collection, not on the route. impl
+    line 143, 46w: **The three equations do not pin down a single answer when the outcome regression is missp
+    line 151, 46w: The reported differs for the reason it always did, and that part stands: the exit conditio
+    line 210, 46w: The mechanism rows keep the default bar. in checks a one-step fit in each order and a miss
+  Split one only where it carries more than one idea.
+
+14 sentence(s) over 30 words.
+    14  longest  64w at line 821   docs/technical-reference/dr-tmle/theorem.md
+    line 821, 64w: A declared retention column holds each unit's value at the arm it received, while $H_A$ di
+    line 794, 57w: The drift identity of Theorem 1 then holds to second order in each branch: with the hazard
+    line 794, 45w: The implementation uses the corrected forms: $D_R = +\sum_k A J_k H_R(k)\{R_k - g_R(k)\}$;
+    line 787, 44w: The auxiliary regressions are univariate: each regresses a residual or an indicator on one
+    line 806, 42w: A declared factor (a known treatment mechanism, declared censoring probabilities, or a nod
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  38w at line 14    docs/technical-reference/dr-tmle/validation-programme.md
+    line 14, 38w: This page's claims rest on a closed programme of six pieces: a theoretical audit against t
+    line 60, 38w: In an exploratory binary experiment with a misspecified main-effects outcome regression, f
+    line 31, 36w: A localized cause for that shortfall: a six-contrast construction ablation over 2,496 fits
+  Split one only where it carries more than one idea.
+docs/technical-reference/inference.md:2008  paragraph-length  9 sentences: A contrast inherits the status of its inputs...
+docs/technical-reference/inference.md:2580  paragraph-length  7 sentences: An entry is keyed on the fit family, the pan...
+docs/technical-reference/inference.md:2745  paragraph-length  7 sentences: , or on a study, replaces the cluster
+
+241 sentence(s) over 30 words.
+   241  longest  80w at line 425   docs/technical-reference/inference.md
+    line 425, 80w: A contrast combines its arms by their residual shares: $m = 1 + \sum_a s_a (m_a - 1)$ with
+    line 495, 74w: **Gated:** calibration and coverage on supported fits, pooled coverage in the bands just a
+    line 1611, 65w: The share is that of the arm whose rows carry the weight: for the ATT of $a$ against $r$ i
+    line 2228, 64w: Several choices are conventions with no theorem behind them: comparing $\lfloor K+0.5\rflo
+    line 407, 63w: For an arm with clever covariate $h_i$ (such as $1/\hat g_a(W_i)$) and observation weights
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  70w at line 14    docs/technical-reference/method-evidence/dr-tmle-foldwise.md
+    line 14, 70w: A paired probe of 132 committed draws of each cell that the screen marked, at both version
+    line 8, 37w: A paired probe of two draws of both versions moves the standard errors by less than 0.05 p
+    line 144, 33w: <!-- generated: result --> 9 of 9 primary checks passed. 13 of 13 scored property checks p
+  Split one only where it carries more than one idea.
+
+4 sentence(s) over 30 words.
+     4  longest  70w at line 13    docs/technical-reference/method-evidence/dr-tmle-one-inconsistent-nuisance.md
+    line 13, 70w: A paired probe of 300 committed draws of each cell that the screen marked, at both version
+    line 79, 39w: A red C cell is finite-sample only when its SE-ratio interval contains the planning ratio 
+    line 7, 37w: A paired probe of two draws of both versions moves the standard errors by less than 0.1 pe
+    line 125, 33w: <!-- generated: result --> 3 of 3 primary checks passed. 19 of 19 scored property checks p
+  Split one only where it carries more than one idea.
+
+1 sentence(s) over 30 words.
+     1  longest  39w at line 7     docs/technical-reference/method-evidence/known-mechanism-dr-tmle.md
+    line 7, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.999 
+  Split one only where it carries more than one idea.
+
+65 sentence(s) over 30 words.
+    65  longest  97w at line 642   docs/technical-reference/nuisance-learners.md
+    line 642, 97w: It is a condition of the estimator's theorem (the Donsker class of an in-sample fit, read 
+    line 399, 69w: Fits that only select run under an explicit not-kept frame: a learned rule's inner cross-f
+    line 741, 69w: The pricing rows , and and the hazard row fit a correctly specified density with finitely 
+    line 527, 68w: Before the first check, every refitting check is priced from the refit preview of the esti
+    line 476, 64w: X130 Part D reaches a mediation fit (static or incremental), a continuous-time survival fi
+  Split one only where it carries more than one idea.
+docs/technical-reference/point-treatment-tmle.md:1249  paragraph-length  7 sentences: The residual in standard errors is $\lvert P...
+docs/technical-reference/point-treatment-tmle.md:1447  paragraph-length  7 sentences: By the Cauchy-Schwarz inequality, $\lvert a^...
+docs/technical-reference/point-treatment-tmle.md:3160  paragraph-length  8 sentences: **The label.** Every fit of the optimal valu...
+
+295 sentence(s) over 30 words.
+   295  longest 168w at line 4143  docs/technical-reference/point-treatment-tmle.md
+    line 4143, 168w: With $D = 8nw$ the bytes of one design of $n$ rows and $w$ columns (the wider of the outco
+    line 4278, 93w: A fit under about 100 MiB whose band the fit skips, such as a clustered fit with a Student
+    line 4164, 73w: On the binned density's route it is the fold's hazard table on the grid the fit reads (the
+    line 908, 72w: **Evidence.** checks the curve as the Gateaux derivative on an exact law with mutation con
+    line 790, 71w: The sampling tilt fits $\operatorname{logit}\pi_\epsilon = \operatorname{logit}\pi + \epsi
+  Split one only where it carries more than one idea.
+docs/user-guide/assessment.md:667  unlinked-claim  An estimand you name that the fit never reported is such...
+docs/user-guide/assessment.md:802  paragraph-length  8 sentences: Longitudinal results provide cumulative supp...
+docs/user-guide/assessment.md:989  unlinked-claim  The curve refuses any other name, and it refuses an empty...
+
+59 sentence(s) over 30 words.
+    59  longest 103w at line 313   docs/user-guide/assessment.md
+    line 313, 103w: Each row carries one status, and the technical reference lists them all. and belong to che
+    line 567, 80w: With , its gives, for each regimen and horizon, the weight the network's prediction took a
+    line 373, 63w: The estimate is an average of one contribution per row. is how many equal contributions wo
+    line 608, 63w: The column names the group a check belongs to, with for the required checks, for further c
+    line 690, 63w: The truncation curve and the refutation tests are not available for it yet, and the report
+  Split one only where it carries more than one idea.
+docs/user-guide/methods-learners.md:1405  unlinked-claim  A longitudinal fit refuses a point-only control such as i...
+
+84 sentence(s) over 30 words.
+    84  longest  80w at line 306   docs/user-guide/methods-learners.md
+    line 306, 80w: Let the data choose the treatment and censoring models says when it helps, what the study 
+    line 1031, 58w: On one core, with five folds and five time points, the chain took about 1 second with a qu
+    line 759, 57w: The first four run by default, on a dose fit the density and balance checks too, and the h
+    line 841, 57w: The history test asks whether each yes-or-no or categorical treatment, censoring or compet
+    line 1018, 55w: The defaults follow the published Deep LTMLE network with two exceptions, each measured in
+  Split one only where it carries more than one idea.
+
+35 sentence(s) over 30 words.
+    35  longest  99w at line 172   docs/user-guide/refutation.md
+    line 172, 99w: Three tests replace the outcome with one where we know the answer, and each refits hundred
+    line 75, 69w: On a point-treatment or longitudinal fit (not a continuous-time survival fit, which can ge
+    line 659, 65w: Pass the key of the estimate you test as , such as , because the default is not a longitud
+    line 252, 58w: A nonzero effect then differs from row to row, and because the test keeps your rows and re
+    line 94, 56w: On a continuous-time survival law with 1,000 rows and five folds it rejected a cross-fitte
+  Split one only where it carries more than one idea.
+
+36 sentence(s) over 30 words.
+    36  longest  58w at line 405   docs/user-guide/sensitivity.md
+    line 405, 58w: The last table puts the covariates you named in on the grid's scales: on the treatment axi
+    line 580, 57w: They perturb the mean outcome of each treatment group (arm) and their contrasts and ratios
+    line 540, 52w: The bounds cover fits of one treatment given once with (the default method), (a variant wh
+    line 418, 49w: Here sits at 0.26 on the treatment axis and 1.10 on the outcome axis, beyond the largest v
+    line 443, 48w: The default estimator of it is doubly robust in a narrow sense: its error is second order 
+  Split one only where it carries more than one idea.

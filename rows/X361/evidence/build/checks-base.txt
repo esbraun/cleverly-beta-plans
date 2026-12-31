@@ -1,0 +1,14 @@
+True ordinary ('Q', 'g') labels supported supported supported solved True warnings [] estimates 62fe9cc0919bf96e11825c6216eb706d982db1a3a22963aedc2015edf535cfae
+True ordinary () labels supported supported supported solved False warnings [] estimates e11dc3aed18530826b9709928a4899ec02f8b23a3607f9d9102265590fc77d92
+True strata ('Q', 'g') labels experimental experimental experimental solved True warnings [] estimates c627535c6de325572a1b5e3e0f2741404b0b8aeddda02338080eacb8b65fea4b
+True strata () labels experimental experimental experimental solved False warnings [] estimates 21d2d887d60b4b5dcd937461031f46fca5c877dac5be68be4cb820e46b5fcc4e
+True clusters ('Q', 'g') labels experimental experimental experimental solved True warnings [] estimates 5a0599be6ca619c88759f2f89158a29caa73f368ca66712f0df2e5e919fa5651
+True clusters () labels experimental experimental experimental solved False warnings [] estimates 2360865adc9afb954491f7c3325c23fe5663831ac7a8e4b2a4d2d977ced47364
+True weighted ('Q', 'g') labels experimental experimental experimental solved True warnings [] estimates f254bd5f802e6705d3e3678e0cf5da781ef0d7411b2119a69fa687933f756b3e
+True weighted () labels experimental experimental experimental solved False warnings [] estimates 75c005404d8c5d8924ba5cd2bc980c2bad67ce40eb361ecf8d31dd3f0e96ba5d
+True missing ('Q', 'g') labels experimental experimental experimental solved True warnings [] estimates 8fa1915640bb67a38f2569c6aa0ef1e3d3d92559510870923e22e41427c91380
+False ordinary ('Q', 'g') labels experimental supported experimental solved True warnings [] estimates 73a25f99a1d75e071ff77e30e2fef91e9c99b16100fbb3914653020c32d1635c
+False strata ('Q', 'g') labels experimental experimental experimental solved True warnings [] estimates 8693a31a5cc12538fdb4ac886dc659749a61cefc74cb2c80cfd3ebce980d7dbf
+False clusters ('Q', 'g') labels experimental experimental experimental solved True warnings [] estimates 8c8db1e7f0f2a1a6e28b38d55c4d2ee64ff2e6ce1b9cfa20cb35cfe2bbb306ad
+False weighted ('Q', 'g') labels experimental experimental experimental solved True warnings [] estimates d34ab25f40936f92eb887faef2c6b981af0678de8577aaeadcabe96ba5cba0a8
+False missing ('Q', 'g') labels experimental supported experimental solved True warnings [] estimates 8f31865a819eb581cc0ef069b39ba8c10b629c5b17df6fe20350c42aad7c3eab

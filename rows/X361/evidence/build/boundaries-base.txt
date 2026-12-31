@@ -1,0 +1,23 @@
+missing ('experimental', 'experimental', 0.06911132347788296)
+missing with conditions ('experimental', 'experimental', 0.06911132347788296)
+composite ('experimental', 'experimental', 0.0638749231849125)
+composite with conditions ('experimental', 'experimental', 0.0638749231849125)
+changed guard sweep CapabilityError a guarded DR-TMLE truncation curve refits the reduced regressions under this estimator's reduction settings, and it refuses those settings: the estimator's reduction construction differs from the fitted one: guard=('Q',) (fitted ('Q', 'g')). Fit again with these settings, or restore the fitted ones.
+other estimator ValueError these nuisances carry reduced-dimension regressions, so the targeting step has two further score equations to solve, and solving them refits those regressions against the targeted pair, which a TMLE has no learners for. Retarget with the DRTMLE that fitted them, or drop `reduced` to report a plain TMLE under a plain TMLE's name.
+zero (('Q', 'g'), -0.02214644262518639, 'influence_curve', 'experimental', True, 14)
+strata (('Q', 'g'), 0.1025813414668228, 'influence_curve', 'experimental', True, 20)
+one (('Q', 'g'), 0.49975781740929914, 'constant_arm_cell_plugin', 'supported', True, 14)
+allone DataError the binary outcome 'Y' is 1 on every row the outcome regression is fitted on, so there is no outcome regression to learn: a classifier needs both outcome values. Collect observations with outcome 0. Requested alone, the natural-course mean NaturalCourseMean() of a complete outcome needs no outcome regression and reports the constant.
+zeroarm DataError A takes only one value; a treatment needs at least two levels for a counterfactual contrast to be defined
+cap (('Q', 'g'), 0.016507561531554915, 'influence_curve', 'experimental', True, 14)
+estimated_g_cap (('Q', 'g'), 0.07972260134246267, 'influence_curve', 'supported', True, 14)
+bi (('Q', 'g'), 0.08906688877653901, 'influence_curve', 'experimental', True, 14)
+bi_unused (('Q', 'g'), 0.062150690148965015, 'influence_curve', 'experimental', True, 14)
+step CapabilityError targeting='one_step' and reduced_crossfit='foldwise' are not combined. The foldwise construction moves one slab of primary arrays per fold by the same steps the fitted arrays take, and the one-step walk takes up to 20,000 of them with an adaptive length. This is a cost decision rather than a derivation. Use targeting='iterative', which is the defau
+twofold CapabilityError reduced_crossfit='foldwise' leaves two folds out at a time -- the fold being predicted and the fold being trained on -- so it needs at least three; got n_folds=2. Pass n_folds=3 or more, or reduced_crossfit='pooled' (R drtmle's cvFolds construction, which lets each fold's data reach its own reduced regressions).
+base (('Q', 'g'), 0.8879181528127889, 'influence_curve', 'experimental', True, 14)
+units (('Q', 'g'), 8.879181528127907, 'influence_curve', 'experimental', True, 14)
+multi (('Q', 'g'), 0.2081229861342106, 'influence_curve', 'experimental', True, 20)
+companion (('Q', 'g'), 0.01650756163904682, 'influence_curve', 'experimental', True, 14)
+sample CapabilityError mechanism_law="sample" estimates the weight-tilted treatment mechanism, and DRTMLE with a non-empty guard= fits reduced regressions on the mechanism that treats a declared mechanism as fixed in every fold. Fit without treatment_probabilities=; the treatment learner, fitted by weighted loss, estimates the same weight-tilted mechanism, and this estim
+estimated_w (('Q', 'g'), -0.02214644262518639, 'estimated_weight_plugin', 'experimental', True, 14)
