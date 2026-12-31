@@ -1,6 +1,6 @@
 # X410: rounding can join two cuts of the node reach and narrow the interval
 
-Opened on 2026-12-31 from the [second reading of X382's merge](../X382/merge-reading-2.md). Checked on cleverly-tmle main `810f4aeb`. It came with X353.
+Opened on 2026-12-31 from the second reading of X382's merge. Checked on cleverly-tmle main `810f4aeb`. It came with X353.
 
 **What is wrong.** `cell_reach` (`src/cleverly/inference/node_variance.py`) rounds each row's order to nine significant digits, so that rows equal up to numerical noise share a cut.
 Two groups whose orders differ by less than that can land on one value or on two, depending on the last bit. When they land on one, a group with mass and no follower is hidden behind the followers of the other,

@@ -1,28 +1,15 @@
 # X379 — Recover finite polynomial propensity fits
-Rev 1, 2026-12-30
+Rev 2, 2026-12-31. Ready to build. [Amendment checks](independent-plan-review-check.md).
 
 ## 0. Sources read
 
-Library anchors below are at `65054849c4e3a314496f4161411c34eb5f405296`. Relative source paths
-start at `src/cleverly/`. Probes and their output live beside this plan in `probes/`.
-
-- `learners/parametric.py:67-226,252-314,390-470` defines the diagnostics, weighted solve,
-  probability interface, clipped polynomial and derivative. `estimators/ep.py:78,286,629`
-  imports the same solver, including a fixed offset.
-- `estimators/ctmle.py:2402-2442,4145-4219,4393-4484,6075-6161` records fits by arm and fold.
-  `estimators/_oat_stack.py:341-370,443-496,563-626,640-734,852-902,980-1045` reconstructs
-  probabilities and derivatives, solves the triangular system and checks its blocks and path.
-- `docs/technical-reference/collaborative-tmle.md:1066-1156,1325-1369` gives the existing
-  claim, assumptions, score system, remainder and limits. Only finite-dimensional identities
-  below are needed. No external paper used or independently verified.
-- `CLAUDE.md:20-76`, `docs/roadmap.md:228-244,367-383`,
-  `docs/architecture-invariants.md:33-108`, `docs/development/contributing.md:130-164`,
-  `docs/development/testing-strategy.md:140-156,315-332` and
-  `docs/development/method-benchmarking.md:680-699` govern witnesses, parity and reruns.
-  X379 is a plans row. No matching entry in this library roadmap.
-- Plans `rows/X379/scope.md` and all opening probes, `rows/X388/plan.md:34-48`,
-  `guide/early-challenge.md`, `guide/science.md`, `guide/studies.md:243-379` and
-  `guide/step-prompts.md:75-141`. X388 motivates trying stable coordinates only after failure.
+Checked at `810f4aebbc2b856677c9b838e4770b27380f66d1`, including X369 changes to support
+and summary. Source paths start at `src/cleverly/`. Probes live in `probes/`.
+`learners/parametric.py:67-226` defines diagnostics and Newton, shared with
+`estimators/ep.py:78,286,629`. Per-arm records in `estimators/ctmle.py:4145-4241,4375-4486`
+feed `estimators/_oat_stack.py:341-370,443-496,563-626,640-734,852-902,980-1045`.
+The interval claims and assumptions are in
+`docs/technical-reference/collaborative-tmle.md:1066-1156,1325-1369`.
 
 ## 1. Scope
 
@@ -31,22 +18,15 @@ the nominally singular −7 and −9, SD .1 cases. Preserve its declared degree,
 raw coefficients and score. Carry the numerical coordinates through the existing interval.
 No switch, penalty, feature selection, change to outcome fits, EP, targeting, support or bootstrap policy.
 
-Keep S3. `reproduce.py` on seeds 0–199 per cell, 400 rows each, gave these refusal counts.
+Keep S3. A direct failure raises DataError suggesting separation and gives no estimate
+or interval. The review observed 769/800 refusals (96%) at −4/.1, n=4000 with one
+covariate and five folds. Its 12% at −2/0, n=1000 with three covariates did not
+replicate exactly. Haswell gave 83/500 (16.6%) with five folds. At the actual ten-fold
+default (`estimators/tmle.py:2420-2423`), the first 100 seeds gave 96 and 20 refusals
+on Haswell, 100 and 32 on Sandybridge respectively. These rates describe those laws.
 
-| centre, SD | Haswell | Sandybridge |
-| --- | ---: | ---: |
-| ordinary controls, centre 0 or SD 1, six cells | 0/1200 | 0/1200 |
-| −4, .1 | 90 | 113 |
-| −4, .3 | 0 | 5 |
-| −7, .3 | 24 | 43 |
-| −9, .3 | 41 | 75 |
-| −7 and −9, .1 each | 200 each | 200 each |
-
-These are paired stress frequencies. User prevalence is unknown. Today a direct failure
-raises `DataError` suggesting separation, with no estimate, interval, label or warning.
-`visible.py` saw nine such C-TMLE failures on Haswell. Ordinary seed 0 gave ATE .00549446
-[.00247775, .00854699], `sparse_arm_plugin`, no warning. Successful parents can already
-omit a candidate or draw. Their sensitivity matters even when the direct failure is visible.
+Recover numerical singularities subject to §2. Accept changes to otherwise successful
+parents through retained candidates and bootstrap draws. Do not share code with X388.
 
 Keep existing validation messages. For the new branches use `DataError` with prefix
 `ParametricMechanism: ` and these exact suffixes in the order specified below.
@@ -55,7 +35,7 @@ Keep existing validation messages. For the new branches use `DataError` with pre
 2. `complete or quasi-complete separation on positive-weight rows. No finite maximum exists.`
 3. `singular polynomial design. Too few distinct positive-weight logits for this degree.`
 4. `the centered polynomial fit is numerically unresolved. Check the spread and weights.`
-5. `the fitted polynomial cannot be represented accurately on the original coefficient scale.`
+5. `the fitted polynomial is unresolved at the rounding scale of the input predictions.`
 
 ## 2. Theory and exact rule
 
@@ -68,8 +48,9 @@ score T′U and information T′IT. A full rank design makes the loss strictly c
 finite coefficients. Near-parallel raw columns can fail a numerical rank test despite this.
 
 **Admission.** Only on `type(self) is ParametricMechanism`. Preserve design, target, weight,
-length, range and positive-total validation before numerical recovery. Reject nonfinite
-design or total with 1. Use the already clipped float64 v column. On w>0 sort distinct
+range and positive-total validation before numerical recovery. After `_fit_weights` require
+one flattened target per row (DataError, same prefix, `expected one target per row.`).
+Reject nonfinite design or total with 1. Use the already clipped float64 v column. On w>0 sort distinct
 v by exact equality. A knot is pure 0 or 1 only if every y there equals that endpoint.
 All other knots are mixed, including any interior response. Compute
 
@@ -114,12 +95,21 @@ or data errors, or on a failed downstream stack.
    No extra accepted update or projection helper. Fail any check, nonfinite intermediate,
    overflow, invalid operation, zero division, solve error or retry DataError with 4.
    Allow underflow subject to those checks. Do not leak numerical warnings.
-3. Compose `Polynomial(b)(Polynomial([-m/s,1/s])).coef` with numpy.polynomial and
-   right-pad with zeros to d+1. Reject arithmetic failure, nonfinite coefficients or
-   evaluations, or max |zγ−η| > 1e−8 on positive training rows with 5. Both 1e−8 checks
-   are numerical tolerances in log odds. A perturbation of that size changes expit by
-   at most 2.5e−9 since its derivative is at most 1/4. The correction is a diagnostic,
-   not an a priori error bound. Require a finite raw score norm using z, t and p.
+3. Check input resolution on positive training rows only. For clipped q, dv/dq =
+   1/[q(1−q)]. Relative input error ε gives a first-order logit error ε/(1−q) =
+   ε(1+exp(v)). Budget another ε|v| for rounding v. Set ε = `np.finfo(float).eps`,
+   ρ = ε max_i (|v_i|+1+exp(v_i)). Holding m,s,b fixed, dη/dv = P′(u)/s,
+   P′(u) = Σ from j=1 to d of j b_j u^(j−1), summed in increasing order.
+   Require **s > 16ρ** and **ρ max_i |P′(u_i)| / s ≤ 1e−8**, else 5.
+   Use separate maxima, including clipped knots. A flat P can hide adjacent inputs.
+   The factor 16 requires four bits of spread above the noise budget even then.
+   The second limit matches the next-step tolerance in log odds. A logit change
+   of 1e−8 changes probability by at most 2.5e−9 since expit′ ≤ 1/4. This is
+   a first-order diagnostic at fixed coefficients, with no guarantee about refitting
+   or extrapolation. Apply step 2 arithmetic failures throughout steps 3–4 as error 4.
+   Compose `Polynomial(b)(Polynomial([-m/s,1/s])).coef` with numpy.polynomial,
+   right-pad to d+1, require finite γ and finite z′[t(y−p)]/Σt. Never evaluate
+   zγ for acceptance. Cancellation in the expansion can dwarf the fitted logit.
 4. Store raw γ as `coef_` and diagnostics `coef`, the infinity norm of that raw score
    in both places, and the retry iterations, convergence and equilibrated condition.
    Store (m,s,tuple(b)) as the retry record. Predict on every row with B at stored m,s
@@ -136,7 +126,7 @@ for every other block. Keep fold training and held-out masks, mass, fluctuation,
 1e−12 diagonal condition and 1e−10 targeted-gap checks, arm failures and propagation.
 
 For the per-arm mean ψ, the existing causal assumptions and positivity still identify
-E Q₀(a,W). The stack estimates E Q*; equality to the causal target retains the conditions
+E Q₀(a,W). The stack estimates E Q*. Equality to the causal target retains the conditions
 in `collaborative-tmle.md:1141-1156`. With D block diagonal (T on rescued γ, identity
 elsewhere), θ=Dθ̃ and Ũ=D′U. The Jacobian becomes D′AD. Hence −(D′AD)⁻¹D′U =
 −D⁻¹A⁻¹U, identical in every ψ row, including its generated-design contribution.
@@ -149,26 +139,13 @@ All other withholding rules remain in force.
 
 ## 2a. Early challenge
 
-**1. Can it work?** Yes. Before designing the stack, `oracle.py` required recovery of
-55/80 Haswell and 57/80 Sandybridge sample fits (20 seeds each at −4/.1, −7/.3,
-−7/.1, −9/.1). Known centre and scale with identical Newton safeguards and estimated
-coordinates both recovered all. Against a separate QR score root initialized at true
-log odds the maximum probability errors were ≤2.28e−15 and ≤2.34e−15 respectively.
-Planting fractional means with coefficients (.2,1,−.17,.03) in known coordinates gave
-≤2.23e−16 for both. Truth here refers to the finite sample optimum for fractional
-responses. The noisy sample need not equal its generating probability.
+**1. Can it work?** `challenge.py` checks the 2,400-fit panel against a QR
+Chebyshev score root using Levenberg–Marquardt. All 555 and 636 recoveries agree
+within 1.67e−15 probability. All 1,845 and 1,764 raw successes match bytewise.
+A looser stopping rule alone cannot fix −9/.1 seed 0 (initial rcond 2.14e−13)
+or distinguish a separated cut with score 5.55e−19 (`score.py`).
 
-`small.py` finds a final relative step 1.83e−10 and score 6.74e−14 at −4/.1 seed 0.
-`score.py` accepts after exhaustion if every RMS-scaled score component is within
-64 machine eps times the weighted mean of |S_j| max(1,|S| |β|), retaining the rank
-gate. On Haswell this fits all 800 intermediate draws within 1.90e−11 probability of
-centered fits, but 0/400 narrow tails. At −9/.1 seed 0 the first rcond is 2.14e−13
-and score .0545. Relaxing the stopping rule cannot help. A separated cut also reaches
-score 5.55e−19. Keep separation independent of the score. `panel.py` recovers 555
-and 636 refusals respectively, preserving all 1,845 and 1,764 raw successes.
-
-**2. Routes.** Search `src/cleverly` and `tests/studies` for `ParametricMechanism`,
-`logistic_newton`, `FoldCoefficients`, `stack_from_fit` and generic fit adapters.
+**2. Routes.** Traced both concrete and generic callers.
 
 | route | disposition and witness in §4 |
 | --- | --- |
@@ -183,12 +160,9 @@ and 636 refusals respectively, preserving all 1,845 and 1,764 raw successes.
 
 **3. Hardest inputs.**
 
-- Tail, Haswell seed 0 at −9/.1. `stack.py` shows learner-only rescue leaves .ci
-  unavailable with DataWarning. Carrying coordinates gives ATE 2.845214e−6
-  [2.094335e−6,3.605635e−6], `sparse_arm_plugin`. Five folds, two repeats rescue 20/20
-  mechanisms and give 2.798013e−6 [1.984972e−6,3.618270e−6], `influence_curve`.
-  At SD .001 the raw conversion loses 8.07e−6 log odds and 1.97e−6 probability
-  (`binary.py`), so still refuse. At .1 the same seed loses only 1.01e−11 log odds.
+- At −9/.1 seed 0 on Haswell, learner-only recovery loses the interval (`stack.py`).
+  Stable stacking gives ATE 2.845214e−6 [2.094335e−6,3.605635e−6], `sparse_arm_plugin`.
+  At SD .001 accept the stable fit despite raw losses of 8.07e−6 log odds.
 - Ties and weights. At logits (−2,−1,0,1,2), labels 01010, d=3, L=4 and
   rcond .049605. Zero the last weight and L=3, separated. At (−2,−1,0,0,1,2)
   with 001011 the mixed centre forces a root, L=1, quasi-separated. `attack.py`
@@ -201,7 +175,7 @@ and 636 refusals respectively, preserving all 1,845 and 1,764 raw successes.
   `learners/super_learner.py:419-476,597` warns on dropped candidates and refits retained
   ones. `inference/bootstrap.py:21,177-211` counts failed draws. Preserve both policies.
 
-**4. Stop.** No merge if a separated case is accepted, an unchanged ordinary solve
+**4. Stop.** No merge if a separated case is accepted, a raw success
 moves, a previously available ordinary result or supported interval disappears, a stack
 fails the independent curve check, or either kernel still misses a finite scope case.
 Return the paired witness for independent challenge. No tolerance tuning or label change
@@ -210,13 +184,14 @@ to pass it. A second failed rule or need for new theory goes to the owner.
 ## 3. Code
 
 - `learners/parametric.py:67-93,252-298,390-470`. Add an optional immutable
-  `retry` tuple to `ParametricFitDiagnostics` default None. Use private helpers for
+  `retry: tuple[float,float,tuple[float,...]] | None = None` at the end of
+  `ParametricFitDiagnostics`. Use private helpers for
   admission, retry and centered powers, and exact-class dispatch at the shared fit call.
   Leave `logistic_newton` and `ParametricOutcome` alone. Override mechanism prediction
   only for a retry record. Preserve the public raw design and derivative methods.
 - `estimators/_oat_stack.py:640-734`. Add optional immutable `retry` grid to
   `FoldCoefficients`, None for all raw. Otherwise mirror mechanism arm-major and fold-minor
-  shape with None entries for raw fits. Copy from each arm diagnostic by k and j, keeping
+  shape with None entries for raw fits. Copy `getattr(arm_entry,"retry",None)`, keeping
   raw `mechanism`. Validate dimensions, width, finite entries and positive s. Invalid
   records raise `StackRecordError` with `invalid polynomial retry record` on stack read.
 - `estimators/_oat_stack.py:184-228,341-349,865-901`. Pass that optional grid into
@@ -225,9 +200,22 @@ to pass it. A second failed rule or need for new theory goes to the owner.
   strict mask to build B and its derivative. Use the current θ slice for multiplication,
   including perturbed θ. All-raw calls keep their existing arithmetic. No new registry
   entry or saved-version handling. `estimators/serialize.py:131,322-347` saves the record.
-- `probes/retry.py` is an in-memory numerical sketch. Its transient attributes, shortened
-  messages, source substitution and partial validation are probe machinery only. Implement
-  the typed fields, checks and failures specified above.
+- **Reader audit.** `parametric.py:298,314` currently multiplies raw γ again for
+  predict and routes predict_proba through it. Use stored coordinates on every retry
+  prediction, including cloned fits, targeting inputs and held-out calls. C-TMLE
+  (`ctmle.py:4215-4219,4375,6150-6155`) saves diagnostics and the stack. Keep raw
+  values in `coef_`, diagnostics and `record.mechanism` for display and serialization.
+  Keep the default dataclass repr. It adds retry=None or the centered record. Summary prints the learner
+  name and degree, no raw numbers (`_summary/vocabulary.py:319`, `ctmle.py:1739`).
+  Width reads degree (`_design_width.py:985`). No other runtime reader found.
+- **Two study readers.** In `tests/studies/oat_parametric_quadrature.py:286-302`
+  and `oat_multi_arm_quadrature.py:390-406`, population_fit predicts g then packs
+  `mechanism.coef_` with a raw template. Shipped curves, kappa and closed forms
+  multiply again. For each retry bind the fitted arm's m,s and degree in private
+  basis and derivative callables on ArmDesign and pack b. Share the §2 helpers,
+  leave raw arms untouched. This covers direct arm.basis calls outside _arm_state.
+- `amend.py` patches `retry.py` in memory. Implement typed fields and all specified
+  checks. Do not ship source substitution, transient attributes or audit arrays.
 
 ## 4. Tests
 
@@ -235,15 +223,20 @@ Use compact cases in existing unit modules. For natural stalls whose incidence v
 also inject one first-call numerical failure on a well-conditioned sample. Check the
 second call's actual design. Never require a specific raw failure count across kernels.
 
-1. **T1** `tests/unit/test_parametric_learners.py:97-153`. Plant the §2a fractional
-   cubic, weighted and unweighted. Assert probabilities to absolute 1e−10, the raw
+1. **T1** `tests/unit/test_parametric_learners.py:97-153`. Plant expit of the cubic
+   (.2,1,−.17,.03) on (v+9)/.1 (`oracle.py`, seed 0), with unit and linearly
+   increasing weights .4 to 1.6. Assert probabilities to absolute 1e−10, the raw
    weighted score against independent multiplication, recorded condition and next step.
    Check the three separation examples above, all 0 and all 1, alternating labels,
    mixed fractional knots, clipped duplicate logits ±30 and ±40, degree 1,2,3,4,
    nonfinite and all-zero inputs. Flip a zero row to positive to change the verdict.
    Keep a nearly separated finite fractional failure distinct from separation
    (`attack.py` uses 1e−14 and 1−1e−14). Force a tiny halved step with large residual,
-   a failed second solve and a corrupt conversion. Require 4,4,5 respectively.
+   a failed second solve and nonfinite expansion (all 4). Require 5 for ±3 spacings
+   of noise and adjacent degree-one inputs (including y=.5) at −.85, 4, 9, 13.
+   Test equality at both resolution limits. Run `challenge.py` for edge and weight
+   cases, separation and held-out predictions with doubled logit spread. Preserve
+   the existing degree-one raw success at .5 and its next float. No new raw gate.
 2. **T2** Run `panel.py` and `curves.py` controls (including `n379b.py`) against the
    finished code on both kernels. For a raw success compare dtype, shape and bytes of
    coefficients, probabilities and every numeric diagnostic against the original call.
@@ -267,11 +260,16 @@ second call's actual design. Never require a specific raw failure count across k
    generated-design block separately. Require nonzero differences exceeding tolerance
    on an interior, clipped and off-truth panel. Force every fit to retry on the ordinary
    reference law too and compare every arm curve, covariance and interval to 1e−8.
+   Follow `readers.py` on both eight-node quadratures. Force retries and poison
+   coef_ with NaN after publication. Compare g to expit(basis @ b) at 1e−10,
+   including a second prediction, and compare corrected and shipped curves to 1e−8.
+   Replay `folds.py` law 0 seed 117. Swapping the smallest scale for the largest
+   moved a probability by .490 on Haswell. Require >1e−5 under this mutation.
 5. **T5** Save/load the weighted three-repeat result and reconstruct every draw, including
    raw and rescued siblings. `attack.py` reports ATE 3.067347e−6, identical CI and draw-0
    gap 0. Exercise malformed records, a moved retarget bound, missing diagnostics,
    one failed block and unconverged fluctuation. Check sibling arm, contrasts and
-   warnings. `binary.py` at n=4000 rescued six of seven Haswell failures, one failed
+   warnings. `binary.py` at n=4000 must recover seed 0 too, formerly lost to
    conversion. Seed 2 gives ATE .0004287471, RR 1.02515847 and OR 1.02560582.
    Check ratios from arm means, intervals and status. Keep seed 1,5,7 successes equal.
 6. **T6** Reproduce §2a's parents and use `parents.py` as a forced-drop control.
@@ -282,12 +280,15 @@ second call's actual design. Never require a specific raw failure count across k
 
 ## 5. Studies
 
-`registry_scan.py` reads `tests/studies/evidence/registry.py:610`, the 251 manifests,
-their tests-side Python files and the relevant committed summary, performance and property
-rows. Three studies reference the mechanism or stack. The three design-width studies
-reference only the unchanged outcome (`tests/studies/_design_width_law.py:59,125`).
-The Riesz hits call a different function (`tests/studies/riesz_regimen.py:209,240`).
-The remaining 248 in total are off the changed path. No runner was skipped on that path.
+**All three stand.** The 21 primary rows have full counts (27,600 replications).
+All 146 property rows report zero failures. A direct refusal costs a replication.
+None of these studies can silently recover a dropped candidate or bootstrap draw.
+Thus there is no missing fit to restore across the entire record. Admitted raw
+successes keep their arithmetic. This is the reason to retain the evidence.
+
+`registry_scan.py` checked 251 manifests against `tests/studies/evidence/registry.py`,
+source and committed tables. The other 248 are off this path, including the three
+design-width studies (outcome only) and four Riesz hits (different solver).
 
 | registered slug suffix after `ctmle-oat-per-arm-parametric` | primary rows × R | property rows | paired output rows per kernel | mechanism / outcome calls per side per kernel | both kernels CPU seconds |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -295,51 +296,62 @@ The remaining 248 in total are off the changed path. No runner was skipped on th
 | `-crossfit` | 5 × 1200 | 32 | 111 | 338 / 304 | 22.08 |
 | `-extensions` | 11 × 1600 | 73 | 252 | 304 / 150 plus 6 ShippedOutcome | 49.72 |
 
-Every primary has its full count and every property row reports zero failed replicates.
-The studies fit the mechanism directly, with no dropped candidate or bootstrap rerouting
-(`tests/studies/canonical_ctmle_oat_per_arm_parametric.py:689-734,777-792`,
-`canonical_ctmle_oat_per_arm_parametric_crossfit.py:643-674,720-735` and
-`canonical_ctmle_oat_per_arm_parametric_extensions.py:918-954,1015-1031` in that directory).
-A refused learner would cost a replication (`tests/studies/evidence/replication.py:1-24`).
-No historical drop identified to restore. Both `replicates.parquet` and
-`property-replicates.parquet` are sparse-absent in all three directories. Exact historical
-movement is unverified, including whether any raw success would trip the new separation test.
+See `tests/studies/evidence/replication.py:1-24` and the three
+`tests/studies/canonical_ctmle_oat_per_arm_parametric*` runners (base 689-734,
+crossfit 643-674, extensions 918-954). The sparse checkout lacks both replicate
+parquets for each study. Individual historical decisions remain unverified.
 
-`pairs.py` reads committed scenario and cell names and reruns declared ids 0,1,2
-(`REPS=3`) on each side. `pairs-Haswell.txt` and `pairs-Sandybridge.txt` list every
-group, size, solve count including quadrature, timings and unmatched cells (none).
-All primary and property cells including bands, ladders, negative and derived controls
-were exercised. Compare within kernel. No retry, zero changed studies out of three,
-max absolute delta 0 on all returned numbers including estimates, SEs and interval fields
-where present. Coefficient bytes, diagnostics and labels matched. No claim of rerunning
-aggregate verdicts, historical bytes or every seed.
+`pairs.py` reruns ids 0,1,2 (REPS=3) on each side by committed scenario and
+cell, including quadrature and derived controls. The amendment rerun matched all
+501 rows per kernel, zero retries and no missing cells. Compare within kernel,
+including coefficient bytes, diagnostics, estimates, intervals and labels.
+Timings in the table are from the original paired screen.
 
-**All three stand.** No study fix, new claim or reason to doubt a gate. Add all three
+No study fix, new claim or reason to doubt a gate. Add all three
 manifest digests and reasons to `tests/canonical/recorded-before.md:10-20` and linked
 **Recorded before** notes. Zero new or regenerated studies, zero study CPU-hours.
-No calibration, power, comparator, joint pass calculation or sharding declaration is
-needed for this numerical repair. Do not certify a nuisance. The comparison smoke took
-119.86 CPU seconds (.0333 CPU-hour excluding imports, `totals.txt`). Budget .1 CPU-hour
-for its repeat including startup, one serial shard, one thread, within 8 hours on
-4 cores and 14 GB. Keep the two kernels sequential. Recheck before handoff. Investigate
-any changed row by seed before proceeding. A projected invalid gate requires fresh
-declaration at existing sizes and red-cell diagnosis under `guide/studies.md:243-305`.
+Budget .1 CPU-hour for the paired repeat including startup (original 119.86 CPU
+seconds excluding imports), one serial shard, one thread. Investigate any change by
+seed. A projected invalid gate requires fresh declaration at existing sizes and
+red-cell diagnosis under `guide/studies.md:243-305`.
 Never move margins or trade controls for a pass.
+
+### Recovery evidence
+
+The review measured .967 coverage in 999 recovered scaled fits at −7/.1
+(n=400), .980 in 400 with five folds, and .972 in 681 recovered binary fits
+at −4/.1 (n=4000). Its lowest was .931 in 305 five-fold recoveries at −3/.05.
+These are conditional simulation frequencies. No coverage guarantee follows.
+
+`amend.py` uses the review's `cover.py` and `coverx.py` in serial. For each
+seed a retry marks a main failure. Rev 1 refuses the fit if any retry’s
+raw gap exceeds 1e−8, and rev 2 uses the full §2 test. Count each fit once.
+Measure coverage of the quadrature ATE in returned 95% intervals conditional
+on a recovery. SE here is interval width / 3.92. See the check for kernel detail.
+
+| five folds, binary, n=4000, p=1 | main refused | rev 1 | rev 2 | covered among recovered |
+| --- | ---: | ---: | ---: | ---: |
+| −4/.1 | 776, 790 of 800 | 116, 109 | 0, 0 | 750/776, 762/790 |
+| −4/0 | 389, 397 of 400 | 75, 65 | 0, 0 | 372/389, 380/397 |
+| −3/.05 | 389, 397 of 400 | 88, 82 | 0, 0 | 365/389, 372/397 |
+
+Pairs give Haswell then Sandybridge. Among intervals lost to expansion, 270/279
+and 247/256 covered. At −4/.1, two covariates, n=1000 in sample on Haswell,
+mean SE / empirical SD was 2.92 among recoveries. Maximum SE was .241 there
+and .226 among raw successes. Keep the tail visible.
 
 ## 6. Plots and assessment
 
-No result class, fitted method, target family, estimand, engine, public option, support
-key, KINDS entry, exemption or plot matrix row added. Every existing plot, refutation,
-validation and sensitivity operation keeps its dispatch, input fields and support. They
-read the same results and labels. Numbers can follow a rescued fit or refit. Test T5/T6
-for stored and refitted paths. No operation reads a new user choice.
+Existing plots and assessments keep their support, fields and dispatch. Test saved
+and refitted results in T5 and T6.
 
 ## 7. Docs
 
 Update the module, fit and diagnostics docstrings and
 `docs/technical-reference/nuisance-learners.md:242-248,451` with the weighted retry,
-separation, conditional diagnostics and conversion limits. State that users choose
-and validate nuisances, link that page's validation tools and explain the limits of
+separation and conditional diagnostics. Explain cancellation in expanded coefficients,
+direct users to `predict` or `predict_proba` and document saved (m,s,b). Users choose
+and validate nuisances. Link that page's validation tools and explain the limits of
 estimator labels. Update `docs/technical-reference/collaborative-tmle.md:1066,1350-1369`
 with the coordinate identity, failure cases and effects on retained candidates and draws.
 Under `docs/technical-reference/method-evidence/` update
@@ -348,8 +360,7 @@ Under `docs/technical-reference/method-evidence/` update
 
 ## 8. Order and dependencies
 
-1. Independent plan challenge before library edits. Check each major or blocker and
-   repeat review if the rule changes. No dependency on X388 merging.
+1. Use this revision and its checks. No X388 dependency.
 2. Build T1–T3 with the learner and T4–T6 with the stack in one change. Run the actual
    library against the numerical probes, replacing the in-memory prototype side.
    Use absolute repository roots for `src` then the library on PYTHONPATH, one numerical
@@ -359,14 +370,3 @@ Under `docs/technical-reference/method-evidence/` update
    static tier, docs impact and docs build. Use full checkout CI for artifact-dependent
    fast tests and request full-ci for platform sensitivity. Independent finished review
    before release. Keep any unresolved rule change for the owner.
-
-## 9. Open questions and recommendations
-
-- Recover numerical singularities? Yes, subject to both stable solve and representation
-  checks. True rank loss and separation have different actionable messages.
-- Accept parent movement? Yes, only downstream of a rescued component. Keeping an
-  accidental failure would encode the processor in the selection or resampling policy.
-- Share X388 code? No. Reuse the principle of equilibrated rank and residual checks.
-  Logistic Newton already scales and iterates. A polynomial needs translation before
-  taking powers and a fold-specific transformation in the derivative.
-

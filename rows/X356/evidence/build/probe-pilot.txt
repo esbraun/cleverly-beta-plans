@@ -1,7 +1,0 @@
-point control rejected
-reported control rejected
-plugin control rejected
-base 228.08 s 45457.8 s projected
-tmle 228.67 s 45583.1 s projected
-projected two-process wall hours 12.662
-groups 154 cells 1086 paired draws 154 estimates 1366 shown 1348 max 6.681102572333684e-14

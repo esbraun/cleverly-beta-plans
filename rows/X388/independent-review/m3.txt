@@ -1,7 +1,0 @@
-0 1 [('1', False, False), ('always', True, True), ('V', False, False)]
-310 0.5 [('1', False, False), ('always', True, True), ('V', False, False)]
-2015 3 [('1', False, False), ('always', True, True), ('V', False, False)]
-20000 1 [('1', False, False), ('always', True, True), ('V', False, False)]
-0 100000000.0 [('1', False, False), ('always', True, True), ('V', True, False)]
-0 1000000000000.0 [('1', False, False), ('always', True, True), ('V', True, False)]
-0 1e-12 [('1', True, False), ('always', True, True), ('V', False, False)]
