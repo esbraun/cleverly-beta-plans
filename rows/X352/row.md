@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: study passed and registered; the registration is repaired at f5f31e6d ([report](registration-repair-report.md)) and waits for its reading; one rerun still runs; statistical
+status: study and rerun passed and registered (`ad1c307b`); the last commit waits for its reading; statistical
 owner: local builds (build), cleverly-tmle branch codex/x352
 next: read the registration of the rerun (`ad1c307b`) and the merge with main (`aa07f609`), then the pull request from claude/project-thread-dkwaqq
 ---
