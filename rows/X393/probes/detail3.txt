@@ -1,0 +1,9 @@
+iterative 1 [(5, (('one',), (('one', None, 1),), 'bounds_pinned', 1.0, (0.065, 1.0))), (7, (('one',), (('one', None, 1),), 'bounds_pinned', 1.0, (0.065, 1.0)))]
+iterative 2 [(5, (('zero', 'one'), (('zero', None, 1), ('one', None, 1)), 'bounds_pinned', 1.0, (0.065, 1.0))), (7, (('zero', 'one'), (('zero', None, 1), ('one', None, 1)), 'bounds_pinned', 1.0, (0.065, 1.0)))]
+one_step 1 [(5, (('one',), (('one', None, 1),), 'max_iter_reached', 1.0, (0.065, 1.0))), (7, (('one',), (('one', None, 1),), 'max_iter_reached', 1.0, (0.065, 1.0)))]
+one_step 2 [(5, (('zero', 'one'), (('zero', None, 1), ('one', None, 1)), 'max_iter_reached', 1.0, (0.065, 1.0))), (7, (('zero', 'one'), (('zero', None, 1), ('one', None, 1)), 'max_iter_reached', 1.0, (0.065, 1.0)))]
+False -0.3333630171499574 0.05746373451311155 (-0.4739717101411388, -0.19275432415877605) unmeasured_estimand_plugin experimental
+False 8.956108061278549 0.35101080812201557 (3.7940849359927333, 21.141295716488994) unmeasured_estimand_plugin experimental
+True -0.3333630171499574 0.05746373451311155 (-0.4739717101411388, -0.19275432415877605) unmeasured_estimand_plugin experimental
+True 8.956108061278549 0.35101080812201557 (3.7940849359927333, 21.141295716488994) unmeasured_estimand_plugin experimental
+CPU seconds 81.09375

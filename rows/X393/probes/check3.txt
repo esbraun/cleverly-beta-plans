@@ -1,0 +1,13 @@
+90000 0.08 True True [1, 2] ('mean', 'one', None, 1, 1) (0.003684252828445568, 0.08011627239880628) True
+90000 0.08 False True [] None (-0.027300613577503463, 0.11098921047590687) True
+truth would flag bounded-only miss False
+412 0.1 True True [5, 7] ('hazard', None, 1, 'bounds_pinned') (0.04051071817200945, 0.09309090661314036) False
+412 0.1 False True [] None (0.024587320929675853, 0.10902919664248403) True
+truth would flag bounded-only miss True
+90000 0.1 True True [] None (-0.01515671245126235, 0.14197238073354895) True
+90000 0.1 False True [] None (-0.014039312684163835, 0.1419623083741056) True
+truth would flag bounded-only miss False
+393 0.32 True True [] None (0.2904349567514088, 0.6697125450680177) True
+393 0.32 False True [] None (0.2904348230316379, 0.6697126784766553) True
+truth would flag bounded-only miss False
+CPU seconds 1.1875
