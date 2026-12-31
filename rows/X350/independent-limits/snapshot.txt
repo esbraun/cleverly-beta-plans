@@ -1,4 +1,0 @@
-        for key,e in r.estimates.items():
-            payload = np.asarray(e.influence_curve)
-            assert np.isfinite(payload).all() and np.isfinite(e.psi) and np.isfinite(e.variance)
-            snapshot[(i,tag,key)] = (e.psi,e.variance,payload.copy(),e.reference_df,e.small_sample_df,e.inference,e.support.label)
