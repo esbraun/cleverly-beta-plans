@@ -1,0 +1,561 @@
+........................FF.FFFF.FFFFFFFFFFF.FF                           [100%]
+================================== FAILURES ===================================
+___________________ test_four_atoms[45000.13-1-False-1200] ____________________
+tests\unit\test_projection_units.py:40: in test_four_atoms
+    np.testing.assert_allclose(transform@fit.beta,[.5,.2],atol=1e-6 if hard else COEFFICIENT,rtol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 1 / 2 (50%)
+E   Mismatch at index:
+E    [1]: 0.2000199181687766 (ACTUAL), 0.2 (DESIRED)
+E   Max absolute difference among violations: 1.99181688e-05
+E   Max relative difference among violations: 9.95908439e-05
+E    ACTUAL: array([0.5    , 0.20002])
+E    DESIRED: array([0.5, 0.2])
+___________________ test_four_atoms[45000.13-1-False-60000] ___________________
+tests\unit\test_projection_units.py:40: in test_four_atoms
+    np.testing.assert_allclose(transform@fit.beta,[.5,.2],atol=1e-6 if hard else COEFFICIENT,rtol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 1 / 2 (50%)
+E   Mismatch at index:
+E    [1]: 0.20136904926919866 (ACTUAL), 0.2 (DESIRED)
+E   Max absolute difference among violations: 0.00136905
+E   Max relative difference among violations: 0.00684525
+E    ACTUAL: array([0.5     , 0.201369])
+E    DESIRED: array([0.5, 0.2])
+___________________ test_four_atoms[45000.13-1-True-60000] ____________________
+tests\unit\test_projection_units.py:40: in test_four_atoms
+    np.testing.assert_allclose(transform@fit.beta,[.5,.2],atol=1e-6 if hard else COEFFICIENT,rtol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 1 / 2 (50%)
+E   Mismatch at index:
+E    [1]: 0.20001212442707628 (ACTUAL), 0.2 (DESIRED)
+E   Max absolute difference among violations: 1.21244271e-05
+E   Max relative difference among violations: 6.06221354e-05
+E    ACTUAL: array([0.5     , 0.200012])
+E    DESIRED: array([0.5, 0.2])
+____________________________ test_rank_units[arms] ____________________________
+tests\unit\test_projection_units.py:57: in test_rank_units
+    assert msm.check_projection_rank(x.T@x,terms,axis=axis) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions.DataError: the working model's terms ['1', 'z', 'y'] are collinear across the arms (reciprocal condition number 9.65e-31), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+__________________________ test_rank_units[regimens] __________________________
+tests\unit\test_projection_units.py:57: in test_rank_units
+    assert msm.check_projection_rank(x.T@x,terms,axis=axis) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions.DataError: the working model's terms ['1', 'z', 'y'] are collinear across the regimens (reciprocal condition number 9.65e-31), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+____________________ test_rank_units[histories at node 3] _____________________
+tests\unit\test_projection_units.py:57: in test_rank_units
+    assert msm.check_projection_rank(x.T@x,terms,axis=axis) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions.DataError: the working model's terms ['1', 'z', 'y'] are collinear across the histories at node 3 (reciprocal condition number 9.65e-31), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+________________________ test_point_reference[310-0.5] ________________________
+tests\unit\test_projection_units.py:74: in test_point_reference
+    result=_point(m,s)
+           ^^^^^^^^^^^
+tests\unit\test_projection_units.py:70: in _point
+    treatment_learner=make_pipeline(StandardScaler(),LogisticRegression())).fit(frame,outcome="Y",treatment="A",covariates=["V","W"]).single()
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3248: in fit
+    return resolved._fit_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3282: in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3289: in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:5436: in _fit_single
+    scaler, draws, config = self._draw_preflight(
+src\cleverly\estimators\tmle.py:6558: in _draw_preflight
+    draws = self._repeat_draws(
+src\cleverly\estimators\tmle.py:8898: in _repeat_draws
+    self._preflight_projection_rank(data, folds, levels)
+src\cleverly\estimators\tmle.py:9012: in _preflight_projection_rank
+    rows = projection_rows(self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\_projection_rank.py:504: in projection_rows
+    return ProjectionRows.of(MSMSet.evaluate(estimator.msm, data), data)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\msm.py:1500: in evaluate
+    return cls(
+<string>:17: in __init__
+    ???
+src\cleverly\msm.py:1329: in __post_init__
+    self._check_rank()
+src\cleverly\msm.py:1333: in _check_rank
+    check_projection_rank(
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions._UnidentifiedProjectionError: the working model's terms ['(intercept)', 'a', 'V', 'a:V'] are collinear across the arms (reciprocal condition number 3.56e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+___________________ test_point_reference[0-1000000000000.0] ___________________
+tests\unit\test_projection_units.py:74: in test_point_reference
+    result=_point(m,s)
+           ^^^^^^^^^^^
+tests\unit\test_projection_units.py:70: in _point
+    treatment_learner=make_pipeline(StandardScaler(),LogisticRegression())).fit(frame,outcome="Y",treatment="A",covariates=["V","W"]).single()
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3248: in fit
+    return resolved._fit_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3282: in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3289: in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:5436: in _fit_single
+    scaler, draws, config = self._draw_preflight(
+src\cleverly\estimators\tmle.py:6558: in _draw_preflight
+    draws = self._repeat_draws(
+src\cleverly\estimators\tmle.py:8898: in _repeat_draws
+    self._preflight_projection_rank(data, folds, levels)
+src\cleverly\estimators\tmle.py:9012: in _preflight_projection_rank
+    rows = projection_rows(self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\_projection_rank.py:504: in projection_rows
+    return ProjectionRows.of(MSMSet.evaluate(estimator.msm, data), data)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\msm.py:1500: in evaluate
+    return cls(
+<string>:17: in __init__
+    ???
+src\cleverly\msm.py:1329: in __post_init__
+    self._check_rank()
+src\cleverly\msm.py:1333: in _check_rank
+    check_projection_rank(
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions._UnidentifiedProjectionError: the working model's terms ['(intercept)', 'a', 'V', 'a:V'] are collinear across the arms (reciprocal condition number 4.22e-25), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+________________________ test_point_reference[0-1e-12] ________________________
+tests\unit\test_projection_units.py:74: in test_point_reference
+    result=_point(m,s)
+           ^^^^^^^^^^^
+tests\unit\test_projection_units.py:70: in _point
+    treatment_learner=make_pipeline(StandardScaler(),LogisticRegression())).fit(frame,outcome="Y",treatment="A",covariates=["V","W"]).single()
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3248: in fit
+    return resolved._fit_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3282: in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3289: in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:5436: in _fit_single
+    scaler, draws, config = self._draw_preflight(
+src\cleverly\estimators\tmle.py:6558: in _draw_preflight
+    draws = self._repeat_draws(
+src\cleverly\estimators\tmle.py:8898: in _repeat_draws
+    self._preflight_projection_rank(data, folds, levels)
+src\cleverly\estimators\tmle.py:9012: in _preflight_projection_rank
+    rows = projection_rows(self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\_projection_rank.py:504: in projection_rows
+    return ProjectionRows.of(MSMSet.evaluate(estimator.msm, data), data)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\msm.py:1500: in evaluate
+    return cls(
+<string>:17: in __init__
+    ???
+src\cleverly\msm.py:1329: in __post_init__
+    self._check_rank()
+src\cleverly\msm.py:1333: in _check_rank
+    check_projection_rank(
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions._UnidentifiedProjectionError: the working model's terms ['(intercept)', 'a', 'V', 'a:V'] are collinear across the arms (reciprocal condition number 1.31e-25), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+_______________________ test_tiny_modifier[1e-12-True] ________________________
+tests\unit\test_projection_units.py:81: in test_tiny_modifier
+    result=_point(0,s,binary)
+           ^^^^^^^^^^^^^^^^^^
+tests\unit\test_projection_units.py:70: in _point
+    treatment_learner=make_pipeline(StandardScaler(),LogisticRegression())).fit(frame,outcome="Y",treatment="A",covariates=["V","W"]).single()
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3248: in fit
+    return resolved._fit_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3282: in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3289: in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:5436: in _fit_single
+    scaler, draws, config = self._draw_preflight(
+src\cleverly\estimators\tmle.py:6558: in _draw_preflight
+    draws = self._repeat_draws(
+src\cleverly\estimators\tmle.py:8898: in _repeat_draws
+    self._preflight_projection_rank(data, folds, levels)
+src\cleverly\estimators\tmle.py:9012: in _preflight_projection_rank
+    rows = projection_rows(self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\_projection_rank.py:504: in projection_rows
+    return ProjectionRows.of(MSMSet.evaluate(estimator.msm, data), data)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\msm.py:1500: in evaluate
+    return cls(
+<string>:17: in __init__
+    ???
+src\cleverly\msm.py:1329: in __post_init__
+    self._check_rank()
+src\cleverly\msm.py:1333: in _check_rank
+    check_projection_rank(
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions._UnidentifiedProjectionError: the working model's terms ['(intercept)', 'a', 'V', 'a:V'] are collinear across the arms (reciprocal condition number 3.65e-26), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+_______________________ test_tiny_modifier[1e-13-False] _______________________
+tests\unit\test_projection_units.py:81: in test_tiny_modifier
+    result=_point(0,s,binary)
+           ^^^^^^^^^^^^^^^^^^
+tests\unit\test_projection_units.py:70: in _point
+    treatment_learner=make_pipeline(StandardScaler(),LogisticRegression())).fit(frame,outcome="Y",treatment="A",covariates=["V","W"]).single()
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3248: in fit
+    return resolved._fit_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3282: in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3289: in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:5436: in _fit_single
+    scaler, draws, config = self._draw_preflight(
+src\cleverly\estimators\tmle.py:6558: in _draw_preflight
+    draws = self._repeat_draws(
+src\cleverly\estimators\tmle.py:8898: in _repeat_draws
+    self._preflight_projection_rank(data, folds, levels)
+src\cleverly\estimators\tmle.py:9012: in _preflight_projection_rank
+    rows = projection_rows(self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\_projection_rank.py:504: in projection_rows
+    return ProjectionRows.of(MSMSet.evaluate(estimator.msm, data), data)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\msm.py:1500: in evaluate
+    return cls(
+<string>:17: in __init__
+    ???
+src\cleverly\msm.py:1329: in __post_init__
+    self._check_rank()
+src\cleverly\msm.py:1333: in _check_rank
+    check_projection_rank(
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions._UnidentifiedProjectionError: the working model's terms ['(intercept)', 'a', 'V', 'a:V'] are collinear across the arms (reciprocal condition number 1.31e-27), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+____________________________ test_blip_units[3-1] _____________________________
+src\cleverly\longitudinal\blip.py:1583: in _evaluate
+    check_projection_rank(gram, node.features, axis=f"histories at node {node.time}")
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions.DataError: the working model's terms ['intercept', 'L3'] are collinear across the histories at node 3 (reciprocal condition number 6.5e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+
+The above exception was the direct cause of the following exception:
+tests\unit\test_longitudinal_projection_units.py:29: in test_blip_units
+    fit=exact.fit(law,copies=copies)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_blip_projection_exact.py:113: in fit
+    return estimator.fit(table, weights="p", **laws.fit_columns(law, repeated=Repeated))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1344: in fit
+    phis, node_weights = self._evaluate(prepared, nodes, layouts)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1585: in _evaluate
+    raise _invalid(
+E   cleverly.exceptions.CapabilityError: at node 3 (A3), the working model's terms ['intercept', 'L3'] are collinear across the histories at node 3 (reciprocal condition number 6.5e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect. Drop a feature, or check that the weight is not zero on every row where a feature varies.
+____________________________ test_blip_units[3-2] _____________________________
+src\cleverly\longitudinal\blip.py:1583: in _evaluate
+    check_projection_rank(gram, node.features, axis=f"histories at node {node.time}")
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions.DataError: the working model's terms ['intercept', 'L3'] are collinear across the histories at node 3 (reciprocal condition number 6.5e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+
+The above exception was the direct cause of the following exception:
+tests\unit\test_longitudinal_projection_units.py:29: in test_blip_units
+    fit=exact.fit(law,copies=copies)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_blip_projection_exact.py:113: in fit
+    return estimator.fit(table, weights="p", **laws.fit_columns(law, repeated=Repeated))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1344: in fit
+    phis, node_weights = self._evaluate(prepared, nodes, layouts)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1585: in _evaluate
+    raise _invalid(
+E   cleverly.exceptions.CapabilityError: at node 3 (A3), the working model's terms ['intercept', 'L3'] are collinear across the histories at node 3 (reciprocal condition number 6.5e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect. Drop a feature, or check that the weight is not zero on every row where a feature varies.
+____________________________ test_blip_units[3-3] _____________________________
+src\cleverly\longitudinal\blip.py:1583: in _evaluate
+    check_projection_rank(gram, node.features, axis=f"histories at node {node.time}")
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions.DataError: the working model's terms ['intercept', 'L3'] are collinear across the histories at node 3 (reciprocal condition number 6.5e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+
+The above exception was the direct cause of the following exception:
+tests\unit\test_longitudinal_projection_units.py:29: in test_blip_units
+    fit=exact.fit(law,copies=copies)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_blip_projection_exact.py:113: in fit
+    return estimator.fit(table, weights="p", **laws.fit_columns(law, repeated=Repeated))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1344: in fit
+    phis, node_weights = self._evaluate(prepared, nodes, layouts)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1585: in _evaluate
+    raise _invalid(
+E   cleverly.exceptions.CapabilityError: at node 3 (A3), the working model's terms ['intercept', 'L3'] are collinear across the histories at node 3 (reciprocal condition number 6.5e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect. Drop a feature, or check that the weight is not zero on every row where a feature varies.
+____________________________ test_blip_units[1-1] _____________________________
+src\cleverly\longitudinal\blip.py:1583: in _evaluate
+    check_projection_rank(gram, node.features, axis=f"histories at node {node.time}")
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions.DataError: the working model's terms ['intercept', 'W'] are collinear across the histories at node 1 (reciprocal condition number 6.47e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+
+The above exception was the direct cause of the following exception:
+tests\unit\test_longitudinal_projection_units.py:29: in test_blip_units
+    fit=exact.fit(law,copies=copies)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_blip_projection_exact.py:113: in fit
+    return estimator.fit(table, weights="p", **laws.fit_columns(law, repeated=Repeated))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1344: in fit
+    phis, node_weights = self._evaluate(prepared, nodes, layouts)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1585: in _evaluate
+    raise _invalid(
+E   cleverly.exceptions.CapabilityError: at node 1 (A1), the working model's terms ['intercept', 'W'] are collinear across the histories at node 1 (reciprocal condition number 6.47e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect. Drop a feature, or check that the weight is not zero on every row where a feature varies.
+____________________________ test_blip_units[1-2] _____________________________
+src\cleverly\longitudinal\blip.py:1583: in _evaluate
+    check_projection_rank(gram, node.features, axis=f"histories at node {node.time}")
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions.DataError: the working model's terms ['intercept', 'W'] are collinear across the histories at node 1 (reciprocal condition number 6.47e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+
+The above exception was the direct cause of the following exception:
+tests\unit\test_longitudinal_projection_units.py:29: in test_blip_units
+    fit=exact.fit(law,copies=copies)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_blip_projection_exact.py:113: in fit
+    return estimator.fit(table, weights="p", **laws.fit_columns(law, repeated=Repeated))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1344: in fit
+    phis, node_weights = self._evaluate(prepared, nodes, layouts)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1585: in _evaluate
+    raise _invalid(
+E   cleverly.exceptions.CapabilityError: at node 1 (A1), the working model's terms ['intercept', 'W'] are collinear across the histories at node 1 (reciprocal condition number 6.47e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect. Drop a feature, or check that the weight is not zero on every row where a feature varies.
+____________________________ test_blip_units[1-3] _____________________________
+src\cleverly\longitudinal\blip.py:1583: in _evaluate
+    check_projection_rank(gram, node.features, axis=f"histories at node {node.time}")
+src\cleverly\msm.py:237: in check_projection_rank
+    raise error(
+E   cleverly.exceptions.DataError: the working model's terms ['intercept', 'W'] are collinear across the histories at node 1 (reciprocal condition number 6.47e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect.
+
+The above exception was the direct cause of the following exception:
+tests\unit\test_longitudinal_projection_units.py:29: in test_blip_units
+    fit=exact.fit(law,copies=copies)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_blip_projection_exact.py:113: in fit
+    return estimator.fit(table, weights="p", **laws.fit_columns(law, repeated=Repeated))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1344: in fit
+    phis, node_weights = self._evaluate(prepared, nodes, layouts)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\longitudinal\blip.py:1585: in _evaluate
+    raise _invalid(
+E   cleverly.exceptions.CapabilityError: at node 1 (A1), the working model's terms ['intercept', 'W'] are collinear across the histories at node 1 (reciprocal condition number 6.47e-12), so the projection they define is not a single coefficient vector. Drop a term, or check that a modifier is not constant and that an interaction is not a copy of its main effect. Drop a feature, or check that the weight is not zero on every row where a feature varies.
+________________ test_longitudinal_reference[1000000000000.0] _________________
+tests\unit\test_longitudinal_projection_units.py:45: in test_longitudinal_reference
+    assert [r.exact for r in refs]==[False,True,False]
+E   assert [False, True, True] == [False, True, False]
+E     
+E     At index 2 diff: True != False
+E     Use -v to get more diff
+_____________________ test_longitudinal_reference[1e-12] ______________________
+tests\unit\test_longitudinal_projection_units.py:45: in test_longitudinal_reference
+    assert [r.exact for r in refs]==[False,True,False]
+E   assert [True, True, False] == [False, True, False]
+E     
+E     At index 0 diff: True != False
+E     Use -v to get more diff
+================================ lean checkout ================================
+15308 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ===========================
+FAILED tests/unit/test_projection_units.py::test_four_atoms[45000.13-1-False-1200]
+FAILED tests/unit/test_projection_units.py::test_four_atoms[45000.13-1-False-60000]
+FAILED tests/unit/test_projection_units.py::test_four_atoms[45000.13-1-True-60000]
+FAILED tests/unit/test_projection_units.py::test_rank_units[arms] - cleverly....
+FAILED tests/unit/test_projection_units.py::test_rank_units[regimens] - cleve...
+FAILED tests/unit/test_projection_units.py::test_rank_units[histories at node 3]
+FAILED tests/unit/test_projection_units.py::test_point_reference[310-0.5] - c...
+FAILED tests/unit/test_projection_units.py::test_point_reference[0-1000000000000.0]
+FAILED tests/unit/test_projection_units.py::test_point_reference[0-1e-12] - c...
+FAILED tests/unit/test_projection_units.py::test_tiny_modifier[1e-12-True] - ...
+FAILED tests/unit/test_projection_units.py::test_tiny_modifier[1e-13-False]
+FAILED tests/unit/test_longitudinal_projection_units.py::test_blip_units[3-1]
+FAILED tests/unit/test_longitudinal_projection_units.py::test_blip_units[3-2]
+FAILED tests/unit/test_longitudinal_projection_units.py::test_blip_units[3-3]
+FAILED tests/unit/test_longitudinal_projection_units.py::test_blip_units[1-1]
+FAILED tests/unit/test_longitudinal_projection_units.py::test_blip_units[1-2]
+FAILED tests/unit/test_longitudinal_projection_units.py::test_blip_units[1-3]
+FAILED tests/unit/test_longitudinal_projection_units.py::test_longitudinal_reference[1000000000000.0]
+FAILED tests/unit/test_longitudinal_projection_units.py::test_longitudinal_reference[1e-12]
+19 failed, 27 passed in 13.00s

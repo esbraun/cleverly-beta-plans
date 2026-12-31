@@ -1,3 +1,0 @@
-249
-['implementation', 'scenario', 'estimand', 'replicates', 'confidence_level', 'inference_scale', 'bias', 'bias_ci_lower', 'bias_ci_upper', 'bias_margin', 'standardized_bias', 'bias_equivalent', 'coverage', 'coverage_ci_lower', 'coverage_ci_upper', 'coverage_floor', 'coverage_valid', 'over_covered', 'se_ratio', 'se_ratio_ci_lower', 'se_ratio_ci_upper', 'se_ratio_resolution', 'se_ratio_margin_lower', 'se_ratio_margin_upper', 'se_calibrated', 'passed']
-done 249

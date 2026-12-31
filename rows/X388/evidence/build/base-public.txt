@@ -1,0 +1,11 @@
+difference 0 cate_projection[V] [0.1269297  0.07579833 0.17806107] experimental warnings 0
+difference 310 _UnidentifiedProjectionError
+difference 1950 _UnidentifiedProjectionError
+difference 2015 _UnidentifiedProjectionError
+logit 0 msm[a:V] [0.64556779 0.38053238 0.91060321] experimental warnings 0
+logit 310 _UnidentifiedProjectionError
+logit 1950 _UnidentifiedProjectionError
+logit 2015 _UnidentifiedProjectionError
+stratum 42 42 (nan, nan) (nan, nan)
+fold evaluated False -5.429096602114173e-07
+JK1 -0.03923007440532007 (-0.17542086147458302, 0.09696071266394286) () float64 (40, 3) edcfdd4aec5917aa90b821ab20a5fc3942814a686dc4f10d6cc88bc3d23a2eac

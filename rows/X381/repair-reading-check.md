@@ -1,15 +1,31 @@
-# X381: check of the reading of the repairs
+# X381: check of the readings of the repairs
 
-All three findings of the [reading](repair-reading.md) are confirmed with its scripts and repaired in cleverly-tmle f00c0d6c. The early return of bd5f8c44 is gone.
+## The final reading, and the rule that ships
 
-## What the rule is now
+The [final reading](repair-reading-final.md) of 831dd8b5 found a blocker. It is confirmed with [sign.py](repair-reading-final/sign.py): the comparison reads `supported` at -6.9e-16, and the cell means give +1.4e-16. The linear test calls three separate columns linear, and the waiver then sets a lost part of 3.4e7 roundings to 0. [above.py](repair-reading-final/above.py) confirms the major on the waiver. The major on the count, the minor on ties and the note on the documentation concern code and text that are gone, so they were not run again.
+
+**The rule in cleverly-tmle cf59a67b** is the rule of [plan rev 4](plan.md), section 2, as built at 0d8a2302, with one case added. Where the fit dropped a direction and the standard error of the paired row is at most 16 roundings of its largest curve value, the comparison is refused, with a message that names the reason. The count of directions, the linear test, the limit on the gap and the waiver are out.
+
+**Its cost.** Two scores that carry the same information, such as S and -S, are refused in identical clusters. Main answers them as `experimental`. Each can still be assessed alone. [X409](../X409/scope.md) is open for a finer rule.
+
+**Kept from the earlier repairs.** Two close scores that differ only on rows without an outcome are refused instead of dividing by 0, and `targeting_curve` recognizes a fitted curve on the rows of positive weight.
+
+**Checked.** 253 comparisons with cf59a67b and 0d8a2302 ([diff.py](evidence-review/build/diff.py)): ordinary and near-equal scores, both scales, with and without clusters and weights. The 240 with a standard error agree: 206 answers to the last digit, 120 of them with a dropped direction, and 34 refusals. The other 13, `sign.py` and 12 sets of identical clusters, are refused by the new message. Five mutations each fail a test: no refusal, a switch at exactly 0, a switch far too high, the refusal ignored, and no guard against the division by 0.
+
+The sections below describe the two earlier repairs and are kept as the record.
+
+## The first reading
+
+All three findings of the [reading](repair-reading.md) are confirmed with its scripts and were repaired in cleverly-tmle f00c0d6c. The early return of bd5f8c44 is gone.
+
+### The rule in f00c0d6c, since replaced
 
 - **The paired row has a standard error above rounding** (16 machine precisions of its largest curve value): the rule of [plan rev 4](plan.md), section 2, unchanged. Both limits are read, however small the lost share is.
 - **It has none, as with identical clusters:** the error of the lost part cannot be put over it. The row is kept only if the rank is at least the number of directions that the two scores hold by algebra, the scores differ by at least 1e-7 of their spread, and the lost share is within the plan's 1%. Otherwise the comparison is refused.
 
 The count: on the difference scale 3, or 2 when one score is a linear function of the other up to 16 roundings at each row. On the log-ratio scale 2 for the arms, 3 for each score (2 when it has two values), less 2 for a linear pair. Corrected in 831dd8b5: on the log-ratio scale the distinct pairs of values can hold at most their number plus 3, or plus 2 for a linear pair. Weights and rows of weight 0 do not enter.
 
-## Why not the plain threshold that rev 4's log names
+### Why not the plain threshold that rev 4's log names
 
 The log keeps that fallback for the case that the rule of rev 4 itself is wrong. The blocker is in the shortcut that the review added to it: on every input of the reading, the rule at 0d8a2302 gives the right refusal. A plain threshold in its place would also have a cost on both sides:
 
@@ -18,7 +34,7 @@ The log keeps that fallback for the case that the rule of rev 4 itself is wrong.
 
 So a threshold on the gap is used where the finer rule has nothing to read, and only there.
 
-## The findings
+### The findings
 
 | finding | result of its scripts now |
 | --- | --- |

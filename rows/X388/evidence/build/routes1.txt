@@ -1,0 +1,20 @@
+........................................................................ [ 38%]
+........................................................................ [ 77%]
+.........................F................                               [100%]
+================================== FAILURES ===================================
+_____ test_a_fold_identified_after_scaling_is_evaluated_again_on_retarget _____
+tests\unit\test_projection_fold_rank.py:904: in test_a_fold_identified_after_scaling_is_evaluated_again_on_retarget
+    assert replay.cv_targeting.fold_evaluated
+           ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'cv_targeting'
+============================== warnings summary ===============================
+tests/unit/test_projection_fold_rank.py::test_the_warning_names_the_repeat
+  tmle\src\cleverly\estimators\tmle.py:6995: UserWarning: 'cate_projection' is omitted from the fold-evaluated report: ['V'] does not vary in validation fold 0 of repeat 0; ['V'] does not vary in validation fold 3 of repeat 0; ['V'] does not vary in validation fold 4 of repeat 0; ['V'] does not vary in validation fold 6 of repeat 0; ['V'] does not vary in validation fold 8 of repeat 0; ['V'] does not vary in validation fold 9 of repeat 0, so those folds give no usable estimate. The reported estimate reads every row and does not use the estimate of a single fold.
+    estimates, fluctuations, detail = retarget()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ lean checkout ================================
+15308 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ===========================
+FAILED tests/unit/test_projection_fold_rank.py::test_a_fold_identified_after_scaling_is_evaluated_again_on_retarget
+1 failed, 185 passed, 9 deselected, 1 warning in 53.90s

@@ -1,0 +1,8 @@
+base src\cleverly\__init__.py
+grid
+difference experimental 3.0 0.0781011712720806
+log_ratio experimental 7.0 0.019974282285533662
+difference experimental 3.0 -1.410947231281874
+log_ratio experimental 7.0 -0.1831527152390805
+difference experimental 3.0 0.5757697447548397
+log_ratio experimental 7.0 0.042282304400965476
