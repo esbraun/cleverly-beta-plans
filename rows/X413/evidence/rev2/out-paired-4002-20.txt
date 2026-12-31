@@ -1,0 +1,7 @@
+0.0 Series([], Name: count, dtype: int64)
+                             n  cover   fire  cov_silent  cov_fired   miss  today_mark
+J  size      kind                                                                     
+20 equal40   contrast  17183.0  0.917  0.480       0.946      0.885  0.028       0.977
+             mean      22794.0  0.906  0.340       0.941      0.836  0.039       0.965
+   unequal40 contrast  17130.0  0.921  0.478       0.948      0.891  0.027       0.977
+             mean      22797.0  0.906  0.342       0.944      0.833  0.037       0.965
