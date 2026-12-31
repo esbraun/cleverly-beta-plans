@@ -71,7 +71,7 @@ projection-methods 1 31 0 0 0 0 property-replicates.parquet,replicates.parquet
 projection-thin-cells 25 218 0 0 0 0 property-replicates.part-001.parquet,property-replicates.part-002.parquet,property-replicates.part-003.parquet,property-replicates.part-004.parquet,property-replicates.part-005.parquet,replicates.parquet
 outcome-floor-targeting 3 210 0 0 0 0 property-replicates.parquet,replicates.parquet
 replicate-thin-projections 9 47 0 0 0 0 property-replicates.part-001.parquet,property-replicates.part-002.parquet,replicates.parquet
-working-model-few-events 6 80 0 2 2 0 property-replicates.parquet,replicates.parquet
+working-model-few-events 6 80 0 2 2 2 property-replicates.parquet,replicates.parquet
 ep-cate 3 143 0 0 0 0 property-replicates.parquet,replicates.parquet
 ep-crr 3 76 0 0 0 0 property-replicates.parquet,replicates.parquet
 ep-outcome-types 3 125 0 0 0 0 property-replicates.parquet,replicates.parquet
@@ -157,6 +157,7 @@ option-stopping-ltmle 3 30 0 0 0 0 property-replicates.parquet,replicates.parque
 option-ratio-trim 1 15 0 0 0 0 property-replicates.parquet,replicates.parquet
 option-markov-order 3 17 0 0 0 0 property-replicates.parquet,replicates.parquet
 boundary-node-ltmle 3 72 0 0 0 0 pilot.csv.gz,property-failure-witnesses.parquet,property-replicates.parquet,replicates.parquet
+thin-node-supplement 1 86 0 0 0 0 property-failure-witnesses.parquet,property-replicates.parquet,replicates.parquet
 few-cluster-fold-variance 3 96 0 0 0 0 pilot.csv.gz,property-replicates.parquet,replicates.parquet
 few-cluster-floor-tmle 3 1472 0 0 0 0 pilot-raw-log.csv.gz,pilot-raw-rows.csv.gz,pilot.csv.gz,property-failure-witnesses.parquet,property-replicates.part-001.parquet,property-replicates.part-002.parquet,replicates.parquet
 few-cluster-floor-cross-fitted-ltmle 5 320 0 0 0 0 pilot-raw-rows.csv.gz,pilot.csv.gz,property-failure-witnesses.parquet,property-replicates.parquet,replicates.parquet
@@ -249,4 +250,4 @@ two-phase-tmle-small 8 0 0 0 0 0 harness.csv.gz,property-replicates.parquet,repl
 case-control-known-prevalence 12 60 0 0 0 0 property-replicates.parquet,replicates.parquet
 case-control-known-prevalence-small 12 0 0 0 0 0 property-replicates.parquet,replicates.parquet
 structural-nested-mean-repeated 29 527 0 0 0 0 readings.csv.gz,property-failure-witnesses.parquet,property-replicates.parquet,replicates.parquet
-total {'summary.csv': 4257, 'properties.csv': 420984, 'possible_moves': 0, 'possible_studies': 0, 'studies': 250, 'has_rows': 250, 'candidate_studies': 4, 'sparse': 250, 'candidate': 22, 'apart': 2, 'mixed_MSM': 2, 'cif': 49699, 'other_engine_or_one_event': 20} cpu 40.921875
+total {'summary.csv': 4258, 'properties.csv': 421070, 'possible_moves': 2, 'possible_studies': 1, 'studies': 251, 'has_rows': 251, 'candidate_studies': 4, 'sparse': 251, 'candidate': 22, 'apart': 2, 'identity_review': 2, 'cif': 49699, 'other_engine_or_one_event': 20} cpu 38.203125
