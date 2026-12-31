@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: plan rev 5 final, independent review closed. X345 is merged (`fcae02df`). Waits for X353 to merge
+status: plan rev 5 final, independent review closed. X345 and X353 are merged (`edd7cb45`). Ready to build
 owner: free
-next: build after X353 merges. Before it, compare declarations and readers with the [gate list](replay-gates.md). The floor runs (cap 800 CPU-hours) start after X380, X353 and X385 have merged
-hold: no build until X353 is merged
+next: build. First amend sections 5 and 8 in the four places of the [check against main](evidence-review/after-x353/README.md). The reviewer compares that text before the floor tables change. Before the replay, compare declarations and readers with the [gate list](replay-gates.md). The floor runs (cap 800 CPU-hours) start after X385 has merged too
 ---
 
 ## Log
@@ -25,3 +24,4 @@ hold: no build until X353 is merged
 - 2026-12-30: section 5 has both fixes of the review of rev 5, the reviewer compared the text and lifted the review's hold. Only the merges of X345 and X353 hold the build.
 - 2026-12-30: the [gate list](replay-gates.md) of the replay is made and [checked](evidence-review/gates/README.md). 76 of 245 studies have reachable gates, 1,388 cells are closed, none could turn so far, 1,259 wait for fits after the merges (4 to 44 CPU-hours). The floor runs may be split into shards of whole keys. A cap of 800 CPU-hours is proposed, and 384 stays in force until the owner agrees.
 - 2026-12-30: Eric chose "Measure the main designs": after X380, X353 and X385 have merged, one campaign measures the few-cluster minimums again on that main, about 430 CPU-hours and 900 at most. For X385 this raises the floor cap from 384 to 800 CPU-hours, with 342 expected for the frozen queue. No run starts before the merges, and none holds one up. The twelve other designs of X54 stay unmeasured, and their 64 working-model minimums go to 40.
+- 2026-12-31: X353 is merged. The reviewer [checked the frozen lists against that main](evidence-review/after-x353/README.md): all 187 shared entries fit, and 62 of the 281 still have to rise. Four places of the floor steps need new text. The hold is lifted.
