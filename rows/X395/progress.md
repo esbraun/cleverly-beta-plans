@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 1 reviewed, rev 2 due.
+- State: plan rev 2 final. The build waits for X334 and X352.
 - Branches: none created.
 - Open PRs: none.
-- Running jobs: none.
+- Running jobs: the rest of the replay, two runners ([brief](audit-run/runner-brief.md)), branches `claude/x395-audit-a` and `claude/x395-audit-b` once started.
 - Open decisions: [recommendations](plan.md#9-open-questions-and-recommendations).
-- Next step: rev 2 answers the [review](independent-plan-review.md) (M1 first). Build after X334 and X352.
+- Next step: read the replay, then build.
 
 ## Log
 
