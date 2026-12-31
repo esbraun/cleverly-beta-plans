@@ -42,47 +42,47 @@ For one mean let
 - `c` the weight that the fit applies to a follower: `h` over the limited chance, times the observation weight;
 - `g` the fitted chance to follow **before any limit**, times the chance to be observed.
 
-Rank the rows by the weight of a follower, largest first.
+1. **Followers behind half of the weight.** Rank the rows by `c²g`, their expected squared weight, largest first. Take the leading rows until they hold half of `Σ c²g`, and add their g. Fires **under 12**.
+2. **The people behind one follower.** Rank the rows by `c`, the weight of a follower, largest first. Take the leading rows until `Σ g` is 1, so that one follower is expected among them in all. If all rows together expect less than one, take all. Their share of the target `Σh/n`, times the largest error of an unseen group, over the standard error of the estimate. Fires **over 1**. The largest error is 1 for a yes/no outcome, and 2 standard deviations of the outcome otherwise, or the declared range if that is smaller.
 
-1. **Followers behind half of the weight.** Take the leading rows until they hold half of `Σ c²g`, and add their g. Fires **under 12**.
-2. **The people behind one follower.** Take the leading rows until `Σ g` is 1, so that one follower is expected among them in all. Their share of the target `Σh/n`, times the largest error of an unseen group, over the standard error of the estimate. Fires **over 1**. The largest error is 1 for a yes/no outcome, and 2 standard deviations of the outcome otherwise, or the declared range if that is smaller.
+**Ties.** Rows with the same key of the count at hand (`c²g` or `c`, equal to one part in 10⁹) enter together. The last block enters by the fraction that is needed, for g, for h and for the running sum alike. So the order of the data changes nothing. This closes the blocker of the second round with the fix that its reviewer tried: 11.304 followers in either order, where rev 2 gave 7.375 or 16.75.
 
-**Ties.** Rows of equal weight enter together. The last block enters by the fraction that is needed, for g, for h and for the running sum alike. So the order of the data changes nothing. This closes the blocker of the second round with the fix that its reviewer tried: 11.304 followers in either order, where rev 2 gave 7.375 or 16.75.
-
-**Several visits.** Both counts run at each visit over the rows still on the plan, with `c` the weight so far. The smaller first count and the larger second one stand. In the second, g is multiplied by the weighted harmonic mean of the chance to stay on the plan after that visit, because a follower who leaves later adds nothing. The lines are the same.
+**Several visits.** Both counts run at each visit over the rows still on the plan, with `c` the weight so far. The smaller first count and the larger second one stand. In the second, g at visit t is multiplied by ρ_t, the chance to stay on the plan after it, because a follower who leaves later adds nothing. ρ is 1 at the last visit. Before that, `ρ_t = ρ_{t+1} · Σc′ / Σ(c′/g′)`, over the rows still on the plan at visit t+1, with c′ their weight before that visit and g′ their chance at it. The lines are the same.
 
 **Contrasts.** Each mean is counted against its own standard error, from its own final curve. A contrast, native or derived, carries the cautions of the means it compares, as the rule says.
 
 **Why the second count works.** When nobody of a rarely treated group was treated, the standard error comes out small, and the count is over it. So it fires in the samples that miss. For the review's law with 32% of 3,000 people treated with chance 0.03, the interval covers 0.78, the count fires in 29% of samples, and coverage in the others is 0.98.
 
-**Evidence, one visit** (63 laws, 300 draws each, `out-simple1-*.txt`, `simpletab.py`). The line of 1 is that of the scope and 12 that of rev 1. Neither was chosen on these runs. The factor of 2 standard deviations was: the scope had 4, which marked nearly all small sound fits with a continuous outcome and fair overlap. Silent misses are the share of all samples that miss with no mark. An ordinary interval gives 0.05 there.
+**Evidence, one visit** (63 laws, 300 draws each, `out-plain1-*.txt`). Silence means that `poor_overlap` alone did not fire, as in the study. The line of 1 is that of the scope and 12 that of rev 1. Neither was chosen on these runs. The largest error of 2 standard deviations was: the scope had 4, which marked nearly all small sound fits with a continuous outcome and fair overlap. Silent misses are the share of all samples that miss with no mark. An ordinary interval gives 0.05 there.
 
 | law | covers | fires | covers where silent | silent misses |
 | --- | ---: | ---: | ---: | ---: |
-| the seven failing laws of the closing read | 0.36 to 0.86 | 0.62 to 1.0 | 0.99 (113 draws of one law) | at most 0.003 |
-| five failing means of the second review round, and their difference | 0.78 to 0.87 | 0.12 to 0.30 | 0.98 to 0.99 | at most 0.020 |
-| groups with high and low risks mixed, 5 laws | 0.85 to 0.99 | 0.16 to 1.0 | 0.96 or more | at most 0.023 |
-| 17 further laws of the failing type | 0.72 to 0.97 | 0.01 to 1.0 | 0.93 or more | at most 0.067 |
+| the seven failing laws of the closing read | 0.36 to 0.86 | 0.62 to 1.0 | 0.99 on 113 draws of one law; the others are silent in 0 to 19 draws | at most 0.003 |
+| four failing means of the second review round | 0.78 to 0.87 | 0.12 to 0.30 | 0.98 to 0.99 | at most 0.020 |
+| the failing difference of that round (seed 8641) | 0.84 | 0.29 | 0.98 | 0.013 |
+| groups with high and low risks mixed, 5 laws | 0.85 to 0.99 | 0.16 to 1.0 | 0.96 or more | at most 0.020 |
+| 17 further laws of the failing type, and seed 8643 | 0.72 to 0.97 | 0.01 to 1.0 | 0.93 or more; 0.91 on 33 draws of 8643 | at most 0.067 |
 | the 18th, F16: a group that neither model knows | 0.01 | 0 | 0.01 | 0.99 |
-| sound laws: trials, good overlap, 200 to 10,000 rows, yes/no and continuous | 0.94 to 0.97 | 0 to 0.08 | 0.94 or more | |
-| fair overlap, 500 to 2,000 rows | 0.94 to 0.98 | 0 to 0.17; 0.94 for an ATT with 500 rows, 0.95 with a 5% outcome | 0.95 or more | |
-| a rarely treated group in which nothing happens | 0.97 | 0.78 | 0.99 | |
-| poor overlap | 0.95 to 0.97 | 0.07 to 1.0 | 0.96 or more | |
+| sound laws: trials, good overlap, 200 to 10,000 rows, yes/no and continuous | 0.94 to 0.97 | 0 to 0.12 | 0.94 or more | |
+| fair overlap, 500 to 2,000 rows | 0.94 to 0.98 | 0 to 0.14; 0.37 for a continuous outcome with 500 rows; 0.94 for an ATT with 500 rows and for a 5% outcome | 0.95 or more | |
+| a rarely treated group in which nothing happens | 0.97 | 0.81 | 0.98 | |
+| strong confounding, 1,000 to 5,000 rows (slopes 1.5 and 2) | 0.95 to 0.97 | 0.07 to 1.0 | 0.96 or more | |
 
-**Evidence, several visits** (43 laws, 250 draws each, `out-simple2-*.txt`, `simpletab2.py`).
+**Evidence, several visits** (43 laws, 250 draws each, `out-plain2-*.txt`).
 
 | law | covers | fires | covers where silent |
 | --- | ---: | ---: | ---: |
-| the 19 estimates that cover under 0.90 | 0.75 to 0.90 | 0.60 to 1.0 | silent misses at most 0.012 |
-| good overlap, 800 rows or more, 2 or 3 visits | 0.92 to 0.97 | 0 to 0.13 | 0.92 or more |
+| the 20 estimates that cover under 0.90 | 0.75 to 0.90 | 0.28 to 1.0 | silent misses at most 0.020 |
+| of these, the second review's law with chance 0.08 at visit 2 (seed 9217) | 0.87 | 0.28 | 0.97 (179 draws) |
+| good overlap, 800 rows or more, 2 or 3 visits | 0.92 to 0.97 | 0 to 0.23 | 0.92 or more |
 | good overlap, 300 to 600 rows, or 4 visits | 0.87 to 0.95 | 0.10 to 1.0 | 0.91 or more |
-| fair overlap | 0.87 to 0.97 | 0 to 1.0 | 0.90 or more |
+| fair and poor overlap | 0.84 to 0.97 | 0.07 to 1.0 | 0.90 or more |
 
-The lowest estimates that are silent in 50 draws or more read 0.903 (103 draws), 0.908 and 0.917. Four laws near the bottom were run again with 1,500 draws and cover 0.925 to 0.969 where silent (`out-simple2-more.txt`). In estimates that are silent less often, the silent draws together cover 0.98 (536 draws).
+The lowest estimates that are silent in 50 draws or more read 0.903 (V8, a wrong outcome model, 103 draws), 0.908 and 0.917. Four laws, two of the lowest among them, were run again with 1,500 draws and cover 0.925 to 0.971 where silent (`out-plain2-more.txt`). In the estimates that are silent less often, the silent draws together cover 0.98 (536 draws).
 
-**Few clusters** (`paired2.py`, 12 designs at 20 and 30 clusters, interval and counts of the same fit). Where the counts are silent, means cover 0.94 to 0.96, and where they fire 0.83 to 0.88. The count is a second mark beside the cluster floors here. It replaces none of them (section 2.2).
+**Few clusters** (`paired2.py`, 12 designs at 20 and 30 clusters, interval and counts of the same fit, `out-plain3-*.txt`). Where the counts are silent, means cover 0.94 to 0.95, and where they fire 0.83 to 0.87. The count is a second mark beside the cluster floors here. It replaces none of them (section 2.2).
 
-**X357's laws** (`x357b.py`): a policy that gives 20% to a level 0.3% took covers 0.84, and a rule for a stratum in which 1% are treated covers 0.50. Both fire in every sample. The pooled count of today is 143 and 190 followers.
+**X357's laws** (`x357b.py`): a policy that gives 20% to a level 0.3% took covers 0.84, and a rule for a stratum in which 1% are treated covers 0.50. Both fire in every sample (`out-x357.txt`). The pooled count of today is 143 and 190 followers.
 
 **What it cannot see.** These go on the evidence page and in the guide:
 - a group that neither model knows about (law F16 covers 0.01 and never fires). That is the assumption of a correct model and not a count;
@@ -111,7 +111,7 @@ The lowest estimates that are silent in 50 draws or more read 0.903 (103 draws),
 
 **Events (X395).** The failing laws of its plan expect 3 to 6 people without the outcome in the small arm. A sample of them holds 10 or more in 0.1% to 3% of cases. The count does not claim more: with 100 treated of 1,000 and a risk of 0.92, 28% of samples hold 10 or more. The interval itself is X395's work.
 
-**Limits.** With `w = h(1 − g/g_b)`, `g_b` the limited chance and w⁺, w⁻ its positive and negative parts, the largest bias is R times the larger of `mean[w⁺(1−q) + w⁻q]` and `mean[w⁺q + w⁻(1−q)]`, over the standard error. The two forms are the worst risks above and below the prediction. Lower and upper limits work in opposite directions, so a net sum would cancel. For an outcome that is not yes/no, q is 0.5. A contrast carries the mark of its means. The scope proposed 0.25. At 0.65 coverage is 0.90, which is also the library's own `REACH_CUT` (`inference/influence.py:5322`) for cumulative bounds of longitudinal fits. The lower line adds firing and no protection: on law F18 in the runs of rev 1 (`evidence/groups/out-F.txt`) it fires in 65% of samples against 34%, and coverage where silent is already 0.939. Where the size cannot be computed (upper limits, shifts and tilts of longitudinal fits, `longitudinal/_omission.py:181-195`), the sentence "not checked" is printed.
+**Limits.** With `w = h(1 − g/g_b)`, `g_b` the limited chance and w⁺, w⁻ its positive and negative parts, the largest bias for a yes/no outcome is the larger of `mean[w⁺(1−q) + w⁻q]` and `mean[w⁺q + w⁻(1−q)]`, over the standard error, with q the prediction. The two forms are the worst risks above and below it. Lower and upper limits work in opposite directions, so a net sum would cancel. For any other outcome it is 2 standard deviations times `mean|w|`, by the largest error of 2.1. A contrast carries the mark of its means. The scope proposed 0.25. At 0.65 coverage is 0.90, which is also the library's own `REACH_CUT` (`inference/influence.py:5322`) for cumulative bounds of longitudinal fits. The lower line adds firing and no protection: on law F18 in the runs of rev 1 (`evidence/groups/out-F.txt`) it fires in 65% of samples against 34%, and coverage where silent is already 0.939. Where the size cannot be computed (upper limits, shifts and tilts of longitudinal fits, `longitudinal/_omission.py:181-195`), the sentence "not checked" is printed.
 
 **A cut near a tied block (score assessment).** This is a sentence and not a caution. It is printed when the edge of a tied block that is at least one standard error wide lies within two standard errors of the cut, `sqrt(q(1−q)/n)` with n effective rows or clusters: "The cut is close to the edge of a group of N people with the same score. The interval can miss there. Choose a share further from the edge." The rule's closed list for `experimental` does not name this case, so it is not added. The sentence is no protection where it is silent: with the true edge one standard error away, the silent samples cover 0.83 (second round, finding 7). That goes on the evidence page. The note also names the fraction of the tied block that is used, since the ordinary tie rule gives the requested share exactly.
 
@@ -154,12 +154,12 @@ The lowest estimates that are silent in 50 draws or more read 0.903 (103 draws),
 New `_cautions.py`:
 
 - `Caution` (frozen dataclass): `name` (`thin_data`, `fit_setting`, `not_solved`, `experimental`), `code`, `count: float | None`, `line: float | None`, `where: str` (arm, level, visit, fold), `share: float | None`. `sentence()` returns the text; `advice()` one thing to do.
-- `CODES`: one mapping from code to name and text. The text gives the number, the usual direction and the step. For `poor_overlap`: "About 240 people (4%) were very unlikely to be treated, and only 2 treated people are expected among them. If the effect differs there, this interval can miss. Compare with an estimate for the people who could get either treatment." It names a call only where the call runs: `interval_check_call(result, name)` of [X412](../X412/plan.md) gives the command, and `interval_check_refusal(result, name)`, which fits nothing, returns `None` where it runs. The command is printed for `few_rows`, `few_events`, `poor_overlap`, `heavy_tail`, `same_rows`, `limits_bind` and `not_solved`. `few_clusters` and `fixed_weights` point to `CoverageStudy`, and `experimental` names no command.
-- `merge(cautions)`: one per code and place, keeping the record with the smallest count over its line. `Assumption` sentences live beside it: rate condition, cluster population, tied policies, one-sided rule, unseen extreme values.
+- `CODES`: one mapping from code to name and text. The text gives the number, the usual direction and the step. For `poor_overlap`: "About 240 people (4%) were so unlikely to be treated that only one treated person is expected among them. If the effect differs there, this interval can miss. Compare with an estimate for the people who could get either treatment." It names a call only where the call runs: `interval_check_call(result, name)` of [X412](../X412/plan.md) gives the command, and `interval_check_refusal(result, name)`, which fits nothing, returns `None` where it runs. The command is printed for `few_rows`, `few_events`, `poor_overlap`, `same_rows`, `limits_bind` and `not_solved`. `heavy_tail`, `few_clusters` and `fixed_weights` point to `CoverageStudy`, because the first version of the check refuses such fits (outcomes that are not yes/no, clusters, strata, weights). `experimental` names no command.
+- `merge(cautions)`: one per code and place, keeping the record that is furthest past its line, by the ratio of count and line. For the second count of `poor_overlap` a larger number is worse, so the ratio is turned around. `Assumption` sentences live beside it: rate condition, cluster population, tied policies, one-sided rule, unseen extreme values.
 
 ### 3.2 The counts
 
-New `inference/thin_data.py`, arrays in and a small record out, no result objects: `half_weight_followers` and `one_follower_shift` (2.1), `limit_bias`, `fold_rows`, `fold_split`, `rarer_events`, `tail_rows`. Cost: one sort per arm and visit. It must add under 2% to a 10,000-row fit without learners, measured once.
+New `inference/thin_data.py`, arrays in and a small record out, no result objects: `half_weight_followers` and `one_follower_shift` (2.1), `limit_bias`, `fold_rows`, `fold_split`, `rarer_events`, `tail_rows`. Cost: two sorts per arm and visit. It must add under 2% to a 10,000-row fit without learners, measured once.
 
 Raw chances exist where they are needed: the point fits keep them (`nuisance.propensity.values`), and the longitudinal engine holds them beside the cumulative bound that `longitudinal/_omission.py` already reads.
 
@@ -196,7 +196,7 @@ The estimate table loses its last column. Under it: one line per caution, each o
 
 ## 4. Tests
 
-Every test of a caution names its code, place and count. A second assertion switches that one count off and expects this caution to go. "Some caution fires" proves nothing.
+Every test of a caution names its code, place and count. A second assertion switches that one count off and expects its record to go. `poor_overlap` has two counts, so each has a fixture in which the other does not fire. "Some caution fires" proves nothing.
 
 1. **Counts on hand-made arrays.** Both counts of 2.1 against a direct sum. The fixture has a limited prefix, tied weights with different chances, clusters, and a chance to stay strictly between 0 and 1. The test states both numbers. Mutations that must fail: h replaced by c·g, g after the limit in place of before, the chance to stay left out, a tied block taken whole or cut by row order, the range at 4 standard deviations, observation weights used twice. `limit_bias`: one upper limit alone, and a lower and an upper one that would cancel. The review's example, one row of weight 60 and 950 of weight 2 with chance 0.5, gives 13.0 followers for the first count.
 2. **Order.** The review's stratified trial, sorted either way and shuffled, gives 11.303906 and the same cautions, text and export. The same check runs over the capability sweep with the rows reversed.
@@ -216,8 +216,8 @@ Every test of a caution names its code, place and count. A second assertion swit
 
 - *Base*: the merge commit of main after X352, X385 and X392, frozen by hash.
 - *Bit by bit*: every number of the estimate table, influence curve, bootstrap, bands and exports, the hidden field `support`, and the licence, rung and grid of every sensitivity reading.
-- *Exactly*: which refusals, warnings and verdicts occur, with category, code and numbers.
-- *Texts*: equal, except a closed list whose new wording is read on its own: `estimators/drtmle.py:567-581`, `estimators/tmle.py:5640-5642`, `inference/sparse.py:405-418` and `:534-549`, `methods.py:1561-1575` and `:1611-1617`, `OutcomeTailWarning`, and the clause of `assess()`. The flag that `assessment.py:4426` reads from the sparse warning stays.
+- *Exactly*: which refusals, warnings and verdicts occur, with category, code and numbers. One occurrence may be missing at the head: `OutcomeTailWarning`.
+- *Texts*: equal, except a closed list whose new wording is read on its own: `estimators/drtmle.py:567-581`, `estimators/tmle.py:5640-5642`, `inference/sparse.py:405-418` and `:534-549`, `methods.py:1561-1575` and `:1611-1617`, and the clause of `assess()`. The flag that `assessment.py:4426` reads from the sparse warning stays.
 - *Schemas*: the keys that go and those that come, as two lists.
 - *Controls*: `nextafter` on one variance, one refusal, one warning, one licence and one verdict changed. Each must be found, else the replay counts for nothing.
 
@@ -228,15 +228,15 @@ Target: zero differences.
 One registered study, `caution_counts`, reporting policy "reporting" (it licenses no label). It confirms `poor_overlap` as the library computes it, before the caution is printed. The other counts keep today's lines or rest on evidence named in 2.2, so they need none.
 
 - **Laws, failing.** One visit: the seven of the closing read, the review's 6490, 6491, 6495 and 8641, F2, F11, X1, and X357's two with the population truth. Several visits: V5, Z1, Z5, N2 and the review's 9217. Clustered, 30 equal clusters: `k3_l3_none_end`.
-- **Laws, sound.** One visit: S1, S2, S4, S10, S13, M1, M2, S8 and the normal law with 200 rows. Several visits: Z6, N5, N6, Y4. Clustered: `k1_l2_none_end`, `k2_l2_none_end`. F16 is run and reported as the known limit, outside every gate. New seeds.
+- **Laws, sound.** One visit: S1, S2, S4, S10, S13, M1, M2, and the normal laws with 200 and 1,000 rows. Several visits: Z6, N5, N6, Y4. Clustered: `k1_l2_none_end`, `k2_l2_none_end`. F16 is run and reported as the known limit, outside every gate. New seeds.
 - **Estimates.** Every fit asks for both means and their difference. "Silent" means an interval is shown and `poor_overlap` did not fire. Tables show the two counts apart, the limit's bias, and all cautions together. Those tables decide nothing.
 - **Draws.** Each law runs until every estimate has 2,000 silent draws, and at most 10,000. A reading uses the first 2,000 silent ones.
 - **Protection.** The lower end of the one-sided exact 95% interval of coverage where silent is at least 0.87, which takes 1,766 of 2,000. A true 0.90 passes with probability 0.994, 0.88 with 0.36, 0.85 with 0.00001. With fewer than 2,000 silent draws the reading is called inconclusive, and the gate is silent misses at most 0.04 of all draws. That is enough here, because this caution is added and takes no safeguard away. A law with no shown interval, or a count that cannot be read, fails.
 - **Quiet.** Each sound law fires in at most 10% of draws, for each kind of fit.
-- **Controls.** For each kind of fit alone, the count switched off must fail protection (one visit: the first five laws of the closing read and 6491; several: V5 and N2; clustered: the mean of `never` in `k3_l3_none_end`), and the count always on must fail quiet. The exported caution is read, not the helper's number. A control that does not fail stops the study, and nothing is read from it.
-- **Pass probability.** Coverage where silent is 0.925 or more in every rerun with over 1,000 silent draws, which passes with probability over 0.9999. The estimates with less evidence could be near 0.90, where one passes with 0.994. The sound laws fire in 0 to 8%, and the highest, S8, passes quiet with probability over 0.99. All together about 0.95.
+- **Controls.** For each kind of fit alone, the count switched off must fail protection (one visit: the first five laws of the closing read and 6491; several: V5 and N2; clustered: the mean of `never` in `k3_l3_none_end`), and the count always on must fail quiet. The field `cautions` of the estimate is read, not the helper's number. A control that does not fail stops the study, and nothing is read from it.
+- **Pass probability.** Coverage where silent is 0.925 or more in every rerun with over 1,000 silent draws, which passes with probability over 0.9999. The estimates with less evidence could be near 0.90, where one passes with 0.994. The sound laws fire in 0 to 1% of the screens, far under 10%. All together about 0.95.
 - **Red-cell reading, declared.** No line moves and nothing is rerun on new seeds. A failure is section 2a, point 4: the sentence in place of the caution for that kind of fit.
-- **Budget.** Under 6 CPU-hours, in the cloud. No comparator exists for these counts.
+- **Budget.** At the cap of 10,000 draws and at the speeds of the screens: one visit, 25 laws with F16 at 13 fits per core and second, 5.3 CPU-hours; several visits, 9 laws at 25, 1.0; clustered, 3 designs at 10, 0.9. Together about 7 CPU-hours, in the cloud. The run stops at 15. A law that has not reached its draws by then has no reading, and its kind of fit counts as failed. No comparator exists for these counts.
 
 No other study reruns. Registered studies keep their results: numbers do not move.
 
@@ -266,7 +266,7 @@ The build starts from a main that has X352, X385 and X392. It rechecks the ancho
 
 1. `inference/thin_data.py`, `_cautions.py`, their tests. Nothing printed.
 2. Cautions set on every route of 2a, beside the label. The replay runs here for the first time.
-3. The study of section 5, on the counts of step 1. If it fails for a kind of fit, that kind gets the sentence of 2a, point 4.
+3. The study of section 5. It reads the field `cautions` that step 2 sets on each estimate, which the exports of step 4 only print. If it fails for a kind of fit, that kind gets the sentence of 2a, point 4.
 4. The switch: printers, exports, plots, texts; the field `support` goes out of sight.
 5. Docs, notebooks, development pages. Replay again, then the independent review.
 

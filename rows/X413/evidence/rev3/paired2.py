@@ -40,6 +40,6 @@ def one(z):
 if __name__=="__main__":
     n,seed=int(sys.argv[1]),int(sys.argv[2]); Js=[int(x) for x in sys.argv[3].split(",")]
     with Pool(4) as p: o=pd.DataFrame([r for x in p.map(one,[(d.name,J,sz,i,seed) for J in Js for d in DES for sz in ("equal40","unequal40") for i in range(n)],chunksize=4) for r in x],columns="design J size draw kind est cover half reach today".split())
-    o.to_csv(f"simple3-{seed}-{sys.argv[3]}.csv.gz",index=False); print((o.kind=="lost").mean(),o[o.kind=="lost"].est.value_counts().head(3))
+    o.to_csv(f"plain3-{seed}-{sys.argv[3]}.csv.gz",index=False); print((o.kind=="lost").mean(),o[o.kind=="lost"].est.value_counts().head(3))
     o=o[o.kind!="lost"]; o["f"]=(o.half<12)|(o.reach>1); w=o[o.cover.notna()]
     print(w.groupby(["J","size","kind"]).apply(lambda d:pd.Series(dict(n=len(d),cover=d.cover.mean(),fire=d.f.mean(),cov_silent=d.cover[~d.f].mean(),cov_fired=d.cover[d.f].mean(),miss=((d.cover==0)&~d.f).mean(),today_mark=1-d.today.mean())),include_groups=False).round(3).to_string())
