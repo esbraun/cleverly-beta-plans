@@ -2,7 +2,7 @@
 
 PRIORITY: fix study. You run the declared study `static-arm-rr-interval`: 4 laws, 8,000 fits each, seed root 395701. You need no other page. Use one cloud machine with 4 cores. Expect about 1.4 CPU-hours and 45 minutes. Never end your turn while the run goes on.
 
-**Setup.** cleverly-tmle at `71983abf` (branch `codex/x395`; write the full commit in your report), clean, installed with `pip install -e '.[dev]'`. A lean checkout is enough. Start every command block with:
+**Setup.** cleverly-tmle at `71983abf7815ff5bd6b3acbac898b8c2d8cf2fa7` (branch `codex/x395`), clean, installed with `pip install -e '.[dev]'`. A lean checkout is enough. Start every command block with:
 
 ~~~sh
 cd /home/user/cleverly-tmle && git rev-parse HEAD && git status -s && export PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
