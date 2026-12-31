@@ -12,7 +12,6 @@ from pathlib import Path
 
 import numpy as np
 from cleverly._inference_status import is_labelled, supplies_inference
-from cleverly.inference.delta import reference_quantile, two_sided_pvalue
 from expected import decide, name, records, sample, specs
 from schedule import (
     METHODS,
@@ -259,17 +258,14 @@ def gaps(method, a, b, worst):
         assert a[field] == b[field], field
     x, y = a["display"], b["display"]
     assert x.keys() == y.keys()
-    dp, ds = abs(a["psi"] - b["psi"]), abs(a["se"] - b["se"])
-    df = x.get("effective_df", x.get("reference_df"))
-    if df == "infinite":
-        df = None
+    moved = a["psi"] != b["psi"] or a["se"] != b["se"]
     for key, left in x.items():
         right = y[key]
         if left == right:
             continue
         # No numeric allowance for marks, metadata or an unchanged input pair.
         assert not isinstance(left, str) and not isinstance(right, str), key
-        assert dp or ds, key
+        assert moved, key
         if key == "psi":
             assert (left, right) == (a["psi"], b["psi"])
         elif key in ("std_err", "plugin_std_err"):
@@ -279,16 +275,9 @@ def gaps(method, a, b, worst):
             "ci_upper",
             "plugin_interval_lower",
             "plugin_interval_upper",
+            "p_value",
         ):
-            # B1 caps each endpoint by the triangle inequality for psi +/- c SE.
-            assert abs(left - right) <= dp + reference_quantile(0.05, df) * ds, key
-        elif key == "p_value":
-            # Only the ordinary zero-null Wald tail is determined by this pair.
-            assert x["interval_scale"] == "identity" and not x.get("rule_widened")
-            assert a["se"] > 0 and b["se"] > 0
-            p = two_sided_pvalue(a["psi"], a["se"], df=df)
-            q = two_sided_pvalue(b["psi"], b["se"], df=df)
-            assert abs(left - right) <= abs(p - q), key
+            assert abs(left - right) <= 1e-9, key
         else:
             raise AssertionError(key)
 

@@ -1,5 +1,8 @@
-# Check made after the repair run, not by it. One-step moves of the point or SE: do correctly computed Wald limits and p stay within the new tolerance?
-import numpy as np, math
+"""Check one-step changes of the point, SE or both against B1."""
+
+import math
+
+import numpy as np
 from cleverly.inference.delta import reference_quantile, two_sided_pvalue
 
 r = np.random.default_rng(1)
@@ -12,10 +15,9 @@ for _ in range(N):
     u = r.integers(3)
     y = math.nextafter(x, 9) if u != 1 else x
     t = math.nextafter(s, 9) if u != 0 else s
-    D, S = abs(x - y), abs(s - t)
-    bad["lim"] += any(
-        abs((x + k * c * s) - (y + k * c * t)) > D + c * S for k in (-1, 1)
-    )
+    limit = 1e-9 if x != y or s != t else 0.0
+    bad["lim"] += any(abs((x + k * c * s) - (y + k * c * t)) > limit for k in (-1, 1))
     p, q = two_sided_pvalue(x, s), two_sided_pvalue(y, t)
-    bad["p"] += abs(p - q) > abs(p - q)
+    bad["p"] += abs(p - q) > limit
 print(N, bad)
+assert not any(bad.values())

@@ -1,58 +1,48 @@
 # X408 harness repair
 
-**Development checks passed. Final review is pending.** The repair is on its own branch from plans `d431707b`, with the harness from `124d4f06`. The build remains at `041d48960a974c4531986168558d133f4d01c550` and the table base at `3992d44c4d10f80d4c2c4c945da856478d4489aa`. Neither library tree changed. The private `_inherited_flag` minor remains unchanged. I left “Harness commit pending” intact, drew no reserved samples, never started final mode and made no commit or push.
+**Development checks passed. Final review is pending.** This edit follows plans commit `56c3cd30032ce2c5a554e5efcf418dd615220d16` on the same branch. The build remains at `041d48960a974c4531986168558d133f4d01c550` and the table base at `3992d44c4d10f80d4c2c4c945da856478d4489aa`. Neither library tree changed. “Harness commit pending” remains in the plan. I drew no reserved sample, never started final mode and made no commit or push.
 
-## B1 comparison
+## B1 ruling
 
-File references below are relative to `rows/X408/evidence/harness/`.
+Section 4 B1 item 3 and `evidence/harness/comparator.py` now apply one rule on every scale. **If the point or plug-in SE moved, each displayed public or diagnostic interval limit and p-value may differ by at most 1e-9 in absolute value. Otherwise each must match exactly.** There is no rounding term.
 
-- `comparator.py:78–113,248–293` validates each display against its snapshot and compares every field across pairs. Keys, undefined and infinite marks, status, support, reasons, df and other metadata must match exactly. A point or SE change grants no exception to these checks.
-- `worker.py:117–167` uses the same encoder for displayed and stored effective df. Only positive infinity in the Satterthwaite small-sample or effective df gets the `infinite` mark. Infinite effective df requires infinite small-sample df and a matching display entry. Undefined diagnostic endpoints remain confined to withheld results. An undefined public p-value requires zero SE and both limits equal to the point.
-- I checked both files for other skipped comparisons and stops on documented states. In the comparator I traced JSON and array decoding, preflight, estimate validation, table columns and cells, hook and leaf records, on/off and point comparisons, any-event checks, all three pairings, manifest and row counts and end of file. In the worker I traced freezing, df and display conversion, snapshots, stripped copies, function dispatch, support, tables, hooks, both fits and serialization. I found no further instance of either fault.
+The ruling withdraws point 2 of the earlier review. The proposed bound assumed an identity interval. About a third of the earlier rehearsal results used `range_logit`, `skew_t` or `mover`. Adding a rounding term to that bound would still leave harmless p-value changes on those scales subject to exact equality.
 
-Let D = |x₂ − x₁| and S = |s₂ − s₁| for the observed points and plug-in SEs. Both must be ≤ 10⁻⁹. Iterated means also require each gap ≤ 10⁻¹² s₁, with exact equality at zero. The display must reproduce its own point and SE.
+The ruling reports that across 1,920 results from 96 development fits, moving the point by one floating-point step changed a limit by at most 4.4e-16 and a p-value by at most 2.2e-16. B1’s existing 1e-9 limit leaves over a million times that margin while still catching changes in reported inference. For example, a hazard point shift near 1e-10 can move a logit limit by 1e-8. That pair must fail.
 
-For a 95% Wald endpoint, subtracting x₁ ± c s₁ from x₂ ± c s₂ and applying the triangle inequality gives **D + c S**. The comparator uses that ceiling separately for each public or diagnostic endpoint, including mapped endpoints as a B1 cap. Here c is the 0.975 quantile of the common Student reference, or normal for absent or infinite df.
+The absolute point and SE limits remain 1e-9. For iterated means each gap must also be at most 1e-12 times the first SE, with exact equality at zero. Each display must reproduce its own point and SE. Variance and curve bytes, degrees of freedom, status, support, keys, marks and display metadata still require exact agreement. The worker’s handling of infinite Satterthwaite degrees of freedom, undefined diagnostic limits and zero-SE p-values is unchanged.
 
-For the ordinary zero-null test with positive SE, p(x,s) = 2 Pr(T ≥ |x|/s). The allowed gap is **|p(x₂,s₂) − p(x₁,s₁)|**, twice the reference mass between the two absolute statistics, evaluated with the library’s tail function. For zero SE, mapped or asymmetric tests and widened intervals I require exact p-value agreement because the two inputs alone do not establish a tail change there. This conservative choice could reject a rounding change on those routes. No free epsilon applies. Unchanged inputs allow no display movement.
+## Controls
 
-## Controls and rehearsals
+All three scripts in `evidence/harness/` passed. Outputs and the updated rounding check are in `evidence/harness-repair/`.
 
-`break_comparator.py:41–54,182–354` reads selected development rows, checks the unmodified or rounding-only case first and then challenges each display field. All 83 negative controls rejected their mutations. These include p changing from 0 to .75 beside a one-step hazard point move, both undefined diagnostic limits becoming finite, a zero-SE mark against a finite p under hazard tolerance, the non-full iterated case, an SE-only change, one step beyond each propagated bound, missing or inconsistent df and nonfinite values outside the exceptions.
+- `break_comparator.py` accepted the library’s recomputed public and diagnostic displays after a one-step point change on all four scales. Each finite limit and p-value passed at a gap of 0.9e-9. Each failed with a 1.1e-9 perturbation after the step or a single floating-point change with fixed inputs.
+- With a starting p-value of zero, both point-only and SE-only moves passed immediately below and exactly at 1e-9. The next representable value above failed. All 121 negative comparator controls rejected their mutations.
+- The four cases from the reading still failed as required. They changed a hazard p-value from 0 to 0.75, replaced two undefined diagnostic limits with numbers, changed a non-full iterated-mean p-value and replaced the undefined zero-SE p-value with a number. The constructed 100-row difference with infinite effective degrees of freedom passed serialization, validation and comparison.
+- `break_closed.py` passed 3,360 support comparisons, the empty-path checks and the one-draw-per-attempt check. It rejected all three mutations. `break_worker.py` caught the in-place change of 1e-13 and returned 0.0 for the historical log1p probe at seed 770401, index 26.
+- `rounding-check.py` repeated 20,000 one-step changes of the point, SE or both with seed 1. Rejected limit cases fell from 8,665 to zero. No p-value case failed. The script now fails if either count is nonzero.
 
-The constructed 100-row difference passed serialization, fit validation and comparison with point 0, SE 0.049493, p = 1 and infinite effective df. I also ran the panel separately on main1, main2 and build. All three pairs agreed with zero gaps.
+## Short development schedule
 
-The short supervisor run passed 96 accepted paths, 576 primary comparisons and 44 triples. For the full rehearsal I used a scratch copy with development indices 0–199 and 0–29 in each part and 2,000 accepted paths per cell. A used 408993 and B used 408999 plus part. I kept the shard rows, logs and manifests on disk. The checked-in schedules, counts and limits are unchanged.
+I ran the short schedule directly by shard, without the supervisor. I ran the three `closed.py` shards, twelve `worker.py` runs and four `comparator.py` runs sequentially in development mode to keep the process count within two, including Git revision checks. I checked each library import, all 19 exits and the summary counts. Python 3.13 used one numerical thread, Haswell, hash seed 88001 and disabled bytecode. Peak worker memory was 281,075,712 bytes.
 
-Full A took 563,881 attempts, passed over 515,881 survivors and zero empty sets, and accepted 48,000 paths. All 288,000 primary comparisons agreed. All 460 B triples passed. Every absolute and scaled gap was zero.
+Part A used 408993 and accepted four paths in each of 24 cells. All 576 primary comparisons passed on 96 paths. Part B used 408999 and 409000 with the short development index lists. All 44 triples passed. Every absolute and scaled gap was zero.
+
+| Method | Full | Non-full | Paid | Estimate pairs | Function pairs | Changed | Retained |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Iterated mean | 16 | 10 | 0 | 1,971 | 1,677 | 88 | 335 |
+| Hazard | 11 | 7 | 6 | 1,485 | 1,188 | 25 | 280 |
+
+## Earlier full-size evidence
+
+The earlier development rehearsal recorded 563,881 attempts, 515,881 survivors passed over, zero empty sets and 48,000 accepted paths. All 288,000 primary comparisons and 460 triples passed. Every gap was zero, so the ruling leaves those comparisons unchanged. I did not repeat that rehearsal.
 
 | Method | Full | Non-full | Paid | Estimate pairs | Function pairs | Changed | Retained |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Iterated mean | 286 | 114 | 0 | 24,912 | 24,756 | 1,593 | 4,769 |
 | Hazard | 40 | 20 | 12 | 3,978 | 3,759 | 148 | 837 |
 
-## Commands and results
+## Verification limits
 
-`python` denotes the supplied Python 3.13 interpreter. I checked `cleverly.__file__` with the selected tree’s absolute `src` and root first on PYTHONPATH, disabled bytecode and used one numerical thread. The harness used Haswell and hash seed 88001. H denotes the harness above, W its scratch copy and R `rows/X408/evidence/harness-repair/`. Output names below are symbolic. Long JSON lines are summarized in the tables and saved in R as `short.json`, `full.json` and the three A cell files.
-
-| Command | Last line or result |
-|---|---|
-| `python H/run.py dev SHORT` | 576 comparisons, 26 iterated and 18 hazard triples, zero gaps |
-| `python H/break_comparator.py SHORT` | `nonfinite reference_df rejected` |
-| `python H/break_worker.py` | `770401 index 26 log1p 0.0` |
-| `python H/break_closed.py` | `3360 support comparisons, empty-path controls and one draw per attempt passed` |
-| `python W/closed.py dev N FULL` for 100, 600, 2000 | `96000 comparisons, zero discrepancies, peak bytes 197558272` on the last shard |
-| `python W/worker.py dev METHOD PART ROLE FULL NONCE` | 12 successful workers, last `completed 30 peak bytes 270229504` |
-| `python W/comparator.py dev METHOD PART FULL NONCE`, then `python R/summarize.py FULL` | Four comparisons passed, totals above |
-| `python -m pytest -q -p no:cacheprovider --tb=short --disable-warnings --basetemp=TEMP` on `tests/unit/test_longitudinal_incidence_total.py` | `72 passed, 54 warnings in 41.23s` |
-| Same with fresh TEMP on `tests/unit/test_hidden_flag.py` and `tests/unit/test_longitudinal_repeats.py::test_mixed_incidence_table_shows_the_sparse_arms_interval_spread` | `17 passed, 51 warnings in 18.36s` |
-| Library `python -m ruff check .` and `python -m ruff format --check .` | `All checks passed!` and `4115 files already formatted` |
-| Library `python -m mypy` | `Success: no issues found in 416 source files` |
-| Plans `python tools/plans_check.py` | `plans-check: 0 error(s), 5 warning(s)` |
-
-## Limits
-
-The plans warnings concern five unavailable archive commits. All four edited Python files passed formatting. Extra harness lint passed on the controls and summary script. The worker and comparator retain the same 18 style findings as their originals under `ruff check --statistics` (C408, SIM905, PLR0402). I left those unrelated lines alone. Harness workers peaked at 284,934,144 bytes. Mypy exceeded the approximate 500 MB target and reached about 979 MB before I reduced its working set.
-
-The lean checkout lacks 15,322 study files. For example, without `tests/canonical/adaptive_iptw/property-replicates.parquet` I could not verify that study’s replicate evidence. No requested test was blocked. I left `test_method_evidence.py` to CI and did not run the wider suite or the reserved test.
+`tools/plans_check.py` reported zero errors and five warnings about unavailable archive commits. All three edited Python files passed the Ruff format check. Both edited control scripts passed Ruff lint. The lean library checkout lacks `tests/canonical/adaptive_iptw/property-replicates.parquet`, so I could not verify that study’s replicate evidence. No absent file blocked the requested controls or short schedule. I left `test_method_evidence.py` to CI and did not run the wider library suite.
 

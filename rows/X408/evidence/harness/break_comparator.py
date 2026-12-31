@@ -3,12 +3,13 @@
 import math
 import sys
 from copy import deepcopy
+from dataclasses import replace
 from functools import partial
 from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
-from cleverly.inference.delta import reference_quantile, two_sided_pvalue
+from cleverly.inference import make_estimate
 from comparator import (
     Counter,
     InfrastructureError,
@@ -252,41 +253,6 @@ for item in (public, hidden):
 for key in ("plugin_interval_lower", "plugin_interval_upper"):
     reject_beside_step(normal[0]["causes"]["functions"]["T"]["point"], key, 42.0)
 
-# Test both sides of the propagated bounds, including an SE-only change.
-
-
-def symmetric(point, se):
-    item = deepcopy(public)
-    item.update(psi=point, se=se)
-    width = reference_quantile(0.05) * se
-    item["display"].update(
-        psi=point,
-        std_err=se,
-        ci_lower=point - width,
-        ci_upper=point + width,
-        p_value=two_sided_pvalue(point, se),
-    )
-    return item
-
-
-start = symmetric(0.0, 0.5)
-shift = symmetric(2**-31, 0.5)
-gaps("hazard", start, shift, Counter())
-for field in ("ci_lower", "ci_upper", "p_value"):
-    bad = deepcopy(shift)
-    direction = -math.inf if field == "p_value" else math.inf
-    bad["display"][field] = math.nextafter(bad["display"][field], direction)
-    fail("beyond " + field, partial(gaps, "hazard", start, bad, Counter()))
-wider = symmetric(0.0, 0.5 + 2**-31)
-# Use an exactly representable step inside the cap for both endpoints.
-wider["display"].update(
-    ci_lower=start["display"]["ci_lower"] - 2**-31,
-    ci_upper=start["display"]["ci_upper"] + 2**-31,
-)
-gaps("hazard", start, wider, Counter())
-wider["display"]["p_value"] = math.nextafter(1.0, 0.0)
-fail("SE-only p", partial(gaps, "hazard", start, wider, Counter()))
-
 # Use the actual worker on the one-visit panel from the reading.
 with patch.object(
     sys,
@@ -294,6 +260,68 @@ with patch.object(
     ["worker.py", "dev", "iterated_mean", "0", "build", "unused", "development"],
 ):
     import worker as w
+
+
+def check_step(scale, estimate):
+    shifted = replace(estimate, psi=math.nextafter(estimate.psi, math.inf))
+    assert shifted.interval_scale == estimate.interval_scale == scale
+    a, b = w.snapshot(estimate), w.snapshot(shifted)
+    assert a["psi"] != b["psi"] and a["se"] == b["se"] > 0
+    for item in (a, b):
+        validate(item, estimate.n)
+    gaps("hazard", a, b, Counter())
+    fields = (
+        ("ci_lower", "ci_upper", "p_value")
+        if a["shown"]
+        else ("plugin_interval_lower", "plugin_interval_upper")
+    )
+    print(scale, "library step passed", *fields)
+    for key in fields:
+        original = a["display"][key]
+        # Keep p-values in range even at a boundary.
+        sign = -1 if key == "p_value" and original > 0.5 else 1
+        changed = deepcopy(b)
+        changed["display"][key] = original + sign * 0.9e-9
+        gaps("hazard", a, changed, Counter())
+        changed["display"][key] = b["display"][key] + sign * 1.1e-9
+        fail(f"{scale} {key} 1.1e-9", partial(gaps, "hazard", a, changed, Counter()))
+        fixed = deepcopy(a)
+        fixed["display"][key] = math.nextafter(original, sign * math.inf)
+        fail(
+            f"{scale} {key} fixed inputs", partial(gaps, "hazard", a, fixed, Counter())
+        )
+
+
+# Orthogonal arm curves give a bounded difference eligible for MOVER.
+one = np.tile([0.3, -0.1, -0.1, -0.1], 25)
+zero_curve = np.tile([0.0, 0.2, -0.2, 0.0], 25)
+make = partial(make_estimate, n=len(one), rule_widened=False)
+level = partial(make, scale="level", bounds=(0.0, 1.0))
+first = level("first", 0.53, one)
+second = level("second", 0.5, zero_curve)
+difference = make("difference", first.psi - second.psi, one - zero_curve)
+for scale, estimate in (
+    ("identity", difference),
+    ("range_logit", first),
+    ("skew_t", replace(difference, skew_interval=True)),
+    ("mover", replace(difference, bounds=(-1.0, 1.0), components=(first, second))),
+):
+    assert estimate.supplies_inference
+    check_step(scale, estimate)
+    check_step(scale, replace(estimate, inference="constant_node_plugin"))
+
+# A zero starting p-value makes the exact boundary and its neighbors testable.
+assert public["display"]["p_value"] == 0
+for field, shown in (("psi", "psi"), ("se", "std_err")):
+    moved = deepcopy(public)
+    moved[field] = moved["display"][shown] = math.nextafter(public[field], math.inf)
+    for value in (math.nextafter(1e-9, 0.0), 1e-9):
+        moved["display"]["p_value"] = value
+        gaps("hazard", public, moved, Counter())
+    print(field, "step below and at 1e-9 passed")
+    moved["display"]["p_value"] = math.nextafter(1e-9, math.inf)
+    fail(field + " step above 1e-9", partial(gaps, "hazard", public, moved, Counter()))
+
 
 np.random.seed(88002)
 W, A, i = np.indices((2, 2, 25)).reshape(3, -1)
