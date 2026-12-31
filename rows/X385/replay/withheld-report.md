@@ -81,7 +81,7 @@ Use the full reviewed plans hash for the placeholder. Start in the parent of the
 
 ```sh
 set -eu
-driver=DRIVER_COMMIT
+driver=1baf1cba7aa0bccdb9c39e4e2f12371bd446e046
 . env/bin/activate
 R="$PWD/plans/rows/X385/replay"
 D="$PWD/plans/rows/X385/evidence/replay"
