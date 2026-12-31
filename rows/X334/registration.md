@@ -5,8 +5,8 @@
 | study | fits | gates | verdict |
 | --- | ---: | ---: | --- |
 | `correlated-contrast-interval` | 88,000 | 107 of 107 | passes |
-| `hazard-time-varying-multinode` | 45,200 | 93 of 93 | passes |
-| `mtp-policy-variance` | about 72,000 | - | six of eight runners still at work |
+| `hazard-time-varying-multinode` | 45,600 | 93 of 93 | passes |
+| `mtp-policy-variance` | 82,400 | - | six of eight runners still at work |
 
 What a reader needs to know from the hazard study, on 15,600 fits each:
 
