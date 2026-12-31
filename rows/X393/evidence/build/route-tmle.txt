@@ -1,0 +1,6 @@
+.................                                                        [100%]
+================================ lean checkout ================================
+15318 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\test_longitudinal_memory_guard_joint.py:35: could not import 'torch': No module named 'torch'
+17 passed, 1 skipped, 16585 deselected in 66.79s (0:01:06)

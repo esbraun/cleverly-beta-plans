@@ -1,0 +1,11 @@
+Running Sphinx v9.2.0
+loading translations [en]... done
+Traceback (most recent call last):
+  File "env\Lib\site-packages\sphinx\application.py", line 505, in setup_extension
+    self.registry.load_extension(self, extname)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "env\Lib\site-packages\sphinx\registry.py", line 553, in load_extension
+    raise ExtensionError(
+        __('Could not import extension %s') % extname, err
+    ) from err
+sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')
