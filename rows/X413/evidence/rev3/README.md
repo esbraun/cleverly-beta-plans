@@ -10,6 +10,7 @@ Library at `83bee4ba`. Copy the scripts of [../groups](../groups/) and then thos
 | `visits4.py 1500 3102 Y7,Z10,R9217,V2` | `out-plain2-more.txt` | four laws again, more draws |
 | `paired2.py 80 4101 30`, `paired2.py 80 4102 20` | `out-plain3-*.txt` | few clusters |
 | `x357b.py` | `out-x357.txt` | X357's two laws |
+| `mix.py 3000 1` | `out-mix.txt` | X338's law with few followers under a bound |
 | `today.py`, `today2.py` | | why today's label is `experimental` on some of these laws |
 
 In the tables `fire`, `silent` and `cov_silent` read `poor_overlap` alone, as the study does. `followers` and `shift` are its two counts, `limit` the bias of the limits, and `fire20` the line of 20 followers that the scope named. `miss` is the share of all draws that show an interval, miss and carry no `poor_overlap`.
