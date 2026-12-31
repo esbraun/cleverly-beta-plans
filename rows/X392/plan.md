@@ -16,6 +16,9 @@ and every coefficient of a point TMLE conditional log-risk-ratio projection (P) 
 Keep the plug-in point, risk equations, evidence policy and all existing safeguards. Keep each interval they allow.
 No new option. Both routes remain `experimental` (_support_families/_projection.py:122-141, _support.py:2712,2960).
 The procedure can **lose intervals on ordinary data**. In the low-event trials it lost 5 of 703 previously shown and gained one.
+In most designs almost none is lost. When one arm has hardly any events at one end of the score,
+about one in five disappeared at 120 rows and one in forty at 600. On the scope's law we lost
+74 of 387 and gained 31 at 120 rows, and lost 5 of 211 with a logistic learner at 600 rows.
 Never weaken or bypass a check or select a matrix by interval availability.
 
 Today the 24,000-row A example prints slope 1.965456, SE .038742, 95% [1.88952,2.04139],
@@ -166,7 +169,8 @@ Every successful paired fit kept its points. A and P below mean covered unless e
   cannot validate A. Require X381 first and repeat in its coordinates. Leave P rank policy to X388.
 
 **3. Three hardest inputs.**
-1. Scope seed 5135, n=40, ten negative totals, m≈−.17616, k=.5, P slope 26.288469,
+1. These 40-row draws led to the blend. The independent review tested it on fresh draws
+   (one blend in 11,099 fits). Scope seed 5135, n=40, ten negative totals, m≈−.17616, k=.5, P slope 26.288469,
    no interval even with truth. Raw signed substitution fails in 2/150, 12/150 need blending.
    A reaches 67/150 with no indefinite matrix, 83 common failures. No indefinite example from n=120 up.
 2. Few-event draw 17 at n=200. P −2.050822 loses [−4.09452,−.00712], A −2.081461 loses
@@ -270,9 +274,8 @@ excluded by construction, including the following property counts. No affected g
   targeting_curves.py:872-886, inverse_weight_calibration_families.py:554-568 use other targets
   or differences on the shared code. ep_cate.py:542-554, ep_crr.py:316-324 and
   ep_outcome_types.py:525-529,701-704,734-738 use EP or observational difference comparisons.
-- **Stands with incomplete access** separately for ep_assessment. Neither replicates.parquet nor
-  property-replicates.parquet available (S in checkout). No cells replayed, every count unverified.
-  ep_assessment.py:46,116 suggests observational EP, no evidence of exposure. Check both tables on full checkout.
+- ep_assessment stands. The independent review read 7,200 primary difference projections and
+  2,300 property rows of EP difference curves. Neither uses log ratios or declared probabilities.
 
 **projection_thin_cells stands.** On the ratio laws the learner includes the binary logit's W, treatment,
 treatment×W and treatment×V terms, so both derivatives have the same limit
@@ -331,7 +334,8 @@ does not project failure. The defective variance on a gated path is the reason t
   declaration of affected cells. No extra draws, moved gates, relabeling or dropped cells. Apply existing
   kind_floor from contrast floor through the last red, threshold if top red. Keep historical maximum
   protection and current safeguards. No floor reduction here. Record red owners below floor.
-  No new calibration reds expected. Only a defect-free calibration miss with 99% SE interval containing
+  Before the run we expect slope coverage to fall by 0.5 to 1 percentage point at 9 and 10 clusters
+  (independent-plan-review.md). A red there raises the entry by the existing rule. Only a defect-free calibration miss with 99% SE interval containing
   one and coverage upper ≥.95 could go to reporting with a roadmap owner. Otherwise suspect defect.
 
 **Execution.** Register only the invalidated record in tests/canonical/reruns-pending.md. Name reason in declaration,
@@ -375,7 +379,11 @@ score calibration before Conditions. Leave X381's 488-493 alone. Use this text a
 > derivative. The point estimate stays the same. A small sample can give negative totals. We blend
 > toward the fitted derivative when needed for stability. These intervals remain experimental.
 > Existing safeguards can withhold an interval even on ordinary data. In trials with few events,
-> 5 of 703 previously reported intervals disappeared and one became available. We never weaken
+> 5 of 703 previously reported intervals disappeared and one became available.
+> In most designs almost none is lost. When one arm has hardly any events at one end of the score,
+> about one in five disappeared at 120 rows and one in forty at 600. On the scope's law we lost
+> 74 of 387 and gained 31 at 120 rows, and lost 5 of 211 with a logistic learner at 600 rows.
+> We expect slope coverage to fall by 0.5 to 1 percentage point at 9 and 10 clusters. We never weaken
 > or bypass safeguards or choose a matrix according to whether it gives an interval.
 
 Give section 2 assumptions and formula there and update inference/influence.py:7280-7327.
