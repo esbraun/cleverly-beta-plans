@@ -1,10 +1,10 @@
 # X385 replay, second run
 
-After the commit, replace the placeholder below with the full reviewed plans hash. Run from the parent of a clean plans checkout at that commit, a full BASE checkout and the pinned Linux CPython 3.13.7 environment in `env`. Use one local volume with working SQLite, flock and CPU limits. Leave Python assertions enabled. Start with an empty directory. Never import another run's outputs, ledger or stamps. This driver runs [the second run](#the-second-run) only. The first run keeps `1baf1cba` and its own brief.
+Run from the parent of a clean plans checkout at that commit, a full BASE checkout and the pinned Linux CPython 3.13.7 environment in `env`. Use one local volume with working SQLite, flock and CPU limits. Leave Python assertions enabled. Start with an empty directory. Never import another run's outputs, ledger or stamps. This driver runs [the second run](#the-second-run) only. The first run keeps `1baf1cba` and its own brief.
 
 ```sh
 set -eu
-driver=DRIVER_COMMIT
+driver=d04f6e100fdfeaf14613ecef412514083b3b8f9e
 . env/bin/activate
 R="$PWD/plans/rows/X385/replay"
 D="$PWD/plans/rows/X385/evidence/replay"
