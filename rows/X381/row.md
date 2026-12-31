@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: the final reading is answered by the simple rule (cleverly-tmle cf59a67b, PR 1382), waits for a short independent reading of the difference to 0d8a2302
+status: reviewed and read, ready to merge (cleverly-tmle 61dc5f82, PR 1382)
 owner: local builds (build)
-next: the short reading of `git diff 0d8a2302..cf59a67b` ([check](repair-reading-check.md)), then CI and the merge of PR 1382
-hold: no merge until the repairs of the [review](independent-review.md) are read by someone who did not write them
+next: merge PR 1382 once every CI job is green, then close the row
 ---
 
 ## Log
@@ -34,3 +33,4 @@ hold: no merge until the repairs of the [review](independent-review.md) are read
 - 2026-12-31: a [second reading](repair-reading-same-side.md), of f00c0d6c, by the same kind of agent as the author: 0 blockers, 1 major, 2 minors, all [confirmed](repair-reading-check.md) and repaired in 831dd8b5.
 - 2026-12-31: the [final reading](repair-reading-final.md) of 831dd8b5: 1 blocker, 2 majors, 1 minor. The blocker is confirmed: in 800 identical clusters a comparison with the wrong sign reads `supported`, because the linear test hides a real difference.
 - 2026-12-31: decided as the log of rev 4 settled in advance: no further round on the finer rule. The count, the linear test and the waiver are out (cf59a67b). Where the paired row has no standard error, the comparison is refused by name. This costs the `experimental` answer of main for redundant scores in identical clusters. [X409](../X409/scope.md) opened for a finer rule.
+- 2026-12-31: the [short reading](repair-reading-short.md) of cf59a67b: may merge, 0 blockers, 0 majors, 1 minor. The test it asks for, on the limit of 16 roundings, is in 61dc5f82. Hold lifted.
