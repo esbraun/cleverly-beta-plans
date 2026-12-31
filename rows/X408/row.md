@@ -1,9 +1,10 @@
 ---
 priority: S3
 title: [Withhold the total incidence when every follower fails, tested with seeded learners](scope.md)
-status: plan rev 3 cleared by its independent review; ready to build; statistical
+status: built, waiting for independent review; statistical
 owner: local builds (plan)
-next: build [rev 3](plan.md), the table commit of §3 first; the builder checks the changed text of [the second reading](independent-plan-review-repeat.md) before any code; the harness is frozen after the review of the build
+next: the independent review of the build on codex/x408 at d0b9d0d0, with one question on section 4 B1; then freeze the harness and draw the reserved seed, then the pull request
+hold: no final test, pull request or merge before the independent review of the build
 ---
 
 ## Log
@@ -15,3 +16,4 @@ next: build [rev 3](plan.md), the table commit of §3 first; the builder checks 
 
 - 2026-12-30: [All eight findings checked](independent-plan-review-check.md). Rev 2 ready for implementation on 65054849. Reserved stream untouched.
 - 2026-12-31: second independent reading. The eight findings are closed. Two new majors (false total under log and logit links, a table limit that a correct build would miss) and one minor, all repaired in rev 3 by the reviewer.
+- 2026-12-31: [built](build-report.md) as codex/x408 at d0b9d0d0 (the table fix is its own commit, 4ec8bde8). 917 comparisons with the base: 66 expected status changes, no other difference. The reserved seed is not drawn. Open: does "finite" in section 4 B1 cover an infinite Satterthwaite limit and a withheld interval? Main now conflicts in three files.
