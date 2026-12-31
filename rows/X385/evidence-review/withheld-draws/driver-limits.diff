@@ -1,0 +1,166 @@
+--- a/rows/X385/replay/inject.py
++++ b/rows/X385/replay/inject.py
+@@ -53,6 +53,7 @@
+ 
+ flags = []
+ availability = []
++held = {}
+ 
+ 
+ def observe(on):
+@@ -63,6 +64,8 @@
+     def init(self):
+         original(self)
+         availability.append((self.inference, bool(self.supplies_inference)))
++        if self.inference in ("constant_node_plugin", "constant_arm_cell_plugin"):
++            held[self.name] = self.inference
+ 
+     ParameterEstimate.__post_init__ = init
+     if not on:
+--- a/rows/X385/replay/replay.py
++++ b/rows/X385/replay/replay.py
+@@ -4,6 +4,7 @@
+ import gzip
+ import hashlib
+ import json
++import os
+ import platform
+ import sqlite3
+ import subprocess
+@@ -67,7 +68,14 @@
+ 
+ def shards():
+     with (HERE / "shards.csv").open() as f:
+-        return list(csv.DictReader(f))
++        jobs = list(csv.DictReader(f))
++    # A follow-up run in its own directory names the studies that the first run stopped.
++    only = os.environ.get("X385_STUDIES")
++    if only is None:
++        return jobs
++    names = only.split(",")
++    assert set(names) <= {s["study"] for s in jobs}, names
++    return [s for s in jobs if s["study"] in names]
+ 
+ 
+ def name(s):
+--- a/rows/X385/replay/test_diagnostic.py
++++ b/rows/X385/replay/test_diagnostic.py
+@@ -0,0 +1,70 @@
++"""A class A study that writes the diagnostic limits of a withheld interval."""
++
++import json
++import sqlite3
++from unittest.mock import patch
++
++import numpy as np
++import pytest
++
++import bands
++import inject
++import streams
++import worker
++
++NAME = "ey_regimen[rule]"
++ROW = {"estimand": NAME, "estimate": 0.5, "std_error": 0.1, "covered": 1}
++OFF = dict(ROW, ci_lower=0.29, ci_upper=0.71)
++ON = dict(ROW, ci_lower=0.304, ci_upper=0.696)
++
++
++def draw(on_row, flag=True, held=NAME, family="few_equal_j20"):
++    db = sqlite3.connect(":memory:")
++    db.execute("create table draws(id text primary key,data text)")
++    r = {"family": family, "cell": NAME, "stream": "s", "state": "wait", "class": "A"}
++
++    def fit(key, x):
++        if not on:
++            return [OFF]
++        if flag:
++            inject.flags.append("level")
++        if held:
++            inject.held[held] = "constant_node_plugin"
++        return [on_row]
++
++    # An unflagged fit is paired only in the smoke run.
++    for on in (True, False):
++        loop = {"draw": np.random.default_rng, "fit_one": fit, "rows_at": None}
++        with patch.object(
++            streams, "binding", return_value=[(0, True, 0, 0, loop, [r])]
++        ):
++            worker.run("study", 0, 1, on, db, smoke=not flag)
++    return json.loads(db.execute("select data from draws").fetchone()[0])
++
++
++def test_limits():
++    d = draw(ON)
++    assert d["on"]["withheld"] == {"name": NAME, "status": "constant_node_plugin"}
++    assert d["on"]["rows"] == [] and d["on"]["diagnostic_rows"] == [ON]
++    assert d["off"]["rows"] == [OFF] and d["flag"] and d["pair"] and "stop" not in d
++
++
++def test_equal_rows():
++    assert "withheld" not in draw(OFF)["on"]
++
++
++@pytest.mark.parametrize(
++    "case",
++    [
++        {"on_row": dict(ON, std_error=0.11)},
++        {"on_row": dict(ON, estimate=0.51)},
++        {"on_row": dict(ON, ci_lower=float("nan"))},
++        {"on_row": ON, "held": None},
++        {"on_row": ON, "held": "ey_regimen[never]"},
++        {"on_row": ON, "flag": False},
++        {"on_row": ON, "family": bands.S.FAMILY},
++    ],
++)
++def test_controls(case):
++    with pytest.raises(RuntimeError, match="Class A rows differ"):
++        draw(**case)
+--- a/rows/X385/replay/worker.py
++++ b/rows/X385/replay/worker.py
+@@ -118,6 +118,7 @@
+         t = time.process_time()
+         inject.availability.clear()
+         inject.flags.clear()
++        inject.held.clear()
+         bands.observations.clear()
+         if on and count == 1:
+             for name, module in list(sys.modules.items()):
+@@ -158,6 +159,7 @@
+                 if on:
+                     record["flag"] = bool(mask or inject.flags or bands.observations)
+                     record["pair"] = record["flag"] or smoke
++                    side["held"] = dict(inject.held)
+                 else:
+                     if "failure" in record["on"]:
+                         raise AssertionError("failure changed")
+@@ -168,7 +170,28 @@
+                         if "A" in record["classes"] and json.dumps(
+                             a, default=convert, sort_keys=True
+                         ) != json.dumps(b, sort_keys=True):
+-                            raise AssertionError("Class A rows differ")
++                            names = record["on"]["held"]
++                            limits = (
++                                record["flag"]
++                                and all(r["family"] != S.FAMILY for r in rows)
++                                and all(f != S.FAMILY for f, _ in record["outputs"])
++                                and withheld.moved(
++                                    json.loads(json.dumps(a, default=convert)), b, names
++                                )
++                            )
++                            if not limits:
++                                raise AssertionError("Class A rows differ")
++                            # The study wrote the diagnostic limits of a withheld interval.
++                            # Read the draw as one its reader refused.
++                            record["on"].update(
++                                withheld={
++                                    "name": limits[0],
++                                    "status": names[limits[0]],
++                                },
++                                moved=limits,
++                                diagnostic_rows=b,
++                                rows=[],
++                            )
+                         if any(row.get("property") == S.FAMILY for row in a + b):
+                             bands.controls(a, b)
+                         record["changed"] = json.dumps(

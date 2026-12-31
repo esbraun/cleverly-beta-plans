@@ -34,3 +34,25 @@ def refused(exc):
     if not (math.isfinite(held.psi) and math.isfinite(held.plugin_std_error)):
         return None
     return held.name, held.inference
+
+
+LIMITS = {"ci_lower", "ci_upper", "covered"}
+
+
+def moved(off, on, names):
+    """Names of withheld estimates whose diagnostic limits alone moved, else None."""
+    if len(off) != len(on):
+        return None
+    out = set()
+    for a, b in zip(off, on, strict=True):
+        if a.keys() != b.keys():
+            return None
+        fields = {k for k in a if a[k] != b[k]}
+        if not fields:
+            continue
+        if not fields <= LIMITS or a.get("estimand") not in names:
+            return None
+        if not all(math.isfinite(b[k]) for k in ("estimate", "std_error", *LIMITS)):
+            return None
+        out.add(a["estimand"])
+    return sorted(out) or None
