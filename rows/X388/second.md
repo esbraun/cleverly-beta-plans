@@ -1,0 +1,17 @@
+# Second attempt on 32bbb9355048814c6404222b74656a0e146ff5b7
+
+1–2. [Public rerun](probes/main-reproduction.txt) reproduces the failure byte for byte. Carry the [first counts](evidence.md) forward without rerunning them. S3. [Refits on main](probes/main-refits.txt) recover 2 and 6 bootstrap draws and the fold report. Apply [decision](decision.md).
+
+3. Start with the second trial. Rescue only on actual old refusal with positive diagonal and a passing unit-diagonal Gram. Keep coefficients and inference. Use weighted QR in the projection, reducing per-tile triangular factors in delivery order, then return to the declared terms. Preserve the raw pass path including contraction order. Challenge separately the estimated pre-node moment, which has no direct row factor.
+
+4. [Exact check](probes/trial.txt) before route trials. Same cut and shipped solver. Against the known mean and curve in evidence point 4, errors below 7e-13 and 5e-9 over one and 61 tiles including 45000.13. Both SEs .00040825 on the population convention. Continue.
+
+5a. [Routes](probes/routes.txt). The initial blip adapter mixed the node score basis with the original subpanel loadings. Discard its corrected curves. It also exposed the absolute floor on tiny prefix targets at longitudinal/_prefix.py:440-441,554-555. [Complete adapter](probes/blipcheck.py) scales prefix columns before forming products on rescued nodes, transports the estimated moments, and feeds declared scores to the original correction. [Results](probes/blipcheck.txt) include both blips. Longitudinal, hazard and blips through both unit extremes and the three origins have maximum back-mapped coefficient error 7.03e-11 and curve error 2.79e-8. Feature injection isolates projection coding from nuisance inputs.
+
+5b. [Limits](probes/limits.txt) pass all 25 powers, with identical messages, and a lazy fitted continuous MSM at a 128 KiB tile budget agrees to 6.41e-12 on slope and limits. [Report panel](probes/reports.txt) counts parents admitted, reports with a rescue and rescued subfits in order bootstrap, JK1 and folds. Use actual admission, never reclassify on solve weights. JK1 keeps the MSM design. Its public result is unchanged even where dropping the zero rows from the gate would change the decision. Largest finite paired move at 315 is .00269842 / .06263834 = .04308 old bootstrap SE. Strata, clusters, repeats and save/load agree on the printed scale.
+
+5c. Correction to 5b. At seed 388 the upper endpoint moves farther, .00270481 or .04318 old SE. In the full [rescue panel](probes/moves.txt), 71 reports, the maximum is 1.51544 at seed 405, and at seed 398 the interval gains zero. [Direct pairs](probes/paired.txt) confirm both and unchanged survivors. No change to the decision.
+
+6. [Registry](probes/studies.txt), [committed rows](probes/count.txt) and [failure records](probes/failures.txt). Zero signal in 366400 subject rows of three complete studies or in 12419 logged failures. The 18 bootstrap readings in projection_compositions report zero failed fraction. Absent tables stay unknown. No rerun trigger seen.
+
+Follow-up guards. [Local prefix scaling](probes/prefix.txt) keeps the training normalization local and checks Q at one and two folds against the enumerated truth. Largest coefficient discrepancy 1.66e-10, curve 6.79e-8 versus the unrecoded fit. [Other links](probes/links.txt) converge with zero weights and miss the known coefficients by under 5e-14.

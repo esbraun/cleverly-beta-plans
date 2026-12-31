@@ -1,6 +1,6 @@
 # X361 An arm mean of DR-TMLE with declared probabilities undercovers with flexible reduced regressions
 
-Opened on 2026-12-28 by [X359](../../archive/closed/2026-12-30-X359.md). **S2**: no measured fit that undercovers reads `supported` (table "The label").
+Opened on 2026-12-28 by [X359](../../archive/closed/2026-12-30-X359.md). **S1** as of 2026-12-30. [The new spline screen](probes/findings.md) reaches `supported` fits. The table below records the original S2 screen.
 
 ## Finding
 
