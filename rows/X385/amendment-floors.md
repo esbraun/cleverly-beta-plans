@@ -1,0 +1,12 @@
+# Floor amendment
+
+| Section | Old | New |
+|---|---|---|
+| 5, one visit | with the reason "precautionary" | with a separate list of these nine unmeasured entries for the lookup to give the reason "floor not verified for this version" |
+| 5, record | each reason is "precautionary" | each reason is "floor not verified for this version" |
+| 5, step 1 | Set all 281 provisionally to 40. Only those still below 40 actually rise. | Set all 281 provisionally to 40. Mark every 40 without a run "floor not verified for this version" as in `UNMEASURED_LONGITUDINAL_ENTRIES`. Remove the two `G07` entries from `MEASURED_KINDS`. Give the 60 working-model entries still below 40 their own unmeasured list alongside the 34 already marked by inheritance. Do not encode an unmeasured 40 as a plain raise in `ENTRY_RAISES` or `MODEL_ENTRY_RAISES`. A complete eligible run ending at 40 carries no mark. |
+| 5, step 3 | For each of the 187 shared keys this replaces any unmeasured X353 screen raise, even a 40. This supersedes the larger-raise provision of X353 §5a for these keys. Do not take a maximum with that raise. A refused, missing, unowned, incomplete or unresolved route stays 40. | Apply this rule to the 187 shared keys, replacing X353's 185 unmeasured values and its two measured `G07` results, and to the 44 unmeasured static entries from the same nine queued mean designs at no extra cost. A refused, missing, unowned, incomplete or unresolved route stays at an unmeasured 40. |
+| 5, step 4 | Discard superseded provisional and X353 screen values and their inherited effects before merging. Retain all measured X353 static raises (including continuous policies). | Discard superseded provisional values and their inherited effects before merging. X353 measured four static entries and raised none. Keep those results. The other 173 static and continuous entries count as unmeasured 40s in every maximum unless replaced under step 3. Thus the four queued identity entries of `k2_l2_censored_competing` and `k2_l3_none_survival` stay at 40. |
+| 8, step 1 | Wait for both X345 and X353 to merge, then start from main containing both. | Start from main containing merged X345 and X353. |
+| 8, step 1 | The subset actually raised may vary. | Verify 358 unmeasured 40s and six measured entries, including the two shared G07 results that X385 replaces. |
+| 8, step 1 | If X353 does not land, keep the build and runs blocked and return the dependency to the owner. Never regenerate | Never regenerate |
