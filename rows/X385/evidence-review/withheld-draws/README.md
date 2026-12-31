@@ -18,6 +18,15 @@ Such a draw is a **flagged draw, not a failure and not a reason to stop**. No ga
 4. **The reduction** already reads a flagged draw as a miss and as left out, so the verdicts need nothing new. Two exceptions. A class A gate with a withheld draw is no longer "fixed rows": its reader does ask for the interval, so it is read like class B. A band family (the family of `simultaneous.py`) may not take this route, because its miss is counted from the band record. There the error stays a stop.
 5. **A stop in one study does not end the others.** The remaining studies run on and all stops are reported together. The stopped study gives no verdict until it is ruled on.
 
+6. **A gate with a fixed sample size keeps its window, and the window shrinks by what is left out.** `working-model-few-events` reads the first `size` fits of a gate and fails when there are fewer (`_share_gate`, and the same check in the thin cells). That check guards against a run that stopped early. A draw left out on purpose is no such loss. So for the reading "left out":
+   - Take the window from the committed rows: the first `size` fits, or decisions, in stream order. It must be full. If it is not, the gate is red today and stays as it is.
+   - Remove the fits, or all decisions, of the flagged draws from that window, say r of them. No later fit moves in.
+   - Read the same limits on the remaining `size - r`, against the same band. The size check becomes: the remaining number equals `size - r`.
+   - In step 1, where the flagged draws are unknown, remove the k worst for the clause, with the k of the sampled-gate rule. Where one draw can hold several decisions, remove the k draws whose decisions hurt most.
+   - The reading "as misses" keeps the full window and `size`.
+
+   With no loss at all the gate `loss` of `loss_confounded` then passes with 1,999 of 2,000 fits, where it failed on the count alone. The limits get wider with fewer fits, so this cannot pass a gate more easily than a full sample with the same share. The rule holds for every gate that fixes its size this way. No committed gate, size or band changes.
+
 ## Restart
 
 The driver changes, so its stamp does, and the run starts again. Only 113 CPU-seconds are lost. The reduction for [sampled gates](../sampled-gates/README.md) goes in the same commit. Add draw 23 to the smoke run: it must be recorded as withheld, and its rule-off fit must finish.
