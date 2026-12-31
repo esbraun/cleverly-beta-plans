@@ -35,3 +35,4 @@ next: read the replays ([brief](replay/runner-brief.md), [contrast gates](contra
 - 2026-12-31: the [contrast build](contrasts-build-report.md) is [reviewed](evidence-review/contrasts-build/README.md): 0 blockers, 0 majors, 1 minor, repaired. PR 1392 at `949bff4d269c` holds everything but the reading of the replays.
 - 2026-12-31: the first replay stopped `learned-rule-fold-covariance` at draw 350, which an [older check hides on both sides](evidence-review/withheld-draws/README.md). A [third run](replay/runner-brief.md#the-third-run) takes it, after the first run's queue ends.
 - 2026-12-31: the driver of the third run was read independently (1 major, 2 minors) and [repaired](evidence-review/withheld-draws/README.md). The reading also found a rounding fault in the package, fixed at `ea5f5ec6bfba`.
+- 2026-12-31: the [reading](scale-reading.md) of `ea5f5ec6`, which gives a constant arm main's rounding scale back: clear.
