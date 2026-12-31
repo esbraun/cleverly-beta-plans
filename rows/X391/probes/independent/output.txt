@@ -1,0 +1,137 @@
+## need.py
+smallest rows per fold the plan accepts; R across, V=5,10,20
+1 [8, 8, 8] n needed [40, 80, 160]
+1.5 [16, 17, 20] n needed [80, 170, 400]
+2 [25, 29, 38] n needed [125, 290, 760]
+2.5 [35, 43, 58] n needed [175, 430, 1160]
+4 [67, 86, 122] n needed [335, 860, 2440]
+10 [197, 264, 396] n needed [985, 2640, 7920]
+19 [393, 534, 811] n needed [1965, 5340, 16220]
+50 [1070, 1467, 2247] n needed [5350, 14670, 44940]
+100 [2162, 2972, 4564] n needed [10810, 29720, 91280]
+1000 [21826, 30063, 46277] n needed [109130, 300630, 925540]
+[1]+  Done                    /tmp/v/bin/python /tmp/p/$s.py
+## weights.py
+invprob_1to10   n=   200 rows/fold=   20 fold cov=0.910 stacked=0.947 SE/SD=0.932 bias/SD=-0.30 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.000 cov   -  
+invprob_1to10   n=   500 rows/fold=   50 fold cov=0.935 stacked=0.951 SE/SD=0.981 bias/SD=-0.18 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.000 cov   -  
+invprob_1to10   n=  1000 rows/fold=  100 fold cov=0.933 stacked=0.940 SE/SD=0.968 bias/SD=-0.16 | plan shows 0.000 cov   -   | pooled-moment rule shows 1.000 cov 0.933
+invprob_1to10   n=  2000 rows/fold=  200 fold cov=0.946 stacked=0.950 SE/SD=0.999 bias/SD=-0.10 | plan shows 0.000 cov   -   | pooled-moment rule shows 1.000 cov 0.946
+invprob_1to10   n= 10000 rows/fold= 1000 fold cov=0.949 stacked=0.948 SE/SD=1.004 bias/SD=-0.06 | plan shows 1.000 cov 0.949 | pooled-moment rule shows 1.000 cov 0.949
+lognormal_half  n=   200 rows/fold=   20 fold cov=0.921 stacked=0.939 SE/SD=0.926 bias/SD=-0.13 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.000 cov   -  
+lognormal_half  n=   500 rows/fold=   50 fold cov=0.945 stacked=0.951 SE/SD=0.983 bias/SD=-0.10 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.013 cov 0.926
+lognormal_half  n=  1000 rows/fold=  100 fold cov=0.942 stacked=0.947 SE/SD=0.986 bias/SD=-0.03 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.948 cov 0.943
+lognormal_half  n=  2000 rows/fold=  200 fold cov=0.944 stacked=0.945 SE/SD=0.992 bias/SD=-0.04 | plan shows 0.000 cov   -   | pooled-moment rule shows 1.000 cov 0.944
+lognormal_half  n= 10000 rows/fold= 1000 fold cov=0.951 stacked=0.951 SE/SD=0.998 bias/SD=+0.02 | plan shows 0.046 cov 0.957 | pooled-moment rule shows 1.000 cov 0.951
+lognormal_1     n=   200 rows/fold=   20 fold cov=0.795 stacked=0.919 SE/SD=0.813 bias/SD=-0.58 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.000 cov   -  
+lognormal_1     n=   500 rows/fold=   50 fold cov=0.887 stacked=0.935 SE/SD=0.918 bias/SD=-0.33 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.000 cov   -  
+lognormal_1     n=  1000 rows/fold=  100 fold cov=0.919 stacked=0.945 SE/SD=0.940 bias/SD=-0.21 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.000 cov   -  
+lognormal_1     n=  2000 rows/fold=  200 fold cov=0.930 stacked=0.943 SE/SD=0.958 bias/SD=-0.15 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.001 cov   -  
+lognormal_1     n= 10000 rows/fold= 1000 fold cov=0.948 stacked=0.947 SE/SD=0.998 bias/SD=-0.01 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.983 cov 0.948
+exponential     n=   200 rows/fold=   20 fold cov=0.882 stacked=0.934 SE/SD=0.870 bias/SD=-0.31 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.000 cov   -  
+exponential     n=   500 rows/fold=   50 fold cov=0.933 stacked=0.948 SE/SD=0.962 bias/SD=-0.19 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.000 cov   -  
+exponential     n=  1000 rows/fold=  100 fold cov=0.945 stacked=0.952 SE/SD=0.988 bias/SD=-0.13 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.000 cov   -  
+exponential     n=  2000 rows/fold=  200 fold cov=0.947 stacked=0.952 SE/SD=1.003 bias/SD=-0.11 | plan shows 0.000 cov   -   | pooled-moment rule shows 0.917 cov 0.946
+exponential     n= 10000 rows/fold= 1000 fold cov=0.948 stacked=0.949 SE/SD=1.011 bias/SD=-0.08 | plan shows 0.000 cov   -   | pooled-moment rule shows 1.000 cov 0.948
+equal_but_one   n=   200 rows/fold=   20 fold cov=0.946 stacked=0.951 SE/SD=0.978 bias/SD=+0.01 | plan shows 0.000 cov   -   | pooled-moment rule shows 1.000 cov 0.946
+equal_but_one   n=   500 rows/fold=   50 fold cov=0.945 stacked=0.947 SE/SD=0.986 bias/SD=-0.01 | plan shows 0.000 cov   -   | pooled-moment rule shows 1.000 cov 0.945
+equal_but_one   n=  1000 rows/fold=  100 fold cov=0.949 stacked=0.950 SE/SD=0.996 bias/SD=+0.03 | plan shows 0.000 cov   -   | pooled-moment rule shows 1.000 cov 0.949
+equal_but_one   n=  2000 rows/fold=  200 fold cov=0.947 stacked=0.948 SE/SD=0.986 bias/SD=-0.01 | plan shows 0.000 cov   -   | pooled-moment rule shows 1.000 cov 0.947
+equal_but_one   n= 10000 rows/fold= 1000 fold cov=0.950 stacked=0.951 SE/SD=0.984 bias/SD=+0.04 | plan shows 0.000 cov   -   | pooled-moment rule shows 1.000 cov 0.950
+[1]+  Done                    /tmp/v/bin/python /tmp/p/$s.py
+## equal.py
+n=500 treated=0.2 V=10 mean count 10: with treated in every fold 1.000 cov 0.928| smallest>=8 shows 0.121 cov 0.937 | average-loss rule shows 0.803 cov 0.932 | dropped by the first only 0.682 cov 0.931
+n=1000 treated=0.1 V=10 mean count 10: with treated in every fold 1.000 cov 0.924| smallest>=8 shows 0.099 cov 0.932 | average-loss rule shows 0.754 cov 0.924 | dropped by the first only 0.655 cov 0.922
+n=1000 treated=0.12 V=10 mean count 12: with treated in every fold 1.000 cov 0.931| smallest>=8 shows 0.451 cov 0.937 | average-loss rule shows 0.970 cov 0.931 | dropped by the first only 0.520 cov 0.927
+n=1000 treated=0.15 V=10 mean count 15: with treated in every fold 1.000 cov 0.926| smallest>=8 shows 0.883 cov 0.925 | average-loss rule shows 0.999 cov 0.926 | dropped by the first only 0.116 cov 0.932
+n=2000 treated=0.06 V=10 mean count 12: with treated in every fold 1.000 cov 0.927| smallest>=8 shows 0.422 cov 0.925 | average-loss rule shows 0.964 cov 0.926 | dropped by the first only 0.542 cov 0.927
+n=1000 treated=0.05 V=5 mean count 10: with treated in every fold 1.000 cov 0.918| smallest>=8 shows 0.303 cov 0.917 | average-loss rule shows 0.747 cov 0.922 | dropped by the first only 0.444 cov 0.926
+n=400 treated=0.3 V=10 mean count 12: with treated in every fold 1.000 cov 0.941| smallest>=8 shows 0.569 cov 0.944 | average-loss rule shows 0.990 cov 0.941 | dropped by the first only 0.421 cov 0.937
+[1]+  Done                    /tmp/v/bin/python /tmp/p/$s.py
+## alt.py
+p=0.5 ratio=4 V=10 rows/fold=15: all cov 0.9355 | plan shows 0.0000 | pooled-moment shows 0.0000
+p=0.5 ratio=4 V=10 rows/fold=30: all cov 0.9460 | plan shows 0.0000 | pooled-moment shows 0.0008
+p=0.5 ratio=4 V=10 rows/fold=36: all cov 0.9480 | plan shows 0.0000 | pooled-moment shows 0.3553 cov 0.9558
+p=0.5 ratio=4 V=10 rows/fold=38: all cov 0.9470 | plan shows 0.0000 | pooled-moment shows 0.7499 cov 0.9783
+p=0.5 ratio=4 V=10 rows/fold=48: all cov 0.9473 | plan shows 0.0000 | pooled-moment shows 1.0000 cov 0.9473
+p=0.5 ratio=4 V=10 rows/fold=86: all cov 0.9490 | plan shows 1.0000 cov 0.9490 | pooled-moment shows 1.0000 cov 0.9490
+p=0.5 ratio=4 V=50 rows/fold=48: all cov 0.9123 | plan shows 0.0000 | pooled-moment shows 0.0000
+p=0.5 ratio=4 V=50 rows/fold=120: all cov 0.9376 | plan shows 0.0000 | pooled-moment shows 0.0000
+p=0.5 ratio=4 V=50 rows/fold=130: all cov 0.9405 | plan shows 0.0000 | pooled-moment shows 0.7299 cov 0.9866
+p=0.5 ratio=4 V=50 rows/fold=231: all cov 0.9440 | plan shows 1.0000 cov 0.9440 | pooled-moment shows 1.0000 cov 0.9440
+p=0.5 ratio=2.5 V=5 rows/fold=20: all cov 0.9436 | plan shows 0.0000 | pooled-moment shows 0.9005 cov 0.9721
+p=0.5 ratio=2.5 V=5 rows/fold=25: all cov 0.9438 | plan shows 0.0000 | pooled-moment shows 1.0000 cov 0.9438
+p=0.5 ratio=2.5 V=5 rows/fold=35: all cov 0.9460 | plan shows 1.0000 cov 0.9460 | pooled-moment shows 1.0000 cov 0.9460
+p=0.05 ratio=10 V=10 rows/fold=20: all cov 0.6772 | plan shows 0.0001 | pooled-moment shows 0.0001
+p=0.05 ratio=10 V=10 rows/fold=60: all cov 0.8784 | plan shows 0.0000 | pooled-moment shows 0.0000
+p=0.05 ratio=10 V=10 rows/fold=100: all cov 0.9133 | plan shows 0.0000 | pooled-moment shows 0.0000
+p=0.05 ratio=10 V=10 rows/fold=150: all cov 0.9261 | plan shows 0.0000 | pooled-moment shows 0.0000
+p=0.02 ratio=20 V=10 rows/fold=8: all cov 0.1209 | plan shows 0.1985 cov 0.0000 | pooled-moment shows 0.1985 cov 0.0000
+p=0.02 ratio=20 V=10 rows/fold=50: all cov 0.7194 | plan shows 0.0001 | pooled-moment shows 0.0001
+p=0.02 ratio=20 V=10 rows/fold=150: all cov 0.8901 | plan shows 0.0000 | pooled-moment shows 0.0000
+p=0.02 ratio=20 V=10 rows/fold=250: all cov 0.9188 | plan shows 0.0000 | pooled-moment shows 0.0000
+p=0.5 ratio=10 V=10 rows/fold=60: all cov 0.9476 | plan shows 0.0000 | pooled-moment shows 0.7853 cov 0.9782
+p=0.5 ratio=10 V=10 rows/fold=90: all cov 0.9509 | plan shows 0.0000 | pooled-moment shows 1.0000 cov 0.9509
+p=0.5 ratio=10 V=10 rows/fold=120: all cov 0.9473 | plan shows 0.0000 | pooled-moment shows 1.0000 cov 0.9473
+[1]+  Done                    /tmp/v/bin/python /tmp/p/$s.py
+## select.py
+V=5 rows/fold=40: shown 0.102; all: fold 0.892 stacked 0.915; shown: fold 0.592 stacked 0.640; shown and wrong 0.042 against 0.108 today
+V=5 rows/fold=60: shown 0.724; all: fold 0.903 stacked 0.919; shown: fold 0.873 stacked 0.895; shown and wrong 0.092 against 0.097 today
+V=10 rows/fold=60: shown 0.179; all: fold 0.910 stacked 0.933; shown: fold 0.738 stacked 0.796; shown and wrong 0.047 against 0.090 today
+V=10 rows/fold=80: shown 0.755; all: fold 0.916 stacked 0.934; shown: fold 0.896 stacked 0.919; shown and wrong 0.079 against 0.084 today
+V=20 rows/fold=80: shown 0.040; all: fold 0.923 stacked 0.945; shown: fold 0.629 stacked 0.747; shown and wrong 0.015 against 0.077 today
+[1]+  Done                    /tmp/v/bin/python /tmp/p/$s.py
+## fuse.py
+n=100 treated=0.5: both arms everywhere 0.982 cov 0.893 | plan shows 0.000 | hides 0.982 cov 0.893
+n=200 treated=0.5: both arms everywhere 1.000 cov 0.928 | plan shows 0.048 cov 0.944 | hides 0.952 cov 0.927
+n=300 treated=0.5: both arms everywhere 1.000 cov 0.936 | plan shows 0.929 cov 0.936 | hides 0.071 cov 0.935
+n=500 treated=0.5: both arms everywhere 1.000 cov 0.943 | plan shows 1.000 cov 0.943 | hides 0.000
+n=500 treated=0.2: both arms everywhere 1.000 cov 0.931 | plan shows 0.101 cov 0.938 | hides 0.899 cov 0.931
+n=1000 treated=0.1: both arms everywhere 1.000 cov 0.922 | plan shows 0.077 cov 0.940 | hides 0.923 cov 0.921
+[1]+  Done                    /tmp/v/bin/python /tmp/p/$s.py
+## final_rule.py
+one row in each fold False
+ATT counts 1 and 2 False
+seven each False
+eight each True
+one thin fold 3, others 100 False
+10,000 rows, one weight 1e-6: True
+weights 1 or 3 on a random arm of 0.3, n=500: shown 0.000, cover all 0.922
+weights 1 or 3 on a random arm of 0.2, n=1000: shown 0.000, cover all 0.934
+weights 1 or 3 on a random arm of 0.4, n=1000: shown 1.000, cover all 0.943, shown 0.943
+weights 1 or 3 on a random arm of 0.2, n=2000: shown 1.000, cover all 0.937, shown 0.937
+[1]+  Done                    /tmp/v/bin/python /tmp/p/$s.py
+## studies_recorded.py e, l, ft
+fold-evaluated-strata weighted hidden of 2000 (S0,S1,S2,marginal): plan [1199    0    0 1199] pooled-moment [0 0 0 0] fewest rows [20 40 66]
+fold-evaluated-strata binary_weighted hidden of 2000 (S0,S1,S2,marginal): plan [1194    0    0 1194] pooled-moment [0 0 0 0] fewest rows [21 40 62]
+fold-evaluated-strata unweighted hidden of 2000 (S0,S1,S2,marginal): plan [0 0 0 0] pooled-moment [0 0 0 0] fewest rows [20 44 64]
+binary 1600 hidden ATE 0 fewest arm rows in a fold 32
+learned-rule-strata weighted hidden of 2000 (S0,S1,S2,marginal): plan [1177    0    0 1177] pooled-moment [0 0 0 0] fewest rows [21 46 64]
+learned-rule-strata binary_steep_weighted hidden of 2000 (S0,S1,S2,marginal): plan [1203    0    0 1203] pooled-moment [0 0 0 0] fewest rows [20 44 67]
+learned-rule-strata unweighted hidden of 2000 (S0,S1,S2,marginal): plan [0 0 0 0] pooled-moment [0 0 0 0] fewest rows [19 45 59]
+learned-rule-strata binary_steep hidden of 2000 (S0,S1,S2,marginal): plan [0 0 0 0] pooled-moment [0 0 0 0] fewest rows [14 46 61]
+## full.py 1, 2, 3 (three runs of 250 fits each, real fits on cleverly-tmle f692d5fe, n=2000, V=10; coverage)
+lognormal(.5) weights: fold ATE .948 .964 .956, fold mean .948 .936 .960; stacked ATE .948 .960 .956, mean .956 .936 .976; plan's rule shows 0 of 750
+equal weights, one row at .001: fold ATE .968 .956 .956, fold mean .948 .952 .932; stacked ATE .968 .956 .956, mean .948 .956 .936; plan's rule shows 0 of 750
+## own.py
+half weight 0 ate 1.011 [0.832 1.189] stacked [0.832 1.186] influence_curve | plan shows True pooled shows True
+half weight 0 att 1.007 [0.828 1.186] stacked [0.826 1.183] influence_curve | plan shows True pooled shows True
+one weight 1e-6 ate 0.944 [0.82  1.068] stacked [0.82  1.067] influence_curve | plan shows False pooled shows True
+one weight 1e-6 att 0.945 [0.821 1.07 ] stacked [0.822 1.07 ] influence_curve | plan shows False pooled shows True
+that weight 0 ate 0.944 [0.82  1.068] stacked [0.82  1.067] influence_curve | plan shows True pooled shows True
+that weight 0 att 0.945 [0.821 1.07 ] stacked [0.822 1.07 ] influence_curve | plan shows True pooled shows True
+sampling weights 1 to 5 ate 0.93 [0.791 1.069] stacked [0.793 1.069] influence_curve | plan shows True pooled shows True
+sampling weights 1 to 5 att 0.936 [0.796 1.077] stacked [0.798 1.078] influence_curve | plan shows True pooled shows True
+one-value outcome ate 0.0 withheld stacked withheld constant_arm_cell_plugin | plan shows True pooled shows True
+one-value outcome ey_obs 5.0 [5. 5.] stacked [5. 5.] influence_curve | plan shows True pooled shows True
+changed unit x1000 ate 944.06 [ 820.294 1067.894] stacked [ 820.703 1067.482] influence_curve | plan shows True pooled shows True
+8% treated ate 1.094 [0.822 1.377] stacked [0.826 1.374] influence_curve | plan shows True pooled shows True
+8% treated att 1.058 [0.784 1.34 ] stacked [0.791 1.323] influence_curve | plan shows True pooled shows True
+8% treated, V=10 ate 1.142 [0.93  1.352] stacked [0.933 1.35 ] influence_curve | plan shows True pooled shows True
+8% treated, V=10 att 1.18 [0.913 1.447] stacked [0.905 1.426] influence_curve | plan shows False pooled shows False
+## fuse_average.py (as fuse.py, without the smallest count of eight)
+n=100 treated=0.5: both arms everywhere 0.982 cov 0.893 | average test alone shows 0.000 | hides 0.982 cov 0.893
+n=200 treated=0.5: both arms everywhere 1.000 cov 0.928 | average test alone shows 0.224 cov 0.933 | hides 0.776 cov 0.926
+n=300 treated=0.5: both arms everywhere 1.000 cov 0.936 | average test alone shows 0.941 cov 0.936 | hides 0.059 cov 0.933
+n=500 treated=0.5: both arms everywhere 1.000 cov 0.943 | average test alone shows 1.000 cov 0.943 | hides 0.000
+n=500 treated=0.2: both arms everywhere 1.000 cov 0.931 | average test alone shows 0.168 cov 0.943 | hides 0.832 cov 0.929
+n=1000 treated=0.1: both arms everywhere 1.000 cov 0.922 | average test alone shows 0.126 cov 0.939 | hides 0.874 cov 0.920
