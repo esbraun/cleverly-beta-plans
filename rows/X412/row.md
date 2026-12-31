@@ -1,9 +1,9 @@
 ---
 priority: S1.1
 title: [Check an interval on data simulated from the user's own fit](scope.md)
-status: steps 1 and 2 built and wait for review; the screen and docs are being built from rev 4; statistical, first of the three rows for cautions
+status: reviewed, no blocker; small repair with the builder; the screen may run at 8d5cf77d; statistical, first of the three rows for cautions
 owner: Plan interval check on own data (plan), local builds (build)
-next: independent review of cleverly-tmle `codex/x412` at 797dfede ([report](build-report.md)); then the screen, its design read before it runs
+next: run 1 of the screen ([brief](runner-brief.md)); the repair of the [review](independent-review.md)'s findings 1 to 7; then the reading and the pull request
 ---
 
 ## Log
@@ -16,4 +16,9 @@ next: independent review of cleverly-tmle `codex/x412` at 797dfede ([report](bui
 - 2026-12-31: [round two](independent-plan-review-2.md) found no blocker, 4 majors and 2 minors, all confirmed by the [check](independent-plan-review-check.md). Confirmed majors, found by the challenge: the printed text claimed too much; ATT and ATC with zero weight were not refused; the screen could certify a wrong group; a difference outside the group stays hidden. Plan rev 3 takes the form the review says it would clear. The library's part of the zero weight is [X419](../X419/scope.md).
 - 2026-12-31: the text comparison found three gaps in the screen of rev 3 and none in the rule or the call. Rev 4 closes them. The build of steps 1 and 2 may start from rev 3.
 - 2026-12-31: plan rev 4 cleared by a last comparison of the texts. Steps 1 and 2 are [built](build-report.md) as `codex/x412` at 797dfede: 270 new tests, 23 mutations caught, no question about the rule.
+<<<<<<< HEAD
 - 2026-12-31: [review of steps 1 and 2](independent-review.md) at 797dfede: no blocker, 1 major (seven deliberate errors pass the tests; a patch of tests is attached), 3 minors. The rule agrees with a separate version on 871 estimates. The findings go to the builder with those of the screen and docs.
+=======
+- 2026-12-31: the screen and the docs are [built](build-report.md) at 8d5cf77d. The code of steps 1 and 2 agrees with rev 4 as it was. The screen needs about 21 CPU-hours, by a rough smoke test.
+>>>>>>> origin/main
+- 2026-12-31: the [screen's design](design-review.md) is cleared to run at 8d5cf77d. The review of the docs adds 1 major (no results on the technical page yet) and 2 minors. The review found no blocker, so no hold is set.

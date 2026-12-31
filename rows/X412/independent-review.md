@@ -1,7 +1,7 @@
 # X412: independent review of the finished change
 
 **Part one (steps 1 and 2, `codex/x412` at 797dfede against plan rev 4): merge after fixes.** 0 blockers, 1 major (tests), 3 minors.
-Part two (the screen and the docs) is not reviewed yet. The hold stays. The findings below go to the builder in one list with those of part two.
+**Part two (the screen and the docs, 8d5cf77d): merge after fixes.** 0 blockers, 1 major, 2 minors. The screen's design is [cleared](design-review.md) and may run at 8d5cf77d: no finding changes a number, a group or a count of the check.
 
 ## Verified, no finding
 
@@ -34,3 +34,17 @@ Fix: [tests.patch](evidence/review-build/tests.patch) (test file only). The code
 2. `validation/interval_check.py`, `check_interval`: the `CostWarning` points at `_interval.py`, a file of the library, because the call comes through the mixin. It should point at the user's line.
 3. `interval_check_refusal`, `other()`: the text ends in an internal name, "This is an estimate of LongitudinalResult", "of learned_rule", "of riesz_tmle". The plan asks for the kind. Use plain words, such as "several visits", "a learned rule", "a Riesz fit".
 4. `_summary/vocabulary.py`, `interval_omitted`: prints "Rows left out for lowest (no change in risk)." Suggest "Left out: lowest (no change in risk)."
+
+## Part two: the docs and the screen
+
+**5. Major: the technical page has no evidence yet** (`docs/technical-reference/validation-methods.md`, "Evidence design"). It gives the rules of the screen and no result. After the run it must give, per law, the data sets with a low row or an alarm,
+the share of low rows on the sound and poor-overlap laws, and the numbers for the blind spot (`outside30`, `outside40`), with the true coverage of each law. The row's session supplies the table; the builder adds the coverage action ([design review](design-review.md), 1).
+
+**6. Minor: advice lost** (`docs/user-guide/inference.md`, "Run a coverage study of your own setup"). The text no longer says to use a coverage study when the label reads `experimental`, or when the sample size or outcome differs from the studied ones. The interval check does not
+answer an `experimental` label (plan, section 3), so that advice must stay. Put those two reasons back beside the two new ones.
+
+**7. Minor: `docs/user-guide/methods-learners.md`.** The new bullet covers a yes/no outcome at one visit only. Say in it what to do otherwise: the coverage study in the next bullet.
+
+**The plasmode question.** Accepted as built. Section 6 of the plan says that the sentences offering plasmode as a coverage check go. The test itself keeps its full description in `docs/user-guide/refutation.md` ("Check against a known answer", the two tables), and the new pointer there names the difference.
+
+Verified, no finding: the group rule, moves, truths and refusals as described agree with the code; the X82 part; the Petersen section; the map entry; the waivers of the draft body.

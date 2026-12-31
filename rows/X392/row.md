@@ -1,9 +1,9 @@
 ---
 priority: S4
 title: The interval of a log-ratio calibration divides by a Jacobian that reads wrong outcome regressions
-status: registration repair read on 2026-12-31, not clear (0 blockers, 4 majors in part); statistical
+status: registration cleared on 2026-12-31, library pull request open; statistical
 owner: the reviewer of the build, cleverly-tmle branch claude/project-thread-fkq6tl
-next: the builder closes what the [second reading](registration-repair-reading.md) leaves open, then a last reading, the library pull request, merge, close the row
+next: merge the library pull request when its CI is green, then close the row
 ---
 
 ## Log
@@ -21,3 +21,5 @@ next: the builder closes what the [second reading](registration-repair-reading.m
 - 2026-12-31: the [independent reading](registration-reading.md) of the registration at 87f12b08: not clear, 2 blockers, 4 majors, 6 minors, all in records, texts and tests. The entries of 9 and 10 clusters hold, and no run is repeated.
 - 2026-12-31: the registration is repaired at d1813ba0. A fresh comparison covers all 48 red cells: most of their loss predates this change, and with known probabilities it adds .4 points. This corrects the entry above that put none of it on this change.
 - 2026-12-31: the [second reading](registration-repair-reading.md): both blockers closed, 4 majors and 2 minors open in part, all in texts, tests and one diagnostic. The entries hold. The builder takes over.
+- 2026-12-31: the [closing run](registration-close-report.md) fixes every open finding. Before and after the change all 25,594 estimates with estimated probabilities are equal, limits included. Open: whether the 48 red cells below the entries go to a review of a suspected defect.
+- 2026-12-31: the [last reading](defect-ruling.md) clears the registration at f8ff4d30. The 48 red cells show no defect: with the withheld intervals reported, every one would cover at least .925. They stay below their entries.

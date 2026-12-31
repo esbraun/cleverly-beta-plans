@@ -14,11 +14,11 @@
 6 only one arm groups IndexError 197
 7 reuse fitted truth exact AssertionError 247
 8 drop failures counts AssertionError 291
-8 empty arm withheld thin_draws AssertionError 326
+8 empty arm withheld thin_draws AssertionError 328
 8 narrow limits counts AssertionError 286
-9 change seed unchanged AssertionError 343
-10 refuse unequal weights only refusals AttributeError 393
-10 skip preflight sweep CapabilityError 420
-11 verdict print AssertionError 443
-extra last split first_split AssertionError 432
-23 detected in 14.25 s
+9 change seed unchanged AssertionError 345
+10 refuse unequal weights only refusals AttributeError 395
+10 skip preflight sweep CapabilityError 422
+11 verdict print AssertionError 462
+12 last split first_split AssertionError 434
+23 detected in 15.35 s
