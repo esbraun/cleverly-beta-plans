@@ -9,14 +9,14 @@ Traceback (most recent call last):
   File "scratch/matrix.py", line 16, in <module>
     r=assert_held(fresh)
   File "<string>", line 210, in assert_held
-  File "C:\Users\erics\codex-review-x369r\env\Lib\site-packages\numpy\testing\_private\utils.py", line 1780, in assert_allclose
+  File "codex-review-x369r\env\Lib\site-packages\numpy\testing\_private\utils.py", line 1780, in assert_allclose
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                          verbose=verbose, header=header, equal_nan=equal_nan,
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                          strict=strict)
                          ^^^^^^^^^^^^^^
-  File "C:\Users\erics\codex-review-x369r\env\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+  File "codex-review-x369r\env\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
     raise AssertionError(msg)
 AssertionError: 
 Not equal to tolerance rtol=1e-12, atol=0

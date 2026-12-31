@@ -1,0 +1,12 @@
+1 0 1 beta 1.9e-16 curve 0.0e+00 prefix
+1 310 0.5 beta 7.5e-11 curve 2.7e-08 prefix
+1 1950 10 beta 1.5e-11 curve 5.2e-09 prefix
+1 2015 3 beta 2.1e-11 curve 8.0e-09 prefix
+1 0 1e-12 beta 5.6e-17 curve 5.2e-14 prefix
+1 0 1000000000000.0 beta 9.0e-17 curve 6.4e-14 prefix
+2 0 1 beta 2.8e-16 curve 0.0e+00 prefix
+2 310 0.5 beta 7.5e-11 curve 2.5e-08 prefix
+2 1950 10 beta 3.0e-12 curve 1.1e-09 prefix
+2 2015 3 beta 1.7e-10 curve 6.1e-08 prefix
+2 0 1e-12 beta 1.6e-16 curve 7.5e-14 prefix
+2 0 1000000000000.0 beta 1.2e-16 curve 4.4e-14 prefix

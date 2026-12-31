@@ -14,7 +14,7 @@ With `node_bounds=` and `cluster_variance="jackknife"` or `replicate_variance="r
 
 ## What a fresh plan must solve
 
-[Plan rev 2](plan.md) counts an excluded refit as failed. Its [second review](independent-plan-review-2.md) stopped it. All points are [confirmed](independent-plan-review-2-check.md).
+[Plan rev 2](plan-rev2.md) counts an excluded refit as failed. Its [second review](independent-plan-review-2.md) stopped it. All points are [confirmed](independent-plan-review-2-check.md).
 
 1. **Averaged horizons.** `isotonic=True` averages a later excluded level into an earlier one, and the earlier interval stays. The mark must follow the blocks that are averaged.
 2. **The hazard floor.** A hazard regimen with events left, but with a risk below the bound, loses the spread too (38% at seed 412), and `bound_excludes_data` is empty. The global `bounds_pinned` flag names no arm. A criterion per regimen is needed, or a scope that says so.
