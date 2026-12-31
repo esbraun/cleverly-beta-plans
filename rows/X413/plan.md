@@ -86,7 +86,7 @@ The lowest estimates that are silent in 50 draws or more read 0.903 (V8, a wrong
 
 **What it cannot see.** These go on the evidence page and in the guide:
 - a group that neither model knows about (law F16 covers 0.01 and never fires). That is the assumption of a correct model and not a count;
-- a limit that raises the chance of a dozen or fewer followers, when the outcome model is wrong for them and the reach stays under 0.65. On X338's law built for this case the intervals without a caution cover 0.93 in all, and 0.88 in the samples with a dozen or fewer (`mix.py`, 3,000 draws). The dozen is a split made after the fact, so it is no caution of its own. The page of X338 states it, and says that a smaller bound helped;
+- a limit that raises the chance of a dozen or fewer followers, when the outcome model is wrong for them and the reach stays under 0.65. On X338's law built for this case the intervals without a caution cover 0.93 in all, and 0.88 in the samples with a dozen or fewer (`mix.py`, 3,000 draws). The dozen is a split made after the fact, so it is no caution of its own. X338's own draws gave 0.887 there, and 0.957 with no bound. The page of X338 states it with the advice to try a smaller bound;
 - clusters of a kind too rare to be drawn (0.87 to 0.89 at 26 unequal clusters);
 - a continuous outcome whose mean in an unseen group is off by more than 2 standard deviations.
 
