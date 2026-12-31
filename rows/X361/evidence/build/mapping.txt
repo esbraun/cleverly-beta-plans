@@ -1,8 +1,0 @@
-registry 251 mapped 18 Counter({('known', 'property', 'foldwise'): 4319, ('estimated', 'property', 'pooled'): 83, ('estimated', 'property', 'foldwise'): 73, ('estimated', 'primary', 'foldwise'): 31, ('estimated', 'primary', 'pooled'): 27, ('estimated', 'property', 'sample'): 24, ('known', 'primary', 'sample'): 12, ('known', 'property', 'pooled'): 7, ('known', 'property', 'sample'): 6}) Counter({'joint_ey_obs': 420, 'dr_known': 11})
-projection_methods  2400
-projection_methods property- 133200
-declared projections 11 61600
-drtmle_foldwise  54000
-drtmle_foldwise property- 36000
-spline covered 1135 SE/SD 0.9773857870007729
-identical route table
