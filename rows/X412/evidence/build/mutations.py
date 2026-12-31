@@ -119,9 +119,9 @@ cases = [
     ),
     ("11 verdict", "print", (), 'short_repr("IntervalCheck"', 'short_repr("IntervalCheck passed"'),
     (
-        "extra last split",
+        "12 last split",
         "first_split",
-        ({"repeats": 2},),
+        ({"repeats": 3},),
         "data, nuisance = result.data, result.nuisance",
         "data, nuisance = result.data, result.nuisances[-1]",
     ),
@@ -135,7 +135,9 @@ for label, name, args, old, new in cases:
             tests.test_sweep(*args)
         try:
             exec(compile(source.replace(old, new), ic.__file__, "exec"), ic.__dict__)
-            if name == "display":
+            if name == "first_split":
+                tests.test_first_split(*args, patch)
+            elif name == "display":
                 check_display(*args)
             else:
                 getattr(tests, "test_" + name)(*((patch,) if args is None else args))
