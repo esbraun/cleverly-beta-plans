@@ -111,7 +111,7 @@ At a reference chance of .8, a chance to be observed of .5, regressions of .2 (a
 - **With V0 the variance that the estimate has before anything is added, the bound is withheld when `sqrt((V0 + B) / (V0 + A))` is over 1.1.** At exactly 1.1 it is shown. The interval at that gamma is not reported, the point is, and the reason names few responders with one outcome value. The other gammas are judged for themselves.
 - The rule reads the solves, the outcomes and gamma, and nothing that needs a study. It holds for `par` and `paf`, whatever their label. It never touches the reported, untilted estimate, whose mean is linear in Q.
 
-The limit was fixed and committed before the draws that test it (section 2a.1). The interval that uses the exact change in place of withholding is a row of its own, [X399](../X399/scope.md). The reference is `tilt_check` in [ratio_hidden.py](evidence/ratio_hidden.py).
+The limit was fixed and committed before the draws that test it (section 2a.1). The interval that uses the exact change in place of withholding is a row of its own, [X399](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X399/scope.md). The reference is `tilt_check` in [ratio_hidden.py](evidence/ratio_hidden.py).
 
 The scale stays the identity, as documented for `paf`. On the log scale the coverage was the same to within .01 at six laws (`paf.txt` at plan rev 8, plans `92c416e3`), so there is no reason to change the scale of a supported interval.
 

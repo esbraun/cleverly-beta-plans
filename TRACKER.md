@@ -25,6 +25,10 @@ file the table names.
 
 ## Priority
 
+### Cautions in place of the support label (Eric, 2026-12-31, top priority)
+
+X412, X413 and X414 go before everything else, the S1 rows included. X412 and X413 are planned side by side. X413 merges after X412, and X414 after X413. The rule, and what no longer starts, is in [guide/cautions.md](guide/cautions.md).
+
 ### External follow-up audit (priority, 2026-12-19)
 
 The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/023255edcaa11f8acd65132bd2d1354fea97a3d9/external-review/external-follow-up-audit-findings.md)
@@ -60,9 +64,8 @@ row. Runner briefs for fix studies are headed "PRIORITY: fix study". A feature r
 every unblocked fix row has a thread. A defect that a fix thread finds outside its own cells joins
 the fix table at the rank its harm sets.
 
-Within the fixes, confirmed defects come first, then intervals that cover below their level on
-outputs labelled `supported`, then intervals already labelled experimental, then test-design
-faults, then shipped options that no registered study measures. A red cell closes only by its
+Within the fixes, confirmed defects come first, then intervals that cover below 0.90 in ordinary data
+without a [caution](guide/cautions.md), then those with one, then test-design faults. A red cell closes only by its
 owner's acceptance in the roadmap's Red-cell owners table. Prefer a correction that improves the
 interval users get, with its own registered study, over a rerun at a larger size. The red-cell
 rule holds: no margin, law, budget or cell changes to pass a test.

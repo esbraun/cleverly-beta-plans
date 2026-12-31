@@ -4,7 +4,6 @@ title: [Calibrate the arm risks that no study scored](scope.md)
 status: G14 change [reviewed](independent-review.md) at library `codex/x316-g14` @ 7a7542d6ce9e, no fault in it, but the branch must not be merged as it is
 owner: Codex X316
 next: the G14 change is merged (cleverly-tmle #1341, X354) and minor findings 2 to 4 are closed; here, bring `progress.md` up to date (finding 5)
-hold: no merge of `codex/x316-g14`, whose 63 earlier commits have no review from outside the row ([review](independent-review.md), finding 1), and no launch, registration, G51 or other adaptive work ([decision](g14-decision.md))
 ---
 
 ## Log
@@ -35,3 +34,4 @@ hold: no merge of `codex/x316-g14`, whose 63 earlier commits have no review from
 - 2026-12-28: [Independent review of the finished G14 change](independent-review.md) at library 7a7542d6ce9e: 1 blocker, 0 majors, 4 minors. The change does exactly what was allowed and regains 1,592 of 1,600 labels. The blocker is the branch, which carries 63 earlier commits. The hold stays.
 - 2026-12-28: the approved G14 change moved to its own row, X354, so that it can merge while this row's hold stays.
 - 2026-12-28: cleverly-tmle #1341 merged the G14 exception and closed X354. Eight of the 1,600 recorded fits stay experimental.
+- 2026-12-31: closed by the owner's choice of [cautions](../../guide/cautions.md). It measured cells to bring a label back. The hold ends with the row: `codex/x316-g14` is not merged and must not be, since its earlier commits have no review.

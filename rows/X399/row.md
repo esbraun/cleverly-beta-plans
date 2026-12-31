@@ -9,3 +9,4 @@ next: plan it, after X352 merges
 ## Log
 
 - 2026-12-30: X399 opened from the closing read of X352's plan rev 10.
+- 2026-12-31: merged into [X352](../X352/row.md) by the owner's choice of [cautions](../../guide/cautions.md).

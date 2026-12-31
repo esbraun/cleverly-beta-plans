@@ -4,7 +4,6 @@ title: [Repair the risk ratio of two static arms when a risk is near 1](scope.md
 status: plan rev 2 final, independent review closed. Waits for X334 and X352 to merge
 owner: free
 next: build once X334 and X352 are on main ([replay read](audit-run/reading.md)). Statistical
-hold: no build until X334 and X352 are merged
 ---
 
 ## Log
@@ -16,3 +15,4 @@ hold: no build until X334 and X352 are merged
 - 2026-12-30: [independent review](independent-plan-review.md) of rev 1: amend, then implement. 0 blockers, 1 major, 6 minors. The rank S1 holds on fresh draws (.889 of 2,897 `supported` fits). M1: the wider t on both sides is not needed. Without it the coverage holds and the added length is about half.
 - 2026-12-31: [second round](independent-plan-review.md#second-round-rev-2) on rev 2: cleared, 0 blockers, 0 majors, 1 minor (a note for the builder). All seven findings are answered. About a third of the replay is done, with four `experimental` readings moved and no verdict. The rest has a script and a brief for two runners.
 - 2026-12-31: the replay of the thirty studies is complete and [read](audit-run/reading.md). 53 of 444,600 readings move, six of them `supported`, and no study verdict changes. No rerun.
+- 2026-12-31: merged into [X413](../X413/scope.md) by the owner's choice of [cautions](../../guide/cautions.md). Its failing law is a test case there.

@@ -1,6 +1,6 @@
 # Where each reason of today goes
 
-Every way the code marks an estimate at cleverly-tmle `810f4aeb`, and its outcome under [proposal.md](proposal.md). Line numbers are in `src/cleverly/`. The plan of X413 checks this list against the code again.
+Every way the code marks an estimate at cleverly-tmle `810f4aeb`, and its outcome under [the rule](../../guide/cautions.md). Line numbers are in `src/cleverly/`. The plan of X413 checks this list against the code again.
 The names here are reason codes. The user sees four cautions: `few_clusters` is part of `thin_data`, and `same_rows`, `limits_bind` and `fixed_weights` are parts of `fit_setting`.
 
 | reason today | outcome |

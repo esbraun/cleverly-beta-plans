@@ -29,4 +29,4 @@ Then, for what is left:
 2. For `LTMLE`, keep the coefficients that do not read it in place of the refusal. That changes a refusal, so it needs its own argument for the pooled fluctuation.
 3. Read the visit on rows of positive weight, as X382 does elsewhere, once step 2 no longer costs a coefficient.
 
-Earlier visits without an event belong to [X386](../X386/scope.md).
+Earlier visits without an event are part of this row since X386 closed (2026-12-31): look for a law in which the interval fails before changing anything. Its finding is in [X386](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X386/scope.md).

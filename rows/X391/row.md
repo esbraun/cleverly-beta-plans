@@ -17,3 +17,4 @@ next: plan rev 3, which lowers the label and withholds nothing, then its indepen
 - 2026-12-31: Rev 2 checked all six findings. See [calculations and attacks](independent-plan-review-check.md) and [study decisions](plan.md#5-studies). The update check stays separate for X406.
 - 2026-12-31: The [independent review](independent-plan-review.md) read the amendment and cleared rev 2 (87ba7d26), 0/0/0.
 - 2026-12-31: Eric decided: do not hide the interval, only change the label. The interval of a flagged fold estimate stays and reads `experimental`.
+- 2026-12-31: merged into [X413](../X413/scope.md) by the owner's choice of [cautions](../../guide/cautions.md). Its failing law is a test case there.

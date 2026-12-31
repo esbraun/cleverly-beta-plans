@@ -4,7 +4,6 @@ title: Few-cluster intervals: part (l), cells for the other estimates below the 
 status: claimed 2026-11-29 after parts (j) and (k) closed (cleverly-tmle #921, plans #1077); roadmap X54 part (l): ATT, ATC, `rr`/`or`, a second `LTMLE` contrast, dynamic regime mean, survival and competing-risk curves, working-model coefficients, other panel designs. Plan `rows/X54/plan.md` (studies S-l1 `few-cluster-point-estimands`, S-l2 `few-cluster-longitudinal-designs`, S-l3 `few-cluster-longitudinal-msm`; three PRs). Progress `rows/X54/progress.md`
 owner: cloud thread "Register X54 S-l3 minimum cluster counts"
 next: S-l1 (#1001), S-l2 (#1318) and S-l3 (#1324) merged, so part (l) is delivered. The rerun of S-l3's low counts is on cleverly-tmle `claude/x54-l3-rerun-register`, not merged. Open: after X353 and X385 merge, rerun the two continuous designs only (60 CPU-hours), set the 64 entries of twelve designs to 40, and register ([decision](rerun-l3-cost.md#decision)). Part (h) stays. State in progress.md "Current state".
-hold: no merge of the registration of S-l3's rerun until the second rerun is in it and a repeat of the independent review is clean (independent-review-l3-rerun-check.md). The second rerun itself may launch
 ---
 
 ## Log
@@ -22,3 +21,4 @@ hold: no merge of the registration of S-l3's rerun until the second rerun is in 
 - 2026-12-30: X380 merged (cleverly-tmle #1371, `ef521ad4`). The low counts of all designs would take about 700 CPU-hours, but after X385 only the continuous designs gain from that rerun: reserve 60. The other twelve need a complete run of about 966 ([cost](rerun-l3-cost.md)). One campaign after X353 and X385 merge serves all three.
 - 2026-12-29: The second rerun of S-l3's low counts finished: 15,559 of 15,564 cells pass. The five that fail are on the three floors of 20 that the review found.
 - 2026-12-30: The owner chose to measure the main designs only: the two continuous designs of S-l3 run again after X385 merges, and the 64 working-model entries of twelve other designs go to 40 ([decision](rerun-l3-cost.md#decision)).
+- 2026-12-31: closed by the owner's choice of [cautions](../../guide/cautions.md). The rerun of the two continuous designs (60 CPU-hours) is dropped: it could only lower floors, and X413 replaces them. The hold ends with the row: `claude/x54-l3-rerun-register` is not merged. Main keeps its raised entries, which are the safe side. X414 removes the notes on pending reruns. Part (h) was closed by X129.

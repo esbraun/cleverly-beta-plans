@@ -2,7 +2,6 @@
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
 status: independent review of plan rev 15 (`codex/x314-plan15` @ dbb64a83bce7) done, 2 blockers and 1 major, hold kept
-hold: no build, no launched run and no cleverly-tmle merge until findings 1 to 3 of [review 7](independent-plan-review-7.md) are answered in the plan and checked. No run or merge until finding 4 of [the fifth review](independent-plan-review-5.md) and the full route check are closed too
 owner: Codex X314
 next: Owner, answer findings 1 to 3 of [review 7](independent-plan-review-7.md) in the plan (search, label, gate), land it on main and ask for a repeat, before any build. Probe: [root_search_probe.py](root_search_probe.py).
 ---
@@ -38,3 +37,4 @@ next: Owner, answer findings 1 to 3 of [review 7](independent-plan-review-7.md) 
 - 2026-12-28: [Repeat of the fifth review](independent-plan-review-5-repeat.md) at 770aa786cdda: 1 blocker, 2 majors. The displacement veto is gone and the movement rule works on ordinary fits. `projection-methods` still loses 3 of 400 new draws, and about half of its fits no longer converge. Hold kept.
 - 2026-12-28: [Independent review 6](independent-plan-review-6.md) at e0ec98b1fa4: findings 1 and 2 of the repeat closed, 0 of 2,840 fits refused. Not releasing the treatment step is right, but a solution exists inside the threefold limits and the step misses it. A row-limited step converges on 39, 40, 40 and 40 of 40 in the 4k cells (17, 15, 26, 27 before). Hold kept.
 - 2026-12-28: [Independent review 7](independent-plan-review-7.md) of plan rev 15: the no-root certificate is sound, but the search misses roots and would withhold 5 of 400 law P fits. The label should read the returned state. The gate cannot be passed as written. Hold kept, now for the build too.
+- 2026-12-31: closed by the owner's choice of [cautions](../../guide/cautions.md). Coverage of 0.929 to 0.944 is a limit for the evidence page, which X414 adds. The hold ends with the row: `codex/x314-plan15` is not merged and nothing is built.

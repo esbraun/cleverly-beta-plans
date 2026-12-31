@@ -12,3 +12,4 @@ next: plan the interval ([scope](scope.md)). X334 has repaired the label
 - 2026-12-30: split. X334 marks these contrasts `experimental` before its merge, and this row keeps the added variance. Lower the priority once X334 has merged.
 - 2026-12-31: X334 is on main (`83bee4ba`). Claimed for the plan, together with X384.
 - 2026-12-31: X334 is on main (`83bee4ba`), so these contrasts read `experimental`. Priority lowered to S2, because no `supported` interval is wrong here any more.
+- 2026-12-31: goes on at ordinary priority, its plan included ([cautions](../../guide/cautions.md)): X413 marks the fit, and this row adds the missing variance.
