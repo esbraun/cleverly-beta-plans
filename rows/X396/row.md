@@ -3,7 +3,7 @@ priority: S2
 title: [Give AdaptiveIPTW contrasts of two policies the hidden variance](scope.md)
 status: plan rev 2 cleared by independent review; statistical, with X384
 owner: local builds (plan), branch codex/x396-plan
-next: the build, after X352 is merged, from the plan with the reviewer's line on ties ([reading](independent-plan-review-repeat.md)), which the builder reads first
+next: the build, after X352 is merged, from the [plan](plan.md) on main
 hold: no build until X352 is merged
 ---
 
@@ -19,3 +19,4 @@ hold: no build until X352 is merged
 - 2026-12-31: [plan](plan.md) rev 2 takes all six findings. The screen has three fault laws with main's interval as the control that must fail, and static arms are in scope. The rule and its price are unchanged.
 - 2026-12-31: [reading of the amendment](independent-plan-review-repeat.md): cleared. All six findings are closed. One new minor finding, fixed in the plan by the reviewer: predictions that are 0 up to solver residue decided the added variance.
 - 2026-12-31: [reading](line-reading.md) of the line on predictions below 1e-8: right with a change. It also merges real risks (1e-9 and 9e-9) and jumps at 1e-8. Proposed: tie neighbours within max(1e-10, 1e-9 times the larger). `TMLE` on main meets the same case, on the wide side.
+- 2026-12-31: [ruling](independent-plan-review-repeat.md): the plan takes the tie within max(1e-10, 1e-9 times the larger). No row for `TMLE` on main.

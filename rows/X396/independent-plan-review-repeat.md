@@ -33,3 +33,10 @@ The check could not explain why one example gives a standard error of .0058 ther
 The error only adds variance, so it costs length and not coverage. **Fix, now in the plan:** set the initial predictions of `AdaptiveIPTW` below 1e-8 to 0 before the cuts (section 2, step 3), with a test (section 4, B). Near 1 the relative tie already works. The line is mine, so the builder reads it before building and says so if it is wrong.
 
 I did not check whether the predictions of `TMLE` can meet the same case under X334's rule on `main`. The builder should look, and open a row if so. This row does not change X334's cuts.
+
+## Ruling on the reading of my line
+
+The [reading](line-reading.md) is right, and both answers are now in the plan.
+
+1. **The tie replaces the step to 0.** Neighbouring predictions tie within the larger of 1e-10 and 1e-9 times the larger one. My line also merged real risks of 1e-9 and 9e-9 and made a jump at 1e-8. The tie covers the residue that I measured, up to 1e-11: the added variance stayed the same in 120 of 120 fold orders. I read that script and did not run it again.
+2. **No row for `TMLE` on main.** The case needs an unpenalized fit with a very tight tolerance, it only widens the interval, and ordinary differences between folds move the result as much. The plan says so in one sentence.
