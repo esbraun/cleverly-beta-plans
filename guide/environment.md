@@ -106,12 +106,18 @@ checkouts and second clones filled the local disk in 2026-12: a full cleverly-tm
 - **No caches or scratch inside a clone.** They go to a folder that a `Scratch:` line names
   ([scratch and caches](studies.md#scratch-and-caches)), or the weekly sweep cannot clear them.
 - **Environments.** A copied environment costs 0.7 to 2 GB, and one per run filled the local disk in
-  2026-12. So builds, tests and reviews on one machine share an environment that holds the
-  dependencies and tools of cleverly-tmle's main, but not `cleverly` itself. Each run imports
-  `cleverly` from its own worktree: set `PYTHONPATH` to its `src` and top folders, and set
-  `PYTHONDONTWRITEBYTECODE=1`. Without `PYTHONPATH` the import fails, so a run can't test the wrong
-  code. Never install into the shared environment or change it. When main's dependencies change,
-  make a new one beside it, and delete the old one when no run uses it.
+  2026-12. So builds, targeted tests and reviews on one machine share an environment that holds the
+  locked dependencies and tools of cleverly-tmle's main, but not `cleverly` itself. Build it from a
+  checkout of main with `uv sync --locked --extra dev --no-install-project --link-mode copy` and
+  `UV_PROJECT_ENVIRONMENT` set to the shared folder.
+  - Each run sets `PYTHONPATH` to the `src` and top folders of its own worktree (separated by `;` on
+    Windows) and `PYTHONDONTWRITEBYTECODE=1`, and checks `cleverly.__file__` before it trusts a
+    result: a `PYTHONPATH` left from another worktree imports that one's code.
+  - Never install into it or change it. When main's dependencies change, make a new one beside it,
+    and delete the old one when no run uses it.
+  - Tests that need `cleverly` installed fail in it, among them some in `test_package_metadata.py`,
+    `test_plotting_diagnostics.py` and `test_refute_checkpoint.py`. Rerun such a failure in the
+    worktree's own `.venv` or let CI decide. Leave the full suite to those two as well.
 - **A worktree's own `.venv`** is for a run that changes dependencies, and for a study run, which
   needs `cleverly` installed at its commit. Make it with `uv` on the same drive as the uv cache and
   delete it when the run ends. `uv` then hard-links the files, which costs about 0.1 GB, but a run
