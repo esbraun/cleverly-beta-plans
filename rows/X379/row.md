@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Fit ParametricMechanism where its Newton steps stall at rounding size](scope.md)
-status: plan rev 1 reviewed, amend M1 before the build; statistical
+status: plan rev 2 waits for the reading of its amendment; statistical
 owner: local builds (plan)
-next: amend the plan by [its review](independent-plan-review.md), then a short reading of the amendment
+next: independent reading of [rev 2](plan.md), the changed parts only, then the build
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: amend the plan by [its review](independent-plan-review.md), then a short r
 - 2026-12-31: claimed for the plan.
 - 2026-12-31: [plan](plan.md) ready. A retry on centred and scaled logits, only after a numerical failure, recovers all 555 and 636 false refusals of 2,400 fits on two processor types; fits that succeed today stay equal bit for bit. Three studies reach the path, none moves.
 - 2026-12-31: [independent plan review](independent-plan-review.md): 0 blockers, 1 major, 3 minors. The check on raw coefficients still refuses 15 to 22 percent of ordinary cross-fitted binary fits; a tried repair recovers them. Amend M1 before the build.
+- 2026-12-31: [rev 2](plan.md) resolves M1 and all three minors. The [checks](independent-plan-review-check.md) cover both kernels, interval coverage and coefficient readers.
