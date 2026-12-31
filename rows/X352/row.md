@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: study and rerun passed and registered (`ad1c307b`); the last commit waits for its reading; statistical
+status: built, reviewed and registered; in its pull request; statistical
 owner: local builds (build), cleverly-tmle branch codex/x352
-next: read the registration of the rerun (`ad1c307b`) and the merge with main (`aa07f609`), then the pull request from claude/project-thread-dkwaqq
+next: merge the pull request from claude/project-thread-dkwaqq on green checks, then close the row
 ---
 
 ## Log
@@ -34,3 +34,4 @@ next: read the registration of the rerun (`ad1c307b`) and the merge with main (`
 - 2026-12-31: [the study](independent-review.md) passes all 44 gated readings and is registered in `3d3b8861`. `mediation_incremental` reruns, declared in `5047b1ab`.
 - 2026-12-31: the [reading](registration-reading.md) of the registration: all 44 gated readings reproduce. Two majors: the missingness-tilt refit was not scored by the declared rule, and the test accepts a changed verdict file.
 - 2026-12-31: the owner accepts the lower power of the indirect effect at doubled odds and drops its power claim. The rerun of `mediation_incremental` is registered (`ad1c307b`) with that row printed as failed, so the hold is lifted.
+- 2026-12-31: the [reading](rerun-reading.md) of the registered `mediation_incremental` rerun (`ad1c307b`): the result holds; two majors and two minors, all sentences on the evidence pages. No new run.

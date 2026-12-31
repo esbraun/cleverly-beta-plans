@@ -1,5 +1,0 @@
-False True 0.062453961531076886 (-0.1408641828057561, 0.2657721058679099) ['OutcomeTailWarning']
-False False 0.06253616927301858 (-0.14056799252166452, 0.2656403310677017) ['OutcomeTailWarning']
-True True 0.06900075915739094 (-0.11957915694113709, 0.257580675255919) []
-True False 0.06618943633292364 (-0.12132642347131194, 0.2537052961371592) []
-Counter({(False, True, 'experimental', 'influence_curve'): 30, (False, False, 'experimental', 'influence_curve'): 30, (True, True, 'experimental', 'influence_curve'): 30, (True, False, 'experimental', 'influence_curve'): 30})

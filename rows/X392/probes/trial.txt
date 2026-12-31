@@ -1,4 +1,0 @@
-DataError the score assessment's log-ratio fluctuation and its calibration projection did not settle: the calibrated scores still moved by 1.5e-06 (relative) after 53 rounds
-False 24000 1.9654562580680113 0.06194360812410665 (1.8440490170722996, 2.086863499063723) experimental (np.float64(0.6254529881678339), 1.0, np.int64(7222))
-CapabilityError .std_error is not defined here. A coefficient of a projection, a marginal structural model or a structural nested mean model, or a function of such coefficients, reports no confidence interval, no p-value and no standard
-True 24000 1.965996099767305 0.06191825872777665 (1.84463854267543, 2.08735365685918) experimental (np.float64(0.6200052209052597), 1.0, np.int64(7222))

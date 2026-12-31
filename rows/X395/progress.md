@@ -2,12 +2,10 @@
 
 ## Current state
 
-- State: plan rev 2 final, audit done. The build waits for X352.
-- Branches: none created.
-- Open PRs: none.
-- Running jobs: none.
-- Open decisions: [recommendations](plan.md#9-open-questions-and-recommendations).
-- Next step: build once X352 is on main. See the last two lines of the log in [row.md](row.md).
+- State: built, reviewed, study passed and registered. Waits for X352.
+- Branch: cleverly-tmle `claude/project-thread-szgcdo` at 49c7f44d. It holds everything of `codex/x395`.
+- Open PRs: none. Running jobs: none.
+- Next step: once X352 is on main, merge main, run `tests.docs_impact`, the docs build, the static tier and the four nearest test modules, then open the PR. The [draft waivers](evidence/build/notes.md) go in its body.
 
 ## Log
 

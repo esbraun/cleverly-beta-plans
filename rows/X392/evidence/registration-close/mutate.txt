@@ -1,7 +1,0 @@
-published block accepted
-0.905 | 0.918 -> 0.906 | 0.918 rejected
-from its entry up passes -> from its entry up fails rejected
-10 for the stacked fit -> 10 for the fold-evaluated fit rejected
-analysis revision rejected ['the analysis source differs']
-replacement module rejected ['the analysis source differs', 'the replacement source differs']
-both module copies rejected ['the replacement source differs']

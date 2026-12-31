@@ -1,14 +1,39 @@
 # X412 build report
 
-## Open questions and checks still outstanding
+## Repair after the review
 
-No question about the owner's rule arose. No static test failed only on the build.
+**Open questions.** None. The screen stays at `8d5cf77d`. Its results, the separate coverage run and the technical page’s results table and interpretation remain with the row owner.
 
-**Screen results pending design review.** No screen key was drawn. The canonical table, observed error and alarm rates, replacements, extensions, actual hours and numerical examples from that table remain pending. The docs give the design and limitations only.
+**Patch detail.** Applied `tests.patch` unchanged. Its loop treats score improvements up to `1e-12` as ties. The plan specifies exact ties. Only the test uses this tolerance. The patch also checks the original bootstrap count stays at 20, consistent with the plan’s unchanged-fit requirement.
 
-**Verification limits.** The offline HTML build stopped at missing `myst_nb`. The environment also lacks `sphinx_design`, `sphinx_copybutton` and `pydata_sphinx_theme`. Full mypy remains unverified. The earlier attempt reached about 975 MB and was stopped. The reduced comparison below found identical diagnostics. The lean checkout lacks 15,322 study files. The full suite and `test_method_evidence.py` were left to CI.
+1. `tests/unit/test_interval_check.py:267,504,528,537,554` Confirmed seven errors survived. The patch catches reversed misses, equal group weights, events always counted as rarer, upward-only scoring, larger tied sets, pooled declared chances and retained bootstrap.
+2. `src/cleverly/validation/interval_check.py:704` CostWarning now points to the caller for both entry points. At `tests/unit/test_interval_check.py:313`, fixed depths 2 and 3 failed the method and function respectively.
+3. `src/cleverly/validation/interval_check.py:503,541,544,567` Refusals now describe the kind of analysis in plain words. The old `ey_obs` refusal failed `tests/unit/test_interval_check.py:412`.
+4. `src/cleverly/_summary/vocabulary.py:782` Verified the rendered omission starts with “Left out: lowest (no change in risk)”.
+5. `tests/studies/interval_screen.py:176,206,220,244`, `rows/X412/runner-brief.md:39` Added `coverage` with independent seed `765348921`. It writes `law,fits,shown,covered` for all 22 B/C laws, 2,000 fits each except 200 for `dr`, without replacement. A repeats two laws and adds only the fixed grid.
+6. `docs/user-guide/inference.md:155` Restored both reasons for a coverage study, an `experimental` label and a sample size or outcome unlike those studied.
+7. `docs/user-guide/methods-learners.md:607` Recommended a coverage study for other outcomes or several visits.
 
-## What changed
+**Screen proof.** Verified each tree’s import with the same Python 3.13.7 environment. At data seed 72481, fit seed 721 and check seed 71241, five draws per scenario gave byte-identical records and rates for `empty`, `ten`, `three`, `att`, `rr` and `dr`. Removing only the new coverage definitions, choice and branch gave identical syntax trees for the screen, including laws, seeds and criteria. The law, reference and reading modules matched byte for byte. No reserved key was drawn. [Hashes, timings and failing tests](evidence/build/repair.txt).
+
+**Commands and last lines.** Pytest used `-q -n 2 --dist loadgroup` and fresh temporary directories.
+
+| Command | Result |
+| --- | --- |
+| `mut.py` via a scratch adapter, sweep excluded | 17 passed per missed mutation before the patch. All 11 mutations detected afterward. |
+| `interval_screen coverage` timed smoke, temporary seed 7248231 | 107 fits, projected 0.62 CPU-hours. Independent truth and synthetic count checks passed 22/22. |
+| `pytest` on interval check, screen, documentation API, docs map and test tiers | 702 passed, 168 warnings in 96.19s |
+| `pytest tests/unit/test_summary_contract.py -k interval` | 37 passed in 10.96s |
+| `CLEVERLY_TEST_TIER=static pytest tests/unit` | 15 failed, 12326 passed, 1 skipped in 185.18s. All known, 13 Bash failures and two ledger tests missing the same study file. |
+| `ruff check .`, `ruff format --check .`, scoped `git diff --check` | All checks passed! 4122 files already formatted. No whitespace errors. |
+| `mypy --follow-imports=skip` | Success on both edited modules. Both trees gave the same one error at `_point_generated.py:1086` over ten files. |
+| `python -m tests.prose --path` on both pages, `reader.py waivers.txt` | No findings on edited lines. Docs impact PASS. |
+| `python -m sphinx -W --keep-going -b html` offline | Could not import extension myst_nb. |
+| `python tools/plans_check.py` | plans-check: 0 error(s), 5 warning(s) about archived commits absent locally. |
+
+**Limits.** Full mypy was stopped at about 932 MiB after the monitor tracked the launcher instead of its child. The offline docs build needs missing extensions. The full suite, including `test_method_evidence.py`, and installed-package checks in `test_package_metadata.py`, `test_plotting_diagnostics.py` and `test_refute_checkpoint.py` remain for CI. No commit or push.
+
+## Original build before review
 
 Built against `145084bbcbb9960febbd10caf3a717d89adf3e9f`. Reviewed steps 1 and 2 at `797dfede03` against plan rev 4, including plans main `0ba894b5`. The implementation already kept zero-based positions out of the display and used 95% group limits and simulation ranges at every fit level. No library source needed another edit. The new work changes the tests, screen, docs and handoff. No commit or push.
 

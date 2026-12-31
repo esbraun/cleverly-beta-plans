@@ -34,7 +34,7 @@ python "$R/replay.py" final
 
 ## The second run
 
-Five studies of [follow-up.json](follow-up.json) run here and not in the first run:
+Five studies (`follow-up.json` at the driver of that run, `d04f6e10`) run here and not in the first run:
 
 - `learned-rule-ep-declared` and `learned-rule-ep`. One draw takes about 36 and 28 CPU-seconds, not the 1.1 of the first plan. They were taken out of the first run before any of their draws was fitted, for their price alone. They are cut into blocks of 50 draws, so that several can run at once. Draws, seeds and gates are the same.
 - Three clustered studies, which the first run stops. They write the diagnostic limits of an interval that the rule withholds. Rule 7 of the [withheld-draw ruling](../evidence-review/withheld-draws/README.md) reads such a draw as withheld, for these studies only.
@@ -46,6 +46,16 @@ Five studies of [follow-up.json](follow-up.json) run here and not in the first r
 5. Take the verdicts of these five studies from this run only, and all others from the first run. Together they must give the full inventory of 56 studies. A study that the first run stopped for another reason stays stopped. Report the sum of both ledgers.
 
 6. Two changes were made while this run was going, both recorded in [replay-room](../replay-room/README.md). Every command starts through `replay_room2.py` of that folder instead of `replay.py`, and the limit is 150 CPU-hours in place of the 110 named above.
+
+## The third run
+
+[follow-up.json](follow-up.json) names the studies that the first run stopped because an older check, already in BASE, hides an interval with the rule on and off. Rule 8 of the [withheld-draw ruling](../evidence-review/withheld-draws/README.md) reads such a draw. Today that is `learned-rule-fold-covariance` alone, planned at 3.6 CPU-hours for its screen and pairs.
+
+1. Do not start before the reviewer sends the driver commit. The list can still grow until the first run's queue has ended.
+2. Use a new directory with its own ledger, one directory only, and a new checkout of the plans at that commit. The limit is 40 CPU-hours for this run, extensions included. BASE, the Python environment and one thread per process stay as in the first run.
+3. Use `replay.py` of the checkout. A draw takes about one CPU-second, so the changed time reservations of the second run are not needed.
+4. Points 2 to 4 of the second run hold here too: dispatch, `check` and a report before `reduce`, and the hourly copy.
+5. Take the verdicts of these studies from this run only. The three runs together must give the 56 studies once each. Report the sum of the three ledgers.
 
 ## Recovery and return
 

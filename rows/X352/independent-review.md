@@ -121,3 +121,12 @@ Run whole on `5047b1ab`, registered in `ad1c307b`.
 - 476 of 1.6 million estimates moved by more than 1e-5, all in robustness cells, by at most .0015.
 - The branch took in main at `d8769362` (`aa07f609`). Two files conflicted, and both sides are kept.
 - Checks on `ad1c307b`: static tier (12,475 tests), documentation build, linter and type check pass.
+
+**Readings of the last commits.** The [merge with main](merge-reading.md) is clear. The [registration of the rerun](rerun-reading.md) holds in every number and verdict, with 2 majors and 2 minors in the prose, all accepted and corrected in `f4b8a40a` as the reading proposes:
+
+- The grid and the page name both intervals: Wald for the blocks, a skew-widened t for the effects.
+- The page names the five robustness readings whose bias interval lies outside the margin, and no longer says that the study cannot see those failures. It exempts the arms made wrong on purpose from "correctly specified".
+- "Unbiased" is now "within their margins". The loss of power and the change in tail misses stand side by side, with no claim that one explains the other.
+- `b8d78244` corrects the guide on which contrasts get the shared-row check.
+
+Not taken here: the named exception is pinned to the primary rows, not to `property-replicates.parquet`, which holds the power draws. The manifest check catches a changed property file. The extra pin is a change to shared test code and belongs in a later change to the ledger.
