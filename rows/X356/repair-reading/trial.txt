@@ -1,0 +1,41 @@
+tmle src/cleverly/__init__.py
+changed training rows 37 positive 0
+changed training rows 37 positive 0
+changed training rows 35 positive 0
+changed training rows 35 positive 0
+changed training rows 37 positive 0
+changed training rows 37 positive 0
+changed training rows 35 positive 0
+changed training rows 35 positive 0
+zerohist [1.02841435 0.1069936  0.14598436 0.26187839 0.14598436 0.26187839]
+changed training rows 37 positive 0
+changed training rows 37 positive 0
+changed training rows 35 positive 0
+changed training rows 35 positive 0
+changed training rows 37 positive 0
+changed training rows 37 positive 0
+changed training rows 35 positive 0
+changed training rows 35 positive 0
+zeroridge [1.06818842 0.11481943 0.16848121 0.26039379 0.16848121 0.26039379]
+changed training rows 37 positive 0
+changed training rows 37 positive 0
+changed training rows 35 positive 0
+changed training rows 35 positive 0
+changed training rows 37 positive 0
+changed training rows 37 positive 0
+changed training rows 35 positive 0
+changed training rows 35 positive 0
+zeroline [1.07173785 0.10441672 0.16972229 0.25354698 0.16972229 0.25354698]
+changed training rows 37 positive 0
+changed training rows 37 positive 0
+changed training rows 35 positive 0
+changed training rows 35 positive 0
+changed training rows 37 positive 0
+changed training rows 37 positive 0
+changed training rows 35 positive 0
+changed training rows 35 positive 0
+zerocart [0.96613052 0.06316986 0.13629647 0.24938186 0.13629647 0.24938186]
+checkFalse5line [1.11396463 0.11320297 0.1769557  0.27779544 0.1769557  0.27779544]
+checkFalse5cart [1.05680518 0.11682581 0.15406792 0.28898598 0.15406792 0.28898598]
+differs from base ['checkFalse5line', 'checkFalse5lineic', 'checkFalse5lineqr', 'checkFalse5cart', 'checkFalse5cartic', 'checkFalse5cartqr']
+differs from tmle ['zerohist', 'zerohistic', 'zerohistqr', 'zeroridge', 'zeroridgeic', 'zeroridgeqr']

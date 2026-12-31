@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: built and reviewed, no blocker or major. One repair by the reviewer waits for a reading.
-- Branches: cleverly-tmle `claude/project-thread-2l6mc1` @ c9936ea6 (contains `codex/x356` @ c584185d and main edd7cb45).
+- State: built and reviewed, no blocker or major. The repair was read and its two minors are fixed.
+- Branches: cleverly-tmle `claude/project-thread-2l6mc1` @ ec56c6b3 (contains `codex/x356` @ c584185d and main edd7cb45).
 - Open PRs: the cleverly-tmle PR of that branch.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: after the reading, delete `hold:` in row.md, wait for green CI, merge, close the row.
+- Next step: wait for green CI, merge, close the row.
 
 ## Log
 

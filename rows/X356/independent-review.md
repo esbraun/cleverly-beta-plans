@@ -4,7 +4,7 @@
 
 ## Findings
 
-1. **Minor, repaired (`c9936ea6`). Already on main since X359, found by the hand computation of this review.** `estimators/reduced.py`, declared projection with `reduced_crossfit="pooled"`: the index of every row was moved to its nearest training value before the fits, so fold `k` trained on indices that had been moved for the other folds. X359's rule (section 2) and the technical reference train at each row's own index and move only the index that is read. The moved training index also depends on which held-out rows took the arm. Size, main's form against the repair, 36 draws of 700 rows ([size.py](evidence-review/build/size.py)): linear reduction, median 0.002 and at most 0.016 standard errors; tree, median 0.03 and at most 0.19. In-sample and foldwise fits, the default, do not move. These pooled fits read `experimental`, and no registered study uses them. Repair: the fit gets its own design beside the one it predicts at. Test: `test_hand_computed`, whose two pooled cases fail without the repair.
+1. **Minor, repaired (`c9936ea6`). Already on main since X359, found by the hand computation of this review.** `estimators/reduced.py`, declared projection with `reduced_crossfit="pooled"`: the index of every row was moved to its nearest training value before the fits, so fold `k` trained on indices that had been moved for the other folds. X359's rule (section 2) and the technical reference train at each row's own index and move only the index that is read. The moved training index also depends on which held-out rows took the arm. Size, main's form against the repair, 36 draws of 700 rows ([size.py](evidence-review/build/size.py)): linear reduction, median 0.002 and at most 0.016 standard errors; tree, median 0.03 and at most 0.19. Foldwise fits, the default, do not move. In-sample fits with rows of weight zero could move at `c9936ea6`, as the [reading of the repair](repair-reading.md) found, and do not since `ec56c6b3`. These pooled fits read `experimental`, and no registered study uses them. Repair: the fit gets its own design beside the one it predicts at. Test: `test_hand_computed`, whose two pooled cases fail without the repair.
 2. **Minor, repaired in the merge.** The two ledger rows of `recorded-before.md` joined X380 and X356 with "and" where each change has its own entry, separated by a semicolon.
 
 ## Checked, no finding
@@ -25,3 +25,7 @@
 ## Checks run
 
 Static tier 12,339 passed. 1,760 related tests passed. Ruff, format, mypy, docs build with warnings as errors, and docs impact are clean.
+
+## The reading of the repair
+
+[repair-reading.md](repair-reading.md): may merge, 0 blockers, 0 majors, 2 minors, both taken in `ec56c6b3`. In sample the fit trains at the index it is read at, as before. `test_training_index` covers both branches and fails without the in-sample one. The docstring no longer promises that pooled fits are unchanged. Only that branch and its test changed, so no further reading is needed, and the hold is lifted.
