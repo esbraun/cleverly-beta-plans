@@ -1,6 +1,6 @@
 # X357 Count a policy's followers by the part of the estimate they carry
 
-Opened on 2026-12-28 by [X353](../X353/plan.md). Seen on cleverly-tmle `e5b8b2c1`. Not triaged.
+Opened on 2026-12-28 by [X353](https://github.com/esbraun/cleverly-beta-plans/blob/535cbc30af97c2fabe345033048e6db906466414/rows/X353/plan.md). Seen on cleverly-tmle `e5b8b2c1`. Not triaged.
 
 ## Finding
 
@@ -8,7 +8,7 @@ A longitudinal estimate reads `experimental` when fewer than 20 rows follow its 
 
 ## Evidence
 
-[X353's probes](../X353/probes/results.md), 2,000 rows, a policy that gives 20% to a level that .3% took: estimates labelled `supported` in which every cell has an event cover .874 (672 estimates) and .906 (425). The median count is over 90. A rule that treats a stratum in which 1% are treated covers .619 for its contrast (480 estimates, on a configuration that no row supports).
+[X353's probes](https://github.com/esbraun/cleverly-beta-plans/blob/535cbc30af97c2fabe345033048e6db906466414/rows/X353/probes/results.md), 2,000 rows, a policy that gives 20% to a level that .3% took: estimates labelled `supported` in which every cell has an event cover .874 (672 estimates) and .906 (425). The median count is over 90. A rule that treats a stratum in which 1% are treated covers .619 for its contrast (480 estimates, on a configuration that no row supports).
 
 ## What to settle
 
