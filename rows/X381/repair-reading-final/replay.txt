@@ -1,0 +1,418 @@
+tmle src\cleverly\__init__.py
+supported
+unmasked (5.548994839669688e-13, 33.88278030572106)
+actual (5.548994839669688e-13, 33.88278030572106)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+unmasked (5.0270294302501155e-15, 0.0012937779030867823)
+actual (5.0270294302501155e-15, 0.0012937779030867823)
+supported {'columns': 4.0, 'rank': 3.0, 'out_of_span': 6.119532704374118e-15, 'score_norm': 3.893370001395447e-17, 'reduced': 0.0} 1.6611981825427792e-28 5.222457948604278e-30 True 5.222457948604278e-30
+bias
+difference 1e-11 False
+unmasked (5.299251182724702e-13, 5.089429776898442)
+actual (5.299251182724702e-13, 5.089429776898442)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+difference 1e-11 True
+unmasked (7.066411999732074e-15, 0.00017156372844246567)
+actual (7.066411999732074e-15, 0.00017156372844246567)
+experimental 3.0 -1.0000000827452434e-11 3.1249494137318244e-25
+difference 0.0 False
+actual (5.299091296937935e-13, inf)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+difference 0.0 True
+actual (3.621624927560374e-15, inf)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+log_ratio 1e-11 False
+unmasked (4.810807951736304e-13, 3.480236243072345)
+actual (4.810807951736304e-13, 3.480236243072345)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+log_ratio 1e-11 True
+unmasked (1.927784906382692e-15, 0.00022207689329577075)
+actual (1.927784906382692e-15, 0.00022207689329577075)
+experimental 5.0 -1.1552929887440192e-12 1.1421945408534373e-25
+log_ratio 0.0 False
+actual (4.811356974463179e-13, inf)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+log_ratio 0.0 True
+actual (2.1282231580811683e-15, inf)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+pad
+difference 1.0 1280
+unmasked (7.999564729343014e-13, 7.6808112890102915)
+actual (7.999564729343014e-13, 7.6808112890102915)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk differe
+difference 1.0 2560
+unmasked (7.999460841360017e-13, 7.6806396000325785)
+actual (7.999460841360017e-13, 7.6806396000325785)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk differe
+difference 1000.0 1280
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 500, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(500) = 22.4. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+unmasked (2.9518421851955553e-12, 8.44166691599489)
+actual (2.9518421851955553e-12, 8.44166691599489)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk differe
+difference 1000.0 2560
+unmasked (2.9518390439854182e-12, 8.441673651822134)
+actual (2.9518390439854182e-12, 8.441673651822134)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk differe
+log_ratio 1.0 1280
+unmasked (7.261751669953542e-13, 5.252984909306963)
+actual (7.261751669953542e-13, 5.252984909306963)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk differe
+log_ratio 1.0 2560
+unmasked (7.262558700058765e-13, 5.253918124966744)
+actual (7.262558700058765e-13, 5.253918124966744)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk differe
+log_ratio 1000.0 1280
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 500, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(500) = 22.4. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+unmasked (1.8093533298690394e-12, 5.897307278279882)
+actual (1.8093533298690394e-12, 5.897307278279882)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk differe
+log_ratio 1000.0 2560
+unmasked (1.0248014425610453e-12, 5.538886578389342)
+actual (1.0248014425610453e-12, 5.538886578389342)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk differe
+smaller
+unmasked (9.995054329959884e-14, 25.940462542843626)
+actual (9.995054329959884e-14, 25.940462542843626)
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+unmasked (4.3863594161204206e-15, 0.005388478190333286)
+actual (4.3863594161204206e-15, 0.005388478190333286)
+supported {'columns': 4.0, 'rank': 3.0, 'out_of_span': 6.119532704374118e-15, 'score_norm': 3.893370001395447e-17, 'reduced': 0.0} 2.956291674089858e-29 1.2282115347736086e-30 True 1.2282115347736086e-30
+order
+0 11 [] the scores 'S' and 'Z' a
+0 15 [] the scores 'S' and 'Z' a
+1 11 [] the scores 'S' and 'Z' a
+1 15 [] the scores 'S' and 'Z' a
+2 11 [] the scores 'S' and 'Z' a
+2 15 [] the scores 'S' and 'Z' a
+3 11 [] the scores 'S' and 'Z' a
+3 15 [] the scores 'S' and 'Z' a
+clusters
+24 {'experimental'}
+0 12 0 [4.44089210e-16 1.89260651e-16 2.50910404e-14 2.22473978e-15
+ 5.38666334e-14 3.14613519e-15 6.66133815e-16 2.29085293e-16
+ 4.55191440e-15 8.35260803e-16 9.74914593e-15 1.53521736e-15
+ 4.64905892e-16 2.55506858e-16]
+1 12 0 [1.66533454e-16 2.83509977e-16 1.07136522e-14 3.88763724e-15
+ 2.29746777e-14 3.84693299e-15 3.33066907e-16 3.97135982e-16
+ 1.07136522e-14 2.22133572e-15 2.29746777e-14 2.09579753e-15
+ 3.88578059e-16 1.81681145e-16]
+heavy
+40 difference 1000.0 [] ('experimental', -0.0003484078196814594, 2.0388620272780877e-16)
+40 difference 10000.0 [] ('experimental', -4.1948928448522564e-05, 4.860833292872104e-16)
+40 log_ratio 1000.0 [] ('experimental', -8.350967568444834e-05, 2.4768217090260235e-17)
+40 log_ratio 10000.0 [] ('experimental', -9.120002874783249e-06, 9.136261859651224e-17)
+80 difference 1000.0 [] ('experimental', -0.0002976624384125672, 3.76819651996158e-17)
+80 difference 10000.0 [] ('experimental', -4.268170544797574e-05, 3.949551452972635e-16)
+80 log_ratio 1000.0 [] ('experimental', -7.726646452653536e-05, 5.581872212133583e-17)
+80 log_ratio 10000.0 [] ('experimental', -8.944433244718937e-06, 1.38793543918532e-17)
+missing
+lost (inf, 3.102140725278351)
+difference 1e-12 DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk di
+difference 0.3 DataError the targeting step of the score assessment did not converge (singular_hessian): the N
+lost (inf, 4.2405585314555685)
+log_ratio 1e-12 DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk di
+log_ratio 0.3 DataError the targeting step of the score assessment did not converge (singular_hessian): the N
+target
+zero DataError wt sums to zero
+jk CapabilityError the targeting curve's intervals and band come from half-sample draws of the independent units, and on a replicate design
+tmle\src\cleverly\estimators\tmle.py:3241: OutcomeTailWarning: Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label.
+  return resolved._fit_prepared(prepared)
+plain ok
+copy CapabilityError This score was fitted on the rows it would be assessed on, so its calibration projection is a regression on an estimated
+near CapabilityError This score was fitted on the rows it would be assessed on, so its calibration projection is a regression on an estimated
+checks
+test_a_paired_ (8, 'difference') ok
+test_a_paired_ (8, 'log_ratio') ok
+test_a_paired_ (30, 'difference') ok
+test_a_paired_ (30, 'log_ratio') ok
+test_two_score () ok
+test_t16_a_fit () ok
+cases
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+998 (1000.0, 'difference') ok
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+998 (1000.0, 'log_ratio') ok
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+998 (10000.0, 'difference') ok
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+998 (10000.0, 'log_ratio') ok
+tmle\src\cleverly\data\causal_data.py:841: DataWarning: dropped 1 constant or duplicated covariate(s): ['S']
+  built = cls._build(
+1010 ('difference', 'W', 2) ok
+tmle\src\cleverly\data\causal_data.py:841: DataWarning: dropped 1 constant or duplicated covariate(s): ['S']
+  built = cls._build(
+1010 ('log_ratio', 'W', 6) ok
+1010 ('log_ratio', 'S', 7) ok
+1061 ('apart', 'difference') ok
+1061 ('apart', 'log_ratio') ok
+1061 ('close', 'difference') ok
+1061 ('close', 'log_ratio') ok
+1101 () ok
+vary
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 19, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(19) = 4.36. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 1e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1e+03) = 31.6. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+Counter({('bias', 'difference', 'refused'): 24, ('order', 'difference', 'refused'): 24, ('bias', 'log_ratio', 'refused'): 24, ('order', 'log_ratio', 'refused'): 24})
+million
+difference 11 (4.4302639785357137e-10, 3.322500000054665) 3.322500000054665
+difference 12 (4.4300168509306555e-10, 3.32250000020619) 3.32250000020619
+difference 13 (4.4300073425880945e-10, 3.3224999999116003) 3.3224999999116003
+difference 14 (4.430006551142418e-10, 3.3225000000590366) 3.3225000000590366
+difference 15 (4.430006471375805e-10, 3.322500000059037) 3.322500000059037
+log_ratio 11 (4.4298705269503475e-10, 2.5032193773511167) 2.5032193773511167
+log_ratio 12 (4.429912406226039e-10, 2.5032193773621074) 2.5032193773621074
+log_ratio 13 (4.4299190664530127e-10, 2.5032193773631226) 2.5032193773631226
+log_ratio 14 (4.4299197419005364e-10, 2.5032193773632443) 2.5032193773632443
+log_ratio 15 (4.4299197957116503e-10, 2.503219377363253) 2.503219377363253
+edge
+0.0 1.7e-15 difference False held True own/eps 0 share 1.7e-08 ratio 0 2.0 experimental 4.999999500143778e-08 3.836050090714666e-24 True 3.836050090714666e-24
+0.0 1.7e-15 difference True 3.0 experimental 4.9999995511437785e-08 1.2407709188295417e-25 True 1.2407709188295417e-25
+7e-13 1.7e-15 difference False held True own/eps 14.08 share 1.7e-08 ratio 2.331e+06 2.0 experimental 4.999999500143778e-08 2.1500492071784577e-22 True 2.1500492071784577e-22
+7e-13 1.7e-15 difference True 3.0 experimental 4.9999995511437553e-08 2.187892720202758e-22 True 2.187892720202758e-22
+8e-13 1.7e-15 difference False held True own/eps 16.09 share 1.7e-08 ratio 2.04e+06 DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has 
+8e-13 1.7e-15 difference True 3.0 experimental 4.999999551143752e-08 2.500050003864958e-22 True 2.500050003864958e-22
+9e-13 1.7e-15 difference False held True own/eps 18.09 share 1.7e-08 ratio 1.813e+06 DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has 
+9e-13 1.7e-15 difference True 3.0 experimental 4.99999955114375e-08 2.8128276729865716e-22 True 2.8128276729865716e-22
+1e-12 1.7e-15 difference False held True own/eps 20.11 share 1.7e-08 ratio 1.632e+06 DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has 
+1e-12 1.7e-15 difference True 3.0 experimental 4.999999551143747e-08 3.124674763919062e-22 True 3.124674763919062e-22
+0.0 1.77e-15 difference False held False own/eps 0 share 1.77e-08 ratio inf DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has 
+0.0 1.79e-15 difference False held False own/eps 0 share 1.79e-08 ratio inf DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has 
+0.0 1e-11 difference False held False own/eps 0 share 0.0001 ratio inf DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has 
+0.0 1.77e-15 log_ratio False held False own/eps 0 share 1.719e-08 ratio inf DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has 
+0.0 1.79e-15 log_ratio False held False own/eps 0 share 1.739e-08 ratio inf DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has 
+0.0 1e-11 log_ratio False held False own/eps 0 share 9.713e-05 ratio inf DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has 
+binary
+0.0 1.7e-15 False held True own/eps 0 share 1.7e-08 ratio 0 2.0 supported 4.999999500143777e-08 1.8065624578158124e-23 True 1.8065624578158124e-23 
+0.0 1.7e-15 True 3.0 supported 4.999999585143777e-08 1.7163997710475326e-25 True 1.7163997710475326e-25 
+1.1e-17 1.7e-15 False held True own/eps 15.48 share 1.7e-08 ratio 9.891e+05 CapabilityError .std_error is not defined here. A coefficient of a projection, a marginal structural model or a structural nested mean m
+1.1e-17 1.7e-15 True CapabilityError .std_error is not defined here. A coefficient of a projection, a marginal structural model or a structural nested mean m
+1.2e-17 1.7e-15 False held True own/eps 16.89 share 1.7e-08 ratio 9.067e+05 DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; ass
+1.2e-17 1.7e-15 True CapabilityError .std_error is not defined here. A coefficient of a projection, a marginal structural model or a structural nested mean m
+ties
+0 0.0 held True own/eps 0.007224 share 2.121e-08 ratio 4.008e+09 experimental
+1 -3e-15 held False own/eps 0.006791 share 2.121e-08 ratio 4.263e+09 the scores 'S' and 'Z' are too close for one fit 
+2 0.0 held True own/eps 0.007385 share 2.121e-08 ratio 3.92e+09 experimental
+3 0.0 held True own/eps 0.008445 share 2.121e-08 ratio 3.428e+09 experimental
+4 3e-15 held False own/eps 0.007539 share 2.121e-08 ratio 3.84e+09 the scores 'S' and 'Z' are too close for one fit 
+5 0.0 held True own/eps 0.007006 share 2.121e-08 ratio 4.133e+09 experimental
+count
+2 linear difference 2 held True own/eps 0 share 4.52e-15 ratio 0 2.0 experimental -0.4199999999999996 3.2959746043559335e-17
+2 linear log_ratio 4 held True own/eps 0.1375 share 3.634e-15 ratio 0 4.0 experimental -0.10499999999999984 8.673617379884035e-20
+2 offset difference 2 held True own/eps 0 share 9.171e-15 ratio 0 2.0 experimental -0.6525000000000001 6.776263578034403e-19
+2 offset log_ratio 4 held True own/eps 0.08984 share 3.788e-15 ratio 0 4.0 experimental -0.06498913314124247 7.156912842054972e-19
+2 tiny difference inf held False own/eps 0 share 9.171e-15 ratio inf the scores 'S' and 'Z' are too close for one fit t
+2 tiny log_ratio inf held False own/eps 0.09219 share 8.114e-16 ratio 7.482e-15 the scores 'S' and 'Z' are too close for one fit t
+2 one difference 3 held False own/eps 0.003125 share 8.897e-15 ratio 23.7 the scores 'S' and 'Z' are too close for one fit t
+2 one log_ratio 6 held False own/eps 0.1313 share 2.132e-13 ratio 1081 the scores 'S' and 'Z' are too close for one fit t
+2 two difference 2 held True own/eps 0 share 9.476e-15 ratio 0 2.0 experimental -0.805 4.076600168545496e-18
+2 two log_ratio 4 held True own/eps 0 share 1.364e-15 ratio 0 4.0 experimental -0.07025736653011008 7.645686959061114e-18
+2 three difference 3 3.0 experimental 0.45500000000000007 1.2507426461873376e-17
+2 three log_ratio 7 held True own/eps 2.463 share 2.124e-15 ratio 0 7.0 experimental 0.10318784109064696 1.634187124774991e-16
+2 under difference 2 held True own/eps 0.003125 share 2.999e-15 ratio 0 2.0 experimental -0.41999999999999693 4.37117551204774e-17
+2 under log_ratio 5 held False own/eps 0.06523 share 2.516e-15 ratio 34.11 the scores 'S' and 'Z' are too close for one fit t
+2 over difference 3 held False own/eps 0 share 1.881e-15 ratio inf the scores 'S' and 'Z' are too close for one fit t
+2 over log_ratio 7 held False own/eps 0.09688 share 2.45e-15 ratio 22.49 the scores 'S' and 'Z' are too close for one fit t
+2 real difference 3 held False own/eps 0 share 4.508e-15 ratio inf the scores 'S' and 'Z' are too close for one fit t
+2 real log_ratio 7 held False own/eps 0.1094 share 1.801e-12 ratio 2.763e+04 the scores 'S' and 'Z' are too close for one fit t
+3 linear difference 2 held True own/eps 0 share 1.105e-14 ratio 0 2.0 experimental -1.026666666663243 4.348373513115197e-17
+3 linear log_ratio 5 held True own/eps 0.06875 share 1.654e-15 ratio 0 5.0 experimental -0.2566666666658107 1.1570062754221001e-17
+3 offset difference 2 held True own/eps 0.002083 share 1.275e-14 ratio 0 2.0 experimental -0.7425000000002193 1.1203422449016875e-19
+3 offset log_ratio 5 held True own/eps 0.1995 share 2.908e-15 ratio 0 5.0 experimental -0.06441893805214136 3.110646803460956e-18
+3 tiny difference inf held False own/eps 0.002083 share 1.275e-14 ratio 1.709 the scores 'S' and 'Z' are too close for one fit t
+3 tiny log_ratio inf held False own/eps 0.1792 share 3.995e-15 ratio 0.08953 the scores 'S' and 'Z' are too close for one fit t
+3 one difference 3 held False own/eps 0.001042 share 2.526e-15 ratio 110.5 the scores 'S' and 'Z' are too close for one fit t
+3 one log_ratio 7 held False own/eps 0.2146 share 1.809e-13 ratio 393.4 the scores 'S' and 'Z' are too close for one fit t
+3 two difference 3 3.0 experimental -0.5366666666666666 5.973231168946805e-17
+3 two log_ratio 6 held True own/eps 0.0005208 share 4.681e-15 ratio 0 6.0 experimental -0.0468382443534067 5.063672647977635e-18
+3 three difference 3 3.0 experimental 0.10333333333333312 3.700743415417188e-18
+3 three log_ratio 8 8.0 experimental 0.08412639122609415 3.508082338046846e-16
+3 under difference 2 held True own/eps 0 share 3.532e-15 ratio 0 2.0 experimental -1.0266666666632402 3.353798720221827e-17
+3 under log_ratio 6 held False own/eps 0.1188 share 1.771e-15 ratio 11.63 the scores 'S' and 'Z' are too close for one fit t
+3 over difference 3 held False own/eps 0 share 3.479e-15 ratio inf the scores 'S' and 'Z' are too close for one fit t
+3 over log_ratio 8 held False own/eps 0.1417 share 2.496e-15 ratio 11.2 the scores 'S' and 'Z' are too close for one fit t
+3 real difference 3 held False own/eps 0 share 8.088e-15 ratio inf the scores 'S' and 'Z' are too close for one fit t
+3 real log_ratio 8 held False own/eps 0.04688 share 1.319e-12 ratio 4.064e+04 the scores 'S' and 'Z' are too close for one fit t
+identical
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+Traceback (most recent call last):
+  File "scratch\batch.py", line 8, in <module>
+    runpy.run_path('scratch/'+name+'.py',run_name='__main__')
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "scratch/identical.py", line 20, in <module>
+    base=json.loads(Path('scratch/baseclusters.json').read_text())
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "Lib\pathlib\_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'scratch\\baseclusters.json'

@@ -1,0 +1,83 @@
+tmle src\cleverly\__init__.py
+sign
+gap/spread 1.0536712127723519e-07 delta 1.6653345369377348e-15 exact 1.3877787807814319e-16
+S     W     A  
+-0.5  -0.0  0.0    0.75
+            1.0    0.25
+-0.0  -1.0  0.0    0.75
+            1.0    0.25
+       1.0  0.0    0.25
+            1.0    0.75
+Name: Y, dtype: float64
+held True own 0 eps missed 3.355e+07 eps share 4.47e-08 ratio inf -> 0 stock 2.0 supported -6.938836067e-16 SE 6.7069e-24 True 
+direct 3.0 supported 1.387836915e-16 SE 1.4476e-26 True 
+above
+g 0.25 delta 6.661338147750939e-16 weight 1 shift 9.094947017729282e-13 exact 3.3306690738754676e-16
+held True own 15.13 eps missed 15.36 eps share 8.776e-15 ratio 1.01534 -> 0 stock 2.0 experimental -1.665334537e-16 SE 5.0786e-16 True
+direct 3.0 experimental 2.91433544e-16 SE 5.0428e-16 True
+g 0.25 delta 6.661338147750939e-16 weight 1 shift 1.0231815394945443e-12 exact 3.3306690738754676e-16
+held True own 17.02 eps missed 15.36 eps share 6.157e-15 ratio 0.902521 -> 0 stock 2.0 experimental -1.665334537e-16 SE 5.7084e-16 True
+direct 3.0 experimental 2.91433544e-16 SE 5.6728e-16 True
+g 0.25 delta 6.661338147750939e-16 weight 1 shift 1.1368683772161603e-12 exact 3.3306690738754676e-16
+held True own 18.92 eps missed 15.36 eps share 1.013e-14 ratio 0.812265 -> 0 stock 2.0 experimental -1.665334537e-16 SE 6.339e-16 True
+direct 3.0 experimental 2.91433544e-16 SE 6.3035e-16 True
+gridcheck
+count 3 difference experimental 3.0 0.07810117127208062
+count 8 held False own 0.03917 eps missed 0.06854 eps share 2.756e-15 ratio 1.74961 -> inf log_ratio the scores 'S' and 'Z' are too close for one fit to tell them apa
+count 3 difference experimental 3.0 -1.4109472312818738
+count 8 held False own 0.05335 eps missed 0.09243 eps share 3.832e-15 ratio 1.73263 -> inf log_ratio the scores 'S' and 'Z' are too close for one fit to tell them apa
+count 3 difference experimental 3.0 0.5757697447548397
+count 7 held True own 0.2017 eps missed 0.05773 eps share 2.541e-15 ratio 0.286232 -> 0 log_ratio experimental 7.0 0.04228230440096566
+cap first-arm space by additive dimension
+count 3 difference experimental 3.0 0.07810117127208062
+count 7 held True own 0.03917 eps missed 0.06854 eps share 2.756e-15 ratio 1.74961 -> 0 log_ratio experimental 7.0 0.01997428228553337
+count 3 difference experimental 3.0 -1.4109472312818738
+count 7 held True own 0.05335 eps missed 0.09243 eps share 3.832e-15 ratio 1.73263 -> 0 log_ratio experimental 7.0 -0.18315271523908064
+count 3 difference experimental 3.0 0.5757697447548397
+count 7 held True own 0.2017 eps missed 0.05773 eps share 2.541e-15 ratio 0.286232 -> 0 log_ratio experimental 7.0 0.04228230440096566
+ranks
+difference coarse 20 count 3 true 3 equal 12
+difference coarse 3 count 3 true 3 equal 12
+difference coarse 4 count 3 true 3 equal 12
+difference coarse 5 count 3 true 3 equal 12
+difference coarse 6 count 3 true 3 equal 12
+difference coarse 7 count 3 true 3 equal 12
+difference free 20 count 3 true 3 equal 12
+difference free 3 count 3 true 3 equal 12
+difference free 4 count 3 true 3 equal 12
+difference free 5 count 3 true 3 equal 12
+difference free 6 count 3 true 3 equal 12
+difference free 7 count 3 true 3 equal 12
+difference linear 2 count 2 true 2 equal 36
+difference linear 20 count 2 true 2 equal 36
+difference linear 3 count 2 true 2 equal 36
+difference linear 4 count 2 true 2 equal 36
+difference linear 5 count 2 true 2 equal 36
+difference linear 6 count 2 true 2 equal 36
+difference linear 7 count 2 true 2 equal 36
+log_ratio coarse 20 count 7 true 7 equal 12
+log_ratio coarse 3 count 6 true 6 equal 12
+log_ratio coarse 4 count 7 true 7 equal 12
+log_ratio coarse 5 count 7 true 7 equal 12
+log_ratio coarse 6 count 7 true 7 equal 12
+log_ratio coarse 7 count 7 true 7 equal 12
+log_ratio free 20 count 8 true 8 equal 12
+log_ratio free 3 count 6 true 6 equal 12
+log_ratio free 4 count 7 true 7 equal 12
+log_ratio free 5 count 8 true 8 equal 12
+log_ratio free 6 count 8 true 8 equal 12
+log_ratio free 7 count 8 true 8 equal 12
+log_ratio linear 2 count 4 true 4 equal 36
+log_ratio linear 20 count 6 true 6 equal 36
+log_ratio linear 3 count 5 true 5 equal 36
+log_ratio linear 4 count 6 true 6 equal 36
+log_ratio linear 5 count 6 true 6 equal 36
+log_ratio linear 6 count 6 true 6 equal 36
+log_ratio linear 7 count 6 true 6 equal 36
+rule1
+far seed 1 size 1e-11 rule: refused ['share 6.0e-11 ratio 50'] | plain threshold keeps experimental -1.5084e-12 (5.1e-14) | direct 3.0057e-12 (9.6e-14) off by 47.0 direct SE
+far seed 1 size 3e-11 rule: refused ['share 1.8e-10 ratio 51'] | plain threshold keeps experimental -4.5179e-12 (1.4e-13) | direct 9.0245e-12 (2.8e-13) off by 48.1 direct SE
+far seed 2 size 1e-11 rule: refused ['share 6.0e-11 ratio 50'] | plain threshold keeps experimental -1.4947e-12 (5.1e-14) | direct 3.0106e-12 (9.6e-14) off by 47.0 direct SE
+far seed 2 size 3e-11 rule: refused ['share 1.8e-10 ratio 51'] | plain threshold keeps experimental -4.4982e-12 (1.4e-13) | direct 9.0176e-12 (2.8e-13) off by 47.9 direct SE
+far seed 3 size 1e-11 rule: refused ['share 6.0e-11 ratio 50'] | plain threshold keeps experimental -1.4996e-12 (5.1e-14) | direct 3.0161e-12 (9.6e-14) off by 47.2 direct SE
+far seed 3 size 3e-11 rule: refused ['share 1.8e-10 ratio 51'] | plain threshold keeps experimental -4.5102e-12 (1.4e-13) | direct 9.0371e-12 (2.8e-13) off by 48.1 direct SE

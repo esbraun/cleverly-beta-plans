@@ -1,0 +1,18 @@
+before src\cleverly\__init__.py
+flat
+2 minus log_ratio experimental 4.0 -1.3877787807814457e-17
+2 minus difference experimental 2.0 0.0
+2 offset log_ratio experimental 4.0 1.8041124150158794e-17
+2 offset difference experimental 2.0 0.0
+3 minus log_ratio experimental 4.0 -1.850371707708594e-17
+3 minus difference experimental 2.0 0.0
+3 offset log_ratio experimental 5.0 -0.007712521433754364
+3 offset difference experimental 2.0 -0.0625
+4 minus log_ratio experimental 4.0 -1.3877787807814457e-17
+4 minus difference experimental 2.0 0.0
+4 offset log_ratio experimental 5.0 -0.015232896559014086
+4 offset difference experimental 2.0 -0.125
+12 minus log_ratio experimental 4.0 -4.625929269271485e-18
+12 minus difference experimental 2.0 0.0
+12 offset log_ratio experimental 5.0 -0.06133568076036291
+12 offset difference experimental 2.0 -0.625

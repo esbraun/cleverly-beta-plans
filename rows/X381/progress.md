@@ -3,9 +3,9 @@
 ## Current state
 
 - State: built, reviewed and repaired. [Review](independent-review.md).
-- Branches, PRs and running jobs: cleverly-tmle PR 1382 (branch `claude/project-thread-sm9yay`, head 831dd8b5), which replaces PR 1380.
+- Branches, PRs and running jobs: cleverly-tmle PR 1382 (branch `claude/project-thread-sm9yay`, head cf59a67b), which replaces PR 1380.
 - Open decisions: none.
-- Next step: a reading of 831dd8b5, then clear the hold, green CI, merge, close the row.
+- Next step: a short reading of `git diff 0d8a2302..cf59a67b`, then clear the hold, green CI, merge, close the row.
 
 ## Log
 
@@ -21,3 +21,4 @@
 - 2026-12-30: second review: amend. All six findings confirmed. The refusal of a lost difference, its sweep and coverage, the strict replay comparison, plan rev 3.
 - 2026-12-30: closing read of rev 3: one blocker, confirmed. The lost part is read in standard errors, [attacked](probes/fifth/laws.md) in 19 laws, plan rev 4.
 - 2026-12-30: read of rev 4: closed. Three minors of wording written in, hold lifted.
+- 2026-12-31: final reading of the repairs: one blocker, confirmed. Back to the rule of 0d8a2302 with a refusal where no standard error exists, cf59a67b.
