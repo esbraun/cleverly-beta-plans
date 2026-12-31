@@ -1,6 +1,0 @@
-30 0 SD 0.1801 | SE/SD, coverage: default, main, held | 0.93 0.936 | 1.68 0.986 | 1.08 0.964 | main, largest over SD 6.49
-30 0.5 SD 0.1809 | SE/SD, coverage: default, main, held | 0.92 0.935 | 2.10 0.987 | 1.07 0.966 | main, largest over SD 11.38
-100 0 SD 0.0983 | SE/SD, coverage: default, main, held | 0.99 0.946 | 1.88 0.976 | 1.03 0.954 | main, largest over SD 13.69
-100 0.5 SD 0.0992 | SE/SD, coverage: default, main, held | 0.98 0.946 | 3.29 0.980 | 1.03 0.955 | main, largest over SD 22.47
-300 0 SD 0.0572 | SE/SD, coverage: default, main, held | 1.00 0.951 | 2.05 0.971 | 1.02 0.954 | main, largest over SD 16.35
-300 0.5 SD 0.0574 | SE/SD, coverage: default, main, held | 1.00 0.948 | 5.42 0.974 | 1.01 0.953 | main, largest over SD 42.12

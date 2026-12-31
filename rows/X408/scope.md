@@ -9,7 +9,7 @@
 1. Its final test (seed 20261231, run once) missed a limit: in 8 of 60 hazard fits a reported number moved by more than 1e-9 between main and the prototype. The six other limits held.
 2. The independent reader of its second set of limits said no: main did differ from itself, but the new limits could pass without comparing anything and had lost part of the old check. That test was never run.
 
-`archive/closed/` holds X350's record and the commit with its files (`limits.md`, `limits-2.md`, `stopped.md`, `independent-limits-reading.md` and the reader's scripts). Read the reading first.
+[x350/](x350/) keeps its limits, its stop and the independent reading with the scripts. `archive/closed/2026-12-31-X350.md` names the commit with every file, `probes/` included. Read the [reading](x350/independent-limits-reading.md) first.
 
 ## Start from this finding
 

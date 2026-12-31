@@ -1,0 +1,19 @@
+before src\cleverly\__init__.py
+limit
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+{"(5, 400, 0.0, 10000.0, 'log_ratio')": ['the targeting step of the score assessment did not converge (max_iter_reach', None], "(5, 400, 0.0001, 10000.0, 'log_ratio')": ['the targeting step of the score assessment did not converge (max_iter_reach', None]}
+sign
+gap/spread 1.0536712127723519e-07 delta 1.6653345369377348e-15 exact 1.3877787807814319e-16
+S     W     A  
+-0.5  -0.0  0.0    0.75
+            1.0    0.25
+-0.0  -1.0  0.0    0.75
+            1.0    0.25
+       1.0  0.0    0.25
+            1.0    0.75
+Name: Y, dtype: float64
+DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk differe
+direct 3.0 supported 1.387836915e-16 SE 1.4476e-26 True 

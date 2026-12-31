@@ -3,7 +3,7 @@ priority: S3
 title: [An odds tilt with a declared mechanism and a fitted policy in one regimen raise an error](scope.md)
 status: plan rev 1 reviewed, ready to build
 owner: local builds (plan)
-next: build [Rev 1](plan.md) with the three minors of [its review](independent-plan-review.md), once X369 is merged. Then an independent review of the finished change
+next: build [Rev 1](plan.md) with the three minors of [its review](independent-plan-review.md), on main from `810f4aeb`, which has X369. Then an independent review of the finished change
 ---
 
 ## Log

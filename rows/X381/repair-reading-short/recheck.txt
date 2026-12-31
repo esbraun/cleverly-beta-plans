@@ -1,0 +1,60 @@
+tmle src\cleverly\__init__.py
+sign
+gap/spread 1.0536712127723519e-07 delta 1.6653345369377348e-15 exact 1.3877787807814319e-16
+S     W     A  
+-0.5  -0.0  0.0    0.75
+            1.0    0.25
+-0.0  -1.0  0.0    0.75
+            1.0    0.25
+       1.0  0.0    0.25
+            1.0    0.75
+Name: Y, dtype: float64
+SE/eps 0 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no st
+direct 3.0 supported 1.387836915e-16 SE 1.4476e-26 True 
+above
+g 0.25 delta 6.661338147750939e-16 weight 1 shift 9.947598300641403e-13 exact 3.3306690738754676e-16
+SE/eps 15.8883684 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no standard error above rounding, as with identical clusters, so nothing can judge what was lost; assess each without compare=
+direct 3.0 experimental 2.91433544e-16 SE 5.5153e-16 True
+g 0.25 delta 6.661338147750939e-16 weight 1 shift 1.0231815394945443e-12 exact 3.3306690738754676e-16
+SE/eps 16.3425039 loss (5.710841748567792e-15, 0.9073394330256701) DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+direct 3.0 experimental 2.91433544e-16 SE 5.6731e-16 True
+edge
+0.0 1.7e-15 difference False SE/eps 0 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no standard error above rounding, as with identical clusters, so nothing can judge what was lost; assess each without compare=
+0.0 1.7e-15 difference True 3.0 experimental 4.9999995511437785e-08 1.2407709188295417e-25 True 1.2407709188295417e-25
+7e-13 1.7e-15 difference False SE/eps 14.075 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no standard error above rounding, as with identical clusters, so nothing can judge what was lost; assess each without compare=
+7e-13 1.7e-15 difference True 3.0 experimental 4.9999995511437553e-08 2.187892720202758e-22 True 2.187892720202758e-22
+8e-13 1.7e-15 difference False SE/eps 16.0875 loss (1.700000161526859e-08, 2039592.6046837554) DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+8e-13 1.7e-15 difference True 3.0 experimental 4.999999551143752e-08 2.500050003864958e-22 True 2.500050003864958e-22
+9e-13 1.7e-15 difference False SE/eps 18.09375 loss (1.700000161526859e-08, 1813440.8858224472) DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+9e-13 1.7e-15 difference True 3.0 experimental 4.99999955114375e-08 2.8128276729865716e-22 True 2.8128276729865716e-22
+1e-12 1.7e-15 difference False SE/eps 20.10625 loss (1.700000161526859e-08, 1631927.6855629417) DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+1e-12 1.7e-15 difference True 3.0 experimental 4.999999551143747e-08 3.124674763919062e-22 True 3.124674763919062e-22
+0.0 1.77e-15 difference False SE/eps 0 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no standard error above rounding, as with identical clusters, so nothing can judge what was lost; assess each without compare=
+0.0 1.79e-15 difference False SE/eps 0 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no standard error above rounding, as with identical clusters, so nothing can judge what was lost; assess each without compare=
+0.0 1e-11 difference False SE/eps 0 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no standard error above rounding, as with identical clusters, so nothing can judge what was lost; assess each without compare=
+0.0 1.77e-15 log_ratio False SE/eps 0 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no standard error above rounding, as with identical clusters, so nothing can judge what was lost; assess each without compare=
+0.0 1.79e-15 log_ratio False SE/eps 0 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no standard error above rounding, as with identical clusters, so nothing can judge what was lost; assess each without compare=
+0.0 1e-11 log_ratio False SE/eps 0 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no standard error above rounding, as with identical clusters, so nothing can judge what was lost; assess each without compare=
+ties
+0 0.0 SE/eps 0.00722352159 loss None the fit dropped a direction of the scores 'S' and
+1 -3e-15 SE/eps 0.00679132567 loss None the fit dropped a direction of the scores 'S' and
+2 0.0 SE/eps 0.00738544916 loss None the fit dropped a direction of the scores 'S' and
+3 0.0 SE/eps 0.00844453743 loss None the fit dropped a direction of the scores 'S' and
+4 3e-15 SE/eps 0.00753871534 loss None the fit dropped a direction of the scores 'S' and
+5 0.0 SE/eps 0.00700562175 loss None the fit dropped a direction of the scores 'S' and
+supported
+SE/eps 5.21300667e+13 loss (5.548994839669688e-13, 33.88278030572106) DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=
+SE/eps 8.28212278e+13 loss (5.0270294302501155e-15, 0.0012937779030867823) supported {'columns': 4.0, 'rank': 3.0, 'out_of_span': 6.119532704374118e-15, 'score_norm': 3.893370001395447e-17, 'reduced': 0.0} 1.6611981825427792e-28 5.222457948604278e-30 True 5.222457948604278e-30
+missing
+SE/eps 3.69712842e+13 loss (inf, 3.102140725278351) lost (inf, 3.102140725278351)
+difference 1e-12 DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk di
+difference 0.3 DataError the targeting step of the score assessment did not converge (singular_hessian): the N
+SE/eps 3.86852851e+13 loss (inf, 4.2405585314555685) lost (inf, 4.2405585314555685)
+log_ratio 1e-12 DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk di
+log_ratio 0.3 DataError the targeting step of the score assessment did not converge (singular_hessian): the N
+target
+zero DataError wt sums to zero
+jk CapabilityError the targeting curve's intervals and band come from half-sample draws of the independent units, and on a replicate design
+plain ok
+copy CapabilityError This score was fitted on the rows it would be assessed on, so its calibration projection is a regression on an estimated
+near CapabilityError This score was fitted on the rows it would be assessed on, so its calibration projection is a regression on an estimated

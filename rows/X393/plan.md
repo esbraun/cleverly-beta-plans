@@ -22,8 +22,8 @@ mean `src/cleverly/longitudinal/estimator.py`, `sequential.py` and
 - [Scope](scope.md), [first check](independent-plan-review-check.md),
   [second check](independent-plan-review-2-check.md) and
   [second review](independent-plan-review-2.md) establish the two stops.
-  [X369 build report](../X369/build-report.md) lines 11, 17, 44 and
-  [later check](../X369/independent-review-2-check.md) describe pending changes.
+  [X369 build report](https://github.com/esbraun/cleverly-beta-plans/blob/ed5371ff/rows/X369/build-report.md) lines 11, 17, 44 and
+  [later check](https://github.com/esbraun/cleverly-beta-plans/blob/ed5371ff/rows/X369/independent-review-2-check.md) describe pending changes.
   Their implementation is unavailable here. No claim below depends on it.
 - Run the named scripts under [probes](probes/) from the workspace root with
   absolute `tmle/src` then `tmle` on PYTHONPATH, Python 3.13, one numerical

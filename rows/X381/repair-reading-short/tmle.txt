@@ -1,0 +1,100 @@
+tmle src\cleverly\__init__.py
+real
+1e-14 SE/eps 1.40625 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no st
+1e-13 SE/eps 14.078125 loss None DataError the fit dropped a direction of the scores 'S' and 'Z', and their risk difference has no st
+1e-12 SE/eps 140.734375 loss (4.155260889969831e-15, 0.0021583213056614744) experimental 6.217248937900877e-15 1.2508817443539221e-14
+1e-08 SE/eps 1407374.61015625 loss (5.731651564271883e-15, 2.158273865451344e-07) experimental 1.2500001034254637e-10 1.2500001033809837e-10
+bits
+('difference', 'rows', 1.0, 'affine') [(4.956947604427493e-16, 1.1145928434283857e-15)] ok 223339
+('difference', 'rows', 1.0, 'distinct') [] ok 223339
+('difference', 'rows', 1.0, 'close') [(0.7055922137190981, 4.389735526350519)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('difference', 'rows', 1.0, 'offset') [(4.1334196958761224e-15, 8.280043888601001e-15)] ok 223339
+('difference', 'rows', 1e-25, 'affine') [(5.73514081170877e-16, 1.3662829148131897e-15)] ok 223339
+('difference', 'rows', 1e-25, 'distinct') [] ok 223339
+('difference', 'rows', 1e-25, 'close') [(0.7055933941137938, 4.380672974514848)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('difference', 'rows', 1e-25, 'offset') [(9.646379661574993e-15, 1.944743842959749e-14)] ok 223339
+('difference', 'cluster', 1.0, 'affine') [(4.956947604427493e-16, 1.2271055730893814e-15)] ok 239630
+('difference', 'cluster', 1.0, 'distinct') [] ok 240240
+('difference', 'cluster', 1.0, 'close') [(0.7055922137190981, 4.212303658073481)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('difference', 'cluster', 1.0, 'offset') [(4.1334196958761224e-15, 8.337854646816917e-15)] ok 240243
+('difference', 'cluster', 1e-25, 'affine') [(5.73514081170877e-16, 1.3826533544082668e-15)] ok 240853
+('difference', 'cluster', 1e-25, 'distinct') [] ok 241463
+('difference', 'cluster', 1e-25, 'close') [(0.7055933941137938, 3.278354353951405)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('difference', 'cluster', 1e-25, 'offset') [(9.646379661574993e-15, 1.93815363760708e-14)] ok 241466
+('difference', 'wt', 1.0, 'affine') [(1.5328556768436076e-15, 5.330049663939079e-15)] ok 227742
+('difference', 'wt', 1.0, 'distinct') [] ok 227740
+('difference', 'wt', 1.0, 'close') [(0.7665885875331394, 2.1238197600382924)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('difference', 'wt', 1.0, 'offset') [(8.824471145152234e-16, 2.866345313257383e-15)] ok 227742
+('difference', 'wt', 1e-25, 'affine') [(1.8957123036812575e-15, 6.693070557538733e-15)] ok 227742
+('difference', 'wt', 1e-25, 'distinct') [] ok 227741
+('difference', 'wt', 1e-25, 'close') [(0.7664258681541566, 2.2726914122312714)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('difference', 'wt', 1e-25, 'offset') [(8.017960399395409e-16, 2.688782742948295e-15)] ok 227742
+('difference', 'both', 1.0, 'affine') [(1.5328556768436076e-15, 5.202235086987752e-15)] ok 247877
+('difference', 'both', 1.0, 'distinct') [] ok 247875
+('difference', 'both', 1.0, 'close') [(0.7665885875331394, 2.104310727018307)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('difference', 'both', 1.0, 'offset') [(8.824471145152234e-16, 2.8168116103136478e-15)] ok 247877
+('difference', 'both', 1e-25, 'affine') [(1.8957123036812575e-15, 6.536200057167685e-15)] ok 247877
+('difference', 'both', 1e-25, 'distinct') [] ok 247876
+('difference', 'both', 1e-25, 'close') [(0.7664258681541566, 2.252605593234096)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('difference', 'both', 1e-25, 'offset') [(8.017960399395409e-16, 2.6283060548689314e-15)] ok 247877
+('difference', 'jk', 1.0, 'affine') [(4.956947604427493e-16, 1.0651899406548359e-15)] ok 304057
+('difference', 'jk', 1.0, 'distinct') [] ok 305417
+('difference', 'jk', 1.0, 'close') [(0.7055922137190981, 3.864909181600976)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('difference', 'jk', 1.0, 'offset') [(4.1334196958761224e-15, 8.40176988335359e-15)] ok 304057
+('difference', 'jk', 1e-25, 'affine') [(5.73514081170877e-16, 9.01974653314083e-16)] ok 304057
+('difference', 'jk', 1e-25, 'distinct') [] ok 305417
+('difference', 'jk', 1e-25, 'close') [(0.7055933941137938, 3.790003915075444)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('difference', 'jk', 1e-25, 'offset') [(9.646379661574993e-15, 1.937465369069248e-14)] ok 304057
+('log_ratio', 'rows', 1.0, 'affine') [(3.994748240011274e-16, 8.672222732768616e-16)] ok 223161
+('log_ratio', 'rows', 1.0, 'distinct') [(4.631272167210237e-16, 1.2010934479893244e-15)] ok 223161
+('log_ratio', 'rows', 1.0, 'close') [(0.7102965765134828, 4.079789763726424)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('log_ratio', 'rows', 1.0, 'offset') [(9.8246215593657e-16, 1.5224627448091126e-15)] ok 223161
+('log_ratio', 'rows', 1e-25, 'affine') [(3.1341819913482765e-16, 6.293268069152792e-16)] ok 223161
+('log_ratio', 'rows', 1e-25, 'distinct') [(6.974589268251556e-16, 1.911586125338766e-15)] ok 223161
+('log_ratio', 'rows', 1e-25, 'close') [(0.7055933941137937, 4.354453486183609)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('log_ratio', 'rows', 1e-25, 'offset') [(2.776917251789979e-16, 8.403446001473996e-16)] ok 223161
+('log_ratio', 'cluster', 1.0, 'affine') [(3.994748240011274e-16, 9.14144195584006e-16)] ok 239136
+('log_ratio', 'cluster', 1.0, 'distinct') [(4.631272167210237e-16, 1.0657796006805527e-15)] ok 239136
+('log_ratio', 'cluster', 1.0, 'close') [(0.7102965765134828, 3.6404278152463627)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('log_ratio', 'cluster', 1.0, 'offset') [(9.8246215593657e-16, 1.6491639606590207e-15)] ok 239623
+('log_ratio', 'cluster', 1e-25, 'affine') [(3.1341819913482765e-16, 5.968531694092453e-16)] ok 240110
+('log_ratio', 'cluster', 1e-25, 'distinct') [(6.974589268251556e-16, 1.442131336336422e-15)] ok 240110
+('log_ratio', 'cluster', 1e-25, 'close') [(0.7055933941137937, 3.261492209876578)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('log_ratio', 'cluster', 1e-25, 'offset') [(2.776917251789979e-16, 8.612868691797897e-16)] ok 240597
+('log_ratio', 'wt', 1.0, 'affine') [(0.00010169001705765482, 0.00021240700277674228)] ok 228748
+('log_ratio', 'wt', 1.0, 'distinct') [(5.697381994621772e-16, 1.1493427497940725e-15)] ok 227749
+('log_ratio', 'wt', 1.0, 'close') [(0.8133121054019371, 2.4102376575043505)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('log_ratio', 'wt', 1.0, 'offset') [(2.744095890428623e-16, 8.78970905732707e-16)] ok 227748
+('log_ratio', 'wt', 1e-25, 'affine') [(3.500122581419334e-16, 8.248914794848193e-16)] ok 227750
+('log_ratio', 'wt', 1e-25, 'distinct') [(4.610956625393197e-16, 1.7392409524421809e-15)] ok 227749
+('log_ratio', 'wt', 1e-25, 'close') [(0.7664258681541566, 2.4941989394587436)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('log_ratio', 'wt', 1e-25, 'offset') [(3.204488433090208e-16, 7.66729179412897e-16)] ok 227750
+('log_ratio', 'both', 1.0, 'affine') [(0.00010169001705765482, 0.0002118599479856527)] ok 246021
+('log_ratio', 'both', 1.0, 'distinct') [(5.697381994621772e-16, 1.1439496690809656e-15)] ok 245022
+('log_ratio', 'both', 1.0, 'close') [(0.8133121054019371, 2.3954838173158435)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('log_ratio', 'both', 1.0, 'offset') [(2.744095890428623e-16, 8.085056949278846e-16)] ok 245021
+('log_ratio', 'both', 1e-25, 'affine') [(3.500122581419334e-16, 8.202708361192012e-16)] ok 245023
+('log_ratio', 'both', 1e-25, 'distinct') [(4.610956625393197e-16, 1.7266448050155568e-15)] ok 245022
+('log_ratio', 'both', 1e-25, 'close') [(0.7664258681541566, 2.4705682267410722)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('log_ratio', 'both', 1e-25, 'offset') [(3.204488433090208e-16, 7.567147695040873e-16)] ok 245023
+('log_ratio', 'jk', 1.0, 'affine') [(3.994748240011274e-16, 4.18476225666317e-16)] ok 312147
+('log_ratio', 'jk', 1.0, 'distinct') [(4.631272167210237e-16, 8.699032264358403e-16)] ok 314787
+('log_ratio', 'jk', 1.0, 'close') [(0.7102965765134828, 3.4996316988733995)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('log_ratio', 'jk', 1.0, 'offset') [(9.8246215593657e-16, 1.6314572016384107e-15)] ok 312147
+('log_ratio', 'jk', 1e-25, 'affine') [(3.1341819913482765e-16, 4.0882186536073994e-16)] ok 309827
+('log_ratio', 'jk', 1e-25, 'distinct') [(6.974589268251556e-16, 1.454503206374759e-15)] ok 314787
+('log_ratio', 'jk', 1e-25, 'close') [(0.7055933941137937, 3.772590997280456)] DataError the scores 'S' and 'Z' are too close for one fit to tell them apart, s
+('log_ratio', 'jk', 1e-25, 'offset') [(2.776917251789979e-16, 8.059962671318825e-16)] ok 309827
+Counter({(True, 'ok'): 50, (True, 'DataError'): 20, (False, 'ok'): 10})
+byte differences []
+large
+SE/eps 90151.23557199998 difference 11 (4.4302639785357137e-10, 3.322500000054665)
+SE/eps 90151.23556799996 difference 12 (4.4300168509306555e-10, 3.32250000020619)
+SE/eps 90151.235576 difference 13 (4.4300073425880945e-10, 3.3224999999116003)
+SE/eps 90151.23557199998 difference 14 (4.430006551142418e-10, 3.3225000000590366)
+SE/eps 90151.23557199998 difference 15 (4.430006471375805e-10, 3.322500000059037)
+SE/eps 285160.1955920002 log_ratio 11 (4.4298705269503475e-10, 2.5032193773511167)
+SE/eps 285160.1955920002 log_ratio 12 (4.429912406226039e-10, 2.5032193773621074)
+SE/eps 285160.1955920002 log_ratio 13 (4.4299190664530127e-10, 2.5032193773631226)
+SE/eps 285160.1955920002 log_ratio 14 (4.4299197419005364e-10, 2.5032193773632443)
+SE/eps 285160.1955920002 log_ratio 15 (4.4299197957116503e-10, 2.503219377363253)

@@ -1,0 +1,39 @@
+default True 0 refused ATT/ATC, ATE ('Q', 'g') ('D11', 'supported') v1 ('qr', 'gr1', 'gr2') v2 ()
+default True 1 refused ATT/ATC, ATE ('Q', 'g') (None, 'experimental') v1 ('qr', 'gr1', 'gr2') v2 ()
+default False 0 refused ATT/ATC, ATE ('Q', 'g') ('D07.estimated_g', 'experimental') v1 ('qr', 'gr1', 'gr2') v2 ('qr', 'gr1', 'gr2')
+default False 1 refused ATT/ATC, ATE ('Q', 'g') ('D06.qg', 'experimental') v1 ('qr', 'gr1', 'gr2') v2 ('qr', 'gr1', 'gr2')
+three arms True False ('ate', 'ey', 'rr', 'or') ('Q', 'g') D12 supported
+three arms True True ('ate', 'ey', 'rr', 'or') ('Q', 'g') None experimental
+three arms False False ('ate', 'ey', 'rr', 'or') ('Q', 'g') None experimental
+three arms False True ('ate', 'ey', 'rr', 'or') ('Q', 'g') None experimental
+Ridge False True 2
+LassoCV False True 2
+DummyRegressor False True 1
+DummyClassifier False True 1
+default mutation caught 0
+default True 0 refused ATT/ATC, ATE ('Q', 'g') ('D11', 'supported') v1 ('qr', 'gr1', 'gr2') v2 ()
+default mutation caught 1
+default True 1 refused ATT/ATC, ATE ('Q', 'g') (None, 'experimental') v1 ('qr', 'gr1', 'gr2') v2 ()
+default False 0 refused ATT/ATC, ATE ('Q', 'g') ('D07.estimated_g', 'experimental') v1 ('qr', 'gr1', 'gr2') v2 ('qr', 'gr1', 'gr2')
+default False 1 refused ATT/ATC, ATE () ('D06.none', 'experimental') v1 ('qr', 'gr1', 'gr2') v2 ('qr', 'gr1', 'gr2')
+three arms True False ('ate', 'ey', 'rr', 'or') ('Q', 'g') D12 supported
+three arms True True ('ate', 'ey', 'rr', 'or') ('Q', 'g') None experimental
+three arms False False ('ate', 'ey', 'rr', 'or') ('Q', 'g') None experimental
+three arms False True ('ate', 'ey', 'rr', 'or') () None experimental
+registered ('Q', 'g') foldwise 0.05279253527978134 (0.016055729389183267, 0.08931508516807597) supported supported D11
+known ('Q', 'g') in_sample 0.19379093532448977 (0.14641948020916262, 0.2399268656688345) supported supported D06.qg
+cubic ('Q', 'g') in_sample 0.08346560655089863 (0.053614101968242026, 0.11309735958233906) supported supported D06.qg
+estimated ('Q', 'g') in_sample 0.07411034433697078 (0.015530353978908604, 0.13196423674954746) supported experimental D07.estimated_g
+empty with unused tree experimental
+qr () in_sample 0.05353263055081359 (-0.00769029582191557, 0.1141525921891483) experimental supported D06.none
+pooled () in_sample 0.05395813913859926 (-0.007579064406316213, 0.11488262152829506) experimental experimental None
+estimated_pooled ('Q', 'g') pooled 0.07547111607694945 (0.010270107425190425, 0.1397472177831301) supported experimental D01
+cluster False 9 (10, 10) few_cluster_plugin
+cluster False 10 (10, 10) influence_curve
+cluster False 14 (10, 10) influence_curve
+cluster False 15 (10, 10) influence_curve
+cluster True 9 (10, 10) few_cluster_plugin
+cluster True 10 (10, 10) influence_curve
+cluster True 14 (10, 10) influence_curve
+cluster True 15 (10, 10) influence_curve
+all paired checks passed

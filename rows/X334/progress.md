@@ -3,11 +3,11 @@
 ## Current state
 
 - State: the flag is built, reviewed ([review](build-review-flag.md)) and repaired. The three study designs are [cleared](design-review-3.md). Hold set until the studies are read.
-- Branches: `codex/x334` in cleverly-tmle, at `f01fc632`. The study commit `d1459992` is one commit on top of it, carried by `claude/project-thread-8cr0rq`. `codex/x334` moves forward to it before main is merged.
-- Open PRs: cleverly-tmle 1361, in conflict with main in `recorded-before.md` and `test_longitudinal_mixed_node_sites.py`, so its CI does not run.
-- Running jobs: the three studies, by the [brief](studies/runner-brief.md).
+- Branches: `codex/x334` in cleverly-tmle, at `265cd6cf` (main merged). `claude/project-thread-8cr0rq` carries `0a9a8bf6`: that merge, the study commit `d1459992` and the collected results. It goes to `codex/x334` in one push with the registration.
+- Open PRs: cleverly-tmle 1361.
+- Running jobs: `mtp-policy-variance`, eight runners.
 - Open decisions: none.
-- Next step: join and read the shards, register the results, `recorded-before.md`, merge main, clear the hold, merge.
+- Next step: read the third study, then the [registration build](registration.md), its review, clear the hold, merge.
 
 ## Plan review passes
 

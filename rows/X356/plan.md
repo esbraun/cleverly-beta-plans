@@ -42,7 +42,7 @@ No paper is needed: section 2 uses only that the treatment probabilities are dec
 - a pass of `score_check` when (8) was stopped before it was solved. Its bar compares raw scores with the largest standard error, for every projection and also with `guard=()`;
 - designs that the rank check refuses ([X388](../X388/scope.md)).
 
-**Unchanged, bit for bit:** `guard=()`, arm means, every other estimator. Reduced learners that are linear in their targets move by rounding only.
+**Unchanged, bit for bit:** `guard=()`, arm means, every other estimator. Reduced learners that are linear in their targets move by rounding only, as far as this transform goes. The separate repair of the pooled training index (`c9936ea6`, [review](independent-review.md)) moves pooled fits with declared probabilities by more, also linear ones.
 
 ## 2. Theory
 

@@ -1,3 +1,0 @@
-tmle
-ey_regimen[p, fold average] 105 0 0.5550177867119732 0.06655273681642476 influence_curve
-ey_regimen[p, fold average] 105 52 0.5550177867119732 0.0783907504772944 influence_curve

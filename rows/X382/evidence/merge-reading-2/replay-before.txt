@@ -1,0 +1,25 @@
+before import verified
+parent witness
+before import verified
+actual cuts [(4.16666667, 117)]
+actual cuts [(6.24999999, 0), (6.25, 78)]
+estimate, SE, CI 0.16666666661111093 0.02780393716783329 (0.11901407729003168, 0.2284514363887736)
+585 influence_curve experimental (2,) psi 0.1666666666 node variance 0.0001785003 CI 0.119014 0.228451
+cut, mass/n, followers [(4.16666667, 0.833333, 117)]
+actual cuts [(3.33333333, 117), (3.33333334, 0)]
+actual cuts [(5.0, 78)]
+estimate, SE, CI 0.16666666661111124 0.17181097204293946 (0.01739559142852931, 0.6931981889535298)
+468 influence_curve experimental (2,) psi 0.1666666666 node variance 0.0289241969 CI 0.017396 0.693198
+cut, mass/n, followers [(3.33333333, 0.5, 117), (3.33333334, 0.333333, 0)]
+parent trial
+before import verified
+actual cuts [(3.33333333, 117), (3.33333334, 0)]
+actual cuts [(5.0, 78)]
+estimate, SE, CI 0.16666666661111093 0.1718102310265288 (0.01739577017131093, 0.6931959650055256)
+585 influence_curve experimental (2,) psi 0.1666666666 node variance 0.0289241969 CI 0.017396 0.693196
+cut, mass/n, followers [(3.33333333, 0.5, 117), (3.33333334, 0.333333, 0)]
+actual cuts [(3.33333333, 117), (3.33333334, 0)]
+actual cuts [(5.0, 78)]
+estimate, SE, CI 0.16666666661111124 0.17181097204293946 (0.01739559142852931, 0.6931981889535298)
+468 influence_curve experimental (2,) psi 0.1666666666 node variance 0.0289241969 CI 0.017396 0.693198
+cut, mass/n, followers [(3.33333333, 0.5, 117), (3.33333334, 0.333333, 0)]

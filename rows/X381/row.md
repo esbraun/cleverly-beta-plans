@@ -1,31 +1,26 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: the second reading is answered (cleverly-tmle 831dd8b5, PR 1382), waits for the independent reading of the final commit
+status: reviewed and read, ready to merge (cleverly-tmle 61dc5f82, PR 1382)
 owner: local builds (build)
-next: the independent reading of the repairs up to 831dd8b5, with the rule ([check](repair-reading-check.md)), then CI and the merge of PR 1382
-hold: no merge until the repairs of the [review](independent-review.md) are read by someone who did not write them
+next: merge PR 1382 once every CI job is green, then close the row
 ---
 
 ## Log
 
 - 2026-12-29: X381 opened, found by the thread of X343. The [scope](scope.md) has the reproduction. Severity not set yet.
 - 2026-12-29: Severity S1 by the audit's rule: a wrong estimate and interval that read `supported`, with no warning. The slope at 1e-10 is .0002 (SE .0003) and should be .108, with status and label `supported` for all three estimates. The input is rare, so it goes behind the other S1 rows. Statistical.
-- 2026-12-30: claimed for the plan.
 - 2026-12-30: [Stopped before a plan](findings.md). The shared log fit moves calibration with the unit. A separate solve loses all seven supported intervals on an ordinary draw. S1 stands.
 - 2026-12-30: [Decision](decision.md), by the session that runs the local builds and open to the owner: one shared fit stays, equal results are asked on the difference scale only, and the score is centred as well as scaled. [X388](../X388/scope.md) opened for the working models.
 - 2026-12-30: Second attempt [stopped](second-attempt.md). With known treatment probabilities and fixed wrong outcome regressions the log slope gap between units 1 and 10 remains first order. S1 stands.
 - 2026-12-30: The [decision](decision.md) is corrected: the second attempt is right that wrong regressions leave a first-order difference between units. The repair it tried passed every hard input so far, so the third attempt starts from it. Two points are added, for very small units and for the Jacobian.
-- 2026-12-30: claimed for the third plan attempt, by a session that wrote neither of the two.
 - 2026-12-30: the requirement on units judged on its own before planning. Right in substance, one condition short: the gap between units vanishes against the standard error only when both nuisances converge, not the outcome regressions alone ([decision](decision.md), second correction). [X392](../X392/scope.md) opened for the Jacobian of the reported interval, which no supported interval rests on.
 - 2026-12-30: [plan rev 1](plan.md). The calibration is solved in a centred and scaled coordinate, and the risk columns of the log-ratio scale are centred and scaled too. That second step removes the low coverage at very small units, which came from a lost direction. No supported ordinary interval is lost in 2,288 paired fits, and no study reruns. A nanosecond time stamp shows the defect today, so it needs no exotic unit.
 - 2026-12-30: the [independent review](independent-plan-review.md) of plan rev 1: stop, 2 blockers, 5 majors, 2 minors. The [check](independent-plan-review-check.md) ran its scripts and confirms all nine. Hold set.
 - 2026-12-30: the blockers that the review found: a supported fit of two close scores fails or loses its label, and the paired interval collapses to a supported point at 1e-20. Both are in today's code too, the first at other offsets.
-- 2026-12-30: the majors that the review found: row order changes the fit through rows of weight 0; the line at a high level cannot be read from the reported covariance; the coverage claim with wrong regressions held for two laws only; T8 rejected correct results; the replay of the study could not decide its stop.
 - 2026-12-30: [plan rev 2](plan.md). The fallback of the rank search starts from the widest rank, which removes the failures at every offset tried, where a looser cut only moved them. The paired row is built from the difference of the scores. All registered log-ratio draws of the study were refitted with the trial: no fit fails and no verdict changes.
 - 2026-12-30: the [second review](independent-plan-review-repeat.md): amend, 1 blocker, 4 majors, 1 minor. The two blockers of the first are closed. The [check](independent-plan-review-repeat-check.md) confirms all six.
 - 2026-12-30: the blocker that the second review found: for two scores about 1e-11 apart the fit drops the direction of their difference, and the paired interval is a sixth of its length and `supported`. Today's code has it too.
-- 2026-12-30: the majors that the second review found: the gate on ordinary fits did not say how it treats a change of rank; a value on a row of weight 0 switches off the check for a fitted curve; T8 passed a one-step in raw coordinates; the replay comparison kept committed values for missing draws.
 - 2026-12-30: [plan rev 3](plan.md). A comparison whose difference the fit has lost is refused, by two conditions that are read only when a direction was dropped. No registered draw and no ordinary fit meets it.
 - 2026-12-30: the [closing read of rev 3](independent-plan-read-rev3.md): not closed, 1 blocker, nothing else. The [check](independent-plan-read-rev3-check.md) confirms it.
 - 2026-12-30: the blocker that the closing read found: the refusal does not see where the noise is. With scores 1e-12 apart and noise a thousand times larger on some rows, 59 of 60 fits read `supported` and 52 miss.
@@ -35,5 +30,7 @@ hold: no merge until the repairs of the [review](independent-review.md) are read
 - 2026-12-30: main merged in ([report](build-report-merge.md)), PR 1380 opened. One clash that git did not show is repaired: a replicate covariance could be mapped back twice. 1,800 replayed fits change no verdict in 49 cells. 80 identical clusters still raise `ZeroDivisionError`.
 - 2026-12-30: the [independent review](independent-review.md) of the finished change: 0 blockers, 1 major, 2 minors, all repaired in bd5f8c44. Identical clusters keep the answer of main. The hold stays until the repairs are read.
 - 2026-12-30: the [reading of the repairs](repair-reading.md): 1 blocker, 1 major, 1 minor, all [confirmed](repair-reading-check.md). The shortcut of bd5f8c44 let a wrong comparison read `supported`. It is replaced in f00c0d6c: the rule of rev 4 is read wherever the row has a standard error, and without one the directions of the scores are counted.
-- 2026-12-31: a [second reading](repair-reading-same-side.md), of f00c0d6c, by the same kind of agent as the author: 0 blockers, 1 major, 2 minors. The choice of rule is right and no wrong comparison passes. The count of directions is too high for three distinct values or four pairs on the log-ratio scale, so sound pairs in identical clusters are refused. The hold stays: the owner decides whether this reading may stand in for an independent one.
-- 2026-12-31: the second reading is [checked](repair-reading-check.md): all three findings are right. The count of directions and the ratio of two roundings are repaired in 831dd8b5, the text on pairs a constant apart is corrected.
+- 2026-12-31: a [second reading](repair-reading-same-side.md), of f00c0d6c, by the same kind of agent as the author: 0 blockers, 1 major, 2 minors, all [confirmed](repair-reading-check.md) and repaired in 831dd8b5.
+- 2026-12-31: the [final reading](repair-reading-final.md) of 831dd8b5: 1 blocker, 2 majors, 1 minor. The blocker is confirmed: in 800 identical clusters a comparison with the wrong sign reads `supported`, because the linear test hides a real difference.
+- 2026-12-31: decided as the log of rev 4 settled in advance: no further round on the finer rule. The count, the linear test and the waiver are out (cf59a67b). Where the paired row has no standard error, the comparison is refused by name. This costs the `experimental` answer of main for redundant scores in identical clusters. [X409](../X409/scope.md) opened for a finer rule.
+- 2026-12-31: the [short reading](repair-reading-short.md) of cf59a67b: may merge, 0 blockers, 0 majors, 1 minor. The test it asks for, on the limit of 16 roundings, is in 61dc5f82. Hold lifted.

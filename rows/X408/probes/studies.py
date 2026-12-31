@@ -6,7 +6,7 @@ from tests.studies.evidence.registry import registered
 root=Path("tmle").resolve()
 def git(*args):
     return subprocess.check_output(["git","-C","tmle",*args],text=True).strip()
-assert git("rev-parse","HEAD")=="f692d5fe2474410363e82ca6718dda70aaa77f76"
+assert git("rev-parse","HEAD")=="65054849c4e3a314496f4161411c34eb5f405296"
 tracked={k[2:]:k[0] for k in git("ls-files","-t","tests/canonical").splitlines()}
 assert not git("diff","HEAD","--","tests/canonical","tests/studies")
 start=time.process_time()
@@ -34,10 +34,10 @@ for study in studies:
             assert c["apart"]==c["candidate"]
             source=(root/"tests/studies/working_model_few_events_law.py").read_text()
             assert "gradient=lambda value: np.array([1.0, -1.0])" in source
-            c["mixed_MSM"]+=c["apart"]
+            c["identity_review"]+=c["apart"]
         elif study.slug in ("point-treatment-survival","full-refit-bootstrap-and-derived-contrasts","continuous-survival-functionals"):
             c["other_engine_or_one_event"]+=c["candidate"]
-    c["possible_moves"]=c["candidate"]-c["mixed_MSM"]-c["other_engine_or_one_event"]
+    c["possible_moves"]=c["candidate"]-c["other_engine_or_one_event"]
     c["possible_studies"]=int(c["possible_moves"]>0)
     c["studies"]=1
     c["has_rows"]=int(bool(c["summary.csv"]+c["properties.csv"]))

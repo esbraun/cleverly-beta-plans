@@ -1,0 +1,13 @@
+tmle import verified
+baseline PASS
+prior PASS
+shipped ([1, 0], 'max initial/targeted', 0.0, 0.0)
+patched ([1, 0], 'max initial/targeted', 0.0, 0.0)
+forward ones FAIL 171
+prior PASS
+shipped ([1, 0], 'max initial/targeted', 0.0, 0.0)
+patched ([1, 1], 'max initial/targeted', 0.0, 3.7901767684153e-13)
+shared ignore PASS
+prior PASS
+shipped ([1, 1], 'max initial/targeted', 0.0, 3.7901767684153e-13)
+patched ([1, 1], 'max initial/targeted', 0.0, 3.7901767684153e-13)

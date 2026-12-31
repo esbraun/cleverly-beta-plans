@@ -1,4 +1,0 @@
-base
-test_threads_give_the_serial_fit PASS
-test_a_study_gives_the_fit_of_the_estimator PASS
-15 0 45

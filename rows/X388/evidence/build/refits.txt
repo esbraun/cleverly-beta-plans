@@ -1,0 +1,55 @@
+.F..                                                                     [100%]
+================================== FAILURES ===================================
+_______________________ test_cluster_refits[jackknife] ________________________
+tests\unit\test_projection_units.py:292: in test_cluster_refits
+    result=rep.point(frame,replicate,msm=model,estimands=["msm"],**settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_replicate_projection_fits.py:119: in point
+    return quiet(lambda: estimator(**(options | settings)).fit(data).single())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_replicate_projection_fits.py:86: in quiet
+    return call()
+           ^^^^^^
+tests\unit\test_replicate_projection_fits.py:119: in <lambda>
+    return quiet(lambda: estimator(**(options | settings)).fit(data).single())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\learners\_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3248: in fit
+    return resolved._fit_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3282: in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:3289: in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\cleverly\estimators\tmle.py:5436: in _fit_single
+    scaler, draws, config = self._draw_preflight(
+src\cleverly\estimators\tmle.py:6558: in _draw_preflight
+    draws = self._repeat_draws(
+src\cleverly\estimators\tmle.py:8863: in _repeat_draws
+    self._refuse_few_folds(data, folds)
+src\cleverly\estimators\tmle.py:8927: in _refuse_few_folds
+    refuse_few_folds(
+src\cleverly\learners\crossfit.py:1680: in refuse_few_folds
+    raise few_folds_error(splits[0].n_folds, estimator=estimator, in_sample=in_sample)
+E   cleverly.exceptions.MethodConfigurationError: TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Remark 3.1). In the library's study at n = 500, two-fold intervals covered less often than ten-fold ones, and five-fold intervals passed. The rows, the clusters and the rarer stratum cap the folds a request realizes. Pass n_folds >= 5 (the default is 10) with at least 5 clusters, or fit in sample with cross_fit=False on the engine (CrossFitting(enabled=False)).
+================================ lean checkout ================================
+15308 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ===========================
+FAILED tests/unit/test_projection_units.py::test_cluster_refits[jackknife] - ...
+1 failed, 3 passed, 82 deselected in 9.73s
