@@ -195,3 +195,13 @@ Of the remaining cases, 13 in `test_ci_scope_sites.py` failed to start Bash on b
 - The design and saved-result checks exercise strata, clusters, positive and zero weights, missingness, full and fast bootstrap configurations, retargeting and bound replay on applicable routes. They do not exhaust every combination for every builder. I did not run a real neural-network training job, an independent review, the complete historical floor attack or a live pilot.
 - The synthetic low-count example tests licensing and decisions. It does not establish that both pilot streams ran. No pilot or floor study ran. Full study rows for the default bands, thin nodes and most other replay studies were absent. Neither committed-row reduction nor study-wide equivalence has been verified. The owner must assess changed studies for `tests/canonical/recorded-before.md` after replay. No new standing verdict was entered.
 - The generated unified diff in plans retains blank context lines with the standard single-space prefix. The library diff passes its whitespace check.
+
+## Repairs after the review
+
+The review of the build is answered in [repair-report.md](repair-report.md), with its scripts in `evidence/repair/`.
+
+- Finding 4: the warning of a working model names a constant level once, as pooled or as one separate part of the model.
+- Finding 5: each few-cluster page names the `point-floors.csv` that keeps what its run measured.
+- The report reads the reviewer's commits `010f7954`, `4df31990` and `dd0a4261` without a finding. It finds one fault in `05e1e7a3`: at a mixed visit every fold gets the same histories. `evidence/repair/mixed.patch` repairs it.
+- Four tests of `test_sdr_repeated_method_study.py` ask for a public interval that the rule now withholds. They are left as they are, because the repair of the study readers follows the replay.
+- The later merge with X381 and X382 and the changed test of the panel limits are read in [merge-commits-reading.md](evidence-review/build/merge-commits-reading.md).
