@@ -1,2 +1,0 @@
-checked import tmle/src/cleverly/__init__.py
-8565 passed, 92 warnings in 65.24s (0:01:05)

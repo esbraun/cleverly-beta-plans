@@ -1,0 +1,28 @@
+sign failed as required
+sign restored and passed
+swapped failed as required
+swapped restored and passed
+indicator failed as required
+indicator restored and passed
+empirical failed as required
+empirical restored and passed
+reverse failed as required
+reverse restored and passed
+covariance failed as required
+covariance restored and passed
+filter failed as required
+filter restored and passed
+inherit failed as required
+inherit restored and passed
+bivariate failed as required
+bivariate restored and passed
+inactive failed as required
+inactive restored and passed
+support failed as required
+support restored and passed
+foldwise declared failed as required
+foldwise declared restored and passed
+foldwise estimated failed as required
+foldwise estimated restored and passed
+foldwise registered failed as required
+foldwise registered restored and passed

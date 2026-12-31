@@ -1,0 +1,32 @@
+True True Flexible reduced regressions (qr). Requested guard=('Q', 'g'), effective guard=(). Ordinary TMLE uses the declared treatment probabilities. Its interval requires a correct declaration and the usual inference conditions.
+fit record ["Flexible reduced regressions (qr). Requested guard=('Q', 'g'), effective guard=(). Ordinary TMLE uses the declared treatment probabilities. Its interval requires a correct declaration and the usual inference conditions.", 'no guard']
+text,html True True
+reduced text,html True True
+support Support(label='experimental', reason='No registered study covers this configuration. Nearest row: D06.none (known-treatment-mechanism-drtmle), differing on splitting.', evidence=(), row=None, limits=(), derives=())
+warnings [("Flexible reduced regressions (qr). Requested guard=('Q', 'g'), effective guard=(). Ordinary TMLE uses the declared treatment probabilities. Its interval requires a correct declaration and the usual inference conditions.", 1)]
+sweep rows 6
+correction rows 0
+True False Flexible reduced regressions (qr). Requested guard=('Q', 'g'), effective guard=(). Ordinary TMLE uses the declared treatment probabilities. Its interval requires a correct declaration and the usual inference conditions.
+fit record ["Flexible reduced regressions (qr). Requested guard=('Q', 'g'), effective guard=(). Ordinary TMLE uses the declared treatment probabilities. Its interval requires a correct declaration and the usual inference conditions.", 'no guard']
+text,html True True
+reduced text,html True True
+support Support(label='supported', reason='Row D06.none covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('known-treatment-mechanism-drtmle',), row='D06.none', limits=('When a few people whose outcome is uncertain hold most of its variance, the interval of an in-sample fit can be too narrow inside the limits on columns too.',), derives=())
+warnings [("Flexible reduced regressions (qr). Requested guard=('Q', 'g'), effective guard=(). Ordinary TMLE uses the declared treatment probabilities. Its interval requires a correct declaration and the usual inference conditions.", 1)]
+sweep rows 6
+correction rows 0
+False True Flexible reduced regressions (qr). Requested and effective guard=('Q', 'g'). The guarded estimate is experimental. Its interval, when shown, may be too short.
+fit record ["Flexible reduced regressions (qr). Requested and effective guard=('Q', 'g'). The guarded estimate is experimental. Its interval, when shown, may be too short.", 'guard Q and g', 'univariate reduction', 'pooled reduced regressions']
+text,html True True
+reduced text,html True True
+support Support(label='experimental', reason="No registered study covers this configuration. Nearest row: D01 (canonical-drtmle), differing on splitting. Flexible reduced regressions (qr). Requested and effective guard=('Q', 'g'). The guarded estimate is experimental. Its interval, when shown, may be too short.", evidence=(), row=None, limits=(), derives=())
+warnings [("Flexible reduced regressions (qr). Requested and effective guard=('Q', 'g'). The guarded estimate is experimental. Its interval, when shown, may be too short.", 1)]
+sweep rows 6
+correction rows 8
+False False Flexible reduced regressions (qr). Requested and effective guard=('Q', 'g'). The guarded estimate is experimental. Its interval, when shown, may be too short.
+fit record ["Flexible reduced regressions (qr). Requested and effective guard=('Q', 'g'). The guarded estimate is experimental. Its interval, when shown, may be too short.", 'guard Q and g', 'univariate reduction', 'in_sample reduced regressions']
+text,html True True
+reduced text,html True True
+support Support(label='experimental', reason="Flexible reduced regressions (qr). Requested and effective guard=('Q', 'g'). The guarded estimate is experimental. Its interval, when shown, may be too short.", evidence=(), row='D07.estimated_g', limits=('When a few people whose outcome is uncertain hold most of its variance, the interval of an in-sample fit can be too narrow inside the limits on columns too.',), derives=())
+warnings [("Flexible reduced regressions (qr). Requested and effective guard=('Q', 'g'). The guarded estimate is experimental. Its interval, when shown, may be too short.", 1)]
+sweep rows 6
+correction rows 4

@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [An arm mean of DR-TMLE with declared probabilities undercovers with flexible reduced regressions](scope.md)
-status: plan rev 2 cleared and approved by the owner, being built; statistical
+status: built, waits for its independent review; statistical
 owner: local builds (build), cleverly-tmle branch codex/x361
-next: the finished change, then its independent review
+hold: waits for the independent review of the build
+next: independent review of [the build](build-report.md), cleverly-tmle 833c0e0c, then its pull request
 ---
 
 ## Log
@@ -20,3 +21,4 @@ next: the finished change, then its independent review
 - 2026-12-30: [Review check](independent-plan-review-check.md) and [rev 2](plan.md) complete on 0f6148eb. Exempt foldwise fits, keep pooled caution and the four-coefficient limit. No build or study rerun.
 - 2026-12-31: Rev 2 cleared, 0 blockers, 0 majors, 2 minor. The limit stays four: with 20 pieces in all three slots 257 of 300 supported intervals cover in a trial of 500. See [the reading](independent-plan-review-repeat.md).
 - 2026-12-31: Eric approved assumption A of [rev 2](plan.md): foldwise cross-fitted fits stay; other fits with a flexible reduction use ordinary TMLE with declared probabilities, and read `experimental` with estimated ones.
+- 2026-12-31: [built](build-report.md) as codex/x361 at 833c0e0c. With declared probabilities, a flexible helper regression (more than four coefficients) now means ordinary targeting; with estimated ones the interval stays, experimental, with a warning. No registered number or label moved in its checks. A changed reduction setting keeps its detailed `CapabilityError`, where plan section 3 names a `DataError`.

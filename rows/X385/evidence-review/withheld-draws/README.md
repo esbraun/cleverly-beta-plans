@@ -27,6 +27,14 @@ Such a draw is a **flagged draw, not a failure and not a reason to stop**. No ga
 
    With no loss at all the gate `loss` of `loss_confounded` then passes with 1,999 of 2,000 fits, where it failed on the count alone. The limits get wider with fewer fits, so this cannot pass a gate more easily than a full sample with the same share. The rule holds for every gate that fixes its size this way. No committed gate, size or band changes.
 
+7. **A class A draw whose study writes the limits of a withheld interval is a flagged draw too.** Draw 667 of `few-cluster-cross-fitted-ltmle` stopped with "Class A rows differ". The estimate and its standard error are the same with the rule on and off. The rule withholds the interval, so the library drops the Student t reference (18 degrees of freedom), and the study writes the diagnostic limits, which are normal and narrower. Class A was meant for studies whose rows do not depend on the status. These rows do.
+   - The route is open to these three studies only, for the two rows that read the rule `treat then continue if l2 positive`. Such a draw is recorded as `withheld` when the draw has a flag, no band is declared, seen or written, and only the limits and `covered` moved. With the rule off, the estimate is shown and its row holds the 95% t limits of its own estimate and standard error, at the degrees of freedom of the fit. With it on, the estimate has one of the two statuses and its row holds the normal limits of the same numbers. The study reads each estimate once. The limits are kept in `diagnostic_rows`. The reduction then reads the draw as a miss and as left out, like any other.
+   - Any other difference in a class A row, and any other study, stays a stop.
+   - Forcing the status on a first fit of each class A study moved no row in the others that give rows. Only the clustered fits have a t reference to lose.
+   - [driver-limits.diff](driver-limits.diff) changes the driver of `1baf1cba`, with its tests and controls. All nine shards of the three studies ran on it: 28 draws are recorded this way and none stops.
+
+   The running replay is not restarted. It stops these studies and finishes the others. The changed driver then runs the three studies in a directory of its own. Its limit is 160 CPU-hours less what the first run's frozen ledger shows, entered by a reviewed commit. The driver refuses to fit before that. The runner brief in the diff gives the steps. A first, more general version was read independently ([reading](limits-reading.md)). This smaller one replaces it.
+
 ## Restart
 
 The driver changes, so its stamp does, and the run starts again. Only 113 CPU-seconds are lost. The reduction for [sampled gates](../sampled-gates/README.md) goes in the same commit. Add draw 23 to the smoke run: it must be recorded as withheld, and its rule-off fit must finish.

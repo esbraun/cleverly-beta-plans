@@ -1,9 +1,0 @@
-
-31 sentence(s) over 30 words.
-    31  longest  79w at line 1330  docs/technical-reference/scope-and-refusals.md
-    line 1330, 79w: These are : a longitudinal fit that fails the longitudinal stops of the surface, under its
-    line 856, 72w: Each takes as an argument of its constructor; neither has a method object, so no study pas
-    line 794, 58w: Under the window leaves that block out of the later nodes' designs, as it does on the iter
-    line 698, 57w: checks an unseeded learner, a non-integer state, a library member that inherits an integer
-    line 1425, 54w: A modified treatment policy on a continuous or vector dose reweights each row by the densi
-  Split one only where it carries more than one idea.

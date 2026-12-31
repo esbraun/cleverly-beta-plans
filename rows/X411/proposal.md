@@ -1,6 +1,6 @@
 # X411: one meaning for "experimental", and cautions in place of the support label
 
-Draft 3, 2026-12-31. Two independent reviews: [the first](review-1.md) of draft 1, [the second](independent-review.md) of draft 2. Both support the direction and asked for changes. Section 10 says what changed. Nothing here is decided. The owner asked for options and a recommendation that make the library less confusing to use and easier to develop, with fewer studies, by moving part of the burden of checking coverage to the user.
+Draft 4, 2026-12-31. Reviewed three times: [draft 1](review-1.md), [draft 2](independent-review.md) by another reviewer, and a [closing read](independent-review-2.md) of draft 3. All support the direction and asked for changes. Draft 4 has not been read again. Section 10 says what changed. Nothing here is decided. The owner asked for options and a recommendation that make the library less confusing to use and easier to develop, with fewer studies, by moving part of the burden of checking coverage to the user.
 Code and numbers are from cleverly-tmle main `810f4aeb`. Scripts are in [evidence/](evidence/).
 
 ## 1. In short
@@ -95,7 +95,7 @@ Clusters are the nominal count of the cell. The 98% rule leaves out 12,934 of 16
 | 10 to 20 | 128 | 0.888 | 0.926 | 5% |
 | over 20 | 480 | 0.916 | 0.943 | 0 |
 
-The 480 cells have 4 to 39 clusters, and 376 have fewer than 20. In the failing law above the count is under 3 in 95% of samples at every size ([counts_panel.py](evidence/counts_panel.py)). So one count can replace the longitudinal floors. It was found on these cells, with true probabilities, so X413 must confirm it on others: censoring, estimated probabilities, contrasts.
+The 480 cells have 4 to 39 clusters, and 376 have fewer than 20. In the failing law above the count is under 3 in 95% of samples at every size ([counts_panel.py](evidence/counts_panel.py)). So one count can replace the longitudinal floors for means. The closing read tried it on censored plans: at 20 it catches all 155 means and 40 contrasts under 0.90. It also marks 22 of 337 sound means and 183 of 510 sound contrasts, so contrasts need a number of their own. It was found on these cells, with true probabilities, so X413 must confirm it on other laws. Today's floors stay until then.
 
 ## 3. What other packages do
 
@@ -137,7 +137,7 @@ A closed list of four. A new one needs the owner. A caution never causes a refus
 | caution | reason codes, and when each fires |
 | --- | --- |
 | `thin_data` | `few_rows`, `few_events`: few effective rows, few events or non-events, or few rows in a fold corrected on its own, counted where the estimate is decided: an arm, a level, the followers of a plan, a dose window, and the rows on which two compared policies differ or that decide a coefficient |
-| | `poor_overlap`: few followers expected among the people who hold half of the weight (section 2.4) |
+| | `poor_overlap`: few followers expected among the people who hold half of the weight (section 2.4), or a group with about one expected follower that is large enough to move the estimate by more than its standard error (section 5.3) |
 | | `few_clusters`: few effective clusters, or few design degrees of freedom |
 | | `heavy_tail`: a few rows hold most of the variance |
 | `fit_setting` | `same_rows`: without cross-fitting, a flexible learner, too many columns, or a method whose theorem needs cross-fitting (mediation) |
@@ -175,6 +175,7 @@ Simpler than today where the evidence allows it, and unchanged elsewhere. The us
 | clusters, point estimates | 117 floors, 8 to 40 | 20 |
 | clusters, longitudinal | 628 floors, 5 to 40 | none of their own, if the next line is confirmed. Until then 40 |
 | followers expected among the people who hold half of the weight | none | 20, for one visit and for several |
+| people least likely to be treated, up to one expected treated person in all: their share times the outcome range, over the standard error | none | 1 |
 | design degrees of freedom, replicate weights | 15 | 15 |
 | rows in a cross-fitted arm or level | 20; 24 for ATT, ATC | the same |
 | rows in an in-sample arm | 160 | the same, until committed data show that a lower one holds |
@@ -197,6 +198,19 @@ The new counts on fits of one visit, 400 draws each:
 | poor overlap, 1,000 rows | 0.98 | 100% |
 
 The last line is the price: poor overlap is marked also where the models happen to be right. These runs used 10 for the expected followers. X413 sets the final numbers.
+
+**Smaller groups.** The closing read found groups that pass the count of 20, because the rest of the sample hides them. The line on one expected treated person was added for them ([small_groups.py](evidence/small_groups.py), 300 draws each):
+
+| law | covers | fires without that line | with it | covers where silent |
+| --- | ---: | ---: | ---: | ---: |
+| 2.1% of 4,000 people treated with chance 0.015 | 0.72 | 0 | 95% | 16 of 16 |
+| 0.4% of 6,000 people, chance 0.003, limit 0.05 | 0.75 | 10% | 96% | 12 of 12 |
+| 1% of 4,000 people, chance 0.02 | 0.83 | 0 | 91% | 28 of 28 |
+| 5% of 2,000 people, chance 0.03 | 0.83 | 16% | 54% | 0.99 of 138 |
+| yes/no outcome, good or fair overlap, 200 and 1,000 rows | 0.95 to 0.97 | 0 to 4% | 0 to 4% | 0.95 to 0.97 |
+| normal outcome, 200 rows | 0.95 | 4% | 24% | 0.95 |
+
+It is a candidate and not a rule yet. It was built on these laws, no reviewer has read it, and it fires too often for a continuous outcome in small samples.
 Two cases stay silent and go on the evidence page: clusters of a kind too rare to be drawn (0.87 to 0.89 at 26 unequal clusters), which no count can see, and shortfalls above 0.90.
 [mapping.md](mapping.md) gives a home to every reason that the code can print today.
 
@@ -221,7 +235,7 @@ Today's `refute(tests=("plasmode",))` cannot carry this. On 1,000 rows with 2 ev
 
 It also refuses weighted fits, learned rules, mediation and dose curves, among others. Each caution prints the command only where it runs, and otherwise points to `CoverageStudy`, for which the user writes the simulation.
 
-**It can reassure falsely, so it reports two worlds.** The second review tried it on a sample whose rarely treated group had no treated member. Simulated from the fitted model it shows 0.95. With a higher risk in that empty group, which the data allow as well, it shows 0.64. So the check runs once on the fitted model and once with the outcome in the thin group moved to the limit that the data still allow, and prints both.
+**It can reassure falsely, so it reports more than one world.** The second review tried it on a sample whose rarely treated group had no treated member. Simulated from the fitted model it shows 0.95. With a higher risk in that empty group, which the data allow as well, it shows 0.64. So the check runs once on the fitted model and once for each direction in which the data still allow another outcome in the thin group, and prints all. Truth is computed anew in each world, and the counts of requested, failed, withheld and shown refits are printed. Where no such limit exists, as for a cost, it says so.
 
 | caution | what the check can show |
 | --- | --- |
@@ -240,8 +254,8 @@ The first version covers one-visit fits with independent rows. Others come when 
 | --- | --- |
 | a new estimator, a new term in an influence curve, variance or critical value, a changed default | a registered study, plus the independent check of each term |
 | a new threshold for a caution | a declared reanalysis of committed study rows where they suffice, else a study |
-| a new reported quantity, or a new pairing of tested parts that changes which rows decide the estimate: a ratio, a contrast of policies, a median over splits | the exact-law check and a **screen**: 1,000 draws on one ordinary and one thin law named in advance, committed and not registered. On the ordinary law it must cover 0.925 or more, with a standard error within 7% of the true spread. On the thin law it must cover 0.90 or more in the samples without a caution. A close miss gets more draws, a clear one a repair or a study |
-| another number of arms, folds, repeats, visits or clusters; two options that do not touch each other | a test that it runs and agrees with its parts |
+| a new reported quantity, or a new pairing of tested parts that changes which rows decide the estimate: a ratio, a contrast of policies, a median over splits | the exact-law check and a **screen**: 1,000 draws on one ordinary and one thin law named in advance, committed and not registered. On the ordinary law it must cover 0.925 or more, with a standard error within 7% of the true spread. On the thin law it must cover 0.90 or more in the samples without a caution. Too few samples without a caution, or a result near the line, is inconclusive and gets more draws. A clear miss gets a repair or a study |
+| another number of arms, folds, repeats, visits or clusters, where neither the deciding rows nor the dependence change; two options that do not touch each other | a test that it runs and agrees with its parts |
 
 The screen is there because the exact-law check cannot see small-sample faults. X352, X384, X395 and X396 would all have passed without it. With 1,000 draws a method that covers 0.90 passes the ordinary law in 0.4% of tries, one that covers 0.92 in 30%, and one that covers 0.95 always. The spread check is there for the middle case.
 
@@ -276,8 +290,8 @@ The screen is there because the exact-law check cannot see small-sample faults. 
 | row | work | gate |
 | --- | --- | --- |
 | **X411** rules | write sections 5.1 to 5.5 into the rules, the decisions and the library's development docs; close and shrink the rows of section 7 | the owner's choice; docs review |
-| **X412** check | `result.check_interval()` of section 5.4 | a statistical plan with an independent challenge. One-visit fits with independent rows. It reports low coverage in at least one of its two worlds on the known failing laws, the empty group of 5.4 among them, and near-nominal coverage on ordinary ones |
-| **X413** cautions | add the cautions, print them, remove the label from results, summaries, plots, exports, README, guides and notebooks | a statistical plan with an independent challenge. Every estimate, standard error, interval and p-value is bit-identical before and after, by the A/B replay. Refusals, warnings and assessment verdicts are compared too, because some read a status: the marginal sensitivity bounds are refused at 8 clusters and given at 9. Thresholds are checked on committed rows, and each failing law of section 7 and of both reviews fires. The count of section 2.4 is confirmed on laws that did not suggest it. [mapping.md](mapping.md) has no trigger without a home |
+| **X412** check | `result.check_interval()` of section 5.4 | a statistical plan with an independent challenge. One-visit fits with independent rows. It reports low coverage in at least one of its worlds on the known failing laws, the empty group of 5.4 among them, and near-nominal coverage on ordinary ones |
+| **X413** cautions | add the cautions, print them, remove the label from results, summaries, plots, exports, README, guides and notebooks | a statistical plan with an independent challenge. Every estimate, standard error, interval and p-value is bit-identical before and after, by the A/B replay. Refusals, warnings and assessment verdicts are compared too, because some read a status: the marginal sensitivity bounds are refused at 8 clusters and given at 9. Thresholds are checked on committed rows, and each failing law of section 7 and of both reviews fires. The two counts of `poor_overlap` are confirmed on laws that did not suggest them, the four small-group laws of 5.3 among them: coverage where silent, and how often they fire on sound fits. Until both hold, today's floors and today's text on a narrowed limit stay. [mapping.md](mapping.md) has no trigger without a home |
 | **X414** removal | delete the support registry, the floors, their tests and dispositions; move the limits worth keeping to the evidence pages; stop CI from rechecking studies that only licensed labels | after X413. The replay again; no evidence page loses a failed cell |
 
 X411 first, because it stops label work at once. X412 and X413 can be planned side by side. X413 merges after X412, and X414 after X413.
@@ -317,3 +331,12 @@ Second review, of draft 2. Its two blockers and the X401 case were run again and
 | M4. A screen of 300 draws clears a method that covers 0.89 a third of the time | 1,000 draws, a higher bar and a check of the standard error (5.5) |
 | M5. Six closures would have left wrong numbers | X352, X384, X385, X387, X396 and X401 stay open (7) |
 | m1. Seven cautions are too many to read | four, with reason codes behind them |
+
+Closing read, of draft 3. It closed B2, M1, M5 and m1, and left M2, M3 and M4 partly open and B1 open:
+
+| finding | answer |
+| --- | --- |
+| B1. Smaller groups than the two tried still pass | the count of one expected treated person (5.3), as a candidate. X413 cannot merge before it holds |
+| M2. The count marks many sound contrasts | a number of its own for contrasts, set in X413 (2.4) |
+| M3. The second world was not defined | both directions, truth anew, all counts printed (5.4) |
+| M4. Few silent samples can clear the screen by chance | inconclusive, and more draws (5.5) |
