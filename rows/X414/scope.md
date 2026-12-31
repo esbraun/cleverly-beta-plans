@@ -4,7 +4,7 @@ The last of three rows for [cautions](../../guide/cautions.md) (owner, 2026-12-3
 
 ## Work
 
-1. Delete the support rows (`_support*.py`, `_support_families/`), the 745 floors that X413 replaced, `support_dispositions.py`, and the tests that only guard them. Keep what X413 still reads.
+1. Delete the support rows (`_support*.py`, `_support_families/`), the 117 point floors that X413 replaced (the 628 longitudinal ones stay until [X418](../X418/scope.md)), `support_dispositions.py`, and the tests that only guard them. Keep what X413 still reads.
 2. Stop CI from rechecking studies whose only use was to license a label. The studies stay as evidence.
 3. Move the limits worth keeping to the evidence page of their method, each beside the cell that measured it. A stated failure is never lost.
 4. Correct the figures below while moving them.

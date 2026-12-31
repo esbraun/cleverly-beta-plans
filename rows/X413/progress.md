@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 2 written, waiting for the second round of its independent review.
+- State: plan final, rev 3. The text comparison is asked.
 - Branches: none in cleverly-tmle.
 - Open PRs: none after the one that brings this plan.
 - Running jobs: none.
-- Open decisions: section 9 of the plan. Question 2, one more use of `experimental` (`tied_edge`), is taken for now and stays open to the owner.
-- Next step: the second round, on the amendments only. If it leaves a blocker open, no third round: the simplest safe form of the part, or park it (guide/early-challenge.md).
+- Open decisions: none that blocks. Section 9 of the plan has two recommendations.
+- Next step: the build, from a main that has X352, X385 and X392. It starts with the counts and their study.
 
 ## Log
 
@@ -20,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-31: X395 opened again as its own row, S1. Two uses of the score assessment added to `experimental`, open to the owner until the merge.
 - 2026-12-31: first round of the review checked. Nothing disputed. The count was rebuilt (`evidence/rev2/rule2.py`) and run on the library's own inputs: 56 laws of one visit, 42 of several, 12 clustered designs at 8 to 40 clusters. The lines of rev 1 held.
 - 2026-12-31: `atoms` left `experimental`, because the review proved the tie rule there. `tied_edge` stays.
+- 2026-12-31: second round checked. The finer count failed again, so it is dropped for the two plain counts of the rule, which hold on 63 laws of one visit and 43 of several, the reviewer's among them. X418 opened for the cluster floors.
