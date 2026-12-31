@@ -1,0 +1,70 @@
+# X352: independent review of the build
+
+2026-12-31, on `codex/x352` at `eee5c462` (base `83bee4ba`), against plan rev 12. The reviewer wrote neither. Scripts are in [evidence-review/build/](evidence-review/build/); run them from the library root with `PYTHONPATH=src:.`.
+
+**Verdict: 0 blockers, 3 majors, 5 minors. One repair run.** The rule of the plan is built as written. The majors are two routes that the plan did not spell out and one gap of the study. The refits of the registered cells may start now, because no finding touches their fits. The new study waits for the repair.
+
+## What was checked
+
+- **The rule.** An implementation written from the plan's text alone, with no library helper, agrees with the build on 38 package fits of random laws to 1e-17, 7 of them with an addition, and so do the limits ([own_formula.py](evidence-review/build/own_formula.py)). The builder's comparison with the plan's reference was rerun: all 311 numbers match.
+- **Coverage on the smoke stream**, 120 to 150 fits a cell at 12 cells ([smoke_coverage.py](evidence-review/build/smoke_coverage.py)). The build and today's interval are where the pilots put them, for example .993 and .933 at the indirect difference of `mediation_rare`, 1.000 and .773 at its ratio, 1.000 and .867 at `paf_missing`, 1.000 and .887 at `paf_median`. `tilt_few` withholds 32 of 150 and its shown bounds cover .975.
+- **Mutations.** Eight of my own ([mutations.py](evidence-review/build/mutations.py)): five fail, three survive (minor 1).
+- **Study.** The truths of all 25 laws were read against the plan's table. The gates, the denominators and the controls match section 5.
+- **Shared tests.** The three changes are needed and loosen nothing: the interval rebuild reads the new scales, the tilt test names exactly the two withheld bounds, and the notebook value follows the wider interval.
+- No threshold, seed, gate, floor or label moved.
+
+## The three open questions
+
+1. **Repeated splits of a tilted fit: withhold when the median over the splits of `sqrt((V0 + B) / (V0 + A))` is over 1.1.** This is the rule that the flag already uses for the median. See major 1.
+2. **The registered tilt study counts a withheld bound as a miss** and reports the withheld share. Its gates and margins stay. See minor 2.
+3. **T12 need not reject alike on both scales.** The plan keeps the identity scale for `paf` and the log scale for a ratio, so the two can part near the limit. "On the same side" means the direction. Both pinned examples stay.
+
+## Majors
+
+**1. A repeated fit shows tilted bounds that its splits withhold.** At the law of `tilt_few`, cross-fitted in 5 folds with 3 splits, 300 fits ([repeated_tilt.py](evidence-review/build/repeated_tilt.py)), gamma 2, tilted `par`:
+
+| splits that withhold | fits | coverage of the bound shown |
+| --- | ---: | ---: |
+| 0 | 202 | .985 |
+| 1 | 23 | .826 |
+| 2 | 15 | .800 |
+| 3 | 60 | .467 |
+
+All 300 are shown, and they cover .860. With the median rule 225 are shown and cover .969. The plan did not say what a repeated fit does. *Fix:* the ruling on question 1, with `few_responders`, for `par` and `paf`, and T15 on three splits: none, one, two and all withholding.
+
+**2. A fold-evaluated fit (`cv_evaluation=True`) adds variance where nothing is hidden.** `_average_over_folds` sums the parts of the folds. Each fold has few treated events, so its own cut is often constant although the pooled one is not. X334 reads the pooled record of the folds for a difference of policies. Mean factor on the standard error, 8 fits a law, 10 folds ([fold_evaluated.py](evidence-review/build/fold_evaluated.py)):
+
+| law: rows, chance of treatment, risk | `par` | `paf` | `ate` of the same fit | `par` cross-fitted |
+| --- | ---: | ---: | ---: | ---: |
+| 1,000, .3, .1 | 1.07 | 1.16 | 1.00 | 1.00 |
+| 2,000, .1, .1 | 1.25 | 1.28 | 1.00 | 1.00 |
+| 2,000, .3, .05 | 1.07 | 1.15 | 1.00 | 1.00 |
+
+These laws expect 20 to 30 treated events. Coverage does not suffer, but the interval is wide for no reason, and two contrasts of one fit follow two rules. *Fix:* form the part once from the two pooled records (`fold_record` of the arm and of the natural course), with each row's slopes taken from its own fold. Baseline strata keep the plan's sum with squared weights. *Test:* a fold-evaluated fit whose pooled groups show both values has a part of 0, and one with an empty side has the hand sum.
+
+**3. No mediation cell of the study reads `supported`.** The plan calls `mediation_rare` and `incremental_rare` the supported routes. On today's main all 150 and 120 smoke fits read `experimental`: their 5 folds are under the 10 that the mediation studies measured, and the note on the outcome floor applies to most fits at a risk of .005. So the study would measure the rule and not the supported route. With 10 folds, 80 fits a law ([mediation_labels.py](evidence-review/build/mediation_labels.py)):
+
+| law: rows, risk by mediator | supported fits | ratio, supported fits: build, today |
+| --- | ---: | --- |
+| 2,000, .005 and .02 (`mediation_rare`) | 15 of 80 | 1.000, .800 |
+| 2,000, .01 and .03 | 67 of 80 | .985, .925 |
+| 4,000, .004 and .016 | 56 of 60 | .964, .857 |
+| 2,000, .02 and .06, mediator .1 and .2 | 80 of 80 | .950, .925 |
+
+*Fix, before any registered draw:* both cells take 10 folds. Two new cells, last in the list so that no stream moves, take the third law (4,000 rows, treatment .5, mediator .3 and .5, risks .004 and .016) with 10 folds: `mediation_plain` (ratio and difference) and `incremental_plain` (three effects). Coverage and tail gates of every cell, no control. Every mediation cell reports the count of each label and the coverage by label, with no gate on it.
+
+## Minors
+
+1. **Three mutations survive the row's test file.** Leaving out the order by the chance before the bound in `observed_variance`; the squared weights of `_PolicyInterval.mixture` made plain; and the mediation record given the residual of the initial fit in place of the targeted one. Each needs a test that fails with it.
+2. **`tilt_rows` stops on a withheld bound.** It should write missing limits, `covered` 0 and the withheld mark, with no change to a row that has limits.
+3. **`refits.py` prints rows and reaches no verdict.** [registered.py](evidence-review/build/registered.py) replaces it: whole rows, spliced into the committed table and judged by each study's own summary.
+4. **The scope of X399 is not in this build**, as the row's log says: the exact interval in place of a withheld bound. It goes back to a row of its own when this row closes.
+5. **Main conflicts in `tests/canonical/recorded-before.md`.** Take main in with the repair, in the same push.
+
+## Refits done by the review
+
+On `eee5c462`, scored by each study's own summary ([refits/](evidence-review/refits/)):
+
+- **`tmle3_stratified`**: 2,400 keys. No verdict changes. The three `par` cells cover .9521, .9525 and .9521 (before: .9492, .9521 and .9508), the band .9388.
+- **`missingness_tilt_inference`**, tilted `par`, 8,400 fits: .9564, .9562 and .9543 at gamma -1, 1 and 2 (before: .9499, .9492 and .9476). One bound of 25,200 is withheld. All three cells pass.
+- `mar`, `ext`, `static` and `incremental` follow. The brief is [refits-brief.md](refits-brief.md).
