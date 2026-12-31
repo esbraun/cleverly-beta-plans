@@ -1,0 +1,74 @@
+1 pooled ValueError need at least 2 observations to estimate a variance
+{'100.0% of units have an estimated treatment probability outside the truncation bounds [0.5, 0.5] for'}
+1 fold ValueError need at least 2 observations to estimate a variance
+{'100.0% of units have an estimated treatment probability outside the truncation bounds [0.5, 0.5] for'}
+2 pooled ate 1.223756353278806 (0.9469243568981229, 1.5005883496594894) sparse_arm_plugin experimental None
+2 pooled att 1.220564802062104 (1.2205648020621036, 1.2205648020621047) sparse_arm_plugin experimental None
+2 pooled ey1 6.447512706557612 (5.893848713796246, 7.001176699318978) sparse_arm_plugin experimental None
+2 pooled ey_obs 5.834038754309858 (5.415945992042832, 6.252131516576884) influence_curve experimental None
+set()
+2 fold ate 1.223756353278806 (0.9469243568981229, 1.5005883496594894) sparse_arm_plugin experimental None
+2 fold att 1.220564802062104 (1.2205648020621036, 1.2205648020621047) sparse_arm_plugin experimental None
+2 fold ey1 6.447512706557612 (5.893848713796246, 7.001176699318978) sparse_arm_plugin experimental None
+2 fold ey_obs 5.834038754309858 (5.415945992042832, 6.252131516576884) influence_curve experimental None
+set()
+3 pooled ate 1.1586313693741257 (0.8927376841636606, 1.412580058216144) sparse_arm_plugin experimental None
+3 pooled att 1.1606927202250223 (0.9484894081764019, 1.3728960322736428) influence_curve experimental None
+3 pooled ey1 6.317262738748251 (5.7854753683273215, 6.825160116432288) sparse_arm_plugin experimental None
+3 pooled ey_obs 5.749353992653603 (5.345637816676158, 6.169526806571335) influence_curve experimental None
+set()
+3 fold ate 1.1586313693741257 (0.8927376841636606, 1.412580058216144) sparse_arm_plugin experimental None
+3 fold att 1.1606927202250223 (0.9484894081764019, 1.3728960322736428) influence_curve experimental None
+3 fold ey1 6.317262738748251 (5.7854753683273215, 6.825160116432288) sparse_arm_plugin experimental None
+3 fold ey_obs 5.749353992653603 (5.345637816676158, 6.169526806571335) influence_curve experimental None
+set()
+4 pooled ate 1.0896717242385958 (0.8771205197647449, 1.2955684135602388) influence_curve experimental None
+4 pooled att 1.0394025389571007 (0.7551205948685246, 1.3236844830456769) influence_curve experimental None
+4 pooled ey1 6.1793434484771925 (5.754241039529491, 6.591136827120478) influence_curve experimental None
+4 pooled ey_obs 5.609372993717146 (5.2656077977195, 5.973271470209625) influence_curve experimental None
+set()
+4 fold ate 1.0896717242385958 (0.8771205197647449, 1.2955684135602388) influence_curve experimental None
+4 fold att 1.0394025389571007 (0.7551205948685246, 1.3236844830456769) influence_curve experimental None
+4 fold ey1 6.1793434484771925 (5.754241039529491, 6.591136827120478) influence_curve experimental None
+4 fold ey_obs 5.609372993717146 (5.2656077977195, 5.973271470209625) influence_curve experimental None
+set()
+5 pooled ate 1.1218467826702607 (0.9439689844898538, 1.2968543214940875) influence_curve experimental None
+5 pooled att 1.0795864930974282 (0.8055626763675251, 1.3510476878248843) influence_curve experimental None
+5 pooled ey1 6.2436935653405214 (5.887937968979708, 6.593708642988175) influence_curve experimental None
+5 pooled ey_obs 5.666969127511498 (5.363928813640559, 5.991655064404494) influence_curve experimental None
+set()
+5 fold ate 1.1218467826702607 (0.9439689844898538, 1.2968543214940875) influence_curve experimental None
+5 fold att 1.0795864930974282 (0.8055626763675251, 1.3510476878248843) influence_curve experimental None
+5 fold ey1 6.2436935653405214 (5.887937968979708, 6.593708642988175) influence_curve experimental None
+5 fold ey_obs 5.666969127511498 (5.363928813640559, 5.991655064404494) influence_curve experimental None
+set()
+10 pooled ate 1.1020146383472245 (0.9853368294784282, 1.2187092472490564) influence_curve experimental None
+10 pooled att 1.1886199660988979 (1.045957604152668, 1.3338450903161578) influence_curve experimental None
+10 pooled ey1 6.204029276694447 (5.970673658956855, 6.437418494498111) influence_curve experimental None
+10 pooled ey_obs 5.696324621396673 (5.477624527610192, 5.922960287060047) influence_curve experimental None
+set()
+10 fold ate 1.1020146383472245 (0.9853368294784282, 1.2187092472490564) influence_curve experimental None
+10 fold att 1.1886199660988979 (1.045957604152668, 1.3338450903161578) influence_curve experimental None
+10 fold ey1 6.204029276694447 (5.970673658956855, 6.437418494498111) influence_curve experimental None
+10 fold ey_obs 5.696324621396673 (5.477624527610192, 5.922960287060047) influence_curve experimental None
+set()
+20 pooled ate 1.0843718016256976 (0.9981145846813751, 1.1700425927228193) influence_curve experimental None
+20 pooled att 1.0680584673409788 (0.9427351266010224, 1.192722030750565) influence_curve experimental None
+20 pooled ey1 6.168743603251396 (5.996229169362751, 6.340085185445639) influence_curve experimental None
+20 pooled ey_obs 5.618401035296187 (5.4642633935323, 5.777662466495913) influence_curve experimental None
+set()
+20 fold ate 1.0843718016256976 (0.9981145846813751, 1.1700425927228193) influence_curve experimental None
+20 fold att 1.0680584673409788 (0.9427351266010224, 1.192722030750565) influence_curve experimental None
+20 fold ey1 6.168743603251396 (5.996229169362751, 6.340085185445639) influence_curve experimental None
+20 fold ey_obs 5.618401035296187 (5.4642633935323, 5.777662466495913) influence_curve experimental None
+set()
+30 pooled ate 1.0259701706582 (0.9577916156345953, 1.0939531189638378) influence_curve experimental None
+30 pooled att 1.0010352319925195 (0.910930455017836, 1.0917742641502868) influence_curve experimental None
+30 pooled ey1 6.051940341316401 (5.915583231269191, 6.187906237927677) influence_curve experimental None
+30 pooled ey_obs 5.52648778665446 (5.40980524700135, 5.646086941980009) influence_curve experimental None
+set()
+30 fold ate 1.0259701706582 (0.9577916156345953, 1.0939531189638378) influence_curve experimental None
+30 fold att 1.0010352319925195 (0.910930455017836, 1.0917742641502868) influence_curve experimental None
+30 fold ey1 6.051940341316401 (5.915583231269191, 6.187906237927677) influence_curve experimental None
+30 fold ey_obs 5.52648778665446 (5.40980524700135, 5.646086941980009) influence_curve experimental None
+set()
