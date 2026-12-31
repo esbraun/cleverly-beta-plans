@@ -1,8 +1,0 @@
-static 15 failed, 12116 passed, 1 skipped in 302.33s (0:05:02)
-nearest 16 failed, 5792 passed, 3 skipped, 7362 warnings in 2787.36s (0:46:27)
-basefail 17 failed, 14 passed, 1 warning in 92.20s (0:01:32)
-improved 37 passed, 33 warnings in 47.70s
-repaired 306 passed, 86 warnings in 216.12s (0:03:36)
-summary338 10 passed, 1 warning in 13.95s
-final338 38 passed, 36 warnings in 52.82s
-reviewed 626 passed, 135 warnings in 197.20s (0:03:17)
