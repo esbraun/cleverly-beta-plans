@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: built, waiting for independent review; statistical
+status: reviewed, one repair run; the refits of the registered cells run; statistical
 owner: local builds (build), cleverly-tmle branch codex/x352
-next: the independent review of the build on codex/x352 at eee5c462 with its three open questions, then the refits and the study, then the pull request
-hold: no study run, pull request or merge before the independent review of the build
+next: the repair of the three majors of the [independent review](independent-review.md), and the [refits](refits-brief.md); then a short look, the new study, and the pull request
+hold: the new study `policy-ratio-interval` and the merge wait for the repair of the majors in independent-review.md. The refits of refits-brief.md may run
 ---
 
 ## Log
@@ -28,3 +28,4 @@ hold: no study run, pull request or merge before the independent review of the b
 - 2026-12-31: X334 is on main (`83bee4ba`), so the hold is lifted. Claimed for the build.
 - 2026-12-31: takes in [X399](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X399/scope.md), planned after this build.
 - 2026-12-31: [built](build-report.md) as codex/x352 at eee5c462. X334's rule is unchanged since the plan. T1 to T15 pass and 36 mutations fail. Open: how repeated splits combine exact tilted changes, how the registered tilt study scores a withheld row, and whether T12 must reject alike on both scales.
+- 2026-12-31: [independent review](independent-review.md) of the build: 0 blockers, 3 majors, 5 minors. The rule is built as planned. Confirmed majors, found by this review: repeated splits show tilted bounds that every split withholds (they cover .467), a fold-evaluated `par` or `paf` adds variance where nothing is hidden, and no mediation cell of the study reads `supported`. The three open questions are answered there. The scope of X399 is not in this build and goes back to a row of its own when this one closes.
