@@ -8,7 +8,7 @@ Base cleverly-tmle `f692d5fe2474410363e82ca6718dda70aaa77f76` (main including X3
 | Source | Use |
 | --- | --- |
 | [Scope](scope.md), [decision](decision.md), [first trials](evidence.md) | S3, per-computation equality and permitted changes in reports |
-| [X356 rev 5](../X356/plan.md) §§1–3 | boundary at the declared design, before reduced regressions |
+| [X356 rev 5](x356-plan.md) §§1–3 | boundary at the declared design, before reduced regressions |
 | `CLAUDE.md` Scientific changes and Tests and tooling, `docs/architecture-invariants.md:33-52,365-391,506-540,986-988`, `docs/roadmap.md:228-235,367-374` | evidence, declarations, unit and status rules |
 | `docs/technical-reference/msm-projections.md:38,222,388-390,559-599`, `inference.md:3440-3445` there | rank, update support, fold report and dropped draws |
 | `msm.py:210-242,2211-2279`, `effect_modification.py:780-853`, `longitudinal/blip.py:669-784` | actual estimating equations, including the estimated pre-node matrix |

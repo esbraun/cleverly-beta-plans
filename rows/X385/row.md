@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: plan rev 5 final, independent review closed. X345 and X353 are merged (`edd7cb45`). Ready to build
-owner: free
-next: build. First amend sections 5 and 8 in the four places of the [check against main](evidence-review/after-x353/README.md). The reviewer compares that text before the floor tables change. Before the replay, compare declarations and readers with the [gate list](replay-gates.md). The floor runs (cap 800 CPU-hours) start after X385 has merged too
+status: built with its floors, waits for its independent review and for the replay; statistical
+owner: local builds (build), cleverly-tmle branch codex/x385
+hold: waits for the independent review of the build and for the replay
+next: review of [the build](build-report.md) at 79bcda53; the [replay](replay/runner-brief.md) runs, and its reduction gets the [reading of sampled gates](evidence-review/sampled-gates/README.md) before any result is read; then main is merged and the hold cleared
 ---
 
 ## Log
@@ -28,3 +29,4 @@ next: build. First amend sections 5 and 8 in the four places of the [check again
 - 2026-12-31: the build asked two questions. The reviewer [answers both](evidence-review/build-questions/README.md): the amended floor steps are cleared, and a band that lacks a withheld member counts as a miss, if the gate also holds without such draws.
 - 2026-12-31: the reviewer fixed [how a sampled gate is read](evidence-review/sampled-gates/README.md) before the replay ends: the worst k draws in sorted form, then a full screen of the few gates that this leaves open.
 - 2026-12-31: the replay stopped on a draw whose interval the rule withholds and whose study reader refuses that. The reviewer [rules](evidence-review/withheld-draws/README.md) that it is a flagged draw, read as a miss and as left out. The driver changes and the run starts again.
+- 2026-12-31: [built](build-report.md) as codex/x385 at 79bcda53, floors included. All points stay, 158 of 603 compared intervals are withheld, 281 longitudinal and nine one-visit entries read 40 as not verified, all 628 final floors match main's record.
