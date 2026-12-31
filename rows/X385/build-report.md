@@ -205,3 +205,14 @@ The review of the build is answered in [repair-report.md](repair-report.md), wit
 - The report reads the reviewer's commits `010f7954`, `4df31990` and `dd0a4261` without a finding. It finds one fault in `05e1e7a3`: at a mixed visit every fold gets the same histories. `evidence/repair/mixed.patch` repairs it.
 - Four tests of `test_sdr_repeated_method_study.py` ask for a public interval that the rule now withholds. They are left as they are, because the repair of the study readers follows the replay.
 - The later merge with X381 and X382 and the changed test of the panel limits are read in [merge-commits-reading.md](evidence-review/build/merge-commits-reading.md).
+
+## Last repairs
+
+[repair-hazard-report.md](repair-hazard-report.md) gives four repairs with their tests, and its scripts are in `evidence/repair-hazard/`. They are in the last commit of `codex/x385`, on `f502a452`.
+
+- `hazard.py`: a regimen reads a cell only through people of positive observation weight, also with several treatment nodes.
+- `test_projection_guard.py`: the public standard errors of the shown draws are checked again, and so is the reference of draw 33467.
+- Three pages: a risk of 0 or 1 takes `out_of_range_plugin` unless an earlier status already withholds the interval.
+- `_observed_course`: at a mixed visit each fold's fitted policy is checked on its held-out people only.
+
+Six fits with positive weights gave the same 72 estimates, standard errors and statuses before and after.
