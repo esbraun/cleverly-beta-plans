@@ -1,8 +1,8 @@
 # X385 build
 
-## Open question for the gate review
+## Sampled gates
 
-Which committed rows should the reviewer remove when a sampled upper count exceeds the identified losses for a bias, SE, paired or linked verdict? At zero flags in 400, the one-sided 99% upper share is about 1.145%. For 1,200 draws, removing 14 ordinary rows or 14 extreme rows leaves different means and spreads. `python E/loss.py` illustrates this with synthetic errors. The driver makes no choice among unobserved identities. The reducer stops at unbounded readings and reports them. The screen and pairs can proceed. Merge remains blocked.
+The [fixed reading](evidence-review/sampled-gates/README.md) answers the earlier question about unidentified losses. Use each clause's own adverse set and the study reader. Extend eligible open screens in increasing price order, inside the original cap. See the [gate report](replay/gates-report.md) for the checks, remaining questions and runner commands. Merge remains blocked.
 
 ## Answers and handoff
 
@@ -20,7 +20,7 @@ On `survival_crossfit` draw 1082, seed 2143463966, 41 scored units at visit two 
 
 The screen uses only BASE and the plans checkout. `replay/inject.py` applies the bundled status and reader changes in memory in the on process. Separate interpreters preserve the off side. `streams.py`, `modules.txt`, `masks.py`, `bands.py` and `worker.py` use registered keys, seeds and fit functions. `manifest.py` checked the identities and counts for all 56 studies, including the 43 waiting for masks, shared primary fits and multiple property loops. Derived slopes use their ladder inputs. `replay.py`, `requirements.txt`, `shards.csv` and `runner-brief.md` give the commands, checkpoints, hashes, CPU ledger and stopping rules. There are 114 shards, 153,600 sampled keys and 68,800 data masks. The projected screen and pair total is 84.777 CPU-hours against a cap of 160. This replaces the earlier 4–44 hour inventory estimate. The thin-node reserve includes both sides of every flagged key. Longitudinal incremental smoke fits took 6.7–20.9 CPU-seconds each.
 
-`reduce_gates.py` computes sampled bounds, paired equality checks through the worker, exact known band readings, thin-node readings and adverse endpoints for supported binary clauses. It reports unresolved inputs and prices possible full fits per row. It does not evaluate every study-specific derived statistic, full linked stop, bootstrap, parity or pairing verdict. Those require review before closure. No full-fit executor was launched. The Linux locks and CPU limits were not exercised on Windows. Checkpoint and export tests used stand-ins for those two system calls. `scratch/driver-ready.txt` was written after the smoke and brief. I made no subsequent edits to replay. The plans checkout advanced externally to driver commit `974c68013e44e1b7802a36148b27d2cc87aaee78` and brief update `c5eb6b21e46e9a74fc946e9ae47ee6d5afef98cd`.
+The [withheld-draw ruling](evidence-review/withheld-draws/README.md) requires a fresh replay with the repaired injection. Follow the [runner brief](replay/runner-brief.md) through the second reduction. The [current report](replay/withheld-report.md) supersedes the prior replay handoff. Every study with a withheld draw needs a reader repair in the same library pull request. No full gate fit is authorized.
 
 ## Implementation and BASE locations
 
@@ -195,3 +195,13 @@ Of the remaining cases, 13 in `test_ci_scope_sites.py` failed to start Bash on b
 - The design and saved-result checks exercise strata, clusters, positive and zero weights, missingness, full and fast bootstrap configurations, retargeting and bound replay on applicable routes. They do not exhaust every combination for every builder. I did not run a real neural-network training job, an independent review, the complete historical floor attack or a live pilot.
 - The synthetic low-count example tests licensing and decisions. It does not establish that both pilot streams ran. No pilot or floor study ran. Full study rows for the default bands, thin nodes and most other replay studies were absent. Neither committed-row reduction nor study-wide equivalence has been verified. The owner must assess changed studies for `tests/canonical/recorded-before.md` after replay. No new standing verdict was entered.
 - The generated unified diff in plans retains blank context lines with the standard single-space prefix. The library diff passes its whitespace check.
+
+## Repairs after the review
+
+The review of the build is answered in [repair-report.md](repair-report.md), with its scripts in `evidence/repair/`.
+
+- Finding 4: the warning of a working model names a constant level once, as pooled or as one separate part of the model.
+- Finding 5: each few-cluster page names the `point-floors.csv` that keeps what its run measured.
+- The report reads the reviewer's commits `010f7954`, `4df31990` and `dd0a4261` without a finding. It finds one fault in `05e1e7a3`: at a mixed visit every fold gets the same histories. `evidence/repair/mixed.patch` repairs it.
+- Four tests of `test_sdr_repeated_method_study.py` ask for a public interval that the rule now withholds. They are left as they are, because the repair of the study readers follows the replay.
+- The later merge with X381 and X382 and the changed test of the panel limits are read in [merge-commits-reading.md](evidence-review/build/merge-commits-reading.md).

@@ -13,6 +13,7 @@ if os.name == "nt":
     )
 replay.OUT = Path(sys.argv[2])
 replay.OUT.mkdir(exist_ok=True)
+replay.cap = lambda: 3600
 s = dict(study="default-simultaneous-bands", start="1082", end="1083", keys="2")
 b = replay.Budget()
 try:

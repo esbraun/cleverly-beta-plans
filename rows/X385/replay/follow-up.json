@@ -1,0 +1,10 @@
+{
+  "studies": [
+    "few-cluster-arm-means-cross-fitted-ltmle",
+    "few-cluster-cross-fitted-ltmle",
+    "few-cluster-floor-cross-fitted-ltmle",
+    "learned-rule-ep",
+    "learned-rule-ep-declared"
+  ],
+  "cpu_hours": 110
+}

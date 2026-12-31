@@ -1,157 +1,56 @@
-# X385 status screen and flagged pairs
+# X385 replay, second run
 
-Use the plans checkout at `974c68013e44e1b7802a36148b27d2cc87aaee78` and the cleverly-tmle checkout at `edd7cb45c590c772503660c31868caca9dd77a6e`. The original declarations were frozen at `3447345d`. The decisions in plans at `07401ad31bc51493c56cfa27b9254d43e89534f2` govern this run. The old library commit is for provenance only. Use a clean Linux host with CPython 3.13.7, Git and access to the two repositories and pinned packages. Provide sibling checkouts named plans and base, with the full committed study rows in base. Run from their parent. Keep this checkout on local disk with working SQLite locks. All workers must share the same output directory and budget ledger.
+Run from the parent of a clean plans checkout at that commit, a full BASE checkout and the pinned Linux CPython 3.13.7 environment in `env`. Use one local volume with working SQLite, flock and CPU limits. Leave Python assertions enabled. Start with an empty directory. Never import another run's outputs, ledger or stamps. This driver runs [the second run](#the-second-run) only. The first run keeps `1baf1cba` and its own brief, continued as in [first-run.md](first-run.md).
 
 ```sh
 set -eu
-git -C plans switch --detach 974c68013e44e1b7802a36148b27d2cc87aaee78
-git -C base switch --detach edd7cb45c590c772503660c31868caca9dd77a6e
-test -z "$(git -C base status --porcelain)"
-test -z "$(git -C plans status --porcelain)"
-python3.13 -m venv env
+driver=d04f6e100fdfeaf14613ecef412514083b3b8f9e
 . env/bin/activate
 R="$PWD/plans/rows/X385/replay"
-export R PYTHONPATH="$PWD/base/src:$PWD/base" PYTHONDONTWRITEBYTECODE=1
+D="$PWD/plans/rows/X385/evidence/replay"
+export R D PYTHONPATH="$PWD/base/src:$PWD/base" PYTHONDONTWRITEBYTECODE=1
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-python -m pip install -r "$R/requirements.txt" -e ./base
-python -c 'import cleverly; print(cleverly.__file__)'
-test -s base/tests/canonical/default_bands/property-replicates.parquet
-test -s base/tests/canonical/thin_node_supplement/property-replicates.parquet
-python "$R/replay.py" list
-```
-
-Check the import is under base/src. Never use optimized Python. Each command below owns one study and half-open block of up to 400 indices. Run once per line, in order for a single worker or distribute distinct lines to processes on this host. Use a shell with the same exports in every worker. The driver takes the registered keys before dispatch, preserving the requested counts, fold streams and settings. It checks the complete known masks and samples the first 400 where fits determine support. The on process injects the rule in memory from the bundled diff on BASE. The off process fits the same flagged keys in a fresh interpreter. Neither writes library code. The three floor studies are excluded. Five-fold CV-TMLE has only static targets. The two_fold sizing rounds have no independent gates.
-
-The projection is **84.777 CPU-hours** for 114 shards, 153,600 sampled keys and 68,800 data masks. The hours on each command include 45 seconds for setup, 0.01 per known mask, 5% extra sampled pairs and 2.5% known flags, with all thin-node masks budgeted as pairs. Per-fit planning seconds are 14 for longitudinal incremental, 2.7 for learned-regimen fold covariance, 0.28 for thin nodes and 1.1 elsewhere. These are estimates from small smokes and the original price. Large fits can exceed them.
-
-**Stop at 160 aggregate CPU-hours** for the screen and pairs. The ledger precharges slices before work and retains the outstanding reservation after a crash. Monitor the host CPU usage too, including overhead. Stop all workers on a STOP file, a lost gate, one-reading pass, changed control, unexpected member, unequal class A rows, changed failures, missing input, version or count mismatch or any unresolved gated input. Save the error and report it. The final reduction is conservative. Sampled nonbinary and linked verdicts without a proven bound remain unresolved and trigger a review stop. Prices for potential full fits are per row and exclude further linked work. No full gate fit is authorized. Report unresolved reporting rows separately.
-
-After an infrastructure interruption, repeat exactly the affected command in the same environment with the original directory. A committed draw is skipped. Never remove or reset a checkpoint, ledger or stop. Do not change code, gates, thresholds, seeds, counts, settings or laws. Do not rerun to change a result, launch a registered study, or use any floor pilot. Never combine old and new fits in a gate.
-
-Check one shard by replacing `run` with `check` in its command. Expect COMPLETE, study and start, key count matching shards.csv, and pair count. The check matches versions, hashes, commits and compressed file digest. After all shards finish use
-
-```sh
+test "$(git -C plans rev-parse HEAD)" = "$driver"
+test "$(git -C base rev-parse HEAD)" = edd7cb45c590c772503660c31868caca9dd77a6e
+git -C plans diff --quiet HEAD -- rows/X385
+python -c 'import cleverly,pathlib; print(cleverly.__file__); assert pathlib.Path(cleverly.__file__).resolve()==pathlib.Path("base/src/cleverly/__init__.py").resolve()'
+mkdir -p "$D"
+test -z "$(ls -A "$D")"
+# run: see "The second run"
 python "$R/replay.py" check
 python "$R/replay.py" reduce
+python "$R/replay.py" extend
+python "$R/replay.py" final
 ```
 
-Return the results in plans under `rows/X385/evidence/replay/`. Commit each completed shard's .json and .jsonl.gz, assessment.jsonl, changed.txt and any STOP and error report on the results branch after the work stops. Record the sum of the ledger column n in seconds with the report. Keep .sqlite, .partial and .lock files locally for recovery. Do not advance either checkout during execution. A completed screen does not clear the merge. The owner must review changed studies for recorded-before.md and arrange any separately approved full fits and finished-build verification.
+## Reading the run
 
-## Commands and projected CPU-hours
+- `list` shows the 25 shards of this run with their prices, about 76 CPU-hours. Each starts fresh screen and pair interpreters. A finished shard only checks itself. No floor study, full gate fit or study regeneration is authorized.
+- `check` must print COMPLETE for each unstopped shard with matching key and pair counts. The driver compares the checkout's plans HEAD, BASE HEAD, Python and pinned package versions, hashes of the driver and its inputs including both ruling helpers, compressed digest, registered keys, seeds, outputs and pair completion. No version override exists. A mismatch, missing input, lock error, global STOP or nonzero infrastructure exit ends dispatch. Investigate before continuing.
+- The [withheld-draw ruling](../evidence-review/withheld-draws/README.md) governs study errors. The on pass applies the repaired rule in memory. Only a flagged fit with a refusal recognized by the supplied traceback reader outside a simultaneous family may record `on.withheld`. Keep the estimate name and status, empty rows, flag and pair. Require a successful off fit on identical sample seeds. Skip row comparison only for that refusal. Rule 7 of the ruling is the one exception for class A rows. Other class A pairs require equal rows. Retain the [band controls](../evidence-review/build-questions/README.md), including the exact missing members, unchanged controls, complete and partial coverage, and a stop on a split actual verdict.
+- `reduce` reads committed rows. It writes `assessment.jsonl`, `changed.txt`, `queue.json` and the input seal `reduction.json`. Follow the [sampled rule](../evidence-review/sampled-gates/README.md) for every affected class B gate and every class A gate with a withheld draw. Count flags as misses and omit them separately. Use exact IDs on known screens. Otherwise use the one-sided 99% upper count rounded up and each clause's own worst set. Preserve paired draws. Keep a red baseline red and report both readings and any reversal. In a fixed window first require the committed prefix to be full. Misses retain it. Omission removes all in-window contributions of the selected draws, reduces the required size by that number and never backfills. Keep limits and bands unchanged.
+- `extend` is mandatory even for an empty queue. It checks the seal and completes eligible open screens once per shared stream, cheapest remaining cost first, with the rule off and probes recording flags. Charge remaining keys at the greater of 1.1 CPU-seconds and the sampled mean on-side time for planning. Use the same ledger throughout. The **110 CPU-hour** cap covers screens, pairs and extensions. It ends all fitting. A stream that cannot fit stays unresolved with its remaining price. Open private summaries also stay priced. No selectors or discretionary extensions.
+- `final` is the mandatory second reduction. It rechecks the seal, reads completed extension keys and seeds and recomputes exact readings without fitting. Use `extended.jsonl` for verdicts. The first assessment is provisional. A study stop persists in `<study>.stop`. Skip every remaining shard or stream of that study and continue the others through final. A failed off pass, changed control or failure, invalid band, other fatal reader error, known lost pass or failed exact reading requires review. The final command lists all stops together, suppresses every verdict of stopped studies and exits unsuccessfully for stops or unresolved gates. A committed red alone does not stop a study.
+
+## The second run
+
+Five studies of [follow-up.json](follow-up.json) run here and not in the first run:
+
+- `learned-rule-ep-declared` and `learned-rule-ep`. One draw takes about 36 and 28 CPU-seconds, not the 1.1 of the first plan. They were taken out of the first run before any of their draws was fitted, for their price alone. They are cut into blocks of 50 draws, so that several can run at once. Draws, seeds and gates are the same.
+- Three clustered studies, which the first run stops. They write the diagnostic limits of an interval that the rule withholds. Rule 7 of the [withheld-draw ruling](../evidence-review/withheld-draws/README.md) reads such a draw as withheld, for these studies only.
+
+1. This run has its own directory and ledger, and a limit of 110 CPU-hours. It can run beside the first one, whose limit stays 160. Never start it in a second directory or on a second machine, because each ledger would allow the full limit again.
+2. In place of one dispatcher, start each shard as `python "$R/replay.py" run <study> <start>` from one queue, up to four at a time, one thread each, the largest `expected_hours` first. If one exits nonzero, start no more, let the others end, and investigate. A study stop exits zero. Two shards of one study that fail at the same moment can make one of them exit nonzero. Then check that the study's `.stop` file exists, and repeat the same command.
+3. After the queue run `check`, then report to the reviewer before `reduce`, `extend` and `final`.
+4. Each hour copy every database through SQLite's backup call, and the `.json`, `.jsonl.gz` and `.stop` files, to a place off the machine. From `reduce` on also copy `assessment.jsonl`, `changed.txt`, `extended.jsonl` and a global `STOP` file if there is one. The copy is for recovery only. After a restore, tell the reviewer before continuing, because the time since the copy must be charged.
+5. Take the verdicts of these five studies from this run only, and all others from the first run. Together they must give the full inventory of 56 studies. A study that the first run stopped for another reason stays stopped. Report the sum of both ledgers.
+
+## Recovery and return
+
+After an infrastructure interruption keep the same directory, pins, commits, lock files, databases, sidecars, partials and ledger. Restore the shell setup through the import check, skip initialization and repeat only the interrupted command, then continue in order. Never clear a stop or reset a reservation. No second copy may spend the balance. On Linux verify a conflicting writer loses the nonblocking shard or extension lock, ledger reservations serialize, CPU limits take effect, a killed process leaves its precharge, SQLite survives interruption and resumed passes skip committed keys. Check the full committed row files and manifest parts are present before launch.
+
+Return both revisions and package checks, the shard inventory and counts, flags by study and cell, every withheld name, status and draw ID, sample seeds and off completion, all stops and errors, the two assessments, queue, seal, changed list, band diagnostics, red reversals, report-only rows and unresolved prices. Include stopped studies in the reader repair inventory even if only SQLite holds the refusal. Every affected study needs the ruling's reader repair in the same library pull request. Keep large data and recovery files on the runner. Report location, inventory and charged seconds once writers exit, even on a nonzero final exit.
 
 ```sh
-python "$R/replay.py" run canonical-stratified-incremental-msm 0 # 0.398
-python "$R/replay.py" run few-cluster-cross-fitted-ltmle 0 # 0.02
-python "$R/replay.py" run few-cluster-cross-fitted-ltmle 400 # 0.02
-python "$R/replay.py" run few-cluster-cross-fitted-ltmle 800 # 0.016
-python "$R/replay.py" run longitudinal-repeated-crossfit 0 # 0.911
-python "$R/replay.py" run learned-rule-cvtmle 0 # 1.039
-python "$R/replay.py" run learned-rule-cvtmle-boundary 0 # 0.269
-python "$R/replay.py" run learned-rule-fold-covariance 0 # 3.606
-python "$R/replay.py" run learned-regimen-fold-covariance 0 # 8.518
-python "$R/replay.py" run learned-rule-compositions 0 # 1.039
-python "$R/replay.py" run learned-rule-split-mean 0 # 0.526
-python "$R/replay.py" run learned-rule-learners 0 # 0.782
-python "$R/replay.py" run learned-rule-strata 0 # 1.424
-python "$R/replay.py" run learned-rule-stacked 0 # 0.782
-python "$R/replay.py" run learned-rule-in-sample 0 # 0.782
-python "$R/replay.py" run learned-rule-contrast 0 # 0.526
-python "$R/replay.py" run learned-rule-arms 0 # 0.526
-python "$R/replay.py" run learned-rule-optimal-value 0 # 0.654
-python "$R/replay.py" run learned-rule-intermediate 0 # 0.526
-python "$R/replay.py" run learned-rule-optimal-compositions 0 # 1.424
-python "$R/replay.py" run learned-rule-optimal-regret 0 # 2.579
-python "$R/replay.py" run learned-rule-contrast-comparators 0 # 0.526
-python "$R/replay.py" run learned-regimen-ltmle 0 # 0.782
-python "$R/replay.py" run learned-regimen-ltmle-three-node 0 # 0.782
-python "$R/replay.py" run learned-regimen-ltmle-three-node-adaptive 0 # 0.269
-python "$R/replay.py" run projection-thin-cells 0 # 1.167
-python "$R/replay.py" run replicate-thin-projections 0 # 0.141
-python "$R/replay.py" run working-model-few-events 0 # 2.322
-python "$R/replay.py" run learned-rule-ep 0 # 1.167
-python "$R/replay.py" run learned-rule-ep-declared 0 # 1.424
-python "$R/replay.py" run hazard-msm 0 # 2.066
-python "$R/replay.py" run hazard-multinode 0 # 0.398
-python "$R/replay.py" run incremental-interventions 0 # 1.681
-python "$R/replay.py" run stochastic-categorical-ltmle 0 # 0.141
-python "$R/replay.py" run longitudinal-mtp 0 # 0.269
-python "$R/replay.py" run longitudinal-sdr 0 # 0.276
-python "$R/replay.py" run longitudinal-sdr 400 # 0.02
-python "$R/replay.py" run longitudinal-sdr 800 # 0.016
-python "$R/replay.py" run longitudinal-incremental 0 # 26.146
-python "$R/replay.py" run longitudinal-incremental-dropout 0 # 1.167
-python "$R/replay.py" run categorical-incremental 0 # 2.066
-python "$R/replay.py" run longitudinal-msm 0 # 1.681
-python "$R/replay.py" run cross-fitted-longitudinal-msm 0 # 2.066
-python "$R/replay.py" run canonical-ltmle-survival 0 # 0.027
-python "$R/replay.py" run canonical-ltmle-survival 400 # 0.027
-python "$R/replay.py" run canonical-ltmle-survival 800 # 0.02
-python "$R/replay.py" run canonical-ltmle-survival 1200 # 0.02
-python "$R/replay.py" run canonical-ltmle-survival-crossfit 0 # 0.027
-python "$R/replay.py" run canonical-ltmle-survival-crossfit 400 # 0.027
-python "$R/replay.py" run canonical-ltmle-survival-crossfit 800 # 0.02
-python "$R/replay.py" run canonical-ltmle-survival-crossfit 1200 # 0.02
-python "$R/replay.py" run canonical-ltmle-competing 0 # 0.027
-python "$R/replay.py" run canonical-ltmle-competing 400 # 0.027
-python "$R/replay.py" run canonical-ltmle-competing 800 # 0.027
-python "$R/replay.py" run canonical-ltmle-competing 1200 # 0.027
-python "$R/replay.py" run canonical-ltmle-competing-crossfit 0 # 0.02
-python "$R/replay.py" run canonical-ltmle-competing-crossfit 400 # 0.02
-python "$R/replay.py" run canonical-ltmle-competing-crossfit 800 # 0.02
-python "$R/replay.py" run canonical-ltmle-competing-crossfit 1200 # 0.02
-python "$R/replay.py" run longitudinal-repeated-outcome 0 # 0.063
-python "$R/replay.py" run longitudinal-repeated-outcome 400 # 0.063
-python "$R/replay.py" run longitudinal-repeated-outcome 800 # 0.063
-python "$R/replay.py" run longitudinal-repeated-outcome 1200 # 0.052
-python "$R/replay.py" run longitudinal-repeated-outcome 1600 # 0.034
-python "$R/replay.py" run longitudinal-repeated-outcome 2000 # 0.02
-python "$R/replay.py" run longitudinal-repeated-ipsi 0 # 1.424
-python "$R/replay.py" run longitudinal-repeated-sdr 0 # 0.056
-python "$R/replay.py" run longitudinal-repeated-sdr 400 # 0.056
-python "$R/replay.py" run longitudinal-repeated-sdr 800 # 0.038
-python "$R/replay.py" run longitudinal-repeated-sdr 1200 # 0.02
-python "$R/replay.py" run longitudinal-repeated-sdr 1600 # 0.02
-python "$R/replay.py" run long-horizon-ltmle 0 # 0.269
-python "$R/replay.py" run thin-node-supplement 0 # 0.646
-python "$R/replay.py" run thin-node-supplement 400 # 0.646
-python "$R/replay.py" run thin-node-supplement 800 # 0.583
-python "$R/replay.py" run thin-node-supplement 1200 # 0.519
-python "$R/replay.py" run thin-node-supplement 1600 # 0.519
-python "$R/replay.py" run thin-node-supplement 2000 # 0.519
-python "$R/replay.py" run thin-node-supplement 2400 # 0.139
-python "$R/replay.py" run thin-node-supplement 2800 # 0.139
-python "$R/replay.py" run thin-node-supplement 3200 # 0.139
-python "$R/replay.py" run thin-node-supplement 3600 # 0.139
-python "$R/replay.py" run thin-node-supplement 4000 # 0.076
-python "$R/replay.py" run thin-node-supplement 4400 # 0.076
-python "$R/replay.py" run thin-node-supplement 4800 # 0.076
-python "$R/replay.py" run thin-node-supplement 5200 # 0.076
-python "$R/replay.py" run thin-node-supplement 5600 # 0.076
-python "$R/replay.py" run few-cluster-floor-cross-fitted-ltmle 0 # 0.02
-python "$R/replay.py" run few-cluster-floor-cross-fitted-ltmle 400 # 0.02
-python "$R/replay.py" run few-cluster-floor-cross-fitted-ltmle 800 # 0.016
-python "$R/replay.py" run few-cluster-arm-means-cross-fitted-ltmle 0 # 0.02
-python "$R/replay.py" run few-cluster-arm-means-cross-fitted-ltmle 400 # 0.02
-python "$R/replay.py" run few-cluster-arm-means-cross-fitted-ltmle 800 # 0.016
-python "$R/replay.py" run point-treatment-survival-policies 0 # 0.02
-python "$R/replay.py" run point-treatment-survival-policies 400 # 0.02
-python "$R/replay.py" run point-treatment-survival-policies 800 # 0.02
-python "$R/replay.py" run point-treatment-survival-policies 1200 # 0.02
-python "$R/replay.py" run riesz-regimen 0 # 0.02
-python "$R/replay.py" run riesz-regimen 400 # 0.02
-python "$R/replay.py" run riesz-regimen 800 # 0.02
-python "$R/replay.py" run riesz-regimen 1200 # 0.02
-python "$R/replay.py" run riesz-regimen 1600 # 0.02
-python "$R/replay.py" run riesz-regimen 2000 # 0.02
-python "$R/replay.py" run riesz-regimen 2400 # 0.02
-python "$R/replay.py" run riesz-regimen 2800 # 0.02
-python "$R/replay.py" run in-sample-design-width 0 # 0.141
-python "$R/replay.py" run sequential-baselines 0 # 1.681
-python "$R/replay.py" run learned-rule-ovb-limits 0 # 2.322
-python "$R/replay.py" run default-simultaneous-bands 0 # 0.284
-python "$R/replay.py" run default-simultaneous-bands 400 # 0.027
-python "$R/replay.py" run default-simultaneous-bands 800 # 0.027
-python "$R/replay.py" run default-simultaneous-bands 1200 # 0.027
-python "$R/replay.py" run default-simultaneous-bands 1600 # 0.027
-python "$R/replay.py" run default-simultaneous-bands 2000 # 0.027
+python -c 'import os,sqlite3; print(sqlite3.connect("file:"+os.environ["D"]+"/budget.sqlite?mode=ro",uri=True).execute("select sum(n) from cpu").fetchone()[0])'
 ```

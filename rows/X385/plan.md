@@ -246,21 +246,20 @@ The build also turns around one expectation of X345's T14a: a dynamic rule with 
 Trace all direct, indirect and uncertain inputs, including reader exceptions, shared denominators, selection and stopping. Record why any gate is independent. Apply these five steps.
 
 1. *Leave out* the three floor studies. Default 40 decides their entries. Entries not reachable by the rule are unaffected.
-2. *Class A, fixed values.* Every gate input is a longitudinal estimate read through `reported_inference` or a reader that will be switched to it, with no use of status, availability, bands, or design inference. No gate can move. Fit only the flagged draws found, twice, rule off and
-   on, and require equal rows.
+2. *Class A, fixed values.* Every gate input is a longitudinal estimate read through `reported_inference` or a reader that will be switched to it, with no use of status, availability, bands, or design inference. Fit flagged draws twice and require equal rows unless the [withheld-draw ruling](evidence-review/withheld-draws/README.md) applies. A qualifying refusal outside a band family requires a successful off fit on identical sample seeds. Read the affected gate as class B. For fixed windows apply rule 6 of that ruling.
 3. *Class B, all others*, including every one-visit rule mean, band, replicate or jackknife design, and any input whose class is uncertain. For a known rule, evaluate the data mask on **all** registered draws, without fits. No flag means no effect. Where the flag needs a fit (learned rules,
    tuned policies, tilts, working-model loadings), fit the first 400 registered draws of the cell.
-4. *Worst case first.* For a class B gate compute, on its committed rows, the verdict when every flagged draw is a miss, and again when every flagged draw is left out. With a sampled mask use the one-sided 99% upper limit of the share (1.15% at 0 of 400). If the verdict holds both times, the gate is closed.
-   Rows of bias or standard-error gates that can lose a draw take the more adverse of the two.
+4. *Worst case first.* Apply the [sampled-gate rule](evidence-review/sampled-gates/README.md) to the committed class B rows. Use the known flags where available. Otherwise take k as the one-sided 99% upper share times the draw count, rounded up. Count k misses, hits first, keeping estimates and SEs. Then omit each clause's own worst k and reread with the original study settings. Both readings must pass. Keep a committed red gate red and report both readings, including any reversal.
+   For every eligible open gate extend step 3 automatically. Fit the remaining registered draws of each shared stream once with the rule off, cheapest first. Reread the committed rows with exactly the flagged draws as misses and omitted. Stop for review on a lost pass. Report unaffordable streams and open gates of the four private summaries as unresolved with prices.
 5. *Only a gate that could turn* is fitted in full: all its draws on the frozen main, each side with its own stopping rule, as described under the steps. No committed row is spliced into such a run. Price each such gate and report it before starting.
 
 The worst-case step does not mix libraries. It asks whether the *committed* verdict survives the largest loss that the rule can cause.
 
 For paired and full fits use identical data, folds, seeds and settings. Inject the status at construction before design inference, contrasts and bands. Run the study's readers and derived calculations on both sides. Record availability, rows and failures by key. For step 5 include controls, linked cells and extra draws through each stop, even for summary-only studies. Report baseline failures separately.
 
-Run replay in independent shards by study and block of draws. Sum CPU time across shards. Stop and report at 160 CPU-hours for the screen and flagged pairs. This is in addition to the floor hours. A full fit under step 5 is outside both caps and needs a separate decision.
+Run replay in independent shards by study and block of draws. Sum CPU time across shards. Stop and report at 160 CPU-hours for the screen, flagged pairs and screen extensions of the first run, and at 110 for the second (270 in all). The second limit was added on 2026-12-31, before the second run. The reason is the price: the first plan took 1.1 seconds a draw for most studies, and `learned-rule-ep-declared` and `learned-rule-ep` take about 36 and 28. The change rests on timings of single draws and on no result. Both studies left the first run before a draw of theirs was fitted, and run with the three clustered studies of rule 7 ([brief](replay/runner-brief.md#the-second-run)). This is in addition to the floor hours. A full fit under step 5 is outside both caps and needs a separate decision.
 
-**Stop** when a gated cell loses its pass, a required gate cannot be computed, or a gated input stays unresolved, and report it. A reporting row that stays unresolved is listed in the PR as unresolved, never as unchanged.
+**Stop only that study** and withhold all its verdicts when a gated cell loses its pass, a required gate cannot be computed, or a gated input stays unresolved, and report all stops together after the other studies finish. The shared cap still ends all fitting. A reporting row that stays unresolved is listed in the PR as unresolved, never as unchanged.
 
 For an incomplete simultaneous band apply all four conditions.
 
@@ -343,7 +342,7 @@ The cap is 800 CPU-hours across independent floor shards, chosen by the owner on
 
 Both pilot drivers already accept repeated `--only DESIGN:SIZES`. Add a design selector to the shared property driver for both property and `--resolve`. Use the same restricted `Spec.designs` for both. At `3447345d` the split was checked on two keys in each study. One call for six draws and two calls for draws 0–2 and 3–5 gave identical rows bit for bit.
 
-Shard replay by study and block of draws. Allow a separate 160 CPU-hours across shards for the screen and flagged pairs. Price and report any full fit separately for decision before starting. Budget finished-code verification separately.
+Shard replay by study and block of draws. Allow a separate 270 CPU-hours for the screen, flagged pairs and screen extensions, 160 for the first run and 110 for the second. Price and report any full fit separately for decision before starting. Budget finished-code verification separately.
 
 | question | recommended answer |
 | --- | --- |

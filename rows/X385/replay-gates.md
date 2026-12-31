@@ -8,7 +8,7 @@ The registry has 248 studies. Leave out the three floor studies. Of the other 24
 | B, other or uncertain | 880 | 0 | 843 |
 | Total | 1,388 | 0 | 1,259 |
 
-A cell is one performance, paired, parity or property verdict. The table lists 476 reports separately. Of these, 193 are closed and 283 await fits. Closed means the verdict holds, even where it was already false. Fourteen gates failed at baseline. Two are closed and twelve await fits.
+A cell is one performance, paired, parity or property verdict. The table lists 476 reports separately. Of these, 193 are closed and 283 await fits. In this frozen inventory, closed meant the verdict stayed the same. Report a committed failure as red under the current rule. Fourteen gates failed at baseline. Two are closed and twelve await fits.
 
 ## Checks on committed rows
 
@@ -29,11 +29,9 @@ For an incomplete simultaneous band apply all four conditions.
 
 ## Open work and price
 
-After both merges, compare declarations and readers. The 43 studies awaiting masks need learned rules, tilts, loadings or stacked scores. The estimate reserves 400 draws per stream, including A streams whose mask needs a fit. Use the one-sided 99% upper limit for sampled masks. The table charges each stream once in `fits`. Each known A pair costs two fits in `pair_fits`.
+The [withheld-draw ruling](evidence-review/withheld-draws/README.md) applies to both classes. Read a class A gate with a withheld record as class B. Keep fixed windows in stream order and reduce the count only by intentional in-window omissions. A study stop suppresses that study’s verdicts while the others continue. Start from empty output.
 
-- Gates need 122,800 screen fits and 952 paired fits. At 0.1 to 1.1 CPU-seconds per draw this costs 3.44 to 37.81 CPU-hours.
-- Including reports gives 142,800 screen fits and 1,212 paired fits, or 4.00 to 44.00 CPU-hours. Pairs found by sampling are additional. The screen and pairs must stop at 160 CPU-hours.
-- No full fit is indicated yet. Price and report any such fit separately before a decision.
+The frozen counts above predate the four additional registrations. The [runner brief](replay/runner-brief.md) gives the updated projection of 84.777 CPU-hours for the original screen and pairs. Use the [sampled-gate rule](evidence-review/sampled-gates/README.md) for all sampled readings. Take the adverse sets separately for each clause. Extend eligible streams left open, cheapest first, and reread with the exact flags. The original work and extensions share 160 CPU-hours. Keep red gates red and report both readings. Report unresolved private summaries and unaffordable streams with prices. A full fit requires a separate decision.
 
 Run [replay_gates.py](replay_gates.py) with `all` to rebuild from the frozen registry. It saves the table after each study. The adapters use the declared scenarios, shared plans and property cells. Recheck them if the registry changes.
 

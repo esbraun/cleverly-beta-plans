@@ -1,12 +1,12 @@
 """Intercept imports in a fresh rule-on interpreter. No file in BASE is written."""
 
-import importlib.machinery as machinery
 import re
 import sys
+from importlib import machinery
 from pathlib import Path
 
 
-def install():
+def changes_by_module():
     changes = {}
     for part in (
         Path(__file__)
@@ -16,22 +16,30 @@ def install():
     ):
         path = part.split()[0][2:]
         name = path.removeprefix("src/")[:-3].replace("/", ".")
-        assert name not in sys.modules
         changes[name] = re.split(r"(?m)^@@ -(\d+)(?:,\d+)? \+[^\n]+\n", part)[1:]
+
+    return changes
+
+
+def apply(source, hunks):
+    source = source.splitlines(True)
+    for start, body in reversed(list(zip(hunks[::2], hunks[1::2], strict=True))):
+        i = int(start) - 1
+        before = [s[1:] for s in body.splitlines(True) if s[0] in " -"]
+        after = [s[1:] for s in body.splitlines(True) if s[0] in " +"]
+        assert source[i : i + len(before)] == before, (i, before[:1])
+        source[i : i + len(before)] = after
+    return "".join(source)
+
+
+def install():
+    changes = changes_by_module()
+    assert not changes.keys() & sys.modules.keys()
 
     class Loader(machinery.SourceFileLoader):
         def get_code(self, fullname):
-            source = Path(self.path).read_text(encoding="utf8").splitlines(True)
-            hunks = changes[fullname]
-            for start, body in reversed(
-                list(zip(hunks[::2], hunks[1::2], strict=True))
-            ):
-                i = int(start) - 1
-                before = [s[1:] for s in body.splitlines(True) if s[0] in " -"]
-                after = [s[1:] for s in body.splitlines(True) if s[0] in " +"]
-                assert source[i : i + len(before)] == before, (fullname, i)
-                source[i : i + len(before)] = after
-            return compile("".join(source), self.path, "exec")
+            source = Path(self.path).read_text(encoding="utf8")
+            return compile(apply(source, changes[fullname]), self.path, "exec")
 
     class Finder:
         def find_spec(self, fullname, path, target=None):
@@ -45,6 +53,7 @@ def install():
 
 flags = []
 availability = []
+reads = []
 
 
 def observe(on):
@@ -57,10 +66,19 @@ def observe(on):
         availability.append((self.inference, bool(self.supplies_inference)))
 
     ParameterEstimate.__post_init__ = init
+    interval = ParameterEstimate.plugin_interval.fget
+
+    def limits(self):
+        df = None if self.reference_df is None else float(self.reference_df)
+        reads.append((self.name, self.inference, bool(self.supplies_inference), df))
+        return interval(self)
+
+    ParameterEstimate.plugin_interval = property(limits)
     if not on:
         return
-    import cleverly.longitudinal.estimator as e
     from importlib import import_module
+
+    import cleverly.longitudinal.estimator as e
 
     t = import_module("cleverly.estimators.tmle")
     ip = import_module("cleverly.estimators.iptw")

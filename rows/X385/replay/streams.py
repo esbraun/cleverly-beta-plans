@@ -3,17 +3,17 @@
 import csv
 import inspect
 import sys
-from types import SimpleNamespace
 from importlib import import_module
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
+
 from tests.studies.evidence import replication as rep
 from tests.studies.evidence.seeds import replicate_seed
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from replay_gates import frame_mask, constant
-import numpy as np
+from replay_gates import constant, frame_mask  # noqa: F401 - used by masks
 
 modules = {
     a: (b, c)
@@ -21,12 +21,13 @@ modules = {
 }
 
 
-def gates():
+def gates(*, inventory=False):
     for file in [HERE.parent / "replay_gates.csv", HERE / "additions.csv"]:
         with file.open(encoding="utf8") as f:
             for r in csv.DictReader(f):
                 if (
-                    r["state"] == "wait"
+                    inventory
+                    or r["state"] == "wait"
                     or int(r["pair_fits"] or 0)
                     or (
                         r["study"] == "default-simultaneous-bands"
@@ -34,6 +35,11 @@ def gates():
                     )
                 ):
                     yield r
+
+
+def outputs(loop, key):
+    """A property key may also write arms that carry no separate fit charge."""
+    return [name.split("/", 1) for name in loop["cells_of"](key) if "/" in name]
 
 
 class Captured(BaseException):
@@ -138,13 +144,14 @@ def binding(slug, start, end):
 
 
 if __name__ == "__main__":
-    import time, traceback
+    import time
+    import traceback
 
     for slug in sys.argv[1:] or modules:
         t = time.process_time()
         try:
             jobs = list(binding(slug, 0, 1))
             print(slug, len(jobs), round(time.process_time() - t, 2), flush=True)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - record the study error
             print(slug, type(exc).__name__, str(exc)[:450], flush=True)
             traceback.print_exc(limit=5)

@@ -1,12 +1,8 @@
 """Run as a script with frozen BASE first on PYTHONPATH."""
 
-import inject
-
-inject.install()
-import bands
-from tests.studies import default_band_properties as b
-from tests.studies.evidence import simultaneous as S
 import math
+
+import inject
 
 
 def reject(f, *a):
@@ -19,6 +15,15 @@ def reject(f, *a):
 
 
 def main():
+    inject.install()
+    import cleverly
+
+    print(cleverly.__file__)
+    from tests.studies import default_band_properties as b
+    from tests.studies.evidence import simultaneous as S
+
+    import bands
+
     inject.observe(True)
     key = next(k for k in b._payloads() if k[0][:2] == ("survival_crossfit", 1082))
     assert key[0][-1] == 2143463966

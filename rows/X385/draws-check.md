@@ -16,6 +16,6 @@ A bisection over the merges on main, on one cell (`k2_l2_none_survival`, in samp
 
 **X337 left no record for this study.** Its row in `tests/canonical/recorded-before.md` names X340 and X355 and not X337, on main too. The coefficient study has no such note either; X337's own screen saw it move in 1 of 25 draws by 4e-5 standard errors. So the shipped floors of the designs study rest on fits from before X337, unrecorded. Whether a floor turns is not known.
 
-**For X385.** Masks from the data, the default of 40, the queue and complete new runs do not depend on old fits. The replay of section 5 steps 2, 3 and 5 does: it must compare two fits on the same library, with and without the rule, and not a new fit with a committed row.
+**For X385.** Masks from the data, the default of 40, the queue and complete new runs do not depend on old fits. Section 5 uses the same library on both sides of paired and full fits. The [screen extension](evidence-review/sampled-gates/README.md) fits once with the rule off to identify draws. Only flags enter the rereading of committed rows.
 
 **For X353.** Its screen multiplies a committed standard error ratio by a factor from new fits. The factor compares two readings of one fit and is sound. The committed ratio is from before X337. An entry near the limit needs its ratio from the library that ships.

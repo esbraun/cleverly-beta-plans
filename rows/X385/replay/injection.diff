@@ -445,7 +445,7 @@ index 61ebc7bda..4c851e2ea 100644
  
  def _node_task(data: LongitudinalData, time: int, horizon: int) -> Task:
 diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
-index 043ffecad..06e9cb8e7 100644
+index 043ffecad..08b71c9f2 100644
 --- a/src/cleverly/longitudinal/estimator.py
 +++ b/src/cleverly/longitudinal/estimator.py
 @@ -550,6 +550,7 @@ from .sequential import (
@@ -476,7 +476,7 @@ index 043ffecad..06e9cb8e7 100644
  
  
  def _inference_status(
-@@ -7201,6 +7208,71 @@ def _policy_matrix(
+@@ -7201,6 +7208,73 @@ def _policy_matrix(
      return _PolicyMatrix(matrix, natural_levels(data, list(fits.values()), by_label))
  
  
@@ -501,18 +501,20 @@ index 043ffecad..06e9cb8e7 100644
 +                if maps is None or not _identity_maps(maps, rows):
 +                    return False
 +            else:
-+                policy = cast(Any, plan.regimen).plan[t - 1]
-+                if data.node_kind(t) == "mixed":
-+                    if not _identity_joint(
-+                        policy,
-+                        data.node_components(t),
-+                        np.nan_to_num(data.node_values(t)),
-+                        partial(data.policy_frame, t),
-+                        rows,
-+                    ):
++                # A fitted policy is resolved on each fold, so the fold plans hold the policies.
++                for part in plan.fold_plans or (plan,):
++                    policy = cast(Any, part.regimen).plan[t - 1]
++                    if data.node_kind(t) == "mixed":
++                        if not _identity_joint(
++                            policy,
++                            data.node_components(t),
++                            np.nan_to_num(data.node_values(t)),
++                            partial(data.policy_frame, t),
++                            rows,
++                        ):
++                            return False
++                    elif policy_moves_dose(policy):
 +                        return False
-+                elif policy_moves_dose(policy):
-+                    return False
 +        else:
 +            return False
 +    return True
@@ -548,7 +550,7 @@ index 043ffecad..06e9cb8e7 100644
  def _parameter_status(
      data: LongitudinalData,
      inference: InferenceStatus,
-@@ -7223,7 +7295,7 @@ def _parameter_status(
+@@ -7223,7 +7297,7 @@ def _parameter_status(
      """
      if any(constant_nodes(fit) for fit in read) and not supplemented:
          return precedent_status((inference, CONSTANT_NODE_STATUS))
@@ -557,7 +559,7 @@ index 043ffecad..06e9cb8e7 100644
          inference = precedent_status((inference, CONSTANT_NODE_STATUS))
      if any(_separated(fit) for fit in read):
          return precedent_status((inference, SEPARATED_SCORE_STATUS))
-@@ -7417,6 +7489,7 @@ def _warn_parameter_statuses(
+@@ -7417,6 +7491,7 @@ def _warn_parameter_statuses(
      boundary_reach: str | None = None,
      *,
      fits: Iterable[RegimenFit] = (),
@@ -565,7 +567,7 @@ index 043ffecad..06e9cb8e7 100644
      data: LongitudinalData | None = None,
  ) -> None:
      r"""Warn once per parameter status of the fit, with a count and the first names.
-@@ -7484,6 +7557,20 @@ def _warn_parameter_statuses(
+@@ -7484,6 +7559,20 @@ def _warn_parameter_statuses(
              if labels:
                  advice = " Regimens with a constant outcome: " + ", ".join(labels) + "."
          kind = ""
@@ -586,7 +588,7 @@ index 043ffecad..06e9cb8e7 100644
          if boundary_reach is not None and boundary_reach in BOUNDARY_NODE_OUT_OF_REACH:
              what, why = BOUNDARY_NODE_OUT_OF_REACH[boundary_reach]
              kind = f" This fit is {what}: {why}."
-@@ -7555,7 +7642,8 @@ def constant_node_parameters(result: LongitudinalResult) -> tuple[str, ...]:
+@@ -7555,7 +7644,8 @@ def constant_node_parameters(result: LongitudinalResult) -> tuple[str, ...]:
      """The reported parameters that take the constant-node status.
  
      The status is :data:`~cleverly._inference_status.CONSTANT_NODE_STATUS`: the parameter's
@@ -596,7 +598,7 @@ index 043ffecad..06e9cb8e7 100644
  
      Parameters
      ----------
-@@ -7583,6 +7671,7 @@ def _msm_estimates(
+@@ -7583,6 +7673,7 @@ def _msm_estimates(
      classification: Classification | None = None,
      scope: FloorScope = FloorScope(),
      corrected: bool = True,
@@ -604,7 +606,7 @@ index 043ffecad..06e9cb8e7 100644
  ) -> _Reported:
      """One estimate per working-model term per cause, and no contrasts.
  
-@@ -7644,6 +7733,8 @@ def _msm_estimates(
+@@ -7644,6 +7735,8 @@ def _msm_estimates(
      floor_records: dict[str, tuple[int | None, str | None]] = {}
      decides = data.replicates is not None or supplies_inference(fit_status)
      kept: dict[int, Corrected] = {}
@@ -613,7 +615,7 @@ index 043ffecad..06e9cb8e7 100644
      for msm_fit in msm_fits:
          terms = len(msm_fit.model.terms)
          measured_terms = KIND_RANGES[
-@@ -7664,6 +7755,23 @@ def _msm_estimates(
+@@ -7664,6 +7757,23 @@ def _msm_estimates(
          kinds = [outside] * terms
          if terms == measured_terms:
              kinds = scope.read_model(f"msm_{msm_fit.model.link}", msm_fit.model, msm_fit.fits, data)
@@ -637,7 +639,7 @@ index 043ffecad..06e9cb8e7 100644
          constant = [constant_last_outcome(data, fit) for fit in msm_fit.fits]
          if terms == measured_terms or any(constant):
              reads = cells_read(msm_fit.model, data)
-@@ -7724,6 +7832,23 @@ def _msm_estimates(
+@@ -7724,6 +7834,23 @@ def _msm_estimates(
              )
              if any(constant) and np.any(reads[:, column] & constant):
                  inference = precedent_status((inference, CONSTANT_NODE_STATUS))
@@ -661,7 +663,7 @@ index 043ffecad..06e9cb8e7 100644
              # Composed forward, as every other name here is: a term may contain a
              # bracket, and a cause may contain the separator.
              inside = term if msm_fit.cause is None else f"{term}{CAUSE_INFIX}{msm_fit.cause}"
-@@ -7782,6 +7907,7 @@ def _msm_estimates(
+@@ -7782,6 +7909,7 @@ def _msm_estimates(
          ),
          index=None,
          contributors=contributors,
@@ -669,7 +671,7 @@ index 043ffecad..06e9cb8e7 100644
      )
  
  
-@@ -7822,6 +7948,7 @@ class _SequentialEstimator:
+@@ -7822,6 +7950,7 @@ class _SequentialEstimator:
      survival_model: str = "iterated_mean"
      targeting: str = "iterative"
      step_size: float = 1e-3
@@ -677,7 +679,7 @@ index 043ffecad..06e9cb8e7 100644
      isotonic: bool = False
      #: The declared node bounds.  Only :class:`LTMLE` takes them.
      node_bounds: Mapping[Any, Any] | None = None
-@@ -8264,6 +8391,7 @@ class _SequentialEstimator:
+@@ -8264,6 +8393,7 @@ class _SequentialEstimator:
          draw: tuple[Folds, int | None],
          classification: Classification | None,
          fits: Mapping[str, RegimenFit] | None = None,
@@ -685,7 +687,7 @@ index 043ffecad..06e9cb8e7 100644
      ) -> dict[str, ParameterEstimate]:
          """The estimates with the refitted replicate variance (``replicate_variance="refit"``).
  
-@@ -8287,6 +8415,8 @@ class _SequentialEstimator:
+@@ -8287,6 +8417,8 @@ class _SequentialEstimator:
              The fit's support classification.
          fits : Mapping of str to RegimenFit or None, default=None
              The full fit's regimen fits, whose node followers each refit must weight.
@@ -694,7 +696,7 @@ index 043ffecad..06e9cb8e7 100644
  
          Returns
          -------
-@@ -8298,6 +8428,7 @@ class _SequentialEstimator:
+@@ -8298,6 +8430,7 @@ class _SequentialEstimator:
          folds, seed = draw
          refitter = copy.copy(self)
          refitter.keep_learners = False
@@ -702,7 +704,7 @@ index 043ffecad..06e9cb8e7 100644
          refitter.replicate_variance = "linearized"
          refitter._exempt_fold_floor = True  # one split of a fit that passed the floor
          refitter.simultaneous = False
-@@ -8331,17 +8462,24 @@ class _SequentialEstimator:
+@@ -8331,17 +8464,24 @@ class _SequentialEstimator:
              return r, dict(result.estimates), ""
  
          refits = map_parallel(one, list(range(rw.n_replicates)), n_jobs=self.n_jobs)
@@ -738,7 +740,7 @@ index 043ffecad..06e9cb8e7 100644
          failed = sorted(
              {
                  code
-@@ -8421,6 +8559,7 @@ class _SequentialEstimator:
+@@ -8421,6 +8561,7 @@ class _SequentialEstimator:
          folds, seed = draw
          refitter = copy.copy(self)
          refitter.keep_learners = False
@@ -746,7 +748,7 @@ index 043ffecad..06e9cb8e7 100644
          refitter.cluster_variance = "influence_curve"
          refitter.n_jobs = 1
          cluster = data.cluster
-@@ -9541,7 +9680,12 @@ class _SequentialEstimator:
+@@ -9541,7 +9682,12 @@ class _SequentialEstimator:
          )
          if rw is not None and self.replicate_variance == "refit":
              estimates = self._replicate_refit(
@@ -760,7 +762,7 @@ index 043ffecad..06e9cb8e7 100644
              )
          # After the replicate variance, so no warning reads a status the PSU groups gave the
          # cluster rule (X2).
-@@ -9550,9 +9694,15 @@ class _SequentialEstimator:
+@@ -9550,9 +9696,15 @@ class _SequentialEstimator:
              repeats[0].replay_recipe.boundary_reach,
              data=prepared,
              fits=[fit for repeat in repeats for fit in repeat.fits.values()],
@@ -777,7 +779,7 @@ index 043ffecad..06e9cb8e7 100644
          if self._estimator in _SPARSE_HISTORY_ENGINES:
              # The arm leverage correction is not derived for a sequential fluctuation, so a
              # sparse history is labelled, not corrected.
-@@ -9640,8 +9790,8 @@ class _SequentialEstimator:
+@@ -9640,8 +9792,8 @@ class _SequentialEstimator:
                  # The band is built at the unprojected levels, and each curve's limits are
                  # then projected (Westling et al. 2020, Theorem 1 (iv)).  The critical value
                  # reads the influence curves only, so it is the same either way.  An estimate
@@ -788,7 +790,7 @@ index 043ffecad..06e9cb8e7 100644
                  bands = _project_bands(
                      self._bands(
                          {
-@@ -11519,6 +11669,8 @@ class _SequentialEstimator:
+@@ -11519,6 +11671,8 @@ class _SequentialEstimator:
          truncation = self._truncation_mode()
          if truncation != "off":
              fits = with_omission_errors(prepared, fits, plans, mechanism, bounds)
@@ -797,7 +799,7 @@ index 043ffecad..06e9cb8e7 100644
          unprojected_fits = fits
          moves: tuple[tuple[str, str | None, int, float, float], ...] = ()
          if self.isotonic:
-@@ -11530,32 +11682,50 @@ class _SequentialEstimator:
+@@ -11530,32 +11684,50 @@ class _SequentialEstimator:
              else None
          )
          with phase("influence_curve"):
@@ -873,7 +875,7 @@ index 043ffecad..06e9cb8e7 100644
              # The band is built at the unprojected levels, and each curve's limits are then
              # projected (Westling et al. 2020, Theorem 1 (iv)).
              unprojected = (
-@@ -15954,6 +16124,8 @@ def _refit_bound(
+@@ -15954,6 +16126,8 @@ def _refit_bound(
              else None,
          )
      # The fit reports the projected levels, so the replay projects them too.
@@ -882,7 +884,7 @@ index 043ffecad..06e9cb8e7 100644
      if recipe.isotonic:
          fits, _ = _project_fits(fits)
      replay_family = longitudinal_floor_family(
-@@ -16016,6 +16188,7 @@ def _refit_bound(
+@@ -16016,6 +16190,7 @@ def _refit_bound(
          reported = _msm_estimates(
              result.data,
              msm_fits,
