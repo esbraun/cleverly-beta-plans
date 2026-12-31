@@ -1,8 +1,0 @@
-7254b9abb44574107a1d44929cb75066aa7114195439355b4e4cc9ab1beafcaa
-0 equal10 39 0 40 [{'std_error': 0.12275673350217176, 'trigger': ''}]
-1 equal10_arms 39 0 40 [{'std_error': 0.10512874892689479, 'trigger': ''}]
-2 equal10_crd 39 0 40 [{'std_error': 0.09908063282323364, 'trigger': ''}]
-3 equal10_share 39 0 40 [{'std_error': 0.15469112728216333, 'trigger': ''}]
-4 unequal_arms 39 0 40 [{'std_error': 0.14666412570661078, 'trigger': ''}]
-5 unequal_informative 39 0 40 [{'std_error': 0.15238394873021754, 'trigger': ''}]
-6 unequal_share 10 1 40 [{'std_error': 0.42508204329651145, 'trigger': ''}]

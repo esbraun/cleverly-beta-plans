@@ -1,2 +1,0 @@
-[01mRunning Sphinx v9.2.0[39;49;00m
-sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')

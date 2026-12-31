@@ -1,8 +1,0 @@
-fit-True-True-False 2 ok
-fit-True-True-True 6 ok
-fit-True-False-False 2 ok
-fit-True-False-True 6 ok
-fit-False-True-False 3 ok
-fit-False-False-False 3 ok
-plot 1
-plot 1
