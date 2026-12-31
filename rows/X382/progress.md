@@ -8,7 +8,7 @@
 - Open PRs: cleverly-tmle 1386.
 - Running jobs: none.
 - Open decisions: none. Working models: [X401](../X401/scope.md).
-- Next step: a read of the merge `f6d78641`, full CI, merge, close the row.
+- Next step: a short reading of `ef7968fa`, full CI, merge, close the row.
 
 ## Log
 
@@ -19,3 +19,4 @@
 - 2026-12-30: built, reviewed: 0 blockers, 0 majors, 4 minors.
 - 2026-12-30: [`ef26b490` read](fix-reading.md), its one minor fixed in `aa2594d4`.
 - 2026-12-31: main with X353 merged in, PR 1386 opened.
+- 2026-12-31: [merge read](merge-reading.md): 1 major, 3 minors. Repaired in `ef7968fa`.
