@@ -1,9 +1,9 @@
 ---
 priority: S1.1
 title: [Check an interval on data simulated from the user's own fit](scope.md)
-status: reviewed and repaired at f1ec3921, no finding open but the results on the docs page; run 1 of the screen is going at 8d5cf77d; statistical, first of the three rows for cautions
+status: reviewed and repaired at f1ec3921, no finding open but the results on the docs page; run 1 of the screen met every criterion, runs 2 and 3 asked for; statistical, first of the three rows for cautions
 owner: Plan interval check on own data (plan), local builds (build)
-next: read run 1 of the screen, start runs 2 and 3 ([brief](runner-brief.md)) and the coverage action at f1ec3921; then the docs numbers and the pull request
+next: read runs 2 and 3 of the screen ([brief](runner-brief.md)) and the coverage action; then the docs numbers and the pull request
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: read run 1 of the screen, start runs 2 and 3 ([brief](runner-brief.md)) an
 - 2026-12-31: the [screen's design](design-review.md) is cleared to run at 8d5cf77d. The review of the docs adds 1 major (no results on the technical page yet) and 2 minors. The review found no blocker, so no hold is set.
 - 2026-12-31: the seven findings are [repaired](build-report.md) at f1ec3921. Laws, seeds, thresholds and output of the check are unchanged, so the screen at 8d5cf77d stays valid.
 - 2026-12-31: the repair at f1ec3921 is [read and clear](independent-review.md). The screen's result at 8d5cf77d will hold for it.
+- 2026-12-31: run 1 of the screen at 8d5cf77d met every criterion: the three tables of part A agree with the separate program; low rows in 55 of 60 (0.4% of 6,000) and 60 of 60 (1% of 4,000) data sets; no alarm in 60 (200 rows) and 60 (ten folds).
