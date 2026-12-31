@@ -36,7 +36,7 @@ Of 628 shipped entries, 470 start below 40. The 281 reachable ones span 26 categ
 | logit | 15 | 12 | 4 | 31 | 31 | 10 |
 | total | 129 | 88 | 64 | **281** | **258** | **91** |
 
-At most 87 of the 91 could come back below 40 even with perfect reruns. Four of ten queued identity entries inherit a 40 from outside this queue. Measured static raises under X353 remain in the final maximum and can block more. The earlier coverage-only [guess](probes/close-check/rerun_guess.out) without X353 put 52 of 54 readable queued entries and 177 of 214 overall below 40. It omits other gates. At least 194 of 281 therefore stay at 40. No forecast of recoveries uses the 100 retained audit draws or assumes coverage is the only gate.
+At most 87 of the 91 could come back below 40 even with perfect reruns. Four of ten queued identity entries inherit a 40 from outside this queue. X353 measured four static entries and raised none. The other 173 static and continuous 40s count in the final maximum until replaced. The earlier coverage-only [guess](probes/close-check/rerun_guess.out) without X353 put 52 of 54 readable queued entries and 177 of 214 overall below 40. It omits other gates. At least 194 of 281 therefore stay at 40. No forecast of recoveries uses the 100 retained audit draws or assumes coverage is the only gate.
 
 ## What the alternative saves
 
