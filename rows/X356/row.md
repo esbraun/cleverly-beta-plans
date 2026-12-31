@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [A doubly robust projection depends on the coding of its basis](scope.md)
-status: plan rev 5 final, X359 has merged (cleverly-tmle PR #1372), ready to build
-owner: thread "Plan coding-invariant DR-TMLE targeting"
-next: the build from [plan](plan.md) rev 5, starting with its two witnesses on main; then the independent review of the change
+status: built, waiting for the independent review of the change; statistical
+owner: local builds (build), cleverly-tmle branch codex/x356
+next: the independent review of c584185d ([build report](build-report.md)); main must be merged in, one conflict in `tests/canonical/recorded-before.md`
+hold: no launch and no merge until the independent review is checked
 ---
 
 ## Log
@@ -20,3 +21,4 @@ next: the build from [plan](plan.md) rev 5, starting with its two witnesses on m
 - 2026-12-30: second and last round of the [independent review](independent-plan-review-repeat.md): 1 blocker, 4 majors, 3 minors, [all confirmed](independent-plan-review-repeat-check.md), all found by the review. Plan rev 5 keeps the rule and narrows the promise.
 - 2026-12-30: corrects the entry above on spreads: the runs of one law used a tenth of the stated SD. At °F trees spread 1.3 to 2.3 times as much, boosting about 1.1 times, and the default Super Learner hardly moves. The rank falls to S3 once X359 has merged.
 - 2026-12-30: plan rev 5 compared line by line with the second review: every finding has its place. The plan is final.
+- 2026-12-31: built at cleverly-tmle `c584185d` ([build report](build-report.md)). Shifting a modifier moved the slope by .98 (boosting) and 1.89 (tree) standard errors on main and by less than 1e-10 now. 62 of 62 other fits equal main byte for byte; no study reruns. Hold set for the independent review.

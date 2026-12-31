@@ -1,0 +1,19 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/technical-reference/conditional-effects.md` | routed: src/cleverly/effect_modification.py (conditional effects and the EP learner) | ok |  |
+| `docs/technical-reference/dr-tmle/index.md` | routed: src/cleverly/estimators/reduced.py (DR-TMLE) | ok |  |
+| `docs/technical-reference/dr-tmle/supported-estimands.md` | routed: src/cleverly/estimators/reduced.py (DR-TMLE) | ok |  |
+| `docs/user-guide/conditional-effects.md` | routed: src/cleverly/effect_modification.py (conditional effects and the EP learner) | ok |  |
+
+Also worth a look (never fails):
+- `docs/examples/conditional-effects.ipynb`: src/cleverly/effect_modification.py (conditional effects and the EP learner)
+- `docs/examples/randomized-pilot.ipynb`: src/cleverly/estimators/reduced.py (DR-TMLE)
+- `docs/examples/subgroup-effects.ipynb`: src/cleverly/effect_modification.py (conditional effects and the EP learner)
+- `docs/technical-reference/dr-tmle/diagnostics.md`: src/cleverly/estimators/reduced.py (DR-TMLE)
+- `docs/technical-reference/dr-tmle/nuisance-conditions.md`: src/cleverly/estimators/reduced.py (DR-TMLE)
+- `docs/technical-reference/dr-tmle/targeting.md`: src/cleverly/estimators/reduced.py (DR-TMLE)
+
+
+PASS

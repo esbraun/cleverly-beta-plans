@@ -1,0 +1,29 @@
+tmle src/cleverly/__init__.py nearest
+=== FAILURES ===================================
+____________________ test_no_registered_study_label_moves _____________________
+tests\unit\test_in_sample_donsker_gate.py:346: in test_no_registered_study_label_moves
+    built = case.build()
+            ^^^^^^^^^^^^
+tests\studies\support_cases.py:1638: in build
+    return capture(lambda: fit(study, frame))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\studies\support_cases.py:219: in capture
+    run()
+tests\studies\support_cases.py:1638: in <lambda>
+    return capture(lambda: fit(study, frame))
+                           ^^^^^^^^^^^^^^^^^
+tests\studies\support_cases.py:2341: in <lambda>
+    lambda study, frame, scenario=scenario: study.fit_cleverly(frame, scenario, 1),
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\studies\canonical_ctmle_sequences.py:916: in fit_cleverly
+    split = r_folds(replicate, len(frame)) if folds is None else np.asarray(folds)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\studies\canonical_ctmle_sequences.py:726: in r_folds
+    table = _r_folds_table()
+            ^^^^^^^^^^^^^^^^
+tests\studies\canonical_ctmle_sequences.py:691: in _r_folds_table
+    raise _missing(R_FOLDS_FILE, "R's selection folds for binary_learners")
+E   FileNotFoundError: tests/canonical/ctmle_sequences/r_folds.csv.gz is missing. It holds R's selection folds for binary_learners, which the declaration step writes and commits; see tests/canonical/ctmle_sequences/README.md
+============================== short test summary info ===========================
+FAILED tests/unit/test_in_sample_donsker_gate.py::test_no_registered_study_label_moves
+1 failed, 4804 passed, 14956 warnings in 1528.57s (0:25:28)

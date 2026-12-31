@@ -1,0 +1,23 @@
+base src/cleverly/__init__.py redbase
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________________ test_witness[hgb-9] _____________________________
+plans\rows\X356\evidence\build\red.py:43: in test_witness
+    assert abs(a.psi-.9*b.psi) < 1e-6*a.plugin_std_error
+E   assert 0.4413629152575349 < (1e-06 * 0.4511597579846664)
+E    +  where 0.4413629152575349 = abs((3.2192602087584268 - (0.9 * 4.067359026684402)))
+E    +    where 3.2192602087584268 = ParameterEstimate(cate_projection[v]=3.22, 95% CI [2.30, 4.11], experimental, n=1000).psi
+E    +    and   4.067359026684402 = ParameterEstimate(cate_projection[v]=4.07, 95% CI [2.73, 5.39], experimental, n=1000).psi
+E    +  and   0.4511597579846664 = ParameterEstimate(cate_projection[v]=3.22, 95% CI [2.30, 4.11], experimental, n=1000).plugin_std_error
+____________________________ test_witness[tree-5] _____________________________
+plans\rows\X356\evidence\build\red.py:43: in test_witness
+    assert abs(a.psi-.9*b.psi) < 1e-6*a.plugin_std_error
+E   assert 0.9370956590623098 < (1e-06 * 0.49451507323008)
+E    +  where 0.9370956590623098 = abs((2.0560310361365004 - (0.9 * 3.325696327998678)))
+E    +    where 2.0560310361365004 = ParameterEstimate(cate_projection[v]=2.06, 95% CI [1.08, 3.04], experimental, n=1000).psi
+E    +    and   3.325696327998678 = ParameterEstimate(cate_projection[v]=3.33, 95% CI [0.14, 6.52], experimental, n=1000).psi
+E    +  and   0.49451507323008 = ParameterEstimate(cate_projection[v]=2.06, 95% CI [1.08, 3.04], experimental, n=1000).plugin_std_error
+=========================== short test summary info ===========================
+FAILED plans\rows\X356\evidence\build\red.py::test_witness[hgb-9] - assert...
+FAILED plans\rows\X356\evidence\build\red.py::test_witness[tree-5] - asser...
+2 failed in 3.93s

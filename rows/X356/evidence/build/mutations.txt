@@ -1,0 +1,34 @@
+('tmle', 'src', 'cleverly', '__init__.py')
+AssertionError
+unweighted FAIL as required
+unweighted restored PASS
+AssertionError
+declared FAIL as required
+declared restored PASS
+AssertionError
+sign FAIL as required
+sign restored PASS
+AssertionError
+hgb FAIL as required
+hgb restored PASS
+AssertionError
+tree FAIL as required
+tree restored PASS
+AssertionError
+T FAIL as required
+T restored PASS
+AssertionError
+transpose FAIL as required
+transpose restored PASS
+AssertionError
+slabs FAIL as required
+slabs restored PASS
+AssertionError
+double FAIL as required
+double restored PASS
+AssertionError
+constant last, order ignored FAIL as required
+constant last, order ignored restored PASS
+LinAlgError
+plain triangular solve FAIL as required
+plain triangular solve restored PASS
