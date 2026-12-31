@@ -42,18 +42,18 @@ From the cleverly-tmle checkout:
 .venv/bin/python <plans>/rows/X338/run_shard.py <i>/8 <out>
 ```
 
-`<out>` is outside both repositories. Never pass `--smoke` or `--limits`. The program refuses an unclean or unpushed tree and other thread settings. Repair the machine, not the check.
+`<out>` is outside both repositories. Never pass `--smoke`, and `--limits` only as the table below says. The program refuses an unclean or unpushed tree and other thread settings. Repair the machine, not the check.
 
 | Exit code | Meaning | What you do |
 | --- | --- | --- |
 | 0, and `shard-<i>.log` ends with `complete: True` | Finished | Go to the end of the shard |
-| 3 | A limit was reached | Push what is there, report the printed line, and wait |
+| 3 | A limit was reached | Push what is there and report the printed line. If the limit was CPU-hours or hours, run the same command once more with `--limits 9 24.9 11.5` at its end (section 5 of the plan, second allowance). If it was memory, or if this second call stops too, wait |
 | 5 | Another call holds this shard | Leave that call alone |
 | 4 | A fit failed and was recorded, and it isn't one of the 21 named draws of Rare | The same. The draw is never repeated or replaced |
 | Any other | An exception. A failed comparison of the study's second calculation ends this way | The same, with the last 40 lines of the log. It is a defect stop: don't start the shard again |
 | No code, because the machine or the shell died | Interrupted | Run the same command into the same folder at once. It ends any worker that is left, charges the time since the last reading, and fits only the missing draws |
 
-A shard that stops with 3, 4 or another code goes on only when this row's thread says so. Tell it at once, because the other shards may have to stop too.
+Apart from that one case, a shard that stops with 3, 4 or another code goes on only when this row's thread says so. Tell it at once, because the other shards may have to stop too.
 
 Checkpoint at least hourly: `tar` the new files under `<out>` since the last checkpoint, `shard-<i>.limits.json` and the log included, with a compression, each archive below 90 MB. Commit them to `rows/X338/evidence/run/shard-<i>/` with `git add -f` and push. After a lost machine, first make sure that it is gone. Unpack the archives in order on the new one and run the same command once with `--lost-hours <hours since the last archive>`.
 
