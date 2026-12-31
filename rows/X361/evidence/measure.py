@@ -11,7 +11,6 @@ import numpy as np,pandas as pd
 from scipy.special import expit
 from sklearn.linear_model import LinearRegression,LogisticRegression
 from sklearn.tree import DecisionTreeRegressor,DecisionTreeClassifier
-sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../X356/evidence"))
 if "canon" in sys.argv[8:]: import canon
 from cleverly.estimators import DRTMLE
 from cleverly.effect_modification import EffectModification
