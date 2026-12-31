@@ -1,7 +1,7 @@
 ---
 priority: S4
 title: The interval of a log-ratio calibration divides by a Jacobian that reads wrong outcome regressions
-status: stopped before plan, needs owner decision
+status: plan queued
 owner: local builds (plan)
 next: the second plan, then its independent review. Statistical
 ---
