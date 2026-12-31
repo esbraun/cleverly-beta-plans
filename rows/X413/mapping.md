@@ -19,7 +19,7 @@ The names here are reason codes. The user sees four cautions: `few_clusters` is 
 | continuous longitudinal: followers | `thin_data` |
 | continuous longitudinal: share past the cap, weight floor, bounded visits | `limits_bind` |
 | score assessment: small top group, few deciding rows | `thin_data` |
-| score assessment: tied cut | a note on the table: the group is not the one asked for; a sentence where a block's edge is near the cut (below) |
+| score assessment: tied cut | a note with the fraction of the tied group that is used, so that the requested share is exact; a sentence where a block's edge is near the cut (below) |
 | `estimated_weight` | `fixed_weights` |
 | `working_model_projection` | `experimental` |
 | learned and optimal rules, longitudinal learned regimens | `experimental` |

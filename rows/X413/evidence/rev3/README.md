@@ -1,16 +1,15 @@
 # Runs of plan rev 3
 
-Library at `83bee4ba`. Put this folder, [../rev2](../rev2/) and [../groups](../groups/) on `PYTHONPATH`.
+Library at `83bee4ba`. Copy the scripts of [../groups](../groups/) and then those of this folder into one directory and run them there. `reach.py` here is a stub in place of the dropped finer count. `paired2.py` also needs a checkout of the library, whose path it holds.
 
 | script | output | what |
 | --- | --- | --- |
-| `simple.py` | | the two counts, 20 lines |
-| `sim3.py 300 2101 <0-3>` | `out-simple1-*.txt`, `table-one-visit.txt` (`simpletab.py`) | 63 laws of one visit, 7 of them from the second review (R6490 to R8644). The raw output uses 4 standard deviations for continuous outcomes, the table 2 |
-| `visits4.py 250 3101 <0-3>` | `out-simple2-*.txt`, `table-several-visits.txt` (`simpletab2.py`) | 43 laws of several visits. The raw output uses the line of 12 and 1 |
-| `visits4.py 1500 3102 Y7,Z10,R9217,V2` | `out-simple2-more.txt` | four laws near the bottom, more draws |
-| `paired2.py 80 4102 20`, `paired2.py 40 4101 30` | `out-simple3-20.txt` | few clusters |
-| `x357b.py` | in the plan | X357's two laws |
+| `simple.py` | | the two counts and the bias of limits |
+| `sim3.py 300 2101 <0-3>` | `out-plain1-*.txt` | 63 laws of one visit, 7 of them from the second review (R6490 to R8644). Each mean is read with its own final curve |
+| `visits4.py 250 3101 <0-3>` | `out-plain2-*.txt` | 43 laws of several visits. R9217 is the second review's law |
+| `visits4.py 1500 3102 Y7,Z10,R9217,V2` | `out-plain2-more.txt` | four laws again, more draws |
+| `paired2.py 80 4101 30`, `paired2.py 80 4102 20` | `out-plain3-*.txt` | few clusters |
+| `x357b.py` | `out-x357.txt` | X357's two laws |
 | `today.py`, `today2.py` | | why today's label is `experimental` on some of these laws |
 
-The tables also show the line of 20 followers that the scope named. It marks more sound fits (43% in place of 16% for fair overlap with 500 rows). It also marks four of the review's failing means in every sample, where the line of 12 marks the 12% to 29% that miss most.
-In `sim3.py` the curve of each mean behind a difference is rebuilt from the first predictions. The study reads the fitted one.
+In the tables `fire`, `silent` and `cov_silent` read `poor_overlap` alone, as the study does. `followers` and `shift` are its two counts, `limit` the bias of the limits, and `fire20` the line of 20 followers that the scope named. `miss` is the share of all draws that show an interval, miss and carry no `poor_overlap`.
