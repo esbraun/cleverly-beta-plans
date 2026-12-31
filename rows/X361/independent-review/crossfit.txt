@@ -1,0 +1,21 @@
+## c10.csv
+(q100, False, True, 1000) n 110 err 0 cov ey0/ey1/ate 0.964 0.973 0.973 mcse 0.016 SE/SD 1.078 bias/SD 0.01 SD 0.0309 width 0.1313 supp 109
+(r100, False, True, 1000) n 110 err 0 cov ey0/ey1/ate 0.982 1.000 0.973 mcse 0.016 SE/SD 1.100 bias/SD -0.03 SD 0.0312 width 0.1352 supp 109
+(t40, False, True, 1000) n 110 err 0 cov ey0/ey1/ate 0.982 0.991 1.000 mcse 0.010 SE/SD 1.289 bias/SD -0.00 SD 0.0310 width 0.1569 supp 110
+## in.csv
+(lin, False, False, 1000) n 100 err 0 cov ey0/ey1/ate 0.960 0.980 0.970 mcse 0.017 SE/SD 1.053 bias/SD -0.03 SD 0.0305 width 0.1262 supp 84
+(plain, False, False, 1000) n 100 err 0 cov ey0/ey1/ate 0.960 0.980 0.970 mcse 0.017 SE/SD 1.038 bias/SD -0.00 SD 0.0307 width 0.1253 supp 0
+(q100, False, False, 1000) n 100 err 0 cov ey0/ey1/ate 0.840 0.790 0.770 mcse 0.042 SE/SD 0.641 bias/SD -0.11 SD 0.0466 width 0.1177 supp 84
+(r100, False, False, 1000) n 100 err 0 cov ey0/ey1/ate 0.670 0.270 0.520 mcse 0.050 SE/SD 0.391 bias/SD 0.22 SD 0.0752 width 0.1158 supp 84
+(t40, False, False, 1000) n 100 err 0 cov ey0/ey1/ate 0.710 0.470 0.700 mcse 0.046 SE/SD 0.543 bias/SD 0.20 SD 0.0576 width 0.1231 supp 0
+## pooled.csv
+(r100, False, True, 1000) n 60 err 0 cov ey0/ey1/ate 0.917 0.983 0.967 mcse 0.023 SE/SD 1.017 bias/SD -0.18 SD 0.0323 width 0.1293 supp 60
+(t40, False, True, 1000) n 60 err 0 cov ey0/ey1/ate 0.950 0.983 0.967 mcse 0.023 SE/SD 1.084 bias/SD -0.20 SD 0.0312 width 0.1331 supp 60
+## strong.csv
+(r100, False, True, 1000) n 60 err 0 cov ey0/ey1/ate 0.933 0.983 0.967 mcse 0.023 SE/SD 1.029 bias/SD -0.12 SD 0.0308 width 0.1245 supp 60
+(t40, False, True, 1000) n 60 err 0 cov ey0/ey1/ate 0.967 0.983 0.967 mcse 0.023 SE/SD 1.146 bias/SD -0.05 SD 0.0301 width 0.1355 supp 60
+## kc.csv
+(lin, True, True, 1000) n 60 err 0 cov ey0/ey1/ate 0.933 0.983 1.000 mcse 0.013 SE/SD 1.069 bias/SD -0.10 SD 0.0303 width 0.1273 supp 0
+(plain, True, True, 1000) n 60 err 0 cov ey0/ey1/ate 0.950 1.000 1.000 mcse 0.013 SE/SD 1.030 bias/SD -0.07 SD 0.0310 width 0.1255 supp 0
+(r100, True, True, 1000) n 60 err 0 cov ey0/ey1/ate 0.967 1.000 0.983 mcse 0.017 SE/SD 1.056 bias/SD -0.08 SD 0.0327 width 0.1358 supp 0
+(t40, True, True, 1000) n 60 err 0 cov ey0/ey1/ate 0.967 1.000 1.000 mcse 0.013 SE/SD 1.309 bias/SD -0.05 SD 0.0300 width 0.1544 supp 0
