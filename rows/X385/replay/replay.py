@@ -10,6 +10,9 @@ OUT = HERE.parent / "evidence" / "replay"
 BASE = "edd7cb45c590c772503660c31868caca9dd77a6e"
 
 
+RUN_COMMIT = "974c68013e44e1b7802a36148b27d2cc87aaee78"
+
+
 def commit(path):
     return subprocess.check_output(
         ["git", "-C", path, "rev-parse", "HEAD"], text=True
@@ -101,14 +104,52 @@ class Budget:
             resource.setrlimit(resource.RLIMIT_CPU, (n - 1, resource.RLIM_INFINITY))
 
 
+def run_stamp(current):
+    """Reconstruct precisely the old stamp, including the old reader inventory."""
+    frozen = json.loads((HERE / "run-readers.json").read_text())
+    assert frozen["plans"] == RUN_COMMIT
+    for filename, expected in frozen["readers"].items():
+        if filename not in ("replay.py", "reduce_gates.py", "checks.py"):
+            assert current["readers"][filename] == expected, filename
+    return dict(current, **frozen)
+
+
+def verify_keys(s, path, done):
+    import streams
+    import worker
+
+    expected = {}
+    for i, phase, key, seed, _, rows in streams.binding(
+        s["study"], int(s["start"]), int(s["end"])
+    ):
+        cells = tuple(sorted({(r["family"], r["cell"]) for r in rows}))
+        token = (phase, i, cells)
+        assert token not in expected
+        expected[token] = json.loads(
+            json.dumps([worker.stable(key), seed], default=worker.convert)
+        )
+    assert len(expected) == done["keys"]
+    pairs = 0
+    with gzip.open(path, "rt", encoding="utf8") as f:
+        for line in f:
+            d = json.loads(line)
+            token = d["primary"], d["index"], tuple(map(tuple, d["cells"]))
+            assert d["study"] == s["study"] and token in expected
+            assert expected.pop(token) == [d["key"], d["seed"]], token
+            assert not d.get("stop") and d["pair"] == ("off" in d)
+            pairs += d["pair"]
+    assert not expected and pairs == done["pairs"]
+
+
 def check(s, st):
     path = OUT / name(s)
     done = json.loads(path.with_suffix(".json").read_text())
     assert (
-        done["stamp"] == st
+        done["stamp"] == run_stamp(st)
         and done["keys"] == int(s["keys"])
         and done["sha256"] == digest(path.with_suffix(".jsonl.gz"))
     )
+    verify_keys(s, path.with_suffix(".jsonl.gz"), done)
     print("COMPLETE", name(s), done["keys"], done["pairs"])
 
 
@@ -168,8 +209,26 @@ def execute(s, on, budget):
         check(s, st)
 
 
+def seal(jobs):
+    return dict(
+        runs=RUN_COMMIT,
+        queue=digest(OUT / "queue.json"),
+        reduction=stamp(),
+        worst=digest(HERE.parent / "evidence-review/sampled-gates/worst.py"),
+        assessment=digest(OUT / "assessment.jsonl"),
+        shards={name(s): digest((OUT / name(s)).with_suffix(".json")) for s in jobs},
+    )
+
+
 def main():
     action, *args = sys.argv[1:]
+    if action == "extend":
+        if args:
+            raise SystemExit("extend takes no arguments")
+        import extend
+
+        extend.command(sys.modules[__name__])
+        return
     jobs = shards()
     if action == "list":
         for s in jobs:
@@ -187,7 +246,18 @@ def main():
             assert not args
             import reduce_gates
 
+            assert not (OUT / "STOP").exists()
             reduce_gates.reduce(jobs, OUT)
+            import extend
+
+            items = extend.load_items(OUT)
+            queue = extend.plan(items, jobs, OUT)
+            temp = OUT / "queue.partial"
+            temp.write_text(json.dumps(queue), encoding="utf8")
+            temp.replace(OUT / "queue.json")
+            temp = OUT / "reduction.partial"
+            temp.write_text(json.dumps(seal(jobs)))
+            temp.replace(OUT / "reduction.json")
         return
     (s,) = jobs
     OUT.mkdir(parents=True, exist_ok=True)

@@ -1,8 +1,8 @@
 # X385 build
 
-## Open question for the gate review
+## Sampled gates
 
-Which committed rows should the reviewer remove when a sampled upper count exceeds the identified losses for a bias, SE, paired or linked verdict? At zero flags in 400, the one-sided 99% upper share is about 1.145%. For 1,200 draws, removing 14 ordinary rows or 14 extreme rows leaves different means and spreads. `python E/loss.py` illustrates this with synthetic errors. The driver makes no choice among unobserved identities. The reducer stops at unbounded readings and reports them. The screen and pairs can proceed. Merge remains blocked.
+The [fixed reading](evidence-review/sampled-gates/README.md) answers the earlier question about unidentified losses. Use each clause's own adverse set and the study reader. Extend eligible open screens in increasing price order, inside the original cap. See the [gate report](replay/gates-report.md) for the checks, remaining questions and runner commands. Merge remains blocked.
 
 ## Answers and handoff
 
@@ -20,7 +20,7 @@ On `survival_crossfit` draw 1082, seed 2143463966, 41 scored units at visit two 
 
 The screen uses only BASE and the plans checkout. `replay/inject.py` applies the bundled status and reader changes in memory in the on process. Separate interpreters preserve the off side. `streams.py`, `modules.txt`, `masks.py`, `bands.py` and `worker.py` use registered keys, seeds and fit functions. `manifest.py` checked the identities and counts for all 56 studies, including the 43 waiting for masks, shared primary fits and multiple property loops. Derived slopes use their ladder inputs. `replay.py`, `requirements.txt`, `shards.csv` and `runner-brief.md` give the commands, checkpoints, hashes, CPU ledger and stopping rules. There are 114 shards, 153,600 sampled keys and 68,800 data masks. The projected screen and pair total is 84.777 CPU-hours against a cap of 160. This replaces the earlier 4–44 hour inventory estimate. The thin-node reserve includes both sides of every flagged key. Longitudinal incremental smoke fits took 6.7–20.9 CPU-seconds each.
 
-`reduce_gates.py` computes sampled bounds, paired equality checks through the worker, exact known band readings, thin-node readings and adverse endpoints for supported binary clauses. It reports unresolved inputs and prices possible full fits per row. It does not evaluate every study-specific derived statistic, full linked stop, bootstrap, parity or pairing verdict. Those require review before closure. No full-fit executor was launched. The Linux locks and CPU limits were not exercised on Windows. Checkpoint and export tests used stand-ins for those two system calls. `scratch/driver-ready.txt` was written after the smoke and brief. I made no subsequent edits to replay. The plans checkout advanced externally to driver commit `974c68013e44e1b7802a36148b27d2cc87aaee78` and brief update `c5eb6b21e46e9a74fc946e9ae47ee6d5afef98cd`.
+The screen and pair checkpoints belong to plans `974c68013e44e1b7802a36148b27d2cc87aaee78`. The reviewed reduction checkout checks those stamps and records its own revision separately. Run `check`, `reduce`, then `extend` as in the [runner brief](replay/runner-brief.md). The first reading includes the study-specific summaries, paired bias and linked clauses. The second uses exact flags where required. Report red gates without stopping for them, and unresolved work with prices. No full gate fit is authorized. Linux lock and CPU-limit checks remain with the runner.
 
 ## Implementation and BASE locations
 

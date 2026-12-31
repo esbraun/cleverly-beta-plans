@@ -64,6 +64,8 @@ What is true of the code and makes most of the rest unnecessary:
    on, and require equal rows.
 3. *Class B, all others*, including every one-visit rule mean, band, replicate or jackknife design, and any input whose class is uncertain. For a known rule, evaluate the data mask on **all** registered draws, without fits. No flag means no effect. Where the flag needs a fit (learned rules,
    tuned policies, tilts, working-model loadings), fit the first 400 registered draws of the cell.
+> Current instruction for this historical proposal. The [sampled-gate rule](evidence-review/sampled-gates/README.md) supersedes the sampled reading and price below. It adds automatic screen extensions under the same cap.
+
 4. *Worst case first.* For a class B gate compute, on its committed rows, the verdict when every flagged draw is a miss, and again when every flagged draw is left out. With a sampled mask use the one-sided 99% upper limit of the share (1.15% at 0 of 400). If the verdict holds both times, the gate is closed.
    Rows of bias or standard-error gates that can lose a draw take the more adverse of the two.
 5. *Only a gate that could turn* is fitted in full: all its draws on the frozen main, each side with its own stopping rule, as step 3 now says. No committed row is spliced into such a run. Price each such gate and report it before starting.

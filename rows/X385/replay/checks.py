@@ -1,22 +1,26 @@
 """Small checks of known draw adapters, gates and the frozen environment."""
 
-from pathlib import Path
-import json, sqlite3, sys
 import replay
 
 print(replay.stamp()["versions"])
-import streams, masks, bands
-from reduce_gates import upper, extremes, binary
+import masks
+import numpy as np
 import pandas as pd
+import streams
+from reduce_gates import binary, upper
+from sampled import binary_sets
 
 assert 0.0114 < upper(0, 400) < 0.0115
-assert extremes(90, 100, 5) == ([(85, 100), (90, 100)], [(85, 95), (90, 95)])
+hits, misses = binary_sets(np.array([0, 1]), 1)
+assert hits.tolist() == [1] and misses.tolist() == [0]
 from tests.studies import default_band_properties as p
 
 summary = pd.read_csv(p.STUDY.artifacts / "properties.csv")
 for _, row in summary.iterrows():
     if row.role == "positive":
-        print(row.cell, binary(p.STUDY, p, summary, row, 2))
+        result = binary(p.STUDY, p, summary, row, 2)
+        assert result is not None
+        print(row.cell, result)
 for slug in streams.modules:
     if not any(
         r["study"] == slug

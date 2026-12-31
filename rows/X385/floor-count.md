@@ -17,7 +17,7 @@ These prices cover complete new floor runs only. Regenerate pilots and looks fro
 
 ## Separate replay cost
 
-Exclude the three floor studies. The nine one-visit raises in [section 5](plan.md#5-studies) add no run. Count once per fit configuration and draw across shared cells. Use all registered draws for known masks without fitting. For fit-dependent class B masks count up to the first 400 draws per cell. Add two fits per flagged class A draw for equality. Check both adverse verdicts on committed class B rows. At .1 to 1.1 CPU-seconds per fit, divide total seconds by 3,600. The review estimates up to 493,000 screening fits and under five CPU-hours of pairs. Shard replay by study and block of draws. Stop and report at **160 CPU-hours** summed across replay shards. This is in addition to the floor hours.
+Exclude the three floor studies. The nine one-visit raises in [section 5](plan.md#5-studies) add no run. Count once per fit configuration and draw across shared cells. Use all registered draws for known masks without fitting. Start fit-dependent screens with the first 400 draws. Include flagged pairs and every eligible extension required by the [sampled-gate rule](evidence-review/sampled-gates/README.md). Price shared streams once, cheapest first. Stop and report at **160 CPU-hours** summed across the screen, pairs and extensions. This is in addition to the floor hours.
 
 Only a gate that could turn gets a full fit. Price both complete streams on frozen main, including readers, summaries and each side's stopping path. Report the price for a separate decision before starting. This fit is outside the 160 hours. Allow separately for finished-code verification and extra baseline fits for label checks.
 

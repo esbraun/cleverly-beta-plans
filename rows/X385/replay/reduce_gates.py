@@ -1,66 +1,89 @@
 """Reduce masks on committed rows only. Never promote an unresolved gate."""
 
+import gzip
+import json
+import math
 from collections import defaultdict
-import csv, gzip, json, math
 from importlib import import_module
+
+import bands
 import pandas as pd
+import streams
+from sampled import SPECIAL, Study, binary
 from scipy.stats import beta
-import bands, streams
-from tests.studies.evidence import property_failures as pf
-from tests.studies.evidence.inference import clopper_pearson
+from worker import convert
+
+__all__ = ["binary", "decide", "reduce", "upper"]
 
 
 def upper(x, n):
     return 1.0 if x == n else float(beta.ppf(0.99, x + 1, n - x))
 
 
-def extremes(h, n, k):
-    # For an unknown subset, remove successes or failures first. Exact endpoints
-    # are monotone in hits at fixed n, including at either calibration boundary.
-    return [(max(0, h - k), n), (h, n)], [
-        (max(0, h - k), n - k),
-        (min(h, n - k), n - k),
-    ]
+def primary(record, r):
+    return r["stream"] == "study" or (
+        r["family"] in record.scenarios and r["stream"] == r["family"]
+    )
 
 
-def binary(record, p, summary, row, k):
-    family = row["property"]
-    rule = pf.rule_for(family, p)
-    if not rule:
-        return None
-    ctx = pf.Context(record, pd.DataFrame(), summary, groups=pf.module_groups(p))
-    clauses = [c for c in rule.clauses if c.applies(ctx, row)]
-    if not clauses or any(
-        c.statistic not in ("S2", "S3") or c.reads or c.target != "passed"
-        for c in clauses
-    ):
-        return None
-    n = int(row.replicates)
-    if n <= k or row.failed_replicates:
-        return None
-    if not row.passed:
-        return None
-    results = [True, True]
-    for c in clauses:
-        if not c.read(ctx, row).passed:
-            return None
-        prefix, rate = (
-            ("coverage", "coverage")
-            if c.statistic == "S2"
-            else ("rejection", "rejection_rate")
+def decide(result, values, exact=False):
+    before, miss, omit = values
+    if before is None:
+        raise ValueError("missing committed verdict")
+    result.update(baseline=before, miss=miss, omit=omit)
+    if not before:
+        result["green_readings"] = [name for name in ("miss", "omit") if result[name]]
+        return "red"
+    if miss and omit:
+        return "closed"
+    if exact:
+        return "could turn" if None not in (miss, omit) else "unresolved"
+    if result["row"]["study"] in SPECIAL and result["row"]["gate"] != "performance":
+        return "unresolved"
+    return "step 2"
+
+
+def samples(study, r, groups, declarations):
+    sources = []
+    loss = {}
+    phase = primary(study.record, r)
+    for q in study.dependencies(r):
+        data = groups[phase, *q]
+        assert data and not any(d["known"] for d in data), q
+        n = len(data)
+        x = sum(d["flag"] for d in data)
+        draws = (
+            int(r["draws"])
+            if q == (r["family"], r["cell"])
+            else max(
+                int(g["draws"])
+                for g in declarations
+                if primary(study.record, g) == phase and (g["family"], g["cell"]) == q
+            )
         )
-        for j, ends in enumerate(extremes(round(row[rate] * n), n, k)):
-            for hits, count in ends:
-                ci = clopper_pearson(
-                    hits, count, confidence_level=record.margins.confidence_level
-                )
-                variant = row.copy()
-                variant[prefix + "_ci_lower"] = ci.low
-                variant[prefix + "_ci_upper"] = ci.high
-                variant[rate] = hits / count
-                variant["replicates"] = count
-                results[j] &= bool(c.read(ctx, variant).passed)
-    return results
+        share = upper(x, n)
+        loss[q] = math.ceil(share * draws)
+        if (
+            study.record.slug == "learned-rule-ovb-limits"
+            and q[0] == "interval_calibration"
+        ):
+            attempts = len(
+                study.raw.loc[(study.raw.property == q[0]) & (study.raw.cell == q[1])]
+            )
+            loss["refusals", q[1]] = math.ceil(share * attempts)
+        sources.append(
+            {
+                "primary": phase,
+                "cell": q,
+                "screen": n,
+                "flags": x,
+                "upper": share,
+                "draws": draws,
+                "loss": loss[q],
+                "seconds": max(1.1, sum(d["on"]["cpu"] for d in data) / n),
+            }
+        )
+    return sources, loss
 
 
 def known_band(record, cell, data):
@@ -83,7 +106,7 @@ def known_band(record, cell, data):
 
 
 def thin_gate(p, source, row, data):
-    cell, h, arm = p._parts(row["cell"])
+    cell, _h, arm = p._parts(row["cell"])
     x = source.loc[source.cell == cell.name]
     ids = {d["index"] for d in data if d["flag"]}
     keep = ~x.replicate.isin(ids)
@@ -107,12 +130,13 @@ def thin_gate(p, source, row, data):
 def reduce(jobs, out):
     pending = []
     changed = set()
-    with (out / "assessment.jsonl").open("w") as report:
+    temp = out / "assessment.partial"
+    with temp.open("w", encoding="utf8", newline="\n") as report:
         for slug in streams.modules:
             m, p = [import_module("tests.studies." + s) for s in streams.modules[slug]]
             record = m.STUDY
-            source = record.artifacts / "properties.csv"
-            summary = pd.read_csv(source) if source.exists() else pd.DataFrame()
+            study = Study(m, p)
+            declarations = [r for r in streams.gates() if r["study"] == slug]
             thin = (
                 p.fit_records(
                     pd.read_parquet(record.artifacts / "property-replicates.parquet")
@@ -133,31 +157,21 @@ def reduce(jobs, out):
                             changed.add(slug)
                         for family, cell in d["cells"]:
                             groups[d["primary"], family, cell].append(d)
-            for r in streams.gates():
-                if r["study"] != slug:
-                    continue
-                primary = r["stream"] == "study" or (
-                    r["family"] in record.scenarios and r["stream"] == r["family"]
-                )
+            for r in declarations:
+                phase = primary(record, r)
                 family, cell = r["family"], r["cell"]
-                group = groups[primary, family, cell]
-                ladder = r["stream"] == "linked ladder"
-                if ladder:
-                    group = [
-                        d
-                        for (_, f, c), ds in groups.items()
-                        if f == "root_n_and_efficiency"
-                        for d in ds
-                    ]
-                assert group, (slug, family, cell)
-                x = sum(d["flag"] for d in group)
-                n = len(group)
-                known = group[0]["known"]
-                bound = x / n if known else upper(x, n)
-                k = x if known else math.ceil(bound * int(r["draws"] or n))
-                result = dict(
-                    row=r, screen=n, flags=x, upper=bound, loss=k, baseline=r["before"]
-                )
+                group = groups[phase, family, cell]
+                result = {"row": r, "baseline": r["before"]}
+                if r["stream"] != "linked ladder":
+                    assert group, (slug, family, cell)
+                    x = sum(d["flag"] for d in group)
+                    n = len(group)
+                    known = group[0]["known"]
+                    bound = x / n if known else upper(x, n)
+                    k = x if known else math.ceil(bound * int(r["draws"] or n))
+                    result.update(screen=n, flags=x, upper=bound, loss=k)
+                else:
+                    known = False
                 if family == bands.S.FAMILY and r["role"] == "positive" and not known:
                     partial = [
                         o["covers"]
@@ -172,20 +186,22 @@ def reduce(jobs, out):
                         for v in d["on"]["rows"]
                         if v.get("cell") == cell
                     ]
-                    result["sample_diagnostics"] = dict(
-                        incomplete=len(partial),
-                        complete_coverage=sum(complete) / len(complete)
+                    result["sample_diagnostics"] = {
+                        "incomplete": len(partial),
+                        "complete_coverage": sum(complete) / len(complete)
                         if complete
                         else None,
-                        remaining_coverage=sum(partial) / len(partial)
+                        "remaining_coverage": sum(partial) / len(partial)
                         if partial
                         else None,
-                    )
+                    }
                 state = "unresolved"
                 if r["gate"] == "report":
                     state = "report only"
                 elif r["class"] == "A":
                     state = "fixed rows"
+                    if r["before"] == "False":
+                        state = decide(result, (False, False, False))
                 elif known and family == bands.S.FAMILY and r["role"] == "positive":
                     result["band"] = known_band(record, cell, group)
                     state = "closed"
@@ -193,35 +209,37 @@ def reduce(jobs, out):
                     state = "paired control"
                 elif thin is not None:
                     before, miss, omit = thin_gate(p, thin, r, group)
-                    result.update(baseline=before, miss=miss, omit=omit)
-                    state = "closed" if before == miss == omit else "could turn"
-                elif not primary and not ladder and not summary.empty:
-                    rows = summary.loc[
-                        (summary.property == family) & (summary.cell == cell)
-                    ]
-                    if len(rows) == 1:
-                        row = rows.iloc[0]
-                        result["baseline"] = bool(row.passed)
-                        readings = binary(record, p, summary, row, k)
-                        if readings:
-                            miss, omit = readings
-                            result.update(miss=miss, omit=omit)
-                            state = "closed" if miss and omit else "could turn"
-                            if family == bands.S.FAMILY and miss != omit:
-                                state = "STOP one reading only"
-                if state in ("unresolved", "could turn", "STOP one reading only"):
-                    result["price_two_sides_cpu_hours"] = (
-                        2
-                        * int(r["draws"] or n)
-                        * max(1.1, sum(d["on"]["cpu"] for d in group) / n)
-                        / 3600
-                    )
-                    pending.append((slug, family, cell, state))
+                    state = decide(result, (before, miss, omit), exact=True)
+                elif not known:
+                    sources, loss = samples(study, r, groups, declarations)
+                    result["sources"] = sources
+                    if ("refusals", cell) in loss:
+                        result["refusal_loss"] = loss["refusals", cell]
+                    state = decide(result, study.read(r, loss))
+                    result.update(study.details)
+                    if state == "unresolved":
+                        # Some width targets end before the other targets of the same fit.
+                        names = {tuple(q) for q in group[0]["cells"]}
+                        count = max(
+                            int(g["draws"] or 0)
+                            for g in declarations
+                            if primary(record, g) == phase
+                            and (g["family"], g["cell"]) in names
+                        )
+                        result["price_cpu_hours"] = (
+                            max(0, count - n) * sources[0]["seconds"] / 3600
+                        )
+                        result["price_stream"] = [slug, phase, min(names)]
+                if state == "could turn" or (known and state == "unresolved"):
+                    pending.append((slug, family, cell))
                 result["state"] = state
-                report.write(json.dumps(result) + "\n")
-                report.flush()
-    (out / "changed.txt").write_text("".join(s + "\n" for s in sorted(changed)))
+                report.write(json.dumps(result, default=convert) + "\n")
+            report.flush()
+    (out / "changed.txt").write_text(
+        "".join(s + "\n" for s in sorted(changed)), newline="\n"
+    )
+    temp.replace(out / "assessment.jsonl")
     if pending:
         raise SystemExit(
-            f"STOP {len(pending)} gated readings need review. No full fit authorized. See assessment.jsonl"
+            f"STOP {len(pending)} known gates need review. See assessment.jsonl"
         )
