@@ -31,6 +31,9 @@ instructions name the model for each; without them, take its closest equivalent.
   before features and studies. Whoever finds or owns a bug fixes it before going on. Fix any
   failing test you hit, even an unrelated one, unless another thread owns the fix; then take it
   from main.
+- **A wrong label is lowered first** (Eric, 2026-12-31). When an S1 row shows that a `supported` interval is wrong and the repair will take
+  more than a day, merge a small change first that labels the affected estimates `experimental`, or withholds their interval. Then
+  repair ([process](process.md#lowering-a-wrong-label-first)).
 - Review the work on its branch in a fresh context, and repeat until a review finds no blocker or
   major ([process](process.md#repeating-a-review)). Statistical rows get an independent
   challenge before any code, and fewer repeats ([process](early-challenge.md)).
@@ -60,7 +63,8 @@ never block a merge.
 - Push to your own branches at any time. Nothing reaches `main` of either repo except through a
   pull request.
 - Open a PR only when it is ready to merge, never for review, discussion or parking. A row's
-  cleverly-tmle PR waits until its Python studies pass and are committed. Assign Eric; do not
+  cleverly-tmle PR waits until its Python studies pass and are committed, except the small first change that
+  [lowers a wrong label](process.md#lowering-a-wrong-label-first), which needs no study. Assign Eric; do not
   request his review.
 - Resolve your own conflicts and admin-merge your own PR once every CI job on its head is green,
   without asking ([process](process.md#conflicts-and-merges)). cleverly-tmle PRs land as merge

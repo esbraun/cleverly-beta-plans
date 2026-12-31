@@ -53,6 +53,13 @@ several rows, and the challenge still found blockers (Eric, 2026-12-28, decision
   estimate, standard error, interval, p-value, label or refusal, and to clear a hold. A small patch that the reviewer wrote
   and tested itself, taken unchanged, needs none. The repeat reads only the fix. Any other major is closed by a test that
   fails without the fix, or by the corrected text. A later code change, after the study launched, is a fix in this sense.
+- **Stop, for a finished change.** When two readings of the same repair have each found a blocker or major in it, stop refining it
+  (Eric, 2026-12-31). Ship the simple form the plan agreed on: the last version that a reading cleared, or the simplest safe form
+  (withhold the interval, label it, or refuse the input). The finer rule gets its own row, with the failed attempts and their scripts
+  in its scope. The simple form still needs a reading without a blocker or major, and no known wrong number ships with it.
+  If no simple form is safe, set the hold and put the choice to Eric. X381 refined one comparison three times, each reading found a new blocker or major, and it went back to the plan's own rule.
+- **A reviewer's own fix.** A reviewer may write one small fix. If the reading of that fix finds a blocker or major, the
+  reviewer writes no second one: the session that built the change takes it over, with both readings.
 - **Building.** The code may be written by another agent than the plan's author. It builds from the final plan's commit, lists every departure
   from it, and sends a question about the rule back to the author. It does not settle one itself.
 - **Record.** The row's log names each major that a check confirmed, and says whether the challenge or
