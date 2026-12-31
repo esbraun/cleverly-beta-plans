@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 from cleverly._inference_status import is_labelled, supplies_inference
+from cleverly.inference.delta import reference_quantile, two_sided_pvalue
 from expected import decide, name, records, sample, specs
 from schedule import (
     METHODS,
@@ -83,11 +84,20 @@ def validate(e, n):
     assert set(e["dfs"]) == set(
         "reference_df small_sample_df deciding_df design_df stamped_df effective_df".split()
     )
-    assert all(
-        v is None or v == "infinite" or math.isfinite(v) for v in e["dfs"].values()
-    )
+    for key, value in e["dfs"].items():
+        if value == "infinite":
+            assert key in ("small_sample_df", "effective_df")
+            assert e["dfs"]["small_sample_df"] == "infinite"
+        else:
+            assert value is None or math.isfinite(value)
     assert e["shown"] is supplies_inference(e["status"])
     d = e["display"]
+    for key in ("reference_df", "effective_df"):
+        if key in d or e["dfs"][key] == "infinite":
+            assert d[key] is not None and d[key] == e["dfs"][key]
+    assert ("inference" in d) == is_labelled(e["status"])
+    if "inference" in d:
+        assert d["inference"] == e["status"]
     assert d["psi"] == e["psi"] and d["support"] == e["label"] == e["support"]["label"]
     assert d["std_err" if e["shown"] else "plugin_std_err"] == e["se"]
     if e["shown"]:
@@ -247,10 +257,40 @@ def gaps(method, a, b, worst):
             worst[field + "_scaled"] = max(worst[field + "_scaled"], scaled)
     for field in ("variance", "curve", "dfs", "status", "shown", "support", "label"):
         assert a[field] == b[field], field
-    assert set(a["display"]) == set(b["display"])
-    # Numeric display derived from the point can move only with the allowed gaps.
-    if a["psi"] == b["psi"] and a["se"] == b["se"]:
-        assert a["display"] == b["display"]
+    x, y = a["display"], b["display"]
+    assert x.keys() == y.keys()
+    dp, ds = abs(a["psi"] - b["psi"]), abs(a["se"] - b["se"])
+    df = x.get("effective_df", x.get("reference_df"))
+    if df == "infinite":
+        df = None
+    for key, left in x.items():
+        right = y[key]
+        if left == right:
+            continue
+        # No numeric allowance for marks, metadata or an unchanged input pair.
+        assert not isinstance(left, str) and not isinstance(right, str), key
+        assert dp or ds, key
+        if key == "psi":
+            assert (left, right) == (a["psi"], b["psi"])
+        elif key in ("std_err", "plugin_std_err"):
+            assert (left, right) == (a["se"], b["se"])
+        elif key in (
+            "ci_lower",
+            "ci_upper",
+            "plugin_interval_lower",
+            "plugin_interval_upper",
+        ):
+            # B1 caps each endpoint by the triangle inequality for psi +/- c SE.
+            assert abs(left - right) <= dp + reference_quantile(0.05, df) * ds, key
+        elif key == "p_value":
+            # Only the ordinary zero-null Wald tail is determined by this pair.
+            assert x["interval_scale"] == "identity" and not x.get("rule_widened")
+            assert a["se"] > 0 and b["se"] > 0
+            p = two_sided_pvalue(a["psi"], a["se"], df=df)
+            q = two_sided_pvalue(b["psi"], b["se"], df=df)
+            assert abs(left - right) <= abs(p - q), key
+        else:
+            raise AssertionError(key)
 
 
 def compare_rows(rows, method, part, i, nonce, mode, counts, worst):

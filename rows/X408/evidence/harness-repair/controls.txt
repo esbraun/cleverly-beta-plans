@@ -1,0 +1,85 @@
+host rejected
+cpu rejected
+kernel rejected
+resolved rejected
+threads rejected
+features rejected
+empty rejected
+duplicate index rejected
+stale nonce rejected
+exclusive file rejected
+skip hook rejected
+leak hook rejected
+paired errors rejected
+table rejected
+NaN rejected
+sign rejected
+mutation rejected
+same object rejected
+lost label rejected
+wrong status rejected
+missing df rejected
+missing key rejected
+generator rejected
+missing column rejected
+common bad weights rejected
+moved plan rejected
+B4 rejected
+hazard point rejected
+zero SE rejected
+relative rejected
+p-value missing beside a positive SE rejected
+limit missing rejected
+schedule method rejected
+schedule part rejected
+schedule index rejected
+schedule order rejected
+Development schedule verified
+hazard p 0 to .75 rejected
+hazard diagnostic rejected
+non-full iterated p rejected
+hazard zero mark rejected
+point step and estimand rejected
+point step and psi rejected
+point step and support rejected
+point step and support_reason rejected
+point step and support_evidence rejected
+point step and std_err rejected
+point step and ci_lower rejected
+point step and ci_upper rejected
+point step and p_value rejected
+point step and variance_source rejected
+point step and influence_curve_std_err rejected
+point step and boundary_node_std_err rejected
+point step and scale rejected
+point step and interval_scale rejected
+point step and estimand rejected
+point step and psi rejected
+point step and support rejected
+point step and support_reason rejected
+point step and support_evidence rejected
+point step and inference rejected
+point step and plugin_std_err rejected
+point step and plugin_interval_lower rejected
+point step and plugin_interval_upper rejected
+point step and variance_source rejected
+point step and influence_curve_std_err rejected
+point step and boundary_node_std_err rejected
+point step and scale rejected
+point step and interval_scale rejected
+point step and plugin_interval_lower rejected
+point step and plugin_interval_upper rejected
+beyond ci_lower rejected
+beyond ci_upper rejected
+beyond p_value rejected
+SE-only p rejected
+infinite effective df passed
+point step and effective_df rejected
+inconsistent effective df rejected
+missing infinite effective df rejected
+nonfinite ci_upper rejected
+nonfinite p_value rejected
+nonfinite std_err rejected
+nonfinite effective_df rejected
+nonfinite effective_df rejected
+nonfinite reference_df rejected

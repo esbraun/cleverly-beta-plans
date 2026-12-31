@@ -1,18 +1,26 @@
 """Negative controls on an existing *development* rehearsal. No final inputs."""
 
+import math
 import sys
 from copy import deepcopy
+from functools import partial
+from unittest.mock import patch
 
+import numpy as np
+import pandas as pd
+from cleverly.inference.delta import reference_quantile, two_sided_pvalue
 from comparator import (
     Counter,
     InfrastructureError,
     Path,
+    check_fit,
     compare_rows,
     gaps,
     preflight,
     read,
     validate,
 )
+from expected import name
 from schedule import RUNS, a_seed, b_seed, index_list
 
 folder = Path(sys.argv[1])
@@ -30,13 +38,19 @@ def fail(label, callback, error=AssertionError):
         raise AssertionError(label + " survived")
 
 
-def read_triple(method):
+def read_triple(method, index=0):
     prefixes = [folder / f"{method}-0-{run}" for run in RUNS]
     manifests = [read(p.with_suffix(".json").read_text()) for p in prefixes]
     rows = []
     for p in prefixes:
         with p.with_suffix(".jsonl").open() as f:
-            rows.append(read(f.readline()))
+            for line in f:
+                row = read(line)
+                if row["index"] == index:
+                    rows.append(row)
+                    break
+            else:
+                raise AssertionError(index)
     return manifests, rows
 
 
@@ -57,7 +71,7 @@ for label in ("host", "cpu", "kernel", "resolved", "threads", "features"):
             a["pools"][0]["num_threads"] = 2
         else:
             a[label] = "other"
-    fail(label, lambda: preflight(m), InfrastructureError)
+    fail(label, partial(preflight, m), InfrastructureError)
 
 
 def check(rows, i=0, nonce=nonce, method=method):
@@ -130,7 +144,7 @@ for defect in (
         fit["plans"]["ctl"] = fit["plans"][rows[2]["input"]["label"]]
     elif defect == "B4":
         rows[2]["any"]["functions"]["T"]["on"]["shown"] = True
-    fail(defect, lambda: check(rows), (AssertionError, KeyError, ValueError))
+    fail(defect, partial(check, rows), (AssertionError, KeyError, ValueError))
 e = normal[0]["causes"]["functions"]["T"]["off"]
 for label, engine, se, gap in (
     ("hazard point", "hazard", 1.0, 1.1e-9),
@@ -138,7 +152,7 @@ for label, engine, se, gap in (
     ("relative", "iterated_mean", 1e-5, 1e-13),
 ):
     a = dict(e, se=se)
-    fail(label, lambda: gaps(engine, a, dict(a, psi=a["psi"] + gap), Counter()))
+    fail(label, partial(gaps, engine, a, dict(a, psi=a["psi"] + gap), Counter()))
 e = next(
     f["off"]
     for f in normal[0]["causes"]["functions"].values()
@@ -151,7 +165,7 @@ for label, changes in (
     ("limit missing", {"ci_lower": "NaN"}),
 ):
     a = dict(e, display=dict(e["display"], **changes))
-    fail(label, lambda: validate(a, n), (AssertionError, TypeError))
+    fail(label, partial(validate, a, n), (AssertionError, TypeError))
 assert list(index_list("hazard", "dev"))[:3] == [0, 1, 2]
 assert a_seed("dev", 100, 0.2, 0.5, 3) == [408993, 100, 2, 5, 3]
 assert b_seed("dev", 1, 2) == [409000, 2]
@@ -161,5 +175,180 @@ for defect in ("method", "part", "index", "order"):
         rows.reverse()
     else:
         rows[1][defect] = "unexpected"
-    fail("schedule " + defect, lambda: check(rows))
+    fail("schedule " + defect, partial(check, rows))
 print("Development schedule verified")
+
+
+def move_point(item):
+    item["psi"] = item["display"]["psi"] = math.nextafter(item["psi"], math.inf)
+
+
+def reject_beside_step(item, field, replacement):
+    moved = deepcopy(item)
+    move_point(moved)
+    gaps("hazard", item, moved, Counter())
+    assert moved["display"][field] != replacement
+    moved["display"][field] = replacement
+    fail("point step and " + field, lambda: gaps("hazard", item, moved, Counter()))
+
+
+# The reading's hazard mutations preserve the within-fit copies.
+_, hazard = read_triple("hazard")
+check(hazard, method="hazard")
+for diagnostic in (False, True):
+    rows = deepcopy(hazard)
+    if diagnostic:
+        fit = rows[-1]["any"]
+        f = fit["functions"]["T"]
+        copies = [fit["estimates"]["risk_regimen[one @ t=3]"], f["off"], f["on"]]
+    else:
+        copies = list(rows[-1]["causes"]["functions"]["T"].values())
+    for item in copies:
+        move_point(item)
+    check(rows, method="hazard")
+    for item in copies:
+        d = item["display"]
+        if diagnostic:
+            assert d["plugin_interval_lower"] == d["plugin_interval_upper"] == "NaN"
+            d.update(plugin_interval_lower=0.9, plugin_interval_upper=1.0)
+        elif item["shown"]:
+            assert d["p_value"] == 0
+            d["p_value"] = 0.75
+    fail(
+        "hazard diagnostic" if diagnostic else "hazard p 0 to .75",
+        partial(check, rows, method="hazard"),
+    )
+
+_, rows = read_triple(method, 3)
+check(rows, i=3)
+copies = rows[-1]["causes"]["functions"]["T"]
+for item in copies.values():
+    move_point(item)
+check(rows, i=3)
+for key in ("off", "on"):
+    copies[key]["display"]["p_value"] = 0.75
+fail("non-full iterated p", lambda: check(rows, i=3))
+
+_, rows = read_triple(method, 39)
+zero = rows[0]["causes"]["functions"]["rmst"]["off"]
+assert zero["se"] == 0 and zero["display"]["p_value"] == "NaN"
+moved = deepcopy(zero)
+move_point(moved)
+moved["display"].update(ci_lower=moved["psi"], ci_upper=moved["psi"])
+for item in (zero, moved):
+    validate(item, rows[0]["input"]["n"])
+gaps("hazard", zero, moved, Counter())
+moved["display"]["p_value"] = 0.25
+validate(moved, rows[0]["input"]["n"])
+fail("hazard zero mark", lambda: gaps("hazard", zero, moved, Counter()))
+
+public = hazard[0]["causes"]["functions"]["T"]["off"]
+hidden = hazard[0]["any"]["functions"]["T"]["off"]
+for item in (public, hidden):
+    for key, value in item["display"].items():
+        reject_beside_step(
+            item, key, value + 1 if isinstance(value, float) else "changed"
+        )
+for key in ("plugin_interval_lower", "plugin_interval_upper"):
+    reject_beside_step(normal[0]["causes"]["functions"]["T"]["point"], key, 42.0)
+
+# Test both sides of the propagated bounds, including an SE-only change.
+
+
+def symmetric(point, se):
+    item = deepcopy(public)
+    item.update(psi=point, se=se)
+    width = reference_quantile(0.05) * se
+    item["display"].update(
+        psi=point,
+        std_err=se,
+        ci_lower=point - width,
+        ci_upper=point + width,
+        p_value=two_sided_pvalue(point, se),
+    )
+    return item
+
+
+start = symmetric(0.0, 0.5)
+shift = symmetric(2**-31, 0.5)
+gaps("hazard", start, shift, Counter())
+for field in ("ci_lower", "ci_upper", "p_value"):
+    bad = deepcopy(shift)
+    direction = -math.inf if field == "p_value" else math.inf
+    bad["display"][field] = math.nextafter(bad["display"][field], direction)
+    fail("beyond " + field, partial(gaps, "hazard", start, bad, Counter()))
+wider = symmetric(0.0, 0.5 + 2**-31)
+# Use an exactly representable step inside the cap for both endpoints.
+wider["display"].update(
+    ci_lower=start["display"]["ci_lower"] - 2**-31,
+    ci_upper=start["display"]["ci_upper"] + 2**-31,
+)
+gaps("hazard", start, wider, Counter())
+wider["display"]["p_value"] = math.nextafter(1.0, 0.0)
+fail("SE-only p", partial(gaps, "hazard", start, wider, Counter()))
+
+# Use the actual worker on the one-visit panel from the reading.
+with patch.object(
+    sys,
+    "argv",
+    ["worker.py", "dev", "iterated_mean", "0", "build", "unused", "development"],
+):
+    import worker as w
+
+np.random.seed(88002)
+W, A, i = np.indices((2, 2, 25)).reshape(3, -1)
+P = (W == 0) & (i < 10)
+Q = ~P & ((A == W) | (i == 13))
+panel = pd.DataFrame(
+    {
+        "W": W,
+        "A": A,
+        "P1": P.astype(int),
+        "Q1": Q.astype(int),
+        "E1": (P | Q).astype(int),
+        "wt": 1.0,
+    }
+)
+paths = {
+    key: {
+        "seen": [["P", 1], ["Q", 1]],
+        "full": full,
+        "survivor": not full,
+        "paid": False,
+    }
+    for key, full in (("rule", True), ("ctl", False))
+}
+meta = {
+    "n": 100,
+    "K": 1,
+    "cs": "PQ",
+    "static": False,
+    "weighted": False,
+    "label": "rule",
+    "paths": paths,
+}
+fit = read(w.dump(w.fit(panel, meta, False)))
+check_fit(fit, meta, False, True)
+difference = fit["estimates"][name("rule vs ctl", "P", 1)]
+assert (
+    difference["display"]["effective_df"]
+    == difference["dfs"]["effective_df"]
+    == "infinite"
+)
+gaps(method, difference, deepcopy(difference), Counter())
+print("infinite effective df passed")
+reject_beside_step(difference, "effective_df", 50.0)
+bad = deepcopy(difference)
+bad["display"]["effective_df"] = 50.0
+fail("inconsistent effective df", lambda: validate(bad, 100))
+del bad["display"]["effective_df"]
+fail("missing infinite effective df", lambda: validate(bad, 100), KeyError)
+for key, value in (
+    ("ci_upper", math.inf),
+    ("p_value", -math.inf),
+    ("std_err", math.nan),
+    ("effective_df", -math.inf),
+    ("effective_df", math.nan),
+    ("reference_df", math.inf),
+):
+    fail("nonfinite " + key, partial(w.display, key, value))
