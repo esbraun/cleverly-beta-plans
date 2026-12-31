@@ -1,15 +1,40 @@
-# X338: failed draws of the stream Rare
+# X338: failed fits in the declared run
 
-Shards 2 and 6 of the declared run stopped in their first four minutes, at Rare draws 501 and 2516. Both report `DataError`: the information matrix of the outcome regression of `always` at visit 2 is singular.
+Amendment to section 5 of the [plan](plan.md), written on 2026-12-31. The declared run had begun. No result of it had been read: this row had seen only the printed lines of the failed draws 501, 2516 and 2517 of Rare.
 
-**The cause is the law, not the code.** Rare is O with the first treatment at a logit of -2.2. In 4,000 rows about 80 to 120 people follow `always`, and only 12 to 30 of them have the outcome 0. In some draws a line in the visit's covariates W and L2 separates the two outcomes. Then no finite maximum likelihood fit exists, and the library refuses with the reason.
+## The rule
 
-**Check, on 1,200 fresh draws of phase 3.** 6 fail (.5%), all with this message. A linear program that reads only the data finds the separated draws among the 1,200. It names the same 6 (24, 139, 387, 536, 639, 908) and no other. In 4,000 declared draws about 20 are expected.
+| Streams | Failures that are expected | What a failed draw does |
+| --- | --- | --- |
+| The 20 streams with a gate, 412,000 pairs | None | It stops the shard. The draw is not repeated, replaced or left out. The stream lacks a declared draw, so all its gated cells are red. This is the rule from before the run (`FAILURE_BOUND = 0`) |
+| Rare, no gate, 4,000 pairs | The 21 draws below | It is recorded, and the shard goes on |
+| Rare, any other draw or message | None | It stops the shard and comes to this row |
+| The 400 primary fits | None | It stops the shard and comes to this row |
 
-**What it changes.**
+A failed comparison of the study's second calculation stays a defect stop in every stream.
 
-- Rare has no gate and had no pilot, so this was not seen before. The stop at the first failure was meant for draws that a gate counts.
-- The run script now records such a draw and goes on, up to 15 a shard. A shard expects 2.5. Any other failure still stops it: another stream, another message, or a failed comparison.
-- No draw is repeated or replaced. The library, the study's code, its commit (cleverly-tmle ba043e62), laws, sizes, seeds and gates stay. The change was made before any result of the run was read.
-- The study's own reading handles it: with one planted failure in Rare, the property step finishes, counts 1 failed draw of Rare, and leaves the other cells as they are.
-- The study page must give the count and say that Rare's coverage is read on the draws that could be fitted.
+**The 21 draws of Rare**: 150, 352, 501, 858, 1195, 1323, 1667, 1690, 1764, 1864, 1901, 2516, 2517, 2639, 2805, 3024, 3112, 3382, 3387, 3485, 3498.
+
+**How they count.** Rare has no gate, so they turn no verdict. They don't drop out of sight either. The study page gives their number, the coverage on the draws that were fitted, and the two bounds on all 4,000: each failed draw as a miss, and each as a hit. If one of the 21 is fitted after all, or another draw fails, the page says so.
+
+## Why these draws can't be fitted
+
+Rare is O with the first treatment at a logit of -2.2. In 4,000 rows about 75 to 125 people follow `always`, and 10 to 30 of them have the outcome 0. In some draws a plane in the covariates W and L2 separates the two outcomes. In 501, 2516 and 2517 L2 alone does: every follower at its lower level has the outcome 1. Then no finite maximum likelihood fit exists, and the library refuses. It uses two messages, a singular information matrix or no convergence in 100 steps. Both name separation as the usual cause. Which of the two appears depends on rounding.
+
+[rare_separated.py](rare_separated.py) finds these draws by a linear program on the data. It fits no model and reads no result. The list above is its output for the declared draws.
+
+| Check | Result |
+| --- | --- |
+| 1,200 fresh draws of phase 3, fitted | 6 fail: 24, 139, 387, 536, 639, 908 |
+| The linear program on the same draws | The same 6, and no other |
+| The three failures of the declared run that are known | All three are in the list |
+
+## What the pilot met
+
+The pilot had no draws of Rare, because Rare has no gate to size. That is why this was not seen. In the 20 streams with a gate, 339,999 of 340,000 pairs were fitted. The one failure (I8, 5737) was the study's own comparison, [explained and repaired](pilot-failed-draw.md). No model fit failed, so the 95% upper limit of the failure rate is about 1 in 113,000 pairs.
+
+## What does not change
+
+The library, the study's code and commit (cleverly-tmle ba043e62), laws, sizes, seeds, gates and quotas. The change is in [run_shard.py](run_shard.py), which decides only whether a shard goes on. A failure has the same record under both versions of the script. So a shard that ran on under an earlier version holds the same draws. With one planted failure in Rare, the study's property step finishes, counts it and leaves the other cells as they are.
+
+A first form of this amendment allowed up to 15 singular fits of Rare a shard. Draw 2517 showed that a rule on the message was too narrow and a rule on a count too loose. The list replaces it.
