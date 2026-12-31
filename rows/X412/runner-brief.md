@@ -35,3 +35,25 @@ Use 4 cores and 14 GB per shard. Allow 45 CPU-hours initially across two runners
 | All other B and C | 20 or fewer | split consecutive slots evenly over four processes by stride 4, under 1 CPU-hour projected per shard |
 
 Keep the phase barriers even with spare cores. Never change law order in the code, seed roots, slot numbers, replacement rule, learners, bounds, fold settings, counts, group rule, denominators, tests, controls or thresholds. Never substitute smoke output, select favorable seeds, discard a failed draw or extend an unrequested law. A change of seeds for a repair needs a newly reviewed revision.
+
+## Separate part after the screen
+
+Use the reviewed repair revision for this part alone. Record its commit and dependency versions
+and verify the library import. Leave the screen at 8d5cf77d and keep its checkpoints separate.
+From the library root, use a fresh directory COVERAGE and one process with one numerical thread.
+
+```text
+python -m tests.studies.interval_screen coverage COVERAGE
+```
+
+Allow about 0.62 CPU-hours at the timed smoke speed. The independent seed is 765348921.
+The action fits the 22 sampling laws in B and C, 2,000 times each except 200 for `dr`.
+A reuses `empty` and `ten`. Its fixed `grid` has no sampling law for this comparison.
+Each fit contributes once. Count an interval only when shown and count it as covered
+when its endpoints include the population truth. Never replace a withheld fit.
+
+Deliver `interval-coverage.csv` with columns `law,fits,shown,covered`, the log and actual hours.
+Check for 22 distinct laws and 42,200 fits, with covered ≤ shown ≤ fits. Report coverage
+as covered divided by shown, undefined if none were shown. On an exception preserve the
+partial output and traceback and stop. These counts describe the original intervals and
+do not enter any screen decision.
