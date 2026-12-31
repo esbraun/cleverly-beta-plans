@@ -1,0 +1,110 @@
+tmle import verified
+positive iterated_mean tie 1 548866d868256defb6beaf553065d3e17b15242341b49c6cb089c390313120a4
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666666666657, 0.026583322203182318, 0.00015443091642027785, 0.12083199921500101, 0.22542954327627435] cuts [('row', [210]), ('row', [210])] same
+max abs psi SE variance lower upper [5.551115123125783e-17, 2.9638859022074193e-06, 2.710505431213761e-20, 6.034238072841203e-06, 6.0238213604180135e-06]
+positive iterated_mean tie 17 548866d868256defb6beaf553065d3e17b15242341b49c6cb089c390313120a4
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666666666657, 0.026583322203182318, 0.00015443091642027785, 0.12083199921500101, 0.22542954327627435] cuts [('row', [210]), ('row', [210])] same
+max abs psi SE variance lower upper [5.551115123125783e-17, 2.9638859022074193e-06, 2.710505431213761e-20, 6.034238072841203e-06, 6.0238213604180135e-06]
+positive iterated_mean split 1 435e7355dcbb2905721170dc71b1f7303778b0f5053d356576af1025fdbd27fb
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666661111115, 0.17168703791682757, 0.02892419688601079, 0.017425511044107198, 0.6928261113817509] cuts [('row', [126, 84]), ('row', [210])] same
+max abs psi SE variance lower upper [5.551115123125783e-17, 1.9838452804329942e-06, 3.0531133177191805e-16, 2.8706258330818413e-06, 5.012468892978683e-06]
+positive iterated_mean split 17 9b8cd10d1751a7ab64528c4fc0d5f6e5e66243d0e6b29c7839e2df5ffb70dd2a
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666661111065, 0.1716870379168269, 0.028924196886010563, 0.017425511044107198, 0.6928261113817495] cuts [('row', [126, 84]), ('row', [210])] same
+max abs psi SE variance lower upper [4.996003610813204e-16, 1.9838452805058526e-06, 1.1449174941446927e-16, 2.870625833609197e-06, 5.0124688927566385e-06]
+positive iterated_mean range 1 68d50762bc46e25e641f16d9ec0170bf9015875cdbbfce389697884191d3443b
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.1666666666666666, 0.065256718028612, 0.0014941726591122283, 0.07375952215007407, 0.33435525888341144] cuts [('row', [35, 105, 35, 35])] same
+max abs psi SE variance lower upper [1.1102230246251565e-16, 8.276967223885823e-06, 7.37257477290143e-18, 1.78355448003098e-05, 1.5690268584500622e-05]
+positive iterated_mean range 17 68d50762bc46e25e641f16d9ec0170bf9015875cdbbfce389697884191d3443b
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.1666666666666666, 0.065256718028612, 0.0014941726591122283, 0.07375952215007407, 0.33435525888341144] cuts [('row', [35, 105, 35, 35])] same
+max abs psi SE variance lower upper [5.551115123125783e-17, 8.276967223927456e-06, 6.938893903907228e-18, 1.783554480036531e-05, 1.5690268584722666e-05]
+positive iterated_mean cluster 1 aa80fe823a4c965303d27e68d87005911e11a00c784dfcca007aa7934ced4f45
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666661111101, 0.05725167507261751, 0.0032777542986205735, 0.0544554454141911, 0.2788778878080309] cuts [('row', [42, 28, 42, 28, 42, 28]), ('cluster', [14, 14, 14]), ('row', [42, 28, 70, 70]), ('cluster', [14, 14, 14])] same
+max abs psi SE variance lower upper [1.1102230246251565e-16, 2.0816681711721685e-16, 3.9898639947466563e-17, 3.885780586188048e-16, 3.885780586188048e-16]
+positive iterated_mean cluster 17 f18ce1712e881a2d664c8745dd64d7015e48cadbf66495e1c291f2e318ffde88
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666661111135, 0.057251675072617525, 0.0032777542986205752, 0.05445544541419141, 0.2788778878080313] cuts [('row', [42, 28, 42, 28, 42, 28]), ('cluster', [14, 14, 14]), ('row', [42, 28, 70, 70]), ('cluster', [14, 14, 14])] same
+max abs psi SE variance lower upper [2.220446049250313e-16, 1.5265566588595902e-16, 2.949029909160572e-17, 3.0531133177191805e-16, 4.996003610813204e-16]
+positive iterated_mean fold 1 40623b3b5ee65e9a838f15faac7f63bbab2ec3d4f386701ff67b61c5a7fa6f2a
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.1666666666666666, 0.0276292592876751, 0.00011909351535799813, 0.1192727756789672, 0.22801724142446403] cuts [('row', [70, 70, 70])] same
+max abs psi SE variance lower upper [6.106226635438361e-16, 4.243486287129616e-06, 1.4907779871675686e-19, 8.666287734063194e-06, 8.077994088945273e-06]
+positive iterated_mean fold 17 40623b3b5ee65e9a838f15faac7f63bbab2ec3d4f386701ff67b61c5a7fa6f2a
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.1666666666666666, 0.0276292592876751, 0.00011909351535799813, 0.1192727756789672, 0.22801724142446403] cuts [('row', [70, 70, 70])] same
+max abs psi SE variance lower upper [6.106226635438361e-16, 4.243486287129616e-06, 1.4907779871675686e-19, 8.666287734063194e-06, 8.077994088945273e-06]
+positive iterated_mean multi 1 31070cd366b6c4b892ab215504e9da91c92e98764dded03e47f93eb3f7d6f040
+state [('risk_regimen[a @ t=3]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=3]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=3]', 'influence_curve', 'experimental', True)] same first [0.16666666666666657, 0.025795352497468005, 0.00011315810753070072, 0.1220182442129252, 0.22349386367510213] cuts [('row', [210]), ('row', [210]), ('row', [168])] same
+max abs psi SE variance lower upper [9.992007221626409e-16, 3.845474439496954e-06, 2.710505431213761e-20, 7.833400074291896e-06, 7.327088698994011e-06]
+positive iterated_mean multi 17 31070cd366b6c4b892ab215504e9da91c92e98764dded03e47f93eb3f7d6f040
+state [('risk_regimen[a @ t=3]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=3]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=3]', 'influence_curve', 'experimental', True)] same first [0.16666666666666657, 0.025795352497468005, 0.00011315810753070072, 0.1220182442129252, 0.22349386367510213] cuts [('row', [210]), ('row', [210]), ('row', [168])] same
+max abs psi SE variance lower upper [9.992007221626409e-16, 3.845474439496954e-06, 2.710505431213761e-20, 7.833400074291896e-06, 7.327088698994011e-06]
+positive iterated_mean policy 1 742d33093d87ca0910bb6e7bc6b2bbae84624bcdff8a19b8c4d38322e61e79a4
+state [('risk_regimen[p @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666666666657, 0.02467430154438578, 5.657905376535036e-05, 0.12372319489560714, 0.22076040938137387] cuts [('row', [210])] same
+max abs psi SE variance lower upper [5.551115123125783e-17, 2.4015740424342125e-06, 1.3552527156068805e-20, 3.674299459160979e-06, 5.829947697377769e-06]
+positive iterated_mean policy 17 742d33093d87ca0910bb6e7bc6b2bbae84624bcdff8a19b8c4d38322e61e79a4
+state [('risk_regimen[p @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666666666657, 0.02467430154438578, 5.657905376535036e-05, 0.12372319489560714, 0.22076040938137387] cuts [('row', [210])] same
+max abs psi SE variance lower upper [5.551115123125783e-17, 2.4015740424342125e-06, 1.3552527156068805e-20, 3.674299459160979e-06, 5.829947697377769e-06]
+positive iterated_mean none 1 65e9549a68f77dfcc242497676054d7b978c33d0a9e4f4ac6e3692849f45818c
+state [('risk_regimen[a @ t=2]', 'out_of_range_plugin', 'experimental', False), ('risk_regimen[b @ t=2]', 'out_of_range_plugin', 'experimental', False), ('ate_regimen[b vs a @ t=2]', 'out_of_range_plugin', 'experimental', False)] same first [0.0, 0.01066094227710272, 0.00011365569023571614] cuts [] same
+max abs psi SE variance lower upper [0.0, 1.734723475976807e-18, 5.421010862427522e-20, 0.0, 0.0]
+positive iterated_mean none 17 65e9549a68f77dfcc242497676054d7b978c33d0a9e4f4ac6e3692849f45818c
+state [('risk_regimen[a @ t=2]', 'out_of_range_plugin', 'experimental', False), ('risk_regimen[b @ t=2]', 'out_of_range_plugin', 'experimental', False), ('ate_regimen[b vs a @ t=2]', 'out_of_range_plugin', 'experimental', False)] same first [0.0, 0.01066094227710272, 0.00011365569023571614] cuts [] same
+max abs psi SE variance lower upper [0.0, 1.734723475976807e-18, 5.421010862427522e-20, 0.0, 0.0]
+positive iterated_mean full 1 ca5b800a97a33680af077e642bbebf888e64a8b09d27bf9be9e271d1c8720725
+state [('risk_regimen[a @ t=2]', 'out_of_range_plugin', 'experimental', False), ('risk_regimen[b @ t=2]', 'out_of_range_plugin', 'experimental', False), ('ate_regimen[b vs a @ t=2]', 'out_of_range_plugin', 'experimental', False)] same first [1.0, 0.01066094227710272, 0.00011365569023571614] cuts [] same
+max abs psi SE variance lower upper [0.0, 1.734723475976807e-18, 5.421010862427522e-20, 0.0, 0.0]
+positive iterated_mean full 17 ca5b800a97a33680af077e642bbebf888e64a8b09d27bf9be9e271d1c8720725
+state [('risk_regimen[a @ t=2]', 'out_of_range_plugin', 'experimental', False), ('risk_regimen[b @ t=2]', 'out_of_range_plugin', 'experimental', False), ('ate_regimen[b vs a @ t=2]', 'out_of_range_plugin', 'experimental', False)] same first [1.0, 0.01066094227710272, 0.00011365569023571614] cuts [] same
+max abs psi SE variance lower upper [0.0, 1.734723475976807e-18, 5.421010862427522e-20, 0.0, 0.0]
+positive hazard tie 1 d4f49f4ccce8d0cdc624157aaf96163b94795eb3fe1c6c26222fe7182a1ed544
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666666666707, 0.026583322203182314, 0.00015443091642027785, 0.1208319992150015, 0.2254295432762748] cuts [('row', [504]), ('row', [504])] same
+max abs psi SE variance lower upper [1.0547118733938987e-15, 2.9638859022004804e-06, 2.710505431213761e-20, 6.034238072841203e-06, 6.023821360390258e-06]
+positive hazard tie 17 d4f49f4ccce8d0cdc624157aaf96163b94795eb3fe1c6c26222fe7182a1ed544
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666666666707, 0.026583322203182314, 0.00015443091642027785, 0.1208319992150015, 0.2254295432762748] cuts [('row', [504]), ('row', [504])] same
+max abs psi SE variance lower upper [1.0547118733938987e-15, 2.9638859022004804e-06, 2.710505431213761e-20, 6.034238072841203e-06, 6.023821360390258e-06]
+positive hazard split 1 1c092cc5dad3039d5af9a230275c420f40fa69be3c4be60e19567d8ebd6e11ac
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666661111154, 0.1436610244388812, 0.020086247840185423, 0.025662048262502186, 0.6029732586689625] cuts [('row', [336, 168]), ('row', [504])] same
+max abs psi SE variance lower upper [1.1102230246251565e-16, 1.9838452804329942e-06, 2.0816681711721685e-17, 2.8706258328875522e-06, 5.012468893145217e-06]
+positive hazard split 17 70f6eb49a372cdc35fc622f83e248fa434eedf3c1977a8b10434ff9867981d66
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666661111143, 0.14366102443888232, 0.020086247840185745, 0.025662048262501767, 0.6029732586689661] cuts [('row', [336, 168]), ('row', [504])] same
+max abs psi SE variance lower upper [0.0, 1.9838452805058526e-06, 3.400058012914542e-16, 2.8706258331928636e-06, 5.012468893228483e-06]
+positive hazard range 1 9d157f5269294063cf55e53d179253e924f55dff5d09b93f5a046aa424d122a3
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666666666732, 0.06525671802861208, 0.0014941726591122387, 0.07375952215007459, 0.3343552588834121] cuts [('row', [84, 252, 84, 84])] same
+max abs psi SE variance lower upper [2.3869795029440866e-15, 8.276967223927456e-06, 8.673617379884035e-19, 1.7835544798977532e-05, 1.5690268586665557e-05]
+positive hazard range 17 9d157f5269294063cf55e53d179253e924f55dff5d09b93f5a046aa424d122a3
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666666666732, 0.06525671802861208, 0.0014941726591122387, 0.07375952215007459, 0.3343552588834121] cuts [('row', [84, 252, 84, 84])] same
+max abs psi SE variance lower upper [2.3869795029440866e-15, 8.276967223955212e-06, 8.673617379884035e-19, 1.7835544798977532e-05, 1.569026858677658e-05]
+positive hazard cluster 1 1fdea0e99a7cbdd6b46b6d0c338c001342301707950b3c69838cbf99373ab951
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666661111113, 0.04770972923036186, 0.0022762182632344446, 0.07315731560744401, 0.26017601761477827] cuts [('row', [112, 56, 112, 56, 112, 56]), ('cluster', [14, 14, 14]), ('row', [112, 56, 168, 168]), ('cluster', [14, 14, 14])] same
+max abs psi SE variance lower upper [4.718447854656915e-16, 9.71445146547012e-17, 1.214306433183765e-17, 6.522560269672795e-16, 4.996003610813204e-16]
+positive hazard cluster 17 789e18ecfd6546599ffc516c4a9d65e54525a86044bd93cfa0395e8b06731e80
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.1666666666111112, 0.04770972923036186, 0.002276218263234445, 0.0731573156074441, 0.2601760176147783] cuts [('row', [112, 56, 112, 56, 112, 56]), ('cluster', [14, 14, 14]), ('row', [112, 56, 168, 168]), ('cluster', [14, 14, 14])] same
+max abs psi SE variance lower upper [3.608224830031759e-16, 9.020562075079397e-17, 8.673617379884035e-18, 5.273559366969494e-16, 4.996003610813204e-16]
+positive hazard fold 1 474b1cbb8d424ad12b9f15d364c3ed64f8949fdfc07e6f132a2c5fad3a316961
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.1666666666666666, 0.027629259287675102, 0.00011909351535799813, 0.1192727756789672, 0.22801724142446403] cuts [('row', [168, 168, 168])] same
+max abs psi SE variance lower upper [2.7755575615628914e-16, 4.2434862871226775e-06, 1.4907779871675686e-19, 8.666287734743205e-06, 8.077994088279139e-06]
+positive hazard fold 17 474b1cbb8d424ad12b9f15d364c3ed64f8949fdfc07e6f132a2c5fad3a316961
+state [('risk_regimen[a @ t=2]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=2]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=2]', 'influence_curve', 'experimental', True)] same first [0.1666666666666666, 0.027629259287675102, 0.00011909351535799813, 0.1192727756789672, 0.22801724142446403] cuts [('row', [168, 168, 168])] same
+max abs psi SE variance lower upper [2.7755575615628914e-16, 4.2434862871226775e-06, 1.4907779871675686e-19, 8.666287734743205e-06, 8.077994088279139e-06]
+positive hazard multi 1 66916297715753ae211734e318094104d9febac5e4f15e3b503eaa79a3b48266
+state [('risk_regimen[a @ t=3]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=3]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=3]', 'influence_curve', 'experimental', True)] same first [0.16666666666666707, 0.025795352497468, 0.00011315810753070072, 0.1220182442129257, 0.22349386367510257] cuts [('row', [504]), ('row', [504]), ('row', [504])] same
+max abs psi SE variance lower upper [2.1094237467877974e-15, 3.845474439490015e-06, 2.710505431213761e-20, 7.833400074180874e-06, 7.327088699077278e-06]
+positive hazard multi 17 66916297715753ae211734e318094104d9febac5e4f15e3b503eaa79a3b48266
+state [('risk_regimen[a @ t=3]', 'influence_curve', 'experimental', True), ('risk_regimen[b @ t=3]', 'influence_curve', 'experimental', True), ('ate_regimen[b vs a @ t=3]', 'influence_curve', 'experimental', True)] same first [0.16666666666666707, 0.025795352497468, 0.00011315810753070072, 0.1220182442129257, 0.22349386367510257] cuts [('row', [504]), ('row', [504]), ('row', [504])] same
+max abs psi SE variance lower upper [2.1094237467877974e-15, 3.845474439490015e-06, 2.710505431213761e-20, 7.833400074180874e-06, 7.327088699077278e-06]
+positive hazard policy 1 1bb5177f5e04fe2bc18616fedac18c9cfd643b41cd84c7724b899ca1711a64a9
+state [('risk_regimen[p @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666666666707, 0.024674301544385775, 5.657905376535036e-05, 0.1237231948956077, 0.2207604093813743] cuts [('row', [294, 210])] same
+max abs psi SE variance lower upper [1.0547118733938987e-15, 2.401574042430743e-06, 1.3552527156068805e-20, 3.6742994580091226e-06, 5.829947698376969e-06]
+positive hazard policy 17 1bb5177f5e04fe2bc18616fedac18c9cfd643b41cd84c7724b899ca1711a64a9
+state [('risk_regimen[p @ t=2]', 'influence_curve', 'experimental', True)] same first [0.16666666666666707, 0.024674301544385775, 5.657905376535036e-05, 0.1237231948956077, 0.2207604093813743] cuts [('row', [294, 210])] same
+max abs psi SE variance lower upper [1.0547118733938987e-15, 2.401574042430743e-06, 1.3552527156068805e-20, 3.6742994580091226e-06, 5.829947698376969e-06]
+positive hazard none 1 f906083a809ea8b00c4adb08b22a2b6e1b1e0d334e4131bf2106ea6423c2eab4
+state [('risk_regimen[a @ t=2]', 'out_of_range_plugin', 'experimental', False), ('risk_regimen[b @ t=2]', 'out_of_range_plugin', 'experimental', False), ('ate_regimen[b vs a @ t=2]', 'out_of_range_plugin', 'experimental', False)] same first [0.0, 0.01066094227710272, 0.00011365569023571614] cuts [] same
+max abs psi SE variance lower upper [0.0, 1.734723475976807e-18, 5.421010862427522e-20, 0.0, 0.0]
+positive hazard none 17 f906083a809ea8b00c4adb08b22a2b6e1b1e0d334e4131bf2106ea6423c2eab4
+state [('risk_regimen[a @ t=2]', 'out_of_range_plugin', 'experimental', False), ('risk_regimen[b @ t=2]', 'out_of_range_plugin', 'experimental', False), ('ate_regimen[b vs a @ t=2]', 'out_of_range_plugin', 'experimental', False)] same first [0.0, 0.01066094227710272, 0.00011365569023571614] cuts [] same
+max abs psi SE variance lower upper [0.0, 1.734723475976807e-18, 5.421010862427522e-20, 0.0, 0.0]
+positive hazard full 1 3ca719e850c6e01b3dc13f6838abf3a95c8f89d3b7fdbbb9a1458bd99ac44e75
+state [('risk_regimen[a @ t=2]', 'out_of_range_plugin', 'experimental', False), ('risk_regimen[b @ t=2]', 'out_of_range_plugin', 'experimental', False), ('ate_regimen[b vs a @ t=2]', 'out_of_range_plugin', 'experimental', False)] same first [1.0, 0.01066094227710272, 0.00011365569023571614] cuts [] same
+max abs psi SE variance lower upper [0.0, 1.734723475976807e-18, 5.421010862427522e-20, 0.0, 0.0]
+positive hazard full 17 3ca719e850c6e01b3dc13f6838abf3a95c8f89d3b7fdbbb9a1458bd99ac44e75
+state [('risk_regimen[a @ t=2]', 'out_of_range_plugin', 'experimental', False), ('risk_regimen[b @ t=2]', 'out_of_range_plugin', 'experimental', False), ('ate_regimen[b vs a @ t=2]', 'out_of_range_plugin', 'experimental', False)] same first [1.0, 0.01066094227710272, 0.00011365569023571614] cuts [] same
+max abs psi SE variance lower upper [0.0, 1.734723475976807e-18, 5.421010862427522e-20, 0.0, 0.0]
+count 36
