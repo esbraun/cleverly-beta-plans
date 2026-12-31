@@ -1,0 +1,76 @@
+tmle/src/cleverly/__init__.py
+docs/technical-reference/conditional-effects.md
+docs/technical-reference/conditional-effects.md:1036  paragraph-length  8 sentences: The registered [projection-methods study](me...
+
+175 sentence(s) over 30 words.
+   175  longest 105w at line 325   docs/technical-reference/conditional-effects.md
+    line 325, 105w: An EP fit reads only in a composition a registered study measured on the fit's outcome typ
+    line 1370, 97w: In all eight cells, the four d = 3 laws, the two d = 20 laws and the two rescue laws, the 
+    line 841, 91w: An EP curve keeps the refusal, since its debiasing regression has no clever covariate to r
+    line 179, 88w: Two more vanish on special laws: averaging the contrast over the $Z = z$ rows when $\tau_z
+    line 1055, 84w: checks each weighted reduced regression against its closed form on exact laws, with ties i
+  Split one only where it carries more than one idea.
+docs/technical-reference/dr-tmle/index.md
+
+12 sentence(s) over 30 words.
+    12  longest  73w at line 117   docs/technical-reference/dr-tmle/index.md
+    line 117, 73w: $$ \begin{aligned} Q_r(a, w) &= E[\,Y - \hat Q(a, W) \mid A = a,\ \hat g(a\mid W) = \hat g
+    line 215, 47w: They are an independent solve of the canonical package's own mechanism score equation arm 
+    line 230, 44w: Its *evidence* is that it has since been checked against Theorem 1's own appendices at a n
+    line 3, 38w: The pages beneath it carry the production contract: the supported estimands and refusals, 
+    line 144, 38w: ** is crossed, and the crossing runs through to the curve.** guards against a misspecified
+  Split one only where it carries more than one idea.
+docs/technical-reference/dr-tmle/supported-estimands.md
+
+7 sentence(s) over 30 words.
+     7  longest  45w at line 15    docs/technical-reference/dr-tmle/supported-estimands.md
+    line 15, 45w: The targeted margins are **not renormalised**, and the reason is that what this estimator 
+    line 8, 40w: For multiple levels, the univariate implementation follows R 's armwise construction ( , )
+    line 26, 39w: Because the two-arm route differs from the armwise one, the estimator is not continuous in
+    line 15, 38w: They are not inert, and the estimate does see them: the next round's equation (8) divides 
+    line 146, 37w: The mechanism they condition on and divide by must be the mechanism, which holds because t
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/few-cluster-point-estimands.md
+
+24 sentence(s) over 30 words.
+    24  longest  62w at line 37    docs/technical-reference/method-evidence/few-cluster-point-estimands.md
+    line 37, 62w: This study sets the clustered interval floor of every other estimate a point-treatment fit
+    line 431, 57w: 4,829 fits were lost: a GLM with a singular information matrix or a fitted probability at 
+    line 118, 50w: The stacked ATE covers 0.897 to 0.912 there at 6 clusters, where two of its four fits fail
+    line 15, 45w: The outcome floor that targeting resolves from the outcome (X337) moves many fits, and a f
+    line 148, 45w: There the SE-ratio upper end of a positive on an unequal law is 1.20 to 1.24, just above t
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/projection-methods.md
+docs/technical-reference/method-evidence/projection-methods.md:187  paragraph-length  7 sentences: Under the constructed slow mechanism the bia...
+docs/technical-reference/method-evidence/projection-methods.md:222  paragraph-length  9 sentences: The third run was declared and ran at commit...
+docs/technical-reference/method-evidence/projection-methods.md:252  paragraph-length  7 sentences: This section is the history of the first two...
+
+11 sentence(s) over 30 words.
+    11  longest  46w at line 139   docs/technical-reference/method-evidence/projection-methods.md
+    line 139, 46w: With the mechanism declared and a wrong outcome regression, the intercept on law P reads a
+    line 144, 40w: On law two, with a continuous outcome and three terms, the intercept, the $V$ slope and th
+    line 58, 39w: The law, groups, learners, budgets, controls and seeds were fixed before each run, in the 
+    line 252, 36w: Its unchanged groups and the primary reproduced the first run's rows and verdicts exactly,
+    line 311, 36w: At n = 1,000 on this law, the first-order bias of the intercept under a slow mechanism is 
+  Split one only where it carries more than one idea.
+docs/technical-reference/nuisance-learners.md
+
+65 sentence(s) over 30 words.
+    65  longest  97w at line 634   docs/technical-reference/nuisance-learners.md
+    line 634, 97w: It is a condition of the estimator's theorem (the Donsker class of an in-sample fit, read 
+    line 399, 69w: Fits that only select run under an explicit not-kept frame: a learned rule's inner cross-f
+    line 733, 69w: The pricing rows , and and the hazard row fit a correctly specified density with finitely 
+    line 527, 68w: Before the first check, every refitting check is priced from the refit preview of the esti
+    line 476, 64w: X130 Part D reaches a mediation fit (static or incremental), a continuous-time survival fi
+  Split one only where it carries more than one idea.
+docs/user-guide/conditional-effects.md
+docs/user-guide/conditional-effects.md:34  unlinked-claim  The label appears in only when it is experimental (read t...
+
+37 sentence(s) over 30 words.
+    37  longest  73w at line 269   docs/user-guide/conditional-effects.md
+    line 269, 73w: The status line of reads for a fit like the one the EP simulation studies ran: the rule th
+    line 361, 54w: compares the score's mean squared error for the CATE with that of the average effect; a ne
+    line 157, 47w: Each check refits the same procedure on part of the rows and compares its predictions on t
+    line 92, 45w: alone has one term, the intercept, so its coefficient is the average effect on the fit's s
+    line 249, 45w: On the difference scale the last step fits the curve to the corrected differences with lea
+  Split one only where it carries more than one idea.
