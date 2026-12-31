@@ -1,8 +1,0 @@
-original ship [('risk_regimen[q @ t=1]', 0.1035, 0.01117, True), ('risk_regimen[q @ t=2]', 0.1922, 0.01445, True)] []
-original new [('risk_regimen[q @ t=1]', 0.1035, 0.01117, True), ('risk_regimen[q @ t=2]', 0.1922, 0.01445, True)] [('risk_regimen[q @ t=1]', 1, 0, 8, np.float64(0.0), 0.0), ('risk_regimen[q @ t=2]', 1, 0, 8, np.float64(0.0), 0.0)]
-one ship [('risk_regimen[q @ t=1]', 0.0974, 0.01057, True), ('risk_regimen[q @ t=2]', 0.1809, 0.0137, True)] []
-one new [('risk_regimen[q @ t=1]', 0.0974, 0.02701, True), ('risk_regimen[q @ t=2]', 0.1809, 0.03772, True)] [('risk_regimen[q @ t=1]', 1, 1, 1, np.float64(0.04875000000000014), 0.05), ('risk_regimen[q @ t=2]', 1, 1, 1, np.float64(0.04875000000000014), 0.05)]
-zero ship LongitudinalError regimen 'q' puts probability on 1 at time 1, but no unit of positive weight that remains on the policy through time 1 received 1 t
-zero new LongitudinalError regimen 'q' puts probability on 1 at time 1, but no unit of positive weight that remains on the policy through time 1 received 1 t
-empty ship LongitudinalError regimen 'q' puts probability on 1 at time 1, but no unit of positive weight that remains on the policy through time 1 received 1 t
-empty new LongitudinalError regimen 'q' puts probability on 1 at time 1, but no unit of positive weight that remains on the policy through time 1 received 1 t

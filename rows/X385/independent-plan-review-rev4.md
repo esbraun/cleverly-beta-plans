@@ -50,7 +50,7 @@ with V centred at .3, at its mean, standardised and times .1 (the seeds of `cent
 
 ## 2. Major: the floors do not yet fit with X353
 
-[X353](../X353/plan.md) section 5a changes the same table. It lands first, raises entries of rules and stochastic plans without measuring them, and leaves their measurement to X385. **The order works, and the count is right:** 364 entries of means and contrasts are below 40,
+[X353](https://github.com/esbraun/cleverly-beta-plans/blob/535cbc30af97c2fabe345033048e6db906466414/rows/X353/plan.md) section 5a changes the same table. It lands first, raises entries of rules and stochastic plans without measuring them, and leaves their measurement to X385. **The order works, and the count is right:** 364 entries of means and contrasts are below 40,
 and 187 of them (95 rule, 92 stochastic) are among X385's 281 ([shared.py](evidence-review/rev4/shared.py)). The other 94 of X385 are working-model entries, which X353's wider interval does not reach. Three parts of section 5 fail as written:
 
 - **Step 3 keeps `max(shipped, routed)`.** After X353 "shipped" includes its unmeasured raises, so a new run could never bring such an entry back. For the 187, use the entry of `3447345d` as the lower limit and let the routed value replace X353's raise.

@@ -1,6 +1,0 @@
-ltmle_in_sample k1_l2_none_end contrast_always_never entry 6 cells 68 missing 0 not passed 0 -> 6
-ltmle_in_sample k1_l2_none_end arm_mean_always_never entry 12 cells 88 missing 0 not passed 0 -> 12
-ltmle_cross_fitted k2_l2_censored_end contrast_always_never entry 5 cells 144 missing 0 not passed 0 -> 5
-ltmle_cross_fitted k2_l2_censored_end arm_mean_always_never entry 5 cells 144 missing 0 not passed 0 -> 5
-ltmle_cross_fitted k2_l2_censored_end rule_contrast entry 5 cells 324 missing 0 not passed 0 -> 5
-ltmle_cross_fitted k2_l2_censored_end rule_mean entry 5 cells 144 missing 0 not passed 0 -> 5

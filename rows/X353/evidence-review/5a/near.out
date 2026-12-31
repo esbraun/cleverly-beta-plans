@@ -1,8 +1,0 @@
-1028 22
-(0.7006206241238846, ('ltmle_cross_fitted', 'k1_l3_none_end', 'rule_contrast', 'unequal40', 'ate_regimen[rule vs never]'))
-(0.7006688779492468, ('ltmle_cross_fitted', 'k3_l2_censored_competing', 'rule_mean', 'equal40', 'cif_regimen[adverse, relapse @ t=2]'))
-(0.7012254052563984, ('ltmle_in_sample', 'k2_l2_censored_end', 'stochastic_contrast', 'equal40', 'ate_regimen[stochastic vs never]'))
-(0.7014729370005462, ('ltmle_cross_fitted', 'k2_l2_censored_end', 'contrast_static', 'equal40', 'ate_regimen[first vs never]'))
-(0.7015404467196076, ('ltmle_cross_fitted', 'k3_l2_censored_survival', 'contrast_always_never', 'unequal40', 'ate_regimen[always vs never @ t=3]'))
-(0.7019775337455502, ('ltmle_cross_fitted', 'k2_l3_censored_survival', 'rule_contrast', 'unequal40', 'ate_regimen[rule vs never @ t=2]'))
-closest (0.7006688779492468, ('ltmle_cross_fitted', 'k3_l2_censored_competing', 'rule_mean', 'equal40', 'cif_regimen[adverse, relapse @ t=2]'))
