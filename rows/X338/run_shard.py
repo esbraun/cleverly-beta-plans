@@ -7,10 +7,11 @@ missing draws.  After a limit or a failed draw it only repeats its answer.
 One program holds the lock of a shard.  A run whose program is killed dies with it, and a new call
 first ends any process that is left of it.
 
-It returns 0 when every draw of the shard is there, 3 when a limit stopped it, 4 when a draw failed, 5 when another call holds the shard, and the code of the run otherwise (an
-exception, such as a failed comparison).
-A draw of the stream ``Rare`` whose followers separate the outcome has no maximum likelihood fit.  The
-run records it and goes on, up to ``SEPARATED`` such draws a shard (``rare-failures.md``).
+It returns 0 when every draw of the shard is there, 3 when a limit stopped it, 4 when a draw
+failed, 5 when another call holds the shard, and the code of the run otherwise (an exception, such
+as a failed comparison).
+A draw of the stream ``Rare`` whose followers separate the outcome has no maximum likelihood fit.
+The run records it and goes on, up to ``SEPARATED`` such draws a shard (``rare-failures.md``).
 
 ``<out>/shard-<i>.limits.json`` keeps the hours and CPU hours over all calls.
 A call that was interrupted is charged for the time that its last reading can have missed.  For a
