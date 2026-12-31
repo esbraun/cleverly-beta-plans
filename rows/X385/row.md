@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: built with its floors, waits for its independent review and for the replay; statistical
+status: built with its floors, cleverly-tmle PR 1392 (draft), review found the contrast rule too wide; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
-hold: waits for the independent review of the build and for the replay
-next: review of [the build](build-report.md) at 79bcda53; the [replay](replay/runner-brief.md) runs, and its reduction gets the [reading of sampled gates](evidence-review/sampled-gates/README.md) before any result is read; then main is merged and the hold cleared
+hold: the rule for contrasts must take in the bound of X334 ([review](evidence-review/x334-overlap/README.md)); also waits for the replay
+next: plan revision and build for contrasts of a yes/no outcome ([points](evidence-review/x334-overlap/README.md#what-the-plan-must-change)), repair of the study readers, then the reading of both replays ([brief](replay/runner-brief.md))
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: review of [the build](build-report.md) at 79bcda53; the [replay](replay/ru
 - 2026-12-31: [built](build-report.md) as codex/x385 at 79bcda53, floors included. All points stay, 158 of 603 compared intervals are withheld, 281 longitudinal and nine one-visit entries read 40 as not verified, all 628 final floors match main's record.
 - 2026-12-31: the [independent review of the build](evidence-review/build/README.md) finds the rule built as planned: no disagreement in 58,000 estimates and 46,000 model designs. One blocker, a crash with a fitted policy on a visit with a dose, is repaired, and so are gaps in the tests. The hold stays for the replay, the repair list and a reading of the repair. Gates with a fixed sample size get [their own rule](evidence-review/withheld-draws/README.md) for draws left out.
 - 2026-12-31: the campaign that measures the few-cluster minimums again is dropped (up to 800 CPU-hours): it could only lower floors, and [X413](../X413/scope.md) replaces them. The build stays as it is, with its entries at 40. The [replay](replay/runner-brief.md) goes on, because it checks intervals and study verdicts.
+- 2026-12-31: [review of the overlap with X334](evidence-review/x334-overlap/README.md): 1 major in the plan. With the bound of X334, now on main, differences of a yes/no outcome cover .96 to .99 where the means cover .36 to .71, so they should keep their interval. The plan needs a revision for contrasts. The replays run on.
