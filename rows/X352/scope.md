@@ -1,10 +1,10 @@
 # X352 Repair the ratio of two policies that differ on few rows
 
-Opened on 2026-12-28 by [X334](../X334/plan.md), whose search found it. Not triaged.
+Opened on 2026-12-28 by X334 (`8269e88d63:rows/X334/plan.md`), whose search found it. Not triaged.
 
 ## Finding
 
-A risk ratio of two policies that agree on most rows takes the Wald interval on the log scale. The outcomes in the rows where the policies differ decide it, and their skewness is not corrected. Numpy draws of the influence curve, 6,000 a law ([cells.py](../X334/evidence/cells.py)), over 4,074 laws. Samples in which one side of those rows shows a single outcome value are left out of the table. With them the lowest coverage is .449, because the curve holds nothing of that side's variance. X334 adds a bound on it for the difference only.
+A risk ratio of two policies that agree on most rows takes the Wald interval on the log scale. The outcomes in the rows where the policies differ decide it, and their skewness is not corrected. Numpy draws of the influence curve, 6,000 a law (cells.py (`8269e88d63:rows/X334/evidence/cells.py`)), over 4,074 laws. Samples in which one side of those rows shows a single outcome value are left out of the table. With them the lowest coverage is .449, because the curve holds nothing of that side's variance. X334 adds a bound on it for the difference only.
 
 | expected outcomes of the rarer kind, smaller side | laws | lowest coverage | laws under .93 |
 | --- | ---: | ---: | ---: |

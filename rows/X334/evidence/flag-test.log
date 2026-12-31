@@ -1,3 +1,0 @@
-22118 laws, 2189 drawn twice; rule as built, laws under .93, under .92, lowest: 7, 3, 0.891; nothing added: 1009, 829, 0.310; MOVER: 4069, 2930, 0.270
-  F  counts  flagged_mean  flagged_median  usual  usual92  usual_low  share94  under93  under92  lowest  share93  others  others_miss  any_miss  reported_lowest  passes
-1.3   20773         0.149             0.0  18827        1     0.9087   0.0027       17        8  0.8818   0.0008    1345        0.011    0.0912           0.8865   False

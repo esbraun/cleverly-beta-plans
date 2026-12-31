@@ -1,4 +1,0 @@
-cov 2 846 any rows 1000 | expected rows, risk, share of the variance: 90.0, 0.275, 0.54; 2.0, 0.525, 0.38; 72.0, 0.504, 0.05; 18.0, 0.431, 0.03
-cov 2 1928 early rows 1000 | expected rows, risk, share of the variance: 6.0, 0.240, 0.40; 70.0, 0.640, 0.37; 54.0, 0.202, 0.09; 200.0, 0.193, 0.05
-path 4 240 any rows 1000 | expected rows, risk, share of the variance: 12.6, 0.340, 0.49; 5.4, 0.576, 0.21; 50.4, 0.205, 0.15; 12.6, 0.070, 0.13
-path 4 112 cancel rows 1000 | expected rows, risk, share of the variance: 9.0, 0.481, 0.44; 9.0, 0.366, 0.41; 21.0, 0.173, 0.11; 84.0, 0.349, 0.03
