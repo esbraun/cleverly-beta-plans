@@ -46,3 +46,26 @@ I read each cited place in the code at `83bee4ba`.
 | 15. Test oracles | confirmed, major | Section 4 rewritten along the table of the report |
 
 No finding is disputed and none is made smaller. Two of the three rule changes (the scan by risk, the marks of a contrast) change what a user sees, so the plan goes back for the second round.
+
+## Round two ([report](independent-plan-review-2.md))
+
+I ran the report's script. It gives its first output lines digit for digit: 7.375 and 16.75 followers for the same fit in two orders, 11.303906 with the reviewer's fix. The rest of that script did not finish in two minutes. The laws behind it were run with the library in `sim3.py` and `visits4.py` instead.
+
+A blocker was still open after the last round, so the finer count is not amended again. The plan goes back to the two plain counts that the owner's rule names, and every safeguard of today stays.
+
+| finding | verdict | what the check found | change in rev 3 |
+| --- | --- | --- | --- |
+| 1. Sorting the data changes a mark | confirmed, blocker | reproduced | The reviewer's fix, unchanged: the crossing block enters by the needed fraction. Section 4, test 2, holds the example |
+| 2. A group with more than 25 followers disappears | confirmed, major | The law covers 0.78 in my run | No limit of 25 exists any more. The plain count fires in 29%, and the other samples cover 0.98. All five failing laws of the report behave so |
+| 3. The table misses its tolerance | confirmed, major | | No table any more |
+| 4. The evidence measured another mark | confirmed, major | | The study asks for both means and reads each one's final curve. The two counts, the limit's bias and the union are shown apart. X357 uses the population truth |
+| 5. The paired runs cannot clear higher floors | confirmed, major | | No longitudinal floor goes. The question moves to [X418](../X418/scope.md) |
+| 6. A wrong clustered mark can pass | confirmed, major | | Clustered fits have their own quiet laws and their own control. A law with no shown interval fails. No safeguard is retired on this study |
+| 7. The edge check leaves bad silent samples | confirmed, major | | A sentence in place of `experimental`, and the 0.83 goes on the evidence page |
+| 8. Mapping | confirmed, minor | read in the code | Four lines of the mapping corrected |
+| 9. Repeats | confirmed, minor | | The order and the even case are stated |
+| 10. Comparisons | confirmed, minor | | `assumptions` excluded too, by name, with a test |
+| 11. Warning replay | confirmed, minor | | The missing `OutcomeTailWarning` is an allowed difference |
+| 12. Counts and budget | confirmed, minor | | New study, priced again |
+
+**What no reviewer has read:** the two plain counts in the exact form of `evidence/rev3/simple.py`, and their runs. The parts are the owner's rule, the reviewer's fix for ties, the line of 12 from rev 1, and 2 standard deviations for outcomes that are not yes/no. The study decides whether the caution is printed.
