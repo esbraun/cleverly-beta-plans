@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Give AdaptiveIPTW contrasts of two policies the hidden variance](scope.md)
-status: plan rev 2 ready, waits for the reading of its amendment; statistical, with X384
+status: plan rev 2 cleared by independent review; statistical, with X384
 owner: local builds (plan), branch codex/x396-plan
-next: the reviewer of rev 1 reads the amendment ([check](independent-plan-review-check.md)), then the build after X352 is merged
-hold: no build until plan rev 2 is read and X352 is merged
+next: the build, after X352 is merged, from the plan with the reviewer's line on ties ([reading](independent-plan-review-repeat.md)), which the builder reads first
+hold: no build until X352 is merged
 ---
 
 ## Log
@@ -17,3 +17,4 @@ hold: no build until plan rev 2 is read and X352 is merged
 - 2026-12-31: [plan](plan.md) rev 1 for this row and X384: each policy's own residuals give the hidden variance of a contrast, and the median over splits takes complete variances. In 100 fits a case, coverage goes from .68 to .85 up to .98 to 1.00. Intervals get wider, 263 times in the worst fit. No return of `supported`.
 - 2026-12-31: [independent review](independent-plan-review.md) of rev 1: 0 blockers, 2 majors, 4 minors. The rule and its price are right: a repeated fit gets the length that one split has today. The screen cannot see the added variance, and repeated estimates of two static arms change though the plan says not.
 - 2026-12-31: [plan](plan.md) rev 2 takes all six findings. The screen has three fault laws with main's interval as the control that must fail, and static arms are in scope. The rule and its price are unchanged.
+- 2026-12-31: [reading of the amendment](independent-plan-review-repeat.md): cleared. All six findings are closed. One new minor finding, fixed in the plan by the reviewer: predictions that are 0 up to solver residue decided the added variance.
