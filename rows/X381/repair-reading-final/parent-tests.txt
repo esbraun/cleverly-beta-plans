@@ -1,0 +1,32 @@
+parent src\cleverly\__init__.py
+newtests
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+998 {'factor': 1000.0, 'scale': 'difference'} FAIL ZeroDivisionError float division by zero 3017
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+998 {'factor': 10000.0, 'scale': 'difference'} FAIL ZeroDivisionError float division by zero 3017
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 534, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(534) = 23.1. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+998 {'factor': 1000.0, 'scale': 'log_ratio'} FAIL DataError the scores 'S' and 'Z' are too close for one fit to tell 2755
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 5.33e+03, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(5.33e+03) = 73. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+998 {'factor': 10000.0, 'scale': 'log_ratio'} FAIL DataError the scores 'S' and 'Z' are too close for one fit to tell 2755
+parent\src\cleverly\data\causal_data.py:841: DataWarning: dropped 1 constant or duplicated covariate(s): ['S']
+  built = cls._build(
+1010 {'scale': 'difference', 'first': 'W', 'rank': 2} FAIL DataError the scores 'S' and 'Z' are too close for one fit to tell 2755
+parent\src\cleverly\data\causal_data.py:841: DataWarning: dropped 1 constant or duplicated covariate(s): ['S']
+  built = cls._build(
+1010 {'scale': 'log_ratio', 'first': 'W', 'rank': 6} PASS
+1010 {'scale': 'log_ratio', 'first': 'S', 'rank': 7} FAIL DataError the scores 'S' and 'Z' are too close for one fit to tell 2755
+1026 {'first': [0.0, 0.5, 2.0], 'second': [0.0, -0.5, -2.0], 'ranks': (2, 5), 'scale': 'difference'} FAIL ZeroDivisionError float division by zero 3017
+1026 {'first': [0.0, 0.5, 2.0, 2.0], 'second': [1.0, 0.0, 0.0, 3.0], 'ranks': (3, 7), 'scale': 'difference'} PASS
+1026 {'first': [0.0, 0.5, 2.0], 'second': [0.0, -0.5, -2.0], 'ranks': (2, 5), 'scale': 'log_ratio'} FAIL DataError the scores 'S' and 'Z' are too close for one fit to tell 2755
+1026 {'first': [0.0, 0.5, 2.0, 2.0], 'second': [1.0, 0.0, 0.0, 3.0], 'ranks': (3, 7), 'scale': 'log_ratio'} FAIL DataError the scores 'S' and 'Z' are too close for one fit to tell 2755
+1045 {} FAIL DataError the scores 'S' and 'Z' are too close for one fit to tell 2755
+1061 {'form': 'apart', 'scale': 'difference'} FAIL ZeroDivisionError float division by zero 3017
+1061 {'form': 'close', 'scale': 'difference'} FAIL ZeroDivisionError float division by zero 3017
+1061 {'form': 'apart', 'scale': 'log_ratio'} FAIL ZeroDivisionError float division by zero 3017
+1061 {'form': 'close', 'scale': 'log_ratio'} FAIL ZeroDivisionError float division by zero 3017
+1085 {} FAIL ValueError The truth value of an array with more than one element i 1098
+1101 {} PASS

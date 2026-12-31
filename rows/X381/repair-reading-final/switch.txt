@@ -1,0 +1,28 @@
+tmle src\cleverly\__init__.py
+switchprobe
+g 5.960464477539063e-08 delta 1.5543122344752192e-15 weight 4 shift 0.0 exact 5.329070518200732e-16
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 2.5, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(2.5) = 1.58. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+held True own 0 eps missed 7.829e+07 eps share 1.043e-07 ratio inf -> 0 stock 2.0 experimental -7.105391041e-16 SE 1.6483e-23 True
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 2.5, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(2.5) = 1.58. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+direct 3.0 experimental 5.329107721e-16 SE 1.7164e-25 True
+g 5.960464477539063e-08 delta 1.5543122344752192e-15 weight 8 shift 0.0 exact 9.868649107779148e-16
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 4.5, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(4.5) = 2.12. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+held True own 0 eps missed 1.566e+08 eps share 2.086e-07 ratio inf -> 0 stock 2.0 experimental -3.947440158e-16 SE 3.4624e-23 True
+tmle/tests/unit/test_score_silent_cells.py:47: WeightingWarning: wt are whole numbers averaging 4.5, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(4.5) = 2.12. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  study = CausalStudy(
+direct 3.0 experimental 9.868669747e-16 SE 2.1367e-24 True
+g 0.25 delta 6.661338147750939e-16 weight 1 shift 1.35e-12 exact -1.9427684261245316e-16
+held True own 15.83 eps missed 15.36 eps share 8.542e-15 ratio 0.970378 -> 0 stock 2.0 experimental -7.077671782e-16 SE 5.328e-16 True
+direct 3.0 experimental -1.804112415e-16 SE 5.2775e-16 True
+g 0.25 delta 6.661338147750939e-16 weight 1 shift 1.4e-12 exact -2.1380809261245327e-16
+held True own 16.42 eps missed 15.36 eps share 8.781e-15 ratio 0.935749 -> 0 stock 2.0 experimental -7.21644966e-16 SE 5.5225e-16 True
+direct 3.0 experimental -1.804112415e-16 SE 5.4724e-16 True
+g 0.25 delta 6.661338147750939e-16 weight 1 shift 1.5e-12 exact -2.528705926124533e-16
+held True own 17.59 eps missed 15.36 eps share 9.888e-15 ratio 0.873354 -> 0 stock 2.0 experimental -7.355227538e-16 SE 5.9136e-16 True
+direct 3.0 experimental -2.220446049e-16 SE 5.8638e-16 True
+g 0.25 delta 6.661338147750939e-16 weight 1 shift 1.6e-12 exact -2.9193309261245323e-16
+held True own 18.77 eps missed 15.36 eps share 4.324e-15 ratio 0.818751 -> 0 stock 2.0 experimental -8.187894807e-16 SE 6.3043e-16 True
+direct 3.0 experimental -2.775557562e-16 SE 6.2538e-16 True
