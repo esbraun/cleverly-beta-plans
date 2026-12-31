@@ -811,3 +811,10 @@
 {"study": 15, "n": 10, "first": 881, "last": 953, "reads": 20, "empty": 0, "eligible": 20, "maximum": 0.26015304, "switches": [], "errors": [], "cpu": 65.389}
 {"study": 15, "n": 10, "first": 961, "last": 1033, "reads": 20, "empty": 0, "eligible": 20, "maximum": 0.27812781, "switches": [], "errors": [], "cpu": 64.912}
 {"study": 15, "n": 10, "first": 1041, "last": 1113, "reads": 20, "empty": 0, "eligible": 20, "maximum": 0.25905368, "switches": [], "errors": [], "cpu": 61.863}
+{"study": 15, "n": 10, "first": 1121, "last": 1193, "reads": 20, "empty": 0, "eligible": 20, "maximum": 0.26887431, "switches": [], "errors": [], "cpu": 65.837}
+{"study": 15, "n": 10, "first": 1201, "last": 1273, "reads": 20, "empty": 0, "eligible": 20, "maximum": 0.25938064, "switches": [], "errors": [], "cpu": 68.392}
+{"study": 15, "n": 10, "first": 1281, "last": 1353, "reads": 20, "empty": 0, "eligible": 20, "maximum": 0.2622218, "switches": [], "errors": [], "cpu": 94.825}
+{"study": 15, "n": 10, "first": 1361, "last": 1433, "reads": 20, "empty": 0, "eligible": 20, "maximum": 0.25948807, "switches": [], "errors": [], "cpu": 102.794}
+{"study": 15, "n": 10, "first": 1441, "last": 1513, "reads": 20, "empty": 0, "eligible": 20, "maximum": 0.29994832, "switches": [], "errors": [], "cpu": 77.342}
+{"study": 15, "n": 10, "first": 1521, "last": 1593, "reads": 20, "empty": 0, "eligible": 20, "maximum": 0.27984098, "switches": [], "errors": [], "cpu": 72.204}
+{"study": 15, "n": 10, "first": 1601, "last": 1673, "reads": 20, "empty": 0, "eligible": 20, "maximum": 0.24827603, "switches": [], "errors": [], "cpu": 67.429}
