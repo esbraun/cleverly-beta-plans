@@ -1,0 +1,5 @@
+tmle src\cleverly\__init__.py
+full
+{'columns': 3.0, 'rank': 3.0, 'out_of_span': 1.6105007468441054e-15, 'score_norm': 1.4311468676808658e-18, 'reduced': 0.0} experimental 1.3877787807814456e-18
+assess_score copy in compare refused
+targeting_curve copy in compare refused
