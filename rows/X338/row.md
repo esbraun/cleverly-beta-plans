@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: built and reviewed (cleverly-tmle PR 1377), audit clear, the declared run passes, the registration is being read
+status: built and reviewed (cleverly-tmle PR 1377), audit clear, the declared run passes, the registration is read and answered
 owner: local builds (build)
-next: answer the reading of the registration (cleverly-tmle a660306b), then full CI and the merge
-hold: no merge until the registration has been read
+next: full CI at cleverly-tmle 55f68a92, then the merge and X54's rerun
 ---
 
 ## Log
@@ -24,3 +23,4 @@ hold: no merge until the registration has been read
 - 2026-12-31: [reading of the repairs](repairs-reading.md): 2 blockers on the run script, 1 major, 1 minor. The five earlier findings are closed or partly closed. The rest is [answered](repairs-answers.md): the script survives an interruption, and the rounding shortcut of the library stays, with a bound in the plan. No library line changed, so the run starts on this row's own check, in cleverly-tmle ba043e62.
 - 2026-12-31: the declared run started. Shards 2 and 6 stopped at failed draws of Rare, the stream without a gate. An [amendment](rare-failures.md), written before any result was read, says which fits may fail and how each counts: 21 named draws of Rare, none in a stream with a gate. An [independent reading](rare-reading.md) clears it, with 2 minors, both answered there.
 - 2026-12-31: [the declared run](run-result.md) is complete: 416,000 pairs, 133 CPU-hours, all 58 gates pass, 21 failed draws, all named in advance. The study is registered on today's main in cleverly-tmle a660306b. An independent reading of the registration comes before the full CI.
+- 2026-12-31: [reading of the registration](registration-reading.md): 0 blockers, 5 majors, 4 minors, in texts and one test. All [answered](registration-answers.md) in cleverly-tmle 55f68a92. The hold is lifted for the full CI. A named warning for intervals that a small reach keeps goes to X413.
