@@ -1,0 +1,25 @@
+tmle import verified
+floors 628 396
+plain matched decisions ('influence_curve', 'experimental', True, True) max delta 1.2261944041871975e-05
+max psi/node/ci [8.326672684688674e-17, 7.318364664277155e-19, 1.1465859211384766e-05, 1.2261944041871975e-05]
+empty full/delete ('LongitudinalError', "no unit of positive weight followed regimen 'a' through time 2 while remaining in the study, so no unit there can be regressed on or weighted. The regimen is no") ('LongitudinalError', "no unit of positive weight followed regimen 'a' through time 2 while remaining in the study, so no unit there can be regressed on or weighted. The regimen is no")
+one matched decisions ('sparse_arm_plugin', 'experimental', True, True) max delta 0.00024785478501537783
+max psi/node/ci [0.0, 0.0, 0.00024785478501537783, 5.9574923515492983e-05]
+39 matched decisions ('unmeasured_estimand_plugin', 'experimental', True, True) max delta 1.609823385706477e-15
+max psi/node/ci [1.609823385706477e-15, 9.75781955236954e-18, 1.609823385706477e-15, 1.609823385706477e-15]
+40 matched decisions ('influence_curve', 'experimental', True, True) max delta 1.4155343563970746e-15
+max psi/node/ci [1.1657341758564144e-15, 9.107298248878237e-18, 1.0547118733938987e-15, 1.4155343563970746e-15]
+unequal matched decisions ('influence_curve', 'experimental', True, True) max delta 1.226194548156756e-05
+max psi/node/ci [1.609823385706477e-15, 1.8973538018496328e-19, 1.1465860466353117e-05, 1.226194548156756e-05]
+compete matched decisions ('influence_curve', 'experimental', True, True) max delta 1.2261944041871975e-05
+max psi/node/ci [8.326672684688674e-17, 7.318364664277155e-19, 1.1465859211384766e-05, 1.2261944041871975e-05]
+hazard matched decisions ('influence_curve', 'experimental', True, True) max delta 1.2261944042871176e-05
+max psi/node/ci [1.9984014443252818e-15, 7.318364664277155e-19, 1.146585921041332e-05, 1.2261944042871176e-05]
+fixed matched decisions ('influence_curve', 'experimental', True, True) max delta 1.226194404196912e-05
+max psi/node/ci [3.3306690738754696e-16, 6.776263578034403e-19, 1.1465859211329255e-05, 1.226194404196912e-05]
+redraw matched decisions ('influence_curve', 'experimental', True, True) max delta 0.0033419040167665948
+max psi/node/ci [0.0033419040167665948, 3.2500309447391733e-07, 0.003276639913401991, 0.0032671078298492917]
+sdr matched decisions ('constant_node_plugin', 'experimental', False, False) max delta 1.01718807309914e-05
+max psi/node/ci [5.551115123125783e-17, 0.0, 8.492955578642825e-06, 1.01718807309914e-05]
+edge matched decisions ('influence_curve', 'experimental', True, True) max delta 7.561596874150478e-06
+max psi/node/ci [4.996003610813204e-16, 2.42861286636753e-16, 4.209351774309145e-06, 7.561596874150478e-06]

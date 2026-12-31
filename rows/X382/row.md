@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Read a node as constant from its rows of positive weight only](scope.md)
-status: X353 merged in (cleverly-tmle `f6d78641`), pull request 1386 open
+status: X353 merged in, its reading found one major, repaired in cleverly-tmle `ef7968fa`; pull request 1386 open
 owner: review thread (claude/project-thread-rqstxs)
-next: a read of the merge `f6d78641` and full CI, then merge
-hold: no merge until the conflict resolution in `f6d78641` is read by somebody other than its author
+next: a short reading of `ef7968fa` and full CI, then merge
+hold: no merge until `ef7968fa` is read by somebody other than its author
 ---
 
 ## Log
@@ -17,3 +17,5 @@ hold: no merge until the conflict resolution in `f6d78641` is read by somebody o
 - 2026-12-30: [independent review](independent-review.md) of the change: 0 blockers, 0 majors, 4 minors. Two fixed in `ef26b490`: a study module that patches the node solve crashed on the new argument, and the fold-average solve had no test. The merge with X353 was rehearsed and agrees with deletion.
 - 2026-12-30: [`ef26b490` read](fix-reading.md) by somebody other than its author: 0 blockers, 0 majors, 1 minor. The one-bin control used unit weights, so it could not see wrong weight values. Fixed in `aa2594d4`: it now has a disagreeing row of weight 0 and fails when the weights are lost.
 - 2026-12-31: X353 merged into the branch. The [comparison](evidence-review/build/compare.txt) was repeated on the merged tree against main `edd7cb45`: affected fits agree with deletion, all others equal main bit for bit, also at five folds (main now refuses one split of fewer). PR 1386 opened with `full-ci`.
+- 2026-12-31: [reading of the merge](merge-reading.md): 0 blockers, 1 major, 3 minors. Major, reproduced: the weights sum to all rows, so rows of weight 0 rescale the orders before they are rounded to nine digits. A group with a third of the mass and no follower could be lost, and the interval came out as .119 to .228 instead of .017 to .693. Repaired in `ef7968fa` in `boundary_loadings`, so for the iterated mean, the hazard fit and the cuts by cluster: the order is multiplied by the share of rows with positive weight. The factor is exactly 1 without such rows. A test on both algorithms fails without it.
+- 2026-12-31: minors. The scope page now separates a visit without events from a horizon without events. The one-bin control now expects zero iterations and unmoved predictions, and fails when the shared solve ignores the weights. The cluster cutoff at 39.5 is left as it is: both fits have the same count up to the last bit, main does the same, and it needs one exact weight. A tolerance would only move that point.
