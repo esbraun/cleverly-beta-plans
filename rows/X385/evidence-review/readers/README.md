@@ -35,3 +35,14 @@ Its page must say so in one sentence: the package now shows no interval for this
 ## Checks
 
 The reported counts and the 16 mutations were read, not run again. They are run on the final commit, together with the full suite.
+
+## Second part, reviewed on 2026-12-31
+
+Library `a113c90f`, [report](../../readers-report.md#part-ii-final-reader-report-after-review). **0 blockers, 0 majors, 0 minors.** All points above are closed.
+
+- One rule in `evidence/schema.py` serves every study. A constant level keeps its spread and has no limits and no p-value. Three studies ask for the retained diagnostic by an explicit argument, and none of them has a gate on it.
+- The comparison arms of `thin-node-supplement` keep their own spread.
+- A band that lacks exactly the constant-level members is a miss, and its pointwise control is unchanged. Another missing member still raises.
+- The extra change to the sizing of the thin-node pilot is right. A constant level keeps its point and spread, so it must not spend the bound on failed fits.
+
+On the merge with main (cleverly-tmle PR 1392 at `830b94d61c45`): 640 tests of the changed files and of provenance pass, the static tier passes (12,405), and Ruff is clean. The recount of the committed verdicts over all studies runs in the full CI of the pull request. The reported mutations were read and not run again.
