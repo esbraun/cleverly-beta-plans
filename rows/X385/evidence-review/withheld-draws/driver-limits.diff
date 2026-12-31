@@ -1,3 +1,46 @@
+--- a/rows/X385/replay/checkpoint_check.py
++++ b/rows/X385/replay/checkpoint_check.py
+@@ -13,6 +13,7 @@
+     )
+ replay.OUT = Path(sys.argv[2])
+ replay.OUT.mkdir(exist_ok=True)
++replay.cap = lambda: 3600
+ s = dict(study="default-simultaneous-bands", start="1082", end="1083", keys="2")
+ b = replay.Budget()
+ try:
+--- a/rows/X385/replay/extend.py
++++ b/rows/X385/replay/extend.py
+@@ -191,7 +191,9 @@
+ 
+ def available(budget):
+     used = budget.db.execute("select sum(n) from cpu").fetchone()[0]
+-    return 160 * 3600 - used + budget.limit - time.process_time()
++    import replay
++
++    return replay.cap() - used + budget.limit - time.process_time()
+ 
+ 
+ def export(out, items):
+@@ -383,7 +385,7 @@
+             return holds.report(out)
+         budget = None
+         try:
+-            if tasks and 160 * 3600 - used - time.process_time() >= 91:
++            if tasks and driver.cap() - used - time.process_time() >= 91:
+                 budget = driver.Budget()
+                 observe_only()
+             try:
+--- a/rows/X385/replay/follow-up.json
++++ b/rows/X385/replay/follow-up.json
+@@ -0,0 +1,8 @@
++{
++  "studies": [
++    "few-cluster-arm-means-cross-fitted-ltmle",
++    "few-cluster-cross-fitted-ltmle",
++    "few-cluster-floor-cross-fitted-ltmle"
++  ],
++  "first_run_cpu_seconds": null
++}
 --- a/rows/X385/replay/inject.py
 +++ b/rows/X385/replay/inject.py
 @@ -53,6 +53,7 @@
@@ -8,26 +51,16 @@
  
  
  def observe(on):
-@@ -65,6 +66,24 @@
+@@ -65,6 +66,14 @@
          availability.append((self.inference, bool(self.supplies_inference)))
  
      ParameterEstimate.__post_init__ = init
 +    interval = ParameterEstimate.plugin_interval.fget
 +
 +    def limits(self):
-+        low, high = interval(self)
-+        reads.append(
-+            (
-+                self.name,
-+                float(self.psi),
-+                float(self.plugin_std_error),
-+                float(low),
-+                float(high),
-+                self.inference,
-+                None if self.reference_df is None else float(self.reference_df),
-+            )
-+        )
-+        return low, high
++        df = None if self.reference_df is None else float(self.reference_df)
++        reads.append((self.name, self.inference, bool(self.supplies_inference), df))
++        return interval(self)
 +
 +    ParameterEstimate.plugin_interval = property(limits)
      if not on:
@@ -35,108 +68,70 @@
      from importlib import import_module
 --- a/rows/X385/replay/replay.py
 +++ b/rows/X385/replay/replay.py
-@@ -67,7 +67,71 @@
+@@ -15,6 +15,11 @@
+ 
+ import holds
+ 
++sys.path.insert(
++    0, str(Path(__file__).resolve().parents[1] / "evidence-review/withheld-draws")
++)
++import withheld  # noqa: E402
++
+ HERE = Path(__file__).resolve().parent
+ OUT = HERE.parent / "evidence" / "replay"
+ BASE = "edd7cb45c590c772503660c31868caca9dd77a6e"
+@@ -52,6 +57,7 @@
+         HERE.parent / "evidence-review/sampled-gates/worst.py",
+         HERE / "modules.txt",
+         HERE / "shards.csv",
++        HERE / "follow-up.json",
+         HERE / "additions.csv",
+         HERE.parent / "replay_gates.csv",
+         HERE.parent / "replay_gates.py",
+@@ -67,7 +73,22 @@
  
  def shards():
      with (HERE / "shards.csv").open() as f:
 -        return list(csv.DictReader(f))
 +        jobs = list(csv.DictReader(f))
-+    first = OUT / "first.json"
-+    if not first.exists():
-+        return jobs
-+    stopped = json.loads(first.read_text())["stops"]
-+    return [s for s in jobs if s["study"] in stopped]
++    return [s for s in jobs if s["study"] in follow()["studies"]]
 +
 +
-+def follow(source):
-+    """Move the finished first run's ledger here and take over its stopped studies.
++def follow():
++    """The studies and the CPU limit of this follow-up run, fixed by the commit."""
++    plan = json.loads((HERE / "follow-up.json").read_text())
++    assert plan["studies"] and set(plan["studies"]) <= withheld.CLUSTERED
++    return plan
 +
-+    The first run ends for good. Its STOP file blocks every command there.
-+    """
-+    from contextlib import closing
 +
-+    source = Path(source).resolve()
-+    first = OUT / "first.json"
-+    OUT.mkdir(parents=True, exist_ok=True)
-+    assert source != OUT.resolve() and not (source / "first.json").exists()
-+    if first.exists():
-+        assert json.loads(first.read_text())["source"] == str(source)
-+    else:
-+        assert not list(OUT.iterdir()), "the follow-up directory is not empty"
-+        assert not (source / "STOP").exists(), "the first run is on hold"
-+        assert (source / "extended.jsonl").is_file(), "the first run is not final"
-+        stops = holds.stopped(source)
-+        jobs = shards()
-+        assert stops and stops.keys() <= {s["study"] for s in jobs}
-+        for s in jobs:
-+            if s["study"] not in stops:
-+                assert (source / name(s)).with_suffix(".json").is_file(), name(s)
-+        with closing(
-+            sqlite3.connect(source / "extension.sqlite", isolation_level=None)
-+        ) as db:
-+            assert db.execute("select 1 from finished").fetchone()
-+        with closing(
-+            sqlite3.connect(source / "budget.sqlite", isolation_level=None)
-+        ) as db:
-+            # A writer that is still open would hold or take this lock.
-+            db.execute("begin exclusive")
-+            (source / "STOP").write_text("retired: the ledger moved to a follow-up\n")
-+            charged = db.execute("select sum(n) from cpu").fetchone()[0]
-+            db.rollback()
-+        assert charged
-+        temp = OUT / "first.partial"
-+        temp.write_text(
-+            json.dumps(
-+                {
-+                    "source": str(source),
-+                    "charged": charged,
-+                    "stops": stops,
-+                    "reduction": digest(source / "extended.jsonl"),
-+                },
-+                indent=2,
-+            )
-+            + "\n"
-+        )
-+        temp.replace(first)
-+    if (source / "budget.sqlite").exists():
-+        assert not (OUT / "budget.sqlite").exists()
-+        (source / "budget.sqlite").replace(OUT / "budget.sqlite")
-+    with closing(sqlite3.connect(OUT / "budget.sqlite")) as db:
-+        total = db.execute("select sum(n) from cpu").fetchone()[0]
-+    assert total >= json.loads(first.read_text())["charged"]
-+    print("FOLLOW", sorted(holds.stopped(source)), "charged", total)
++def cap():
++    """CPU seconds for this run: 160 hours less the first run's frozen ledger."""
++    spent = follow()["first_run_cpu_seconds"]
++    assert spent and 0 < spent < 160 * 3600, "enter the first run's frozen ledger"
++    return 160 * 3600 - spent
  
  
  def name(s):
-@@ -82,6 +146,7 @@
-     """Precharge CPU slices. A crash leaves the last reservation charged."""
- 
-     def __init__(self):
-+        assert not (OUT / "first.json").exists() or (OUT / "budget.sqlite").is_file()
-         self.db = sqlite3.connect(
-             OUT / "budget.sqlite", timeout=60, isolation_level=None
+@@ -100,7 +121,7 @@
+             return
+         self.db.execute("begin immediate")
+         left = (
+-            160 * 3600
++            cap()
+             - (self.db.execute("select sum(n) from cpu").fetchone()[0] or 0)
+             + self.limit
          )
-@@ -269,6 +334,9 @@
- 
-         extend.command(sys.modules[__name__], final=action == "final")
-         return
-+    if action == "follow":
-+        (source,) = args
-+        return follow(source)
-     jobs = shards()
-     if action == "list":
-         for s in jobs:
 --- a/rows/X385/replay/runner-brief.md
 +++ b/rows/X385/replay/runner-brief.md
 @@ -1,6 +1,6 @@
  # X385 replay from an empty directory
  
 -After the commit, replace the placeholder below with the full reviewed plans hash. Run from the parent of a clean plans checkout at that commit, a full BASE checkout and the pinned Linux CPython 3.13.7 environment in `env`. Use one local volume with working SQLite, flock and CPU limits. Leave Python assertions enabled. Start with an empty directory. Never import the former run's outputs, ledger or stamps.
-+After the commit, replace the placeholder below with the full reviewed plans hash. Run from the parent of a clean plans checkout at that commit, a full BASE checkout and the pinned Linux CPython 3.13.7 environment in `env`. Use one local volume with working SQLite, flock and CPU limits. Leave Python assertions enabled. Start with an empty directory. Never import another run's outputs, ledger or stamps, except through `follow` below.
++After the commit, replace the placeholder below with the full reviewed plans hash. Run from the parent of a clean plans checkout at that commit, a full BASE checkout and the pinned Linux CPython 3.13.7 environment in `env`. Use one local volume with working SQLite, flock and CPU limits. Leave Python assertions enabled. Start with an empty directory. Never import another run's outputs, ledger or stamps. This driver is for [the follow-up run](#the-follow-up-run) only.
  
  ```sh
  set -eu
-@@ -27,11 +27,31 @@
+@@ -27,11 +27,20 @@
  
  - `run` walks [shards.csv](shards.csv) in order, starting fresh screen and pair interpreters for each shard. Use this one dispatcher. `list` shows the individual shard commands and prices. A complete screen has 114 shards across 56 studies, 153,600 sampled keys and 68,800 known masks before any stops. The screen and pairs still project to **84.777 CPU-hours**. This includes 45 seconds per shard, 0.01 seconds per mask, 5% sampled pairs, 2.5% known flags and both sides of every thin-node mask. Planning rates are 14 seconds for longitudinal incremental, 2.7 for learned-regimen fold covariance, 0.28 for thin nodes and 1.1 elsewhere. No floor study, full gate fit or study regeneration is authorized.
  - `check` must print COMPLETE for each unstopped shard with matching key and pair counts. The driver compares the checkout's plans HEAD, BASE HEAD, Python and pinned package versions, hashes of the driver and its inputs including both ruling helpers, compressed digest, registered keys, seeds, outputs and pair completion. No version override exists. A mismatch, missing input, lock error, global STOP or nonzero infrastructure exit ends dispatch. Investigate before continuing.
@@ -146,32 +141,31 @@
  - `extend` is mandatory even for an empty queue. It checks the seal and completes eligible open screens once per shared stream, cheapest remaining cost first, with the rule off and probes recording flags. Charge remaining keys at the greater of 1.1 CPU-seconds and the sampled mean on-side time for planning. Use the same ledger throughout. The **160 CPU-hour** cap covers screens, pairs and extensions. It ends all fitting. A stream that cannot fit stays unresolved with its remaining price. Open private summaries also stay priced. No selectors or discretionary extensions.
  - `final` is the mandatory second reduction. It rechecks the seal, reads completed extension keys and seeds and recomputes exact readings without fitting. Use `extended.jsonl` for verdicts. The first assessment is provisional. A study stop persists in `<study>.stop`. Skip every remaining shard or stream of that study and continue the others through final. A failed off pass, changed control or failure, invalid band, other fatal reader error, known lost pass or failed exact reading requires review. The final command lists all stops together, suppresses every verdict of stopped studies and exits unsuccessfully for stops or unresolved gates. A committed red alone does not stop a study.
  
-+## Studies that the first run stopped
++## The follow-up run
 +
-+A class A study can write the diagnostic limits of an interval that the rule withholds. The driver of the first run stops it. Rule 7 of the [withheld-draw ruling](../evidence-review/withheld-draws/README.md) reads such a draw as withheld, and this driver records it. Do not restart the first run for it.
++This driver runs only the three clustered studies of [follow-up.json](follow-up.json), which the first run (`1baf1cba`) stops. They write the diagnostic limits of an interval that the rule withholds. Rule 7 of the [withheld-draw ruling](../evidence-review/withheld-draws/README.md) reads such a draw as withheld, for these studies only.
 +
-+1. Finish the first run: `run`, `check`, `reduce`, `extend` and `final`. The last command exits unsuccessfully because of the stops. Record its stops, stamp and charged seconds. The reviewer names the stops that a changed driver settles. All others stay stopped.
-+2. Check out the plans commit of the changed driver in a new checkout, so that `D` is new and empty, on the same volume. `OLD` is the first run's directory. Then, with the shell setup above:
-+
-+```sh
-+python "$R/replay.py" follow "$OLD"
-+python "$R/replay.py" run
-+python "$R/replay.py" check
-+python "$R/replay.py" reduce
-+python "$R/replay.py" extend
-+python "$R/replay.py" final
-+```
-+
-+- `follow` refuses a first run that is not final, that is on hold, or that still has a writer. It moves the ledger, so only one run can spend from the 160 CPU-hours, and it blocks the first run for good. Repeat it after an interruption. It copies no shard, stop or verdict.
-+- Every later command then reads only the studies that the first run stopped, each from its first shard.
-+- Take each study's verdicts from one run only: the follow-up for the studies in `first.json`, the first run for all others. Together they must give the full inventory of 56 studies. Keep both directories, and report the final ledger total once, because it includes the first run's charges.
++1. Finish the first run: `run`, `check`, `reduce`, `extend` and `final`. The last command exits unsuccessfully because of the stops. When no process of it is left, create a file `STOP` in its directory. It never runs again. Record its stops, its stamp and the sum of its ledger.
++2. Enter that sum as `first_run_cpu_seconds` in `follow-up.json`, by a reviewed commit. The driver refuses to fit without it. The limit of this run is 160 CPU-hours less that sum.
++3. Run the commands above at that commit, in a new checkout with an empty output directory. The nine shards need about 0.2 CPU-hours.
++4. Take the verdicts of these three studies from this run only, and all others from the first run. Together they must give the full inventory of 56 studies. A study that the first run stopped for another reason stays stopped. Report the sum of both ledgers.
 +
  ## Recovery and return
  
  After an infrastructure interruption keep the same directory, pins, commits, lock files, databases, sidecars, partials and ledger. Restore the shell setup through the import check, skip initialization and repeat only the interrupted command, then continue in order. Never clear a stop or reset a reservation. No second copy may spend the balance. On Linux verify a conflicting writer loses the nonblocking shard or extension lock, ledger reservations serialize, CPU limits take effect, a killed process leaves its precharge, SQLite survives interruption and resumed passes skip committed keys. Check the full committed row files and manifest parts are present before launch.
+--- a/rows/X385/replay/test_checkpoint.py
++++ b/rows/X385/replay/test_checkpoint.py
+@@ -21,6 +21,7 @@
+ def make(tmp, on):
+     driver = replay
+     driver.OUT = tmp
++    driver.cap = lambda: 3600
+     if os.name == "nt":
+         sys.modules["fcntl"] = SimpleNamespace(
+             flock=lambda *_: None, LOCK_EX=1, LOCK_NB=2
 --- a/rows/X385/replay/test_diagnostic.py
 +++ b/rows/X385/replay/test_diagnostic.py
-@@ -0,0 +1,240 @@
+@@ -0,0 +1,220 @@
 +"""A class A study that writes the diagnostic limits of a withheld interval."""
 +
 +import json
@@ -183,14 +177,16 @@
 +from cleverly.inference.influence import ParameterEstimate
 +
 +import bands
-+import holds
 +import inject
 +import replay
 +import streams
 +import worker
 +
-+NAME = "ey_regimen[rule]"
++SLUG = "few-cluster-cross-fitted-ltmle"
++NAME = "ey_regimen[treat then continue if l2 positive]"
++OTHER = "ate_regimen[treat then continue if l2 positive vs never]"
 +HELD = "constant_node_plugin"
++T18 = 2.10092204024096
 +
 +
 +@pytest.fixture(scope="module", autouse=True)
@@ -201,7 +197,9 @@
 +    ParameterEstimate.__post_init__, ParameterEstimate.plugin_interval = old
 +
 +
-+def estimate(status="influence_curve", df=18, name=NAME, value=0.5, variance=0.01):
++def estimate(
++    status="influence_curve", df=18, name=NAME, value=0.5, variance=0.01, alpha=0.05
++):
 +    return ParameterEstimate(
 +        name=name,
 +        psi=value,
@@ -211,6 +209,7 @@
 +        n_clusters=20,
 +        inference=status,
 +        reference_df=df,
++        alpha=alpha,
 +    )
 +
 +
@@ -236,7 +235,14 @@
 +    return row(estimate(HELD, None), **change)
 +
 +
-+def draw(on_rows, off_rows=lambda: [shown()], flag=True, band=False, family="equal"):
++def draw(
++    on_rows,
++    off_rows=lambda: [shown()],
++    flag=True,
++    band=False,
++    family="equal",
++    slug=SLUG,
++):
 +    db = sqlite3.connect(":memory:")
 +    db.execute("create table draws(id text primary key,data text)")
 +    r = {"family": family, "cell": NAME, "stream": "s", "state": "wait", "class": "A"}
@@ -255,7 +261,7 @@
 +        loop = {"draw": np.random.default_rng, "fit_one": fit, "rows_at": None}
 +        binding = [(0, True, 0, 0, loop, [r])]
 +        with patch.object(streams, "binding", return_value=binding):
-+            worker.run("study", 0, 1, on, db, smoke=not flag)
++            worker.run(slug, 0, 1, on, db, smoke=not flag)
 +    return json.loads(db.execute("select data from draws").fetchone()[0])
 +
 +
@@ -280,10 +286,9 @@
 +    assert d["on"]["moved"] == {NAME: HELD}
 +
 +
-+def twice(first, second):
-+    # The study reads two estimates of one name and writes one row.
-+    first.plugin_interval  # noqa: B018
-+    return [row(second)]
++def twice(e):
++    e.plugin_interval  # noqa: B018
++    return [row(e)]
 +
 +
 +CONTROLS = {
@@ -298,24 +303,51 @@
 +        "off_rows": lambda: [shown(ci_lower=float("-inf"))],
 +    },
 +    "one limit": {"on_rows": lambda: [withheld(ci_lower=shown()["ci_lower"])]},
-+    "wider": {"on_rows": lambda: [row(estimate(HELD, 5))]},
++    "still a t": {"on_rows": lambda: [row(estimate(HELD, 25))]},
 +    "status shown": {"on_rows": lambda: [row(estimate(df=None))]},
++    "other status": {
++        "on_rows": lambda: [row(estimate("jackknife_refit_plugin", None))]
++    },
++    "level 80%": {"on_rows": lambda: [row(estimate(HELD, None, alpha=0.2))]},
++    "level 80% before": {
++        "on_rows": lambda: [withheld()],
++        "off_rows": lambda: [row(estimate(alpha=0.2))],
++    },
++    "infinite truth": {
++        "on_rows": lambda: [withheld(truth=float("inf"))],
++        "off_rows": lambda: [shown(truth=float("inf"))],
++    },
++    "withheld before": {
++        "on_rows": lambda: [withheld()],
++        "off_rows": lambda: [row(estimate("jackknife_refit_plugin"))],
++    },
 +    "no t before": {
-+        "on_rows": lambda: [withheld(ci_lower=0.4)],
-+        "off_rows": lambda: [row(estimate(df=None))],
++        "on_rows": lambda: [withheld()],
++        "off_rows": lambda: [
++            row(estimate(df=None), ci_lower=0.5 - 0.1 * T18, ci_upper=0.5 + 0.1 * T18)
++        ],
++    },
++    "rescaled row": {
++        "on_rows": lambda: [withheld(estimate=1.0)],
++        "off_rows": lambda: [shown(estimate=1.0)],
++    },
++    "row not from a read": {
++        "on_rows": lambda: [dict(withheld(), estimand=OTHER)],
++        "off_rows": lambda: [dict(shown(), estimand=OTHER)],
 +    },
 +    "swapped twins": {
 +        "on_rows": lambda: [withheld(), shown()],
 +        "off_rows": lambda: [shown(), withheld()],
 +    },
-+    "shown twin": {"on_rows": lambda: twice(estimate(), estimate(HELD, None))},
-+    "withheld twin": {"on_rows": lambda: twice(estimate(HELD, None), estimate(df=30))},
-+    "another name": {
-+        "on_rows": lambda: [
-+            dict(shown(), ci_lower=0.31, ci_upper=0.69),
-+            row(estimate(HELD, None, name="b")),
-+        ],
-+        "off_rows": lambda: [shown(), row(estimate(name="b"))],
++    "read twice": {"on_rows": lambda: twice(estimate(HELD, None))},
++    "another output": {
++        "on_rows": lambda: [row(estimate(HELD, None, name="b"))],
++        "off_rows": lambda: [row(estimate(name="b"))],
++    },
++    "another study": {"on_rows": lambda: [withheld()], "slug": "longitudinal-mtp"},
++    "band row": {
++        "on_rows": lambda: [withheld(property=bands.S.FAMILY)],
++        "off_rows": lambda: [shown(property=bands.S.FAMILY)],
 +    },
 +    "no flag": {"on_rows": lambda: [withheld()], "flag": False},
 +    "band family": {"on_rows": lambda: [withheld()], "family": bands.S.FAMILY},
@@ -329,89 +361,47 @@
 +        draw(**case)
 +
 +
-+JOBS = [{"study": s, "start": "0"} for s in ("a", "b", "c")]
++def plan(tmp_path, **change):
++    with open(replay.HERE / "follow-up.json") as f:
++        value = dict(json.load(f), **change)
++    (tmp_path / "follow-up.json").write_text(json.dumps(value))
++    (tmp_path / "shards.csv").write_bytes((replay.HERE / "shards.csv").read_bytes())
++    return patch.object(replay, "HERE", tmp_path)
 +
 +
-+@pytest.fixture
-+def first(tmp_path):
-+    old = tmp_path / "old"
-+    old.mkdir()
-+    (tmp_path / "shards.csv").write_text("study,start\na,0\nb,0\nc,0\n")
-+    for s in "ac":
-+        (old / (s + "-0.json")).write_text("{}")
-+    holds.record(old, "b", "b-0 pair", "Class A rows differ")
-+    (old / "extended.jsonl").write_text("{}\n")
-+    for file, table in (("extension", "finished"), ("budget", "cpu")):
-+        db = sqlite3.connect(old / (file + ".sqlite"))
-+        db.execute(f"create table {table}(n real)")
-+        db.execute(f"insert into {table} values(3600)")
-+        db.commit()
-+        db.close()
-+    with (
-+        patch.object(replay, "OUT", tmp_path / "new"),
-+        patch.object(replay, "HERE", tmp_path),
-+    ):
-+        yield old
++def test_follow_up(tmp_path):
++    with plan(tmp_path, first_run_cpu_seconds=100 * 3600.0):
++        assert {s["study"] for s in replay.shards()} == worker.withheld.CLUSTERED
++        assert len(replay.shards()) == 9
++        assert replay.cap() == 60 * 3600
 +
 +
-+def test_follow(first):
-+    assert replay.shards() == JOBS
-+    replay.follow(first)
-+    assert replay.shards() == [JOBS[1]]
-+    db = sqlite3.connect(replay.OUT / "budget.sqlite")
-+    assert db.execute("select sum(n) from cpu").fetchone()[0] == 3600
-+    db.close()
-+    replay.follow(first)
-+    # The first run can spend nothing more.
-+    assert not (first / "budget.sqlite").exists()
-+    with (
-+        patch.object(replay, "OUT", first),
-+        patch.object(replay.sys, "argv", ["replay.py", "run"]),
-+        pytest.raises(holds.BudgetStop),
-+    ):
-+        replay.main()
++@pytest.mark.parametrize("spent", [None, 0, 160 * 3600])
++def test_no_ledger(tmp_path, spent):
++    with plan(tmp_path, first_run_cpu_seconds=spent), pytest.raises(AssertionError):
++        replay.cap()
 +
 +
-+def test_follow_interrupted(first):
-+    replay.follow(first)
-+    (replay.OUT / "budget.sqlite").replace(first / "budget.sqlite")
-+    with pytest.raises(AssertionError):
-+        replay.Budget()
-+    replay.follow(first)
-+    assert (replay.OUT / "budget.sqlite").is_file()
-+
-+
-+@pytest.mark.parametrize(
-+    "spoil",
-+    [
-+        lambda p: (p / "extended.jsonl").unlink(),
-+        lambda p: (p / "a-0.json").unlink(),
-+        lambda p: (p / "b.stop").unlink(),
-+        lambda p: (p / "STOP").touch(),
-+        lambda p: (replay.OUT.mkdir(), (replay.OUT / "a-0.json").touch()),
-+    ],
-+)
-+def test_follow_refuses(first, spoil):
-+    spoil(first)
-+    with pytest.raises(AssertionError):
-+        replay.follow(first)
-+    assert (first / "budget.sqlite").exists()
-+
-+
-+def test_follow_open_writer(first):
-+    db = sqlite3.connect(first / "budget.sqlite", isolation_level=None)
-+    db.execute("begin immediate")
-+    with (
-+        patch.object(
-+            replay.sqlite3,
-+            "connect",
-+            lambda p, connect=sqlite3.connect, **kw: connect(p, timeout=0, **kw),
-+        ),
-+        pytest.raises(sqlite3.OperationalError),
-+    ):
-+        replay.follow(first)
-+    db.close()
-+    assert not (first / "STOP").exists() and (first / "budget.sqlite").exists()
++@pytest.mark.parametrize("studies", [[], ["longitudinal-mtp"]])
++def test_other_studies(tmp_path, studies):
++    with plan(tmp_path, studies=studies), pytest.raises(AssertionError):
++        replay.shards()
+--- a/rows/X385/replay/test_sampled.py
++++ b/rows/X385/replay/test_sampled.py
+@@ -533,11 +533,12 @@
+     )
+     with (
+         patch.dict(sys.modules, resource=limits),
++        patch.object(replay, "cap", lambda: 50 * 3600),
+         patch.object(replay, "OUT", tmp_path),
+         patch.object(replay.time, "process_time", return_value=10),
+     ):
+         b = replay.Budget()
+-        assert calls and extend.available(b) == 160 * 3600 - 10
++        assert calls and extend.available(b) == 50 * 3600 - 10
+         b.tick(True)
+         assert b.db.execute("select sum(n) from cpu").fetchone()[0] == 10
+         b.db.close()
 --- a/rows/X385/replay/worker.py
 +++ b/rows/X385/replay/worker.py
 @@ -118,6 +118,7 @@
@@ -431,7 +421,7 @@
                  if on:
                      record["flag"] = bool(mask or inject.flags or bands.observations)
                      record["pair"] = record["flag"] or smoke
-@@ -168,7 +171,32 @@
+@@ -168,7 +171,34 @@
                          if "A" in record["classes"] and json.dumps(
                              a, default=convert, sort_keys=True
                          ) != json.dumps(b, sort_keys=True):
@@ -442,7 +432,9 @@
 +                                and not side["bands"]
 +                                and all(r["family"] != S.FAMILY for r in rows)
 +                                and all(f != S.FAMILY for f, _ in record["outputs"])
++                                and all(r.get("property") != S.FAMILY for r in a + b)
 +                                and withheld.moved(
++                                    slug,
 +                                    json.loads(json.dumps(a, default=convert)),
 +                                    b,
 +                                    side["reads"],
