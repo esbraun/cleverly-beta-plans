@@ -1,7 +1,0 @@
-ATT under fold targeting on main ef521ad4, trial seeds from 1000: law n V ev | fits | mean variance over simulated | covers
-bin 1000 2 1 | 300 | 0.99 | 0.940
-bin 200 10 0 | 300 | 1.22 | 0.963
-bin 200 10 1 | 300 | 1.17 | 0.967
-conf 100 10 0 | 298 | 1.71 | 0.983
-hetero 80 10 0 | 269 | 1.83 | 0.996
-wrong 200 10 0 | 300 | 1.49 | 0.940
