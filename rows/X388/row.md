@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [A working model refuses a covariate in extreme units as collinear](scope.md)
-status: plan rev 2 waiting for the reading of its amendment
+status: plan rev 2 final, ready to build
 owner: local builds (plan)
-next: a short reading of [rev 2](plan.md) against the [review checks](independent-plan-review-check.md), then the build. Statistical
+next: the build from [plan](plan.md) rev 2 with the two minors of the [repeat](independent-plan-review-repeat.md), then the independent review of the change. Statistical
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: a short reading of [rev 2](plan.md) against the [review checks](independen
 - 2026-12-30: [Rev 1](plan.md) waits for its independent review, after the [second attempt](second.md). The decision covers reports with rescued refits.
 - 2026-12-31: [independent review](independent-plan-review.md) of rev 1: 1 blocker, 1 major, 4 minors. The bootstrap decision is upheld. No study can be affected, checked on the full data. The placebo check of a rescued fit reports a false exact null, and a repair without a flag does as well.
 - 2026-12-30: [Rev 2](plan.md) answers all six findings. [Checks](independent-plan-review-check.md) support local refinement and the saved-fit fixes. Ready for implementation.
+- 2026-12-31: [repeat](independent-plan-review-repeat.md) of the independent review: rev 2 is cleared, 2 minors for the build.
