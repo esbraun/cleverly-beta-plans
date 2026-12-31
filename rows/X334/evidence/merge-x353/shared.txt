@@ -1,0 +1,18 @@
+tmle/src/cleverly/__init__.py
+E   FileNotFoundError: tests/canonical/ctmle_sequences/r_folds.csv.gz is missing. It holds R's selection folds for binary_learners, which the declaration step writes and commits; see tests/canonical/ctmle_sequences/README.md
+E   FileNotFoundError: tests/canonical/ctmle_sequences/r_folds.csv.gz is missing. It holds R's selection folds for binary_learners, which the declaration step writes and commits; see tests/canonical/ctmle_sequences/README.md
+E   RuntimeError: this lean checkout leaves out 3 committed files under tests/canonical/tmle3_stratified, such as tests/canonical/tmle3_stratified/interval-audit.parquet, and evidence is never written from a partial record. Bring them back first: git sparse-checkout add 'tests/canonical/tmle3_stratified/**'
+E   RuntimeError: this lean checkout leaves out 3 committed files under tests/canonical/tmle3_stratified, such as tests/canonical/tmle3_stratified/interval-audit.parquet, and evidence is never written from a partial record. Bring them back first: git sparse-checkout add 'tests/canonical/tmle3_stratified/**'
+E   RuntimeError: this lean checkout leaves out 3 committed files under tests/canonical/tmle3_stratified, such as tests/canonical/tmle3_stratified/interval-audit.parquet, and evidence is never written from a partial record. Bring them back first: git sparse-checkout add 'tests/canonical/tmle3_stratified/**'
+E     {'bound_flips': ''} != {'bound_flips': 'root_n_and_efficiency/static__n_2000@lo-hi;root_n_and_efficiency/static__n_2000@lo-lo;type_i_error/static__sharp_null@lo-lo'}
+E     {'disposition': 'neutral'} != {'disposition': 'moved'}
+E     {'reason': 'settled by full refit of 3 groups: no verdict moves under the refitted shipped intervals or at the R_a bound of the rest'} != {'reason': 'a verdict moves inside the R_a bound; listed for a targeted rerun'}
+E   FileNotFoundError: tests/canonical/thin_node_supplement/property-replicates.parquet
+FAILED tests/unit/test_support_rows.py::TestCases::test_a_case_classifies_to_its_own_row[C09.learners-canonical-ctmle-sequences-binary_learners]
+FAILED tests/unit/test_support_rows.py::test_a_collaborative_fit_that_sets_submodel_alpha_matches_no_row[C09.learners-canonical-ctmle-sequences-binary_learners]
+FAILED tests/unit/test_asymmetric_audit.py::test_the_pairing_finds_the_arms_of_a_stratum_effect
+FAILED tests/unit/test_asymmetric_audit.py::test_the_pairing_refuses_a_broken_identity
+FAILED tests/unit/test_asymmetric_audit.py::test_stratified_regeneration_replaced_the_identity_reference
+FAILED tests/unit/test_asymmetric_audit.py::test_each_recomputed_screen_row_matches_the_committed_rows[canonical-ltmle]
+FAILED tests/unit/test_thin_node_supplement_design.py::test_every_committed_truth_is_the_laws_own
+7 failed, 1703 passed, 157 warnings in 448.32s (0:07:28)

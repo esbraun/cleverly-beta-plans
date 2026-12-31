@@ -1,0 +1,6 @@
+tmle/src/cleverly/__init__.py
+E   Max relative difference among violations: 1.62612535e-09
+SKIPPED [1] tests\unit\test_longitudinal_memory_guard_joint.py:35: could not import 'torch': No module named 'torch'
+SKIPPED [3] tests\unit\test_x334_design.py:28: Design review needs the external diagnostic fit tables
+FAILED tests/unit/test_hazard_walk_blocks.py::test_the_one_block_fits_are_the_golden_fits
+1 failed, 1244 passed, 4 skipped, 823 warnings in 1103.37s (0:18:23)

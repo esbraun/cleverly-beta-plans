@@ -1,0 +1,1141 @@
+{
+ "iterative": {
+  "risk_regimen[hi @ t=1]": {
+   "psi": "c824a3b55ca1823f",
+   "influence_curve": "c3dde238e9a326753ffb64696ab835b3000818dd048f95880fb36d0c98dad49f",
+   "variance": "75e520ae4786f53e",
+   "std_error": "2647dcf7cc8e723f",
+   "ci": "719a585b2efc6b3fa71c86448692983f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "5dcfb2ace6878a4fcd98a55e7c046f57756465246f84a60197b347764d5eaf6b"
+   ],
+   "predictions": [
+    "76a8977c5e0770b5d7f71ca70f36aba5606972fa26eb5fd8905afde99b2c9395"
+   ]
+  },
+  "risk_regimen[hi @ t=2]": {
+   "psi": "6fba736a391ab83f",
+   "influence_curve": "ce51e2c1173b26de7a251a6f02b0d02b477a7a5bc21569cf90eb153c73f524dc",
+   "variance": "3a080ed8c31d293f",
+   "std_error": "a2cb5e6f97598c3f",
+   "ci": "05fa54861effb13f870543332d00c03f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "9cec95745d9bb1639b0494689c6c95db3e09a421440f68ae06da157cd5063118",
+    "3e580be8fb2ab542da389fce7544490ed72f57f9afb308f1666840c73cc30bfa"
+   ],
+   "predictions": [
+    "048f0e339d991238ab679958fc88e9a9d3740950d71742541989a0461191ba23",
+    "bb0ebd7f2ec3d5a564a35b98c8a94cdef00d47ebcc7ad2c8dee00bc481580778"
+   ]
+  },
+  "risk_regimen[hi @ t=3]": {
+   "psi": "051f503d61ccca3f",
+   "influence_curve": "42483cdff6358d7f93bf7f8e8f3826f9753bd513e57f021f1b586bc74ff37234",
+   "variance": "64d8a2a03c5f393f",
+   "std_error": "7b00fd3cf425943f",
+   "ci": "6051b0d7d431c63f0d8546f8a508d03f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "55b4f69c299a3050cf1e1e7496f304760ba83ca0fef321a9bbeb4a3bc7e850f8",
+    "da53abba45c2209455f18d09cdd105f924c6dd9e6b2496ec584126d6843d1b24",
+    "9f7ffccec92b1721c208e00c883ee4a17a35ebc9e62f950f7193753be30119a3"
+   ],
+   "predictions": [
+    "e4af67588df8ee0e5cb6f7a796ec322b976fa5cf3ecde238513c0c774ca3139b",
+    "de5cf1d69bd6473bf6249bc2df221d1294d7707d5bcc2b9d70cf31095812e86f",
+    "6922d0c8a162436716342bf5c52397052860a173f2fa2168646c1437ed5203ae"
+   ]
+  },
+  "risk_regimen[lo @ t=1]": {
+   "psi": "c824a3b55ca1823f",
+   "influence_curve": "a8880eb8ccec1e6106cb3f1c066dee9ff726cb41039550dfb0f523eaccc13e06",
+   "variance": "75e520ae4786f53e",
+   "std_error": "2647dcf7cc8e723f",
+   "ci": "719a585b2efc6b3fa71c86448692983f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "5dcfb2ace6878a4fcd98a55e7c046f57756465246f84a60197b347764d5eaf6b"
+   ],
+   "predictions": [
+    "cb0389e41a3cfcbcf67e0d1cf4a34f5325c113bfc8175ad8f3a782badeb9209f"
+   ]
+  },
+  "risk_regimen[lo @ t=2]": {
+   "psi": "0b165b576e4fb83f",
+   "influence_curve": "d409e3b0f69d55998d0cab6e5b74ae47f859a6b54b4eb75fc636e25855352094",
+   "variance": "63ea60e073df283f",
+   "std_error": "cf89c2a156368c3f",
+   "ci": "1d9feb7f1339b23f768f20aef913c03f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "9dd519e0637932501a0ce32a0c9df79265b2155b97e820f8fca59465fc1ba277",
+    "3e580be8fb2ab542da389fce7544490ed72f57f9afb308f1666840c73cc30bfa"
+   ],
+   "predictions": [
+    "b609bf3be68009713a43edbc1476638aeea0e3938091b63a47dcc3c6ebb73941",
+    "16af0179c2e2dee5a891b450b3dce9de2c5cbdf72575c3ddc549c5b64fc6b795"
+   ]
+  },
+  "risk_regimen[lo @ t=3]": {
+   "psi": "2b6cb362c710cb3f",
+   "influence_curve": "fc4e116d6feb426082b187cf997c52f71940ff2c55fc76fa0d934cb1ee8021b1",
+   "variance": "949eed5c4088383f",
+   "std_error": "5ef1e4d7dfcf933f",
+   "ci": "a3bb725b6887c63fd856ca6a441ed03f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "80fdfb19bb9585cd39ecf27f310c57e4f5377829198d532c10a3310beaa68b3c",
+    "c71b23a980d881bbe32117a70c80a12d32e3e014dec14f2957ca7e332577648c",
+    "9f7ffccec92b1721c208e00c883ee4a17a35ebc9e62f950f7193753be30119a3"
+   ],
+   "predictions": [
+    "45878f77d14b35afcb2790745caf194266fe36839f2a1202437232f77312b584",
+    "739a342809ffdc94997472772d3d126e98f2a963c4e6e532e6f9021182d9928d",
+    "467e78c47250a77b8446be993c495643def4dd88dc9849b7fe24c091b48037fc"
+   ]
+  },
+  "ate_regimen[hi vs lo @ t=1]": {
+   "psi": "0000000000000000",
+   "influence_curve": "415007e8df3925f35102050d4324dd7a5e3f846770b2b9318651de5fe8aea008",
+   "variance": "1423b73230d0613e",
+   "std_error": "1de4f0da0ae0273f",
+   "ci": "a73ef23342e582bfa73ef23342e5823f",
+   "pvalue": "000000000000f03f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "node": "1423b73230d0613e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "gross": "0000000000000000"
+  },
+  "ate_regimen[hi vs lo @ t=2]": {
+   "psi": "00cead73769a4abf",
+   "influence_curve": "35ab01c35aa51061cea4a452f0e93b14507a1080cae568a72072954557ef6c23",
+   "variance": "6a2e297bd533ce3e",
+   "std_error": "0bb4739a5db4903f",
+   "ci": "13b796ca09bea2bf2aba6f09ec4aa03f",
+   "pvalue": "60f2b6fa31bcee3f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "skew_t",
+   "node": "1423b73230d0613e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "60da27c64434313f",
+   "added": "60da27c64434313f",
+   "gross": "1970a947d334313f"
+  },
+  "ate_regimen[hi vs lo @ t=3]": {
+   "psi": "8049d358891961bf",
+   "influence_curve": "06929d867aaeddafa04c954fa47b0bb9ce03ac5563926ddbff1d66ee4954d50f",
+   "variance": "f2185acba858fa3e",
+   "std_error": "128e7495e4b4903f",
+   "ci": "a11f8763cf61a3bfdab0e6b184469f3f",
+   "pvalue": "5a7d5e707ec1ec3f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "skew_t",
+   "node": "1423b73230d0613e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "ffc32f8477982f3f",
+   "added": "ffc32f8477982f3f",
+   "gross": "71ef328794992f3f"
+  }
+ },
+ "one_step": {
+  "risk_regimen[hi @ t=1]": {
+   "psi": "0485ed565fa1823f",
+   "influence_curve": "1019f9163bcba47d595651222f4ef5c545ca7f3e568de9f35eacb233ede8a59e",
+   "variance": "63cc54b14786f53e",
+   "std_error": "c1b93df9cc8e723f",
+   "ci": "9fd1462a36fc6b3fb95ef7628692983f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "e91eb631dba80f8eb3d27fc53a43506a4b6d08ce2b26b7088b7e34006ef35263"
+   ],
+   "predictions": [
+    "76a8977c5e0770b5d7f71ca70f36aba5606972fa26eb5fd8905afde99b2c9395"
+   ]
+  },
+  "risk_regimen[hi @ t=2]": {
+   "psi": "315239221f1ab83f",
+   "influence_curve": "2aa155b6932c7c44e79dbc0b0378711c9755363a88e251647e9500b8185486bd",
+   "variance": "7441bcaa961d293f",
+   "std_error": "394b27f07d598c3f",
+   "ci": "16a25ef809ffb13ff9826cb11c00c03f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "d87ffc0126185629c01455dc2735732ace13aa854b9964daa1c63d9a4faeda98",
+    "46c8ba960fba525d6eac08d7e9893411cd65b29947ba1758e8c3dad3faf378b5"
+   ],
+   "predictions": [
+    "048f0e339d991238ab679958fc88e9a9d3740950d71742541989a0461191ba23",
+    "bb0ebd7f2ec3d5a564a35b98c8a94cdef00d47ebcc7ad2c8dee00bc481580778"
+   ]
+  },
+  "risk_regimen[hi @ t=3]": {
+   "psi": "ad79f4bc6bccca3f",
+   "influence_curve": "f1184feccf964340b371ec645db1b64ad9f7742c0099686eae16ef367110f02b",
+   "variance": "0222655e4a5f393f",
+   "std_error": "9e29bcb1f925943f",
+   "ci": "f6b4ba01de31c63f893e40e0ab08d03f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "404e720b174de6ad6fd2d66c55973239824a89a1a3dd314a31236af05e4a5694",
+    "f42a8db3d62fa232d1eb14ae915c1d8e44dfc7c2699db52abe045e1080e1ecb5",
+    "d67dcbfce0496bebb1ab4378dcd5d14080a7be39c25d6bc9bfd69bf74017876f"
+   ],
+   "predictions": [
+    "e4af67588df8ee0e5cb6f7a796ec322b976fa5cf3ecde238513c0c774ca3139b",
+    "de5cf1d69bd6473bf6249bc2df221d1294d7707d5bcc2b9d70cf31095812e86f",
+    "6922d0c8a162436716342bf5c52397052860a173f2fa2168646c1437ed5203ae"
+   ]
+  },
+  "risk_regimen[lo @ t=1]": {
+   "psi": "0485ed565fa1823f",
+   "influence_curve": "89535a1052d466b367e72ea38b98852405d653cd229f4ee6356eea0eb5d2f1a9",
+   "variance": "63cc54b14786f53e",
+   "std_error": "c1b93df9cc8e723f",
+   "ci": "9fd1462a36fc6b3fb95ef7628692983f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "e91eb631dba80f8eb3d27fc53a43506a4b6d08ce2b26b7088b7e34006ef35263"
+   ],
+   "predictions": [
+    "cb0389e41a3cfcbcf67e0d1cf4a34f5325c113bfc8175ad8f3a782badeb9209f"
+   ]
+  },
+  "risk_regimen[lo @ t=2]": {
+   "psi": "54d46e636b4fb83f",
+   "influence_curve": "dfa92b3fa55357e064d532da0cfce3b05904754dcce72dd8c6a1932078018496",
+   "variance": "d99fc9806cdf283f",
+   "std_error": "841f407352368c3f",
+   "ci": "886e2a701139b23faa8e739ef713c03f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "689c7d28931d653f9dda4bc0a012d13e11ac99f2418e99075e3c2ff9cf1b89dd",
+    "46c8ba960fba525d6eac08d7e9893411cd65b29947ba1758e8c3dad3faf378b5"
+   ],
+   "predictions": [
+    "b609bf3be68009713a43edbc1476638aeea0e3938091b63a47dcc3c6ebb73941",
+    "16af0179c2e2dee5a891b450b3dce9de2c5cbdf72575c3ddc549c5b64fc6b795"
+   ]
+  },
+  "risk_regimen[lo @ t=3]": {
+   "psi": "9792be419d10cb3f",
+   "influence_curve": "47322046f72438d32684112b1836ccfe9dc867d45fcae7e2157f377459f826ee",
+   "variance": "3a0347404688383f",
+   "std_error": "54f78d38e2cf933f",
+   "ci": "8428d4653e87c63f2a072611301ed03f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "1423b73230d0413e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "287f2a6eaa9f881eb01a4c2ccef3c9032c4e9810c60fefe900a3f9f5b098f9eb",
+    "7a2b6f86530979ba6148f633c269cf6316c26efc4e5c82c760bf1f700fabf4a2",
+    "d67dcbfce0496bebb1ab4378dcd5d14080a7be39c25d6bc9bfd69bf74017876f"
+   ],
+   "predictions": [
+    "45878f77d14b35afcb2790745caf194266fe36839f2a1202437232f77312b584",
+    "739a342809ffdc94997472772d3d126e98f2a963c4e6e532e6f9021182d9928d",
+    "467e78c47250a77b8446be993c495643def4dd88dc9849b7fe24c091b48037fc"
+   ]
+  },
+  "ate_regimen[hi vs lo @ t=1]": {
+   "psi": "0000000000000000",
+   "influence_curve": "662f6893e47f85e2533b652cc151a9ba45bf7326350466ffd2e6a4ddfae816e6",
+   "variance": "1423b73230d0613e",
+   "std_error": "1de4f0da0ae0273f",
+   "ci": "fdb588223fe582bffcb588223fe5823f",
+   "pvalue": "000000000000f03f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "node": "1423b73230d0613e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "gross": "0000000000000000"
+  },
+  "ate_regimen[hi vs lo @ t=2]": {
+   "psi": "8011c19a20a64abf",
+   "influence_curve": "6ab5df9eb57048d787978b16add6cd59b584a1c1422ff40636998ab334c14ade",
+   "variance": "6ac063da2f1dce3e",
+   "std_error": "1866eb005db4903f",
+   "ci": "46c50cbe68bea2bfd38ef24dc84aa03f",
+   "pvalue": "e2c6e240a4bbee3f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "skew_t",
+   "node": "1423b73230d0613e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "d94fd3d07034313f",
+   "added": "d94fd3d07034313f",
+   "gross": "92e55452ff34313f"
+  },
+  "ate_regimen[hi vs lo @ t=3]": {
+   "psi": "803a8632610c61bf",
+   "influence_curve": "fe2e634fab02eb2d47c2bc21c9a6ac6710aee2bd265a95699f3e831345c3aefd",
+   "variance": "9eefffe1085cfa3e",
+   "std_error": "eb467caae2b4903f",
+   "ci": "385350afcd60a3bfb6cfecf618489f3f",
+   "pvalue": "9488884cf9c3ec3f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "skew_t",
+   "node": "1423b73230d0613e",
+   "weights": "6d732af1696131d4ce30ab850bbcc541bf198973d6c240417063027ad3bbe2fe",
+   "hidden": "cf24bf7e03982f3f",
+   "added": "cf24bf7e03982f3f",
+   "gross": "4150c28120992f3f"
+  }
+ },
+ "503": {
+  "risk_regimen[treated @ t=1]": {
+   "psi": "f789fef01fe7c33f",
+   "influence_curve": "26dd3e36397954a6ed088b8c9dc5e4bd3d7ef66e432e4eb687769af6797fc3d4",
+   "variance": "8cb1c6049b463c3f",
+   "std_error": "6b6e29a31e45953f",
+   "ci": "f25d975cf474be3f6d22ccee6cafc93f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "99473a2a28c7d50c551e277c361a11aa9507b080122d3de1eb95426fea9c2b29"
+   ],
+   "predictions": [
+    "08cbd893850704deb54a35771ec7b95606dd90c8601fcdc18c6fd70f81facd89"
+   ]
+  },
+  "risk_regimen[treated @ t=2]": {
+   "psi": "6a88e5394bb6d53f",
+   "influence_curve": "6001c7684f900f9b6c904b2c07acb0aef394eb6898776cdb0f1b9d2513566352",
+   "variance": "2ac1daa921214b3f",
+   "std_error": "7260526ed8769d3f",
+   "ci": "ba2397c2b342d23fb422739af573d93f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "133c5f038ffd19e3c5e34af9acb6ea671f0396765469740847c6dc6d44da368f",
+    "4e830959b1930d8ac4f2df7a8e2b9a3203ab9487f47a23d068d70dc35f77c74d"
+   ],
+   "predictions": [
+    "20c271c59b5a4dc27eebecdb34cb565646e18af6ec73e0b453a4ed2df5057d39",
+    "218576642a53ee8fc5072344732b5372d5c9e23cf8e1623b9194f3011ad6d061"
+   ]
+  },
+  "risk_regimen[treated @ t=3]": {
+   "psi": "715cc211cebfe23f",
+   "influence_curve": "717fcb73d8fe3aa17facd28478132f5380f84fc9fd874b25f9950dd549fe2ddd",
+   "variance": "9f08cdbe9348513f",
+   "std_error": "c6f500a31ea1a03f",
+   "ci": "ed18738166ade03fefd41f4af4bae43f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "d404923c7b58520ec64815a111228fc2c23ba1cf26be20d0c5ffd8eb32c29825",
+    "00a67ef93fa473bd3a4edf3333ff5acc722890c138bbf969b4e83c21fea70667",
+    "d040db6e85c1d6b3df662d05dbef63407d678d15c72425fb816d78dbb5476ed6"
+   ],
+   "predictions": [
+    "a7613f44b270422d039b6fba5394c7cf3016d46711dbaedc892b4e5e13eb3f04",
+    "50227d0b030e9f40dbc487bf55f9d4f6752c90301a163f502774f3ad997c1ae5",
+    "a770873c51502adf41cf8b956a939e8f6240eb583cc0c2f27f61cb680e2a84e2"
+   ]
+  },
+  "risk_regimen[treated @ t=4]": {
+   "psi": "6616be67c72bea3f",
+   "influence_curve": "6ea34ab629172ad3fcb6597d9381d95ad9567d7d33921a4ba6f807141540f330",
+   "variance": "d2e59c0403124d3f",
+   "std_error": "b7114e9501809e3f",
+   "ci": "f7823ccc5b11e83faa020e4745d0eb3f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "64399f07ccd54c7809b2563ddba9f7bb52489524b45709c39fba97dcf55580bc",
+    "d5f15a63653268a58c35f132eca4f4c6767da0766af0c59c8e936e7f4b17653e",
+    "7aa9ea2d99605486cf9aa2e86ee9d5d5eb197698bfca5db90a6a6a74dce1e1e6",
+    "b441d211e3c4f8291f66b0d7404cf1249f6aa405f0d49e988e3b5d2c3fc989ce"
+   ],
+   "predictions": [
+    "07866ea2dfd731c35590da7004714a05539f750aec457cdc18c529333b8b75f9",
+    "01c2b9604156033e370055f9109765a1ff6e336a45b66e890df45d1edca2b196",
+    "045616f200d0709b673ee1423db4ac11489e7a0e43cee84d64f6e269b7f2a9fb",
+    "7094f8f52a352bbc66fc2b864210498942a126f15934e4c131bd36658e007463"
+   ]
+  },
+  "risk_regimen[control @ t=1]": {
+   "psi": "3122e6579182c13f",
+   "influence_curve": "e17414d2301ca95ed646b5abcdb0f14fbab830ee8af5d6825536ece432aae3f2",
+   "variance": "fe4e12c1a4d43e3f",
+   "std_error": "34340d98cb35963f",
+   "ci": "c86efff7907cb93f8a5732f079b1c73f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "99473a2a28c7d50c551e277c361a11aa9507b080122d3de1eb95426fea9c2b29"
+   ],
+   "predictions": [
+    "08cbd893850704deb54a35771ec7b95606dd90c8601fcdc18c6fd70f81facd89"
+   ]
+  },
+  "risk_regimen[control @ t=2]": {
+   "psi": "4d2213239785d23f",
+   "influence_curve": "6c1bb8b526b90ea343cf640db60eeb6a210b6566fcb837815f5e8f9dfae3cee6",
+   "variance": "14534c4a672d4d3f",
+   "std_error": "93c948c55c8e9e3f",
+   "ci": "dad102ff7006ce3f305460ce9c79d63f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "133c5f038ffd19e3c5e34af9acb6ea671f0396765469740847c6dc6d44da368f",
+    "4e830959b1930d8ac4f2df7a8e2b9a3203ab9487f47a23d068d70dc35f77c74d"
+   ],
+   "predictions": [
+    "20c271c59b5a4dc27eebecdb34cb565646e18af6ec73e0b453a4ed2df5057d39",
+    "218576642a53ee8fc5072344732b5372d5c9e23cf8e1623b9194f3011ad6d061"
+   ]
+  },
+  "risk_regimen[control @ t=3]": {
+   "psi": "e05976a35fd9e13f",
+   "influence_curve": "fe20e68719b5145a5da70adb8ebd74742014843fca1a2e7ea609712a66a3f1a1",
+   "variance": "2471579c6b79553f",
+   "std_error": "0da209fa4089a23f",
+   "ci": "636be53ec01cdf3f443800f64d11e43f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "d404923c7b58520ec64815a111228fc2c23ba1cf26be20d0c5ffd8eb32c29825",
+    "00a67ef93fa473bd3a4edf3333ff5acc722890c138bbf969b4e83c21fea70667",
+    "d040db6e85c1d6b3df662d05dbef63407d678d15c72425fb816d78dbb5476ed6"
+   ],
+   "predictions": [
+    "a7613f44b270422d039b6fba5394c7cf3016d46711dbaedc892b4e5e13eb3f04",
+    "50227d0b030e9f40dbc487bf55f9d4f6752c90301a163f502774f3ad997c1ae5",
+    "a770873c51502adf41cf8b956a939e8f6240eb583cc0c2f27f61cb680e2a84e2"
+   ]
+  },
+  "risk_regimen[control @ t=4]": {
+   "psi": "4a36f4bb6ccbea3f",
+   "influence_curve": "4b0e3f22776e9944fcd08081a87bc13157b15d17f55be1a3c1564439a5b78dd4",
+   "variance": "8f8aeed68cb4503f",
+   "std_error": "89ae44354d59a03f",
+   "ci": "fa1e0b8b0679e83f8f4c0f23ad80ec3f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "64399f07ccd54c7809b2563ddba9f7bb52489524b45709c39fba97dcf55580bc",
+    "d5f15a63653268a58c35f132eca4f4c6767da0766af0c59c8e936e7f4b17653e",
+    "7aa9ea2d99605486cf9aa2e86ee9d5d5eb197698bfca5db90a6a6a74dce1e1e6",
+    "b441d211e3c4f8291f66b0d7404cf1249f6aa405f0d49e988e3b5d2c3fc989ce"
+   ],
+   "predictions": [
+    "07866ea2dfd731c35590da7004714a05539f750aec457cdc18c529333b8b75f9",
+    "01c2b9604156033e370055f9109765a1ff6e336a45b66e890df45d1edca2b196",
+    "045616f200d0709b673ee1423db4ac11489e7a0e43cee84d64f6e269b7f2a9fb",
+    "7094f8f52a352bbc66fc2b864210498942a126f15934e4c131bd36658e007463"
+   ]
+  },
+  "ate_regimen[control vs treated @ t=1]": {
+   "psi": "303ec3c8742493bf",
+   "influence_curve": "2629e04d862098ed6073f32e1edf9685f182231543e8f91c848782554df02437",
+   "variance": "604d3f5049894d3f",
+   "std_error": "f84cd6e353be9e3f",
+   "ci": "49aa221ce6c4b3bf89fd223de66ca53f",
+   "pvalue": "7f6283968628e13f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000"
+  },
+  "ate_regimen[control vs treated @ t=2]": {
+   "psi": "e83093b6a085a9bf",
+   "influence_curve": "c25e3db116d3e2207e1d314cf5b8d7abcaba6994e3b938aad7af33b978eff078",
+   "variance": "713e070c121d5c3f",
+   "std_error": "51c486a57935a53f",
+   "ci": "fcb5b86db8a1c0bf401da6fb9f6ea03f",
+   "pvalue": "707e740e43a9cd3f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000"
+  },
+  "ate_regimen[control vs treated @ t=3]": {
+   "psi": "205280c9cdcd9cbf",
+   "influence_curve": "12d14e1a4045829477c56e2e00f2fb98bfaceec862a0b5a035894536d5489262",
+   "variance": "1af4069c5a5f633f",
+   "std_error": "1232f4f5eee5a83f",
+   "ci": "639ba3c25170bfbf9874e5904314b13f",
+   "pvalue": "2edf9a2c0903e23f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000"
+  },
+  "ate_regimen[control vs treated @ t=4]": {
+   "psi": "80fcc386aaf4933f",
+   "influence_curve": "4d09289b328e8bd2953eeec789c9862f620a759932aeb8dee8d4ecd161466d8f",
+   "variance": "540bdc4c3c3c5f3f",
+   "std_error": "c0ee79affc5aa63f",
+   "ci": "4a31996b25c3b1bfe31d65ee8aa9ba3f",
+   "pvalue": "721170b17209e53f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000"
+  }
+ },
+ "504": {
+  "risk_regimen[treated @ t=1]": {
+   "psi": "3aae184c4ebbc23f",
+   "influence_curve": "caa0e840a8ff5382df75932b034254b0bbe10e6f4872edc1fca22ba553e746a9",
+   "variance": "b0d1d90d7ca03e3f",
+   "std_error": "fde8b408fa22963f",
+   "ci": "5fbf80e63ddcbb3f31ff526cf4d3c83f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "d44d7bc6cdd0808297ec6d07d78fd9770c05522441f7f528c584c374ed3c0476"
+   ],
+   "predictions": [
+    "5d39bffe894d514501dcf71beae7b54c5a218c0777591e643549f26c12ef8fbb"
+   ]
+  },
+  "risk_regimen[treated @ t=2]": {
+   "psi": "35ae184c4ebbc23f",
+   "influence_curve": "ef14f9e2e6715cea65378c2cd5c3bba8d58a8b40199b2db01a9d5baf4aa5c394",
+   "variance": "ed192c740613413f",
+   "std_error": "d2cb8383ee5f973f",
+   "ci": "62d5a50c9064bb3fb2c0b9a6b335c93f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "4a11f3d3862c0c3f",
+   "weights": "494c9c6f58e7edd78e1feea0ee9bfef25e95ab0b356e7516340cdbc246b690ef",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "870066965b10a888667ea9bf52281487c23435f3bcf1e033b7195773843d02a7",
+    "e61b018275e1b46f828e90d6b55736d0e75569f4416fc8aa9397bacf34267c1a"
+   ],
+   "predictions": [
+    "1c2058ba8ae5de0f6b1d687472fb49f3192c320bd8b2877aab9eb3e91e6c1c22",
+    "8598ab5eee7201868f8df02484c7d771fdaaea8debc4e760d0ae79e2dd5ed84d"
+   ]
+  },
+  "risk_regimen[treated @ t=3]": {
+   "psi": "c675c28fa38adb3f",
+   "influence_curve": "b2ecca8de396fcf91afaf11e8c84786cf7ca93faa7dd11efae3c1eee55d7446a",
+   "variance": "41a1a312fcfd563f",
+   "std_error": "5514af48172ea33f",
+   "ci": "e8df77d9d3f8d63ffd457ec6f626e03f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "4a11f3d3862c0c3f",
+   "weights": "494c9c6f58e7edd78e1feea0ee9bfef25e95ab0b356e7516340cdbc246b690ef",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "106aa92ec5f79f86281a04ebdcda8368252658a818e3b7e6b6cb49cf7c205278",
+    "504d2035a547a888ab955b5fd6951677a84c87f78e5a38a188a52f07aaa0ad50",
+    "ed1c7f261376e121d58d504eeab523d04732c7ed8d75388f64bcb79516c1b053"
+   ],
+   "predictions": [
+    "27f95f011f08ff7741e3ec68afbecb33a16c93decba9358b2a2f63f3d5a3d591",
+    "6c2fc37abe47348f0d0d2573c4e8b6bd9e44b0c42ed1d4176d44ee31cb775091",
+    "1e4e8e8e1a5ffb21e27f160d17e57070a473a4e7b6f70cb21c47980c820771c7"
+   ]
+  },
+  "risk_regimen[treated @ t=4]": {
+   "psi": "acc5b389449dea3f",
+   "influence_curve": "836386aea8110db5077316ce10f6dcfddc46b391a45d596de0f8567899a15d12",
+   "variance": "991d31e1eccf523f",
+   "std_error": "5eb8bb496659a13f",
+   "ci": "81e6ecea9925e83f417d2ed7e06bec3f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "4a11f3d3862c0c3f",
+   "weights": "494c9c6f58e7edd78e1feea0ee9bfef25e95ab0b356e7516340cdbc246b690ef",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "e91c67228f97b19b432be2e27af7c2f1e466af2cb06410a69c6365b8f39589cd",
+    "0e95290362efa60d7ff5456e2037263bef07ac450d773134f0c9f997988bfab0",
+    "4ba21069b53bdbfbd24fe0d5f84118133f46b6c07fdc227d998d3b8c03834838",
+    "f1b396b1250a2726ba896bcdf1a015fd6115537ae065de5cb0cc064d69762c43"
+   ],
+   "predictions": [
+    "4f3d5d59d1383ab685e1f5a8882fab7144de6e09e6950e23ab4ee4867e805c78",
+    "04c42d5e7386cb92ac3478c71c0c653ea388918d680b80606feccc9c5c641c1f",
+    "d3d716b31291e54877a9b1e596ce78fd3644bb914fdf5cdde712b86e1fb47a73",
+    "905d672ea506f6f6696cabc5c7f74082ff8fb71b394dad03bb6ac3da3b00404a"
+   ]
+  },
+  "risk_regimen[control @ t=1]": {
+   "psi": "58de84023629c33f",
+   "influence_curve": "a0e4230c8f369826a59f5afb9f3c60be9135043681c9d53d81ca3768ea9f0c2b",
+   "variance": "01a96ef13297403f",
+   "std_error": "b3432d51900a973f",
+   "ci": "6364f6e5bf57bc3fcea330c27a83c93f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "d44d7bc6cdd0808297ec6d07d78fd9770c05522441f7f528c584c374ed3c0476"
+   ],
+   "predictions": [
+    "5d39bffe894d514501dcf71beae7b54c5a218c0777591e643549f26c12ef8fbb"
+   ]
+  },
+  "risk_regimen[control @ t=2]": {
+   "psi": "b58613cf6d02d53f",
+   "influence_curve": "7842f29cd4cf74e813fa2f9882b4e2495afd5cf9b18a594bb718c84d54681b67",
+   "variance": "9890de8cb0334e3f",
+   "std_error": "f1f7377e84169f3f",
+   "ci": "430aeed51164d13fa5cf71c83efad83f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "870066965b10a888667ea9bf52281487c23435f3bcf1e033b7195773843d02a7",
+    "e61b018275e1b46f828e90d6b55736d0e75569f4416fc8aa9397bacf34267c1a"
+   ],
+   "predictions": [
+    "1c2058ba8ae5de0f6b1d687472fb49f3192c320bd8b2877aab9eb3e91e6c1c22",
+    "8598ab5eee7201868f8df02484c7d771fdaaea8debc4e760d0ae79e2dd5ed84d"
+   ]
+  },
+  "risk_regimen[control @ t=3]": {
+   "psi": "149239b7fb70e03f",
+   "influence_curve": "526e4ca1530ba714e2cf9d4e0e57f89791eb04ab75b2b0e58472ce9cb3ef94c7",
+   "variance": "1205c39168b6533f",
+   "std_error": "e4cd2ddd6fc2a13f",
+   "ci": "b47daaf3c98adc3f0de5ab3e7198e23f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "106aa92ec5f79f86281a04ebdcda8368252658a818e3b7e6b6cb49cf7c205278",
+    "504d2035a547a888ab955b5fd6951677a84c87f78e5a38a188a52f07aaa0ad50",
+    "ed1c7f261376e121d58d504eeab523d04732c7ed8d75388f64bcb79516c1b053"
+   ],
+   "predictions": [
+    "27f95f011f08ff7741e3ec68afbecb33a16c93decba9358b2a2f63f3d5a3d591",
+    "6c2fc37abe47348f0d0d2573c4e8b6bd9e44b0c42ed1d4176d44ee31cb775091",
+    "1e4e8e8e1a5ffb21e27f160d17e57070a473a4e7b6f70cb21c47980c820771c7"
+   ]
+  },
+  "risk_regimen[control @ t=4]": {
+   "psi": "a03bd04bd034e93f",
+   "influence_curve": "dfa8b53fd1ed996e38c4e85e5bbd36db4e2d9a5c0043237cee04592ae15c50a7",
+   "variance": "e66717dd01df523f",
+   "std_error": "98bce8415960a13f",
+   "ci": "370b30587dd6e63fe81a91041218eb3f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "e91c67228f97b19b432be2e27af7c2f1e466af2cb06410a69c6365b8f39589cd",
+    "0e95290362efa60d7ff5456e2037263bef07ac450d773134f0c9f997988bfab0",
+    "4ba21069b53bdbfbd24fe0d5f84118133f46b6c07fdc227d998d3b8c03834838",
+    "f1b396b1250a2726ba896bcdf1a015fd6115537ae065de5cb0cc064d69762c43"
+   ],
+   "predictions": [
+    "4f3d5d59d1383ab685e1f5a8882fab7144de6e09e6950e23ab4ee4867e805c78",
+    "04c42d5e7386cb92ac3478c71c0c653ea388918d680b80606feccc9c5c641c1f",
+    "d3d716b31291e54877a9b1e596ce78fd3644bb914fdf5cdde712b86e1fb47a73",
+    "905d672ea506f6f6696cabc5c7f74082ff8fb71b394dad03bb6ac3da3b00404a"
+   ]
+  },
+  "ate_regimen[control vs treated @ t=1]": {
+   "psi": "80070c9bed796b3f",
+   "influence_curve": "6214ca58aa9e6bae299b39ef54ab6f3203b1c43e456281a7dcafcaa5ebceda39",
+   "variance": "57e5cf9d38e84f3f",
+   "std_error": "108da6181af49f3f",
+   "ci": "77a39caab0cbadbfbcbc56d813c9b03f",
+   "pvalue": "c831e2309c42ed3f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000"
+  },
+  "ate_regimen[control vs treated @ t=2]": {
+   "psi": "355f0e528d49c73f",
+   "influence_curve": "49c1b5deca216f3a235939769b439c08f956792a4f3043221f8d15b42125f113",
+   "variance": "6018e1e99fa3573f",
+   "std_error": "38de4d39b372a33f",
+   "ci": "14a93a02ed25bb3f2193f07dd457d03f",
+   "pvalue": "f20f91a6f450d73e",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "node": "4a11f3d3862c0c3f",
+   "weights": "494c9c6f58e7edd78e1feea0ee9bfef25e95ab0b356e7516340cdbc246b690ef",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "gross": "0000000000000000"
+  },
+  "ate_regimen[control vs treated @ t=3]": {
+   "psi": "88b9c27a4f5db53f",
+   "influence_curve": "5041ac5f27edfebbbb21fdc60691c1399e5a291c9f1e2b6991854c6861811fda",
+   "variance": "ab27f4a61558653f",
+   "std_error": "8f5256b06c22aa3f",
+   "ci": "20cb16e83da091bf20cd36d38c3dc73f",
+   "pvalue": "fc8c58f365aaba3f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "node": "4a11f3d3862c0c3f",
+   "weights": "494c9c6f58e7edd78e1feea0ee9bfef25e95ab0b356e7516340cdbc246b690ef",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "gross": "0000000000000000"
+  },
+  "ate_regimen[control vs treated @ t=4]": {
+   "psi": "c0a038de4387a6bf",
+   "influence_curve": "874c8257d233e233a210373a98389863aef2ddddad3fbe3af9485d05cfabc166",
+   "variance": "f16f1fb33fd9623f",
+   "std_error": "949b92212a8fa83f",
+   "ci": "bcebeb4cf78cc1bf1ad2bc7a2e30ab3f",
+   "pvalue": "3777c52e825ad73f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "node": "4a11f3d3862c0c3f",
+   "weights": "494c9c6f58e7edd78e1feea0ee9bfef25e95ab0b356e7516340cdbc246b690ef",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "gross": "0000000000000000"
+  }
+ },
+ "505": {
+  "risk_regimen[treated @ t=1]": {
+   "psi": "098febd9967fc13f",
+   "influence_curve": "94baa7ded3d61ffd22541ecf6834e7dea058766593887fb861a182307f0561e0",
+   "variance": "7b41efcc76fb3b3f",
+   "std_error": "0f65a7b3c828953f",
+   "ci": "0328dad397dbb93f1bd4ff86e95ac73f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "06660274fc82b2ef39b410a8f0a6eff102ee9647195314d01599b0991a8a5cab"
+   ],
+   "predictions": [
+    "3fdd336710e7323ab4432fe0074c38c8d6211282b59b78fb9d2a49214a938096"
+   ]
+  },
+  "risk_regimen[treated @ t=2]": {
+   "psi": "2449fa69987fc13f",
+   "influence_curve": "cbee27a9668913bb8561932843a9e791f74cb5cc4aa91f2a37f59210f45091ae",
+   "variance": "2a0263450d6c3f3f",
+   "std_error": "98b75fa6126c963f",
+   "ci": "37fb6c00b762b93f3153324caebfc73f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "node": "72e706afbf850b3f",
+   "weights": "f0f2a26c1369b74821b7f3aafab12031310fcdb0987831d9f2f06b79be36fc9d",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "7a39681176526eb1b2c21f1f27b84d025c95599affb89ee8f53c27eee4b1dbb8",
+    "5fd869aba95570d2b9b0386dadd2cbb48e1adb9b5f400ce17798c24035538fe6"
+   ],
+   "predictions": [
+    "acf9f9165aa9d28030124708eafbc2c9be840a328ef291155e37cdc7c42a3780",
+    "4feca5b1e627e06aef6802e1c40546f5f18e419b19a3b16cdbc31293c55d5828"
+   ]
+  },
+  "risk_regimen[treated @ t=3]": {
+   "psi": "c906472a4fe3d93f",
+   "influence_curve": "f5b0b83019cdd95885ba4ac07329a79ad3c5550ada4cb2afffa27b759067fe00",
+   "variance": "442c1793f6ab553f",
+   "std_error": "501e2584049fa23f",
+   "ci": "01fb12d2807bd53fbaa5c74a3a8cde3f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "51019ff324facf9df7806cd14230e1c316abf67b5e6763c021ca9a837e09f7cf",
+    "5fd869aba95570d2b9b0386dadd2cbb48e1adb9b5f400ce17798c24035538fe6",
+    "dc053b3d88fc6225b6a0fd4d7517d9b3c33a2a708bd23d2c831941c204fa0d14"
+   ],
+   "predictions": [
+    "fe33d5f11c886c366dd9e66c318c43b33495a41ede112b690fd9119e58aa52ab",
+    "ed1fe59fed83b94510b63d07eae62b30e07dd92353bd8cda91e7f1e75198f87f",
+    "5fa92e93930edd8bca2c2a50054d21a90d40048e9b194a0c78d46c4bbc576971"
+   ]
+  },
+  "risk_regimen[treated @ t=4]": {
+   "psi": "d9ef33c77fbbe83f",
+   "influence_curve": "96551ea3ce2a72899af005255a17d7b22b712b6c2b4765409632c64763007530",
+   "variance": "aab1971bd691563f",
+   "std_error": "a4c3a4ecc500a33f",
+   "ci": "bc9c34923a26e63f4decdc5919ccea3f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "9e54b92970d91a095041cb0c34d0666fc98845c8d2e415b4b55ee61ce18591e6",
+    "5fd869aba95570d2b9b0386dadd2cbb48e1adb9b5f400ce17798c24035538fe6",
+    "0d7c791649361b106ea799d3087e4d86d8e0541fc4753d6389aa088c3a094147",
+    "fe04e5ba6d098de477f91f61b0e0ebb927f19c2bafc59d90ea2087a80896a53e"
+   ],
+   "predictions": [
+    "762247ad9240e851bc971d298ee5f3fd33e3d2866e0532630db6dd46cefea05c",
+    "400944fee4c715ce0a93f4a921462f17f3a2efa0f60eae5a81c98cece7032804",
+    "d431ef6f6089367729b1715f353d6ea3da0b759859c95054d017e7aeb54cfd35",
+    "2f2a7713f2e773398e673dc78de7b15dd6eca90df0aa712ea6efb6db4c451e1e"
+   ]
+  },
+  "risk_regimen[control @ t=1]": {
+   "psi": "667119d206ebc73f",
+   "influence_curve": "9fd749c2cd7ecc39629387014875f48b05984036c2ac086d550cd07c8bb13cd4",
+   "variance": "fb68a79808bc423f",
+   "std_error": "27acab331a7c983f",
+   "ci": "8a9b671ca97cc23fec7439601880ce3f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "a287b8dd14bbfba98dd93379eeb83f4f1a6541352d704fbc62d586264dcb491b"
+   ],
+   "predictions": [
+    "d131b4b6ad188495212ebd6b35a8307b64192b0a62012b7deab4b5ad6a96a59d"
+   ]
+  },
+  "risk_regimen[control @ t=2]": {
+   "psi": "f4e579dee6a4d83f",
+   "influence_curve": "c475dde3299d285fd525a1d984cbccee26059e7089a8f72f902f0569871e5237",
+   "variance": "f95ac3aed3c34f3f",
+   "std_error": "47eb37a5dbe19f3f",
+   "ci": "6545d6900adfd43fc7b34f8a64a5dc3f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "fbd4fdf735fa1dce96ccace5ed7ba3f130f508a1b9e5615e96a55afac565d7dd",
+    "a435a958bea81b35c81b5678a20c33cc2235f975ea76eda006b5100669256166"
+   ],
+   "predictions": [
+    "80ad41475df354f8a65396b9ec4bffe0956c75d9bc9fc36936167ac373e9286c",
+    "d075041da07872e1ae44e00d2405ec1f166974213ef83955fa0e100d79f20c4c"
+   ]
+  },
+  "risk_regimen[control @ t=3]": {
+   "psi": "c912b7c26159e33f",
+   "influence_curve": "7023910f298e1d21ea5bf0d200268235e83769aec0cbbd0b4615f686692ea160",
+   "variance": "5a75aef09741523f",
+   "std_error": "a8f331a04617a13f",
+   "ci": "774a634e2235e13f713e4787475fe53f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "ad24cb1d25e069e6dc07572b27a50bae3c2ff71f59e417a954c00f0b02db957e",
+    "5bd057304513c0f396a77dcebe66c9a72953486e59069df0ce5cd9e87ebbc12a",
+    "b259cd8950b3a405c34ca55287783e7bf70c583e3d8495e04077c4677f38e01f"
+   ],
+   "predictions": [
+    "01baef537a463bca076e223e2617a992f84315363b387fd2b37e51e751ecf547",
+    "ff46afd5e45fb5f8ada57833c04365c6b5d1bce88ae6ad1227885082c0b46a36",
+    "9ef3a15f8fb0eedd6173e5d96589c256b984963ea52588e4b5f74b4bf962d3e0"
+   ]
+  },
+  "risk_regimen[control @ t=4]": {
+   "psi": "773b8036eee7eb3f",
+   "influence_curve": "8f614ab009ffcb93fb9de1c9238e341d5ae53473522efd31970aed8c9905e924",
+   "variance": "704a14c161a6463f",
+   "std_error": "fc3eb0a10cec9a3f",
+   "ci": "71eaf440e2f4e93f44781889cb4aed3f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "f8c079e21e8089edd00e8e49dc66639cc26bdd82bfa42b7a22b264feaf8f4ad8",
+    "d795f254b0a9824002007814346e4afe2e28fd7281b79ac06f231d84e54a1111",
+    "917e08a38e9daba0499a21c8835594c9cc544b982cbb361ca858c439b4ddb12b",
+    "54c67580425257c4a471b603520dcc862d34ae9c62213719358ae0f5aabf6e32"
+   ],
+   "predictions": [
+    "76c174c078f37c72ab0c9f084b6d553b75258471f8dd333a8ffac09bd2d6e118",
+    "fefd55bb8bc2487296ecf93fb54605cf7c861998cf03a1606f6c0bba73e0aad3",
+    "fcef75b835c0b44ff6becf04a53f67591f1c9a7f65d1fb0e79c996d52ba474c8",
+    "3e2a36ac236361116182921e3737670f2380eb5e1713405bcb5749da7f5c5383"
+   ]
+  },
+  "ate_regimen[control vs treated @ t=1]": {
+   "psi": "7489b7e0bfada93f",
+   "influence_curve": "b86e08f5af4dc8d5848ebfdadbd738b4553940f14adc7809926f70bc3fed10b6",
+   "variance": "ee651d5d4460503f",
+   "std_error": "1172879eda2fa03f",
+   "ci": "bc2f0920a62289bf63f5fa1d10dfbc3f",
+   "pvalue": "458deec39741bd3f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000"
+  },
+  "ate_regimen[control vs treated @ t=2]": {
+   "psi": "c482f95235cacf3f",
+   "influence_curve": "11aef681d42cfe9e17d016fbcecfa73b7bb736133d841a3b7951c17833fd9955",
+   "variance": "51405eb822be573f",
+   "std_error": "f39f1cf1977da33f",
+   "ci": "e483d30299fdc53f77a5637d2f90d43f",
+   "pvalue": "b377f883e62b243e",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "node": "72e706afbf850b3f",
+   "weights": "f0f2a26c1369b74821b7f3aafab12031310fcdb0987831d9f2f06b79be36fc9d",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "gross": "0000000000000000"
+  },
+  "ate_regimen[control vs treated @ t=3]": {
+   "psi": "923d4eb6e89ec93f",
+   "influence_curve": "6d476c1dd6d7f83ac4824ed83c8434aa43ba2afac5c286371ab6d3e9c94e57cf",
+   "variance": "2c6872e4f3f5633f",
+   "std_error": "4be9f5affc45a93f",
+   "ci": "a1d554eb28edb93f4dc8f4519ccad23f",
+   "pvalue": "583bb57a8ae1153f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000"
+  },
+  "ate_regimen[control vs treated @ t=4]": {
+   "psi": "f05c627a7363b93f",
+   "influence_curve": "ed3ae2e94bb6e2ef4cc857229864bd4f566ce59b59100b2e0f233ba8e7164913",
+   "variance": "812eae5e71f8603f",
+   "std_error": "9920e054b54da73f",
+   "ci": "4838acc7c53c853f86ef3c286c6dc83f",
+   "pvalue": "3410f6fe74829d3f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "mover",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000"
+  }
+ },
+ "point": {
+  "ey_regime[always 0]": {
+   "psi": "888b2eb94198ac3f",
+   "influence_curve": "c449c54c7b75b45d42ddd57e27b164e6a753fcdc7b9f5e26fb7f32b0ccb42535",
+   "variance": "3fb3dcb9c692313f",
+   "std_error": "730d86aeaac4903f",
+   "ci": "351a98143ad09f3f53ae1a641a30b93f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "90f86068688e98dba21cfbfed9142dad2fb35769a0cf15c9918aa1185424c44d"
+   ],
+   "predictions": [
+    "e6a1e4b7eef35d709215dae0f491bb444b43fac92a5ae0ddce42b7babd2c2259"
+   ]
+  },
+  "ey_regime[rare]": {
+   "psi": "2ead442e332bb03f",
+   "influence_curve": "37e1e1aa19e06d6afa68eeda661d3f5dc706a3576b423c8d206c63a4f53882ba",
+   "variance": "5deb947bfc83333f",
+   "std_error": "c98cdca7aaab913f",
+   "ci": "8ed5f4b286b5a23f641f0aeb3565bb3f",
+   "pvalue": "0000000000000000",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "range_logit",
+   "hidden": "0000000000000000",
+   "added": "0000000000000000",
+   "scores": [
+    "90f86068688e98dba21cfbfed9142dad2fb35769a0cf15c9918aa1185424c44d"
+   ],
+   "predictions": [
+    "e6a1e4b7eef35d709215dae0f491bb444b43fac92a5ae0ddce42b7babd2c2259"
+   ]
+  },
+  "ate_regime[rare vs always 0]": {
+   "psi": "a076d61a25f17d3f",
+   "influence_curve": "3a34d42c13f268035b507405c60593791abc32e63ef19b0cde5027f5fa2b652a",
+   "variance": "03c1aee2778d003f",
+   "std_error": "1b154d18e985833f",
+   "ci": "29f607977b9b91bf6f4804b0de1ba63f",
+   "pvalue": "6419e0a85a94de3f",
+   "status": "influence_curve",
+   "label": "experimental",
+   "scale": "skew_t",
+   "hidden": "0e0eafd15c170f3f",
+   "added": "0e0eafd15c170f3f"
+  }
+ }
+}

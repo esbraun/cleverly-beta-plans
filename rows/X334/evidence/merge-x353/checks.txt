@@ -1,0 +1,8 @@
+python -m ruff check .
+All checks passed!
+python -m ruff format --check .
+4103 files already formatted
+python -m mypy
+Success: no issues found in 415 source files
+git diff --check -- <nine edited paths>
+No output

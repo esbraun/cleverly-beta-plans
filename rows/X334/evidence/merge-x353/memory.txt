@@ -1,0 +1,4 @@
+tmle/src/cleverly/__init__.py
+SKIPPED [1] tests\unit\test_available_memory.py:78: this platform has no sysconf
+SKIPPED [1] tests\unit\test_available_memory.py:237: needs glibc's malloc_trim
+243 passed, 2 skipped, 7 warnings in 147.71s (0:02:27)

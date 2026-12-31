@@ -1,0 +1,18 @@
+iterative ate_regimen[hi vs lo @ t=2] SE 0.01631304030609119 node 3.3958302498072065e-08 added 0.0002625140897302213
+iterative ate_regimen[hi vs lo @ t=3] SE 0.016315051672007704 node 3.3958302498072065e-08 added 0.00024105431844057137
+before iterative 9 changed {'ci': 7, 'weights': 9, 'node': 9, 'std_error': 7, 'variance': 9, 'added': 2, 'hidden': 2}
+one_step ate_regimen[hi vs lo @ t=2] SE 0.01631303136932702 node 3.3958302498072065e-08 added 0.0002625243439826334
+one_step ate_regimen[hi vs lo @ t=3] SE 0.01631502309380199 node 3.3958302498072065e-08 added 0.00024104081178944614
+before one_step 9 changed {'ci': 7, 'weights': 9, 'node': 9, 'std_error': 7, 'variance': 9, 'added': 2, 'hidden': 2}
+before 503 12 changed {}
+before 504 12 changed {'ci': 6, 'weights': 6, 'node': 6, 'std_error': 6, 'variance': 6, 'pvalue': 3}
+before 505 12 changed {'ci': 2, 'weights': 2, 'node': 2, 'std_error': 2, 'variance': 2, 'pvalue': 1}
+before point 3 changed {}
+equal {'added': 53, 'influence_curve': 57, 'pvalue': 53, 'label': 57, 'hidden': 53, 'scores': 38, 'scale': 57, 'predictions': 38, 'psi': 57, 'status': 57, 'gross': 10, 'ci': 35, 'std_error': 35, 'variance': 31}
+main iterative 9 changed {'std_error': 2, 'pvalue': 2, 'ci': 2, 'scale': 2}
+main one_step 9 changed {'std_error': 2, 'pvalue': 2, 'ci': 2, 'scale': 2}
+main 503 12 changed {}
+main 504 12 changed {}
+main 505 12 changed {}
+equal {'decision': 26, 'ci': 50, 'weights': 26, 'influence_curve': 54, 'pvalue': 50, 'label': 54, 'scale': 50, 'node': 26, 'std_error': 50, 'binomial': 26, 'variance': 54, 'psi': 54, 'status': 54}
+All comparisons passed

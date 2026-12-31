@@ -1,0 +1,25 @@
+docs/technical-reference/inference.md:175  paragraph-length  11 sentences: For group $g$ take the largest reach $R_g$....
+docs/technical-reference/inference.md:213  paragraph-length  9 sentences: Multiply the absolute difference by the obse...
+docs/technical-reference/inference.md:228  paragraph-length  7 sentences: The large-sample argument requires uniformly...
+docs/technical-reference/inference.md:331  paragraph-length  8 sentences: On both asymmetric intervals the test invert...
+docs/technical-reference/inference.md:2145  paragraph-length  9 sentences: A contrast inherits the status of its inputs...
+docs/technical-reference/inference.md:2717  paragraph-length  7 sentences: An entry is keyed on the fit family, the pan...
+
+238 sentence(s) over 30 words.
+   238  longest  80w at line 570   docs/technical-reference/inference.md
+    line 570, 80w: A contrast combines its arms by their residual shares: $m = 1 + \sum_a s_a (m_a - 1)$ with
+    line 636, 74w: **Gated:** calibration and coverage on supported fits, pooled coverage in the bands just a
+    line 1748, 65w: The share is that of the arm whose rows carry the weight: for the ATT of $a$ against $r$ i
+    line 2365, 64w: Several choices are conventions with no theorem behind them: comparing $\lfloor K+0.5\rflo
+    line 552, 63w: For an arm with clever covariate $h_i$ (such as $1/\hat g_a(W_i)$) and observation weights
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/mtp-policy-variance.md:3  paragraph-length  7 sentences: The recorded study needs a new run because t...
+
+10 sentence(s) over 30 words.
+    10  longest  48w at line 256   docs/technical-reference/method-evidence/mtp-policy-variance.md
+    line 256, 48w: With a learned classifier ratio at five nodes, the option covers 0.970 to 0.981 with SE ra
+    line 21, 41w: Its standard error comes from $\max(\hat\sigma^2_{IC}, \hat\sigma^2_{pw})$, where $\hat\si
+    line 68, 41w: A screen chose that depth before any gated cell ran, on 400 draws of each of 16 held-out c
+    line 244, 41w: The default Wald rows of the same fits cover 0.911 to 0.929 on the identity scale they wer
+    line 12, 39w: **Recorded before** the outcome floor that targeting resolves from the outcome (X337). 202
+  Split one only where it carries more than one idea.

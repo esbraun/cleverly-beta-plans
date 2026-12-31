@@ -1,0 +1,132 @@
+docs/roadmap.md
+  HEAD 2 added lines, absent verbatim 0
+    | `F3-normal-reference` | the R `tmle3` truth row of `ey[1][V=2]` in `canonical- / included, inherits the status. A bounded difference inherits withholding from ei
+  MERGE_HEAD 10 added lines, absent verbatim 0
+    | `X54-supplement-width` | the `interior_n200` truth rows `risk_regimen[always @ / | `LTMLE`, every other estimate and panel design | each design and kind's floor 
+docs/technical-reference/adaptive-iptw.md
+  HEAD 7 added lines, absent verbatim 0
+    For a binary outcome, a regime difference reads `experimental` if both / regimes give positive weight to the same observed row. AdaptiveIPTW does
+  MERGE_HEAD 3 added lines, absent verbatim 0
+    stratum. The preview and fit check that each reported mean or contrast has a dis / name across the marginal and stratum estimates, as in
+docs/technical-reference/index.md
+  HEAD 5 added lines, absent verbatim 0
+    An individual estimate can carry an additional condition even when a study measu / its configuration. For a policy difference, the
+  MERGE_HEAD 2 added lines, absent verbatim 0
+    | Conditional effects on a declared basis: CATE and log-CRR projections, curve,  / | Hazard targeting beyond a held baseline treatment | [Hazard-based survival tar
+docs/technical-reference/inference.md
+  HEAD 142 added lines, absent verbatim 0
+    `bounds` $(-1, 1)$, unclustered, uses correlated MOVER for disjoint arms with $r / means of one result. This rule reports `"mover"`. A
+  MERGE_HEAD 57 added lines, absent verbatim 0
+    A [DR-TMLE difference projection](conditional-effects.md#the-dr-tmle-projection) / probabilities uses the corrected coefficient in the projection residual. Its add
+docs/technical-reference/longitudinal-tmle.md
+  HEAD 8 added lines, absent verbatim 0
+    For an unclustered difference of two bounded means, the / [interval rule](inference.md#small-sample-scale) uses the difference's own curve
+  MERGE_HEAD 93 added lines, absent verbatim 0
+    | jackknife and refitted replicates | each refit of `cluster_variance="jackknife / Where a node held one value, SE counts its supplement with $\hat h(1-\hat h)$ ov
+docs/technical-reference/method-evidence/mtp-policy-variance.md
+  HEAD 8 added lines, absent verbatim 0
+    The recorded study needs a new run because the interval for several treatment / decisions has changed. Under X334 revision 15 the two five-decision pricing
+  MERGE_HEAD 8 added lines, absent verbatim 1
+    result stands. The [recorded-before
+    **Recorded before** the [outcome floor](../point-treatment-tmle.md#the-outcome-f / resolves from the outcome (X337). 202 committed draws were fitted at both versio
+docs/technical-reference/method-evidence/ordinary-end-of-study-longitudinal-tmle.md
+  HEAD 1 added lines, absent verbatim 0
+    X334 adjusts intervals for differences between means that share observations or 
+  MERGE_HEAD 6 added lines, absent verbatim 0
+    The recorded run also predates the [outcome floor](../point-treatment-tmle.md#th / that targeting resolves from the outcome (X337). 1,565 committed draws were fitt
+docs/technical-reference/point-treatment-tmle.md
+  HEAD 11 added lines, absent verbatim 0
+    explains when shared rows or correlation above 0.3 lead to the skew-widened / For a categorical modified treatment policy with a binary outcome, the interval
+  MERGE_HEAD 15 added lines, absent verbatim 0
+    For a [DR-TMLE difference projection](conditional-effects.md#the-dr-tmle-project / target context sets `corrects_point` when the draw stores a point correction. Th
+docs/user-guide/inference.md
+  HEAD 49 added lines, absent verbatim 0
+    that keeps it between 0 and 1, and the interval for their difference depends on  / give weight to the same people. For an outcome on a continuous scale, without cl
+  MERGE_HEAD 5 added lines, absent verbatim 0
+    A survival or longitudinal `LTMLE` interval can be very wide when nobody who fol / event at some visit. The fit reads the risk there as zero, but a few followers w
+docs/user-guide/longitudinal.md
+  HEAD 4 added lines, absent verbatim 0
+    A difference between plans can depend on just a few people who followed one plan / and had a recorded outcome. Check the [reason for a wide interval](inference.md#
+  MERGE_HEAD 3 added lines, absent verbatim 0
+    Other estimates have their own floors, which depend on the number of time points / the type of outcome. Many of these floors read 40 until a study verifies a lower
+docs/user-guide/policies.md
+  HEAD 2 added lines, absent verbatim 0
+    For a difference between policies, [check the interval's own label](inference.md / Even with a moderate tilt, a few people can carry most of the weight.
+  MERGE_HEAD 4 added lines, absent verbatim 0
+    refused when you build it, before any model is fitted. The preview and fit also  / names that include the fold number or describe an average over folds. For exampl
+docs/user-guide/sensitivity.md
+  HEAD 4 added lines, absent verbatim 0
+    When a difference between two means uses a widened t interval, each end of / the bound keeps the [extra variance](inference.md#when-a-policy-difference-gets-
+  MERGE_HEAD 2 added lines, absent verbatim 0
+    A truncation curve cannot change a probability you declared for a guarded DR-TML / Choose limits that leave every declared probability unchanged.
+docs/user-guide/survival.md
+  HEAD 3 added lines, absent verbatim 0
+    `horizons=` names the times at which to report. Count treatment decisions up to  / when reading the [interval for a difference](inference.md#when-a-policy-differen
+  MERGE_HEAD 1 added lines, absent verbatim 0
+    | Expect a wide interval when nobody who follows the plan has the event at one o
+src/cleverly/_summary/vocabulary.py
+  HEAD 4 added lines, absent verbatim 0
+  MERGE_HEAD 23 added lines, absent verbatim 0
+src/cleverly/_support.py
+  HEAD 9 added lines, absent verbatim 0
+  MERGE_HEAD 29 added lines, absent verbatim 0
+src/cleverly/estimators/_arm_leverage.py
+  HEAD 2 added lines, absent verbatim 0
+  MERGE_HEAD 3 added lines, absent verbatim 0
+src/cleverly/estimators/iptw.py
+  HEAD 50 added lines, absent verbatim 0
+  MERGE_HEAD 4 added lines, absent verbatim 0
+src/cleverly/estimators/tmle.py
+  HEAD 221 added lines, absent verbatim 0
+  MERGE_HEAD 109 added lines, absent verbatim 0
+src/cleverly/inference/influence.py
+  HEAD 211 added lines, absent verbatim 0
+  MERGE_HEAD 27 added lines, absent verbatim 0
+src/cleverly/inference/replicate.py
+  HEAD 4 added lines, absent verbatim 0
+  MERGE_HEAD 7 added lines, absent verbatim 0
+src/cleverly/inference/results.py
+  HEAD 51 added lines, absent verbatim 0
+  MERGE_HEAD 7 added lines, absent verbatim 0
+src/cleverly/inference/unseen_history.py
+  HEAD 1 added lines, absent verbatim 0
+  MERGE_HEAD 5 added lines, absent verbatim 0
+src/cleverly/longitudinal/estimator.py
+  HEAD 316 added lines, absent verbatim 0
+  MERGE_HEAD 59 added lines, absent verbatim 1
+            support = experimental_for(estimate.support, _BOUNDARY_NODE_UNMEASURED)
+src/cleverly/longitudinal/hazard.py
+  HEAD 129 added lines, absent verbatim 1
+            shared = (_Report(levels, curves, omitted, columns, pieces), record)
+  MERGE_HEAD 102 added lines, absent verbatim 2
+            shared = (_Report(levels, curves, omitted, columns, cells), record)
+                levels[:, :, h : h + 1].copy(), curves[:, :, h : h + 1].copy(), omitted, {t: 0}, cells
+src/cleverly/longitudinal/sequential.py
+  HEAD 5 added lines, absent verbatim 0
+  MERGE_HEAD 95 added lines, absent verbatim 0
+src/cleverly/study.py
+  HEAD 13 added lines, absent verbatim 0
+  MERGE_HEAD 32 added lines, absent verbatim 0
+tests/canonical/clause-bindings.csv
+  HEAD 10 added lines, absent verbatim 0
+  MERGE_HEAD 7 added lines, absent verbatim 0
+  replaced rows before 1
+projection-methods,interval_calibration,coverage in calibration band,shift/0.7
+  replaced rows main 0
+tests/canonical/recorded-before.md
+  HEAD 20 added lines, absent verbatim 1
+    | `ltmle` | `6b57ba5c93d84f55729896b30a356307e9778d6ec67a300763d2f5c27d7635b5` | `ordinary-end-of-study-longitudina
+  MERGE_HEAD 40 added lines, absent verbatim 1
+    | `ltmle` | `6b57ba5c93d84f55729896b30a356307e9778d6ec67a300763d2f5c27d7635b5` | `ordinary-end-of-study-longitudina
+tests/studies/evidence/asymmetric_audit.py
+  HEAD 75 added lines, absent verbatim 0
+  MERGE_HEAD 1 added lines, absent verbatim 0
+tests/tiers.py
+  HEAD 3 added lines, absent verbatim 0
+  MERGE_HEAD 1 added lines, absent verbatim 0
+tests/unit/test_longitudinal_mixed_node_sites.py
+  HEAD 6 added lines, absent verbatim 0
+  MERGE_HEAD 4 added lines, absent verbatim 0
+tests/unit/test_method_evidence.py
+  HEAD 1 added lines, absent verbatim 0
+  MERGE_HEAD 40 added lines, absent verbatim 0
