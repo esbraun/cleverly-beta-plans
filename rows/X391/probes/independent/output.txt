@@ -135,3 +135,19 @@ n=300 treated=0.5: both arms everywhere 1.000 cov 0.936 | average test alone sho
 n=500 treated=0.5: both arms everywhere 1.000 cov 0.943 | average test alone shows 1.000 cov 0.943 | hides 0.000
 n=500 treated=0.2: both arms everywhere 1.000 cov 0.931 | average test alone shows 0.168 cov 0.943 | hides 0.832 cov 0.929
 n=1000 treated=0.1: both arms everywhere 1.000 cov 0.922 | average test alone shows 0.126 cov 0.939 | hides 0.874 cov 0.920
+## rev2_reading.py
+V=5 m=40 correlation 1: shown 0.102; all fold 0.888 stacked 0.912; shown fold 0.582 stacked 0.639; shown and wrong 0.043
+V=5 m=40 correlation 0.3: shown 0.102; all fold 0.935 stacked 0.944; shown fold 0.901 stacked 0.912; shown and wrong 0.010
+V=5 m=60 correlation 1: shown 0.721; all fold 0.902 stacked 0.921; shown fold 0.871 stacked 0.897; shown and wrong 0.093
+V=5 m=60 correlation 0.3: shown 0.721; all fold 0.940 stacked 0.944; shown fold 0.933 stacked 0.939; shown and wrong 0.048
+V=5 m=80 correlation 1: shown 0.945; all fold 0.916 stacked 0.928; shown fold 0.912 stacked 0.925; shown and wrong 0.083
+V=5 m=80 correlation 0.3: shown 0.945; all fold 0.939 stacked 0.943; shown fold 0.938 stacked 0.942; shown and wrong 0.059
+V=5 m=120 correlation 1: shown 0.998; all fold 0.925 stacked 0.934; shown fold 0.925 stacked 0.934; shown and wrong 0.075
+V=5 m=120 correlation 0.3: shown 0.998; all fold 0.949 stacked 0.951; shown fold 0.949 stacked 0.951; shown and wrong 0.051
+V=10 m=100 correlation 1: shown 0.948; all fold 0.924 stacked 0.939; shown fold 0.920 stacked 0.936; shown and wrong 0.076
+V=10 m=100 correlation 0.3: shown 0.948; all fold 0.945 stacked 0.950; shown fold 0.944 stacked 0.949; shown and wrong 0.053
+ATT 1000 0.1 10 hidden 0.249
+ATT 1000 0.1 5 hidden 0.000
+ATT 1000 0.2 10 hidden 0.000
+ATT 2000 0.1 10 hidden 0.000
+ATT 5000 0.1 10 hidden 0.000
