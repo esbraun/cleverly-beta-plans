@@ -18,7 +18,7 @@ Rev 1, 2026-12-30. Library anchors are at cleverly-tmle `2e70534f`, under `src/c
 | --- | --- |
 | `docs/technical-reference/inference.md`, "Cluster jackknife" and "Replicate weights" | the shipped argument: with smooth estimating equations a refit differs from the full estimate by $-\tilde\psi_g/(J-1)+o_P(J^{-1})$ |
 | [evidence.md](evidence.md) sections 1 to 7 | the defect on three routes, the exact witness, two failed rules and one untested |
-| [X369 plan](../X369/plan.md) 3.5, T7 and [its closing read](../X369/independent-plan-read-rev3.md) | the same question on the jackknife of `LTMLE` |
+| [X369 plan](https://github.com/esbraun/cleverly-beta-plans/blob/ed5371ff/rows/X369/plan.md) 3.5, T7 and [its closing read](https://github.com/esbraun/cleverly-beta-plans/blob/ed5371ff/rows/X369/independent-plan-read-rev3.md) | the same question on the jackknife of `LTMLE` |
 
 No outside source is cited. The argument of section 2 is the algebra of the shipped formula.
 

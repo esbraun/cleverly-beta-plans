@@ -1,6 +1,6 @@
 # X393 A declared node bound can make a jackknife or refitted replicate standard error too small
 
-Found by the independent challenge of [X369](../X369/independent-plan-review.md)'s plan, finding 4, as "a refit whose targeting did not converge counts without a warning". Two plans were stopped by their reviews. What they showed narrowed the row to node bounds.
+Found by the independent challenge of [X369](https://github.com/esbraun/cleverly-beta-plans/blob/ed5371ff/rows/X369/independent-plan-review.md)'s plan, finding 4, as "a refit whose targeting did not converge counts without a warning". Two plans were stopped by their reviews. What they showed narrowed the row to node bounds.
 
 ## The finding
 
@@ -27,4 +27,4 @@ A warning in place of a withheld interval has not been tried. It avoids point 6.
 
 ## A separate fault: supplied splits
 
-`refit(frozen_folds=(a, b))` with a refit variance gives a point estimate from both splits and a variance from the first alone. Reversing the two moves the shown standard error ([split.py](independent-review-2/split.py), seeds 393 and 396). It is on main today and needs no node bound. [X369](../X369/plan.md)'s build refuses several supplied splits, for `replicate_variance="refit"` too, with a test (its commit 9f9899c2, not yet on main on 2026-12-30). So it needs no row of its own.
+`refit(frozen_folds=(a, b))` with a refit variance gives a point estimate from both splits and a variance from the first alone. Reversing the two moves the shown standard error ([split.py](independent-review-2/split.py), seeds 393 and 396). It is on main today and needs no node bound. [X369](https://github.com/esbraun/cleverly-beta-plans/blob/ed5371ff/rows/X369/plan.md)'s build refuses several supplied splits, for `replicate_variance="refit"` too, with a test (its commit 9f9899c2, not yet on main on 2026-12-30). So it needs no row of its own.

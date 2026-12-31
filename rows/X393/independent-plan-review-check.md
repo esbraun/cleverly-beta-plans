@@ -40,6 +40,6 @@ So a refit that a step cap stops short does not make the standard error wrong.
 
 [Plan rev 2](plan-rev2.md): a refit whose data a declared node bound excludes counts as failed. All other refits that stop early count, and the docs say so.
 
-**For [X369](../X369/plan.md), rev 5.** Its item 3.5 and test T7 withhold on any flag. In these laws that takes every interval the smaller rule takes, sound ones included, and in its own design 16 of 26 fixed-arm intervals. Advice: drop both. X393 covers the case that does harm, for `LTMLE` too.
+**For [X369](https://github.com/esbraun/cleverly-beta-plans/blob/ed5371ff/rows/X369/plan.md), rev 5.** Its item 3.5 and test T7 withhold on any flag. In these laws that takes every interval the smaller rule takes, sound ones included, and in its own design 16 of 26 fixed-arm intervals. Advice: drop both. X393 covers the case that does harm, for `LTMLE` too.
 
 **Limits of this check.** Single laws at 8 to 20 clusters, fixed plans only. No BRR or Fay design was drawn.
