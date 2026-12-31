@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [Rev 2](plan.md) ready for implementation.
+- State: [rev 3](plan.md) cleared, ready to build.
 - Branches: none created.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none for the build.
-- Next step: implement rev 2, review the finished change, then commit the harness and name its hash in the plan before a draw.
+- Next step: build, the table commit first. Do not draw the reserved test.
 
 ## Log
 
