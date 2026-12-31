@@ -31,11 +31,11 @@ The check of X313's rerun fitted the ATE on law `unequal_share` with 10 clusters
 
 None undercovers. One law, one estimate and one count do not clear the settings. With 3 folds the mean SE is far above the spread of the estimates.
 
-**Not measured:** other reduced regressions, other estimates, other laws and counts, outcomes that are not binary, and weights. The reduced regressions carry the most risk: [X361](../X361/scope.md) measures a coverage of 0.64 to 0.70 for an arm-mean contrast with tree reductions and a declared mechanism. Those fits are not clustered and read `experimental` for another reason. Whether a clustered, foldwise fit with trees reads an ordinary label is not checked.
+**Not measured:** other reduced regressions, other estimates, other laws and counts, outcomes that are not binary, and weights. The reduced regressions carry the most risk: [X361](../../archive/closed/2026-12-31-X361.md) measures a coverage of 0.64 to 0.70 for an arm-mean contrast with tree reductions and a declared mechanism. Those fits are not clustered and read `experimental` for another reason. Whether a clustered, foldwise fit with trees reads an ordinary label is not checked.
 
 ## To settle
 
 1. Which status and support a clustered fit reads with other reduced regressions, and its coverage. A setting that undercovers raises the severity.
 2. For each setting: check it in the family, as `truncation_measured` does for stacked `TMLE`, or show with a study that it does not matter.
 
-Related: X364 narrows the labels of point rows by estimate, and does not cover these settings. X361 comes first for flexible reduced regressions.
+Related: X364 narrows the labels of point rows by estimate, and does not cover these settings. X361 is done (cleverly-tmle PR 1391): in-sample and pooled fits with a flexible reduced regression no longer read `supported` with estimated probabilities; foldwise fits are exempt, so this row still decides those.

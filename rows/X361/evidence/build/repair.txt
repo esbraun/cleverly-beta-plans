@@ -1,2 +1,0 @@
-tests/unit/test_in_sample_donsker_gate.py::test_no_registered_study_label_moves
-1 failed, 1001 passed, 9217 warnings in 202.45s (0:03:22)
