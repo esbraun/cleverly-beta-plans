@@ -48,7 +48,7 @@ several rows, and the challenge still found blockers (Eric, 2026-12-28, decision
   findings itself when it can run the code, and otherwise a session that did not write the change checks them. A
   confirmed blocker sets a [hold](process.md#holds). The builder of a change and the author of a plan never clear a hold on it.
 - **Stop.** When a blocker is still open after the second round on a plan, stop amending. Propose the simplest safe form
-  (withhold the interval, or show it with a [caution](cautions.md)), or park the row. Eric decides when that changes what a user sees.
+  (withhold the interval, or label it `experimental`), or park the row. Eric decides when that changes what a user sees.
 - **Repeats of a finished-change review.** Repeat it when a fix changes the theory, the scope or a study, or changes any
   estimate, standard error, interval, p-value, label or refusal, and to clear a hold. A small patch that the reviewer wrote
   and tested itself, taken unchanged, needs none. The repeat reads only the fix. Any other major is closed by a test that

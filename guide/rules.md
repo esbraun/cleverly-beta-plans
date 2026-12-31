@@ -27,7 +27,7 @@ instructions name the model for each; without them, take its closest equivalent.
   ([science](science.md#defects-found-along-the-way)).
 - TMLE and the EP learner come first ([science](science.md#tmle-first)). Read papers first-hand
   ([science](science.md#citations-and-sources)).
-- **Bugs first.** Wrong results, a wrong interval shown without a [caution](cautions.md), a red main, failing tests and crashes come
+- **Bugs first.** Wrong results, wrong support labels, a red main, failing tests and crashes come
   before features and studies. Whoever finds or owns a bug fixes it before going on. Fix any
   failing test you hit, even an unrelated one, unless another thread owns the fix; then take it
   from main.
