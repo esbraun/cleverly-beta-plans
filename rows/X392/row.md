@@ -1,9 +1,9 @@
 ---
 priority: S4
 title: The interval of a log-ratio calibration divides by a Jacobian that reads wrong outcome regressions
-status: registration read on 2026-12-31, not clear (2 blockers, 4 majors); statistical
+status: registration repaired on 2026-12-31, waiting for independent review of the repair; statistical
 owner: the reviewer of the build, cleverly-tmle branch claude/project-thread-fkq6tl
-next: repair the registration by registration-reading.md on its branch (the study does not run again), have the repair read, then the library pull request, merge, close the row
+next: independent reading of the repair d1813ba0, then the library pull request, merge, close the row
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: repair the registration by registration-reading.md on its branch (the stud
 - 2026-12-31: the [independent review](independent-review.md) of the build at 42b7b1aa: cleared, 0 blockers, 0 majors, 2 minors for the registration. A separate version of the rule agrees with the build to rounding on about 30 kinds of fit. Hold lifted.
 - 2026-12-31: the study ran (63 keys, 26.6 CPU-hours) and is [read and registered](study-reading.md) on a branch. The entries stay 9 and 10. 48 cells below them turn red through intervals that X319, X336 and X343 withhold, not through this change.
 - 2026-12-31: the [independent reading](registration-reading.md) of the registration at 87f12b08: not clear, 2 blockers, 4 majors, 6 minors, all in records, texts and tests. The entries of 9 and 10 clusters hold, and no run is repeated.
+- 2026-12-31: the registration is repaired at d1813ba0. A fresh comparison covers all 48 red cells: most of their loss predates this change, and with known probabilities it adds .4 points. This corrects the entry above that put none of it on this change.
