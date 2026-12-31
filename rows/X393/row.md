@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [A declared node bound can make a jackknife or refitted replicate standard error too small](scope.md)
-status: waiting for independent review of plan rev 3
-owner: local builds (plan)
-next: independent challenge of [rev 3](plan.md) before implementation
+status: plan rev 3 cleared by its independent review; ready to build
+owner: none
+next: build [rev 3](plan.md) with the four minors of its [review](independent-plan-review-3.md), after cleverly-tmle PR 1385 (X369)
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: independent challenge of [rev 3](plan.md) before implementation
 - 2026-12-30: the documented limit is on cleverly-tmle main (PR 1375, 9a4ef451).
 - 2026-12-31: claimed for the plan.
 - 2026-12-30 (local) · [Rev 3](plan.md) keeps all intervals and warns once about returned variance refits. Main f692d5fe reproduced both silent examples. The registry screen and timed smoke found no study to rerun.
+- 2026-12-31: the [third independent review](independent-plan-review-3.md) clears rev 3: 0 blockers, 0 majors, 4 minors. In 510 fits on other settings the warning came in 79 fits that are silent today, and 76 of them had a shortened standard error. It gives the same alerts on X369's branch.
