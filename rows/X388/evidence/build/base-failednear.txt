@@ -1,0 +1,156 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFF                                                                  [100%]
+================================== FAILURES ===================================
+_________________ test_every_committed_truth_is_the_laws_own __________________
+[gw1] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_replicate_thin_projections_design.py:608: in test_every_committed_truth_is_the_laws_own
+    published = _committed(("cell", "truth")).groupby("cell")["truth"].agg(["min", "max"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_replicate_thin_projections_design.py:604: in _committed
+    return read_row_columns(study.STUDY.artifact("property-replicates.parquet"), columns)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\studies\evidence\manifest.py:440: in read_row_columns
+    schema = row_schema(path)
+             ^^^^^^^^^^^^^^^^
+tests\studies\evidence\manifest.py:173: in row_schema
+    return pq.read_schema(row_parts(path)[0])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\env\Lib\site-packages\pyarrow\parquet\core.py:2522: in read_schema
+    file_ctx = where = filesystem.open_input_file(where)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyarrow/_fs.pyx:815: in pyarrow._fs.FileSystem.open_input_file
+    in_handle = GetResultValue(self.fs.OpenInputFile(pathstr))
+pyarrow/error.pxi:152: in pyarrow.lib.pyarrow_internal_check_status
+    return check_status(status)
+pyarrow/error.pxi:89: in pyarrow.lib.check_status
+    raise convert_status(status)
+E   FileNotFoundError: [WinError 2] Failed to open local file 'base/tests/canonical/replicate_thin_projections/property-replicates.parquet'. Detail: [Windows error 2] The system cannot find the file specified.
+_________________ test_every_committed_truth_is_the_laws_own __________________
+[gw0] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_projection_thin_cells_design.py:662: in test_every_committed_truth_is_the_laws_own
+    published = _committed(("cell", "truth")).groupby("cell")["truth"].agg(["min", "max"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_projection_thin_cells_design.py:658: in _committed
+    return read_row_columns(study.STUDY.artifact("property-replicates.parquet"), columns)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\studies\evidence\manifest.py:440: in read_row_columns
+    schema = row_schema(path)
+             ^^^^^^^^^^^^^^^^
+tests\studies\evidence\manifest.py:173: in row_schema
+    return pq.read_schema(row_parts(path)[0])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\env\Lib\site-packages\pyarrow\parquet\core.py:2522: in read_schema
+    file_ctx = where = filesystem.open_input_file(where)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyarrow/_fs.pyx:815: in pyarrow._fs.FileSystem.open_input_file
+    in_handle = GetResultValue(self.fs.OpenInputFile(pathstr))
+pyarrow/error.pxi:152: in pyarrow.lib.pyarrow_internal_check_status
+    return check_status(status)
+pyarrow/error.pxi:89: in pyarrow.lib.check_status
+    raise convert_status(status)
+E   FileNotFoundError: [WinError 2] Failed to open local file 'base/tests/canonical/projection_thin_cells/property-replicates.parquet'. Detail: [Windows error 2] The system cannot find the file specified.
+___ test_the_committed_run_kept_the_declared_fits_and_its_tables_recompute ____
+[gw1] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_replicate_thin_projections_design.py:617: in test_the_committed_run_kept_the_declared_fits_and_its_tables_recompute
+    counts = _committed(("cell", "replicate")).groupby("cell")["replicate"].agg(["size", "nunique"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_replicate_thin_projections_design.py:604: in _committed
+    return read_row_columns(study.STUDY.artifact("property-replicates.parquet"), columns)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\studies\evidence\manifest.py:440: in read_row_columns
+    schema = row_schema(path)
+             ^^^^^^^^^^^^^^^^
+tests\studies\evidence\manifest.py:173: in row_schema
+    return pq.read_schema(row_parts(path)[0])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\env\Lib\site-packages\pyarrow\parquet\core.py:2522: in read_schema
+    file_ctx = where = filesystem.open_input_file(where)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyarrow/_fs.pyx:815: in pyarrow._fs.FileSystem.open_input_file
+    in_handle = GetResultValue(self.fs.OpenInputFile(pathstr))
+pyarrow/error.pxi:152: in pyarrow.lib.pyarrow_internal_check_status
+    return check_status(status)
+pyarrow/error.pxi:89: in pyarrow.lib.check_status
+    raise convert_status(status)
+E   FileNotFoundError: [WinError 2] Failed to open local file 'base/tests/canonical/replicate_thin_projections/property-replicates.parquet'. Detail: [Windows error 2] The system cannot find the file specified.
+___ test_the_committed_run_kept_the_declared_fits_and_its_tables_recompute ____
+[gw0] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_projection_thin_cells_design.py:671: in test_the_committed_run_kept_the_declared_fits_and_its_tables_recompute
+    counts = _committed(("cell", "replicate")).groupby("cell")["replicate"].agg(["size", "nunique"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_projection_thin_cells_design.py:658: in _committed
+    return read_row_columns(study.STUDY.artifact("property-replicates.parquet"), columns)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\studies\evidence\manifest.py:440: in read_row_columns
+    schema = row_schema(path)
+             ^^^^^^^^^^^^^^^^
+tests\studies\evidence\manifest.py:173: in row_schema
+    return pq.read_schema(row_parts(path)[0])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\env\Lib\site-packages\pyarrow\parquet\core.py:2522: in read_schema
+    file_ctx = where = filesystem.open_input_file(where)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyarrow/_fs.pyx:815: in pyarrow._fs.FileSystem.open_input_file
+    in_handle = GetResultValue(self.fs.OpenInputFile(pathstr))
+pyarrow/error.pxi:152: in pyarrow.lib.pyarrow_internal_check_status
+    return check_status(status)
+pyarrow/error.pxi:89: in pyarrow.lib.check_status
+    raise convert_status(status)
+E   FileNotFoundError: [WinError 2] Failed to open local file 'base/tests/canonical/projection_thin_cells/property-replicates.parquet'. Detail: [Windows error 2] The system cannot find the file specified.
+_ test_the_cells_of_a_study_with_its_own_property_runner_are_missed[no generator] _
+[gw1] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_x337_outcome_floor_screen.py:302: in test_the_cells_of_a_study_with_its_own_property_runner_are_missed
+    study = screen.capture(record)
+            ^^^^^^^^^^^^^^^^^^^^^^
+tests\diagnostics\x337_outcome_floor\screen.py:271: in capture
+    if "properties:" not in study.stopped or not row_file_exists(path) or not missed(record, study):
+                                                 ^^^^^^^^^^^^^^^^^^^^^
+tests\studies\evidence\manifest.py:146: in row_file_exists
+    refuse_partial(path.parent)
+tests\studies\evidence\checkout.py:55: in refuse_partial
+    raise RuntimeError(
+E   RuntimeError: this lean checkout leaves out 5 committed files under tests/canonical/few_cluster_point_estimands, such as tests/canonical/few_cluster_point_estimands/pilot-cells.csv.gz, and evidence is never written from a partial record. Bring them back first: git sparse-checkout add 'tests/canonical/few_cluster_point_estimands/**'
+_ test_the_cells_of_a_study_with_its_own_property_runner_are_missed[a generator that raises] _
+[gw1] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_x337_outcome_floor_screen.py:302: in test_the_cells_of_a_study_with_its_own_property_runner_are_missed
+    study = screen.capture(record)
+            ^^^^^^^^^^^^^^^^^^^^^^
+tests\diagnostics\x337_outcome_floor\screen.py:271: in capture
+    if "properties:" not in study.stopped or not row_file_exists(path) or not missed(record, study):
+                                                 ^^^^^^^^^^^^^^^^^^^^^
+tests\studies\evidence\manifest.py:146: in row_file_exists
+    refuse_partial(path.parent)
+tests\studies\evidence\checkout.py:55: in refuse_partial
+    raise RuntimeError(
+E   RuntimeError: this lean checkout leaves out 5 committed files under tests/canonical/few_cluster_point_estimands, such as tests/canonical/few_cluster_point_estimands/pilot-cells.csv.gz, and evidence is never written from a partial record. Bring them back first: git sparse-checkout add 'tests/canonical/few_cluster_point_estimands/**'
+_________________ test_the_one_block_fits_are_the_golden_fits _________________
+[gw0] win32 -- Python 3.13.7 env\Scripts\python.exe
+tests\unit\test_hazard_walk_blocks.py:202: in test_the_one_block_fits_are_the_golden_fits
+    _assert_golden_fits(loop_fits, golden["fits"])
+tests\unit\test_hazard_walk_blocks.py:182: in _assert_golden_fits
+    _assert_scalars(got[name][estimand]["psi"], fit["psi"], f"{name}.{estimand}")
+tests\unit\test_hazard_walk_blocks.py:167: in _assert_scalars
+    np.testing.assert_allclose(
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-09, atol=0
+E   competing.always, relapse @ t=1
+E   Mismatched elements: 1 / 1 (100%)
+E   Mismatch at index:
+E    [0]: 0.08182591973346844 (ACTUAL), 0.08182591960040923 (DESIRED)
+E   Max absolute difference among violations: 1.33059203e-10
+E   Max relative difference among violations: 1.62612535e-09
+E    ACTUAL: array([0.081826])
+E    DESIRED: array([0.081826])
+================================ lean checkout ================================
+15308 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ===========================
+FAILED tests/unit/test_replicate_thin_projections_design.py::test_every_committed_truth_is_the_laws_own@replicate_thin_projections_design
+FAILED tests/unit/test_projection_thin_cells_design.py::test_every_committed_truth_is_the_laws_own@projection_thin_cells_design
+FAILED tests/unit/test_replicate_thin_projections_design.py::test_the_committed_run_kept_the_declared_fits_and_its_tables_recompute@replicate_thin_projections_design
+FAILED tests/unit/test_projection_thin_cells_design.py::test_the_committed_run_kept_the_declared_fits_and_its_tables_recompute@projection_thin_cells_design
+FAILED tests/unit/test_x337_outcome_floor_screen.py::test_the_cells_of_a_study_with_its_own_property_runner_are_missed[no generator]
+FAILED tests/unit/test_x337_outcome_floor_screen.py::test_the_cells_of_a_study_with_its_own_property_runner_are_missed[a generator that raises]
+FAILED tests/unit/test_hazard_walk_blocks.py::test_the_one_block_fits_are_the_golden_fits
+7 failed in 100.17s (0:01:40)

@@ -1,0 +1,10 @@
+near failures 7 7 only on change []
+static failures 15 15 only on change []
+matches 930 including 9 surviving draw vectors
+388 survivors 60 failures 0 0 intervals [0.06464046142857514, 0.3002912341521279] [0.06464046142857514, 0.3002912341521279]
+398 survivors 31 failures 29 0 intervals [-0.2538878918014878, -0.003100859376024794] [-0.24626038269729628, 0.07255499884764574]
+405 survivors 44 failures 16 0 intervals [-0.15047071759870964, 0.03612992403228041] [-0.2309990011082168, 0.033749112358679875]
+refinements 905 maximum mapped movement [9.47958045e-10 1.86223259e-12 1.21095861e-09]
+mutants caught 30
+option combinations 48
+evidence LF, each file below 1 MB

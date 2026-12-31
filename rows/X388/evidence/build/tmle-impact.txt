@@ -1,0 +1,29 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/technical-reference/blip-projections.md` | routed: src/cleverly/longitudinal/blip.py (blip projection) | ok |  |
+| `docs/technical-reference/conditional-effects.md` | routed: src/cleverly/effect_modification.py (conditional effects and the EP learner) | waived: The identification, conditional moment equations and rule for singular strata remain valid. The numerical rule is in msm-projections.md. |  |
+| `docs/technical-reference/inference.md` | routed: src/cleverly/inference/bootstrap.py (inference statuses and intervals) | ok | tests/unit/test_inference_status_registry.py, tests/unit/test_riesz_assessment.py, tests/unit/test_riesz_direct.py, tests/unit/test_riesz_exact.py, tests/unit/test_riesz_longitudinal.py, tests/unit/test_riesz_mar.py, tests/unit/test_riesz_nested.py, tests/unit/test_riesz_parity.py, tests/unit/test_riesz_persistence.py, tests/unit/test_riesz_refusals.py, tests/unit/test_riesz_streamed.py, tests/unit/test_riesz_support.py, tests/unit/test_riesz_targeting.py |
+| `docs/technical-reference/msm-projections.md` | routed: src/cleverly/msm.py (working-model projections) | ok |  |
+| `docs/technical-reference/point-treatment-tmle.md` | routed: src/cleverly/estimators/_projection_rank.py (point-treatment TMLE) | waived: The fold estimator and targeting equations are unchanged. The projection section in msm-projections.md describes the subset check. | tests/unit/test_point_memory_guard.py |
+| `docs/user-guide/conditional-effects.md` | routed: src/cleverly/effect_modification.py (conditional effects and the EP learner) | waived: The declared effect scales and user workflow are unchanged. |  |
+| `docs/user-guide/longitudinal-estimators.md` | routed: src/cleverly/longitudinal/blip.py (blip projection) | waived: The public node declarations and reported features are unchanged. |  |
+| `docs/user-guide/refutation.md` | routed: src/cleverly/validation/refute.py (refutation) | waived: The placebo operation and the distinction between computed and exact references are unchanged. |  |
+
+Also worth a look (never fails):
+- `docs/api/sensitivity-validation.md`: src/cleverly/validation/refute.py (refutation)
+- `docs/examples/conditional-effects.ipynb`: src/cleverly/effect_modification.py (conditional effects and the EP learner)
+- `docs/examples/msm-projections.ipynb`: src/cleverly/msm.py (working-model projections)
+- `docs/examples/point-treatment-tmle.ipynb`: src/cleverly/estimators/_projection_rank.py (point-treatment TMLE)
+- `docs/examples/sampling-weights.ipynb`: src/cleverly/estimators/_projection_rank.py (point-treatment TMLE)
+- `docs/examples/subgroup-effects.ipynb`: src/cleverly/effect_modification.py (conditional effects and the EP learner)
+- `docs/examples/survey-nonresponse.ipynb`: src/cleverly/estimators/_projection_rank.py (point-treatment TMLE)
+- `docs/technical-reference/natural-extension-verdicts.md`: src/cleverly/longitudinal/blip.py (blip projection)
+- `docs/technical-reference/structural-dynamic-effects.md`: src/cleverly/longitudinal/blip.py (blip projection)
+- `docs/technical-reference/validation-methods.md`: src/cleverly/validation/refute.py (refutation)
+- `docs/user-guide/estimands.md`: src/cleverly/estimators/_projection_rank.py (point-treatment TMLE)
+- `docs/user-guide/inference.md`: src/cleverly/inference/bootstrap.py (inference statuses and intervals)
+
+
+PASS
