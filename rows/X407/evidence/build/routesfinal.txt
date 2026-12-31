@@ -1,0 +1,14 @@
+SequentialIPW Incremental CapabilityError SequentialIPW fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-
+SequentialIPW Stochastic CapabilityError SequentialIPW fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-
+SequentialGComputation Incremental CapabilityError SequentialGComputation fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. Wit
+SequentialGComputation Stochastic CapabilityError SequentialGComputation fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. Wit
+SDR Incremental CapabilityError the SDR estimator needs a policy that does not depend on the observed-data law (Díaz, Williams, Hoffman and Schenck 2023
+SDR Stochastic 1.2716588778496476
+IPSI Incremental CapabilityError regimen 'p, fold average' sets node 'A2' by a modified treatment policy (FittedPolicy). IPSI estimates no density ratio 
+IPSI Stochastic CapabilityError regimen 'p, fold average' sets node 'A2' by a modified treatment policy (FittedPolicy). IPSI estimates no density ratio 
+tilt-only control fast bootstrap 0
+tilt-only control fast bootstrap 1
+bootstrap control equal
+replicate refit refused replicate_variance='refit' holds the drawn split fixed, and a replicate that zeroes every PSU a fold trains on changes the estimator it is meant to resample. GL
+replicate refit refused replicate_variance='refit' holds the drawn split fixed, and a replicate that zeroes every PSU a fold trains on changes the estimator it is meant to resample. GL
+linearized replicate fit, save and replay equal
