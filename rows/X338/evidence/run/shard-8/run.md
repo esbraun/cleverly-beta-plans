@@ -33,6 +33,6 @@ plain files.
 - The session's worker process was restarted during the run; the run went on.
 - One checkpoint attempt at about 11:50 failed on a `.started` file that vanished while it was packed. Nothing
   was pushed from it; the script then left `.started` files out.
-- The end of the run had one busy worker for more than an hour.
+- At 14:05 only one worker was still busy, and the last draws came in at about 27 a minute.
 - `run_shard.py` on this branch was updated twice from plans main, as this row's thread asked and the brief
   says.
