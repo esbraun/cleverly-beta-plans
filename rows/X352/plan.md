@@ -8,7 +8,7 @@ Code is cited at cleverly-tmle `581e1a3a`, and X334's code at its build `61b1a14
 
 | source | read | gives |
 | --- | --- | --- |
-| [X334's plan](../X334/plan.md), rev 19, final (plans `d3e7d101`), and its build: `inference/_hidden.py` and the records that the fits carry | yes | the skew-widened t for a difference, the added variance of rows that decide a contrast and show one outcome value or none (its section 2, "groups" and "reach"), the flag with several treatment decisions, the groups for separable effects, and the record of each policy |
+| X334's plan (`8269e88d63:rows/X334/plan.md`), rev 19, final (plans `d3e7d101`), and its build: `inference/_hidden.py` and the records that the fits carry | yes | the skew-widened t for a difference, the added variance of rows that decide a contrast and show one outcome value or none (its section 2, "groups" and "reach"), the flag with several treatment decisions, the groups for separable effects, and the record of each policy |
 | `src/cleverly/inference/delta.py:453` (`skew_widened_ci`), `influence.py:2895` (`_takes_skew`), `results.py:1923` (`ratio_contrast`) | yes | the interval rule and the function that builds a ratio of two means of a result; `targets/builtin.py:667` (`_paf`) |
 | `src/cleverly/inference/node_variance.py` | yes | the binomial limit behind the added variance: exact for rows of equal weight, a chosen measure otherwise (X334, section 2) |
 | DiCiccio and Efron (1996), display (6.6); Fay and Graubard's Appendix A | **not read by this row** | cited by the library's docs for the acceleration and the df. This plan adds no claim that rests on them |

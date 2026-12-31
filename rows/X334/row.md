@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: docs-only PR 1393 is in CI; the repair is on main (cleverly-tmle PR 1361, `83bee4ba`)
+status: done, on main (cleverly-tmle PR 1361 `83bee4ba`, PR 1393 `175dc6b8`)
 owner: review thread (claude/project-thread-8cr0rq)
-next: merge PR 1393, then close the row
+next: none
 ---
 
 ## Log
