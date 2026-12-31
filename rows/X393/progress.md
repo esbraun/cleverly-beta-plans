@@ -22,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-30: second review checked, all scripts run again. Docs text corrected and read in a fresh context.
 - 2026-12-30 (local) · Replayed the mean and hazard losses, compared a recorded warning with truth, tested its limits and screened all 250 studies. [Rev 3](plan.md) and [timed smoke](probes/smoke3.txt) are ready for review.
 - 2026-12-31: independent review of rev 3: implement, 0/0/4.
+- 2026-12-31: X369 closed (cleverly-tmle PR 1385), so its files left `rows/`. The older reviews here still quote `X369/...`, and two finished scripts, `probes/split369.py` and `independent-review-2/price.py`, read files of it. To run them again: `git restore --source ed5371ff -- rows/X369`, and do not commit the result.
