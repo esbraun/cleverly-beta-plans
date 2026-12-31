@@ -1,14 +1,14 @@
 # X412 plan: check an interval on data simulated from the user's own fit
 
-Rev 2, 2026-12-31
+Rev 3, 2026-12-31
 
 Row: [scope.md](scope.md). Rule it serves: [cautions](../../guide/cautions.md). Code is cited at cleverly-tmle `83bee4ba`.
 Paths without a folder are under `src/cleverly/`. Statistical row. No library code exists yet.
-Challenge: [round one](independent-plan-review.md), [its check](independent-plan-review-check.md).
+Challenge: [round one](independent-plan-review.md), [round two](independent-plan-review-2.md), [the check of both](independent-plan-review-check.md).
 
 **In short.** `result.check_interval()` builds a population from the user's own fit, draws 400 samples from it, runs the same
 analysis on each and counts how often the interval holds the known truth. It does the same in four more populations, in which the
-people least likely to get a treatment have a higher or lower risk than fitted, as far as their own data allow, or half as far. It
+people least likely to get a treatment have a higher or lower risk than fitted: moved to a limit computed from their own data, or half as far. It
 prints five rows. It never says "pass". The first version covers yes/no outcomes only.
 
 ## 0. Sources
@@ -21,7 +21,8 @@ prints five rows. It never says "pass". The first version covers yes/no outcomes
 
 The four extra populations are this row's own construction. No source is claimed for them. They need none: each is a fully
 specified population with a computed truth, and the output states what was assumed. The choice of the group is a rule for picking a
-scenario and carries no coverage claim. Because the group is chosen from the data, its limits are not confidence limits either.
+scenario and carries no coverage claim. Because the group is chosen from the data, its limits are not confidence limits either. The fitted risk of a group, and
+the risk halfway, can lie outside its limits. So the rows are scenarios, and no text says that the data allow each of them or rule out others.
 
 ## 1. Scope
 
@@ -36,7 +37,7 @@ scenario and carries no coverage claim. Because the group is chosen from the dat
 
 | fit | code | condition printed |
 | --- | --- | --- |
-| an outcome that is not yes/no | `implementation_gap`, X82 | the check changes the risk of a few people as far as their data allow. For a cost or a score the data set no such limit |
+| an outcome that is not yes/no | `implementation_gap`, X82 | the check moves the risk of a few people to a limit computed from their data. For a cost or a score there is no such limit |
 | an estimate within a stratum, or a fit with `strata=` | `implementation_gap`, X82 | the check does not yet choose its group inside a stratum |
 | clusters | `implementation_gap`, X82 | the check draws independent rows. Rows in a cluster depend on each other, and the fit has no model of that dependence |
 | a declared weights column, also one of equal weights; replicate weights; two-phase and case-control samples | `implementation_gap`, X82 | the check has no model of how the weights or the sample arise |
@@ -46,6 +47,7 @@ scenario and carries no coverage claim. Because the group is chosen from the dat
 | collaborative TMLE | `implementation_gap`, X82 | its treatment model is chosen for the estimate and does not describe how treatment was given |
 | `AdaptiveIPTW` | `implementation_gap`, X82 | the fit has no outcome model to simulate from |
 | a ratio whose value in the fitted population does not exist: a fitted risk of 0, or of 1 for an odds ratio | `invalid_declaration` | the outcome model gives everyone in one treatment group a risk of 0 (or 1), so the simulated data have no ratio to compare with |
+| ATT or ATC with fitted chances of the conditioning treatment that add to 0 | `invalid_declaration` | the treatment model gives everyone a chance of 0 of being in the group this estimate is about, so the simulated data have no such group |
 | the estimate shows no interval | `invalid_declaration` | there is no interval to check: `<the status's own reason>` |
 | a fit with `split_plan=`, or a refit with `frozen_folds=` or `frozen_seeds=` | `invalid_declaration` | the folds are fixed to the rows of the data, and the check draws new rows. Refit without them |
 | a result without its estimator | `invalid_declaration` | the result does not hold the settings needed to refit |
@@ -112,10 +114,13 @@ Everything is a running sum over the sorted people, so all candidates cost one p
 
 Halfway is needed because the limit is not always the worst place (section 2a).
 
-**What it cannot show.** The output prints the first line, the docs all of them.
+**What it cannot show.** The output prints the first line and the third, the docs all of them.
 
 - A wrong model for the other people, a missing confounder, dependence between rows, a gap in the theory of the method.
 - Differences *inside* the chosen group: the check moves the whole group one way.
+- A difference between the chosen group and everyone else that the outcome model leaves out. The others stay at their fitted risk, also where their own data
+  contradict it. With an outcome model that knows only the treatment and a limit that binds for everyone, two laws with two covariate cells cover 0.67 and 0.76
+  while every row reads above 0.90 (challenge, round two). Moving the others to their own observed rate shows both. That is a new rule with no evidence on ordinary data yet, so it is not built.
 - A thin group that the treatment model does not see.
 - A draw repeats people. With cross-fitting, a copy of a person can sit in the training folds, and a learner that remembers people then predicts
   better, or worse, than on new people.
@@ -191,7 +196,7 @@ There are three rows, because the people seen in this group have a higher risk t
 | direct `TMLE(...).fit(...)` | returns a set, which forwards nothing: the call is `.single().check_interval()` |
 | contrasts made afterwards with `result.contrast()` or `.ratio()` | not in `result.estimates`, so not reachable. A name that is unknown gets the list of names |
 | a draw with an empty arm, or with one kind of outcome only | the refit fails or withholds; it is counted and never redrawn. The shipped plasmode redraws (`_point_generated.py:1081`), which hides these samples |
-| an arm with 1 to 4 people | TMLE and DR-TMLE raise `DataError` or withhold ([run](evidence/plan-2/thin_errors.txt)); both are counted |
+| an arm with 1 to 4 people | the refit raises `DataError`, withholds or shows an interval: TMLE showed one in 3 of 4 samples with two people ([run](evidence/plan-2/thin_errors.txt)). Each is counted as what it is |
 | unconverged fits | the refit's own status decides: shown or withheld |
 | a refit error that is not a numerical failure | stops the check (`recordable`, `validation/_failures.py:71`) |
 
@@ -202,6 +207,7 @@ There are three rows, because the people seen in this group have a higher risk t
 - A group the treatment model does not see. By construction nothing is shown.
 - A sound interval whose data leave a thin group open. With 4% of 20,000 people at a chance of 0.00125 and no difference between them and the others, the
   interval covers 0.94, and most data sets still show a low row. That is the answer to the question the row asks, and not a fault: the text under the table says so.
+- A visible difference between the chosen group and the others (section 2, "What it cannot show"): all rows reassure at 0.67. Printed as a limit and reported in the screen.
 - A flexible learner: an in-sample forest with leaves of 2 rows on 400 rows covers 0.92 and the "as fitted" row reads 87, because a population
   built from a forest is rougher than the smooth truth ([run](evidence/plan/forest.txt)).
 - Few rows in a fold: a fold-evaluated fit with about 20 treated of 400 in ten folds covers 0.98 and the "as fitted" row reads 97 to 100 ([run](evidence/plan-2/thinfold.txt)).
@@ -251,7 +257,7 @@ with ten folds. The 2,000 refits then take 1 to 3 minutes. DR-TMLE took 0.9 s a 
                        Interval check for ate
 Your interval: 0.034 (0.002 to 0.066)       Draws per row: 400
 
-The check changes the risk of the people least likely to get each treatment, as far as your data allow:
+The check moves the risk of the people least likely to get each treatment toward limits computed from those who did:
   A = 1: 96 people, about 1 expected to get it, 0 did
   A = 0: 41 people, about 9 expected to get it, 8 did
 
@@ -262,10 +268,11 @@ Risk, A = 1   Risk, A = 0   True value   Interval covers (range)    Shown  Faile
 0.55          0.07          0.069        68.0%  (63.2 to 72.5)        400       0         0
 1.00          0.04          0.106        59.3%  (54.3 to 64.1)        400       0         0
 
-The interval is meant to cover 95%. A lower row does not say that your interval is wrong. It says how often it
-would miss if these people had the risk shown, which your data do not rule out.
+The interval is meant to cover 95%. The rows are scenarios: each says how often the interval would hold the truth if
+these people had the average risk shown. A low row does not say that your interval is wrong, and high rows do not
+say that it is right.
 The check assumes that your models describe everyone else, that rows are independent and that no confounder is
-missing. It cannot show that an interval is right.
+missing. If your outcome model leaves out a difference between these people and the others, the check can miss it.
 ```
 
 When any draw failed or was withheld, the table adds the column "Covers, of all draws". Nothing else is conditional, except the sentence for a row that was left out.
@@ -296,16 +303,18 @@ Fast tests, in `tests/unit/test_interval_check.py`:
    treatment law that varies (so ATT differs from ATE). Mutations that must fail: ATT weights replaced by equal weights; the arms swapped; the group's move left out of the truth.
 2. **Draws have the stated law.** The sampler is called on forced cells (one covariate cell, one arm), so that no cell is empty. Shares equal the *unlimited* `g` and
    the moved `m` within limits computed beforehand from the binomial. Mutation: `g` after the limit (a fit whose limit binds).
-3. **Declared design.** On a fair randomized sample the refit of a draw has the declaration, and its treatment probabilities are exactly 0.5. Mutation: the declaration not put back.
+3. **Declared design.** On a fair randomized sample the refit of a draw has the declaration, and its treatment probabilities are exactly 0.5. With two different declared
+   chances among people with equal covariates, each drawn row keeps the chance of its own source row. Mutations: the declaration not put back; the declaration permuted.
 4. **One value per covariate cell.** The challenge's tree fit (`copies.py`): after averaging, the average risk equals the risk among the treated standardized by cell. Mutation: no averaging.
 5. **The move.** The follower-weighted risk of the group equals the limit; people outside it are unchanged; an empty group moves to exactly 0 and 1; a group with zero chances
    uses the plain mean; a side with no move is left out; a ratio without a value is left out, or refused when it is the fitted one (`zeros.py`).
+   An ATT and an ATC whose weights add to 0 are refused, and both run with positive weights (`mass.py`).
 6. **The group.** Tied people stay together, also when all chances are equal. On a sample from the empty-group law the group is that covariate cell. On the challenge's data set (`grid.py`) it is
    the first two cells. In a comparison each arm has its own group and they move in opposite directions. Mutations: no divisor; doubling steps; one arm only.
 7. **The numbers are right.** For the arm-only fit of `grid.py` the exact coverage of each of its three populations is a binomial sum, written in the test. The rows agree within 3.5
    simulation errors at a fixed seed. Mutation: the truth of the fitted population used in every row.
 8. **Counting.** A stub estimator that fails, withholds, covers or misses on given draws gives the exact counts, both coverages and the ranges, at 0, at all, and with none shown, and at a level of 90%.
-   A draw with an empty arm is counted as failed. A `TypeError` stops the call.
+   A real draw with an empty arm is counted as failed, and a real draw with two people in an arm that shows an interval as shown. A `TypeError` stops the call.
 9. **Nothing changes.** The result's estimates, standard errors, intervals, statuses, labels, random state and saved bytes are identical before and after. Same seed gives the same table for `n_jobs` 1 and 2.
 10. **Refusals.** One fit for each row of the table in section 1, with code and text, and no refit made. `interval_check_refusal` agrees with the call on every kind of
     `tests/unit/_capability_sweep_support.py:3758`, and every class of `_saved_result_classes()` has the method, also after a load.
@@ -317,12 +326,21 @@ No registered study: the row adds no estimator, variance, interval or critical v
 ([cautions, section 4](../../guide/cautions.md#4-when-a-study-is-needed)). That section's screen (1,000 draws, spread of the standard error, coverage without a caution) is for a quantity that is an
 estimate with an interval. This quantity is itself a coverage, so the screen asks three other questions. Seeds, laws and criteria are fixed in the script before the run.
 
-**A. Is the table right?** Three fixed data sets: the challenge's `grid.py`, one from the empty-group law, one with good overlap (ATE, ten folds). For each population a second program, which imports nothing
-from the new module, builds the population from the printed groups and the fitted predictions, computes the truth by its own sum and draws 4,000 samples of its own (for `grid.py`: the exact binomial sum). The command
-runs with `n_draws=4000`. **Criterion:** all rows (at most 13) agree within 3.5 joint simulation errors. This looks both ways: a table that is too kind fails like one that is too harsh. Right code
-fails with probability under 0.01. A row that is 3 points off near 95% fails with probability 0.99. *Control:* a copy of the command whose truth leaves out the group's move must fail.
+**A. Is the table right?** Three fixed data sets: the challenge's `grid.py`, one from the empty-group law, one with good overlap (ATE, ten folds). A second program imports nothing from the
+new module and takes nothing from the command's output. From the fit's stored predictions and the data it
+
+1. finds the groups itself, by scoring every candidate set in a plain loop;
+2. builds the populations and their truths by its own sums;
+3. draws 4,000 samples of its own per population and refits (for `grid.py`: the exact binomial sum).
+
+The command runs with `n_draws=4000`. **Criterion:** the same people in each group, the same list of rows, and truths equal to 1e-10. Then, row by row, four rates agree: failed, withheld, shown and covered among all draws,
+and also covered among shown. Each pair is compared by Fisher's exact test (an exact binomial test for `grid.py`) at level 0.0005, which also works at 0 and at all. With at most 13 rows and five rates, right code
+misses somewhere with probability under 0.035. A row that covers 3 points less than it should near 95% is found with probability about 0.97, one that covers 3 points more with over 0.99, and a loss of half the intervals always.
+A miss is a discrepancy to explain before anything else runs. *Controls that must fail:* a copy whose truth leaves out the group's move; one that considers only "everyone" as a group; one that drops half of the shown intervals.
 
 **B. Does it find the known failures?** Each law: 60 data sets, the command at its default 400 draws. **Criterion:** a row under 90% in at least 48 of 60. With 42 to 47 the result is open: 60 more data sets, and 96 of 120 are needed.
+
+**Counting, B and C.** A data set whose own fit shows no interval is replaced by the next seed, and the number replaced is reported. A row in which no interval was shown is never "under 90%" in B. A row that was left out counts for nothing.
 
 | law, estimate `ey1` unless named | true coverage of the interval | role |
 | --- | ---: | --- |
@@ -332,11 +350,12 @@ fails with probability under 0.01. A row that is 3 points off near 95% fails wit
 | 0.4% of 6,000, chance 0.003 | 0.77 | criterion |
 | 1% of 4,000, chance 0.02 | 0.81 | criterion |
 | errors that cancel: the challenge's law of finding 5 | 0.61 | criterion |
+| a visible difference outside the group: both laws of the challenge's round two, 30,000 and 40,000 rows, 10 data sets each | 0.67, 0.76 | reported: expected to show no low row. The docs quote it as the known blind spot |
 | 5% of 2,000, chance 0.03 | 0.84 | reported: the share of data sets with a low row. The weakest known case |
 | opposite groups, ATE: the challenge's law of finding 8, 10,000 rows, 20 data sets (0.6 s a refit) | 0.68 | reported |
 | the thinnest-fold law of X391 and one of X406 | measured in the run | reported, "as fitted" row only: the fault there is in the formula |
 
-**C. Does it cry wolf?** Each ordinary law: 60 data sets. **Criterion, each law:** at most 6 of 60 have a row under 90%, and at most 2 of 60 have no shown interval in some row.
+**C. Does it cry wolf?** Each ordinary law: 60 data sets. **Criterion, each law:** at most 6 of 60 have an alarm. An alarm is a row under 90%, or a row in which fewer than 90% of the draws show an interval.
 
 | law | true coverage |
 | --- | ---: |
@@ -345,10 +364,10 @@ fails with probability under 0.01. A row that is 3 points off near 95% fails wit
 | poor overlap at 1,000 rows (`ey1` and ATE); the sound law with 4% at a chance of 0.00125 | about 0.97, 0.94. Reported, no criterion: a thin group is really open there. The docs quote the share |
 
 **Chance to pass, computed.** B: a law found in 90% of data sets passes with probability over 0.999, one found in 80% with 0.69, in 75% with 0.27, in 50% with under 0.0001. The prototype found
-the seven criterion laws in 83 of 84 checks. C: a law with a low row in 3% of data sets passes with probability 0.998, at 5% with 0.97, at 10% with 0.61, at 20% with 0.03. The prototype had 0 in 107, at 150 draws,
+the seven criterion laws in 83 of 84 checks. C: a law with an alarm in 3% of data sets passes with probability 0.998, at 5% with 0.97, at 10% with 0.61, at 20% with 0.03. All seven laws together pass with 0.98 at 3% each and 0.81 at 5% each. The prototype had 0 in 107, at 150 draws,
 which is noisier than 400.
 
-**Reading.** A law that misses B gets one repair of the group rule and a full new screen with new seeds, and otherwise ends the row (section 2a). A miss in A is a fault in the code, to be found before
+**Reading.** A law that misses B gets one repair of the group rule and a full new screen with new seeds, and otherwise ends the row (section 2a). A miss in A is explained and, if it is a fault, repaired and A run again with new seeds before
 anything ships. A miss in C counts like a miss in B. No criterion is moved after the run. The cheap parts run first: A, then the two most doubtful laws of B and C, then the rest.
 **Budget.** One refit took 0.015 to 0.05 s in-sample and 0.09 s with ten folds, so a law costs 0.5 to 3 CPU-hours. The three-arm law of finding 8 and DR-TMLE take about 7 and 5 more. In all about 45 CPU-hours: two cloud runners with 4 cores, in shards by law. The script and a table
 of one line per data set and row are committed under `tests/studies/` and `tests/canonical/` by the pattern of a non-registered table, and the docs page quotes them. No R comparator.

@@ -1,4 +1,6 @@
-# X412: check of the independent plan review, round one
+# X412: check of the independent plan review
+
+## Round one
 
 [Report](independent-plan-review.md) on rev 1. The session that wrote the plan ran all ten scripts of [evidence/review-1](evidence/review-1) at cleverly-tmle `83bee4ba`. Every output
 came back the same, apart from the last digits of some floating-point numbers. **No finding is disputed and none is made smaller.**
@@ -21,3 +23,19 @@ The answer to most of them is a smaller first version. Rev 2 covers yes/no outco
 | 12. Nothing shown, counts at the edge, tolerances | confirmed, minor | | "None shown" and not 0%. A Clopper-Pearson range replaces the standard error. The 5% rule is gone: the second coverage prints whenever a draw is missing. Tests 2, 6 and 8 |
 
 The rule changed (findings 5, 6 and 8), so the plan goes back for the second round.
+
+## Round two
+
+[Report](independent-plan-review-2.md) on rev 2: no blocker, 4 majors, 2 minors. All six scripts of [evidence/review-2](evidence/review-2) ran at `83bee4ba` and gave the same output, apart from last digits.
+**No finding is disputed and none is made smaller.** The group rule, the five populations and the scope stay as in rev 2, apart from one more refusal.
+
+| finding | verdict | what the check found | change in rev 3 |
+| --- | --- | --- | --- |
+| Major 1. "Your data do not rule out" is not true of every row | confirmed | On the challenge's data set the fitted risk .495 and the halfway risk .654 lie below the lower limit .765 | The rows are called scenarios. The printed text no longer says what the data allow. Section 1 says that fitted and halfway risks can lie outside the limits |
+| Major 2. ATT or ATC with zero total weight | confirmed | The score divides by zero. The library itself shows an interval there: 0.90 and 0.92 coverage with a right outcome model, 0.65 and 0.56 with a wrong one, with a `PositivityWarning` that names 100% of the units ([run](../X419/evidence/zero_weight.txt)) | Refused, with a test of both kinds of weight. The library's part is row [X419](../X419/scope.md) |
+| Major 3. Criterion A can certify a wrong group and does not see lost intervals | confirmed | Losing half of the intervals leaves the coverage of the shown ones at .95 | The second program finds the groups itself, and failed, withheld, shown and both coverages are compared. Three controls must fail. An alarm in C includes a row with under 90% shown |
+| Major 4. A difference outside the chosen group stays hidden | confirmed | Coverage .674 and .765, every row above .90, in 24 of 24 samples of each law | Taken as the review proposes: printed as a limit, stated in the docs, both laws reported beside criterion B. No new move is added |
+| Minor 1. Conditions of the probabilities in section 5 | confirmed | | Exact tests in A. One margin in C, so its probabilities hold for the whole criterion, and the joint probability of the seven laws is stated |
+| Minor 2. Thin arms can show an interval | confirmed | My own output says so | The table of routes is corrected, and a real thin arm joins test 8 |
+
+The review says that it would clear this form and that a comparison of the texts is enough.
