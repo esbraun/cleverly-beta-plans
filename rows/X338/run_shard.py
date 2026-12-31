@@ -68,6 +68,15 @@ SEPARATED = frozenset(
         "3498",
     ]
 )
+#: The two messages with which the library refuses a separated fit at the last visit.
+WHERE = "DataError: the outcome regression of regimen 'always' at node 2: GLM: the "
+REFUSALS = (
+    WHERE + "information matrix is singular, so the Newton step is undefined. The usual cause is "
+    "separation or a design cell with no row",
+    WHERE + "binomial fit did not converge in 100 Newton steps. The usual cause is separation: a "
+    "design cell whose rows all hold one label, where no maximum-likelihood estimate exists. Pool "
+    "sparse covariate levels or lower interactions=",
+)
 MARK = "X338_SHARD"
 
 
@@ -111,8 +120,7 @@ def separated(record: dict[str, str]) -> bool:
     return (
         "/Rare__" in record["group_id"]
         and record["replicates"] in SEPARATED
-        and "regimen 'always' at node 2: GLM: " in record["message"]
-        and "usual cause is separation" in record["message"]
+        and record["message"] in REFUSALS
     )
 
 
