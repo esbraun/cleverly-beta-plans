@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan rev 3](plan.md) written after round two, which found no blocker. Its text waits for a comparison with the findings.
+- State: [plan rev 4](plan.md). Steps 1 and 2 of its section 8 may be built. The screen waits for a comparison of the corrected section 5.
 - Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: none. The plan's section 9 has five questions with a recommended answer for the reviewer.
-- Next step: the text comparison, then build in the order of the plan's section 8.
+- Open decisions: none.
+- Next step: build in the order of the plan's section 8.
 - What X413 can rely on: plan section 3, "What X413 gets from this row".
 
 ## Log

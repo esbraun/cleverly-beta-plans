@@ -31,7 +31,7 @@ The rule changed (findings 5, 6 and 8), so the plan goes back for the second rou
 
 | finding | verdict | what the check found | change in rev 3 |
 | --- | --- | --- | --- |
-| Major 1. "Your data do not rule out" is not true of every row | confirmed | On the challenge's data set the fitted risk .495 and the halfway risk .654 lie below the lower limit .765 | The rows are called scenarios. The printed text no longer says what the data allow. Section 1 says that fitted and halfway risks can lie outside the limits |
+| Major 1. "Your data do not rule out" is not true of every row | confirmed | On the challenge's data set the fitted risk .495 and the halfway risk .654 lie below the lower limit .765 | The rows are called scenarios. The printed text no longer says what the data allow. Section 0 says that fitted and halfway risks can lie outside the limits |
 | Major 2. ATT or ATC with zero total weight | confirmed | The score divides by zero. The library itself shows an interval there: 0.90 and 0.92 coverage with a right outcome model, 0.65 and 0.56 with a wrong one, with a `PositivityWarning` that names 100% of the units ([run](../X419/evidence/zero_weight.txt)) | Refused, with a test of both kinds of weight. The library's part is row [X419](../X419/scope.md) |
 | Major 3. Criterion A can certify a wrong group and does not see lost intervals | confirmed | Losing half of the intervals leaves the coverage of the shown ones at .95 | The second program finds the groups itself, and failed, withheld, shown and both coverages are compared. Three controls must fail. An alarm in C includes a row with under 90% shown |
 | Major 4. A difference outside the chosen group stays hidden | confirmed | Coverage .674 and .765, every row above .90, in 24 of 24 samples of each law | Taken as the review proposes: printed as a limit, stated in the docs, both laws reported beside criterion B. No new move is added |
@@ -39,3 +39,15 @@ The rule changed (findings 5, 6 and 8), so the plan goes back for the second rou
 | Minor 2. Thin arms can show an interval | confirmed | My own output says so | The table of routes is corrected, and a real thin arm joins test 8 |
 
 The review says that it would clear this form and that a comparison of the texts is enough.
+
+## Text comparison of rev 3
+
+It found the six changes in the plan, three gaps in section 5 and a list of wordings. All are taken in rev 4. The rule, the call and the refusals did not change.
+
+| gap | change in rev 4 |
+| --- | --- |
+| Coverage among shown when nothing is shown, in criterion A | Skipped there, and the rate of shown draws decides |
+| `grid.py` had an exact reference for coverage only | Failed 0, withheld 0, shown 4,000, and the coverage by an exact binomial test |
+| Two descriptions of what ends the row | One repair in all. A second miss of any criterion law ends it. Reported laws never do |
+
+While fixing the list I found that the failing laws of X391 and X406 have an outcome that is not yes/no, which this version refuses. They left the screen.

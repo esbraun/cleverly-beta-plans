@@ -1,9 +1,9 @@
 ---
 priority: S4
 title: The interval of a log-ratio calibration divides by a Jacobian that reads wrong outcome regressions
-status: study run and registered on a branch, waits for the reading of the registration; statistical
+status: registration repaired on 2026-12-31, waiting for independent review of the repair; statistical
 owner: the reviewer of the build, cleverly-tmle branch claude/project-thread-fkq6tl
-next: an independent reading of the registration commit 87f12b08, then open the library pull request, merge it and close the row
+next: independent reading of the repair d1813ba0, then the library pull request, merge, close the row
 ---
 
 ## Log
@@ -18,3 +18,5 @@ next: an independent reading of the registration commit 87f12b08, then open the 
 - 2026-12-31: [built](build-report.md) as codex/x392 at 42b7b1aa. Points, labels and fit status equal the base in 30,920 pairs. Of 27,630 intervals 182 are lost and 47 gained, as the review of the plan priced. The study is written and not run; slope coverage may fall by 0.5 to 1 point at 9 and 10 clusters.
 - 2026-12-31: the [independent review](independent-review.md) of the build at 42b7b1aa: cleared, 0 blockers, 0 majors, 2 minors for the registration. A separate version of the rule agrees with the build to rounding on about 30 kinds of fit. Hold lifted.
 - 2026-12-31: the study ran (63 keys, 26.6 CPU-hours) and is [read and registered](study-reading.md) on a branch. The entries stay 9 and 10. 48 cells below them turn red through intervals that X319, X336 and X343 withhold, not through this change.
+- 2026-12-31: the [independent reading](registration-reading.md) of the registration at 87f12b08: not clear, 2 blockers, 4 majors, 6 minors, all in records, texts and tests. The entries of 9 and 10 clusters hold, and no run is repeated.
+- 2026-12-31: the registration is repaired at d1813ba0. A fresh comparison covers all 48 red cells: most of their loss predates this change, and with known probabilities it adds .4 points. This corrects the entry above that put none of it on this change.

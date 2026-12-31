@@ -1,28 +1,33 @@
-# Policy ratio interval runner
+# X352 study: runner brief
 
-**Not cleared.** The cells change with the repair ([independent review](independent-review.md), major 3). The reviewer rewrites this brief on the repaired commit.
+PRIORITY: fix study. You run the registered study `policy-ratio-interval`: 27 cells, 4,000 keys each, stream 935201. You need no other page. Use one cloud machine with 4 cores and 16 GB. Expect 8 to 10 CPU-hours, so 3 to 4 hours. Never end your turn while the run goes on.
 
-Wait for design review before running registered keys. Run from the library root with its src and root first on PYTHONPATH. Set OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMEXPR_NUM_THREADS to 1. Use four cores and 14 GB total. Keep one process per lane and run the cells of a lane in order.
-
-The smoke used stream 935202, indices 0 through 4 of each law. All 125 sampled data sets returned their 225 readings. The static mediation law fits both scales. The two-key pilot was a subset. The five-key timing in [smoke.txt](evidence/build/smoke.txt) gives cell, count, CPU seconds and elapsed seconds. Scaling to the 100,000 registered data sets gives 4.57 CPU-hours before interpreter startup and scoring. A repeat on the final code at the same smoke indices gives 3.46 CPU-hours ([timings](evidence/build/final-smoke.txt)). The lane budgets below use the slower run. Reserve 10 CPU-hours as in the plan. This is an extrapolation from a short run. Monitor memory and stop a lane before eight hours. A failed job can restart at the boundary of a completed file.
-
-| Lane | Cells | Projected CPU-hours |
-| --- | --- | ---: |
-| 1 | separable_ratio | 1.55 |
-| 2 | mediation_rare, paf_missing_plain, tilt_few, paf_rare, hidden_side, natural, large | 1.01 |
-| 3 | incremental_rare, skewed, early_event, part_first, empty_shared, empty_side, paf_hidden, tilt | 1.00 |
-| 4 | two_stochastic, paf_median, paf_missing, shared_event, regimens, two_parts, shared_rare, skewed_or, two_ways | 1.03 |
-
-For each cell run the following command, replacing CELL. The registered stream is 935201. Each cell owns 4,000 indices and each index draws its own sample and fold seed. A shard uses a half-open range. For shorter shards use 0 1000, 1000 2000, 2000 3000 and 3000 4000 with distinct outputs. Never replace a lost fit or a withheld reading.
+**Setup.** cleverly-tmle at `9b71f4c2e2977375accf521b364e2e604fada687` (branch `claude/project-thread-dkwaqq`), clean, installed with `pip install -e '.[dev]'`. A lean checkout is enough. Start every command block with:
 
 ~~~sh
-python -m tests.studies.policy_ratio_interval CELL.csv --shard CELL 0 4000
+cd /home/user/cleverly-tmle && git rev-parse HEAD && git status -s && export PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export O=/tmp/x352-study C=/mnt/project-files/X352/study; mkdir -p $O/out $C
 ~~~
 
-In a directory containing only the completed shards, expand the file names as separate arguments.
+**Run.** 108 shards of 1,000 keys, four at a time. A finished shard is kept, so the same block resumes a stopped run. If the machine was replaced, copy the shards from `$C` to `$O/out` first.
 
 ~~~sh
-python -m tests.studies.policy_ratio_interval verdicts.csv --score *.csv
+cat > $O/one.sh <<'S'
+f=$O/out/$1-$2.csv; t=$O/tmp-$1-$2.csv
+[ -s $f ] || { rm -f $t; python -m tests.studies.policy_ratio_interval $t --shard $1 $2 $(($2+1000)) >> $O/$1-$2.log 2>&1 && mv $t $f && cp $f $C/; }
+S
+python -c "from tests.studies.policy_ratio_interval import READS
+for c in ['separable_ratio','mediation_plain','mediation_rare','incremental_plain','incremental_rare']+[c for c in READS if c not in ('separable_ratio','mediation_plain','mediation_rare','incremental_plain','incremental_rare')]:
+    for a in range(0,4000,1000): print(c,a)" > $O/list; wc -l $O/list
+nohup xargs -P 4 -L 1 bash $O/one.sh < $O/list > $O/run.log 2>&1 & echo $! > $O/pid
 ~~~
 
-The scorer rejects smoke keys, duplicates and omissions. Retain the raw files, timing and environment, label and failure counts, summary and every control. Inspect any recorded errors before accepting a run. A red supported row stops the merge. No comparator is known. The smoke measures cost and execution only.
+Watch it with one call of `python /home/user/cleverly-beta-plans/tools/wait_run.py` (options `--pid`, `--progress-cmd "ls /tmp/x352-study/out | wc -l"`, `--max-minutes 50`, Bash timeout 3300000; if that is refused, `--max-minutes 9` and 600000). A shard that fails leaves its error in its log. Run the block once more. If it fails again, stop and report the log. Never replace a lost fit or a withheld reading, and never leave out a key.
+
+**Judge**, once, with all 108 files: `python -m tests.studies.policy_ratio_interval $O/verdicts.csv --score $O/out/*.csv; echo exit $?`. Exit 1 means that a gate is red.
+
+**Deliver.** In cleverly-beta-plans, on your own branch, put `verdicts.csv` and the shard logs, joined into one `timing.txt`, in `rows/X352/evidence-review/study/`, push, and open a PR. Join the 108 shards into one `rows.csv.gz` and copy it to `$C`. Then write one file in `/mnt/project-files/codex-goal/results/`, named `<date -u +%m%dT%H%MZ>-X352-study.md`: the commit, the exit code, every row of `verdicts.csv` where `passed` is False with its `checks`, the lost count of each cell, each distinct `error`, CPU-hours, the PR. Report the lines and interpret nothing.
+
+**Authority.** You change no code, threshold, seed, test or artifact in either repo, and you rerun nothing to change a result. Commit nothing to cleverly-tmle.
+
+**Scratch:** `/tmp/x352-study`. Delete it when the results are pushed. The review's thread deletes `/mnt/project-files/X352/study`.
