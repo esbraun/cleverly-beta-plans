@@ -1,0 +1,30 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_________________ test_the_one_block_fits_are_the_golden_fits _________________
+tests\unit\test_hazard_walk_blocks.py:202: in test_the_one_block_fits_are_the_golden_fits
+    _assert_golden_fits(loop_fits, golden["fits"])
+tests\unit\test_hazard_walk_blocks.py:182: in _assert_golden_fits
+    _assert_scalars(got[name][estimand]["psi"], fit["psi"], f"{name}.{estimand}")
+tests\unit\test_hazard_walk_blocks.py:167: in _assert_scalars
+    np.testing.assert_allclose(
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-09, atol=0
+E   competing.always, relapse @ t=1
+E   Mismatched elements: 1 / 1 (100%)
+E   Mismatch at index:
+E    [0]: 0.08182591973346844 (ACTUAL), 0.08182591960040923 (DESIRED)
+E   Max absolute difference among violations: 1.33059203e-10
+E   Max relative difference among violations: 1.62612535e-09
+E    ACTUAL: array([0.081826])
+E    DESIRED: array([0.081826])
+__________ test_the_committed_pilot_recomputes_and_licenses_the_run ___________
+tests\unit\test_replicate_weight_ltmle_design.py:347: in test_the_committed_pilot_recomputes_and_licenses_the_run
+    assert not study.PILOT_READ
+E   assert not True
+E    +  where True = study.PILOT_READ
+================================ lean checkout ================================
+15318 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ===========================
+FAILED tests/unit/test_hazard_walk_blocks.py::test_the_one_block_fits_are_the_golden_fits
+FAILED tests/unit/test_replicate_weight_ltmle_design.py::test_the_committed_pilot_recomputes_and_licenses_the_run
+2 failed in 7.56s

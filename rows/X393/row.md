@@ -1,9 +1,10 @@
 ---
 priority: S3
 title: [A declared node bound can make a jackknife or refitted replicate standard error too small](scope.md)
-status: being built from main `828d34e3`
+status: built, waiting for independent review
 owner: local builds (build), cleverly-tmle branch codex/x393
-next: the build of [rev 3](plan.md) with the four minors of its [review](independent-plan-review-3.md), then its independent review
+next: the independent review of the build on codex/x393 at 2189f0ed, then its pull request
+hold: no pull request or merge before the independent review of the build
 ---
 
 ## Log
@@ -22,3 +23,4 @@ next: the build of [rev 3](plan.md) with the four minors of its [review](indepen
 - 2026-12-31: claimed for the plan.
 - 2026-12-30 (local) · [Rev 3](plan.md) keeps all intervals and warns once about returned variance refits. Main f692d5fe reproduced both silent examples. The registry screen and timed smoke found no study to rerun.
 - 2026-12-31: the [third independent review](independent-plan-review-3.md) clears rev 3: 0 blockers, 0 majors, 4 minors. In 510 fits on other settings the warning came in 79 fits that are silent today, and 76 of them had a shortened standard error. It gives the same alerts on X369's branch.
+- 2026-12-31: [built](build-report.md) as codex/x393 at 2189f0ed. One `DataWarning` per variance calculation when refits with `node_bounds` return without converging. No number moved in 74 compared records, and no study needs a rerun. Its 17 failed tests fail on the base too. For the review: the warning lists every bound that applies, so a long walk gives a long message.
