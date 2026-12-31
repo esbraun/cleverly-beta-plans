@@ -2,12 +2,11 @@
 
 ## Current state
 
-- State: plan rev 2 final, audit done. The build waits for X352.
-- Branches: none created.
-- Open PRs: none.
-- Running jobs: none.
-- Open decisions: [recommendations](plan.md#9-open-questions-and-recommendations).
-- Next step: build once X352 is on main. See the last two lines of the log in [row.md](row.md).
+- State: built and reviewed. The study is cleared and waits for its runner's result.
+- Branches: cleverly-tmle `codex/x395` (build, 71983abf) and `claude/project-thread-szgcdo` (build plus added tests).
+- Open PRs: none. The PR opens after X352 is on main and taken in.
+- Running jobs: the study run, [brief](runner-brief.md).
+- Next step: read `<time>-X395-study.md`, register the study as `policy-ratio-interval` was (rows, run record, verdicts, evidence page, grid), then the merge.
 
 ## Log
 
