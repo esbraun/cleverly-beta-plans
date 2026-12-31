@@ -1,0 +1,10 @@
+None False ValueError X has 2 features, but LinearRegression is expecting 3 features as input.
+None True ValueError node 2 of regimen 'p, fold average' is not a policy node
+influence_curve False ValueError X has 2 features, but LinearRegression is expecting 3 features as input.
+influence_curve True ValueError node 2 of regimen 'p, fold average' is not a policy node
+jackknife False ValueError X has 2 features, but LinearRegression is expecting 3 features as input.
+jackknife True ValueError node 2 of regimen 'p, fold average' is not a policy node
+fitted fit was called before the refusal
+separate fit was called before the refusal
+held fit was called before the refusal
+9 BASE failures reproduced

@@ -1,0 +1,1 @@
+Counter({'csv rows ': 157442, 'csv rows T': 34021, 'csv rows D': 911, 'declared scenarios': 616, 'studies': 251, 'manifest ': 210, 'manifest T': 35, 'manifest D': 6})

@@ -1,0 +1,1 @@
+ey_regimen[trial, fold average] 1.1527064907897326 influence_curve experimental

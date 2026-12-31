@@ -1,0 +1,42 @@
+None ey_regimen[p, fold average] 1.2816066 influence_curve experimental (1.1056294181756345, 1.4567257531314226)
+influence_curve ey_regimen[p, fold average] 1.3919204 unmeasured_estimand_plugin experimental (1.2531241656816605, 1.5307166478655652)
+jackknife ey_regimen[p, fold average] 1.3919204 unmeasured_estimand_plugin experimental (1.1288100232472895, 1.6550307902999362)
+0.001 ey_regimen[p, fold average] 0.5015112 influence_curve experimental (0.26923482638577567, 0.735073265049065)
+1.0 ey_regimen[p, fold average] 1.0850166 influence_curve experimental (0.9113336968534209, 1.258208143865665)
+1000.0 ey_regimen[p, fold average] 1.6775108 influence_curve experimental (1.4635214723390804, 1.8895735698176703)
+units ey_regimen[p, fold average] 158.1606605 influence_curve experimental (140.56294181756346, 175.67257531314226)
+step ey_regimen[p, fold average] 1.3532225 influence_curve experimental (1.176088614512224, 1.5288560432657057)
+constant ey_regimen[p, fold average] 1.0 constant_node_plugin experimental -
+partial ey_regimen[p, fold average] 1.0208197 influence_curve experimental (0.8165552239928124, 1.2258483018391897)
+exact ey_regimen[p, fold average] 1.0860808 influence_curve experimental (0.8792593770197147, 1.2929950790309068)
+varying ey_regimen[p, fold average] 1.2073838 influence_curve experimental (1.007974052177503, 1.4063969697679564)
+three ey_regimen[p, fold average] 1.8654335 influence_curve experimental (1.6904568547942542, 2.042991134619718)
+two ey_regimen[p, fold average] 1.5049475 influence_curve experimental (1.3132520138193549, 1.6952341220665323)
+two ey_regimen[single] 2.7712189 influence_curve experimental (2.5539764107790495, 2.9850732752624003)
+two ate_regimen[single vs p, fold average] 1.2662714 influence_curve experimental (1.0439537566065862, 1.4864710286557326)
+TP ey_regimen[p] 0.8517304 influence_curve experimental (0.6681564866303812, 1.0368512632374163)
+PT ey_regimen[p] 0.8279806 influence_curve experimental (0.6402525603757054, 1.0155710964031415)
+TD ey_regimen[p, fold average] 0.862739 influence_curve experimental (0.6858965588247926, 1.0412085911313584)
+DT ey_regimen[p, fold average] 0.8281073 influence_curve experimental (0.6441017099109028, 1.0115812394813053)
+TP1 ey_regimen[p] 0.8541612 influence_curve experimental (0.672359297919519, 1.0376067273241607)
+TPcluster ey_regimen[p] 0.8595518 unmeasured_estimand_plugin experimental (0.6022364265034252, 1.116867222073444)
+collapse by deletion [(), (), (), (), (), (1,), (), (), (), (), ()]
+repeated ey_regimen[p, fold average @ t=1] 0.2657365 influence_curve experimental (0.20480339395437983, 0.326598651182529)
+repeated ey_regimen[p, fold average @ t=2] 0.4971697 influence_curve experimental (0.39263209415588224, 0.6021129404578774)
+causes cif_regimen[p, fold average, r @ t=1] 0.1740105 influence_curve experimental (0.15486077501622825, 0.19498192621397673)
+causes cif_regimen[p, fold average, r @ t=2] 0.3247959 influence_curve experimental (0.28846141278025006, 0.36336980255713025)
+causes cif_regimen[p, fold average, d @ t=1] 0.1749132 influence_curve experimental (0.15562196808479042, 0.19604066373848933)
+causes cif_regimen[p, fold average, d @ t=2] 0.3295769 influence_curve experimental (0.2933233361873528, 0.3679779505486086)
+restricted risk_regimen[p, fold average @ t=1] 0.3489291 influence_curve experimental (0.324093963724823, 0.3746124919796838)
+restricted risk_regimen[p, fold average @ t=2] 0.6544172 influence_curve experimental (0.611555672764392, 0.6949087017693746)
+restricted rmst_regimen[p, fold average @ t=2] 1.6510709 influence_curve experimental (1.6257927464898785, 1.6763491269161017)
+restricted rmtl_regimen[p, fold average @ t=2] 0.3489291 influence_curve experimental (0.3236508730838984, 0.3742072535101214)
+SurvivalCTMLE True CapabilityError SurvivalCTMLE fits one baseline treatment held over every node with baseline covariates only. A treatment at several nodes, or a covariate measured after baseline, n
+SurvivalCTMLE False CapabilityError SurvivalCTMLE fits one baseline treatment held over every node with baseline covariates only. A treatment at several nodes, or a covariate measured after baseline, n
+SurvivalDRTMLE True CapabilityError SurvivalDRTMLE fits one baseline treatment held over every node with baseline covariates only. Díaz (2019) has baseline covariates and one decision, and names time-d
+SurvivalDRTMLE False CapabilityError SurvivalDRTMLE fits one baseline treatment held over every node with baseline covariates only. Díaz (2019) has baseline covariates and one decision, and names time-d
+RieszLTMLE True CapabilityError a survival, competing-risk, horizon or separable target needs an at-risk and event audit of each Riesz stage, which is not done. R2 in docs/roadmap.md tracks this. F
+RieszLTMLE False CapabilityError a survival, competing-risk, horizon or separable target needs an at-risk and event audit of each Riesz stage, which is not done. R2 in docs/roadmap.md tracks this. F
+ParametricGFormula True CapabilityError ParametricGFormula fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-adaptive learner neither baseline has a 
+ParametricGFormula False CapabilityError ParametricGFormula fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-adaptive learner neither baseline has a 
+extra routes complete
