@@ -1,0 +1,37 @@
+{
+ "complete": false,
+ "declared": true,
+ "head": "ba043e627006ed15107854b74f3cadec5e528454",
+ "index": 2,
+ "key": "08c9cc544186f9dea718ff6cffdc8092620a481490747d19d28b187c7e65f131",
+ "keys": 52000,
+ "machine": {
+  "blas": [
+   "openblas 0.3.31.dev SkylakeX",
+   "openblas 0.3.34.106.0 SkylakeX"
+  ],
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz"
+ },
+ "replicates": 400,
+ "run_key": {
+  "declaration": "d84eec71455186728d874d326a9ad4b8f4e5bcdba0fd290e16ef94ee531f236a",
+  "git": {
+   "clean": true,
+   "head": "ba043e627006ed15107854b74f3cadec5e528454"
+  },
+  "n": 6000,
+  "replicates": 400,
+  "versions": {
+   "numpy": "2.5.4",
+   "pandas": "3.1.1",
+   "python": "3.13.14",
+   "scikit_learn": "1.9.1",
+   "scipy": "1.18.1"
+  }
+ },
+ "runs": [],
+ "seconds": 0,
+ "shard": "2/8",
+ "slug": "msm-cumulative-bound",
+ "total": 8
+}
