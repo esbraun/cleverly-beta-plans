@@ -3,8 +3,8 @@ priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
 status: built with its floors, cleverly-tmle PR 1392 (draft); the contrast rule is built and waits for review; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
-hold: waits for the independent review of the contrast rule, and for the replay
-next: independent review of the [contrast build](contrasts-build-report.md) (cleverly-tmle `codex/x385-contrasts` at 88afc139), then the reading of both replays ([brief](replay/runner-brief.md))
+hold: waits for the two replays to end and for their reading
+next: read both replays ([brief](replay/runner-brief.md), [contrast gates](contrasts-build-report.md#what-the-running-replays-must-read)), then the full CI of PR 1392 and the merge
 ---
 
 ## Log
@@ -34,3 +34,4 @@ next: independent review of the [contrast build](contrasts-build-report.md) (cle
 - 2026-12-31: the [final basis-rows fix](basis-build-report.md) at `38f358859c16` is reviewed with no findings. The rule is that of the build and only the workspace is smaller. On the merge with today's main (cleverly-tmle PR 1392 at `2c39f4a019a3`) its tests and the memory guard pass on Python 3.11 with SciPy 1.17.1 and on 3.13 with SciPy 1.18.1, and so does the static tier.
 - 2026-12-31: the [plan revision for contrasts](plan.md#revision-of-2026-12-31-contrasts) is [approved](evidence-review/x334-overlap/revision-review.md), 3 minors for the build. A yes/no difference keeps its interval when the bound of X334 is fully in it.
 - 2026-12-31: the contrast rule is [built](contrasts-build-report.md) at 88afc139: 1,952 of 1,953 candidate draws equal the earlier interval, the last stays withheld, and 16 mutations are caught.
+- 2026-12-31: the [contrast build](contrasts-build-report.md) is [reviewed](evidence-review/contrasts-build/README.md): 0 blockers, 0 majors, 1 minor, repaired. PR 1392 at `949bff4d269c` holds everything but the reading of the replays.
