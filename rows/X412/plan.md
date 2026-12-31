@@ -76,10 +76,9 @@ propensities they carry the noise of the correction. The output prints the truth
 residuals, centred within each arm, so the mean is exactly `m` and the sample's skew is kept. Continuous with declared bounds `[lo, hi]`:
 a beta distribution on `[lo, hi]` with mean `m`, whose spread matches the residual variance, so that no value leaves the bounds.
 
-**In-sample fits with a flexible learner.** Its predictions on the rows that trained it follow the outcomes, so the population
-would have almost no noise. For an in-sample fit in which `config.uncounted_models` is not empty (`estimators/base.py:272`, a model with no fixed
-number of columns, the same condition the interval's theory reads), the generator's two models are fitted once more with
-cross-fitting and used out of fold. The refits still run the user's own in-sample analysis.
+**In-sample fits with a flexible learner.** The stored predictions are used here too. A second generator, from models fitted out of fold, was tried
+for a forest with a yes/no outcome and gave the same answer (86 against 87), so it is not built. For a continuous outcome without declared bounds it could
+not run at all, because the library refuses cross-fitting there.
 
 **The thin group.** One group is chosen, by one rule, for the estimate that is checked:
 
@@ -112,7 +111,29 @@ so rows are compared with less noise than that.
 Prototype: [proto.py](evidence/plan/proto.py). It runs the shipped `TMLE` on the laws of X411 and X413. Each line is 12 data sets from
 the law, each checked with 150 draws a row (simulation error 1.8 points; the lowest of five rows is therefore about 2 points too low).
 
-**1. Can it work at all?** Yes. @@TABLE@@
+**1. Can it work at all?** Yes. The check shows the miss on each known failing law, while the "as fitted" row alone shows it on none of them.
+On ordinary laws all rows stay near 95% ([run 3](evidence/plan/run3-final-rule.txt)).
+
+| law, estimate `ey1` unless named | the interval's true coverage | "as fitted" row, median | lowest of five rows: 10%, median, 90% of data sets | data sets with a row under 90 |
+| --- | ---: | ---: | --- | ---: |
+| 8% of 1,200 people, chance 0.01, declared (the empty group) | 0.60 | 94 | 55, 59, 63 | 12 of 12 |
+| 4% of 6,000, chance 0.01, limit 0.05, risk 0.35 | 0.76 | 94 | 1, 9, 51 | 12 of 12 |
+| 2.1% of 4,000, chance 0.015 | 0.71 | 97 | 68, 70, 73 | 12 of 12 |
+| 0.4% of 6,000, chance 0.003, limit 0.05 | 0.77 | 95 | 67, 75, 88 | 11 of 12 |
+| 1% of 4,000, chance 0.02 | 0.81 | 96 | 79, 84, 88 | 12 of 12 |
+| 5% of 2,000, chance 0.03 | 0.84 | 96 | 87, 89, 91 | 6 of 12 |
+| yes/no, good overlap, 200 rows | 0.96 | 97 | 93, 95, 97 | 0 |
+| yes/no, good overlap, 1,000 rows, ATE | 0.97 | 96 | 91, 95, 96 | 0 |
+| the same with ten folds | | 96 | 93, 95, 97 | 0 |
+| the same, ATT | 0.98 | 96 | 92, 95, 97 | 0 |
+| yes/no, fair overlap, 1,000 rows | 0.98 | 96 | 94, 95, 96 | 0 |
+| yes/no, poor overlap, 1,000 rows | 0.97 | 97 | 88, 92, 95 | 3 of 12 |
+| normal outcome, 200 rows | 0.96 | 95 | 90, 94, 95 | 1 of 12 |
+| normal outcome, 1,000 rows | 0.97 | 96 | 93, 94, 95 | 1 of 12 |
+| 6% treated, about 4 events among them, ATE | 0.97 | 95 | 93, 95, 96 | 0 |
+
+True coverage is from 200 or 400 data sets (error 0.01 to 0.025). It is blank where only the 12 were drawn. Poor overlap shows a row under 90 in a quarter of the data sets although its own coverage is fine: the row
+says what would happen if the few people hardly ever treated differed, and the data do not exclude that.
 
 Two simpler rules were tried first and failed:
 
@@ -138,10 +159,11 @@ Two simpler rules were tried first and failed:
 
 **3. Which input would break the rule?** The hardest ones tried or known:
 
-- A group with three expected followers: @@G5@@. Weakest detection of the known laws.
+- A group with three expected followers: the lowest row has median 89, against a true 84. Weakest detection of the known laws.
 - A group the treatment model does not see. By construction nothing is shown. Printed as a limit.
-- A very skewed cost: the check can only know the sample's own skew: @@LOGN@@.
-- A flexible learner: @@FOREST@@.
+- A very skewed cost: the check can only know the sample's own skew: for a log-normal cost with SD 2 the interval covers 0.89, and the "as fitted" row reads 58, 91 and 96 at the 10%, 50% and 90% of data sets. One huge value in the sample makes the low readings.
+- Few rows in a fold: a fold-evaluated fit with about 20 treated of 400 in ten folds covers 0.98 and the check reads 98 to 100 ([run](evidence/plan/thinfold.txt)). The failing laws of X391 and X406 were not tried. They are in the screen.
+- A flexible learner: an in-sample forest with leaves of 2 rows on 400 rows. With a normal outcome the interval covers 0.84 and the row reads 77 (12 data sets). With a yes/no outcome it covers 0.92 and the row reads 87. So the check sees the overfitting and reads somewhat too low, because a population built from a forest is rougher than the smooth truth ([runs](evidence/plan/forest.txt)).
 
 **4. What ends the row?** The screen of section 5 fails on a law that the scope names, after one repair of the group rule. Then the command
 does not ship, and X413's cautions point to `CoverageStudy` alone.
@@ -173,8 +195,8 @@ result's `ParameterKey`, and for a direct fit from the same alias builder that `
 `PlasmodeLaw` is not reused: it fits its own logistic treatment model, clips it, and needs a declared outcome process.
 
 **Time.** The first refit is timed. When the whole check would take over 10 minutes at the given `n_jobs`, a `CostWarning` gives the expected time and
-names `n_jobs=` and `n_draws=`. Measured: 0.02 to 0.09 s a refit in-sample and about 0.14 s with ten folds at 1,000 rows with logistic models. The
-2,000 refits then take 1 to 5 minutes on one core. A stacked learner library can need hours, and the warning says so before they are spent.
+names `n_jobs=` and `n_draws=`. Measured at 1,000 rows with logistic models: 0.02 to 0.09 s a refit in-sample and 0.08 to 0.14 s
+with ten folds. The 2,000 refits then take 1 to 5 minutes on one core. A stacked learner library can need hours, and the warning says so before they are spent.
 
 **What is printed** (numbers for illustration):
 
@@ -237,7 +259,7 @@ Fast tests, in `tests/unit/test_interval_check.py`:
 6. **Nothing changes.** The result's estimates, standard errors, intervals, statuses, labels, random state and saved bytes are identical before and after. Same seed gives the same table for `n_jobs` 1 and 2.
 7. **Refusals.** One fit for each row of the table in section 1, with code and text, and no refit made. `interval_check_refusal` agrees with the call on every kind of `tests/unit/_capability_sweep_support.py:3758`.
 8. **Print.** Summary fixtures for the summary contract; no output holds the words "pass", "valid" or "supported".
-9. **Flexible in-sample fit.** The generator's residual variance is that of the out-of-fold predictions. Mutation: the in-sample ones give a variance less than half as large.
+9. **Bounds.** With declared bounds no drawn outcome leaves them, including in a cross-fitted fit, which needs them.
 
 ## 5. Evidence
 
@@ -255,16 +277,21 @@ Seeds, laws and criteria are fixed in the script before the run.
 | 0.4% of 6,000, chance 0.003 | X413 | 0.77 | same |
 | 1% of 4,000, chance 0.02 | X413 | 0.81 | same |
 | 5% of 2,000, chance 0.03 | X413 | 0.84 | the median lowest row is under 91.5%. Reported as the weakest case |
-| yes/no outcome, good overlap, 200 and 1,000 rows, `ey1` and ATE, in-sample and ten folds | ordinary | 0.95 to 0.97 | "as fitted" between 92.5% and 98.5% in at least 90% of data sets, and the median lowest row at 92.5% or more |
+| yes/no outcome, good overlap, four fits: `ey1` at 200 and at 1,000 rows, ATE at 1,000 rows in-sample and with ten folds | ordinary | 0.95 to 0.97 | "as fitted" between 92% and 99% in at least 85% of data sets, and the median lowest row at 92.5% or more |
 | normal outcome, 200 and 1,000 rows | ordinary | 0.95 to 0.96 | same |
-| three arms, ATT, a risk ratio, on good overlap | ordinary | measured | same |
+| good overlap at 1,000 rows, three fits: three arms, ATT, risk ratio | ordinary | measured | same |
 | log-normal cost, SD 2 | cost | about 0.89 | reported, no criterion: the check cannot see an unseen value |
+| the thinnest-fold law of X391, 0.60 there, and one of X406 | X413 | measured on the build's own main | reported: the "as fitted" row against the true coverage. The fault there is in the formula, so it needs no other population |
+| poor overlap, 1,000 rows; a forest without cross-fitting, normal outcome | reported | 0.97; 0.84 | reported, no criterion |
 
-@@PASSP@@
+**Chance to pass, computed.** A failing law passes at 48 of 60. If the check finds it in 90% of data sets that has probability 0.994, at 92% 0.999. The
+prototype found the first five laws in 59 of 60 checks. A check that finds a law in half of the data sets passes with probability under 0.00001. For an ordinary law, a row whose true coverage is 0.95 to 0.97,
+varying by up to 1 point between data sets, lands between 92% and 99% in 94% to 99.7% of data sets, so 51 of 60 is reached with probability over 0.99. The median
+of the lowest row was 94 to 95 in the prototype, which reads 2 points too low at 150 draws, so 92.5 is reached almost surely. A generator that is off by 5 points of coverage fails.
 
 **Reading.** A named failing law that misses its criterion gets one repair of the group rule and a full new screen with new seeds, and otherwise ends the row (section 2a). An
 ordinary law that misses it means a fault in the generator or the count, to be found before anything ships. No criterion is moved after the run.
-**Budget.** 14 laws x 60 data sets x 2,000 refits = 1.7 million refits. At 0.03 s in-sample and 0.14 s for the one cross-fitted law, about 25 CPU-hours: one cloud runner with 4 cores, in shards by law. The script and a table
+**Budget.** 21 fits x 60 data sets x 2,000 refits = 2.5 million refits. At 0.02 to 0.04 s in-sample, 0.08 s for the cross-fitted law and 0.14 s for the forest, about 40 CPU-hours: two cloud runners with 4 cores, in shards by law. The script and a table
 of one line per data set and row are committed under `tests/studies/` and `tests/canonical/` by the pattern of a non-registered table, and the docs page quotes them. No R comparator.
 
 ## 6. Plots and assessment

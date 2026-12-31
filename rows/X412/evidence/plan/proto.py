@@ -76,7 +76,7 @@ def check(f, d, names, fit, draws, seed, known=None):
     if not binary: res = res - np.array([res[A == a].mean() for a in range(g.shape[1])])[A]
     ws, note = worlds(names, q, g, A, Y, {k: f[k].plugin_std_error for k in names}, lo, hi, binary)
     rows = {}
-    for w, qq in ws.items():
+    for w, qq in list(ws.items())[:1 if __import__("os").environ.get("FITTED_ONLY") else None]:
         tr = {k: truth(k, qq, g) for k in names}; hit = {k: 0 for k in names}; shown = {k: 0 for k in names}; fail = 0
         for i in range(draws):
             r = np.random.default_rng([seed, i]); z = r.integers(0, n, n); u = r.random(n)
@@ -120,7 +120,20 @@ RF = lambda: RandomForestClassifier(100, min_samples_leaf=5, random_state=0)
 def forest(n, cf):
     law = smooth(n, 1., names=("ate",))[0]
     return law, ("ate",), tm(("ate",), ql=RF, tl=RF, cf=cf)
+def deep(cf):
+    F = lambda: RandomForestClassifier(60, min_samples_leaf=2, random_state=0)
+    return smooth(400, 1., names=("ate",))[0], ("ate",), tm(("ate",), ql=F, tl=F, cf=cf)
+def deepc(cf):
+    from sklearn.ensemble import RandomForestRegressor as R
+    F = lambda: RandomForestClassifier(60, min_samples_leaf=2, random_state=0)
+    return smooth(400, 1., 0, names=("ate",))[0], ("ate",), tm(("ate",), ql=lambda: R(60, min_samples_leaf=2, random_state=0), tl=F, cf=cf)
+def thinfold(n, pa):
+    names = ("ey1",); l = rare(n, pa, .4, .3, names)[0]
+    return l, names, tm(names, cf=True, cv_evaluation=True, n_folds=10)
 LAWS = {
+ "thinfold": thinfold(400, .05),
+ "cdeep_in": deepc(False), "cdeep_in_oof": deepc(False),
+ "deep_in": deep(False), "deep_in_oof": deep(False),
  "empty8_declared": group(1200,.08,.01,.1,.55,(.005,.995),True), "group4_65": group(6000,.04,.01,.1,.55,(.05,.95),False),
  "group4_35": group(6000,.04,.01,.1,.25,(.05,.95),False), "group2_declared": group(4000,.021,.015,.05,.8,(.005,.995),True),
  "group0.4": group(6000,.004,.003,.015,.835,(.05,.95),False), "group1_declared": group(4000,.01,.02,.05,.8,(.005,.995),True),
@@ -142,7 +155,7 @@ def one(z):
         A = d.A.values.astype(int); Y = d.Y.values.astype(float); b = set(np.unique(Y)) <= {0., 1.}; q, g = generator(f, d, b)
         w, note = worlds(names, q, g, A, Y, {j: f[j].plugin_std_error for j in names}, 0. if b else Y.min(), 1. if b else Y.max(), b); return k, o, cov, note, None, None
     GEN.clear()
-    if k.endswith("_oof"): GEN["fit"] = forest(500, True)[2]
+    if k.endswith("_oof"): GEN["fit"] = (deepc(True) if k[0] == "c" else deep(True) if k[0] == "d" else forest(500, True))[2]
     s = time.time(); rows, note = check(f, d, names, fit, draws, 1000+o, known); return k, o, cov, rows, note, time.time()-s
 if __name__ == "__main__":
     k, O, D = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
