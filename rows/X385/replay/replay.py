@@ -1,133 +1,211 @@
-"""Replay known longitudinal rule draws from BASE, with no changes to the library."""
-import argparse
-import csv
-import inspect
-import json
-import platform
-import subprocess
-import sys
-import time
-import warnings
-from hashlib import sha256
+"""Frozen BASE replay. Use one shared local output volume on the runner."""
+
+import csv, gzip, hashlib, json, os, platform, sqlite3, subprocess, sys, time
+from importlib.metadata import version
+from importlib.util import find_spec
 from pathlib import Path
-from unittest.mock import patch
 
-import cleverly
-import numpy as np
-import pandas as pd
-import scipy
-import cleverly.longitudinal.estimator as E
-from cleverly.inference.influence import one_value
-from tests.studies import default_band_properties as bands, sdr_repeated_properties as sdr
-from tests.studies.evidence.schema import reported_inference
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "evidence" / "replay"
+BASE = "edd7cb45c590c772503660c31868caca9dd77a6e"
 
-here=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(here))
-from replay_gates import frame_mask, constant
 
-root=Path(cleverly.__file__).resolve().parents[2]
-print(root.name+"/src/cleverly/__init__.py")
-commit=subprocess.check_output(["git","-C",root,"rev-parse","HEAD"],text=True).strip()
-assert commit=="edd7cb45c590c772503660c31868caca9dd77a6e"
-assert Path(bands.__file__).resolve().is_relative_to(root/"tests")
-original=E._parameter_status
-def levels(data,fit):
-    h=fit.horizon
-    step=next(s for s in fit.scored_nodes if s.time==h)
-    y=np.asarray(data.event_by(h,fit.cause) if data.is_survival else data.outcome_at(h),float)
-    mask=(data.weights>0)&data.uncensored_through(h)&step.trained_on&(step.clever!=0)&np.isfinite(y)
-    if data.is_survival and h>1:
-        mask &= data.event_free_through(h-1)
-    scale=float(np.max(abs(y[mask]),initial=0))
-    if one_value(y[mask],scale): return []
-    hits=[]
-    for t in range(h):
-        a=data.treatment[:,t]
-        for b in np.unique(a[mask]):
-            z=y[mask&(a==b)]
-            if one_value(z,scale):
-                hits.append((h,fit.cause,t+1,float(b),float(z[0]),len(z)))
-    return hits
+def commit(path):
+    return subprocess.check_output(
+        ["git", "-C", path, "rev-parse", "HEAD"], text=True
+    ).strip()
 
-def pair(fit,key,drawn):
-    out={}
-    for on in (False,True):
-        hits=[]
-        def status(data,inference,*read,**kw):
-            value=original(data,inference,*read,**kw)
-            flags=[hit for f in read for hit in levels(data,f)]
-            hits.extend(flags)
-            return E.precedent_status((value,E.CONSTANT_NODE_STATUS)) if on and flags else value
-        side={}
-        with patch.object(E,"_parameter_status",status), warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            try:
-                reader=fit
-                if on and fit is sdr._fit_drawn:
-                    source=inspect.getsource(fit)
-                    assert source.count("result[estimand].std_error")==1
-                    ns=dict(vars(sdr),reported_inference=reported_inference)
-                    exec(source.replace("result[estimand].std_error","reported_inference(result[estimand])[0]"),ns)
-                    reader=ns[fit.__name__]
-                side["rows"]=reader(key,drawn)
-            except Exception as e:
-                side["failure"]=type(e).__name__+" "+str(e)
-        side["flags"]=sorted(set(hits),key=str)
-        out["on" if on else "off"]=side
-    return out
 
-def tasks(study,start,end):
-    if study=="longitudinal-repeated-sdr":
-        spec=next(x for x in sdr.FIT_SETS if x[0]=="correction_necessity")
-        for (key,) in sdr._payloads((spec,))[start:end]:
-            x=sdr._draw(key)
-            keep=(x.A1==1)&(x.C1==1)
-            for t in (2,3):
-                keep &= (x[f"A{t}"]==(x[f"Y{t-1}"]>0))&(x[f"C{t}"]==1)
-            if constant(x.Y3.to_numpy(),keep.to_numpy(),[x.A2.to_numpy(),x.A3.to_numpy()]):
-                yield key[0],key[2],key[4],sdr._fit_drawn,key,x
-    else:
-        for key in bands._payloads():
-            label,i,n,count,seed=key[0]
-            if label not in ("survival_crossfit","competing_crossfit") or not start<=i<end: continue
-            x=bands._draw(key)
-            if any(frame_mask(x,"long")):
-                yield label,i,seed,bands._fit_replication,key,x
+def stamp():
+    root = Path(find_spec("cleverly").origin).resolve().parents[2]
+    assert (root / "src/cleverly/__init__.py").resolve() == Path(
+        find_spec("cleverly").origin
+    ).resolve()
+    assert Path(find_spec("tests").origin).resolve() == root / "tests/__init__.py"
+    print(root.name + "/src/cleverly/__init__.py", flush=True)
+    assert commit(root) == BASE
+    for path in ("src", "tests/studies"):
+        subprocess.run(
+            ["git", "-C", root, "diff", "--quiet", "HEAD", "--", path], check=True
+        )
+    assert platform.python_version() == "3.13.7"
+    deps = dict(
+        line.split("==")
+        for line in (HERE / "requirements.txt").read_text().splitlines()
+    )
+    assert all(version(k) == v for k, v in deps.items())
+    files = [
+        *HERE.glob("*.py"),
+        HERE / "injection.diff",
+        HERE / "modules.txt",
+        HERE / "shards.csv",
+        HERE / "additions.csv",
+        HERE.parent / "replay_gates.csv",
+        HERE.parent / "replay_gates.py",
+    ]
+    return dict(
+        base=BASE,
+        plans=commit(HERE),
+        python=platform.python_version(),
+        versions=deps,
+        readers={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
+    )
+
+
+def shards():
+    with (HERE / "shards.csv").open() as f:
+        return list(csv.DictReader(f))
+
+
+def name(s):
+    return s["study"] + "-" + s["start"]
+
+
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+class Budget:
+    """Precharge CPU slices. A crash leaves the last reservation charged."""
+
+    def __init__(self):
+        self.db = sqlite3.connect(
+            OUT / "budget.sqlite", timeout=60, isolation_level=None
+        )
+        self.db.execute("create table if not exists cpu(n real)")
+        self.limit = 0
+        self.tick()
+
+    def tick(self, finish=False):
+        import resource, math
+
+        now = time.process_time()
+        if not finish and (OUT / "STOP").exists():
+            raise RuntimeError("review hold")
+        if not finish and self.limit - now > 90:
+            return
+        self.db.execute("begin immediate")
+        left = (
+            160 * 3600
+            - (self.db.execute("select sum(n) from cpu").fetchone()[0] or 0)
+            + self.limit
+        )
+        n = now if finish else min(math.floor(left), math.ceil(now) + 300)
+        if not finish and (n - now < 90 or (OUT / "STOP").exists()):
+            self.db.rollback()
+            raise RuntimeError("STOP budget or review hold")
+        self.db.execute("insert into cpu values(?)", (n - self.limit,))
+        self.db.commit()
+        self.limit = n
+        if not finish:
+            resource.setrlimit(resource.RLIMIT_CPU, (n - 1, resource.RLIM_INFINITY))
+
+
+def check(s, st):
+    path = OUT / name(s)
+    done = json.loads(path.with_suffix(".json").read_text())
+    assert (
+        done["stamp"] == st
+        and done["keys"] == int(s["keys"])
+        and done["sha256"] == digest(path.with_suffix(".jsonl.gz"))
+    )
+    print("COMPLETE", name(s), done["keys"], done["pairs"])
+
+
+def execute(s, on, budget):
+    import fcntl
+    from contextlib import closing
+    import inject
+
+    path = OUT / name(s)
+    with (
+        path.with_suffix(".lock").open("a") as lock,
+        closing(sqlite3.connect(path.with_suffix(".sqlite"))) as db,
+    ):
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        st = stamp()
+        if path.with_suffix(".json").exists():
+            return check(s, st)
+        db.execute("create table if not exists draws(id text primary key,data text)")
+        db.execute("create table if not exists meta(stamp text)")
+        if not db.execute("select count(*) from meta").fetchone()[0]:
+            db.execute("insert into meta values(?)", (json.dumps(st),))
+            db.commit()
+        assert st == json.loads(db.execute("select stamp from meta").fetchone()[0])
+        if on:
+            inject.install()
+        import worker
+
+        inject.observe(on)
+        n = worker.run(
+            s["study"], int(s["start"]), int(s["end"]), on, db, tick=budget.tick
+        )
+        assert n == int(s["keys"])
+        if on:
+            return
+        pairs = 0
+        with gzip.open(path.with_suffix(".jsonl.gz"), "wt", encoding="utf8") as f:
+            for key, data in db.execute("select id,data from draws order by id"):
+                item = json.loads(data)
+                assert not item.get("stop") and item["pair"] == ("off" in item)
+                pairs += item["pair"]
+                item["cells"] = json.loads(key)[3]
+                f.write(json.dumps(item) + "\n")
+        temp = path.with_suffix(".partial")
+        temp.write_text(
+            json.dumps(
+                dict(
+                    stamp=st,
+                    keys=n,
+                    pairs=pairs,
+                    sha256=digest(path.with_suffix(".jsonl.gz")),
+                ),
+                indent=2,
+            )
+            + "\n"
+        )
+        temp.replace(path.with_suffix(".json"))
+        check(s, st)
+
 
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("study",choices=["default-simultaneous-bands","longitudinal-repeated-sdr"])
-    parser.add_argument("checkpoint",type=Path)
-    parser.add_argument("--start",type=int,default=0)
-    parser.add_argument("--end",type=int,default=2400)
-    parser.add_argument("--pairs",type=int,default=2)
-    args=parser.parse_args()
-    stamp=dict(commit=commit,python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,pandas=pd.__version__,study=args.study,start=args.start,end=args.end,
-               readers={p.name:sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),here/"replay_gates.py",Path(bands.__file__),Path(sdr.__file__),Path(inspect.getfile(bands.joint_coverage_rows))]})
-    print(stamp)
-    path=args.checkpoint
-    saved=json.loads(path.read_text()) if path.exists() else dict(stamp=stamp,results=[],cpu=0)
-    assert saved["stamp"]==stamp
-    if saved.get("stop"): raise SystemExit(saved["stop"])
-    start=time.process_time()
-    for label,i,seed,fit,key,x in tasks(args.study,args.start,args.end):
-        if any((label,i)==(r["label"],r["index"]) for r in saved["results"]): continue
-        if len(saved["results"])>=args.pairs: break
-        print(label,i,seed,flush=True)
-        result=pair(fit,key,x)
-        for side,v in result.items():
-            print(side,v["flags"],v.get("failure",len(v.get("rows",[]))))
-        saved["results"].append(dict(label=label,index=i,seed=seed,**result))
-        if any("failure" in v for v in result.values()): saved["stop"]="STOP required reader failed"
-        if fit is sdr._fit_drawn and repr(result["off"].get("rows"))!=repr(result["on"].get("rows")):
-            saved["stop"]="STOP Class A rows differ"
-        saved["cpu"]+=time.process_time()-start
-        start=time.process_time()
-        tmp=path.with_suffix(".partial")
-        tmp.write_text(json.dumps(saved,default=str,indent=2)+"\n",newline="\n")
-        tmp.replace(path)
-        print("CPU seconds",saved["cpu"],flush=True)
-        if saved.get("stop"): raise SystemExit(saved["stop"])
-        if len(saved["results"])>=args.pairs: break
+    action, *args = sys.argv[1:]
+    jobs = shards()
+    if action == "list":
+        for s in jobs:
+            print(s["command"], "#", s["expected_hours"], "CPU-hours")
+        print("# total", round(sum(float(s["expected_hours"]) for s in jobs), 3))
+        return
+    if args:
+        jobs = [s for s in jobs if [s["study"], s["start"]] == args]
+        assert len(jobs) == 1
+    if action in ("check", "reduce"):
+        st = stamp()
+        for s in jobs:
+            check(s, st)
+        if action == "reduce":
+            assert not args
+            import reduce_gates
 
-if __name__=="__main__": main()
+            reduce_gates.reduce(jobs, OUT)
+        return
+    (s,) = jobs
+    OUT.mkdir(parents=True, exist_ok=True)
+    if action == "run":
+        for stage in ("screen", "pair"):
+            subprocess.run([sys.executable, __file__, stage, *args], check=True)
+        return
+    assert action in ("screen", "pair")
+    budget = Budget()
+    try:
+        execute(s, action == "screen", budget)
+    except Exception as exc:
+        if not (OUT / "STOP").exists():
+            (OUT / "STOP").write_text(name(s) + " " + str(exc) + "\n")
+        raise
+    finally:
+        budget.tick(True)
+
+
+if __name__ == "__main__":
+    main()

@@ -20,6 +20,13 @@ Of 880 known B gates, 870 had no flags. All ten others passed both with misses a
 
 The hand count for `deterministic-regimes` gave two performance, two paired and 17 property gates. A separate check split followers by arm on all 16,000 draws. None flagged. For `longitudinal-repeated-sdr`, 31 of 1,000 correction draws flagged across visits. The uncorrected control at `tests/studies/sdr_repeated_properties.py:731` reads 21 at visit three.
 
+For an incomplete simultaneous band apply all four conditions.
+
+1. Require the gate to hold both counting incomplete bands as misses and omitting those draws. Stop and report a pass in only one reading.
+2. Count a miss only in the band's row. Read retained plug-in intervals for the pointwise control. Require identical control rows on both sides. Stop if any control, including identity scale or normal reference, would gain a miss.
+3. Require the missing names to equal exactly the declared members with status `constant_node_plugin`. Raise on any other difference. Count a band unbuilt because too few members remain as a miss under the same check.
+4. Report without a verdict the count of incomplete bands, coverage among complete bands and the fraction of incomplete bands covering their remaining members. Use the whole family's critical value from retained curves in the row.
+
 ## Open work and price
 
 After both merges, compare declarations and readers. The 43 studies awaiting masks need learned rules, tilts, loadings or stacked scores. The estimate reserves 400 draws per stream, including A streams whose mask needs a fit. Use the one-sided 99% upper limit for sampled masks. The table charges each stream once in `fits`. Each known A pair costs two fits in `pair_fits`.
