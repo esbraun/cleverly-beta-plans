@@ -1,10 +1,10 @@
 # X385 status screen and flagged pairs
 
-Use the plans checkout at `DRIVER_COMMIT` and the cleverly-tmle checkout at `edd7cb45c590c772503660c31868caca9dd77a6e`. The original declarations were frozen at `3447345d`. The decisions in plans at `07401ad31bc51493c56cfa27b9254d43e89534f2` govern this run. The old library commit is for provenance only. Use a clean Linux host with CPython 3.13.7, Git and access to the two repositories and pinned packages. Provide sibling checkouts named plans and base, with the full committed study rows in base. Run from their parent. Keep this checkout on local disk with working SQLite locks. All workers must share the same output directory and budget ledger.
+Use the plans checkout at `974c68013e44e1b7802a36148b27d2cc87aaee78` and the cleverly-tmle checkout at `edd7cb45c590c772503660c31868caca9dd77a6e`. The original declarations were frozen at `3447345d`. The decisions in plans at `07401ad31bc51493c56cfa27b9254d43e89534f2` govern this run. The old library commit is for provenance only. Use a clean Linux host with CPython 3.13.7, Git and access to the two repositories and pinned packages. Provide sibling checkouts named plans and base, with the full committed study rows in base. Run from their parent. Keep this checkout on local disk with working SQLite locks. All workers must share the same output directory and budget ledger.
 
 ```sh
 set -eu
-git -C plans switch --detach DRIVER_COMMIT
+git -C plans switch --detach 974c68013e44e1b7802a36148b27d2cc87aaee78
 git -C base switch --detach edd7cb45c590c772503660c31868caca9dd77a6e
 test -z "$(git -C base status --porcelain)"
 test -z "$(git -C plans status --porcelain)"
