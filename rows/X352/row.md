@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: study passed and registered on the branch; one question with the owner; one rerun running; statistical
+status: study passed and registered at 3d3b8861; the [reading](registration-reading.md) asks for two repairs (0 blockers, 2 majors); one refit still runs; statistical
 owner: local builds (build), cleverly-tmle branch codex/x352
 next: read the rerun of mediation-incremental ([brief](rerun-brief.md)), register it, then the pull request from claude/project-thread-dkwaqq
 hold: no merge before the owner has answered on the red power cell of mediation_incremental and its rerun is registered
@@ -33,3 +33,4 @@ hold: no merge before the owner has answered on the red power cell of mediation_
 - 2026-12-31: the reading of `9b71f4c2` had one major, closed by a ruling and the test in `70762fcd` ([review](independent-review.md)). The branch to merge is now at `70762fcd`.
 - 2026-12-31: the static, incremental and extension refits are read ([review](independent-review.md)). One power cell of `mediation_incremental` turns red (.88 to .795), because the corrected interval no longer misses too often on one side. The question is with the owner.
 - 2026-12-31: [the study](independent-review.md) passes all 44 gated readings and is registered in `3d3b8861`. `mediation_incremental` reruns, declared in `5047b1ab`.
+- 2026-12-31: the [reading](registration-reading.md) of the registration: all 44 gated readings reproduce. Two majors: the missingness-tilt refit was not scored by the declared rule, and the test accepts a changed verdict file.
