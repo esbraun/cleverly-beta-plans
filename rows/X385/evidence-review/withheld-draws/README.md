@@ -39,7 +39,8 @@ Such a draw is a **flagged draw, not a failure and not a reason to stop**. No ga
    - The route is open to a study named in `EARLIER` of [withheld.py](withheld.py), today this one alone. Such a study makes every fit of a draw before it reads the first estimate ([`measured`](https://github.com/esbraun/cleverly-tmle/blob/edd7cb45/tests/studies/_learned_rule_fold_covariance_law.py)), so no flag can come after the error. Check that before a study is added.
    - Both sides must refuse the same estimate, with the same status, the same two numbers and the same sample seeds. The draw is recorded as `earlier`. It counts as a loss only if the rule flags another part of the draw. The band family can't take this route. All else stays a stop, also a draw where the older check shows up on one side only.
    - The committed verdicts at BASE stay as they are. Whether that older check moves this study was a question of its own row, not of this one.
-   - [Tests](../../replay/test_earlier.py): 16 cases, 12 of them stops. Draw 350 of all 28 streams ran through the driver on both sides. The one of `exceptional` came out unaffected.
+   - The extension fits once with the rule off and stops if the rule also hits the refused estimate, because that hit can change which reason comes first.
+   - [Tests](../../replay/test_earlier.py). Draw 350 of all 28 streams ran through the driver on both sides. The one of `exceptional` came out unaffected.
 
 ## Restart after draw 23 (history)
 
