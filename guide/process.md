@@ -62,6 +62,22 @@ finding. It runs in a fresh context, never the one that did the remediation.
 A [statistical row](early-challenge.md) follows the review counts there for its plan and
 implementation reviews only. Study design and statistical-claims reviews keep the rule above.
 
+### Lowering a wrong label first
+
+Users see a wrong `supported` label until the repair merges, which can take days of plans, studies and reviews. So an S1 row whose
+repair will take more than a day merges two changes (Eric, 2026-12-31).
+
+1. **The first change** only takes a claim away: it labels the affected estimates `experimental`, or withholds the interval where it is badly
+   wrong. It changes no estimate, standard error or interval that is still shown. The condition that selects the estimates may be wider
+   than the final rule, never narrower than the cases the row has reproduced. It includes a test that reproduces the finding and fails without the change,
+   and the text that tells a user why.
+2. It needs no study and no challenge of a plan. It gets one independent review of the finished change, like every statistical change, and
+   Eric is told which estimates lose the label.
+3. The row stays open at S1 for **the repair**, which gives the label or the interval back where its studies support it.
+
+Skip the first change when the repair can merge within a day, or when no condition separates the affected estimates from most sound ones:
+then say so in the row's log and ask Eric.
+
 ### Phase threads
 
 A row runs as a sequence of phase threads, because every tool call re-reads the whole
