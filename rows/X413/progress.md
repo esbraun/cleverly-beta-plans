@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: plan final, rev 3. The text comparison is asked.
+- State: plan final, rev 3, text comparison done.
 - Branches: none in cleverly-tmle.
 - Open PRs: none after the one that brings this plan.
 - Running jobs: none.
@@ -21,3 +21,4 @@ One dated entry per step, newest last.
 - 2026-12-31: first round of the review checked. Nothing disputed. The count was rebuilt (`evidence/rev2/rule2.py`) and run on the library's own inputs: 56 laws of one visit, 42 of several, 12 clustered designs at 8 to 40 clusters. The lines of rev 1 held.
 - 2026-12-31: `atoms` left `experimental`, because the review proved the tie rule there. `tied_edge` stays.
 - 2026-12-31: second round checked. The finer count failed again, so it is dropped for the two plain counts of the rule, which hold on 63 laws of one visit and 43 of several, the reviewer's among them. X418 opened for the cluster floors.
+- 2026-12-31: text comparison answered in `independent-plan-review-check.md`.

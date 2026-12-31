@@ -69,3 +69,17 @@ A blocker was still open after the last round, so the finer count is not amended
 | 12. Counts and budget | confirmed, minor | | New study, priced again |
 
 **What no reviewer has read:** the two plain counts in the exact form of `evidence/rev3/simple.py`, and their runs. The parts are the owner's rule, the reviewer's fix for ties, the line of 12 from rev 1, and 2 standard deviations for outcomes that are not yes/no. The study decides whether the caution is printed.
+
+## Text comparison of rev 3
+
+A last reading compared the texts with the scripts and tables. It ran nothing. Every point is confirmed and corrected.
+
+| point | change |
+| --- | --- |
+| The plan gave both counts one ranking. The script ranks the first by `c²g` and the second by `c` | Section 2.1 states both keys, the tolerance for ties, what happens under one expected follower, and the formula over visits |
+| The tables counted the bias of the limits as silence broken, the study does not | All runs repeated with `poor_overlap` alone, each mean with its own final curve, and the review's own law of two visits. The tables of 2.1 are new. No conclusion moved |
+| Rows of the tables that did not fit | Rewritten |
+| The replay asked for the same warnings and for one to go; the merge rule did not fit the second count; a test could pass through the other count; the limit formula used a symbol without a meaning | Corrected in sections 2.2, 3.1 and 4 |
+| The study read exports that come later | It reads the field on the estimate, set in step 2 |
+| No price per kind of fit, and no word on a timeout | Added to section 5 |
+| The scripts needed a file that is not in git | They run from the committed files now |

@@ -1,23 +1,19 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: built with its floors, cleverly-tmle PR 1392 (draft), review found the contrast rule too wide; statistical
+status: built with its floors, cleverly-tmle PR 1392 (draft), the contrast rule is being built; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
-hold: the rule for contrasts must take in the bound of X334 ([review](evidence-review/x334-overlap/README.md)); also waits for the replay
-next: plan revision and build for contrasts of a yes/no outcome ([points](evidence-review/x334-overlap/README.md#what-the-plan-must-change)), then the reading of both replays ([brief](replay/runner-brief.md))
+hold: waits for the build of the contrast rule and its independent review, and for the replay
+next: build the [contrast revision](plan.md#revision-of-2026-12-31-contrasts) from cleverly-tmle `2c39f4a019a3`, then the reading of both replays ([brief](replay/runner-brief.md))
 ---
 
 ## Log
 
 - 2026-12-29: X385 opened, split from X345 after the independent challenge of its plan rev 6.
 - 2026-12-30: claimed for the plan phase.
+- 2026-12-30: plan revs 1 to 3 and their challenges are in [progress.md](progress.md#moved-from-the-log).
 - 2026-12-30: [plan rev 1](plan.md). Any constant level withholds the interval, for every outcome. A refined share gives back none of 306 registered estimates. Three findings widen the scope: hazard fits have the same gap, so does a treatment rule at one visit in `TMLE` (a cost covered in 0 of 95 draws), and a level at an earlier visit must be read too (0 of 91). [X386](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X386/scope.md) opened for event curves.
 - 2026-12-30: the coordinator, not Eric, chose question 1 of the plan: this fix first, then [X387](../X387/scope.md) for a wider yes/no interval. Eric can change it until the build merges. The rule under review is unchanged.
-- 2026-12-30: the [independent challenge](independent-plan-review.md) of rev 1 found 3 blockers, 6 majors and 2 minors, and the [check](independent-plan-review-check.md) confirms all. Blockers: a natural visit inside a plan was not read, the stacked regression has other coefficients than the clever covariate, and the floor replay could turn decisions around. Hold set.
-- 2026-12-30: [plan rev 2](plan.md) answers each finding. The price for yes/no outcomes is higher than rev 1 said: most intervals that are lost there cover.
-- 2026-12-30: the [second and last round](independent-plan-review-repeat.md) closed blockers 1 and 3 of the first and found 2 blockers, 2 majors and 5 minors. The [check](independent-plan-review-repeat-check.md) confirms all. Blockers: the correction of the floor sums can turn a decision around, and a working-model coefficient can read only some people of a regimen.
-- 2026-12-30: [plan rev 3](plan.md) takes the simplest safe form for both. An entry of the floor table with a flagged draw goes to 40 unless a full new run gives less, and a coefficient is judged on its own rows.
-- 2026-12-30: the [closing check](independent-plan-review-close.md) finds both blockers still open, and the [check of it](independent-plan-review-close-check.md) confirms that. The floor fixes hold. The working-model fix misses a group with a line of its own, and a test by blocks finds it.
 - 2026-12-30: [plan rev 4](plan.md) tests working models by separate groups and puts all 281 reachable entries of the floor table at 40 ([answers](rev4-answers.md)).
 - 2026-12-30: the [independent review](independent-plan-review-rev4.md) of rev 4 finds 1 blocker, 1 major and 4 minors. The blocker: with a centred or scaled group code the exact arithmetic misses 21 of 21 intervals that all fail. A floating-point form catches them. The major: the floor steps do not fit with X353, which lands first.
 - 2026-12-30: the old few-cluster draws come out equal, and X337 changed the fits ([check](draws-check.md)). The replay of section 5 must compare two fits on one library. X337 left no record for `few-cluster-longitudinal-designs`.
@@ -35,3 +31,5 @@ next: plan revision and build for contrasts of a yes/no outcome ([points](eviden
 - 2026-12-31: [review of the overlap with X334](evidence-review/x334-overlap/README.md): 1 major in the plan. With the bound of X334, now on main, differences of a yes/no outcome cover .96 to .99 where the means cover .36 to .71, so they should keep their interval. The plan needs a revision for contrasts. The replays run on.
 - 2026-12-31: the [repaired study readers](readers-report.md#part-ii-final-reader-report-after-review) are [reviewed](evidence-review/readers/README.md#second-part-reviewed-on-2026-12-31): no findings, in PR 1392 at `830b94d61c45`.
 - 2026-12-31: the [second reading of the basis rows](evidence-review/basis-rows-2/report.md) found 2 majors in the review's repair. [Decision](evidence-review/basis-rows-2/decision.md): the rule of the build ships, with less memory, and [X417](../X417/scope.md) takes the finer rule.
+- 2026-12-31: the [final basis-rows fix](basis-build-report.md) at `38f358859c16` is reviewed with no findings. The rule is that of the build and only the workspace is smaller. On the merge with today's main (cleverly-tmle PR 1392 at `2c39f4a019a3`) its tests and the memory guard pass on Python 3.11 with SciPy 1.17.1 and on 3.13 with SciPy 1.18.1, and so does the static tier.
+- 2026-12-31: the [plan revision for contrasts](plan.md#revision-of-2026-12-31-contrasts) is [approved](evidence-review/x334-overlap/revision-review.md), 3 minors for the build. A yes/no difference keeps its interval when the bound of X334 is fully in it.

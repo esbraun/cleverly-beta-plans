@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [Give AdaptiveIPTW contrasts of two policies the hidden variance](scope.md)
-status: free; statistical
+status: plan rev 1 waits for independent review; statistical, with X384
 owner: local builds (plan), branch codex/x396-plan
-next: plan the interval ([scope](scope.md)). X334 has repaired the label
+next: the independent review of [plan.md](plan.md), then the build after X352 is merged
+hold: no build until the plan is reviewed and X352 is merged
 ---
 
 ## Log
@@ -13,3 +14,4 @@ next: plan the interval ([scope](scope.md)). X334 has repaired the label
 - 2026-12-31: X334 is on main (`83bee4ba`). Claimed for the plan, together with X384.
 - 2026-12-31: X334 is on main (`83bee4ba`), so these contrasts read `experimental`. Priority lowered to S2, because no `supported` interval is wrong here any more.
 - 2026-12-31: goes on at ordinary priority, its plan included ([cautions](../../guide/cautions.md)): X413 marks the fit, and this row adds the missing variance.
+- 2026-12-31: [plan](plan.md) rev 1 for this row and X384: each policy's own residuals give the hidden variance of a contrast, and the median over splits takes complete variances. In 100 fits a case, coverage goes from .68 to .85 up to .98 to 1.00. Intervals get wider, 263 times in the worst fit. No return of `supported`.

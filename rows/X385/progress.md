@@ -19,3 +19,11 @@ One dated entry per step, newest last.
 - 2026-12-30: second round checked, all findings confirmed. Plan rev 3 with its probes in [probes/rev3](probes/rev3/results.md).
 - 2026-12-30: [count of the few-cluster floors](floor-count.md) that rule 2 of section 5 raises: 214 of 628 entries. The plan is unchanged and waits for the closing check. Two of its figures are to be corrected after it.
 - 2026-12-30: closing check of rev 3 [checked](independent-plan-review-close-check.md), both blockers stay open. Two figures in section 5 corrected, costs of a new floor run in [floor-count.md](floor-count.md). Rev 4 is next, by another session.
+
+## Moved from the log
+
+- 2026-12-30: the [independent challenge](independent-plan-review.md) of rev 1 found 3 blockers, 6 majors and 2 minors, and the [check](independent-plan-review-check.md) confirms all. Blockers: a natural visit inside a plan was not read, the stacked regression has other coefficients than the clever covariate, and the floor replay could turn decisions around. Hold set.
+- 2026-12-30: [plan rev 2](plan.md) answers each finding. The price for yes/no outcomes is higher than rev 1 said: most intervals that are lost there cover.
+- 2026-12-30: the [second and last round](independent-plan-review-repeat.md) closed blockers 1 and 3 of the first and found 2 blockers, 2 majors and 5 minors. The [check](independent-plan-review-repeat-check.md) confirms all. Blockers: the correction of the floor sums can turn a decision around, and a working-model coefficient can read only some people of a regimen.
+- 2026-12-30: [plan rev 3](plan.md) takes the simplest safe form for both. An entry of the floor table with a flagged draw goes to 40 unless a full new run gives less, and a coefficient is judged on its own rows.
+- 2026-12-30: the [closing check](independent-plan-review-close.md) finds both blockers still open, and the [check of it](independent-plan-review-close-check.md) confirms that. The floor fixes hold. The working-model fix misses a group with a line of its own, and a test by blocks finds it.

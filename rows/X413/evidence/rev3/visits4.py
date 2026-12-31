@@ -1,5 +1,5 @@
-"""Several visits, rule of rev 2, on the library's own fitted chances, weights and predictions. The contrast carries the marks of its means.
-python visits3.py <draws> <seed> <laws or part 0-3>"""
+"""Several visits, the two plain counts of plan rev 3 on the library's own fitted chances and weights. The contrast carries the marks of its means.
+python visits4.py <draws> <seed> <laws or part 0-3>"""
 import os,sys
 for v in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS"): os.environ[v]="1"
 import numpy as np,pandas as pd,warnings
@@ -9,9 +9,14 @@ import visits as V
 from visits import law,LR,LTMLE,ex
 from cleverly.learners import GLM
 from simple import half as HALF,unit
+def rare2(n,s,p,b):
+    "the second review's law: first chance .5, second p in the group and .5 outside, risk b throughout"
+    def draw(r):
+        S=r.binomial(1,s,n); a=r.binomial(1,.5,n); c=r.binomial(1,np.where(S,p,.5)); return pd.DataFrame(dict(X=r.normal(size=n),S=S,L2=r.binomial(1,.5,n),A1=a,A2=c,Y=r.binomial(1,b,n))),None
+    return dict(draw=draw,K=2,t={0:b,1:b},grp=True)
 LAWS=dict(V.LAWS)
 LAWS.update({"N1 group visit 1 n2500 k3":lambda:law(2500,3,.3,(.06,1,.05,.5),base=-1.2),"N2 group visit 2 n1000 k2":lambda:law(1000,2,.4,(.10,2,.05,.5),base=-1.8),"N3 group drop visit 2 n2000 k2":lambda:law(2000,2,.3,(.09,2,.07,-.4),base=.5),
- "N4 group visit 4 n3000 k4":lambda:law(3000,4,.2,(.10,4,.07,.5),base=-1.8),"N5 good n1200 k3":lambda:law(1200,3,.35),"N6 good n2500 k2 rare":lambda:law(2500,2,.5,base=-2.8),"N7 fair n1500 k3":lambda:law(1500,3,.55),"N8 wrong n1200 k2":lambda:law(1200,2,.6,wrong=True),"R9217 rare":lambda:law(3000,2,0.,(.32,1,.08,0.),base=-3.178)})
+ "N4 group visit 4 n3000 k4":lambda:law(3000,4,.2,(.10,4,.07,.5),base=-1.8),"N5 good n1200 k3":lambda:law(1200,3,.35),"N6 good n2500 k2 rare":lambda:law(2500,2,.5,base=-2.8),"N7 fair n1500 k3":lambda:law(1500,3,.55),"N8 wrong n1200 k2":lambda:law(1200,2,.6,wrong=True),"R9217 rare":lambda:rare2(3000,.32,.08,.04)})
 C={}
 def counts(f,label,D,d,n):
     "half count and shift of one mean, from the fitted object"
@@ -46,12 +51,13 @@ def one(z):
     u=(min(v[0] for v in m.values()),max(v[1] for v in m.values()))
     for r in out: r[4],r[5]=m.get(r[2],u)
     return out
-def table(o,H=12,CUT=1.):
-    o=o[o.est!="lost"].copy(); o["f"]=(o.half<H)|(o.reach>CUT); o["none"]=o.cover.isna()
+def table(o):
+    o=o[o.est!="lost"]
     def s(d):
-        w=~d.none; q=~d.f&w; return pd.Series(dict(cover=d.cover.mean(),withheld=1-w.mean(),r50=d.reach.median(),h50=d.half.median(),fire=d.f[w].mean(),silent=q.sum(),cov_silent=d.cover[q].mean(),miss=((d.cover==0)&q).mean(),today=(d.msg!="supported")[w].mean()))
+        w=d.cover.notna(); f=(d.half<12)|(d.reach>1); q=w&~f
+        return pd.Series(dict(cover=d.cover[w].mean(),withheld=1-w.mean(),followers=(d.half<12)[w].mean(),shift=(d.reach>1)[w].mean(),fire=f[w].mean(),silent=q.sum(),cov_silent=d.cover[q].mean(),miss=((d.cover==0)&q).mean(),fire20=((d.half<20)|(d.reach>1))[w].mean()))
     return o.groupby(["law","est"],sort=False).apply(s,include_groups=False).round(3)
 if __name__=="__main__":
     n,seed,part=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; ks=list(LAWS); ks=ks[int(part)::4] if part.isdigit() else [k for k in ks if k.split()[0] in part.split(",")]
     with Pool(4) as p: o=pd.DataFrame([r for x in p.map(one,[(k,i,seed) for k in ks for i in range(n)],chunksize=5) for r in x],columns="law draw est cover half reach msg".split())
-    o.to_csv(f"simple2-{seed}-{part}.csv.gz",index=False); pd.set_option("display.width",220,"display.max_rows",500); print(table(o).to_string()); print(o[o.est=="lost"].msg.value_counts().head(3).to_string())
+    o.to_csv(f"plain2-{seed}-{part}.csv.gz",index=False); pd.set_option("display.width",220,"display.max_rows",500); print(table(o).to_string()); print(o[o.est=="lost"].msg.value_counts().head(3).to_string())
