@@ -1,0 +1,54 @@
+{
+ "totals": {
+  "projection_thin_cells": {
+   "screened": 62000,
+   "clip": 0,
+   "mechanism_only": 0
+  }
+ },
+ "changed_row_ids": {},
+ "terms": {},
+ "designs": {},
+ "few_event_gates": {
+  "base/loss_confounded__d__today": {
+   "n": 0,
+   "unresolved": true,
+   "gate": null
+  },
+  "change/loss_confounded__d__today": {
+   "n": 0,
+   "unresolved": true,
+   "gate": null
+  },
+  "base/loss_confounded__V__today": {
+   "n": 0,
+   "unresolved": true,
+   "gate": null
+  },
+  "change/loss_confounded__V__today": {
+   "n": 0,
+   "unresolved": true,
+   "gate": null
+  },
+  "base/loss_nodes__d__today": {
+   "n": 0,
+   "unresolved": true,
+   "gate": null
+  },
+  "change/loss_nodes__d__today": {
+   "n": 0,
+   "unresolved": true,
+   "gate": null
+  },
+  "base/loss_nodes__V__today": {
+   "n": 0,
+   "unresolved": true,
+   "gate": null
+  },
+  "change/loss_nodes__V__today": {
+   "n": 0,
+   "unresolved": true,
+   "gate": null
+  }
+ }
+}

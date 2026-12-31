@@ -1,0 +1,40 @@
+START B change 2026-12-30T21:10:23Z
+registrations 249 static review 54
+projection_thin_cells rows_ltmle known floor 0.16000000000000003 upper 1
+projection_thin_cells dense100_blip known floor 0.16000000000000003 upper 1
+projection_thin_cells rows_competing known floor 0.025600000000000005 upper 1
+projection_thin_cells packed_ltmle known floor 0.16000000000000003 upper 1
+projection_thin_cells dense50_ltmle known floor 0.16000000000000003 upper 1
+projection_thin_cells regimen_gap known floor 0.16000000000000003 upper 1
+projection_thin_cells dense100_ltmle known floor 0.16000000000000003 upper 1
+projection_thin_cells rows_hazard known floor 0.025600000000000005 upper 1
+projection_thin_cells rows_blip known floor 0.16000000000000003 upper 1
+projection_thin_cells rows_sdr known floor 0.16000000000000003 upper 1
+projection_thin_cells packed_blip known floor 0.16000000000000003 upper 1
+projection_thin_cells dense_hazard known floor 0.025600000000000005 upper 1
+projection_thin_cells dense50_blip known floor 0.16000000000000003 upper 1
+projection_thin_cells 62000 jobs
+projection_thin_cells through 199 projected CPU hours 7.397346176351118
+projection_thin_cells through 61999 projected CPU hours 8.037801775886111
+Exception in thread Thread-1 (meter):
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/x338/copy/registered_audit.py", line 857, in meter
+    conn.commit()
+    ~~~~~~~~~~~^^
+sqlite3.OperationalError: database is locked
+Traceback (most recent call last):
+  File "/home/user/x338/copy/registered_audit.py", line 1039, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/x338/copy/registered_audit.py", line 1033, in main
+    db.execute("UPDATE costs SET seconds=? WHERE id=?", (time.process_time(), ident))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+CHANGE ENDED B seen 2026-12-31T05:16:58Z (meter lock during delta; all 62000 draws committed, delta.json written)
+CHANGE ENDED B seen 2026-12-31T05:16:58Z

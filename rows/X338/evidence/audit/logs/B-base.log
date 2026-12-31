@@ -1,0 +1,18 @@
+START B base 2026-12-31T05:16:58Z
+registrations 249 static review 54
+projection_thin_cells packed_ltmle known floor 0.16000000000000003 upper 1
+projection_thin_cells dense_hazard known floor 0.025600000000000005 upper 1
+projection_thin_cells rows_sdr known floor 0.16000000000000003 upper 1
+projection_thin_cells rows_competing known floor 0.025600000000000005 upper 1
+projection_thin_cells rows_hazard known floor 0.025600000000000005 upper 1
+projection_thin_cells dense100_ltmle known floor 0.16000000000000003 upper 1
+projection_thin_cells rows_ltmle known floor 0.16000000000000003 upper 1
+projection_thin_cells dense50_ltmle known floor 0.16000000000000003 upper 1
+projection_thin_cells dense100_blip known floor 0.16000000000000003 upper 1
+projection_thin_cells regimen_gap known floor 0.16000000000000003 upper 1
+projection_thin_cells packed_blip known floor 0.16000000000000003 upper 1
+projection_thin_cells dense50_blip known floor 0.16000000000000003 upper 1
+projection_thin_cells rows_blip known floor 0.16000000000000003 upper 1
+projection_thin_cells 62000 jobs
+total CPU hours 8.053409683478055 peak bytes 896004096
+END B base rc=0 2026-12-31T05:17:55Z

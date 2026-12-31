@@ -1,0 +1,90 @@
+START D change 2026-12-30T21:10:23Z
+registrations 249 static review 54
+blip_projection_ladder 2000 jobs
+blip_projection_ladder through 199 projected CPU hours 1.1041741094070125
+blip_projection_ladder through 1999 projected CPU hours 1.1089405660322005
+replicate_thin_projections ltmle_jkn known floor 0.25 upper 1
+replicate_thin_projections 0 jobs
+hazard_msm 31600 jobs
+hazard_msm through 199 projected CPU hours 2.37171802129297
+hazard_msm through 31599 projected CPU hours 2.172092477883611
+hazard_multinode 8800 jobs
+hazard_multinode through 199 projected CPU hours 2.8804308082713685
+hazard_multinode through 8799 projected CPU hours 2.748980287016667
+ltmle_msm 14500 jobs
+ltmle_msm through 199 projected CPU hours 2.929231107295107
+ltmle_msm through 14499 projected CPU hours 2.9198203417744444
+lmtp_ltmle_msm 30500 jobs
+lmtp_ltmle_msm through 199 projected CPU hours 3.3266887331284742
+lmtp_ltmle_msm through 30499 projected CPU hours 3.3441216180644444
+longitudinal_sdr 8000 jobs
+longitudinal_sdr through 199 projected CPU hours 3.5126126557214903
+longitudinal_sdr through 7999 projected CPU hours 3.5242364500533334
+longitudinal_mtp 2000 jobs
+longitudinal_mtp through 199 projected CPU hours 4.772854895493916
+Exception in thread Thread-1 (meter):
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/x338/copy/registered_audit.py", line 857, in meter
+    conn.commit()
+    ~~~~~~~~~~~^^
+sqlite3.OperationalError: database is locked
+unresolved longitudinal_mtp OperationalError database is locked
+stochastic_categorical_ltmle 4000 jobs
+unresolved stochastic_categorical_ltmle OperationalError database is locked
+long horizon support {'dur0': 0.0015130657928983534, 'dur1': 0.0005837843490627159, 'dur2': 0.0013879102355374394, 'dur3': 0.0033021317759967554, 'dur4': 0.0017049849851649896, 'dur5': 0.001740456348784839} 9000 requests cleared
+long_horizon_ltmle 0 jobs
+in_sample_design_width_longitudinal 20000 jobs
+in_sample_design_width_longitudinal through 199 projected CPU hours 4.832706606419888
+in_sample_design_width_longitudinal through 19999 projected CPU hours 4.854424929381111
+default_bands 4000 jobs
+default_bands through 199 projected CPU hours 4.920625486339424
+default_bands through 3999 projected CPU hours 4.9136839536891666
+total CPU hours 4.9153530396719445 peak bytes 894828544
+RERUN CHANGE D 2026-12-31T02:09:30Z
+START D change-resume 2026-12-31T02:09:30Z
+registrations 249 static review 54
+blip_projection_ladder 2000 jobs
+replicate_thin_projections ltmle_jkn known floor 0.25 upper 1
+replicate_thin_projections 0 jobs
+hazard_msm 31600 jobs
+hazard_multinode 8800 jobs
+ltmle_msm 14500 jobs
+lmtp_ltmle_msm 30500 jobs
+longitudinal_sdr 8000 jobs
+longitudinal_mtp 2000 jobs
+longitudinal_mtp through 1999 projected CPU hours 5.010933078372222
+stochastic_categorical_ltmle 4000 jobs
+stochastic_categorical_ltmle through 199 projected CPU hours 5.0401256463461115
+stochastic_categorical_ltmle through 3999 projected CPU hours 5.0413075578974995
+long horizon support {'dur0': 0.0015130657928983534, 'dur1': 0.0005837843490627159, 'dur2': 0.0013879102355374394, 'dur3': 0.0033021317759967554, 'dur4': 0.0017049849851649896, 'dur5': 0.001740456348784839} 9000 requests cleared
+long_horizon_ltmle 0 jobs
+in_sample_design_width_longitudinal 20000 jobs
+default_bands 4000 jobs
+Exception in thread Thread-1 (meter):
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/x338/copy/registered_audit.py", line 857, in meter
+    conn.commit()
+    ~~~~~~~~~~~^^
+sqlite3.OperationalError: database is locked
+Traceback (most recent call last):
+  File "/home/user/x338/copy/registered_audit.py", line 1039, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/x338/copy/registered_audit.py", line 1033, in main
+    db.execute("UPDATE costs SET seconds=? WHERE id=?", (time.process_time(), ident))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+CHANGE ENDED D seen 2026-12-31T02:18:34Z
+CHANGE ENDED D seen 2026-12-31T02:18:34Z
