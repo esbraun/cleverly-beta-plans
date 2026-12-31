@@ -257,7 +257,7 @@ The worst-case step does not mix libraries. It asks whether the *committed* verd
 
 For paired and full fits use identical data, folds, seeds and settings. Inject the status at construction before design inference, contrasts and bands. Run the study's readers and derived calculations on both sides. Record availability, rows and failures by key. For step 5 include controls, linked cells and extra draws through each stop, even for summary-only studies. Report baseline failures separately.
 
-Run replay in independent shards by study and block of draws. Sum CPU time across shards. Stop and report at 160 CPU-hours for the screen, flagged pairs and screen extensions. This is in addition to the floor hours. A full fit under step 5 is outside both caps and needs a separate decision.
+Run replay in independent shards by study and block of draws. Sum CPU time across shards. Stop and report at 160 CPU-hours for the screen, flagged pairs and screen extensions of the first run, and at 110 for the second (270 in all). The second limit was added on 2026-12-31, before the second run. The reason is the price: the first plan took 1.1 seconds a draw for most studies, and `learned-rule-ep-declared` and `learned-rule-ep` take about 36 and 28. The change rests on timings of single draws and on no result. Both studies left the first run before a draw of theirs was fitted, and run with the three clustered studies of rule 7 ([brief](replay/runner-brief.md#the-second-run)). This is in addition to the floor hours. A full fit under step 5 is outside both caps and needs a separate decision.
 
 **Stop only that study** and withhold all its verdicts when a gated cell loses its pass, a required gate cannot be computed, or a gated input stays unresolved, and report all stops together after the other studies finish. The shared cap still ends all fitting. A reporting row that stays unresolved is listed in the PR as unresolved, never as unchanged.
 
@@ -342,7 +342,7 @@ The cap is 800 CPU-hours across independent floor shards, chosen by the owner on
 
 Both pilot drivers already accept repeated `--only DESIGN:SIZES`. Add a design selector to the shared property driver for both property and `--resolve`. Use the same restricted `Spec.designs` for both. At `3447345d` the split was checked on two keys in each study. One call for six draws and two calls for draws 0–2 and 3–5 gave identical rows bit for bit.
 
-Shard replay by study and block of draws. Allow a separate 160 CPU-hours across shards for the screen, flagged pairs and screen extensions. Price and report any full fit separately for decision before starting. Budget finished-code verification separately.
+Shard replay by study and block of draws. Allow a separate 270 CPU-hours for the screen, flagged pairs and screen extensions, 160 for the first run and 110 for the second. Price and report any full fit separately for decision before starting. Budget finished-code verification separately.
 
 | question | recommended answer |
 | --- | --- |

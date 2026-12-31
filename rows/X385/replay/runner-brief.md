@@ -1,10 +1,10 @@
-# X385 replay from an empty directory
+# X385 replay, second run
 
-After the commit, replace the placeholder below with the full reviewed plans hash. Run from the parent of a clean plans checkout at that commit, a full BASE checkout and the pinned Linux CPython 3.13.7 environment in `env`. Use one local volume with working SQLite, flock and CPU limits. Leave Python assertions enabled. Start with an empty directory. Never import another run's outputs, ledger or stamps. This driver is for [the follow-up run](#the-follow-up-run) only.
+After the commit, replace the placeholder below with the full reviewed plans hash. Run from the parent of a clean plans checkout at that commit, a full BASE checkout and the pinned Linux CPython 3.13.7 environment in `env`. Use one local volume with working SQLite, flock and CPU limits. Leave Python assertions enabled. Start with an empty directory. Never import another run's outputs, ledger or stamps. This driver runs [the second run](#the-second-run) only. The first run keeps `1baf1cba` and its own brief.
 
 ```sh
 set -eu
-driver=1baf1cba7aa0bccdb9c39e4e2f12371bd446e046
+driver=DRIVER_COMMIT
 . env/bin/activate
 R="$PWD/plans/rows/X385/replay"
 D="$PWD/plans/rows/X385/evidence/replay"
@@ -16,7 +16,7 @@ git -C plans diff --quiet HEAD -- rows/X385
 python -c 'import cleverly,pathlib; print(cleverly.__file__); assert pathlib.Path(cleverly.__file__).resolve()==pathlib.Path("base/src/cleverly/__init__.py").resolve()'
 mkdir -p "$D"
 test -z "$(ls -A "$D")"
-python "$R/replay.py" run
+# run: see "The second run"
 python "$R/replay.py" check
 python "$R/replay.py" reduce
 python "$R/replay.py" extend
@@ -25,21 +25,25 @@ python "$R/replay.py" final
 
 ## Reading the run
 
-- `run` walks [shards.csv](shards.csv) in order, starting fresh screen and pair interpreters for each shard. Use this one dispatcher. `list` shows the individual shard commands and prices. A complete screen has 114 shards across 56 studies, 153,600 sampled keys and 68,800 known masks before any stops. The screen and pairs still project to **84.777 CPU-hours**. This includes 45 seconds per shard, 0.01 seconds per mask, 5% sampled pairs, 2.5% known flags and both sides of every thin-node mask. Planning rates are 14 seconds for longitudinal incremental, 2.7 for learned-regimen fold covariance, 0.28 for thin nodes and 1.1 elsewhere. No floor study, full gate fit or study regeneration is authorized.
+- `list` shows the 25 shards of this run with their prices, about 76 CPU-hours. Each starts fresh screen and pair interpreters. A finished shard only checks itself. No floor study, full gate fit or study regeneration is authorized.
 - `check` must print COMPLETE for each unstopped shard with matching key and pair counts. The driver compares the checkout's plans HEAD, BASE HEAD, Python and pinned package versions, hashes of the driver and its inputs including both ruling helpers, compressed digest, registered keys, seeds, outputs and pair completion. No version override exists. A mismatch, missing input, lock error, global STOP or nonzero infrastructure exit ends dispatch. Investigate before continuing.
 - The [withheld-draw ruling](../evidence-review/withheld-draws/README.md) governs study errors. The on pass applies the repaired rule in memory. Only a flagged fit with a refusal recognized by the supplied traceback reader outside a simultaneous family may record `on.withheld`. Keep the estimate name and status, empty rows, flag and pair. Require a successful off fit on identical sample seeds. Skip row comparison only for that refusal. Rule 7 of the ruling is the one exception for class A rows. Other class A pairs require equal rows. Retain the [band controls](../evidence-review/build-questions/README.md), including the exact missing members, unchanged controls, complete and partial coverage, and a stop on a split actual verdict.
 - `reduce` reads committed rows. It writes `assessment.jsonl`, `changed.txt`, `queue.json` and the input seal `reduction.json`. Follow the [sampled rule](../evidence-review/sampled-gates/README.md) for every affected class B gate and every class A gate with a withheld draw. Count flags as misses and omit them separately. Use exact IDs on known screens. Otherwise use the one-sided 99% upper count rounded up and each clause's own worst set. Preserve paired draws. Keep a red baseline red and report both readings and any reversal. In a fixed window first require the committed prefix to be full. Misses retain it. Omission removes all in-window contributions of the selected draws, reduces the required size by that number and never backfills. Keep limits and bands unchanged.
-- `extend` is mandatory even for an empty queue. It checks the seal and completes eligible open screens once per shared stream, cheapest remaining cost first, with the rule off and probes recording flags. Charge remaining keys at the greater of 1.1 CPU-seconds and the sampled mean on-side time for planning. Use the same ledger throughout. The **160 CPU-hour** cap covers screens, pairs and extensions. It ends all fitting. A stream that cannot fit stays unresolved with its remaining price. Open private summaries also stay priced. No selectors or discretionary extensions.
+- `extend` is mandatory even for an empty queue. It checks the seal and completes eligible open screens once per shared stream, cheapest remaining cost first, with the rule off and probes recording flags. Charge remaining keys at the greater of 1.1 CPU-seconds and the sampled mean on-side time for planning. Use the same ledger throughout. The **110 CPU-hour** cap covers screens, pairs and extensions. It ends all fitting. A stream that cannot fit stays unresolved with its remaining price. Open private summaries also stay priced. No selectors or discretionary extensions.
 - `final` is the mandatory second reduction. It rechecks the seal, reads completed extension keys and seeds and recomputes exact readings without fitting. Use `extended.jsonl` for verdicts. The first assessment is provisional. A study stop persists in `<study>.stop`. Skip every remaining shard or stream of that study and continue the others through final. A failed off pass, changed control or failure, invalid band, other fatal reader error, known lost pass or failed exact reading requires review. The final command lists all stops together, suppresses every verdict of stopped studies and exits unsuccessfully for stops or unresolved gates. A committed red alone does not stop a study.
 
-## The follow-up run
+## The second run
 
-This driver runs only the three clustered studies of [follow-up.json](follow-up.json), which the first run (`1baf1cba`) stops. They write the diagnostic limits of an interval that the rule withholds. Rule 7 of the [withheld-draw ruling](../evidence-review/withheld-draws/README.md) reads such a draw as withheld, for these studies only.
+Five studies of [follow-up.json](follow-up.json) run here and not in the first run:
 
-1. Finish the first run: `run`, `check`, `reduce`, `extend` and `final`. The last command exits unsuccessfully because of the stops. When no process of it is left, create a file `STOP` in its directory. It never runs again. Record its stops, its stamp and the sum of its ledger.
-2. Enter that sum as `first_run_cpu_seconds` in `follow-up.json`, by a reviewed commit. The driver refuses to fit without it. The limit of this run is 160 CPU-hours less that sum.
-3. Run the commands above at that commit, in a new checkout with an empty output directory. The nine shards need about 0.2 CPU-hours.
-4. Take the verdicts of these three studies from this run only, and all others from the first run. Together they must give the full inventory of 56 studies. A study that the first run stopped for another reason stays stopped. Report the sum of both ledgers.
+- `learned-rule-ep-declared` and `learned-rule-ep`. One draw takes about 36 and 28 CPU-seconds, not the 1.1 of the first plan. They were taken out of the first run before any of their draws was fitted, for their price alone. They are cut into blocks of 50 draws, so that several can run at once. Draws, seeds and gates are the same.
+- Three clustered studies, which the first run stops. They write the diagnostic limits of an interval that the rule withholds. Rule 7 of the [withheld-draw ruling](../evidence-review/withheld-draws/README.md) reads such a draw as withheld, for these studies only.
+
+1. This run has its own directory and ledger, and a limit of 110 CPU-hours. It can run beside the first one, whose limit stays 160. Never start it in a second directory or on a second machine, because each ledger would allow the full limit again.
+2. In place of one dispatcher, start each shard as `python "$R/replay.py" run <study> <start>` from one queue, up to four at a time, one thread each, the largest `expected_hours` first. If one exits nonzero, start no more, let the others end, and investigate. A study stop exits zero.
+3. After the queue run `check`, then report to the reviewer before `reduce`, `extend` and `final`.
+4. Each hour copy every database through SQLite's backup call, and the `.json`, `.jsonl.gz` and `.stop` files, to a place off the machine. The copy is for recovery only. After a restore, tell the reviewer before continuing, because the time since the copy must be charged.
+5. Take the verdicts of these five studies from this run only, and all others from the first run. Together they must give the full inventory of 56 studies. A study that the first run stopped for another reason stays stopped. Report the sum of both ledgers.
 
 ## Recovery and return
 

@@ -2,7 +2,9 @@
   "studies": [
     "few-cluster-arm-means-cross-fitted-ltmle",
     "few-cluster-cross-fitted-ltmle",
-    "few-cluster-floor-cross-fitted-ltmle"
+    "few-cluster-floor-cross-fitted-ltmle",
+    "learned-rule-ep",
+    "learned-rule-ep-declared"
   ],
-  "first_run_cpu_seconds": null
+  "cpu_hours": 110
 }

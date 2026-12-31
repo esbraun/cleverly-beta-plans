@@ -31,11 +31,11 @@ Such a draw is a **flagged draw, not a failure and not a reason to stop**. No ga
    - The route is open to these three studies only, for the two rows that read the rule `treat then continue if l2 positive`. Such a draw is recorded as `withheld` when the draw has a flag, no band is declared, seen or written, and only the limits and `covered` moved. With the rule off, the estimate is shown and its row holds the 95% t limits of its own estimate and standard error, at the degrees of freedom of the fit. With it on, the estimate has one of the two statuses and its row holds the normal limits of the same numbers. The study reads each estimate once. The limits are kept in `diagnostic_rows`. The reduction then reads the draw as a miss and as left out, like any other.
    - Any other difference in a class A row, and any other study, stays a stop.
    - Forcing the status on a first fit of each class A study moved no row in the others that give rows. Only the clustered fits have a t reference to lose.
-   - [driver-limits.diff](driver-limits.diff) changes the driver of `1baf1cba`, with its tests and controls. All nine shards of the three studies ran on it: 28 draws are recorded this way and none stops.
+   - The driver of the second run has this route, with its [tests and controls](../../replay/test_diagnostic.py). All nine shards of the three studies ran on it: 28 draws are recorded this way and none stops.
 
-   The running replay is not restarted. It stops these studies and finishes the others. The changed driver then runs the three studies in a directory of its own. Its limit is 160 CPU-hours less what the first run's frozen ledger shows, entered by a reviewed commit. The driver refuses to fit before that. The runner brief in the diff gives the steps. A first, more general version was read independently ([reading](limits-reading.md)). This smaller one replaces it.
+   The running replay is not restarted. It stops these studies and finishes the others. The changed driver runs the three studies in a second run, with its own directory and limit ([brief](../../replay/runner-brief.md#the-second-run)). A first, more general version was read independently ([reading](limits-reading.md)). This smaller one replaces it.
 
-## Restart
+## Restart after draw 23 (history)
 
 The driver changes, so its stamp does, and the run starts again. Only 113 CPU-seconds are lost. The reduction for [sampled gates](../sampled-gates/README.md) goes in the same commit. Add draw 23 to the smoke run: it must be recorded as withheld, and its rule-off fit must finish.
 

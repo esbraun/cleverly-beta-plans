@@ -4,15 +4,14 @@ import json
 import sqlite3
 from unittest.mock import patch
 
-import numpy as np
-import pytest
-from cleverly.inference.influence import ParameterEstimate
-
 import bands
 import inject
+import numpy as np
+import pytest
 import replay
 import streams
 import worker
+from cleverly.inference.influence import ParameterEstimate
 
 SLUG = "few-cluster-cross-fitted-ltmle"
 NAME = "ey_regimen[treat then continue if l2 positive]"
@@ -193,28 +192,11 @@ def test_controls(case):
         draw(**case)
 
 
-def plan(tmp_path, **change):
-    with open(replay.HERE / "follow-up.json") as f:
-        value = dict(json.load(f), **change)
-    (tmp_path / "follow-up.json").write_text(json.dumps(value))
-    (tmp_path / "shards.csv").write_bytes((replay.HERE / "shards.csv").read_bytes())
-    return patch.object(replay, "HERE", tmp_path)
-
-
-def test_follow_up(tmp_path):
-    with plan(tmp_path, first_run_cpu_seconds=100 * 3600.0):
-        assert {s["study"] for s in replay.shards()} == worker.withheld.CLUSTERED
-        assert len(replay.shards()) == 9
-        assert replay.cap() == 60 * 3600
-
-
-@pytest.mark.parametrize("spent", [None, 0, 160 * 3600])
-def test_no_ledger(tmp_path, spent):
-    with plan(tmp_path, first_run_cpu_seconds=spent), pytest.raises(AssertionError):
-        replay.cap()
-
-
-@pytest.mark.parametrize("studies", [[], ["longitudinal-mtp"]])
-def test_other_studies(tmp_path, studies):
-    with plan(tmp_path, studies=studies), pytest.raises(AssertionError):
-        replay.shards()
+def test_second_run():
+    jobs = replay.shards()
+    slow = {"learned-rule-ep", "learned-rule-ep-declared"}
+    assert {s["study"] for s in jobs} == worker.withheld.CLUSTERED | slow
+    assert replay.cap() == 110 * 3600
+    for slug in slow:
+        parts = [(int(s["start"]), int(s["end"])) for s in jobs if s["study"] == slug]
+        assert parts == [(i, i + 50) for i in range(0, 400, 50)]
