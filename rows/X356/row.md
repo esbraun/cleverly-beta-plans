@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [A doubly robust projection depends on the coding of its basis](scope.md)
-status: reviewed, cleverly-tmle PR 1388 open, merging on green CI; statistical
+status: done, cleverly-tmle PR 1388 merged (82f88bd2)
 owner: the review thread, cleverly-tmle branch claude/project-thread-2l6mc1
-next: green CI on PR 1388, merge, close the row
+next: none
 ---
 
 ## Log
@@ -23,3 +23,4 @@ next: green CI on PR 1388, merge, close the row
 - 2026-12-31: built at cleverly-tmle `c584185d` ([build report](build-report.md)). Shifting a modifier moved the slope by .98 (boosting) and 1.89 (tree) standard errors on main and by less than 1e-10 now. 62 of 62 other fits equal main byte for byte; no study reruns. Hold set for the independent review.
 - 2026-12-31: [independent review](independent-review.md) of `c584185d`: 0 blockers, 0 majors, 2 minors. The rule agrees with a separate computation. It found that pooled reductions of a declared projection trained at moved probabilities, a defect of X359 on main, repaired in `c9936ea6`. 20 draws a cell are enough for the probe; no study reruns.
 - 2026-12-31: [repair read](repair-reading.md): may merge, 2 minors, both fixed in `ec56c6b3`. No blocker or major is open, hold lifted.
+- 2026-12-31: cleverly-tmle PR 1388 merged (82f88bd2). No study reran.
