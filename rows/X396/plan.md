@@ -84,6 +84,7 @@ which keep estimated_mechanism_plugin even if H1 happens to hold, or to binding 
    AI estimates keep their previous intervals. In particular do not put bounds on HT estimates.
 3. For each level and each sign of Δ=p1−p0 after the relative 1e−12 gap test, use only positive masses M=w|Δ|. Choose the owner with larger p at that level.
    Use _cuts(M/G,M,y,P,alpha) and _reach(M/g,M,y,alpha) from _hidden.py:216–251, taking their maximum divided by W. Here y=Y when A equals the level and NaN otherwise.
+   For AI set initial predictions below 1e−8 to 0 before _cuts: a relative tie never joins 0 and a solver residue of 1e−11 ([noise.py](evidence-review/noise.py)).
    Raw zero sorts as +∞. Whole adjacent ties at relative 1e−9. Thus descending weight prefixes with m equal outcomes get mass fraction times 1−(alpha/2)^(1/m), empty
    prefixes of followers get the full mass fraction. Also scan low P for zeros, high P for ones. No full-path scan needed. Use fit alpha once.
 4. With z the upper standard normal alpha/2 critical value and B the reach, subtract from (B/z)² the credit Σ [w 1{A=a}(L1−L0)]²/W² over this group, flooring the result at zero. Sum groups for T. The observed level picks at most
@@ -285,7 +286,7 @@ Extend tests/unit/test_hidden_flag.py:195, test_hidden_variance_refits.py and te
 X352 tests and the serialization tests. For exact comparisons use atol 1e−13, rtol 1e−10.
 - A. Enumerate W,A,Y under the AI law in §2a. Verify expectation, variance and signed remainder with deliberately perturbed G and R. Check fitted key arrays and curve against
   §2a.3, including nonconstant declared g. Mutate initial/final, omit R, reverse correction, double p or ignore the second residual. Each must fail.
-- B. Hand count prefixes with tied weights, raw zero, zero w, skipped level, all-one, no follower and zero-gap groups. Force separate winning raw, effective and prediction
+- B. Hand count prefixes with tied weights, raw zero, zero w, skipped level, all-one, no follower and zero-gap groups. Residues of 1e−11 that differ by fold on predictions of 0 must leave T unchanged, and fail without the step to 0. Force separate winning raw, effective and prediction
   cuts by putting an event below the top tie in only that order. Reverse outcome and sign. Check w×100, strata, no shared rows, clusters and status guards against §2a.
 - C. Use §2 synthetic triples and even pair, nonzero displacement, all-zero central curve, mixed flags, existing node credit and held nodes. Pin 1.3 and 1.3000000013
   off, 1.300000002 on. Drop a split, gate twice, add node roots as variances or transform after taking the median as failing controls. Keep support/status precedence.
