@@ -15,7 +15,7 @@ A failed comparison of the study's second calculation stays a defect stop in eve
 
 **The 21 draws of Rare**: 150, 352, 501, 858, 1195, 1323, 1667, 1690, 1764, 1864, 1901, 2516, 2517, 2639, 2805, 3024, 3112, 3382, 3387, 3485, 3498.
 
-**How they count.** Rare has no gate, so they turn no verdict. They don't drop out of sight either. The study page gives their number, the coverage on the draws that were fitted, and the two bounds on all 4,000: each failed draw as a miss, and each as a hit. If one of the 21 is fitted after all, or another draw fails, the page says so.
+**How they count.** Rare has no gate, so they turn no verdict. They don't drop out of sight either. The study page tells the order of events below, says that the missing draws depend on the data, and labels each summary that reads only fitted draws. It gives the number of failed draws, the coverage on the draws that were fitted, and the two bounds on all 4,000: each failed draw as a miss, and each as a hit. If one of the 21 is fitted after all, or another draw fails, the page says so.
 
 ## Why these draws can't be fitted
 
@@ -29,6 +29,17 @@ Rare is O with the first treatment at a logit of -2.2. In 4,000 rows about 75 to
 | The linear program on the same draws | The same 6, and no other |
 | The three failures of the declared run that are known | All three are in the list |
 
+## Order of events
+
+1. The run began under the rule that a shard stops at its first failed draw.
+2. Shards 2 and 6 stopped at draws 501 and 2516.
+3. A first form of this amendment allowed up to 15 singular fits of Rare a shard. Shards could go on under it.
+4. Shard 6 stopped at 2517, with the second message. A rule on the message was too narrow and a rule on a count too loose.
+5. The list replaced it. It was made during the run, after these three failures had been seen, and before any estimate or interval was read.
+6. An [independent reading](rare-reading.md) found the same 21 draws, saw all 21 fail and seven neighbours fit, and cleared the rule. On its advice the script now compares the full message.
+
+Before the shards are merged, the final script reads every recorded failure of every shard, because the first form could have let another singular fit of Rare through.
+
 ## What the pilot met
 
 The pilot had no draws of Rare, because Rare has no gate to size. That is why this was not seen. In the 20 streams with a gate, 339,999 of 340,000 pairs were fitted. The one failure (I8, 5737) was the study's own comparison, [explained and repaired](pilot-failed-draw.md). No model fit failed, so the 95% upper limit of the failure rate is about 1 in 113,000 pairs.
@@ -36,5 +47,3 @@ The pilot had no draws of Rare, because Rare has no gate to size. That is why th
 ## What does not change
 
 The library, the study's code and commit (cleverly-tmle ba043e62), laws, sizes, seeds, gates and quotas. The change is in [run_shard.py](run_shard.py), which decides only whether a shard goes on. A failure has the same record under both versions of the script. So a shard that ran on under an earlier version holds the same draws. With one planted failure in Rare, the study's property step finishes, counts it and leaves the other cells as they are.
-
-A first form of this amendment allowed up to 15 singular fits of Rare a shard. Draw 2517 showed that a rule on the message was too narrow and a rule on a count too loose. The list replaces it.
