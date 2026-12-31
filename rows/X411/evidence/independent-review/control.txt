@@ -1,0 +1,15 @@
+flat No registered study covers this configuration. Nearest row: G05.in_sample (full-refit-bootstrap-and-derived-contrasts), differing on missing (censoring), treatment. At visit 3 the outcome model of plan "never" fits 4 columns to 128 effective rows that follow the plan and are still observed (0.031 pe 100.0 128.0 0.44709132585528744
+flat 300 [9.167000e-01 1.300000e-03 4.680000e-02 1.480033e+02 1.000000e+02
+ 6.491330e+01 2.336670e+01] sd 0.0499 tail<10 0
+flat 300 [9.167000e-01 1.300000e-03 4.680000e-02 1.480033e+02 1.000000e+02
+ 6.491330e+01 2.336670e+01] sd 0.0499 tail<10 0
+binary No registered study covers this configuration. Nearest row: G05.in_sample (full-refit-bootstrap-and-derived-contrasts), differing on missing (censoring), treatment. At visit 3 the outcome model of plan "never" fits 4 columns to 140 effective rows that follow the plan and are still observed (0.029 pe 100.0 60.16096375863444 0.44709132585528744
+binary 300 [8.63300e-01 1.30000e-03 7.37000e-02 4.80627e+01 9.99921e+01 5.83567e+01
+ 1.82000e+00] sd 0.0836 tail<10 300
+binary 284 [8.69700e-01 5.00000e-04 6.97000e-02 5.00541e+01 9.99917e+01 5.83239e+01
+ 1.77110e+00] sd 0.0792 tail<10 284
+original No registered study covers this configuration. Nearest row: G05.in_sample (full-refit-bootstrap-and-derived-contrasts), differing on missing (censoring), treatment. At visit 3 the outcome model of plan "never" fits 4 columns to 140 effective rows that follow the plan and are still observed (0.029 pe 100.0 60.16096375863444 0.44709132585528744
+original 300 [8.43300e-01 1.60000e-03 7.18000e-02 4.80627e+01 9.99921e+01 5.84333e+01
+ 1.82000e+00] sd 0.0878 tail<10 300
+original 284 [8.41500e-01 4.00000e-04 6.83000e-02 5.00541e+01 9.99917e+01 5.84789e+01
+ 1.77110e+00] sd 0.0831 tail<10 284
