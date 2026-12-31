@@ -3,3 +3,6 @@ shard 2/8: 52000 keys into /home/user/x338-run/out/shard-2
 cleverly-msm-cumulative-bound/properties: reusing 420 checkpointed replicates
 shard 2/8: 52000 keys into /home/user/x338-run/out/shard-2
 cleverly-msm-cumulative-bound/properties: reusing 16234 checkpointed replicates
+shard 2/8: 52000 keys into /home/user/x338-run/out/shard-2
+cleverly-msm-cumulative-bound/properties: reusing 51859 checkpointed replicates
+shard 2/8 wrote /home/user/x338-run/out/shard-2; complete: True
