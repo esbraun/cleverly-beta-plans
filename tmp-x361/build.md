@@ -1,7 +1,7 @@
 You build one planned statistical change to `cleverly`, a Python library for targeted maximum likelihood estimation. The plan is final. Another model reviewed it, and will review your work.
 
 - Library worktree: `tmle`, branch `codex/x361`, at BASE, the newest main. Read its CLAUDE.md first, then the pages it names for your files.
-- Plan: `plans/rows/X361/plan.md` rev 2, with `independent-plan-review.md`, `independent-plan-review-check.md` and the reading of rev 2 named in the local facts. The owner has approved assumption A. The limit of coefficients is the one that the plan or the reading of rev 2 names last.
+- Plan: `plans/rows/X361/plan.md` rev 2, with `independent-plan-review.md`, `independent-plan-review-check.md` and `independent-plan-review-repeat.md`, which clears rev 2. The owner has approved assumption A. The limit is four coefficients. Two minors of the last reading are part of your task: 5 to 20 pieces show no fault only with one flexible helper at a time, so correct that sentence wherever it goes; and add the 1:1 trial of 500 rows with 20 pieces in all three helpers as a label test, supported on BASE and experimental after.
 - X356 (`codex/x356`) changes `estimators/reduced.py`. Keep your edits there small and list them.
 - Git, read only: no `git ls-tree -l`, no `git grep` over old commits, and no `git log -p` or `git diff` across `tests/canonical` without a path. They download study data into the shared clone (plans guide/environment.md, "Throwaway clones for bulk data").
 - BASE is the commit named in the local facts at the end of this file.
