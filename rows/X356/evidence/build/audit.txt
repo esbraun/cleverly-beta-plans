@@ -1,0 +1,15 @@
+few_cluster_point_estimands False 58
+few_cluster_point_estimands True 26962
+projection_methods False 202
+projection_methods True 98
+few_cluster_point_estimands lower 4.819670245555633e-15
+few_cluster_point_estimands plugin 5.867201350204184e-16
+few_cluster_point_estimands point 6.869165189544945e-16
+few_cluster_point_estimands reported 5.867201350204184e-16
+few_cluster_point_estimands upper 4.819670245555633e-15
+projection_methods lower 8.817333508960139e-15
+projection_methods plugin 8.260522624398717e-14
+projection_methods point 2.2082591573971261e-13
+projection_methods reported 2.2139442571347765e-16
+projection_methods upper 1.007695258166873e-14
+changed source ['src/cleverly/effect_modification.py', 'src/cleverly/estimators/reduced.py']
