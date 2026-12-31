@@ -60,4 +60,4 @@ The names here are reason codes. The user sees four cautions: `few_clusters` is 
 | retained label in sweeps of the bounds and in simulated studies | `sensitivity/positivity.py:1844`, `survival/diagnostics.py:1805`, `validation/simulation.py:998` | columns with the names of the cautions |
 | tilt or omitted-confounder limits, licensed between studied values only for a `supported` estimate | `validation/_interpretation.py:4762`, `sensitivity/omitted_variable.py:1887` | unchanged. The private record decides until X414 |
 
-The two rows that say `experimental` for the score assessment add to the uses that the rule lists. Both are gaps in the theory and not missing studies, so they fit its definition. The plan puts them to the owner.
+The two rows that say `experimental` for the score assessment add to the uses that the rule lists. Both are gaps in the theory and not missing studies, so they fit its definition. They are added for now, and the owner can change that before the merge.
