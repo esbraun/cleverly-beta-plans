@@ -1,9 +1,0 @@
-
-24 sentence(s) over 30 words.
-    24  longest  62w at line 267   docs/technical-reference/replicate-weights.md
-    line 267, 62w: When the PSUs differ in weight mass and that count rounds below the default interval floor
-    line 45, 54w: For a linear statistic and a mean-zero curve, BRR with a fully balanced Hadamard, Fay at a
-    line 158, 49w: A converged node under the relative stopping rule bounds $|\bar\epsilon_t|$ by times its s
-    line 248, 46w: At two PSUs per stratum the linearized JKn equals the linearized BRR exactly, so JKn at th
-    line 95, 43w: With clusters of ten rows, the 99% lower end of the paired coverage difference is $-0.16$ 
-  Split one only where it carries more than one idea.

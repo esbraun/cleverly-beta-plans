@@ -1,6 +1,0 @@
-39301 zero [1] 0.05476955063877641 0.02115800207105351 (0.01013006827343816, 0.09940903300411466) replicate_refit_plugin ((1, 'the targeting did not converge'),) covers True
-39302 one [4] 0.030719262119226935 0.016910817732143257 (-0.004959444565948771, 0.06639796880440264) replicate_refit_plugin ((4, 'the targeting did not converge'),) covers True
-39313 zero [1] 0.04257120832040003 0.024994065223421718 (-0.010161659841357036, 0.09530407648215711) replicate_refit_plugin ((1, 'the targeting did not converge'),) covers True
-39317 zero [11] 0.03253509394794593 0.01783663636402407 (-0.005096919309020245, 0.07016710720491211) replicate_refit_plugin ((11, 'the targeting did not converge'),) covers True
-39327 one [6] 0.05315465410536731 0.02074862691806707 (0.009378877814977746, 0.09693043039575687) replicate_refit_plugin ((6, 'the targeting did not converge'),) covers True
-CPU seconds 6.90625

@@ -1,7 +1,0 @@
-hazard errors 0 []
-hazard   8 0.05 risk_regimen[zero @ t=2]         shown  200 | taken    0 cover   -   unbounded   -   (full converged 0 cover   -  ) | kept  200 cover 0.975
-hazard   8 0.05 risk_regimen[one @ t=2]          shown  200 | taken   89 cover 0.921 unbounded 0.955 (full converged 89 cover 0.921) | kept  111 cover 0.955
-hazard   8 0.05 ate_regimen[one vs zero @ t=2]   shown  200 | taken   89 cover 0.978 unbounded 0.978 (full converged 89 cover 0.978) | kept  111 cover 0.946
-hazard   8 0.10 risk_regimen[zero @ t=2]         shown  200 | taken    0 cover   -   unbounded   -   (full converged 0 cover   -  ) | kept  200 cover 0.975
-hazard   8 0.10 risk_regimen[one @ t=2]          shown  200 | taken   17 cover 0.824 unbounded 0.882 (full converged 17 cover 0.824) | kept  183 cover 0.967
-hazard   8 0.10 ate_regimen[one vs zero @ t=2]   shown  200 | taken   17 cover 0.941 unbounded 0.941 (full converged 17 cover 0.941) | kept  183 cover 0.945

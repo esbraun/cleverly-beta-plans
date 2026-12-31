@@ -1,3 +1,0 @@
-466 Counter({'engine': 389, 'helpers': 88, 'variance': 45, 'plan': 36, 'bounds': 26, 'memory': 9, 'names': 6, 'review': 1})
-91 nearest files
-34 after time cutoff

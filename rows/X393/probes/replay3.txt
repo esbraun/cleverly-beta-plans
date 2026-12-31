@@ -1,8 +1,0 @@
-90000 True True 0.04190026261362592 0.01561805741686118 (0.003684252828445568, 0.08011627239880628) few_cluster_estimand_plugin experimental []
-[None, 'bound_excludes_data', 'bound_excludes_data', None, None, None, None, None]
-90000 False True 0.041844298449201706 0.028258031442510007 (-0.027300613577503463, 0.11098921047590687) few_cluster_estimand_plugin experimental []
-[None, None, None, None, None, None, None, None]
-412 True True 0.0668008123925749 0.010744193424157712 (0.04051071817200945, 0.09309090661314036) unmeasured_estimand_plugin experimental []
-[(None, ()), (None, ()), (None, ()), (None, ()), (None, ()), ('bounds_pinned', ()), (None, ()), ('bounds_pinned', ())]
-412 False True 0.06680825878607995 0.01725478497995248 (0.024587320929675853, 0.10902919664248403) unmeasured_estimand_plugin experimental []
-[(None, ()), (None, ()), (None, ()), (None, ()), (None, ()), (None, ()), (None, ()), (None, ())]
