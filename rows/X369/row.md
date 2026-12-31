@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [The cluster jackknife refits a fitted policy, so its standard error can be many times too large](scope.md)
-status: waiting for the independent check of one repair at cleverly-tmle `8e80980f`; statistical
+status: reviewed, ready for its pull request; statistical
 owner: build session, branch claude/project-thread-bt78xb
-next: the independent check of `git diff 9bc7add3 8e80980f`, then the pull request
-hold: no launch and no merge until the independent review is checked
+next: the pull request from cleverly-tmle `8e80980f`, green CI, then the merge
 ---
 
 ## Log
@@ -29,3 +28,4 @@ hold: no launch and no merge until the independent review is checked
 - 2026-12-30: built and pushed, cleverly-tmle `9f9899c2` with main `3896fb6b` merged in ([build report](build-report.md)). A first [review of the change](implementation-review.md) found 6 minors, all repaired. Hold set for the independent review. [X407](../X407/scope.md) opened for an older fault found on the way.
 - 2026-12-30: the [independent review](independent-review.md) of the change: 5 blockers, 1 major, 2 minors, no wrong number in the cluster jackknife. All [confirmed and repaired](independent-review-check.md) in cleverly-tmle `b620886c`. Three blockers were gaps in the tests, one was a claim on the page, one an older hole in the replicate refit. The hold stays until the repairs are read.
 - 2026-12-31: the [second read](independent-review-2.md) closes all eight findings and finds one new major: an isotonic projection can pool an early risk with a later fitted visit, and the sentence on ties was missing there. [Confirmed and repaired](independent-review-2-check.md) in cleverly-tmle `8e80980f`. The hold stays until that point is checked.
+- 2026-12-31: the [check of the last point](last-point-check.md) closes it: 0 blockers, 0 majors left. Hold lifted by a session that did not build the change.

@@ -1,6 +1,11 @@
 # X395 plan for the risk ratio of two static arms
 
-Rev 1, 2026-12-30
+Rev 2, 2026-12-30. Changes from rev 1 ([review check](independent-plan-review-check.md))
+
+- Keep S1 and the switch. Move only the harmful side with today's reference. Separate X352's df.
+- Recompute feasibility, route examples and joint study sizing. Test the untouched side and gate length.
+- Add severity neighbours, curvature and the mostly-off limitation. Explain few non-events in summaries.
+- Replace the sparse-checkout inference with a registered replay audit.
 
 Base `fcae02df915bfdb07c1e94d8c87d6d709453331f` of cleverly-tmle.
 Code paths start at `src/cleverly/` unless they start with tests or docs.
@@ -18,8 +23,7 @@ I means `inference/influence.py`, B means `estimators/base.py`.
 | `inference/delta.py:453,728`, I:1772,1823,2813,2873–2927 | implemented widening, chain rule, curve moments and df |
 | `docs/development/testing-strategy.md:311`, `method-benchmarking.md:437` in that directory, plans guide on studies | reruns, independent controls and sizing |
 
-No external paper or later implementation was used. The argument below derives first-order equivalence only.
-The package's literature on higher-order accuracy was not checked and no such claim depends on it.
+First-order argument only. No higher-order literature review.
 
 ## 1. Scope
 
@@ -33,23 +37,23 @@ The summaries must identify the interval actually taken. No guarantee of equal t
 Truth .95/.99 = .959596, estimate .992554, supported T02.binary, [.966482, 1.019329],
 p .578643. OutcomeTailWarning concerns the binary outcome assumption (and the fit emits
 dependency FutureWarnings). There is no warning for this imbalance. The rule gives
-[.946391, 1.027373], p .601392 ([witness](probes/witness.txt), [routes](probes/routes.txt)).
+[.953859, 1.019329], p .578643 ([paired routes](probes/checks2.txt)).
 The first 1,000 draws give 915 hits, 78 misses in 993 shown supported intervals,
 two experimental misses and five withheld. Count every loss as a miss in all-attempt coverage.
 The scope script can credit missing endpoints because neither comparison is true.
 
 **Search.** [Laws](probes/laws.py), [search](probes/search.txt), [counts](probes/targets.txt).
-In 12 min 20 s through the first 15-fold result, screened nine 350-draw designs varying
-expected non-events from about 3 to 5 and reversing arms, tried fixed allocation,
-and checked declared treatment probabilities (zero supported in two 30-fit screens).
 With exactly 50 of 4,000 assigned uniformly, risks .99 control and .936 treated, a
 training-fold proportion for treatment and logistic outcome regression, five folds give
 .91091 among 3,053 shown supported. With 15 folds, 2,661/2,985 = .89146.
 A separate 3,200 draws gave 2,706/3,060 = .88431. Pooled .88784, exact 99% interval
 [.8770, .8981] conditional on showing supported inference, descriptive after searching.
-This is a randomized fixed-count law. The independent Bernoulli assignment replication
-of the scope at n = 8,000 gave .91105 on 2,968 supported.
-Do not infer a population frequency from this grid.
+Assignment by chance at n=8,000 gave .91105 on 2,968 supported.
+[Independent neighbours](evidence-review/short.txt), supported only, put the fixed-count
+.936 law at .911/.891/.889 for 5/10/15 folds, and .932/.940 risks at .875/.917
+with 15 folds. Bernoulli allocation averaging 50 gives .918 (949 supported).
+At fixed 50 in 2,000/1,000/500 rows (10/5/5 folds), coverage is .925/.958/.989 as more fits
+lose support. The sub-.90 case needs considerable imbalance here. The grid gives no prevalence estimate.
 
 **Boundary.** Leave OR, differences, fractions, arbitrary smooth functions, nonbinary
 ratios of means, longitudinal, survival and mediation ratios as decided in X334/X352.
@@ -87,31 +91,27 @@ With a true bit require all of the following.
    finite log point, no cluster declaration (including singletons), n_clusters = n,
    no replicate record, no reference_df and no curve_t_reference.
 2. Read s = sqrt(variance) on the log scale after all corrections, including leverage and
-   repeat combination. Require finite s > 0, finite acceleration a, and a present,
-   positive small_sample_df (infinity allowed). Use the estimate's existing moments.
+   repeat combination. Require finite s > 0 and finite acceleration a.
 3. Switch exactly when **2 |a| > s**. Equality stays on the existing log interval.
    No reference to alpha, fitted learner, name, true risk or observed treatment count.
    If any condition fails keep the current interval and test in full.
 
 For ordinary centered curves use the carrying rows and center as I:2813–2851 does.
-For their terms u, a = sum u³ / [6 (sum u²)^(3/2)] and
-d = 2(sum u²)² / sum (u² − mean u²)². Zero denominator gives infinity for d.
-Other covariance forms use their existing terms, including fold centering.
+For their terms u, a = sum u³ / [6 (sum u²)^(3/2)]. Keep existing fold centering.
 Never count added zeros as independent information in the moments.
 
-On switching, use X352's `log_skew_t`. Start df at max(5,d), cap at today's
-symmetric test df if present (leverage and deciding-row cap included). With
-z = normal quantile at 1 − alpha/2, t the same quantile at this df,
+On switching use X352's log-scale arithmetic with **today's** critical value t in
+both limits (unchanged effective_df, normal if absent). With z at normal 1 − alpha/2,
 K = 2z² + 1, e = log R_hat and m the existing nonnegative score or caller margin,
 the two log limits are
 
     e − s [t + max(0, −aK)] − m
     e + s [t + max(0,  aK)] + m
 
-Exponentiate once. Where another variance record requires a union, apply the same
-rule to the default curve spread and keep the entire old log interval in the hull,
-including its other leg. The switch still reads the reported s. Preserve final
-allowances on the reported scale. Invert these nested limits at the mapped null
+Use today's computation bit for bit on the untouched side. Exponentiate once.
+For a variance union use the default curve spread and its existing reference on
+the curve leg, retaining today's full interval in the hull. Switch on reported s.
+Preserve final allowances on the reported scale. Invert these nested limits at the mapped null
 (default log 1 = 0) by X352's grid and bisection, with its signed statistic and
 endpoint conventions. Use the same hull in scalar and vector inversion. Recompute
 for a changed curve or variance in `interval_reference`. For a changed alpha alone
@@ -128,14 +128,20 @@ or covariates this is a heuristic. The sign of a alone reverses on reciprocation
 Swapping inputs negates e and a and leaves s and df unchanged, exchanging and
 negating the log limits. It also exchanges the two miss directions.
 
-**Validity.** Each side contains today's by the df cap and nonnegative additions.
-At a fixed law with positive finite curve variance, consistent empirical moments through
-order four, growing carrying count and no dominating row, a tends to zero and d to
-infinity by dividing the sums by that count. At fixed confidence the t quantile
-converges to the normal one. If today's cap stays smaller it binds both references.
-Thus either branch moves either endpoint by o_p(s), even on the switch boundary.
-Exponentiation preserves first-order equivalence at fixed positive risks. This needs
-no limit for the switch itself. It gives no uniform bound at vanishing counts and
+**Curvature.** With sj² the variance of uj, the studentized expansion suggests
+c = aK − z²(s1² − s0²)/(2s). The second term comes from the log curvature
+(the covariance cancels in Cov(u1+u0,u1−u0)). Keep only aK. Adding curvature
+did not improve the worst failing-law coverage (.947 either way) and raised
+ordinary .70/.80 cost from .4% to .5% [in the comparison](evidence-review/short.txt).
+This heuristic does not eliminate second-order error.
+
+**Validity.** The reference stays fixed and each increment is nonnegative outward.
+At fixed confidence the change is at most |a|Ks. At a fixed law with positive finite
+curve variance, consistent absolute third moments and growing carrying count,
+a tends to zero by scaling the sums by that count. Thus the change is o_p(s)
+even if the switch never settles. At equality it is zero. Just outside, the jump
+approaches Ks²/2 before a hull. Exponentiation preserves first-order equivalence
+at fixed positive risks. This gives no uniform bound at vanishing counts and
 no new theorem about medians of splits. A contrast X334 or X352 already handles
 retains its own rule, including the added variance. Static arms share no followers.
 Never import the hidden part of a difference into the RR, call the hidden-group
@@ -145,47 +151,39 @@ routine here or count a split's variance twice.
 
 ### 1. Can it work at all?
 
-Yes. [Feasibility before drafting](probes/feasibility.md), [attack](probes/attack.md).
-[compare.py](probes/compare.py) first verified the base log endpoints to 1e−11
-from actual package fits. [Full](probes/full.txt) applies X352's formula everywhere.
-[Final](probes/three.txt) uses §2. [Oracle](probes/oracle3.txt) keeps the fitted
-center, losses, cap and widening. For h = g, 1−g in the two arms it sums the
-population moments of ±(Y−pj)/(h pj) with probabilities h times the Bernoulli masses.
-For moments V, M3, M4 it uses s0 = sqrt(V/n), a0 = M3/(6 sqrt(n) V^(3/2)),
-d0 = 2n/(M4/V²−1), the truth switch and max(s,s0) for spread when on.
-This is a feasibility comparison, not an upper bound. No oracle in the proposed study.
+[Paired replay](probes/revision.py), [all 31 designs](probes/revision.txt).
+[compare.py](probes/compare.py) checks today's log limits to 1e−11. Triples
+are today / rev 1 / rev 2. Length factors and rejection of 1 use shown fits.
+Five folds, one split unless noted. The oracle uses true Bernoulli s0 and a0
+for switching, max(s,s0) for spread when on, today's t and the same losses.
 
-| package law (n, g, p0, p1) | attempts | today all | gain needed for .95 | oracle all | final all | supported shown today → final | mean log length factor |
-| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
-| 8000, .0125, .99, .95 | 3000 | .902 | .048 | .9893 | .9730 | .9111 → .9825 | 1.307 |
-| same, three splits | 800 | .9088 | .0412 | .9938 | .9738 | .9156 → .9811 | 1.309 |
-| 4000, fixed 50, .99, .936, 15 folds | 3100 | .8587 | .0913 | .9658 | .9652 | .8915 → .9993 | 1.372 |
-| same, confirmation | 3200 | .8459 | .1041 | .9588 | .9572 | .8843 → .9984 | 1.376 |
-| 8000, .01, .98, .93 | 800 | .9288 | .0212 | .9950 | .9850 | .9354 → .9886 | 1.265 |
-| 8000, .02, .99, .96 | 800 | .9350 | .0150 | 1 | .9900 | .9362 → .9912 | 1.252 |
-| 4000, .01, .99, .85 | 800 | .9400 | .0100 | .9975 | .9863 | .9412 → .9875 | 1.164 |
-| 1000, .10, .98, .92 | 800 | .9388 | .0112 | .9938 | .9788 | .9447 → .9824 | 1.181 |
-| 1000, .20, .99, .97 | 800 | .9225 | .0275 | .9988 | .9725 | .9442 → .9920 | 1.226 |
+| n, g, p0, p1 | attempts | coverage all | oracle all | supported shown | log factor rev 1/2 | reject 1 |
+| --- | ---: | --- | ---: | --- | --- | --- |
+| 8000, .0125, .99, .95 | 3000 | .902/.973/.958 | .9870 | .911/.982/.967 | 1.307/1.167 | .321/.223/.321 |
+| same, three splits | 800 | .909/.974/.963 | .9938 | .916/.981/.970 | 1.309/1.167 | .309/.206/.309 |
+| 4000, fixed 50, .99, .936, 15 folds | 3100 | .859/.965/.965 | .9648 | .891/.999/.999 | 1.372/1.197 | .122/.090/.122 |
+| same, confirmation | 3200 | .846/.957/.957 | .9572 | .884/.998/.998 | 1.376/1.199 | .117/.081/.117 |
+| 8000, .01, .98, .93 | 800 | .929/.985/.976 | .9938 | .935/.989/.982 | 1.265/1.150 | .269/.206/.269 |
+| 8000, .02, .99, .96 | 800 | .935/.990/.974 | .9988 | .936/.991/.975 | 1.252/1.144 | .419/.330/.419 |
+| 4000, .01, .99, .85 | 800 | .940/.986/.976 | .9963 | .941/.987/.977 | 1.164/1.100 | .584/.519/.584 |
+| 1000, .10, .98, .92 | 800 | .939/.979/.971 | .9913 | .945/.982/.975 | 1.181/1.115 | .521/.444/.521 |
+| 1000, .20, .99, .97 | 800 | .923/.973/.959 | .9963 | .944/.992/.979 | 1.226/1.128 | .260/.212/.260 |
 
-The 800-draw cells are screens. The 3,000-draw primary confirms the defect.
-Five folds and one split unless stated. Support selects on the sample. At the primary
-the old supported misses were 252 above and 12 below truth. New misses over all
-2,973 shown are 45 and 9. Rejection of 1 falls .321 to .223, and .309 to .206
-on repeats. The wider side can cost power even under an effective treatment.
+The 800-draw cells are screens. Primary rev 2 has 88 intervals above truth,
+12 below, 27 withheld. Fixed confirmation loses 132, with five shown misses.
+The discrete one-non-event group can change coverage abruptly. Rejection is
+preserved here because the limit facing 1 stays put. It can fall otherwise.
 
-**Cost away from the defect.** Over eight equally weighted designs with risks .05–.8
-([baseline](probes/baseline.txt)), full widening costs 7.91% mean log length,
-15.87% on the RR scale, and rejection .433 to .391. Final costs 1.26% and 1.11%,
-rejection .433 to .429. It touches 141/2,396 shown (5.9%), 99/2,301 supported
-(4.3%). The 24/300 at n = 1000, g = .1, .70/.80 cost that design .51% on average.
-The other 117/297 at n = 500, g = .05, .80/.80 cost 9.61%, reducing null rejection
-.047 to .017. Six designs pay nothing. [Fresh 3,000](probes/lowcontrol.txt),
-n = 1000, g = .1, .10/.05, 0/2,977 changes. Blanket widening there costs 28.7%
-in log length, 92.1% on the RR scale, rejection .228 to zero.
+**Ordinary.** Across eight 300-draw designs, 141/2,396 shown and 99/2,301
+supported switch. Log/RR cost +.76/.62% vs +1.26/1.11% in rev 1. Rejection
+.433/.429/.430. At .70/.80, n=1000, g=.1, 24 switch, costing .44% log.
+At .80/.80, n=500, g=.05, 117 switch, costing 5.70%, null rejection .047/.017/.020.
+Six designs untouched. Fresh .10/.05 control, n=1000, g=.1, 0/2,977 shown
+switch. Blanket X352 widening there costs 28.7% log, rejection .228 to zero.
 
 ### 2. Which routes reach it?
 
-[Route smoke](probes/routes.txt) applies the arithmetic to actual results.
+[Route smoke](probes/checks2.txt) applies the arithmetic to actual results.
 Test numbers refer to §4. Every untouched row keeps its existing status or error.
 
 | route | disposition |
@@ -200,33 +198,31 @@ Test numbers refer to §4. Every untouched row keeps its existing status or erro
 
 ### 3. What breaks a shortcut?
 
-1. **Wrong magnitude.** On [conditional sums](probes/grid.txt) over two independent
-   binomials with ≥5 expected of each outcome per arm, the initial |a| > s screen
-   leaves .908 at 25 vs 475, .70 vs .98. The final one gives .963. In [3,000
-   random-allocation package fits](probes/targets.txt) at that design, supported
-   .9465 becomes .9783 and log length costs 2.75%. The true-moment switch there stays off.
-   Across 569 high laws minima are .8829 today, .9495 full, .9461 for a times
-   (numerator relative variance minus denominator relative variance) < 0, .9351 final.
-   On 216 ordinary laws the sign rule costs 1.56% vs .39% final. Sums condition
-   on both outcomes present, omit leverage, and trim individual masses below 1e−13.
-2. **One row per cluster.** Seed 2 with singleton ids has n_clusters = n and
-   no explicit reference df. The count-only prototype moved .966612 to .946619.
-   The declared design must keep [.966612, 1.019192]. With one seventh of weights
-   zero, independent rows instead move .959239 to .935914. Multiplication by 100
-   gives the same endpoints. Raw retarget gives .936547 with its own SE.
-3. **Reciprocal and cutoff.** On three splits .990966 gives [.943170, 1.027080].
-   Reversal gives [ .973634, 1.060255 ] with a = +.112798 instead of −.112798.
-   On one split a synthetic +.006706471793573820 stays off and the next float
-   moves the upper end from 1.019329 to 1.028176. This finite jump is real.
-   Reusing one split's decision or sorting by the sign alone fails.
+1. **Limits of the screen.** [Binomial sums](probes/checks2.txt) condition on both
+   outcomes present without leverage. Rev 1's grid with normal reference and ≥5
+   expected of each outcome has minima .8829 today and .9351 now over 569 high
+   laws. On 216 ordinary laws the sign rule costs 1.03% vs .23% now. At 25 vs
+   475, .70 vs .98, 3,000 random-allocation package fits give .9465 → .9732
+   supported, log +1.67%. The review grid (t at m−2, ≥3 expected non-events)
+   includes .60 vs .99 there. Only .95% switch and coverage stays .9282.
+   Of 571 mostly-off laws 11 remain below .94. The 222 mostly-on laws have
+   minima .882 → .9507. These sums do not establish a package defect at .60.
+2. **Clusters and weights.** Singleton ids must keep [.966612, 1.019192] despite
+   n_clusters = n. Zeroing every seventh weight moves .959239 to .944485,
+   unchanged by rescaling ×100. Raw retarget gives .945458 with its own SE.
+3. **Reciprocal and cutoff.** Three splits give [.950894, 1.018737], reversal
+   [.981607, 1.051642] with a = +.112798 instead of −.112798. On one split
+   +.006706471793573820 stays off. The next float moves only the upper
+   end from 1.019329 to 1.020125. Paired log reversal and containment pass
+   throughout the saved replay. Never reuse an outer split's decision.
 
 ### 4. What ends the row?
 
 Stop without shipping if containment, reciprocal inference or preservation of supported
-routes fails, the full-checkout audit invalidates a passing verdict without resolution,
+routes fails, the registered audit invalidates a passing verdict without resolution,
 or fresh checks fail to recover the primary coverage floor. Do not trade an ordinary
 interval or label for a pass. Return an unresolved statistical choice to the owner.
-The independent challenge precedes code. A second unresolved blocker stops amendments.
+
 
 ## 3. Code
 
@@ -258,14 +254,16 @@ Build after X352 rev 12. Anchors below are on the specified base.
    reset in `sensitivity/_limits.py:47`. Keep on same-target replace and serialization.
    Do not propagate through arbitrary functions (`inference/results.py:1279`),
    fold mixtures (`estimators/_strata.py:939`) or MSM exponentiation (B:2178,2251).
-4. Add one private predicate on the estimate for §2, reading no df property that
-   calls back into it. For a marked ratio have I:3023 use this decision and
-   I:2880 use §2 df when active, computing the old cap via _curve_df.
-   Preserve X352's separate shared-policy branch. Reuse its log-scale machinery
-   at I:2943,3043,3115,3167,3218,3368,3528,4997. Ensure the interval reference
-   reads the endpoint's own switch, df and acceleration. Retain X352's scale
-   dispatch in `inference/_summaries.py:102,167,343` and `_summary/_estimates.py:421,595`,
-   naming the cause “a skewed log risk ratio of two arms”. No new scale string.
+4. Add a private §2 predicate for marked ratios at I:3023. Share X352's
+   `log_skew_t` scale, signed one-sided arithmetic, log mapping, hull, inversion,
+   endpoint handling and display dispatch at I:2943,3043,3115,3167,3218,3368,3528,4997.
+   Pass the critical value separately. Leave I:2880 and effective_df unchanged
+   for static RR, with no skew_interval flag enabling a df change. Read the
+   endpoint's own switch, reference and acceleration. X352 shared policies keep
+   their own eligibility, wider t and added variance, without this screen.
+   At `inference/_summaries.py:102,167,343` and `_summary/_estimates.py:421,595`
+   explain “few rows of one arm without the outcome can skew the log risk ratio”.
+   No new scale string.
 
 ## 4. Tests
 
@@ -274,9 +272,9 @@ Add fast tests under `tests/unit/test_static_rr_interval.py` and adapt X352 T2,
 
 | test | witness and mutation to kill |
 | --- | --- |
-| T1 | Exact masses g=.1, p1=.95, p0=.99. Enumerate four A,Y atoms, check zero mean and moments against §2. At n=2000 replicate the masses and compare both limits to an independent t calculation. Swap arms, drop 1/p, reverse a, use raw RR as center or omit exponentiation. Each fails |
+| T1 | Exact masses g=.1, p1=.95, p0=.99. Enumerate four A,Y atoms, check zero mean and moments against §2. At n=2000 replicate the masses and compare both limits to an independent t calculation. Require the good side bit for bit equal to today's in each orientation. Swap arms, drop 1/p, reverse a, use raw RR as center or omit exponentiation. Each fails |
 | T2 | Seed 2 as §1, saved and loaded, native and named post-fit both directions with and without native output. Match curve, status, support and inverted p. Test null 1 and each side just inside/outside, alpha .2,.1,.05,.01,.001. A symmetric test fails |
-| T3 | Two and three arms including non-reference pair, binary versus continuous, both signs, zero skew, nonpositive variance, equality and adjacent floats, df below 5 and deciding cap below 5. Kill >=, uncapped df and signed-only tests |
+| T3 | Two and three arms including non-reference pair, binary versus continuous, both signs, zero skew, nonpositive variance, equality and adjacent floats, unchanged effective_df when on (including None), acceleration present without small_sample_df. Kill >= and signed-only tests |
 | T4 | Three splits, build also draws straddling the switch with central decision opposite an outer one. Check log displacement, central curve and full report variance independently. Embed a stratum with extra zero rows. Tilt and refit must use their own changed s and a |
 | T5 | Zero weights and rescaling in §2a, raw retarget vs corrected fit, grouped ids and singleton ids. Exercise replicate weights, explicit and curve t. Kill count-only exclusion. Bootstrap retains draws, BCa and percentile limits |
 | T6 | Constant treated arm in seed 2 gives 1.010617, constant_arm_cell_plugin and no CI. All Y=1 errors, fold targeting gives separated_score_plugin, CV evaluation refuses. Force nonconvergence and preserve its base status. Synthetic nonzero stopping score adds its absolute value once to both log sides |
@@ -285,15 +283,14 @@ Add fast tests under `tests/unit/test_static_rr_interval.py` and adapt X352 T2,
 
 ## 5. Studies
 
-**Registered audit.** [Script](probes/audit.py), [cells](probes/audit.csv),
-[replay](probes/replay.py), [classification](probes/classify.txt), [targets](probes/targets.txt).
+**Registered audit.** Rev 1 [inventory](probes/audit.csv), [replay](probes/replay.py)
+and [classification](probes/classify.txt) predate the full candidate checkout.
 `tests/studies/evidence/registry.py:610` lists 249 studies. The 24 explicit ratio
 declarations split into **9 point RR**, 9 point OR and 6 longitudinal ratios.
 The nine are D10 pairs in composite-missing-drtmle and composite-tmle-targets.
 The broader POINT_RATIOS table has 29 entries including T12 clustered.
 A name scan of committed primary and property summaries finds 40 studies.
-It is a candidate list, including diagnostic and control rows. The property name
-list in audit.csv is capped at 60 per study after counting.
+This includes diagnostic and control rows.
 
 - **Unaffected on replay.** Refit every committed package binary/rr row via
   `tests/studies/canonical_tmle.py:234,239` and `canonical_cvtmle.py:148,257`.
@@ -304,18 +301,17 @@ list in audit.csv is capped at 60 per study after counting.
 - **Outside.** Eight text hits listed in [classify.py](probes/classify.py) are
   cluster, longitudinal, mediation or survival, including a tilt name. Other
   studies without an affected reader stand unchanged.
-- **Stand pending full audit.** [Thirty named candidates](probes/classify.txt)
-  lack replicate files in this checkout. No projected failing verdict, no study
-  targeted for repair, hence **zero required reruns on available evidence**.
-  Do not infer zero moves there. Before build inventory also unnamed property
-  readers by following calls to the affected builders. Before merge replay missing
-  candidate cells from committed seeds with final code, pairing against the same
-  checkout with the bit off. Include only E3 of evalue-limit-coverage, and read
-  pointwise metrics separately from band gates. Record actual changes and run
-  each registered judge, including comparator, ceiling, rejection, power and length
-  rules. Same-denominator coverage floors cannot worsen by containment.
-  Moved studies that stand get Recorded before rows and notes. A projected false
-  pass requires diagnosis and a rerun at registered size in this row after review.
+- **Thirty candidates.** Both parquets read for all 30. [Ledger](probes/audit2.md).
+  Composite TMLE targets and missingness tilt complete, zero switches. Riesz
+  point partial, four experimental moves, no verdict changes. Timed 19.60 CPU-h.
+  Finish Riesz and 27 timed-only studies (about 42 CPU-h) before implementation.
+  Read only E3 of evalue-limit-coverage and separate band from pointwise gates.
+  With zero switches on a complete reader its judge inputs are identical. For
+  moves compare against the same checkout with the bit off, preserving losses.
+  Run the registered judges including comparator, ceiling, rejection, power and
+  length. Same-denominator coverage floors cannot worsen. Record before rows
+  and notes for moves that stand. Stop on the first supported reversal, diagnose
+  and rerun at registered size after review. Close any gaps before relying on a pass.
 
 **One new study, static-arm-rr-interval.** Evidence for the changed supported
 interval only. No SE calibration, nuisance certification, convergence or power claim.
@@ -335,26 +331,31 @@ seed machinery. No pilot seeds. Each control compares two readings of its own fi
 Independent binary noise W with chance .5, independent Bernoulli outcomes given A.
 Fit TMLE as [reproduce.py](probes/reproduce.py) with rr alone. Pooled cross-fitting,
 logistic main effects C=1e6, max_iter=500, fixed allocation uses training proportion
-for treatment. One size per law, no ladder. These correctly specified working models
+for treatment. One size per law, no ladder. These correctly specified working regressions
 isolate the interval. The switch uses no learner information and claims no adaptive rate.
 
-- Positive coverage ≥3,724/4,000 each, every failure or withheld interval a miss.
-  Each high-risk tail ≤193/4,000 (shown misses only, denominator all attempts).
-  Report labels, shown conditional coverage, both tails, switching, rejection of 1
-  and mean per-fit length ratios on both scales for every law.
-- High-risk controls require ≥150 rescues each (new covers, base misses), with
-  zero reverse flips. On ordinary require ≤92 switched or lost in the positive
-  and >92 under forced universal widening in the control. These target omission
-  of the correction and loss of the screen respectively.
-- [Sizing](probes/size.py), [output](probes/size.txt). Central exact 99% binomial
-  lower ends ≥.92 coverage and >.03 rescues, lower ends ≤.04 on tails, upper end
-  ≤.03 exposure. At .95 coverage each passes .99999993, at .025 per tail >.999999,
-  at .05 rescue probability each control passes .999932, at .01 exposure >.999999,
-  universal control 1. Joint by union bound ≥.99979, pilot plug-in >.99999.
-  Recompute in design tests. Budget 1.27 CPU-h from timed fits, reserve 3 including
-  overhead. Four shards by law, four single-thread workers maximum per shard,
-  stream batches of 25, retain only scalars. Longest .61 CPU-h before overhead,
-  well within 8 hours and 14 GB. Smoke the built study before launch.
+- Each positive needs ≥3,724/4,000 covered, failures and withheld count as misses.
+  Gate each shown miss direction separately at ≤193/4,000 for all four laws.
+  On primary require mean shown (new log length / today's − 1) ≤.25
+  (.167 pilot vs .307 rev 1). Report labels, conditional coverage, tails,
+  switches, rejection of 1 and both length factors throughout.
+- High-risk controls need ≥150 rescues each and zero reverse flips. Ordinary
+  positive allows ≤92 switched or lost. Force universal switching on its control
+  and require >92 switched or lost. This catches omission and loss of screening.
+- [Exact cutoffs](probes/size.py), [paired sizing](probes/revision.txt). At 4,000,
+  central 99% binomial limits test coverage against .92 (lower), tails against
+  .04 (lower), rescues against .03 (lower), exposure against .03 (upper).
+  Expected counts from pilots in table order (hits, above, below, rescues
+  or ordinary exposure) are (3831,117,16,223), (3850,125,5,215),
+  (3829,0,6,445), (3844,125,0,31). Joint pass ≥.99999928 under empirical
+  resampling by union bound on exact binomial risks and Hoeffding for length
+  (per attempt shown × (factor − 1.25), empirical range .3551). Reverse flips
+  impossible, universal control certain. This ignores pilot uncertainty.
+  Joint ≥.99979 at .95 hits, .025 per tail, .05 rescues, .01 exposure,
+  ≥.96 primary shown and ≤.20 conditional mean excess. For the same Hoeffding
+  bound use |a| ≤ 1/6 by norm monotonicity, so excess ≤ K/(12z) for this law.
+  Recompute in design tests. Timed 1.27 CPU-h, reserve 3. Shard by law,
+  ≤3 single-thread workers total, batches of 25, scalars only. Smoke before launch.
 - Diagnose every red. Fix a defect under fresh declaration, never change thresholds,
   seeds, cases or R to rescue a draw. No conservative exception. No isolated coverage
   red earns a calibration waiver. Apply the guide's joint SE and coverage conditions
@@ -375,23 +376,24 @@ influence and support plots retain inputs. No other operation gains a new capabi
 Update `docs/technical-reference/inference.md:2881,3057,3276`, validation-methods.md in that
 directory, `docs/user-guide/inference.md`, reading-output.md and assessment.md there, and
 `docs/api/sensitivity-validation.md`. Replace X352's static caveat with §2, costs, limits, selection
-and support interpretation. Explain the custom-function distinction and inversion. Users choose
+and support interpretation. Include the .60/.99 mostly-off limit, the few non-events
+explanation and the omitted curvature. Claim no second-order repair. Explain the custom-function distinction and inversion. Users choose
 and validate learners with assess(). Update study evidence, validation grid, Recorded before,
 changelog and affected docstrings. Run tests.docs_impact. Remove X395 from roadmap if added by then.
 
 ## 8. Order and dependencies
 
-Independent plan challenge, another round if its fix changes the rule. Wait for X334 then X352.
+Review this amendment, then wait for X334 and X352.
 Recheck route assumptions and paired probes on merged code. Audit, build and test, independent
 implementation review, design review and study, registration and docs. Run targeted tests locally,
 then the full-checkout gates of `docs/development/contributing.md:152` before handoff.
 
 ## 9. Open questions and recommendations
 
-1. **Does it work?** Yes on the primary, .902 to .973 all, log length +30.7%. Ordinary +1.26%.
+1. **Does it work?** Yes on the primary, .902 to .958 all, log length +16.7%. Ordinary +.76%.
 2. **Which ratios?** Use the magnitude screen. Sign alone costs four times as much extra ordinary length on the grid.
-3. **Which registered cells?** Zero of two replayed, 30 candidate studies unavailable. Complete §5 before merge.
-4. **Repeats?** Include them. .9156 to .9811 on 794 supported, with the median report deciding.
+3. **Which registered cells?** Record the three Riesz cells in §5's ledger. No checked reversal. Finish the remaining audit.
+4. **Repeats?** Include them. .9156 to .9698 on 794 supported, with the median report deciding.
 5. **Sparse strata?** Separate investigation. Across five X352 laws all RR fits experimental,
    coverage .718–.905 and difference .828–.945 among available reads. Shared failure needs
    its own variance diagnosis. Keep X334 intact and make no coverage claim there.

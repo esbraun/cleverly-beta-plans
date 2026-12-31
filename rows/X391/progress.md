@@ -1,0 +1,4 @@
+# X391 work log
+
+1. On e49b9c952b3026de6be2016a69c40fd1f954fa05, probes/single.py reproduced 3 ± 0 against SE .633512 (single.txt).
+2. probes/touch.py counted 54/1000 five-way draws at 5/300 positive, 0/1000 at 300/300. At 20/300, 264/951 occupied draws have a singleton. No telemetry. Default stacked pooled fits have no fold interval to change. labels.py found experimental support, influence_curve, a concentration warning alone. Ordinary leave-one-out fails at inference/cluster.py:481 on the temporary part (10,20,50), stacked works. ordinary.py and its arm-only variant (reasons.txt, use estimands=('ate','ey1'), pooled, print support.reason) show no warning and T03.continuous support from m=4 on the balanced test grid. At least S2 under external-review/external-follow-up-audit.md:432-435. Check S1 with measured coverage.

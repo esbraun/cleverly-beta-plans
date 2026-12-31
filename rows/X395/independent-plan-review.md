@@ -122,3 +122,24 @@ Zero weights, singleton clusters, a constant arm and a changed unit are in the p
 ## Not checked
 
 The library has no code for this rule yet, so all rules were computed from the fits' own numbers. The p-value inversion was checked by reasoning alone: both parts of each limit grow with the level, so the limits are nested. I did not refit any registered study.
+
+# Second round: rev 2
+
+**Verdict: cleared, ready to build** once X334 and X352 are on main. 0 blockers, 0 majors, 1 minor. Read: the changes from rev 1 to rev 2 at `c1261f63`, the [check](independent-plan-review-check.md) and the [replay](probes/audit2.md).
+
+| finding | answer in rev 2 | checked |
+| --- | --- | --- |
+| M1 wider t | gone. Both limits read today's critical value and only the harmful side moves | section 2 and section 3, item 4 agree. The examples of seed 2, the zero weights and the cutoff follow from the formula to the last digit given. [revision.py](probes/revision.py) run again gives the same file |
+| 1 audit | thirty studies counted, three replayed in full or in part, 4 of 283,630 readings move | six saved batches of three studies refitted on another machine: reads, eligible reads and peaks equal to 8 digits. The four moved intervals come out the same |
+| 2 limit at .60 and .99 | in sections 2a.3 and 7 | yes |
+| 3 curvature | named in section 2, with the reason to leave it out | the derivation agrees with mine |
+| 4 severity | neighbours and the chance allocation in section 1 | yes |
+| 5 the good side | T1 asks for equality bit for bit | yes |
+| 6 words | "few rows of one arm without the outcome" | yes |
+
+- **Studies.** The new length gate (.25) passes at the pilot's .167 and fails rev 1's .307. Today's interval fails the coverage gate at the three laws with a high risk. The expected counts in section 5 match the pilot rates.
+- **Shared policies.** The check compares today's t on X352's laws too. It does not settle X352 and changes nothing there. Agreed.
+
+**Minor, for the builder.** Section 2, item 1 asks that the report supplies inference. Several studies of the replay (the collaborative and design-generated ones) read `plugin_interval` of ratios whose interval is withheld. Those keep today's limits. T6 should assert that.
+
+**What is left of the replay.** 76,274 keys of 28 studies. [audit_shard.py](audit-run/audit_shard.py) splits them into eight equal parts and calls the plan's own `tasks` unchanged. One key of each of its groups was run: every group is read and none fails. By those timings the rest costs about 27 CPU-hours on a cloud machine, 42 by the plan's. The [brief](audit-run/runner-brief.md) is for two runners. A moved reading with a `supported` label is read against its study's judge before the build. The final code repeats only the moved cells.

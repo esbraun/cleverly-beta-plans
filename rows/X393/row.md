@@ -1,8 +1,8 @@
 ---
 priority: S3
 title: [A declared node bound can make a jackknife or refitted replicate standard error too small](scope.md)
-status: waiting for a fresh plan; statistical
-owner: none
+status: plan queued; statistical
+owner: local builds (plan)
 next: a new plan from [scope](scope.md), which lists what it must solve. Do not amend rev 2
 ---
 
@@ -19,3 +19,4 @@ next: a new plan from [scope](scope.md), which lists what it must solve. Do not 
 - 2026-12-30: X369's check adds two facts to rev 2, before its challenge: the joined fold solve hides an exclusion in a later fold (now item 0 of the build), and with fitted policies the rule takes 437 intervals that were sound as groups (stated in section 2).
 - 2026-12-30: the [second independent review](independent-plan-review-2.md) stops rev 2: 1 blocker (averaged horizons), 5 majors, 3 minors, [confirmed](independent-plan-review-2-check.md) by running its scripts. The challenge of the plan found all of them. After two stops the plan is not amended. The limit goes into the docs with its measured coverage (cleverly-tmle PR 1375), and the row stays open at S3 for a fresh plan.
 - 2026-12-30: the documented limit is on cleverly-tmle main (PR 1375, 9a4ef451).
+- 2026-12-31: claimed for the plan.
