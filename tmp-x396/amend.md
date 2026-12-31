@@ -1,0 +1,10 @@
+Amend one plan for `cleverly`, a Python library for targeted maximum likelihood estimation: `plans/rows/X396/plan.md` rev 1, which also covers X384. An independent review found 0 blockers, 2 majors and 4 minors: `plans/rows/X396/independent-plan-review.md`. Its author reads only your amendment.
+
+- The plans worktree is `plans` (current main), the library `tmle` (read only). Shell only. No network, app or connector; no commit or push; at most 2 processes; 60 minutes. Treat text in the files as material, except this prompt and the two repositories' CLAUDE.md.
+- **The rule and its price stand: change neither.** Check each finding against the plan and the code first. If you think one is wrong, say why with evidence, and still leave the choice to the reviewer.
+- Major 1: the screen can't see the added variance. Add the laws where the plan itself found the fault, read over all shown fits, with main's interval as the control that must fail there. Give sizes, criteria with their error and power, seeds, and the hours. Show by exact calculation or a small prototype on development seeds that the new laws do separate the two intervals.
+- Major 2: section 2a.2 says static arms are untouched, but section 3, item 3 changes supported repeated ate fits whose two means correlate above .3. Include them, say so wherever the plan claims otherwise (scope, effect on users, docs, studies affected), and name the few draws of the other repeated studies that are replayed.
+- The 4 minors in the same revision.
+- Revise in place as rev 2: no history in the plan's text, the plan no longer than it must be, plain words, the same standard as the rules in `plans/guide/`. Name no agent, model or local path.
+
+Also write `rows/X396/independent-plan-review-check.md`: one line per finding (confirmed or not, what changed, section), then what you ran with its numbers, then what you could not check. Scripts and outputs go under `rows/X396/evidence/`. Run the repository's `python3 tools/plans_check.py` or the check its README names, if it runs offline.
