@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Apply `threads_per_fit` to native libraries that load after the thread controller](scope.md)
-status: plan queued
+status: waiting for independent review
 owner: local builds (plan)
-next: a plan for the late library, the controller's race and the restoration of each thread's own count
+next: independent challenge of [Rev 1](plan.md) against 810f4aebbc2b856677c9b838e4770b27380f66d1
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: a plan for the late library, the controller's race and the restoration of 
 - 2026-12-29: claimed in batch N.
 - 2026-12-29: taken out of batch N, because the repair moves the estimate of a learner that depends on the thread count, .3897 to .4369 in the [probe](probes/n373b.py). The plan of the batch names two further faults ([section X373](https://github.com/esbraun/cleverly-beta-plans/blob/63bd14e092a4d46af44beb8e0366fd2ab3738ef6/rows/X363/batch-n-plan.md)).
 - 2026-12-31: claimed for the plan.
+- 2026-12-30: Rev 1 ready for independent challenge. Real torch check pending.
