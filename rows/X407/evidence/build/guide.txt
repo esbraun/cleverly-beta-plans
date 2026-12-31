@@ -1,9 +1,0 @@
-
-20 sentence(s) over 30 words.
-    20  longest  62w at line 476   docs/user-guide/longitudinal-plans.md
-    line 476, 62w: The boundary study covers plans that run into a band that depends on the history, the tune
-    line 373, 53w: Against current prices it lowers renewal by about 4 percentage points, with a 95% confiden
-    line 690, 44w: The fit refuses a design function without that declaration, because a design computed from
-    line 3, 41w: This page covers the others: a rule that reads the history so far, a random draw from know
-    line 119, 41w: The fit refuses the default library, or any learner that picks among models by an internal
-  Split one only where it carries more than one idea.
