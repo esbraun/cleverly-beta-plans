@@ -462,7 +462,7 @@ Return at most 25 lines: the verdict, the counts, and each blocker in one line.
 ## 8. Local study queue request
 
 When: The design review is remediated, the declaration is pushed, and guide/studies.md ("Where a
-study runs") places the run locally (otherwise use "Runner briefs" in guide/studies.md and
+study runs") places it locally, for a Windows check (otherwise use "Runner briefs" in guide/studies.md and
 include the relevant parts of [the VM guide](study-vm.md) when Google compute is assigned).
 
 ```text
