@@ -14,7 +14,7 @@ console links, raw CLI output and unsanitized logs out of Git, PRs, briefs and p
 Use only a trusted checkout on a configured operator machine or a privately provisioned runner.
 The launcher reads `~/.config/tmle-studies/settings.json` or the file named by `TMLE_VM_SETTINGS`.
 The private JSON fields are `configuration` (named gcloud profile), `project`, `zone`, `template`,
-`template_id` (string), `controls` and `artifacts` (bucket URIs without trailing slashes).
+`template_id` (string), `timing_template` and `timing_template_id` for a [timing run](#cost-policy), `controls` and `artifacts` (bucket URIs without trailing slashes).
 Source the file from local private storage or a mounted secret. Authentication stays in the
 signed-in Google Cloud CLI or a short-lived cloud identity. Never put credentials in settings,
 copy user credentials onto a VM or create a service account key. If access is missing, pass
@@ -56,7 +56,8 @@ only when [Where a study runs](studies.md#where-a-study-runs) sends a study here
 - **Spot only, except a timing run.** Spot capacity costs about a quarter of on-demand. A run whose result is the
   CPU time itself, and which cannot be split or resumed on another machine, takes one on-demand VM:
   `--timing` on the launcher. Preemption would lose it. The flag also gives the VM one thread per core, so the run
-  sees 4 CPUs on 4 whole cores. The row's plan says why it needs this. Nothing else uses `--timing`.
+  sees 4 CPUs on 4 whole cores. It uses a second template, equal to the first but neither Spot nor preemptible,
+  because Google refuses an on-demand VM from a Spot template. The row's plan says why it needs this. Nothing else uses `--timing`.
   Spot prices can change, so the operator re-prices the machine type from the billing catalog
   whenever the template changes and raises `RATE` in the launcher if one VM-hour costs more
   than USD 0.12 all in (machine, boot disk and external address).

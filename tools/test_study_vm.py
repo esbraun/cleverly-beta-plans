@@ -171,12 +171,12 @@ class StudyVMTest(unittest.TestCase):
                     study_vm.row_file("X1")
 
     def test_cli_fails_closed(self):
-        for scenario in ("blocked", "preview", "race", "late-lock", "launch", "timing"):
+        for scenario in ("blocked", "preview", "race", "late-lock", "launch", "timing", "no-timing-template"):
             with self.subTest(scenario=scenario):
                 self.check_cli(scenario)
 
     def check_cli(self, scenario):
-        calls, timing = [], scenario == "timing"
+        calls, timing = [], scenario in ("timing", "no-timing-template")
 
         def fake(cmd, **kwargs):
             args = cmd[4:]
@@ -188,7 +188,7 @@ class StudyVMTest(unittest.TestCase):
                 if scenario == "blocked" or (scenario == "late-lock" and len(calls) > 1):
                     out += "\nctrl/blocked-month"
             elif args[:2] == ["compute", "instance-templates"]:
-                out = "123"
+                out = {"vm": "123", "vm-timing": "456"}[args[3]]
             elif args[:2] == ["storage", "objects"]:
                 out = "27"
             elif args[:2] == ["storage", "cat"]:
@@ -209,6 +209,7 @@ class StudyVMTest(unittest.TestCase):
                 self.assertIn(f"--max-run-duration={24 if timing else 3}h", args)
                 for flag in ("--provisioning-model=STANDARD", "--maintenance-policy=MIGRATE", "--threads-per-core=1"):
                     self.assertEqual(flag in args, timing)
+                self.assertIn("--source-instance-template=" + ("vm-timing" if timing else "vm"), args)
                 self.assertIn("--instance-termination-action=DELETE", args)
             else:
                 self.fail(args)
@@ -221,17 +222,21 @@ class StudyVMTest(unittest.TestCase):
             argv.append("--launch")
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "config"
-            path.write_text(json.dumps(dict(configuration="test", project="example", zone="zone",
-                                            template="vm", template_id="123", controls="ctrl", artifacts="out")))
+            config = dict(configuration="test", project="example", zone="zone", template="vm", template_id="123",
+                          controls="ctrl", artifacts="out")
+            if scenario == "timing":
+                config |= dict(timing_template="vm-timing", timing_template_id="456")
+            path.write_text(json.dumps(config))
             with (patch.dict("os.environ", TMLE_VM_SETTINGS=str(path)), patch("sys.argv", argv),
                   patch("study_vm.period", return_value="month"), patch("shutil.which", return_value="cli"),
                   patch("subprocess.run", side_effect=fake), patch("builtins.print") as printed):
-                if scenario in ("blocked", "late-lock", "race"):
+                if scenario in ("blocked", "late-lock", "race", "no-timing-template"):
                     with self.assertRaises(SystemExit):
                         main()
                 else:
                     main()
                     price = "$10.08" if timing else "$0.78"
                     self.assertIn(price, printed.call_args_list[1].args[0])
-        self.assertEqual(any(a[:2] == ["storage", "cp"] for a in calls), scenario not in ("blocked", "preview"))
+        self.assertEqual(any(a[:2] == ["storage", "cp"] for a in calls),
+                         scenario not in ("blocked", "preview", "no-timing-template"))
         self.assertEqual(any(a[:3] == ["compute", "instances", "create"] for a in calls), scenario in ("launch", "timing"))
