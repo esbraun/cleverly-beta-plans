@@ -1,0 +1,2 @@
+Docs-waiver: docs/user-guide/methods-learners.md: Learner selection and interface are unchanged. The runtime guide covers thread limits.
+Docs-waiver: docs/technical-reference/nuisance-learners.md: The change affects pool counts only and leaves nuisance estimation contracts intact.

@@ -1,0 +1,12 @@
+coverage nan [1.0]
+coverage inf [1.0]
+coverage 0 [0.0]
+drop pilot accepted ['1'] driver ['the shards leave a gap: shard [2] of 2 is missing']
+repeat pilot accepted ['1', '2'] driver ['the shards overlap: shard [1] of 2 is given twice']
+foreign pilot accepted ['1', '2', '3'] driver []
+wrong commit/key ["the shards ran at different commits: ['elsewhere', 'here']", 'shard 2 in plans/rows/X416/tmpm4xee806/2 ran under another key: []']
+interrupted append ignored 2
+interrupted core finals 0
+foreign checkpoint requested new, got old
+failed fit [1] ['fitting_failure']
+all failed every replicate of loop failed; first: FloatingPointError: singular

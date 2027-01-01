@@ -1,0 +1,22 @@
+test_plan contiguous position * total caught ValueError
+test_plan __post_init__ integer(d["cap"], 1) caught Failed
+test_plan __post_init__ len(set(paths)) == len(paths) caught Failed
+test_binding verify state["clean"] caught Failed
+test_binding bind actual.seed == r["seed"] caught Failed
+test_shards merge census("Shard", caught KeyError
+test_restore copy_files sha(path) != digest caught ValueError
+local/fit: reusing 1 checkpointed replicates
+test_limit _pool time.monotonic() >= deadline caught AssertionError
+local/fit: reusing 2 checkpointed replicates
+local/fit: reusing 4 checkpointed replicates
+test_interruption _work if stored is not None: caught ValueError
+local/fit: reusing 4 checkpointed replicates
+test_failures fit_replicates plan.binding is None and len(records) caught RuntimeError
+test_failures merge len(head) == core.SYSTEMATIC_PREFIX caught RuntimeError
+test_failures merge plan.losses == "refuse" caught Failed
+test_rows read census("Row", expected.keys(), actual) caught Failed
+test_rows read census("Row", membership[o], caught AssertionError
+test_hits coverage lo <= truth <= hi caught ValueError
+test_verdicts passes self.shown < gate.get("minimum", 1) caught AssertionError
+test_size_boundary _flags map(bit, values) caught Failed
+test_withheld binary_pairs shown = total - held caught AssertionError
