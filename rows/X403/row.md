@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Report no interval for one split of a repeated fit](scope.md)
-status: build reviewed, waiting for a reading of the reviewer's commit
+status: reviewed, in CI as cleverly-tmle PR 1408
 owner: independent review (merge)
-next: read e2f757a2 on claude/project-thread-c6ryjs, then open the PR and merge on green
+next: merge cleverly-tmle PR 1408 on green, then close the row
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: read e2f757a2 on claude/project-thread-c6ryjs, then open the PR and merge 
 - 2027-01-01: The [independent review](independent-plan-review.md) read the amendment and cleared rev 2, 0/0/0.
 - 2027-01-01: [Built](build-report.md), joined with main f53face3, branch codex/x403 at 2a572f1a. The last commit changes tests only: eight newer tests of main read interval fields from the public split records and now read the full ones.
 - 2027-01-01: [independent review](independent-review.md) of the build: 0 blockers, 1 major, 3 minors, all repaired in e2f757a2. The major: a study reader from newer main would have recorded every repeated fit as an error. No study rerun.
+- 2027-01-01: e2f757a2 read: one more test needed the new field name, repaired in 7a5fe794; nothing else open. Joined with main 99dbbbdf, where X372's score bound now reads the full records. cleverly-tmle PR 1408.
