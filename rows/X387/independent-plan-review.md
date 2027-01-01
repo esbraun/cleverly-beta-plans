@@ -2,7 +2,7 @@
 
 2027-01-01. Plan at plans `7207b49c`, library at `ce2f794c`. Scripts and how to run them: [independent-plan-review/](independent-plan-review/README.md).
 
-**Verdict: amend, then one reading of the amendment. Do not start the study.** 0 blockers, 3 majors, 4 minors. Giving the interval back is right, and the list of fits that stay closed is right. The size of the allowance is not: it ignores how many followers were seen. A rule that reads the count covers as well and is much narrower in most laws.
+**Verdict: amend, then one reading of the amendment. Do not start the study.** 0 blockers, 3 majors, 4 minors. Giving the interval back is right, and the list of fits that stay closed is right. The size of the allowance is not: it ignores how many followers were seen. A rule that reads the count covers at least .979 in every one-visit law below and is much narrower wherever there are many followers.
 
 ## 1. The two questions
 
