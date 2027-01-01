@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: waiting for independent review of plan rev 1.
+- State: plan rev 2 complete.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: review the diagnostic boundary in plan.md §9.
-- Next step: independent plan challenge before library edits.
+- Open decisions: none.
+- Next step: implement rev 2 and review the finished change.
 
 ## Log
 
@@ -17,3 +17,4 @@
 - 2026-12-30: checked saved, derived, weighted and clustered cases. See probes/attack.md and probes/routes.txt.
 - 2026-12-30: screened 251 studies and exercised 17 recorded cells. See probes/studies.md and probes/screen.csv.
 - 2026-12-30: wrote plan.md rev 1. No changes to tmle.
+- 2027-01-01: confirmed five findings. Matched 20 prototype report checks and recounted 253 studies. No library edits or study reruns.
