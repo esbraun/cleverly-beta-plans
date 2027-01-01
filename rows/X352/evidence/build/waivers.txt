@@ -1,8 +1,0 @@
-Docs-waiver: docs/development/pull-requests.md: Registering a design test leaves the pull request procedure unchanged.
-Docs-waiver: docs/development/testing-strategy.md: One design test joins the existing tier under its current selection rules.
-Docs-waiver: docs/technical-reference/continuous-time-survival.md: Estimate copies preserve private variance state. Continuous-time arm intervals are unchanged.
-Docs-waiver: docs/user-guide/survival-exact-times.md: The exact-time workflow and arm comparisons are unchanged.
-Docs-waiver: docs/user-guide/longitudinal-estimators.md: The change concerns ratio inference documented in the longitudinal technical reference. Estimator selection is unchanged.
-Docs-waiver: docs/user-guide/longitudinal-plans.md: No intervention specification or decision schedule changes.
-Docs-waiver: docs/user-guide/longitudinal.md: The introductory workflow estimates means and differences. The technical reference describes ratio inference.
-

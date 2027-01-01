@@ -1,6 +1,6 @@
 # X395: the risk ratio of two static arms when a risk is near 1
 
-Opened on 2026-12-30 from finding M3 of [X352's plan challenge](../X352/independent-plan-review-check.md). X352 leaves two static arms alone, because no policies share rows there.
+Opened on 2026-12-30 from finding M3 of [X352's plan challenge](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/independent-plan-review-check.md). X352 leaves two static arms alone, because no policies share rows there.
 
 **What is wrong.** Where a risk is .9 or more and one arm holds few rows without the outcome, the log Wald interval of the risk ratio covers too little. Nearly all misses lie on one side: the interval sits too high. The error of a mean near 1 is skewed the other way than the log scale corrects for.
 
@@ -19,7 +19,7 @@ All fits together cover under .93 at 12 of the 21 laws. The `supported` ones cov
 
 **In sample** 150 fits of one such law all read `experimental` (4,050 rows, 3% treated), because the weights of the small arm are too uneven there. With cross-fitting the same data read `supported`.
 
-**Exact sums** without the package's small-sample steps give a floor of .889 for the plain log Wald interval ([static_arms.py](../X352/evidence/static_arms.py), [output](../X352/evidence/static_arms.txt)). The skew-widened t covers .950 or more on that grid.
+**Exact sums** without the package's small-sample steps give a floor of .889 for the plain log Wald interval ([static_arms.py](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/evidence/static_arms.py), [output](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/evidence/static_arms.txt)). The skew-widened t covers .950 or more on that grid.
 
 **Severity: S2.** The interval is `supported` and covers less than it says. By the letter of the audit's table that is S1. It is ranked S2 because the shortfall is .02 to .035 at the worst laws found, the same size as in [X359](../../archive/closed/2026-12-30-X359.md), which is S2, and because it needs about 5 rows without the outcome in one arm. A `supported` law under .90 would make it S1.
 
@@ -29,4 +29,4 @@ All fits together cover under .93 at 12 of the 21 laws. The `supported` ones cov
 2. Should the rule start only where the skew has the harmful sign, or at every ratio?
 3. Which registered cells of `rr` move? Two static arms are the declared ratios of 24 targets.
 4. Repeated splits (`repeats` over 1) read `supported` too and were not measured.
-5. In stratified laws a few rows of one stratum can carry the contrast, and then the ratio and the difference both fail (.72 to .91, all `experimental`, [static_sparse.txt](../X352/evidence/static_sparse.txt)). Same row, or one of its own?
+5. In stratified laws a few rows of one stratum can carry the contrast, and then the ratio and the difference both fail (.72 to .91, all `experimental`, [static_sparse.txt](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/evidence/static_sparse.txt)). Same row, or one of its own?
