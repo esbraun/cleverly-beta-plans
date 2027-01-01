@@ -1,0 +1,34 @@
+From 66eef9278ef201d0a379adb7bd8f54166d66f1c5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 1 Jan 2027 00:18:09 +0000
+Subject: [PATCH] Test the missing-record reason of a continuous mediation
+ ratio (X352)
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Ln1E4XnnT8NGcywbu41eTa
+---
+ tests/unit/test_support_reason_text.py | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/tests/unit/test_support_reason_text.py b/tests/unit/test_support_reason_text.py
+index ebcff93b..40d845b9 100644
+--- a/tests/unit/test_support_reason_text.py
++++ b/tests/unit/test_support_reason_text.py
+@@ -387,7 +387,13 @@ class TestMediationDerived:
+             name="helper",
+         )
+         assert helper.support.label == "experimental"
+-        assert helper.support.reason == NO_ROW_DERIVED_REASON
++        # Blocks of a continuous outcome keep no policy record, and the helper says what that hides.
++        missing = result[self.TOP]._record is None
++        assert missing is (fit == "continuous")
++        expected = NO_ROW_DERIVED_REASON
++        if missing:
++            expected += " Missing policy records prevent checking whether these means share rows."
++        assert helper.support.reason == expected
+ 
+     @pytest.mark.parametrize("fit", ["interventional", "natural"])
+     def test_a_smooth_helper_agrees_with_the_result(self, fit: str) -> None:
+-- 
+2.43.0
+
