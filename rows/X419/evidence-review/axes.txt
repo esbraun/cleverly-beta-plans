@@ -1,0 +1,10 @@
+three arms same True ["[('b', 300, None, None, None), ('c', 300, None, None, None)]"]
+missing Y same True ['[(1, 300, None, None, None)]']
+missing A CapabilityError A is missing on 37 row(s). A missing treatment is supported for arm means and their contrasts (ey, ate, rr, or) on in-sample TMLE and DRTMLE fits and, for point
+adaptive iptw same True ['[(1, 300, None, None, None)]']
+ctmle same True []
+ctmle max per arm [0.8125 0.225 ]
+drtmle CapabilityError reduced_mechanism_residual_learner=None takes outcome_learner=, which is a classifier. The reduced regression g_{r,2} has a signed target, so it needs a regress
+fold updates same True ['[(1, 60, None, 1, None), (1, 60, None, 2, None), (1, 60, None, 3, None), (1, 60, None, 4, None), (1, 60, None, 5, None)]']
+natural course same True []
+continuous shift CapabilityError interventions= accepts treatment levels and regimes, such as Static(1), and item 1, Shift(delta=0.1, cap=None, name='+0.1', target=None), is a modified treatmen

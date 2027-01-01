@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 1 reviewed, 1 major open.
+- State: plan rev 2 cleared, ready to build.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: amend the plan for independent-plan-review.md.
+- Next step: build the plan with finding 6 of independent-plan-review.md.
 
 ## Log
 
