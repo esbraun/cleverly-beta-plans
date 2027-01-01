@@ -1,5 +1,7 @@
 # X424: second reading, plan rev 2
 
+> **Withdrawn on 2027-01-01** by [a later reading](independent-plan-review-rev2-withdrawn.md). Do not build from this page.
+
 2027-01-01. **Verdict: clear. Build it.** Plan at plans `1b208992`. **0 blockers, 0 majors, 2 minors.** B1 and M1 of the [first review](independent-plan-review.md) are closed. The study design is clear too, and the study starts after the build is reviewed.
 
 ## What I checked
