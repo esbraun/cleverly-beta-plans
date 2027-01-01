@@ -1,15 +1,53 @@
-# Paired screen for X396 and X384
+# Runner brief: the screen of X396 and X384
 
-**Hold until implementation and design review.** This is an unregistered screen. No production draws, resamples, labels or coverage claims accompany the build.
+**Cleared to run.** One cloud runner, four cores. About 1.7 CPU-hours for the first stage (25 to 30 minutes on four cores) and at most 5 more for the confirmation (about 1.5 hours), from [measured rates](evidence/build/tmle-smoke.txt). Peak memory 260 MB a process. This is a screen: it registers nothing and changes no file of cleverly-tmle.
 
-Use `tests/studies/policy_difference_interval.py` with the checkout first on the import path. Verify the import, set numerical thread counts to one, and run at most two independent sets concurrently. Keep each attempt as one JSON line outside committed study folders. Record the code revision, dependency versions, CPU time and peak memory. Persist exceptions as failures and investigate any loss of display, failed attempt or undefined spread before clearance.
+- Code: cleverly-tmle branch `claude/project-thread-iozf8w` at `a78ef735`. Check that `git rev-parse HEAD` gives it and that `git status -s` is empty. No study data is needed, so a lean checkout is enough.
+- Driver: [evidence/screen/run.py](evidence/screen/run.py) in this repo. It calls the declared module and only adds files and a resume.
+- Authority: push the files named below to a plans branch of your own and open a pull request. Never change code, a seed, a threshold or a result, and never run a set twice for a new answer.
+- Scratch: `/tmp/x396`. Delete it once the pull request is merged.
 
-For each j from 0 through 3 and law from 0 through 2 call `attempt(i,j,law)` exactly once per i from 0 through 999. Each fit draws the split seed first from NumPy default_rng([39638402,i,j,law]). The law order is ordinary, thin, fault. The two AdaptiveIPTW forms use five folds and five splits, n=4000, g=.1, subgroup prevalence .5/.25/.05 and subgroup risks .3/.1/.1 with .2 outside. Read S and .9S minus never at split one and at the median. TMLE uses n=6000 and LTMLE n=3000, both three two-fold splits. The ordinary comparisons are two minus one and the policy pair. Thin risks are .16/.05 and .014/.024. Fault uses the original hidden-side and two-stochastic outcomes. See plan §5 for truths and assumptions.
+## 1. Set up
 
-Each shown result supplies the built limits, pre-X352 main interval and skew alone on the same fitted arrays. The last two use the original base median with displacement. Split one uses its own uncorrected variance. Save both miss directions, status, additions and the point. Replace null caution only with an actual frozen X413 reading, false for silent and true for cautioned. Missing readings remain unknown. Keep failures and withheld fits separate.
+```bash
+mkdir -p /tmp/x396/out /tmp/x396/log
+python3.13 -m venv /tmp/x396/venv && /tmp/x396/venv/bin/pip install -q -e "/home/user/cleverly-tmle[all]"
+cat > /tmp/x396/env <<'X'
+export PYTHONPATH=/home/user/cleverly-tmle PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=ignore
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+RUN="/tmp/x396/venv/bin/python /home/user/cleverly-beta-plans/rows/X396/evidence/screen/run.py /tmp/x396/out"
+X
+. /tmp/x396/env && /tmp/x396/venv/bin/python -c "import cleverly; print(cleverly.__file__)"
+```
 
-Call `evaluate(records)` on each complete set, reading ten comparisons separately per law. Ordinary coverage uses all attempts and a .925 floor. Mean SE divided by sample SD uses paired available estimates and [.93,1.07]. The 9999 paired percentile draws use [39638403,j,law,coordinate,stage], sorted names from zero with first split before median within name, stage zero initially. Thin uses .90 among shown silent fits, reports all shown and needs at least 200 silent with no missing caution readings. Fault uses .925 on all shown including cautions and requires main below .90 on exactly those fits. Coverage uses two-sided 95% Wilson limits. The entire interval must lie strictly inside the range. A wholly wrong interval stops for diagnosis. Touching or crossing a boundary is inconclusive.
+The last line must print a path in `/home/user/cleverly-tmle/src`. Save `pip freeze` without the editable line, for the report.
 
-Confirm only unresolved checks once on i=1000 through 3999, stage one, `evaluate(records,confirmation=True)`, without pooling. Do not use a new read of an already resolved comparison. Return remaining ambiguity for review. Follow guide/studies.md for red cells and require disjoint confirmation before claiming a shortfall. Never add draws to rescue a result.
+## 2. First stage
 
-[Timing](evidence/build/tmle-smoke.txt) uses two draws per set from development root 39638972. Peak memory was 245 MiB. Reserve twice the measured CPU time for variation and resampling, about ten CPU-hours including a full confirmation. [Control check](evidence/build/smoke.py) compares 60 displayed results with BASE using the historical split rule. No development draw votes.
+Twelve sets: j is 0 to 3, law is 0 (ordinary), 1 (thin), 2 (fault). Four at once.
+
+```bash
+. /tmp/x396/env; cd /tmp/x396
+for j in 0 1 2 3; do for law in 0 1 2; do echo $j $law first; done; done > sets
+nohup sh -c "xargs -P 4 -L 1 $RUN < sets; touch /tmp/x396/done" > log/first.txt 2>&1 &
+```
+
+Keep the session active until `/tmp/x396/done` exists. After a stop, run the same lines again: finished draws are kept. Then
+
+```bash
+. /tmp/x396/env; $RUN read | tee /tmp/x396/log/read-first.txt
+```
+
+## 3. Confirmation, once
+
+Look only at laws 0 and 2, and there only at the entries `coverage`, `ratio` and `main`. Run `$RUN J LAW confirm` once for each set with an `inconclusive` among them, up to four at once. Then run `$RUN read` again, into `read-confirm.txt`.
+
+- A comparison that was not inconclusive in the first stage keeps its first reading. Do not use its second one.
+- Do not pool the stages. Do not confirm law 1: its `silent` entry waits for the caution readings of X413 and reads `inconclusive` by design.
+- A `stop`, a `diagnose`, a failure or a withheld fit is a result. Report it and run nothing more for that set.
+- `all_shown` and `skew_hits` are numbers without a limit, so the word `clear` beside `all_shown` means nothing.
+
+## 4. Deliver
+
+1. Put `read-first.txt`, `read-confirm.txt`, the package versions, the CPU time and the commit in `rows/X396/evidence/screen/`, and the sets in `draws.tar.gz` there (`git add -f`; expected under 10 MB). Run `python tools/plans_check.py`, open the pull request and merge it on green checks.
+2. Write the result as one file for the reviewer: the output of both readings in full, failures, withheld fits and the commit. No judgment.
