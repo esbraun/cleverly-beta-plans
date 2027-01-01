@@ -4,7 +4,7 @@ title: [Withhold the interval of a longitudinal mean when one of its treatment l
 status: built with its floors, cleverly-tmle PR 1392 (draft); its contrast rule is built and reviewed; waits for the replays; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
 hold: waits for the exceptions for ratios and event curves (plan revision, build, independent review), and for the three replays and their reading
-next: repair of the pair rule (36abfc21 pays twice across visits), its review, then the last registered draws and the replays; PR 1392
+next: reading of the last commit (codex/x385-ratios-pairs, ce2f794c) and its join into PR 1392, then the last registered draws and the replays
 ---
 
 ## Log
@@ -33,3 +33,4 @@ next: repair of the pair rule (36abfc21 pays twice across visits), its review, t
 - 2027-01-01: all 26,800 registered event draws of the nine gated cells are read on `91b14ccb` ([reading](evidence-review/event-draws/README.md)): no estimate or width moved. Shown intervals hold every coverage gate; with newly hidden ones as misses four turn, all from levels where everyone had the event.
 - 2027-01-01: the pair rule at `36abfc21` is reviewed: sound, one major from the ruling itself. When plans part at the first visit it pays for the same followers twice, so the standard error is 1.45 times too large at the median of event pairs. The repair is with the build.
 - 2027-01-01: [independent review](ratios-pairs-repair-report.md) of the pair rule: sound. A narrowing that the review proposed was withdrawn, because a counterexample shows that the larger of the two bounds can fall short. The amounts stay; one commit with a test for mixed medians and a docs sentence follows. The narrower union is [X430](../X430/scope.md).
+- 2027-01-01: the [last commit](ratios-pairs-note-report.md) is built (ce2f794c): a median with one restored split passes its limit on, and the page names where the interval is wider than needed. No amount moved in 1,956 pairs.
