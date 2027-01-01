@@ -392,7 +392,21 @@ Both frozen replays run unchanged. For every contrast gate compare both readings
 
 ## Revision of 2027-01-01: ratios and event curves
 
-**Not to be built as it stands.** Its [independent review](evidence-review/ratios-events/README.md#5-what-the-plan-must-say-now) changes both parts.
+**A is on hold.** Keep December's direct difference decision and the existing
+ratio refusals. The revised proposal to cover a flat level by testing membership
+in flat groups fails too. A group on a shared prefix can carry arbitrarily
+little of a row's signed coefficient. See [the counterexample](evidence/ratios-events-build/overlap.py)
+and [the reading](ratios-events-build-report.md). The accepted jump at 1.3
+does not resolve the missing variance. Section A and its tests below describe
+deferred work. The fresh screens did not test the revised group calculation.
+
+A transform, rescaling, split summary or stratum embedding must not reuse
+the restored difference's exception. Keep stronger refusals. Check direct
+and later transforms, saving, retargeting, means and medians over splits,
+and bands. Recheck December's two named keys on the runner. No change
+to any direct pair bound, its cutoff or its registered gates.
+
+B incorporates the independent review.
 
 Read the [two findings and answers](evidence/ratios/report.md), including its build inventory, and the [Google protocol](runner-brief-ratios.md). Base for review `ed1d27b3`. A and B are independent. Change no estimate, curve, formula, label, support floor, study threshold or replay. The December difference decision stands in full.
 
@@ -416,11 +430,34 @@ Use the same check at construction and on a later `ratio()` including after load
 
 ### B. Hazard event curves
 
-Keep §2.2. The broader pre-level interval failed on fresh swapped at visit two. A positive node total also occurs with no cell for the level. Neither the study flag nor the replay's any-visit flag proves payment. A whole node continues under X345/X353. Do not change earlier risk sets, projections, derived statuses or the difference exception. The two replays continue. Put the [study sentence](evidence/ratios/report.md) on the evidence page and ledger.
+For an individual risk from single-event, unpooled hazard LTMLE within X353, use
+the ordinary supplemented mean if every proper constant level is zero and every
+scored row of each such level carrying a nonzero horizon coefficient belongs to
+a zero-event cell of that fit at that horizon with order and mass. Check exact
+rows across all visits and the mean's own loadings. Keep every independent
+refusal, including unseen histories judged with the binomial part alone. Keep
+the support label and explain zero events, possible undercoverage and checking
+followers (thin_data / few_events, count 0).
 
-For X387, the smallest candidate is a single-event unpooled hazard LTMLE within X353's reach. At each horizon retain exact scored-row masks for every hit at each visit. Require every affected final residual to belong to a matching zero-event boundary path at the horizon, consistent with the received prefix at that visit. Check each dropped residual at every contributing earlier visit against its own cells too. Require positive carriers, known order, mass, full reach and matching loadings in this mean's NodeVariance, including all paths, with X353's binomial-only unseen-history check unchanged. A missing path, unexplained loading, all-one hit or independent veto fails. This narrower candidate has no clearance. No inference from a match on visit number or count alone.
+Leave ones, unpaid rows, projections, competing events, later covariates,
+pooled fits, repeats, unsupported designs and other engines closed. Preserve
+whole-node decisions. Functions follow their inputs and ordinary variance
+rules. Decide direct differences separately under December. No change to
+bands, bootstrap, frozen replays or study gates.
 
-### Tests at build
+Test earlier and final hits together and apart, equal counts on different rows,
+a paid and unpaid level together, missing order or mass, earlier cells only,
+both values among four followers, censoring, weights, small coefficients,
+shared paths, independent vetoes, saved and retargeted fits, functions and bands.
+Check hidden keys miss on every arm and retain width. Mutate the row and
+loading checks and the unseen-history variance separately.
+
+Read all eight gated cells of thin-node-supplement on the finished build before
+merge. Publish the two weak reported visits in the evidence page for X387.
+See [the review](evidence-review/ratios-events/README.md) and
+[build report](ratios-events-build-report.md).
+
+### Deferred pair tests
 
 Run each mutation alone. Keep C1–C8 with the narrowed C4 above.
 
@@ -432,6 +469,3 @@ Run each mutation alone. Keep C1–C8 with the narrowed C4 above.
 | A4 | Every excluded route, transformed two-mean target, par/paf and unsupported kind, direct and later ratio, refit and load, reverse and later function | promote on the presence of a bound alone |
 | A5 | C6–C7 exports, bands and bootstrap even at zero H, unchanged neighboring mean and difference | clear the saved cause or filter on H alone |
 | A6 | Reproduce lost counts and paired controls in the report, including tilt_few | encode a loss as withheld |
-| B1 | Earlier, final and simultaneous hits, a paid path beside an unpaid one, four followers at both values, whole node, after-baseline covariate and unaffected horizon | admit on positive NodeVariance |
-| B2 | Study rule and controls miss together on a hidden key, width retained, unseen histories still use binomial variance | drop hidden keys or read the full width for unseen histories |
-| B3 | Derived function inherits, direct difference decided separately and both public means retain their own statuses | release every function on a shared hit |

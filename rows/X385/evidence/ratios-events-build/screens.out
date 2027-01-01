@@ -1,0 +1,45 @@
+end rr 956/1000 1.01243 +/- 0.02205 494/519 129/129 False
+end or 955/1000 1.01186 +/- 0.02193 495/519 129/129 False
+event rr 944/1000 1.00289 +/- 0.02437 470/499 144/144 False
+event or 943/1000 1.00264 +/- 0.02438 470/499 145/145 False
+rule rr 957/1000 1.02902 +/- 0.02258 496/518 101/102 False
+rule or 956/1000 1.02815 +/- 0.02262 498/518 102/102 False
+share rr 959/1000 1.03471 +/- 0.02313 476/505 125/125 False
+share or 956/1000 1.03510 +/- 0.02299 475/505 125/125 False
+single rr 938/1000 0.95009 +/- 0.02078 460/479 120/120 True
+single or 936/1000 0.95070 +/- 0.02084 461/479 120/120 True
+single rr 1887/2000 0.96902 +/- 0.01526 927/967 245/245 False
+single or 1884/2000 0.96917 +/- 0.01531 927/967 245/245 False
+three rr 949/1000 0.99765 +/- 0.02215 497/519 106/106 False
+three or 946/1000 0.99773 +/- 0.02204 497/519 106/106 False
+unpaid or no fit [['event', 1, 703, 'unpaid'], ['rule', 1, 546, 'no fit']]
+fresh-swapped 1 none 696/797 paid 203/203
+fresh-swapped 2 loss 0/6 none 469/582 paid 346/412
+fresh-swapped 3 loss 0/11 none 338/359 paid 621/630
+fresh-unequal 1 none 616/735 paid 265/265
+fresh-unequal 2 none 476/552 paid 409/448
+fresh-unequal 3 loss 0/1 none 343/428 paid 478/571
+study-light 1 none 87/92 paid 7/7 unpaid 1/1
+study-light 2 loss 0/1 none 62/69 paid 29/29 unpaid 1/1
+study-light 3 loss 0/1 none 53/56 paid 37/38 unpaid 3/5
+study-rare 1 failed 0/1 none 72/87 paid 9/9 unpaid 1/3
+study-rare 2 failed 0/1 loss 0/7 none 48/52 paid 28/28 unpaid 7/12
+study-rare 3 failed 0/1 loss 0/7 none 55/57 paid 23/23 unpaid 10/12
+study-rare_high 1 none 75/90 paid 3/3 unpaid 6/7
+study-rare_high 2 loss 0/3 none 52/52 paid 23/23 unpaid 17/22
+study-rare_high 3 loss 0/4 none 51/51 paid 27/27 unpaid 17/18
+study-rare_low 1 failed 0/1 none 17/20 paid 78/78 unpaid 0/1
+study-rare_low 2 failed 0/1 none 18/19 paid 80/80
+study-rare_low 3 failed 0/1 loss 0/5 none 15/16 paid 77/77 unpaid 1/1
+study-rare_mid 1 none 63/71 paid 28/28 unpaid 0/1
+study-rare_mid 2 loss 0/3 none 42/47 paid 43/43 unpaid 1/7
+study-rare_mid 3 loss 0/9 none 46/49 paid 36/36 unpaid 3/6
+study-rare_zero 1 paid 100/100
+study-rare_zero 2 paid 100/100
+study-rare_zero 3 paid 100/100
+study-swapped 1 none 69/81 paid 19/19
+study-swapped 2 none 49/59 paid 34/41
+study-swapped 3 loss 0/1 none 37/41 paid 56/58
+study-unequal 1 none 64/78 paid 22/22
+study-unequal 2 none 46/59 paid 33/41
+study-unequal 3 none 32/42 paid 42/58
