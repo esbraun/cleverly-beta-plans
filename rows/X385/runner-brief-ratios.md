@@ -1,31 +1,50 @@
-# X385 remaining checks
+# X385 final registered readings
 
-**Place** Google. Use the reviewed merge `ed1d27b3`, its locked environment and committed study artifacts. Keep sibling checkouts named `plans` and `tmle`. Work in `rows/X385/evidence/ratios` of a disposable plans checkout containing this revision. No change to either frozen replay. No publishing or regeneration. One numerical thread per worker. No nested workers.
+Use the joined event revision `91b14ccb748e00da267e5aa6a2fcc1d547f8f877`
+as EVENTS. Keep separate clean library worktrees for EVENTS and
+its child with the pair change. Use full locked checkouts with study artifacts.
+Set EVENTS to the full first commit, RESULTS to a fresh shared output directory
+and DRIVER to the absolute name of `evidence/ratios-pairs-build/runner.py` in
+the matching plans checkout. Work at the library root of each revision.
 
 ```sh
-export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-export POLARS_MAX_THREADS=1 NUMEXPR_NUM_THREADS=1
-lib=$(cd ../../../../../tmle && pwd)
-export PYTHONPATH="$lib/src:$lib"
-git -C "$lib" rev-parse HEAD
-python google.py list > jobs.txt
-# Each line gives JOB START. Dispatch once per line to independent workers.
-python google.py "$JOB" "$START"
-# After gathering the unique part files beside the input CSVs
-python google.py reduce > readings.txt
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 POLARS_MAX_THREADS=1
+export PYTHONPATH="$PWD/src:$PWD"
+git rev-parse HEAD
+python "$DRIVER" list before after ratio events
+python "$DRIVER" "$JOB" "$START"
+python "$DRIVER" reduce pairs ratio events
 ```
 
-`common.py` verifies the import. Use the manifest from list, never guessed offsets. No two writers per part. Each part has at most 100 keys. Preserve complete LF records, resume the same command on interruption. Keep raw parts and failure logs on Google. Return readings, job manifest, versions, checksums and discrepancies. Inspect workers at least every 20 minutes. No replacement draws. On an exception outside the recorded failure classes, preserve the trace and key and stop that shard. Check a discrepancy against the frozen implementation. Do not drop it or accept a partial denominator.
+List once on the finished checkout. Dispatch each listed pair of arguments
+once, running only `before` on EVENTS. Set PYTHONPATH anew on each checkout.
+Each worker writes up to 50 keys by atomic rename. Resume an interrupted part
+under the same revision. Keep completed parts. Reduce on the finished checkout
+only. Archive manifest, log, revision hashes, versions, part hashes and all
+readings. Use one numerical thread per worker. Check progress every 20 minutes.
+The original tails were estimated at 3 to 4 CPU-hours. Allow extra time for the
+new hit refits and the two December readings.
 
-## Registered checks
+* `ratio` uses 17,284 remaining RR keys and 5,651 previously screened hits.
+  Keep the first five verified clean keys for shared_rare, empty_side, hidden_side
+  and regimens. Finish shared_event from 2696. Overlay by cell and index on
+  the ten original reads. Reuse only verified no-hit prefixes and the paired
+  frozen controls. Treat loss as a miss. Compare all gates, flags, lengths and
+  coverage. There is no registered OR conclusion from these cells.
+* `before` and `after` each use 1,953 correlated keys plus the hazard rule at
+  horizon three on ladder draw 772. Check the former digests against December,
+  including lost rows. Keep both limits or an explicit loss per key. Return
+  every moved interval, changed digest, family membership and all gate tables.
+  Check the frozen table against its registered file before interpreting a change.
+* `events` is independent. If the first review has already obtained this reading
+  on identical mean code, omit it from both list and reduce and attach that
+  reading. Otherwise read all 24,400 keys of the eight gated laws on the joined
+  revision, including the two initial keys of each law to check status. Compare
+  all horizons, failure sets, flags, controls, complete and adverse readings.
+  Include the weak diagnostic visits in the review. No mean decision follows
+  from a pair gate.
 
-* A uses only the missing portion of the ten reads. Preserve 0–3999 in empty_shared, natural, two_ways, early_event and two_parts, and 0–2695 in shared_event. Finish shared_event from 2696. Start shared_rare, empty_side, hidden_side and regimens at 5. For these four, repro-a.txt reports five of five without a loss and the committed rows supply their scores. The first five are carried for scoring only. Use the study's seed sequence, cell order and sample child in ratios.py, never for a screen. The seven fields are key, hit bits (1 top, 2 bottom), decision, shown, covered, log variance added and diagnostic log SE. Audit the private candidate against the committed coverage by key. Investigate numerical drift. The gate calculation is a mask on committed limits, controls and flags.
-* The reducer reads the maximal RR candidate. Run `python audit.py CELL ...` with the cells of each failed, inconclusive or excluded route to get the actual decision. For current withholding pass all ten names from ratios.py. Rule against static includes shared_rare, empty_side, hidden_side and two_parts. The two-rule cell two_ways also needs rule. Natural needs share. End holds empty_shared and regimens. Event holds early_event and shared_event. No registered OR verdict follows from RR. A red gate is a publication and ledger finding. Never tune the cutoff, restore an unpaid interval or drop a key to repair it.
-* B keys are x353-run in the eight named cells only. Reuse the two-key reproduction by unique gated flag stratum, then 2 through replicates minus one. Compare each refitted mask to masks.py at the gated horizon on previously shown rows. Read status on every new horizon and compare missing keys with the original missing set. Check the first two status readings from the committed rows separately if a precedence ambiguity appears. Use complete and worst failure readings. The status-only overlay keeps diagnostic width and paired key alignment, with zero coverage on every arm of a newly hidden key. A mismatch blocks an equivalence claim. It cannot authorize release.
-
-## Prospective screens and decisions
-
-* A uses seed vector [27010131, route index in screens.py, thin bit, index], indices 0–999, the same fit for RR and OR, inference truth zero. Balanced binary design with equal risks independent of intervention. Rule compares mix with zero, share with a known stochastic plan, three uses three levels. Single is one longitudinal decision. End and event use two decisions with a common final treatment, respectively binary endpoint and iterated risk. Ordinary risk .30. Thin draws choose uniformly .006, .08, .92 or .994. First event hazard is capped at .25, the second uses the drawn risk. The event truth is the same under either policy. The exact checks are in read.py and fixture.py. Keep both directions or neither.
-* Each route and kind must independently clear cautions §4. On ordinary draws count losses as misses and require coverage at least .925 and mean reported log SE divided by empirical log SD within [.93,1.07] among shown fits. On the thin law require at least .90 among unmarked samples. Record the earlier X385 screen proxy separately (shown, no hit or flag and at least ten of each outcome in each deciding group). All restorations carry few_events. No conditional unmarked claim. Reconcile with all applicable X413 cautions before calling the unmarked check final. Without a verified clean stratum keep the route closed. Report all, hit, released hit, no hit, failure and clean counts with binomial errors. Treat fewer than 100 clean samples, no returned hits or coverage within one Monte Carlo SE of the line as inconclusive. These are conservative planning choices. Ask for another fixed block before resolving an inconclusive result. A miss closes that kind and route. Three also needs rule. Exclude combinations without a matching screen.
-* B uses [27010121, cell index in events.py, index] for swapped and unequal, resuming at 100. Compare hits at the actual horizon, with and without an empty path and earlier flat levels. The four-follower check uses [27010122, N, index] conditional on all four equal, resuming at 12 for each N. Keep the after-baseline refusal controls. In stress.py the boundary mask column means a matching cell with mass and order, never proof of the full loadings. The last two jobs mean0 and mean1 use [27010132, thin bit, index] and the stay plan at visit three. Ordinary treatment probability .4, policy share .3, treated hazard .2. Thin mixes this law equally with light. Read logit error and delta SE, with the same screens on the level-disabled mean and report the count proxy by path. These diagnose X387. No B job by itself reopens a mean after the observed failure. A proposal for a narrower rule needs prospective tests for every cell, visit and loading.
-* Scripts read existing prefixes from disk. Do not dispatch the original ratios.py, pilot.py, events.py, stress.py or masks.py. No other registered streams or seeds. Leave study thresholds and the two replay ledgers untouched.
+On a discrepancy stop that comparison, preserve the exact key and trace, and
+check against the frozen row and original reader. Report every failed gate.
+Never drop or substitute a key, alter a ledger or run either frozen replay here.
