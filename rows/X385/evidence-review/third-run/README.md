@@ -19,13 +19,13 @@ The pair stage exists to show that the rule is the only thing that changes a fla
 
 [gates.py](gates.py) reads the gates with the driver's own sampled rule. All 9 are closed in both readings ([output](optimal-regret-gates.out)). None of their draws is flagged. The 12 flagged draws are in cells that are only reported. Nothing is left to fit.
 
-## learned-rule-fold-covariance: open until the draws are fitted
+## learned-rule-fold-covariance: read, six gates turn as misses, none left out
 
 - The same reading closes 9 of 48 gates and leaves 39 open. That reading assumes the 99% upper bound of the flag rate and the worst choice of lost draws.
 - [screen_rate.py](screen_rate.py) gives the likely answer. It loses the flagged draws of the screen and the same share of the rest, at random, five times ([output](fold-screen-rate.out)). **Left out**, every gate holds. **As misses**, ten turn in all five: two `constant_effect__none`, two `no_effect_500_rows`, three `strata`, two `levels` and `five_splits`. `stacked` turns in three of five. This is an estimate, not a verdict.
 - The random choice is fair only if flagged draws cover about as often as others. In the gates and limits that read the value of the learned rule, the flagged draws' committed intervals cover 103 of 110 times (.94; several intervals share a draw). So the rule hides intervals here that are about as good as the rest. It hides about 4% of them with strata, 3% with levels, 1.5% with five splits and 1% or less elsewhere.
 - Fitting every registered draw costs about 110 CPU-hours, most of it for streams without a flag or with one in 400. [fold_extend.py](fold_extend.py) fits the eight streams with a rate near 1% or more, or with a gate of 2,000 draws: first priced at 23 CPU-hours with a cap of 30. The last stream has 99,600 draws and needs about 12 more hours, so the cap was raised to 45 on January 1, before its full reading (only the screen had been read). It repeated 548 draws of the screen, all flagged ones among them, with 0 differences. The other streams are reported with their screen rate and bound. Their gates are not called exact.
-- **Six streams are done** (at 17:33 UTC; the primary one, `stacked`, `clusters_200`, `strata`, `levels`, `no_effect_500_rows`). [fold_cells.py](fold_cells.py) refits every flagged property draw on the built package and keeps the status of each estimate, because the rule hides an estimate, not a draw. [fold_cells_read.py](fold_cells_read.py) then reads the gates. Left out, all 10 hold. As misses, 5 turn:
+- **All eight streams are done** (23:08 UTC, 172,800 draws beside the 3,200 of the screens, 36.6 CPU-hours under the cap of 45, all exit codes 0). [fold_cells.py](fold_cells.py) refits every flagged property draw on the built package and keeps the status of each estimate, because the rule hides an estimate, not a draw. [fold_cells_read.py](fold_cells_read.py) then reads the 16 gates ([output](fold-gates.out)). Left out, all 16 hold. As misses, 6 turn:
 
 | gate | draws | hidden | as misses |
 | --- | --- | --- | --- |
@@ -34,7 +34,9 @@ The pair stage exists to show that the rule is the only thing that changes a fla
 | `levels`, `value_z0` / `value_z1` | 8,000 | 197 (2.5%) / 70 (0.9%) | turns / holds |
 | `clusters_200`, `value` | 8,000 | 34 (0.4%) | holds |
 | `stacked`, `value` | 8,000 | 27 (0.3%) | holds |
+| `five_splits`, `value` | 8,000 | 115 (1.4%) | turns |
+| `constant_effect`, `value` / `none` / `all`, and both contrast gates | 100,000 | 478 (0.5%) | all hold |
 
-- The exact readings of the eight streams use the driver's `Study.read`, with the same rule as above.
+- The random trial expected ten turns. The exact reading gives six: both `constant_effect` gates, `strata__value` and `levels__value_z1` hold.
 
 The three ledgers must name this cost beside their sum.
