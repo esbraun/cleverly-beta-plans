@@ -8,7 +8,7 @@ import json
 import subprocess
 
 import study_vm
-from study_vm import CAP, RATE, check_hold, main, reserve, settle, wave
+from study_vm import CAP, RATE, TIMING_RATE, check_hold, main, reserve, settle, wave
 
 
 class StudyVMTest(unittest.TestCase):
@@ -35,6 +35,24 @@ class StudyVMTest(unittest.TestCase):
         self.assertEqual(old["current"], {"other": full - 36})
         with self.assertRaisesRegex(ValueError, "Ask Eric"):
             reserve({"current": {"other": full - 35}}, "current", names, 12)
+
+    def test_timing_vm_is_one_on_demand_machine_at_its_own_price(self):
+        name, = wave("x1-a", 1, None, timing=True)
+        self.assertEqual(name, "study-timing-x1-a-s1-of-1")
+        for run, shards, timing in (("x1-a", 2, True), ("timing-x1", 1, False)):
+            with self.assertRaises(ValueError):
+                wave(run, shards, None, timing)
+        new, left = reserve({"current": {"spot": 10}}, "current", [name], 24)
+        self.assertAlmostEqual(left, CAP - 10 * RATE - 24 * TIMING_RATE)
+        _, after = reserve(new, "current", ["later"], 1)
+        self.assertAlmostEqual(after, left - RATE)
+        for names, hours in (([name], 25), ([name, "spot-2"], 13)):
+            with self.assertRaisesRegex(ValueError, "whole hours"):
+                reserve({}, "current", names, hours)
+        fits = int((CAP - 24 * TIMING_RATE) / RATE)
+        reserve({"current": {"spot": fits}}, "current", [name], 24)
+        with self.assertRaisesRegex(ValueError, "Ask Eric"):
+            reserve({"current": {"spot": fits + 1}}, "current", [name], 24)
 
     def test_settle_charges_run_time(self):
         def op(kind, name, hour, **extra):
@@ -100,12 +118,12 @@ class StudyVMTest(unittest.TestCase):
                     study_vm.row_file("X1")
 
     def test_cli_fails_closed(self):
-        for scenario in ("blocked", "preview", "race", "late-lock", "launch"):
+        for scenario in ("blocked", "preview", "race", "late-lock", "launch", "timing"):
             with self.subTest(scenario=scenario):
                 self.check_cli(scenario)
 
     def check_cli(self, scenario):
-        calls = []
+        calls, timing = [], scenario == "timing"
 
         def fake(cmd, **kwargs):
             args = cmd[4:]
@@ -125,21 +143,26 @@ class StudyVMTest(unittest.TestCase):
                 out = "{}"
             elif args[:2] == ["storage", "cp"]:
                 self.assertIn("--if-generation-match=27", args)
-                self.assertEqual(sum(json.loads(Path(args[2]).read_text())["month"].values()), 6)
+                self.assertEqual(sum(json.loads(Path(args[2]).read_text())["month"].values()), 24 if timing else 6)
                 code = int(scenario == "race")
             elif args[:3] == ["compute", "operations", "list"]:
                 out = "[]"
             elif args[:3] == ["compute", "instances", "list"]:
                 out = ""
             elif args[:3] == ["compute", "instances", "create"]:
-                self.assertEqual(args[3:5], wave("row", 2, None))
-                self.assertIn("--max-run-duration=3h", args)
+                self.assertEqual([a for a in args[3:] if not a.startswith("-")],
+                                 wave("row", 1, None, True) if timing else wave("row", 2, None))
+                self.assertIn(f"--max-run-duration={24 if timing else 3}h", args)
+                for flag in ("--provisioning-model=STANDARD", "--maintenance-policy=MIGRATE", "--threads-per-core=1"):
+                    self.assertEqual(flag in args, timing)
                 self.assertIn("--instance-termination-action=DELETE", args)
             else:
                 self.fail(args)
             return CompletedProcess(cmd, code, out, "")
 
         argv = ["study_vm", "row", "--hours", "3", "--shards", "2"]
+        if timing:
+            argv = ["study_vm", "row", "--hours", "24", "--timing"]
         if scenario != "preview":
             argv.append("--launch")
         with TemporaryDirectory() as tmp:
@@ -155,4 +178,4 @@ class StudyVMTest(unittest.TestCase):
                 else:
                     main()
         self.assertEqual(any(a[:2] == ["storage", "cp"] for a in calls), scenario not in ("blocked", "preview"))
-        self.assertEqual(any(a[:3] == ["compute", "instances", "create"] for a in calls), scenario == "launch")
+        self.assertEqual(any(a[:3] == ["compute", "instances", "create"] for a in calls), scenario in ("launch", "timing"))

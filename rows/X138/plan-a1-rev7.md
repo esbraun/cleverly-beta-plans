@@ -1,16 +1,14 @@
-# X138 plan A1, revision 7.2: state-adjusted timing, run on the laptop
+# X138 plan A1, revision 7.3: state-adjusted timing, run on a Google VM
 
-Status: for the runner. Revision 7.0 is the draft `plan-a1-rev7-draft.md` with every finding of
-review 10 resolved; revision 7.1 resolves review 11 (both tables at the end): the slope check
-is reported and gates nothing, section 7's hours are corrected, and the 20 h stop inside the
-top-up cuts the top-up and finalizes (3.6). Revision 7.2 moves attempt 4 to the laptop, as Eric
-chose on 12-12 after three stopped cloud attempts (section 12); the design is unchanged. It changes section 3.1 (windows, discard, requeue, stop
-rules), 3.5 and the header's gate statement of `plan-a1-rev6.md` rev 6.4. Everything else in
-rev 6.4 stands. The harness (`p02c_calibrate.py`, new `p02c_state.py`) and `p03c_fit.py` carry
-rev 7.1. No `sealed.jsonl` was opened: this plan reads only `grid.jsonl`, `sentinels.jsonl` and
-`progress.jsonl` of attempts 1-3 (`claude/x138-calibrate-c`, `-d`, `-e`) and `queue.json`. The
-scratch scripts were in `/tmp` and are deleted; section 6 gives the method so the numbers can be
-recomputed.
+Rev 7.3, 2027-01-01.
+
+The design is sections 1-4 and 11 here over `plan-a1-rev6.md` rev 6.4. It changes that plan's section 3.1
+(windows, discard, requeue, stop rules), 3.5 and the gate statement. Everything else in rev 6.4 stands.
+Attempt 4 runs on one on-demand Google VM (section 12). The harness (`p02c_calibrate.py`,
+`p02c_state.py`) and `p03c_fit.py` carry this design, and the harness's Linux path is the one reviews 10
+and 11 read. Its Windows path is unused. No `sealed.jsonl` was opened: this plan reads only `grid.jsonl`,
+`sentinels.jsonl` and `progress.jsonl` of attempts 1-3 (`rows/X138/probes/p02c-attempt-<i>/`) and
+`queue.json`.
 
 **What the gate is, and what changed in rev 7.**
 - **Unchanged:** the tolerance (1.5x), the six (member, task) pairs, every range, ladder and
@@ -433,8 +431,8 @@ with each tested class unadjusted.
 - **Their sealed files stay hashed and unopened.**
 - **Used here, and legitimately:** grid, sentinel and progress records, for the diagnosis and
   for section 6. They chose the design, not any coefficient. Attempt 4 is a fresh run from the
-  same `queue.json` on `claude/x138-calibrate-f`, archived if it stops as `p02c-attempt-4/`
-  (brief `brief-calibrate-f.md`).
+  same `queue.json` on `claude/x138-calibrate-g`, archived if it stops as `p02c-attempt-4/`
+  (brief `brief-calibrate-google.md`).
 
 ## 11. Declared numbers (new in rev 7)
 
@@ -449,99 +447,41 @@ with each tested class unadjusted.
 | retained measurements: light and sealed-file cell; heavy cell | 2; 1 | 3.7 |
 | Huber cut; sweeps; reweight | 1.5; 200; 10 | 2 |
 
-## 12. The laptop run (rev 7.2)
+## 12. The Google run
 
-Eric chose on 12-12 to run attempt 4 on the laptop (eudaimonia, the local queue) instead of a
-fourth cloud VM. The design (sections 2-4, 11), the queue, every seed, band, gate and stop rule
-are unchanged. What changes is the machine and how the harness reads it.
+**Why Google.** Eric moved studies and simulations from the laptop to Google on 2027-01-01 and approved the
+usage. The result does not depend on which machine it is, only on one machine serving the whole attempt:
+"the calibration machine" is one launch with one CPU model and core count, and every other machine is covered
+by `SPREAD = 3.0`. The prices then state the speed of this VM, and the `_cost.py` docstring names its CPU model.
 
-**The calibration machine is the laptop.** `machine-eudaimonia.json` (p02b laptop arm, on branch
-`claude/x138-laptop-threads`, `rows/X138/probes/p02b-records/`) records
-Windows 11, an Intel family 6 model 186 processor (a hybrid part), 10 physical cores and 16
-logical processors. Prices therefore state the laptop's speed. Other machines stay with
-`SPREAD = 3.0`, as before; the `_cost.py` docstring names the laptop as the calibration machine.
+**Which machine.** One on-demand `c3d-standard-8` with one thread per core, from the launcher's `--timing`.
 
-**It runs on Windows directly, not under WSL2 or Docker.** The harness read Linux `/proc`, so
-rev 7.2 adds a Windows path (psutil, the Windows processor topology call), chosen over a Linux
-VM for two reasons. A VM's virtual CPUs are scheduled by Windows across performance and
-efficiency cores, which a process inside the VM can neither see nor stop; and inside a VM,
-`/proc/stat` shows only the VM, so the other-CPU rule (5% of one CPU) would miss every Windows
-process. Natively, both are under the harness's control:
+- *On-demand.* The run is one process of 9-18 h that cannot be split, because the sealed designs must be timed
+  interleaved with the grid in the same windows. A Spot VM ends at 12 h or on preemption, and its disk goes with
+  it. The harness allows a restart only on the same hardware with its records on disk.
+- *One thread per core.* The VM shows 4 CPUs on 4 whole cores, as many CPUs as attempts 1-3 had. The thread
+  triples (1, 2, 4) then measure cores, not hyperthread pairs, and no second thread of ours shares a core with
+  a timed fit.
+- *32 GB of memory.* Attempts 1-3 ran the same queue on smaller machines.
 
-- **Pinning.** The parent and every worker are pinned to one logical processor on each of four
-  performance cores (`cpu_plan()`). The performance cores are those of the highest efficiency
-  class; the first one is left to the system, which favours it for interrupts and deferred
-  calls, and the next four are used. Like the 4-vCPU VMs of attempts 1-3, the run has four
-  processors, so the thread triples (1, 2, 4 threads) fit; unlike them (whose vCPUs were likely
-  hyperthread pairs), the four are separate physical cores with their siblings idle, and
-  efficiency cores never run a fit. Workers pin themselves before importing any library, so
-  BLAS and OpenMP threads inherit the mask. A
-  machine with fewer than five performance cores refuses to start.
-- **Other-process CPU** is read over the **watch set**, all logical processors of the four run
-  cores (their hyperthread siblings included, since a sibling's load slows the core), from
-  per-processor busy time (user plus kernel less idle). The worker and the parent are pinned
-  inside it, so the 3.1 subtraction is exact. Load on the other cores is not counted: it does
-  not share the run cores. The 0.05 CPU limit is unchanged.
-- **Restart checks.** The boot id is the kernel's boot counter (`BootId` under the registry's
-  `PrefetchParameters` key), which increases once per boot; the derived boot time was not used
-  because a clock-sync step can move it (review 12). The hardware record adds the
-  run cores and watch set; a restart whose core plan differs from the launch's stops, like a
-  changed `nproc` or CPU model (3.9).
-- **Diagnostics.** Windows has no `getrusage` or load average: user and system CPU come from
-  psutil, page faults are all faults (Windows does not split minor ones), and `loadavg` is null.
-  None of these feeds a price or a gate.
-- **Files** are written with LF line endings, and `.gitattributes` marks the record folders
-  `-text`, so `sealed.sha256` matches the committed bytes on any checkout.
+**What it does not fix.** Attempts 1-3 met spells of 1.2-1.75x lasting seconds, with a cause outside the VM
+(section 8). Another tenant on the same host can cause them here too. Rev 7 was designed for that: a window's
+state is estimated and divided out, V1 tests the adjustment, and the raw-also rule stops an adjustment from
+passing a pair. Google may move an on-demand VM to another host during the run (live migration), which slows it
+briefly. A move to a host of another CPU model is not expected within a machine family, and the harness compares
+the model only at a restart, so the brief records it at the start and the end: if it changed, the attempt is
+not fitted.
 
-**Clock resolution.** Windows charges process CPU time in scheduler ticks of about 15.6 ms (the
-p02b laptop records are multiples of 1/64 s). A timed fit lasts at least 0.5 s of wall (rev 6.4
-repeats short fits), so the quantization error of one measurement has an sd of about 6.4 ms per
-busy processor, about 1.3% at 0.5 s and 0.3% at 2 s, for a thread that is busy throughout. A
-multi-thread fit whose pool threads wake and sleep in step with the timer can be charged with a
-small bias rather than noise (review 12); this is a residual risk for the 2- and 4-thread cells,
-listed below, not a measured effect. `short_fit_s` stays 0.5 s (raising it would change what a
-measurement means relative to attempts 1-3's design). The pre-flight records the clock's step.
-Sentinel fits are single fits of 1 s or more of CPU. V1's 0.03 rms already holds this noise if it
-passes; if it fails, the run stops before unsealing (3.5), so the gate does not weaken.
+**Pace.** Not measured on this CPU. Section 7's 13.1-18.5 h holds at 0.86-1.19x of the queue's estimate. A newer
+CPU with whole cores should be faster; at 0.6x the run takes about 10 h with about 17 windows of 30 minutes,
+above the 8 from which the 25% stop counts, and each window holds more fits, not fewer. Slower than about
+1.19x, the run stops itself at the projection, about 6.6 h in. Reserve 24 h: 1 h of setup, at most
+20 h of run clock, and the rest for one restart or the finish.
 
-**Pace.** At one thread, the p02b laptop arm's steady repeat (repeat 1, unpinned, Windows
-scheduling) against the cloud VM's p02b threads records on the same 16 cells gives a median
-laptop/VM ratio of 1.07 (range 0.75-1.74), inside section 7's 0.86-1.19x. The projection rule is
-unchanged: above 18 h after trims the run stops after block 1. Pinning to performance cores can
-only make the pace steadier.
+**Cost.** At most 24 VM-hours at a listed USD 0.363, about USD 9. That is 4 cores for up to 24 h, so up to 96
+core-hours, one shard.
 
-**Pre-flight (`idle`, then a dry smoke).** Before launch, with nothing else running,
-`p02c_calibrate.py idle` prints the core plan and the clock step and reads other-process CPU
-over the watch set once a minute for 15 minutes (with interrupt plus DPC time shown beside it).
-It must pass (every minute at most 0.05 CPU). Then a dry queue in a temporary folder runs with
-an injected crash and is relaunched; it must print `RESTART 1` and `RUN COMPLETE`. That
-exercises worker spawn, pinning, process CPU, the boot id and the restart path on Windows before
-the real attempt (review 12). Neither is part of the attempt; the dry folder is deleted.
-
-**Machine conditions** (brief): mains power, lid open, Windows power mode "Best performance",
-sleep, hibernate and lid-close action off, Windows Update paused, Automatic Maintenance and
-scheduled Defender scans moved outside the run, power throttling off for the interpreter,
-nothing else from the local queue running, and no interactive use. A Windows reboot is a new
-boot under 3.9 (6 h gap, longer settling); after one, the queue session must be reopened and the
-run relaunched within 6 h, which needs Eric if it happens unattended.
-
-**Residual risks (review 12), disclosed, not gated.** (1) Turbo frequency depends on how many
-cores are busy and on the laptop's power limits, so a 4-thread fit may run at a lower clock than
-a 1-thread fit; the VMs did not show this. Prices then state the laptop's frequency behaviour,
-and the thread factors carry it; the window state absorbs only a shared drift, not a
-thread-dependent one. (2) The tick-charging bias above for multi-thread cells. (3) Windows
-background work (maintenance, Defender, indexing) that starts while the machine looks idle: the
-brief disables what it can, and anything left is caught by the other-CPU rule and discards
-windows (the 25% rule then stops the run rather than pricing noise). (4) Thermal state: a
-sustained run may hold a lower clock than the short p02b arm; the window state tracks a slow
-drift, and V1 and the raw-also rule judge what remains. None of these can pass a bad fit
-through the gate: each either shows in the held-out cells or is a level shared by the laptop's
-users of the prices, which the SPREAD bound covers for other machines.
-
-**What is not changed.** The thread-check sets, holdouts, sealed list, hull, filler stream,
-windows, bands, V1, the raw-also rule, the projection, the 20 h stop and the top-up cut. The
-Linux path is byte-for-byte the rev 7.1 logic (a dry smoke run on Linux completed after the
-change).
+**Unchanged.** The queue, every seed, design, band, gate and stop rule, the sealed set and its handling.
 
 ## Response to review 10
 
@@ -568,25 +508,3 @@ change).
 | Section 7 hours at 1.20x | Corrected: 18.1 h projected, the run stops at the projection about 6.6 h in; break-even about 1.19x; at most about 18.5 h without a reboot (7). |
 | Recommended: hard stop inside the top-up | Done: `topup_cut` cuts block 4 and finalizes; a restart after it only finalizes (3.6; smoke cases T and T2). |
 | Queue label | Fixed before this revision (60c9da08). |
-
-## Response to review 12 (rev 7.2 laptop adaptation, Opus)
-
-Verdict: ready after fixes. All findings taken.
-
-| id | finding | change |
-| --- | --- | --- |
-| F1 | Windows path untested before a 20 h run | brief: dry smoke with an injected crash and relaunch (`RESTART 1`, `RUN COMPLETE`) before launch; section 12 |
-| F2 | boot time from psutil can move with clock sync | boot id is the kernel `BootId` counter (registry); no fallback, a failed read refuses to start |
-| F3 | no way given to wait in the foreground | brief: 540 s foreground sleeps, check every 4th, checkpoint every 6th, never end the turn |
-| F4 | a reboot kills the session | brief and section 12: the queue session must be reopened within 6 h; the coordinator tells Eric at once |
-| F5 | tick charging may bias multi-thread cells | section 12 clock paragraph restated; listed as a residual risk |
-| F6 | Turbo depends on active cores; VM vCPUs were likely hyperthread pairs | section 12 pinning text corrected; residual risk listed |
-| F7 | maintenance, Defender, power throttling | brief disables Automatic Maintenance, runs Defender before launch, turns power throttling off for the interpreter; risk listed |
-| F8 | `Start-Process` child of the session | launch through WMI `Win32_Process.Create`; survival checked in the next call; pid file holds the wrapper |
-| F9 | relaunch variables incomplete; orphan workers | brief lists every variable; leftover worker is reported, not killed |
-| F10 | lid close sleeps the laptop | lid open, `LIDACTION` 0 |
-| F11 | "section 13" references | corrected to 12 |
-| F12 | machine file location | branch and folder named |
-| F13 | interrupt/DPC accounting unverified | `idle` prints interrupt+DPC over the watch set beside other-CPU |
-
-The dry crash-and-relaunch smoke in the brief ran clean on Linux after these changes.

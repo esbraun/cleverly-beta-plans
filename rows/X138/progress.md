@@ -2,12 +2,12 @@
 
 ## Current state
 
-- **Now (2026-12-27):** #1098 is on cleverly-tmle main with `COSTS` empty. The plan is final (rev
-  7.2, reviews 1-12). Calibration attempt 4 is `queue/87.md`, brief `brief-calibrate-laptop.md`,
-  on the laptop, pinned to cleverly-tmle main 45645f68. It
-  waits for a stretch of about 20 h in which nothing else uses the laptop (builds and reviews run there
-  since 2026-12-27 21:41Z), and then for Eric's agreement to the time. No card is open. To resume: re-check that the
-  pin still matches main's timed path (next point), then send `queue/87.md` to the laptop thread.
+- **Now (2027-01-01):** #1098 is on cleverly-tmle main with `COSTS` empty. Eric moved studies from the
+  laptop to Google and approved the usage. The plan is rev 7.3: attempt 4 runs on one on-demand Google VM with
+  whole cores (`plan-a1-rev7.md` section 12, brief `brief-calibrate-google.md`, launcher flag `--timing`),
+  pinned to cleverly-tmle 45645f68. Since that pin, main changed only docstrings in `_fitting.py` and
+  `_threads.py`, and nothing in the default library or the lock (checked at 30b94302). The change waits for its
+  independent review; then the brief goes to the thread that runs Google.
 - **Why the new pin changes nothing in the design:** between d59c86c8 and 45645f68 the lock keeps
   scikit-learn 1.9.1, numpy, scipy and joblib. `library.py` now requests weights through metadata
   routing and builds the logistic lasso in `_sklearn_logistic.py`; `fit_learner` checks the routing
@@ -19,12 +19,11 @@
   rows/X138/probes/p02c-records/queue.json --out rows/X138/probes --tmle <tmle>/src` (after a STOP
   there is nothing to fit). Commit `p03c-frozen.json` and `p03c-fit.txt`, then run the same with
   `--final` once. Then a new cleverly-tmle PR from main: `COSTS`, `UNPRICED`, the docstring naming
-  the laptop, an implementation review of the merged cost code and that commit, the docs check, the
+  the VM's CPU model, an implementation review of the merged cost code and that commit, the docs check, the
   learner-choice notebook, the witnesses (`brief-witnesses.md`).
 - Not statistical: the row prices computing time and changes no estimate, interval, label or refusal,
   and its first plan review was on 2026-12-07, so [the early challenge](../../guide/early-challenge.md) does not apply.
-- Scratch: `~/Documents/Projects/x138-tmle`, `~/Documents/Projects/x138-plans`, `$env:TEMP/x138-dry`,
-  `$env:TEMP/p02c-run*`, `$env:TEMP/p02c.pid` (laptop).
+- Scratch: the VM's own disk, its snapshots in the private bucket, and the runner's download folder.
 
 ## Earlier state (to 2026-12-13)
 
@@ -122,3 +121,4 @@ One dated entry per step, newest last.
 - 2026-12-27: row claimed again; laptop brief re-pinned to 45645f68 after the checks above; queue/87.md added.
 - 2026-12-27: fresh review of the re-pinned brief: 1 blocker (the lean clone leaves out the designs and records), 4 majors (settings not all restored, twice; harness refusals read as crashes; a stale queue entry), 5 minors. All fixed.
 - 2026-12-27: repeat review of the brief: no blocker, 3 majors (script policy, saved settings overwritten, a branch check that always fails) and 3 minors, all fixed as the reviewer proposed. The laptop is in use, so the run is on hold.
+- 2027-01-01: moved from the laptop to Google on Eric's word; plan rev 7.3, new brief, launcher flag `--timing`; the laptop and old cloud briefs and queue/87 deleted.

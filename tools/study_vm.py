@@ -12,12 +12,22 @@ from zoneinfo import ZoneInfo
 
 CAP = 50  # USD a month of estimated real spend. Raise it (private `cap_usd`) only on Eric's own yes.
 RATE = 0.13  # USD per VM-hour, all in, with headroom over the Spot c3d-standard-8 price.
+TIMING_RATE = 0.42  # The same for an on-demand c3d-standard-8 (listed at USD 0.363, 2027-01-01).
+TIMING = "study-timing-"  # Names of on-demand VMs start with this, so the ledger prices them right.
 SETTINGS = Path.home() / ".config" / "tmle-studies" / "settings.json"
 
 
-def wave(run, shards, indices):
+def rate(name):
+    return TIMING_RATE if name.startswith(TIMING) else RATE
+
+
+def wave(run, shards, indices, timing=False):
     if not re.fullmatch(r"[a-z][a-z0-9-]{0,29}", run):
         raise ValueError("Use a short lowercase run label starting with a letter")
+    if run.startswith("timing-"):
+        raise ValueError("Use --timing instead of a label that starts with timing-")
+    if timing and shards != 1:
+        raise ValueError("A timing run is one VM")
     if not 1 <= shards <= 999:
         raise ValueError("Invalid shard count")
     selected = list(range(1, shards + 1)) if indices is None else indices
@@ -25,7 +35,7 @@ def wave(run, shards, indices):
         raise ValueError("Select one to three distinct shard indices for this wave")
     if not all(1 <= i <= shards for i in selected):
         raise ValueError("Shard index out of range")
-    return [f"study-{run}-s{i}-of-{shards}" for i in selected]
+    return [f"{TIMING if timing else 'study-'}{run}-s{i}-of-{shards}" for i in selected]
 
 
 def settle(entries, operations, existing):
@@ -53,16 +63,17 @@ def settle(entries, operations, existing):
 
 
 def reserve(ledger, month, names, hours, cap=CAP):
-    if not 1 <= hours <= 12:
-        raise ValueError("Reserve 1 to 12 whole hours")
+    limit = 24 if all(name.startswith(TIMING) for name in names) else 12
+    if not 1 <= hours <= limit:
+        raise ValueError(f"Reserve 1 to {limit} whole hours")
     entries = ledger.get(month, {})
     if any(name in entries for name in names):
         raise ValueError("Already reserved. Check partial launches before any recovery")
-    total = sum(entries.values()) + hours * len(names)
-    if total * RATE > cap:
-        raise ValueError(f"Estimated month spend would be ${total * RATE:.2f}, over the ${cap} cap. "
+    total = sum(h * rate(name) for name, h in entries.items()) + sum(hours * rate(name) for name in names)
+    if total > cap:
+        raise ValueError(f"Estimated month spend would be ${total:.2f}, over the ${cap} cap. "
                          "Ask Eric before spending more")
-    return {**ledger, month: {**entries, **dict.fromkeys(names, hours)}}, cap - total * RATE
+    return {**ledger, month: {**entries, **dict.fromkeys(names, hours)}}, cap - total
 
 
 def row_file(row):
@@ -112,13 +123,15 @@ def period(hours):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run")
-    parser.add_argument("--hours", required=True, type=int, choices=range(1, 13))
+    parser.add_argument("--hours", required=True, type=int, choices=range(1, 25))
     parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--indices", nargs="+", type=int)
     parser.add_argument("--zone", help="another zone of the configured region, when Spot capacity is out")
+    parser.add_argument("--timing", action="store_true",
+                        help="one on-demand VM with whole cores, up to 24 hours, for a run that times CPU work")
     parser.add_argument("--launch", action="store_true", help="reserve hours and create VMs")
     args = parser.parse_args()
-    names = wave(args.run, args.shards, args.indices)
+    names = wave(args.run, args.shards, args.indices, args.timing)
     month = period(args.hours)
     check_hold(args.run)
     path = Path(os.environ.get("TMLE_VM_SETTINGS", SETTINGS))
@@ -162,7 +175,7 @@ def main():
     existing = set(cloud("compute", "instances", "list", "--format=value(name)").split())
     old[month] = settle(old.get(month, {}), operations, existing)
     new, left = reserve(old, month, names, args.hours, cfg.get("cap_usd", CAP))
-    print(f"{month} Pacific | {len(names) * args.hours} VM-hours, up to ${len(names) * args.hours * RATE:.2f} | "
+    print(f"{month} Pacific | {len(names) * args.hours} VM-hours, up to ${sum(args.hours * rate(n) for n in names):.2f} | "
           f"${left:.2f} left this month after this wave")
     for name in names:
         print(name)
@@ -179,6 +192,8 @@ def main():
         cloud("compute", "instances", "create", *names, "--zone=" + zone,
               "--source-instance-template=" + cfg["template"],
               f"--max-run-duration={args.hours}h", "--instance-termination-action=DELETE",
+              *(["--provisioning-model=STANDARD", "--maintenance-policy=MIGRATE", "--threads-per-core=1"]
+                if args.timing else []),
               "--metadata=enable-oslogin=TRUE,block-project-ssh-keys=TRUE,study-artifacts=" + cfg["artifacts"],
               "--metadata-from-file=startup-script=" + str(Path(__file__).with_name("study_vm_boot.sh")))
     print("Created. Verify each boot marker before starting the declared commands.")

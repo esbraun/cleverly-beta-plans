@@ -37,6 +37,8 @@ the brief to the coordinator for an equipped runner. Keep public CI offline.
   settings and removes it at the month's end. Preview each wave and allow for later ones. Avoid crossing the month boundary.
   If blocked or a launch partly fails, inspect existing VMs, disks and reservations privately.
   Never clear the lock, retry blindly or bypass the limit. Return unstarted work to the row.
+- A [timing run](#cost-policy) is the one exception to the next line: one on-demand VM, up to 24 hours,
+  estimated at USD 0.42 per VM-hour.
 - Each VM is a Spot `c3d-standard-8`: 8 vCPUs, 32 GiB RAM and a disposable 40 GB boot disk.
   The requested limit (1–12 hours) deletes the VM and disk. A Spot preemption or a budget stop
   can end it earlier. Use a unique, non-sensitive run label for each attempt and keep artifacts
@@ -47,7 +49,10 @@ the brief to the coordinator for an equipped runner. Keep public CI offline.
 The aim is the most study work per dollar while staying under USD 50 a month. Google is used
 only when [Where a study runs](studies.md#where-a-study-runs) sends a study here.
 
-- **Spot only.** Spot capacity costs about a third of on-demand. Never launch on-demand VMs.
+- **Spot only, except a timing run.** Spot capacity costs about a quarter of on-demand. A run whose result is the
+  CPU time itself, and which cannot be split or resumed on another machine, takes one on-demand VM:
+  `--timing` on the launcher. Preemption would lose it. The flag also gives the VM one thread per core, so the run
+  sees 4 CPUs on 4 whole cores. The row's plan says why it needs this. Nothing else uses `--timing`.
   Spot prices can change, so the operator re-prices the machine type from the billing catalog
   whenever the template changes and raises `RATE` in the launcher if one VM-hour costs more
   than USD 0.12 all in (machine, boot disk and external address).

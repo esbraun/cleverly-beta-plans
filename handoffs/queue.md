@@ -46,7 +46,7 @@ All are paused. Resume them in this order, one at a time, through the queue scri
 | 2 | L-D3R (rerun-10) | ltmle_few_cluster-r10 | 4be7f710 | claude/x151-regen-ltmle_few_cluster-r10 | not started |
 | 3 | L-A2R (rerun-3) | adaptive_iptw_pairing-r3 | daf64b25 | claude/x151-regen-adaptive_iptw_pairing-r3 | not started. Report must quote failure-accounting.csv's agreement line and agreement.csv's pd_known_arms_one_step rows. Once it starts cleanly, delete L-A2's scratch `adaptive-iptw-pairing/d4b3bda2e8f5` and worktree `x151-regen-adaptive_iptw_pairing` |
 | 4 | L-A1 (rerun-4) | few_cluster_adaptive_learners-r4 | daf64b25 | claude/x151-regen-few_cluster_adaptive_learners-r4 | not started |
-| 5 | X138 | p02c calibration, attempt 4 | see `queue/87.md` | claude/x138-calibrate-g | replaced on 2026-12-27 by `queue/87.md`; use nothing from this row |
+| 5 | X138 | p02c calibration, attempt 4 | none | none | no longer a laptop run: it runs on Google (`rows/X138/brief-calibrate-google.md`) |
 
 To relaunch rows 1-4, make a copy of `queue2.sh` (as `queue3.sh`). Drop its first-line wait for
 `f6/status.log`, set `ROWS="adaptive_iptw_pairing:declared:-r3
