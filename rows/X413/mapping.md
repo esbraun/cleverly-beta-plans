@@ -76,10 +76,10 @@ Each line was read in the code at `83bee4ba`. "Not checked" is a sentence and no
 | missing or incompatible records for hidden variance | the same | "not checked" for `few_events` |
 | variance for unseen outcomes added, or only flagged | `inference/influence.py:528-543` | `few_events`, and the sentence says which of the two |
 | score assessment: under 200 rows in the top group | `targeting_curves.py:125-142` | `few_rows`. Under 50 rows or 40 clusters no interval, as today, and its five local reasons for no interval stay |
-| score assessment: under 40 clusters, few deciding rows, silent outcome, constant cell, collinear direction dropped, narrowed limit | `effect_curves.py:1555-1612` | `few_clusters`, `few_rows`, `few_events`, `few_events`, `not_solved`, `limits_bind` |
+| score assessment: under 40 clusters, few deciding rows, silent outcome, constant cell, collinear direction dropped, narrowed limit | `effect_curves.py:1555-1612` | `few_clusters`, `few_rows`, `few_events`, `few_events`, `not_solved`, `limits_bind` by the bias per arm ([formula](build-answers-3.md)) |
 | score assessment: fewer than the 800 clusters of the study (`effect_curves.py:1733-1759`), weights, unequal cluster sizes, reference, missing outcomes, arms, folds, replicate design | the same | nothing printed |
 | structural nested models: floors of 0, 24 or 40 deciding rows. The 40 holds without clusters too | `longitudinal/structural.py:1222-1232` | `few_rows` at the same three floors. Clusters by `few_clusters` |
-| dose response: subset of the density, low design degrees of freedom | `estimators/dose_response.py:1271-1274`, `:2041-2055` | `few_rows` by window, `few_clusters` |
+| dose response: subset of the density, low degrees of freedom of the influence curve | `estimators/dose_response.py:1271-1274`, `:2041-2055` | `few_rows` by window. The degrees of freedom are printed in the table and carry no caution ([why](build-answers-3.md)) |
 | survival: ratio, number of causes, restricted sample | `survival/result.py:209-261` | nothing printed |
 | case-control designs, derivatives | `_support.py:4143-4153`, `:4935-4961` | nothing printed |
 | max-T: configuration and family size | `exposure_ranking.py:214-264` | the note on adjusted p-values |
