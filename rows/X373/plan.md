@@ -1,5 +1,5 @@
 # X373 — Native thread limits and late torch imports
-Rev 2, 2027-01-01 · S3 · library ab7b9df6ae9d323ca24831803b1a2ad1e06a211b
+Rev 2, 2027-01-01, with the second reading's change to rule 6 · S3 · library ab7b9df6ae9d323ca24831803b1a2ad1e06a211b
 
 ## 1. Decision and evidence
 
@@ -55,9 +55,13 @@ floors and warnings alone through X413. No label work or new study trigger.
    for shared, per owner for local, per owner among participating entries for
    torch. With none, restore the corresponding first root. Remove by identity,
    even out of order. Retire each root only at its own last exit. Stage the
-   successor state before writing. Every entry counts even if it writes nothing.
-   Skip writes only when the same scope stays covered at the same requested
-   count. A different current shared winner or newly ready torch must change.
+   successor state before writing. Every entry counts.
+   A learner can set a count itself, so a covered request at the same count is
+   checked, not skipped. At every entry and every nonfinal exit read torch first
+   on the owner. If it differs from the target, or the request changes, or torch
+   is newly ready, make a full torch transition. Otherwise make no torch write
+   and start no helper. Read before the native writes, which would hide the
+   difference while MKL keeps it. Write native targets every time, as main does.
 7. Torch's first call can overwrite OpenMP. On first participation per owner
    read get_num_threads() before native snapshots. Keep this initialized count
    as torch root. At changed nesting use previous participating request for
@@ -135,9 +139,10 @@ explicit and consume the process default only on first use. Mutate separately.
 | hidden inside with visible already 1 | unconditional outer setter | 1 → 4 |
 | fresh native 6 before first use, inspect after exit | getter before snapshot | 4 → 6 |
 | new thread during settled block | default repair | 4 → 1 |
+| learner sets torch to 4 in fit, next block at 1, both counts | torch check at equal nesting | 1 → 4 |
 
 Also require serial built-in after and fresh (4,4), 2→3→2 in both counts,
-zero writes for covered equal nesting and two simultaneous entrants with both
+no torch write and no helper for covered equal nesting at an unchanged count, and two simultaneous entrants with both
 exit orders. Assert roots, tokens, cache and owner cleanup after body errors,
 generator close, setter throwing before/after write, helper read/write/start
 errors on entry and exit, permanent failures and fork reset. Use events,
