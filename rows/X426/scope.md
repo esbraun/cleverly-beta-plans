@@ -17,5 +17,6 @@ Opened on 2027-01-01 from the [independent plan review of X424](../X424/independ
 1. Which ratios have no addition at all, and why `rr` is one of them.
 2. Use X424's farthest risk on the scale of the ratio, in place of the slope.
 3. The other routes that X424's audit names: shared policies, longitudinal and survival ratios, and relative mediation effects.
-4. Clustered PAF skips the addition. One fit missed. Measure its coverage before deciding.
+4. The clustered PAR and PAF have their own row, [X428](../X428/scope.md). Clustered ratios stay here.
 5. Whether a caution already fires on these fits. If not, the row is S1.
+6. Means and differences have the same gap. With missing outcomes, `ate` covers .36 and `ey1` covers .40 in `few` (300 fits, [clustered.py](../X424/independent-plan-review/clustered.py)). Of those fits 255 are labelled `experimental`. The other 45 are labelled `supported`, and 1 of them covers. Decide whether this row takes them in, and raise it to S1 if those 45 would carry no caution.
