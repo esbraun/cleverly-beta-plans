@@ -12,7 +12,7 @@ The penalty level of `DirectRiesz` also reads the row count (`riesz/min_distance
 
 **Severity.** S3. It needs rows of weight 0, and the moves are small.
 
-**The work.** Count and rank only rows of positive weight in all three. Take X421's rule, a row of weight 0 acts as if it were absent, so start after it. Look for further callers of `data.n`
+**The work.** Count and rank only rows of positive weight in all three. Take X421's rule in its mask form: the rows stay and count towards n in the variance, and nothing the fit tunes or checks reads them. Start after X421. Look for further callers of `data.n`
 in both engines. Other Riesz targets were not tried. Fits without rows of weight 0 stay bit-identical. Delete X415's two known failures.
 
 **Not a fault.** A shuffle moves the cross-validated penalty of `DirectRiesz` by .26 SE, because its inner folds go by row position, as every seeded split does.
