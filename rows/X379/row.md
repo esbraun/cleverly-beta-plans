@@ -17,3 +17,4 @@ next: the build report, then its independent review
 - 2026-12-31: [rev 2](plan.md) resolves M1 and all three minors. The [checks](independent-plan-review-check.md) cover both kernels, interval coverage and coefficient readers.
 - 2027-01-01: [rev 2 cleared](independent-plan-review-repeat.md), nothing open. The rule on cautions changes no behavior of the build; two sentences on labels changed in the plan.
 - 2027-01-01: claimed for the build, from the newest main.
+- 2027-01-01: [built](build-report.md) on codex/x379 (050bede0, from ab7b9df6); waits for the independent review. The report names a crash of the multiplier bootstrap (inference/multiplier.py:919) under a forced Haswell kernel, which main has too.

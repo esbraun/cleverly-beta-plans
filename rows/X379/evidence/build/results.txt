@@ -1,0 +1,22 @@
+Targeted checks used the pinned source roots and one numerical thread.
+Static tier
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 12387 passed, 1 skipped in 582.55s (0:09:42)
+Missing continuous_time_longitudinal/longitudinal-rows.csv.gz
+Route batch stopped near the local CPU budget with worker time included.
+1042 passed, 90 warnings in 955.64s (0:15:55)
+Docs impact PASS
+Offline Sphinx produced 626 missing external references, 341 glossary and 285 label warnings.
+Ruff check and format
+All checks passed!
+3459 files already formatted
+BASE ledger nodes 2 failed in 39.97s, identical FileNotFoundError.
+BASE API comparison reproduced the four parametric.py external references.
+Collection 3688 tests. The first unfinished node was test_cost_warning.py::test_a_bootstrap_in_workers_warns_once.
+After the explicit dtype conversion
+Success: no issues found in 416 source files
+All checks passed!
+7 files already formatted
+95 passed in 48.72s
+git apply --check against BASE passed.
