@@ -1,0 +1,61 @@
+learned-rule-fold-covariance 11200 65 Counter({None: 11162, 'separated_score_plugin': 38})
+exceptional ey_learned_rule[learned rule]  [(400, 3, 50)] before True misses False left out True step 2
+settled_calibration settled__value positive [(400, 0, 92)] before True misses True left out True closed
+settled_calibration settled__none positive [(400, 0, 92)] before True misses True left out False step 2
+settled_calibration settled__all positive [(400, 0, 92)] before True misses True left out False step 2
+settled_calibration settled_20_covariates__value positive [(400, 0, 184)] before True misses True left out False step 2
+settled_calibration settled_20_covariates__none positive [(400, 0, 184)] before True misses True left out True closed
+settled_calibration settled_20_covariates__all positive [(400, 0, 184)] before True misses True left out True closed
+unsettled_coverage no_effect__value positive [(400, 1, 495)] before True misses False left out True step 2
+unsettled_coverage no_effect__none positive [(400, 1, 495)] before True misses False left out True step 2
+unsettled_coverage no_effect__all positive [(400, 1, 495)] before True misses False left out True step 2
+unsettled_coverage weak_effect__value positive [(400, 1, 330)] before True misses True left out False step 2
+unsettled_coverage weak_effect__none positive [(400, 1, 330)] before True misses False left out True step 2
+unsettled_coverage weak_effect__all positive [(400, 1, 330)] before True misses False left out True step 2
+unsettled_coverage constant_effect__value positive [(400, 4, 2874)] before True misses False left out False step 2
+unsettled_coverage constant_effect__none positive [(400, 4, 2874)] before True misses False left out False step 2
+unsettled_coverage constant_effect__all positive [(400, 4, 2874)] before True misses False left out False step 2
+unsettled_coverage no_effect_5_folds__value positive [(400, 1, 132)] before True misses False left out False step 2
+unsettled_coverage no_effect_5_folds__none positive [(400, 1, 132)] before True misses False left out True step 2
+unsettled_coverage no_effect_5_folds__all positive [(400, 1, 132)] before True misses True left out False step 2
+unsettled_coverage no_effect_500_rows__value positive [(400, 5, 974)] before True misses False left out False step 2
+unsettled_coverage no_effect_500_rows__none positive [(400, 5, 974)] before True misses False left out True step 2
+unsettled_coverage no_effect_500_rows__all positive [(400, 5, 974)] before True misses False left out True step 2
+contrast_calls no_effect__none positive [(400, 1, 495)] before True misses False left out True step 2
+contrast_calls no_effect__all positive [(400, 1, 495)] before True misses False left out True step 2
+contrast_calls weak_effect__none positive [(400, 1, 330)] before True misses False left out True step 2
+contrast_calls weak_effect__all positive [(400, 1, 330)] before True misses False left out True step 2
+contrast_calls constant_effect__none positive [(400, 4, 2874)] before True misses False left out True step 2
+contrast_calls constant_effect__all positive [(400, 4, 2874)] before True misses False left out True step 2
+contrast_calls no_effect_5_folds__none positive [(400, 1, 132)] before True misses False left out True step 2
+contrast_calls no_effect_5_folds__all positive [(400, 1, 132)] before True misses True left out True closed
+rule_learner_coverage blip_learner__value positive [(400, 1, 198)] before True misses True left out False step 2
+rule_learner_coverage classification_learner__value positive [(400, 0, 138)] before True misses True left out True closed
+rule_learner_coverage ep_learner__value positive [(400, 0, 184)] before True misses True left out False step 2
+composition_coverage weights__value positive [(400, 1, 660)] before True misses False left out True step 2
+composition_coverage strata__value positive [(400, 17, 866)] before True misses False left out False step 2
+composition_coverage strata__value_w2_0 positive [(400, 17, 866)] before True misses False left out False step 2
+composition_coverage strata__value_w2_1 positive [(400, 17, 866)] before True misses False left out False step 2
+composition_coverage levels__value_z0 positive [(400, 12, 451)] before True misses False left out False step 2
+composition_coverage levels__value_z1 positive [(400, 12, 451)] before True misses False left out False step 2
+composition_coverage clusters_200__value positive [(400, 2, 167)] before True misses False left out False step 2
+composition_coverage fold_targeting__value positive [(400, 1, 660)] before True misses False left out True step 2
+composition_coverage stacked__value positive [(400, 4, 230)] before True misses False left out False step 2
+composition_coverage estimated_mechanism__value positive [(400, 0, 92)] before True misses False left out True step 2
+composition_coverage five_splits__value positive [(400, 6, 289)] before True misses False left out False step 2
+term_necessity no_effect__value__curve_alone control [(400, 1, 495)] before True misses True left out True closed
+term_necessity no_effect__none__curve_alone control [(400, 1, 495)] before True misses True left out True closed
+term_necessity no_effect__all__curve_alone control [(400, 1, 495)] before True misses True left out True closed
+term_necessity no_effect__value__squared_transfers control [(400, 1, 495)] before True misses True left out True closed
+{'step 2': 39, 'closed': 9}
+learned-rule-optimal-regret 8000 12 Counter({None: 7998, 'separated_score_plugin': 2})
+non_exceptional ey_optimal_rule[learned rule]  [(400, 0, 23)] before True misses True left out True closed
+regret_coverage covariates_2__value positive [(400, 0, 92)] before True misses True left out True closed
+regret_coverage covariates_20__value positive [(400, 0, 92)] before True misses True left out True closed
+regret_coverage covariates_30__value positive [(400, 0, 92)] before True misses True left out True closed
+regret_coverage covariates_20_5_folds__value positive [(400, 0, 92)] before True misses True left out True closed
+regret_coverage covariates_10_500_rows__value positive [(400, 0, 92)] before True misses True left out True closed
+regret_large_sample covariates_40_10000_rows__value positive [(400, 0, 92)] before True misses True left out True closed
+allowance_necessity covariates_20__value__no_allowance control [(400, 0, 92)] before True misses True left out True closed
+allowance_necessity covariates_20__value__wrong_side control [(400, 0, 92)] before True misses True left out True closed
+{'closed': 9}
