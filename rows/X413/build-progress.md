@@ -60,3 +60,54 @@ The final compact comparison headE against baseB matched all 265 cases. auditE h
 ## Handoff
 
 The last focused run passed 48 tests and the metadata and regression selection passed 90. Ruff, format and mypy passed on the 32 files. The plans checker had no errors and five archive warnings. The 125-line report and evidence are in place. No commit, push or documentation switch. The report lists the remaining checks and open design points. See runner-brief.md and runner-brief-replay.md for the Google work.
+
+## Third build · mapping and variance work
+
+Checked the two earlier reports, the current plan and the rule. Held all four decisions. The prior 265-case audit now checks whole normalized reason clauses. It passed on all 820 records. A new reason after a known opener is rejected. Retained scalar measurements through variance changes, separated the fold report, and changed the learned-rule average to read the shown splits. The first 35 checks passed. In follow-up checks 147 passed and then 83 passed, each with two failures of a new synthetic test. Corrected its floating input and expected ordering. The next run checks those corrections and fold isolation.
+
+The archived X352 plan explicitly excludes disjoint static arms from its widening. Keep inference unchanged. Show the difference with a script and compare the interval names on both disjoint arms and shared policies.
+
+## Third build · step 1 checkpoint
+
+The focused selection passed 57 tests. Fold/CV selection passed 109. Corrected the score-span gap, incremental note and one-sided rule assumption. Tested separate BH and max-T columns, top groups, structural floors 0/24/40, policy counts 23/24, weighted and missing-width fits, static mediation with and without splitting, and linearized and refitted BRR. The paired capability reader in evidence/build-3/pairs.py passed on the prior 265-case file. Repeat on the final audit. These comparisons include unlike configurations and are not isolated switches for every reason. The report must distinguish those and uncovered mappings, including quadrature, score limits and nondefault options. Next verify both interval names.
+
+## Third build · step 2
+
+The static disjoint cases stayed on log Wald, including the fitted t reference where applicable. Both interval names agree on all 15 reads of intervals.py. BASE exactly reproduces the difference between first fit and retarget. Saved and loaded values agree. A comparison to plain log Wald catches an unwidened read for the shared-policy ratios. The direct test passed. Tightened the control to use the same t reference as the shared-policy interval. X412 helpers and check_interval are absent. No display or interval change.
+
+## Third build · step 3
+
+The reader inventory and deterministic clipping example in evidence/build-3/reach.py give ratio 0.539530356275313 and infinite error and reach. The warning suppresses the reach. Both summaries and the .ci refusal describe a numeric crossing. The ratio-alone decision is intentional per longitudinal/_omission.py. No repair here. Next replay, then static, route and tooling checks.
+
+## Third build · first full sweep
+
+The first compact pass reached all 653 cases, 21 refusals, 2,144 estimate records and 491 distinct reason texts. Added destinations for new normalized clauses, including the restored-level reasons and truncation. The sweep comparison to the prior audit found two missing marginal theory marks after the fold isolation change. Recombined them from the stratum estimates. Kept the continuous-time bootstrap's annotations out of its diagnostic dictionary so the rebuilt interval and band can read them. Added the missing covariance assumption. Test these changes and repeat the build pass before accepting the comparison.
+
+## Third build · follow-up to the paired checks
+
+All 653 compact snapshots matched the BASE bytes. The paired check covered 2,144 records with 491 distinct reason texts and no unmapped keys. The first 253-case grid reached all 232 assessment calls without an exception at the report level. Added effective PSU counts, rate assumptions for sequential g-computation and EP rule learners, and longitudinal assumptions. Extended the existing shipped-floor test to check the pooled and fold-evaluated reports independently. Added controlled visits, caps, floor, jump, design, and Riesz comparisons. The initial Riesz comparison requested only contrasts and the g-computation note was missing. The new mean pair and the corrected note passed both targeted tests. Repeat the final comparison, including the grids. The score case in evidence/build-3/score.py leaves a question about the absence of a bias reading on a narrowed score assessment.
+
+
+## Third build · completed controls before the last compact comparison
+
+The expanded selection passed 88 tests. It covers the distinction between a median flag and a one-decision addition, under-4,000 max-T, fixed alongside learned rules, concentration with large design df, score weights, dose kernels, patience, percentile columns, E-values and continuous restricted means in both directions. The continuous-time rebuild and reversal now carry their input readings. One dose witness gives effective df 186.16 and no design df, leaving mapping 81 open. All 253 grid cases matched BASE, with 232 successful assessments, 4,660 assessment items and 220 plot calls. The final compact pass was started again to include the last survival changes.
+
+
+## Third build · step 4
+
+Final compact snapshots and both full grids match BASE byte for byte. The compact file covers 253 constructors and 400 random cases, with 21 matched refusals. All 491 distinct reason texts in 2,144 records mapped. The grid and extra prefix returned 232 and 177 assessments, totalling 8,200 items, with 397 plot calls. All five controls were detected both directly and through capture. Comparisons, split audit files and checksums are under evidence/build-3. Next run the static tier, configured tools and route tests.
+
+
+## Third build · step 5 in progress
+
+Static tier once, 12,396 passed, one skipped, the 13 known Bash and two ledger failures only. Both docs_map checks passed. Ruff checked and formatted 3,469 files without changes. A single mypy reached the memory limit. The same configuration passed all 419 inputs in batches of at most 80. Route testing found four continuous survival and one continuous longitudinal identity failure that passed on BASE. The annotations formerly returned copies. The shared private initializer now finishes both fresh time-coordinate estimates before publication. Rerun both files, rerun the final comparisons and check the changed files again. Memory-intensive tests have been split and some excluded. The lean score-assessment parquet failure has S status.
+
+
+## Third build · route verification
+
+Both repaired identity files passed together, 170 selected tests. A further 93 passed across the caution and bootstrap files. The final nonduplicated selection in evidence/build-3/checks.txt has 5,307 passes in 108 distinct route files. One of the wider runs exceeded the requested per-process memory target between observations. Stopped it and split the selection under an automatic cutoff. Some large fixtures and study-dependent tests remain outside the selection. The final source passes the configured Ruff checks, and mypy on the two repaired files after the six passing batches. Repeating the exact snapshot comparison after the identity repairs.
+
+
+## Third build · final comparison
+
+The repaired build again matches BASE on all 653 compact records, all 253 capability grid cases and 177 random grid cases. All controls and reason checks passed. No display switch or study registration. See build-report-3.md for the outstanding interval, score, dose and reach issues, the earlier review questions, and the limits of the route checks.
