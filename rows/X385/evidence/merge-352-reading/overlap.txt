@@ -1,0 +1,26 @@
+base d876936250a044c4ed65b3ccd96cefaf9daf16af both branches 15 merge differs from both 16
+merge-only changes to one-sided files ['tests/unit/test_policy_ratio_interval.py']
+docs/roadmap.md distinct added lines absent 0 0
+docs/technical-reference/adaptive-iptw.md distinct added lines absent 0 0
+docs/technical-reference/inference.md distinct added lines absent 0 0
+docs/technical-reference/longitudinal-tmle.md distinct added lines absent 0 0
+docs/technical-reference/point-treatment-tmle.md distinct added lines absent 0 0
+docs/user-guide/inference.md distinct added lines absent 3 0
+src/cleverly/estimators/iptw.py distinct added lines absent 0 0
+src/cleverly/estimators/tmle.py distinct added lines absent 1 1
+src/cleverly/inference/_hidden.py distinct added lines absent 1 0
+src/cleverly/inference/influence.py distinct added lines absent 2 13
+src/cleverly/inference/results.py distinct added lines absent 3 4
+src/cleverly/longitudinal/estimator.py distinct added lines absent 0 0
+tests/canonical/recorded-before.md distinct added lines absent 0 0
+tests/studies/evidence/schema.py distinct added lines absent 0 0
+tests/tiers.py distinct added lines absent 0 0
+x385 ledger 207 unique 207 X352 0 X385 1
+constant_level test definitions 63 tier mentions 1
+main ledger 209 unique 209 X352 14 X385 0
+policy_ratio_interval test definitions 47 tier mentions 0
+policy_ratio_interval_design test definitions 8 tier mentions 1
+tmle ledger 210 unique 210 X352 14 X385 1
+constant_level test definitions 63 tier mentions 1
+policy_ratio_interval test definitions 48 tier mentions 0
+policy_ratio_interval_design test definitions 8 tier mentions 1
