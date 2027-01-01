@@ -24,3 +24,4 @@ next: run the screen ([brief](runner-brief.md)) and read commit a78ef735. Merge 
 - 2027-01-01: [independent review](independent-review.md) of the build: 0 blockers, 0 majors, 4 minors. The rule is built as planned. Two minors closed by the reviewer in `a78ef735` (a test for the weights in the credit, one type), two are sentences for the commit after the screen. The screen's design is cleared. Its thin laws wait for the cautions of X413 and do not hold the merge.
 - 2027-01-01: the [reading](fix-reading.md) of the reviewer's fix `a78ef735`: clear.
 - 2027-01-01: the [reading](merge-reading.md) of the merge with X395: 1 major, `summary()` fails when one result has both skew notes. The numbers are right. The repair is being built.
+- 2027-01-01: the summary crash with both skew notes is [repaired](notes-repair.md) on codex/x396-notes (dd7a5cf3); it also exists on main, with a static RR beside ATE, PAR or PAF. Waiting for independent review.
