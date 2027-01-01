@@ -1,0 +1,6 @@
+scale killed Max absolute difference among violations: 0.6840175
+clip killed Max absolute difference among violations: 0.03176302
+training killed Max absolute difference among violations: 0.25361935
+fold killed stack gap
+sign killed Max absolute difference among violations: 0.04155567
+restored and passed
