@@ -1,9 +1,9 @@
 ---
 priority: S4
 title: [Refuse a second transform, and keep the split record when a pooled median is transformed](scope.md)
-status: free
-owner: none
-next: plan
+status: the fix to interval_reference is built, waiting for independent review; the rest is free
+owner: local builds (build)
+next: review codex/interval-reference and merge it; then the two remaining refusals
 ---
 
 ## Log

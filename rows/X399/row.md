@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Report the tilted bounds that are withheld with few responders](scope.md)
-status: free; statistical
-owner: none
-next: plan it, from a main that has X352 (cleverly-tmle #1397)
+status: being planned; statistical
+owner: local builds (plan)
+next: the plan from the newest main, then its independent review
 ---
 
 ## Log

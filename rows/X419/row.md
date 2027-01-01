@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Withhold an ATT or ATC interval when no one can be in its group](scope.md)
-status: free
-owner: none
-next: plan
+status: being planned
+owner: local builds (plan)
+next: the plan, then its independent review
 ---
 
 ## Log
