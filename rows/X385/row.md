@@ -3,20 +3,13 @@ priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
 status: built with its floors, cleverly-tmle PR 1392 (draft); its contrast rule is built and reviewed; waits for the replays; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
-hold: waits for the exceptions for ratios and event curves (plan revision, build, independent review), and for the three replays and their reading
-next: repair of the pair rule (36abfc21 pays twice across visits), its review, then the last registered draws and the replays; PR 1392
+hold: waits for the small repair of the pair rule and its reading, and for the last runs of the first and third replay and their reading
+next: review of the last commit (codex/x385-ratios-pairs, ce2f794c) and its merge with PR 1392, then the end of the replays
 ---
 
 ## Log
 
 - 2026-12-29: X385 opened, split from X345 after the independent challenge of its plan rev 6.
-- 2026-12-30: claimed for the plan phase.
-- 2026-12-30: plan revs 1 to 4 and their challenges are in [progress.md](progress.md#moved-from-the-log).
-- 2026-12-30: the coordinator, not Eric, chose question 1 of the plan: this fix first, then [X387](../X387/scope.md) for a wider yes/no interval. Eric can change it until the build merges. The rule under review is unchanged.
-- 2026-12-30: section 5 has both fixes of the review of rev 5, the reviewer compared the text and lifted the review's hold. Only the merges of X345 and X353 hold the build.
-- 2026-12-30: the [gate list](replay-gates.md) of the replay is made and [checked](evidence-review/gates/README.md). 76 of 245 studies have reachable gates, 1,388 cells are closed, none could turn so far, 1,259 wait for fits after the merges (4 to 44 CPU-hours). The floor runs may be split into shards of whole keys. A cap of 800 CPU-hours is proposed, and 384 stays in force until the owner agrees.
-- 2026-12-30: Eric chose "Measure the main designs": after X380, X353 and X385 have merged, one campaign measures the few-cluster minimums again on that main, about 430 CPU-hours and 900 at most. For X385 this raises the floor cap from 384 to 800 CPU-hours, with 342 expected for the frozen queue. No run starts before the merges, and none holds one up. The twelve other designs of X54 stay unmeasured, and their 64 working-model minimums go to 40.
-- 2026-12-31: the campaign that measures the few-cluster minimums again is dropped (up to 800 CPU-hours): it could only lower floors, and [X413](../X413/scope.md) replaces them. The build stays as it is, with its entries at 40. The [replay](replay/runner-brief.md) goes on, because it checks intervals and study verdicts.
 - 2026-12-31: [review of the overlap with X334](evidence-review/x334-overlap/README.md): 1 major in the plan. With the bound of X334, now on main, differences of a yes/no outcome cover .96 to .99 where the means cover .36 to .71, so they should keep their interval. The plan needs a revision for contrasts. The replays run on.
 - 2026-12-31: the [plan revision for contrasts](plan.md#revision-of-2027-01-01-pairs-and-event-curves) is [approved](evidence-review/x334-overlap/revision-review.md), 3 minors for the build. A yes/no difference keeps its interval when the bound of X334 is fully in it.
 - 2026-12-31: the contrast rule is [built](contrasts-build-report.md) at 88afc139: 1,952 of 1,953 candidate draws equal the earlier interval, the last stays withheld, and 16 mutations are caught.
@@ -39,3 +32,6 @@ next: repair of the pair rule (36abfc21 pays twice across visits), its review, t
 - 2027-01-01: the pair rule is [built](ratios-pairs-build-report.md), with the AdaptiveIPTW difference, and waits for its review. Thin draws pay 1.6 times the standard error on event risks and 1.3 times at the last visit.
 - 2027-01-01: all 26,800 registered event draws of the nine gated cells are read on `91b14ccb` ([reading](evidence-review/event-draws/README.md)): no estimate or width moved. Shown intervals hold every coverage gate; with newly hidden ones as misses four turn, all from levels where everyone had the event.
 - 2027-01-01: the pair rule at `36abfc21` is reviewed: sound, one major from the ruling itself. When plans part at the first visit it pays for the same followers twice, so the standard error is 1.45 times too large at the median of event pairs. The repair is with the build.
+- 2027-01-01: [independent review](ratios-pairs-repair-report.md) of the pair rule: sound. A narrowing that the review proposed was withdrawn, because a counterexample shows that the larger of the two bounds can fall short. The amounts stay; one commit with a test for mixed medians and a docs sentence follows. The narrower union is [X430](../X430/scope.md).
+- 2027-01-01: the last registered draws are [read](evidence-review/pairs/README.md) on `36abfc21`: 1,953 differences and 22,935 ratios. Every gate of both studies holds. Of 7,025 ratios with a constant level 26 stay withheld. The cap of the first replay goes from 160 to 180 CPU-hours for the price of its last study ([scripts](replay-room/README.md)).
+- 2027-01-01: the [last commit](ratios-pairs-note-report.md) is built (ce2f794c): a median with one restored split passes its limit on, and the page names where the interval is wider than needed. No amount moved in 1,956 pairs.

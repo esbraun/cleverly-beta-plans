@@ -1,0 +1,127 @@
+From tmle. Python 3.13, bytecode off, one numerical thread. Every pytest call uses -q -p no:cacheprovider --tb=short and an unused --basetemp under tmp. Selections after the static run use guard_tests.py with one worker. Run from base only for the failing survival node ids with base's own import paths.
+
+18 focused checks including test_fold_training_floor
+88 passed, 49 warnings in 34.09s
+
+22 CLEVERLY_TEST_TIER=static -n 3 --dist loadgroup tests/unit --ignore=tests/unit/test_method_evidence.py
+FAILED tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[study-change]
+FAILED tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[labelled]
+FAILED tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[labelled-draft]
+FAILED tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[draft]
+FAILED tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[push]
+FAILED tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[schedule-already-run]
+FAILED tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[by-hand]
+FAILED tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[push-without-a-recent-full-run]
+FAILED tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[library-change]
+FAILED tests/unit/test_ci_scope_sites.py::test_an_event_decides_the_profile[schedule]
+FAILED tests/unit/test_ci_scope_sites.py::test_the_differential_check_passes_only_when_every_part_did[true-success-[]-skipped-True]
+FAILED tests/unit/test_ci_scope_sites.py::test_the_differential_check_passes_only_when_every_part_did[false-skipped--skipped-True]
+FAILED tests/unit/test_ci_scope_sites.py::test_the_differential_check_passes_only_when_every_part_did[true-success-[1, 2]-success-True]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+15 failed, 12396 passed, 1 skipped in 272.46s (0:04:32)
+
+31 score assessment and leverage before excluding the missing parquet
+FAILED tests/unit/test_score_assessment_tmle.py::test_first_draw_of_each_score_group_matches_the_recorded_estimates
+1 failed, 410 passed, 15 deselected, 8 warnings in 80.52s (0:01:20)
+CPU seconds 34.11 peak MiB 347
+
+base44 BASE test_continuous_survival.py::test_seconds_keep_each_built_estimate
+4 passed in 3.82s
+
+base45 BASE test_continuous_longitudinal.py::test_adjacent_longitudinal_targets_keep_levels_and_bands
+1 passed in 2.40s
+
+54 test_cautions and test_continuous_survival_bootstrap after identity repair
+93 passed, 2 deselected, 49 warnings in 39.53s
+CPU seconds 44.52 peak MiB 386
+
+25 tests/unit/test_continuous_survival_bootstrap.py tests/unit/test_cumulative_bound_omission_reach.py tests/unit/test_drtmle_flexible.py tests/unit/test_arm_leverage_derived.py tests/unit/test_cluster_jackknife.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share"
+272 passed, 2 deselected, 105 warnings in 185.64s (0:03:05)
+CPU seconds 190.91 peak MiB 505
+
+28 tests/unit/test_longitudinal_truncation_refit.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share"
+55 passed, 1 deselected, 33 warnings in 14.61s
+CPU seconds 19.78 peak MiB 308
+
+29 tests/unit/test_policy_ratio_interval.py tests/unit/test_cv_targeting_report.py tests/unit/test_cv_targeting.py tests/unit/test_band_exports.py tests/unit/test_hidden_flag.py tests/unit/test_correlated_contrast_interval.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision"
+262 passed, 12 deselected, 55 warnings in 77.48s (0:01:17)
+CPU seconds 84.33 peak MiB 371
+
+30 tests/unit/test_outcome_floor_fits.py tests/unit/test_continuous_msm_integral.py tests/unit/test_structural_leverage.py tests/unit/test_riesz_longitudinal.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision"
+170 passed, 7 deselected, 5 warnings in 165.21s (0:02:45)
+CPU seconds 170.09 peak MiB 643
+
+32 tests/unit/test_arm_leverage_compositions.py tests/unit/test_arm_leverage.py tests/unit/test_repeated_crossfit.py tests/unit/test_two_phase.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize"
+319 passed, 34 warnings in 251.56s (0:04:11)
+CPU seconds 255.23 peak MiB 368
+
+33 tests/unit/test_replicate_weights.py tests/unit/test_replicate_weights_longitudinal.py tests/unit/test_replicate_projection_fits.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize"
+269 passed in 70.06s (0:01:10)
+CPU seconds 74.7 peak MiB 353
+
+34 tests/unit/test_dose_response.py tests/unit/test_dose_response_fluctuation.py tests/unit/test_dose_response_intervals.py tests/unit/test_dose_response_assessment.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize"
+161 passed, 5 deselected, 12 warnings in 39.05s
+CPU seconds 46.38 peak MiB 507
+
+35 tests/unit/test_design_width.py tests/unit/test_design_width_longitudinal.py tests/unit/test_fold_evaluated_cluster_variance.py tests/unit/test_mediation_incremental.py tests/unit/test_estimated_weight_status.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize"
+495 passed, 130 warnings in 103.35s (0:01:43)
+CPU seconds 107.27 peak MiB 603
+
+36 tests/unit/test_learned_rule_split_mean.py tests/unit/test_learned_rule_strata.py tests/unit/test_learned_rule_targeting.py tests/unit/test_learned_rule_variance.py tests/unit/test_learned_regimen_fold_covariance.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear"
+125 passed, 1 deselected, 20 warnings in 61.94s (0:01:01)
+CPU seconds 66.95 peak MiB 328
+
+37 tests/unit/test_blip_projection_curve.py tests/unit/test_blip_projection_exact.py tests/unit/test_blip_projection_record.py tests/unit/test_blip_projection_stack.py tests/unit/test_structural_nested_mean.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear"
+297 passed, 16 warnings in 104.55s (0:01:44)
+CPU seconds 109.11 peak MiB 539
+
+39 tests/unit/test_riesz_hidden_variance.py tests/unit/test_adaptive_iptw_exact.py tests/unit/test_adaptive_iptw_composite.py tests/unit/test_dose_response_tiles.py tests/unit/test_support_reason_text.py tests/unit/test_unseen_history_status.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear"
+215 passed, 1 deselected, 3 warnings in 88.57s (0:01:28)
+CPU seconds 96.02 peak MiB 432
+
+40 tests/unit/test_bootstrap_fast_path.py tests/unit/test_bootstrap_floor_note.py tests/unit/test_bootstrap_intervals.py tests/unit/test_derived_scale_and_bootstrap.py tests/unit/test_narrowed_bootstrap_band.py tests/unit/test_results_cluster_bootstrap.py tests/unit/test_evalue_part_g.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear"
+274 passed, 112 warnings in 78.86s (0:01:18)
+CPU seconds 83.23 peak MiB 350
+
+41 tests/unit/test_missingness_tilt_interval_registry.py tests/unit/test_omitted_variable_part_g.py -k "studied_events_answer_no_wider or registered_row_licenses_exactly"
+4 passed, 94 deselected in 3.81s
+CPU seconds 9.97 peak MiB 315
+
+43 tests/unit/test_score_assessment_tmle.py tests/unit/test_effective_clusters.py tests/unit/test_projection_leverage.py tests/unit/test_repeated_leverage.py tests/unit/test_replicate_projection_leverage.py tests/unit/test_repeated_band_support.py tests/unit/test_two_phase_weight_label.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear"
+409 passed, 17 deselected, 8 warnings in 28.82s
+CPU seconds 34.22 peak MiB 347
+
+44 tests/unit/test_cluster_jackknife_fitted.py tests/unit/test_hidden_variance_refits.py tests/unit/test_bootstrap_resolved_estimands.py tests/unit/test_longitudinal_ratio_trim_hazard.py tests/unit/test_longitudinal_ratio_trim.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear and not threads_give_the_serial and not two_jobs and not training_rows_of_one_pair_are_held and not causes_condition_of_the_support_rule and not without_kept_fits_the_result_holds_little"
+172 passed, 1 deselected, 90 warnings in 194.22s (0:03:14)
+CPU seconds 197.83 peak MiB 361
+
+45 tests/unit/test_mediation_crossfit.py tests/unit/test_mediation_exact.py tests/unit/test_mediation_result.py tests/unit/test_mediation_targeting.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear and not threads_give_the_serial and not two_jobs and not training_rows_of_one_pair_are_held and not causes_condition_of_the_support_rule and not without_kept_fits_the_result_holds_little"
+100 passed in 33.50s
+CPU seconds 39.02 peak MiB 557
+
+46 tests/unit/test_adaptive_iptw_fold_mechanism_cache.py tests/unit/test_adaptive_iptw_foldwise.py tests/unit/test_adaptive_iptw_regimes.py tests/unit/test_adaptive_iptw_repeats.py tests/unit/test_adaptive_iptw_status.py tests/unit/test_adaptive_iptw_surface.py tests/unit/test_adaptive_iptw_truncation.py tests/unit/test_adaptive_iptw_untrainable.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear and not threads_give_the_serial and not two_jobs and not training_rows_of_one_pair_are_held and not causes_condition_of_the_support_rule and not without_kept_fits_the_result_holds_little"
+457 passed, 2 deselected, 1 warning in 151.27s (0:02:31)
+CPU seconds 155.06 peak MiB 380
+
+47 tests/unit/test_learned_rule_arms.py tests/unit/test_learned_rule_compositions.py tests/unit/test_learned_rule_contrast.py tests/unit/test_learned_rule_ep.py tests/unit/test_learned_rule_in_sample.py tests/unit/test_learned_rule_natural_course.py tests/unit/test_learned_rule_optimal.py tests/unit/test_learned_rule_stacked.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear and not threads_give_the_serial and not two_jobs and not training_rows_of_one_pair_are_held and not causes_condition_of_the_support_rule and not without_kept_fits_the_result_holds_little"
+381 passed, 1 warning in 173.61s (0:02:53)
+CPU seconds 177.11 peak MiB 525
+
+48 tests/unit/test_learned_rule_fold_covariance_readers.py tests/unit/test_learned_rule_fold_covariance.py tests/unit/test_learned_rule_fold_locality.py tests/unit/test_learned_rule_fold_pairs.py tests/unit/test_learned_rule_influence.py tests/unit/test_learned_rule_intermediate.py tests/unit/test_learned_rule_persistence.py tests/unit/test_learned_rule_optimal_compositions.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear and not threads_give_the_serial and not two_jobs and not training_rows_of_one_pair_are_held and not causes_condition_of_the_support_rule and not without_kept_fits_the_result_holds_little"
+379 passed, 2 deselected, 76 warnings in 105.21s (0:01:45)
+CPU seconds 109.42 peak MiB 355
+
+49 tests/unit/test_continuous_survival_assessment.py tests/unit/test_continuous_survival_causes.py tests/unit/test_continuous_survival_early_interval.py tests/unit/test_continuous_longitudinal_coarsen.py tests/unit/test_continuous_longitudinal_exact.py tests/unit/test_continuous_longitudinal_underflow.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear and not threads_give_the_serial and not two_jobs and not training_rows_of_one_pair_are_held and not causes_condition_of_the_support_rule and not without_kept_fits_the_result_holds_little"
+157 passed, 6 deselected, 4 warnings in 100.09s (0:01:40)
+CPU seconds 105.14 peak MiB 415
+
+50 tests/unit/test_rank_exposures.py tests/unit/test_rank_exposures_max_t.py tests/unit/test_rank_exposures_retention.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear and not threads_give_the_serial and not two_jobs and not training_rows_of_one_pair_are_held and not causes_condition_of_the_support_rule and not without_kept_fits_the_result_holds_little"
+164 passed, 1 deselected, 22 warnings in 166.95s (0:02:46)
+CPU seconds 171.62 peak MiB 347
+
+53 tests/unit/test_continuous_survival.py tests/unit/test_continuous_longitudinal.py -k "not parallel and not concurrent and not workers and not subprocess and not threads_and_memory and not slow and not t7_a_slope_at_a_collinear and not t18_a_reduced_span and not replicate_takes_its_share and not t14_every_group and not traced_held_arrays and not ratio_builders and not survival_records and not flag_one_decision and not measuring_study_is_registered and not memory_prediction_covers and not first_draw_of_each_score_group and not python_optimize and not True-2-linear and not censoring_fit_stops_short and not cause_hazards_are_fitted_on_the_window and not restricted_horizon_past_the_last_target and not nuisances_are_fitted_on_the_window_up_to_the_last_target"
+170 passed, 7 deselected in 152.85s (0:02:32)
+CPU seconds 148.58 peak MiB 441
+
+5307 passed in 108 distinct selected files, excluding static, earlier and repeated runs

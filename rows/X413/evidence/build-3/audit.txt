@@ -1,0 +1,4 @@
+src/cleverly/__init__.py
+653 cases 2144 estimate records 491 distinct texts
+codes [('experimental', 44), ('few_clusters', 246), ('few_events', 305), ('few_rows', 574), ('heavy_tail', 18), ('limits_bind', 151), ('not_solved', 104), ('poor_overlap', 732), ('same_rows', 926)]
+unmapped keys []

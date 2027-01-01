@@ -1,5 +1,0 @@
-[('Sandybridge', 1), ('Sandybridge', 1), (None, 1)]
--4 0.1 12 retry and oracle errors, sample then planted [2.22044605e-15 1.83186799e-15 2.22044605e-16 2.22044605e-16]
--7 0.3 5 retry and oracle errors, sample then planted [1.99840144e-15 1.99840144e-15 2.22044605e-16 2.22044605e-16]
--7 0.1 20 retry and oracle errors, sample then planted [2.33146835e-15 2.27595720e-15 2.22044605e-16 2.22044605e-16]
--9 0.1 20 retry and oracle errors, sample then planted [1.77635684e-15 2.10942375e-15 2.22044605e-16 2.22044605e-16]

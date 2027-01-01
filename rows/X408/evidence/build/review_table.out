@@ -1,2 +1,0 @@
-iterated_mean samples 420 | a kept row moves: main against rev 2's build 3 | if the build keeps main's test 12 | if both sides have the fixed test 0 [5, 12, 57, 64, 109, 140, 171, 184, 193, 197, 241, 252, 302, 312, 347]
-hazard samples 40 | a kept row moves: main against rev 2's build 0 | if the build keeps main's test 1 | if both sides have the fixed test 0 [12]

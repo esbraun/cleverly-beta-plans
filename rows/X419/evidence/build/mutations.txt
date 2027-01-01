@@ -1,0 +1,13 @@
+first draw only detected ValueError not enough values to unpack (expected 1, got 0)
+pool folds detected ValueError not enough values to unpack (expected 1, got 0)
+pool strata detected ValueError not enough values to unpack (expected 1, got 0)
+include zero weight detected ValueError not enough values to unpack (expected 1, got 0)
+include phase fills detected ValueError not enough values to unpack (expected 1, got 0)
+near zero detected AssertionError 
+weighted product detected AssertionError 
+no compression detected AssertionError 
+collapse partial detected AssertionError 
+drop guard detected AssertionError 
+read known detected AssertionError 
+read direct detected AssertionError 
+first arm only detected ValueError not enough values to unpack (expected 1, got 0)

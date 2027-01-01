@@ -1,6 +1,0 @@
-development seed 408999 index 0, any-event T out_of_range_plugin
-{'reference_df': None, 'small_sample_df': 'infinite', 'deciding_df': None, 'design_df': None, 'stamped_df': None, 'effective_df': None}
-psi 1.0
-plugin_std_err 0.012931183312600677
-plugin_interval_lower NaN
-plugin_interval_upper NaN
