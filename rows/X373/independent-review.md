@@ -62,8 +62,14 @@ torch's process default right, and it does not grow with the data.
 
 Acceptable: it occurs only with torch loaded and a limit set. No change asked.
 
+## The Google checks, read
+
+[Both pass](evidence/google-checks.md), at `18d0c8cb`. Timing: every lower end is between -1.2% and +0.9%, under the 2% gate. Memory: all 41 tests pass.
+
+With torch loaded, the default fit goes from about 38.8 to 49.8 ms and an outer block from about 18.6 to 255 µs. That is the cost
+judged above: about 31 outer blocks at .24 ms each explain 7 to 8 ms of the 11. Accepted, for the same reason. These runs are not repeated at `300ffd98`: without torch
+the repair does not run, and with torch it starts a cheaper thread (.55 to .62 ms against .61 to .66 ms here).
+
 ## Before the merge
 
 - A reading of `300ffd98` from outside this review's model family.
-- Google: the timing ([brief](runner-brief-timing.md)), with TMLE at `300ffd98` for the half with torch, and the
-  [memory check](runner-brief-memory.md). The results without torch hold for both commits.
