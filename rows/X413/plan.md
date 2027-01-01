@@ -21,7 +21,7 @@ No outside theorem is used. The counts are plain descriptions of the data, check
 **Does not change.** Every estimate, standard error, interval, p-value, status, refusal and withheld interval. The registry of support rows, its floors, its classifier and the field `support` stay in the code until X414 deletes them, because many places decide more than text from them (section 3.5). They only stop being shown.
 
 **Out of scope, each with its place.**
-- X395's repair of the risk-ratio interval. It changes intervals, and this row must be bit-identical, so it cannot travel here. It is its own row again, [X395](../X395/scope.md) (section 8). Its cleared plan and audit stay valid.
+- X395's repair of the risk-ratio interval. It changes intervals, and this row must be bit-identical, so it cannot travel here. It is its own row again, [X395](https://github.com/esbraun/cleverly-beta-plans/blob/a54da9704047066a0aa41cfcfbafe6724fbf3b71/rows/X395/scope.md) (section 8). Its cleared plan and audit stay valid.
 - Deleting the registry (X414). `check_interval()` (X412). A repaired interval for thin folds (X406): a new row only if ordinary data gain from it.
 
 **Refusals.** None is added and none is removed.
@@ -273,7 +273,7 @@ The build starts from a main that has X352, X385 and X392. It rechecks the ancho
 
 One pull request, five commits. It merges after X412, whose command some cautions name. Until then the texts of step 4 are written against X412's plan, and the commit that merges checks that each named call runs.
 
-**X395 is not lost.** Its plan rev 2 was cleared, and its audit moved 53 of 444,600 readings and no verdict. It is open again as its own row, S1, waiting for X352 only: its [plan](../X395/plan.md) is built as written, with `few_events` named beside its label. Neither row waits for the other. Whichever merges second takes the first as the base of its replay.
+**X395 is not lost.** Its plan rev 2 was cleared, and its audit moved 53 of 444,600 readings and no verdict. It went in as its own row, S1, with cleverly-tmle PR 1400 (`30b94302`): its [plan](https://github.com/esbraun/cleverly-beta-plans/blob/a54da9704047066a0aa41cfcfbafe6724fbf3b71/rows/X395/plan.md) is built as written, with `few_events` named beside its label. Neither row waits for the other. Whichever merges second takes the first as the base of its replay.
 
 **X414** then deletes the registry, the floors, the classifier, the field `support` and the tests that read it. First it gives every decision of 3.5 its own small input, and it keeps the longitudinal cluster floors, which `few_clusters` reads, until [X418](../X418/scope.md) clears them.
 

@@ -377,7 +377,7 @@ Check each post-merge status, flag and floor with paired counts on its affected 
 
 Keep the post-merge private floor decisions separate from public marks. Retain fallback logic until replaced.
 
-**No finding** on separating X395's interval repair from X413 (`X395/plan.md:28–33,103–115` at `933699c6`). Freeze its position relative to the replay base.
+**No finding** on separating X395's interval repair from X413 ([X395 plan, lines 28–33 and 103–115](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X395/plan.md)). Freeze its position relative to the replay base.
 
 ### 14. The merged-law tests can pass for the wrong reason
 

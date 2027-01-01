@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the risk ratio of two static arms when a risk is near 1](scope.md)
-status: built, reviewed, study registered, X352 taken in (4812898a); pull request open; statistical
+status: merged, cleverly-tmle PR 1400 (30b94302)
 owner: local builds (build), cleverly-tmle branch codex/x395
-next: merge the pull request once CI is green, then close the row
+next: nothing
 ---
 
 ## Log
@@ -23,3 +23,4 @@ next: merge the pull request once CI is green, then close the row
 - 2026-12-31: [the study passes](study-reading.md), all 8 cells. Coverage .960 to .966, today's interval .844 to .915 in the three laws near 1. Registered at baa00fec. The added tests are read and complete (`1ef352e7`).
 - 2026-12-31: [registration read](registration-reading.md): clear, 0/0/3. The three minors are taken (49c7f44d).
 - 2027-01-01: X352 is on main and taken in (4812898a). The one conflict was two neighbouring docstring entries. Hold cleared: build, study and registration are reviewed. The static tier passes in a full checkout (12,482), and so do the audit, evidence and route tests of the touched studies and the docs build.
+- 2027-01-01: [cleverly-tmle PR 1400](https://github.com/esbraun/cleverly-tmle/pull/1400) merged as `30b94302`, full CI green (50 jobs). Known limit: 25 against 475 rows at risks .60 and .99 stays at 92.8%, the rule rarely applies there.
