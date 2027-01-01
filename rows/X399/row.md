@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Report the tilted bounds that are withheld with few responders](scope.md)
-status: plan rev 3 stopped, cause found; statistical, waits for X424
+status: plan rev 4 waiting for independent review; statistical
 owner: local builds (plan)
-next: the owner's choice with X424: the corrected formula for PAR and PAF, or PAR alone ([reading](independent-plan-review-rev3.md))
+next: independent reading of [rev 4](plan.md); builds after X424
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: the owner's choice with X424: the corrected formula for PAR and PAF, or PA
 - 2027-01-01: [independent plan review](independent-plan-review.md): 1 blocker, 2 majors, 5 minors. Restored PAF intervals cover .451 at a law with few responders in the reference arm; a tested repair is given. X424 and X425 opened.
 - 2027-01-01: Plan rev 3 stopped: with the rule of X424, tilted attributable fractions still miss, 174 of 386 restored intervals in the law ref_p2, 35 of 247 where the reference group has no responder. Rev 2's wider rule covered 386 of 386 with intervals about three times as long. Chosen for now: restore PAR only (385 of 387 restored, 1,998 of 2,000 overall) and keep the PAF withheld, as today.
 - 2027-01-01: [reading of rev 3](independent-plan-review-rev3.md): the misses come from removing the initial prediction in place of the targeted one. The corrected formula covers 77 of 77 restored PAF intervals in `ref_p2`.
+- 2027-01-01: [Plan rev 4](plan.md) gives back both the PAR and the PAF with the rule of X424 rev 3: in ref_p2 the PAF covers 299 of 300 (main 273) and all 58 intervals given back.

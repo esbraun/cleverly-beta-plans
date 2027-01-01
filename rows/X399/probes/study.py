@@ -1,5 +1,6 @@
-"""Blocked design. Smoke only on BASE."""
+"""Port under declared guard after review. BASE smoke only."""
 import sys,time,warnings
+from math import fsum,ulp
 from contextlib import ExitStack
 from dataclasses import replace
 from pathlib import Path
@@ -19,7 +20,7 @@ from cleverly.inference.influence import apply_leverage
 from cleverly.sensitivity.missingness import missingness_tilt
 from cleverly.utils.quantiles import beta_quantile
 
-cells=('ordinary','few','ref_p2','slope','rev1','multi_tree','multi_logit','extrap','extrap_slope')
+cells=('ordinary','few','ref_p2','slope','rev3','multi_tree','multi_logit','extrap','extrap_slope')
 R=(4000,12000,12000,4000,4000,4000,4000,12000,4000)
 
 def line(n):
@@ -37,11 +38,12 @@ def design():
         return np.sum(binom.pmf(n,N,h)*prob)
     good=random_gate(12000,.15,.95)
     stress=random_gate(4000,.08,.95,multi=True)
-    controls=[binom.cdf(line(4000)-1,4000,p) for p in (.91,.894,.65)]
+    controls=[binom.cdf(line(4000)-1,4000,p) for p in (.91,.90,.65)]
     sub=[random_gate(4000,.15,p,True) for p in (.65,.46,.05)]
     loss=sum(2*binom.cdf(line(n)-1,n,.95) for n in (*R[:3],R[7]))
     family=1-loss-6*(1-good)-4*(1-stress)-sum(1-x for x in controls+sub)
-    print(good,stress,controls,sub,family)
+    tree=random_gate(4000,.1,.907,multi=True)
+    print(good,stress,controls,sub,family,tree,family+tree-stress)
     assert family>=.90
 
 def legacy(a,n,alpha,B,O,paf):
@@ -52,7 +54,7 @@ def legacy(a,n,alpha,B,O,paf):
     w=p.weights
     total=w.sum()
     z=reference_quantile(alpha)
-    out=np.zeros(2)
+    out=np.zeros(3)
     for j,G in enumerate(n.chances[0].T):
         k=n.kappa[:,j]
         pi=n.response[:,j]
@@ -64,7 +66,7 @@ def legacy(a,n,alpha,B,O,paf):
         credit=(((L*a.residuals[0]+U*n.residuals[0])[f]/total)**2).sum()
         with np.errstate(divide='ignore',invalid='ignore'):
             raw=H*k/np.where(G>0,node.raw[:,j],1.)
-        S=E=0.
+        S=E=R3=0.
         pred=a.predictions[0][:,j]
         for order,v in ((abs(L+U),None),(raw,None),(-pred,0),(pred,1)):
             idx=np.argsort(-order,kind='stable')
@@ -72,6 +74,9 @@ def legacy(a,n,alpha,B,O,paf):
             m=0
             seen=v
             slope=obs=mis=0.
+            cb=co=lb=lo=rb=ro=0.
+            t=n.tilt[j]
+            F=pi*pred+(1-pi)*expit(logit(pred)+t)
             for l,i in enumerate(idx):
                 if f[i]:
                     y=p.outcome[i]
@@ -81,6 +86,15 @@ def legacy(a,n,alpha,B,O,paf):
                 slope+=H[i]*k[i]
                 obs+=H[i]*pi[i]
                 mis+=H[i]*(1-pi[i])
+                if paf:
+                    wb=w[i]*a.chances[0][i,j]/total
+                    wo=w[i]*G[i]/total
+                    cb+=wb*F[i]
+                    co+=wo*F[i]
+                    lb+=wb*pi[i]
+                    lo+=wo*pi[i]
+                    rb+=wb*(1-pi[i])
+                    ro+=wo*(1-pi[i])
                 if l+1<len(idx):
                     x,y=order[idx[l:l+2]]
                     if x==y or (np.isfinite(x) and abs(x-y)<=1e-9*max(abs(x),abs(y))): continue
@@ -88,7 +102,15 @@ def legacy(a,n,alpha,B,O,paf):
                 h=expit(logit(q)+(-1 if seen==1 else 1)*n.tilt[j])
                 S=max(S,q*slope)
                 E=max(E,q*obs+h*mis)
-        out+=np.maximum(0,(np.array([S,max(S,E)])/total/z)**2-credit)
+                if paf:
+                    for T in ([0.,1.] if not m else [q if seen==0 else 1-q]):
+                        ht=expit(logit(T)+t)
+                        ao=T*lo+ht*ro
+                        den=fsum((O,-co,ao))
+                        if den<=8*ulp(max(O,co,ao)): continue
+                        num=np.clip(fsum((B,-cb,T*lb+ht*rb)),0.,1.)
+                        R3=max(R3,total*abs(B/O-num/den))
+        out+=np.maximum(0,(np.array([S,max(S,E),max(S,E,R3)])/total/z)**2-credit)
     return out
 
 def lr():
@@ -126,14 +148,18 @@ def draw(j,i,smoke):
     attr=results.attributable
     def capture(e,arm,natural,b,o,**kw):
         x=attr(e,arm,natural,b,o,**kw)
-        s,v=legacy(arm,natural,e.alpha,b,o,e.scale=='fraction')
+        s,v,r3=legacy(arm,natural,e.alpha,b,o,e.scale=='fraction')
         def alt(bound):
             u=replace(x,_contrast=replace(x._contrast,bound=bound))
             lev=f[e.name].leverage
             return apply_leverage(u,lev) if lev is not None else u
         l,h=alt(s),alt(v)
         hide=np.sqrt(l.variance+v)>1.1*np.sqrt(l.variance+l._added)
-        old[e.name]=(l,h,hide)
+        control=alt(r3)
+        if smoke:
+            prev=four.r.revised(e,arm,natural,b,o)
+            np.testing.assert_allclose(prev._contrast.bound,r3,atol=1e-10,rtol=1e-9)
+        old[e.name]=(l,h,control,hide)
         return x
     with warnings.catch_warnings(record=True) as ws,ExitStack() as ctx:
         warnings.simplefilter('always')
@@ -143,10 +169,9 @@ def draw(j,i,smoke):
                estimands=('par','paf')).fit(frame,delta='R',outcome='Y',treatment='A',
                covariates=['W','V'] if multi else ['W']).single()
         if smoke:
-            import replay
+            import four
             base=missingness_tilt(f,[2.]).to_frame().set_index('estimand')
-            attr=replay.revised
-            ctx.enter_context(patch.object(replay.fix.H,'withhold_tilt',return_value=False))
+            attr=four.new
         ctx.enter_context(patch.object(results,'attributable',capture))
         tab=missingness_tilt(f,[2.]).to_frame()
     mask=(w>0)&(a!=int(ref))&(d==1)
@@ -155,21 +180,20 @@ def draw(j,i,smoke):
     rows=[]
     for x in tab.itertuples():
         name=x.estimand
-        l,h,hide=old[name]
+        l,h,control,hide=old[name]
         if smoke: assert hide==(base.loc[name].interval_status=='few_responders')
         assert x.interval_status in ('targeted','targeted_descriptive')
         assert x.psi==l.psi==h.psi and x.std_err+1e-10>=h.std_error
         assert np.isfinite([x.ci_lower,x.ci_upper,x.std_err]).all()
-        lo,hi=l.ci if j in (3,8) else h.ci if j==4 else (x.ci_lower,x.ci_upper)
+        lo,hi=l.ci if j in (3,8) else control.ci if j==4 else (x.ci_lower,x.ci_upper)
         truth=O-B if name=='par' else 1-B/O
         rows.append(dict(j=j,i=i,target=name,m=mask.sum(),ev=y[mask].sum(),hide=int(hide),
-            psi=x.psi,truth=truth,lo=lo,hi=hi,se=l.std_error if j in (3,8) else h.std_error if j==4 else x.std_err,
+            psi=x.psi,truth=truth,lo=lo,hi=hi,se=l.std_error if j in (3,8) else control.std_error if j==4 else x.std_err,
             slope_lo=l.ci[0],slope_hi=l.ci[1],status=x.interval_status,qrmse=err,
             notes='|'.join(sorted(set(z.category.__name__ for z in ws)))))
     return rows
 
 def run(o,s):
-    raise RuntimeError("B1 open. Do not launch.")
     assert 1<=s<=8 and not hasattr(__import__('cleverly.inference._hidden',fromlist=['x']),'withhold_tilt')
     for j,N in enumerate(R):
         for b in range(s-1,N//100,8):
@@ -213,8 +237,8 @@ def merge(o):
                 if (j,t) in ((3,'par'),(4,'paf'),(8,'paf')): gate='fail'
                 if j in (5,6) and label=='restored': gate='review'
             ok=gate=='report' or n>0 and (k/n>=.90 if gate=='review' else (low>=.92)==(gate=='pass'))
-            checks.append([cells[j],t,label,k,n,low,high,gate,ok])
-    table=pd.DataFrame(checks,columns='cell target part hits n lower upper gate clear'.split())
+            checks.append([cells[j],t,label,k,n,low,high,z.width.mean(),z.width.median(),gate,ok])
+    table=pd.DataFrame(checks,columns='cell target part hits n lower upper mean median gate clear'.split())
     table.to_csv('verdicts.csv',index=False)
     print(table.to_string(index=False))
     assert table.clear.all()

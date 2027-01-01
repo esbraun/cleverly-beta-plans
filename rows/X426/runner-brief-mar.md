@@ -5,7 +5,7 @@ Bind SHA to the reviewed pushed codex/x426-mar declaration before dispatch.
 One public clone per VM, worktree at SHA, git sparse-checkout add tests/canonical/mar_hidden
 (cone, include source, tools and tests/studies). Check git rev-parse HEAD equals
 upstream and SHA, LF, empty git status -s, locked uv sync --python 3.13 --locked
---extra dev. No other study data. Smoke all eight groups before dispatch.
+--extra dev. No other study data. Smoke all 13 groups before dispatch.
 
 Preview python tools/study_vm.py x426-mar --shards 8 --indices 1 2 3 --hours 2
 then append --launch. Repeat for 4 5 6 then 7 8 within quota. Record zone, wait
@@ -25,6 +25,6 @@ pushes git add -f --sparse from second tree to codex/x426-mar-ckpt. Delete VM
 after verification. Resume only after deletion, fresh label, clean SHA, restore
 verified CSV to O, same command skips complete blocks. No duplicate jobs.
 Row merges python -m tests.studies.mar_hidden merge "$ROOT" over eight directories,
-1280 CSV, 768000 rows. Send one result or failure. Preserve red runs. Only declared
+2080 CSV, 1248000 rows. Send one result or failure. Preserve red runs. Only declared
 outputs to codex/x426-mar-results and results PR. No edits or retries for color.
 Clean snapshots and scratch after receipt.
