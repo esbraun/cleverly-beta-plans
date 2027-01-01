@@ -1,0 +1,246 @@
+--- a/src/cleverly/inference/influence.py
++++ b/src/cleverly/inference/influence.py
+@@ -2890,6 +2890,10 @@
+     acceleration: float | None = field(init=False, compare=False, repr=False)
+     _incidence: tuple[Leaf, ...] = field(default=(), kw_only=True, compare=False, repr=False)
+     _unspecified_contrast: bool = field(default=False, kw_only=True, compare=False, repr=False)
++    #: The difference is this many times ``components[0] - components[1]``.
++    _unit: float = field(default=1.0, kw_only=True, repr=False)
++    #: The default variance of the difference before the multiplication by ``_unit``.
++    _unit_variance: float | None = field(default=None, kw_only=True, compare=False, repr=False)
+ 
+     def __getstate__(self) -> dict[str, Any]:
+         """Omit empty incidence records and the unset plot hint."""
+@@ -3025,7 +3029,11 @@
+                     object.__setattr__(self, "acceleration", 0.0)
+                 self._explain(part.reason)
+             return
+-        if self.components is None or self.scale != "difference" or self.bounds != (-1.0, 1.0):
++        if (
++            self.components is None
++            or self.scale != "difference"
++            or self.bounds != (-self._unit, self._unit)
++        ):
+             return
+         if not self.supplies_inference:
+             return
+@@ -3043,7 +3051,7 @@
+                 "p-value give no evidence of no effect."
+             )
+         elif skew:
+-            bound = hidden_variance(one, zero, self.alpha)
++            bound = hidden_variance(one, zero, self.alpha) * self._unit**2
+             self._apply_bound(bound)
+         self._explain(reason)
+ 
+@@ -3250,7 +3258,7 @@
+         if arms is None:
+             return None
+         one, zero = (arm._record for arm in arms)
+-        variance = self._default_variance()
++        variance = self._risk_variance()
+         first, second = self._arm_variance(arms[0]), self._arm_variance(arms[1])
+         if one is not None and zero is not None:
+             if one.identical(zero):
+@@ -3277,7 +3285,7 @@
+             parts is None
+             or self.transform is not None
+             or self.scale != "difference"
+-            or self.bounds != (-1.0, 1.0)
++            or self.bounds != (-self._unit, self._unit)
+             or self.n_clusters < self.n
+             or self.reference_df is not None
+             or self.curve_t_reference
+@@ -3293,7 +3301,7 @@
+                 or not (np.isfinite(arm.variance) and arm.variance > 0.0)
+             ):
+                 return None
+-        if not abs(self.psi - (minuend.psi - subtrahend.psi)) <= 1e-9:
++        if not abs(self.psi / self._unit - (minuend.psi - subtrahend.psi)) <= 1e-9:
+             return None
+         return minuend, subtrahend
+ 
+@@ -3390,7 +3398,7 @@
+             for arm in arms
+         ]
+         correlation = implied_correlation(
+-            self._default_variance(),
++            self._risk_variance(),
+             self._arm_variance(minuend),
+             self._arm_variance(subtrahend),
+         )
+@@ -3399,7 +3407,9 @@
+         low, high = mover_ci(
+             float(minuend.psi), limits[0], float(subtrahend.psi), limits[1], correlation=correlation
+         )
+-        return self._policy_union(low - margin, high + margin, alpha, margin)
++        return self._policy_union(
++            self._unit * low - margin, self._unit * high + margin, alpha, margin
++        )
+ 
+     def _arm_variance(self, arm: ParameterEstimate) -> float:
+         """A MOVER mean's variance, times this estimate's leverage multiplier when it has one.
+@@ -3461,6 +3471,18 @@
+             return float(self.policy.influence_variance)
+         return float(self.variance)
+ 
++    def _risk_variance(self) -> float:
++        """:meth:`_default_variance` in units of the two risks.
++
++        Rounding in the scaled variance must not move a correlation across the MOVER limit,
++        so the variance read before the multiplication is used while it is still this one's.
++        """
++        variance = self._default_variance() / self._unit**2
++        kept = self._unit_variance
++        if kept is not None and abs(variance - kept) <= 1e-12 * kept:
++            return kept
++        return variance
++
+     def _default_std_error(self) -> float:
+         """The square root of :meth:`_default_variance`, ``nan`` when it is not usable."""
+         variance = self._default_variance() + self._added
+@@ -3500,7 +3522,7 @@
+                     halves.append((arm.psi - low, high - arm.psi))
+                 (down_1, up_1), (down_0, up_0) = halves
+                 r = implied_correlation(
+-                    self._default_variance(),
++                    self._risk_variance(),
+                     self._arm_variance(arms[0]),
+                     self._arm_variance(arms[1]),
+                 )
+@@ -3508,8 +3530,8 @@
+                 upper = up_1**2 + down_0**2 - 2.0 * r * up_1 * down_0
+                 return self._policy_grid(
+                     z,
+-                    self.inference_value - np.sqrt(np.maximum(lower, 0.0)) - margin,
+-                    self.inference_value + np.sqrt(np.maximum(upper, 0.0)) + margin,
++                    self.inference_value - self._unit * np.sqrt(np.maximum(lower, 0.0)) - margin,
++                    self.inference_value + self._unit * np.sqrt(np.maximum(upper, 0.0)) + margin,
+                     margin,
+                 )
+             reference = self._skew_reference()
+@@ -5110,8 +5132,9 @@
+     >>> with_components(ate, one, zero).interval_scale
+     'mover'
+     """
++    unit = difference._unit
+     if (
+-        difference.bounds != (-1.0, 1.0)
++        difference.bounds != (-unit, unit)
+         or minuend.bounds != (0.0, 1.0)
+         or subtrahend.bounds != (0.0, 1.0)
+         or not (difference.n == minuend.n == subtrahend.n)
+@@ -5119,14 +5142,14 @@
+         or not (difference.covariance_rule == minuend.covariance_rule == subtrahend.covariance_rule)
+     ):
+         return difference
+-    curve = np.asarray(difference.influence_curve, dtype=float).reshape(-1)
++    curve = np.asarray(difference.influence_curve, dtype=float).reshape(-1) / unit
+     one = np.asarray(minuend.influence_curve, dtype=float).reshape(-1)
+     zero = np.asarray(subtrahend.influence_curve, dtype=float).reshape(-1)
+     if not (curve.shape == one.shape == zero.shape) or curve.size == 0:
+         return difference
+     scale = max(1.0, float(np.max(np.abs(one))), float(np.max(np.abs(zero))))
+     if not (
+-        abs(difference.psi - (minuend.psi - subtrahend.psi)) <= tolerance
++        abs(difference.psi / unit - (minuend.psi - subtrahend.psi)) <= tolerance
+         and float(np.max(np.abs(curve - (one - zero)))) <= tolerance * scale
+     ):
+         return difference
+--- a/src/cleverly/inference/results.py
++++ b/src/cleverly/inference/results.py
+@@ -8,6 +8,7 @@
+ 
+ from __future__ import annotations
+ 
++import math
+ from collections.abc import Callable, Iterable, Mapping, Sequence
+ from dataclasses import replace
+ from itertools import chain
+@@ -1211,6 +1212,8 @@
+     support_kind: Kind = "derived",
+     own_target: bool | None = None,
+     reference_of: DerivedReference | None = None,
++    _unit: float = 1.0,
++    _unit_variance: float | None = None,
+ ) -> ParameterEstimate:
+     """Apply the delta method to a smooth function of jointly estimated parameters.
+ 
+@@ -1308,6 +1311,16 @@
+         gradient=gradient,
+     )
+     inputs = [estimates[key] for key in chosen]
++    if _unit != 1.0:
++        # Subtract the two means before the multiplication, so equal terms cancel exactly.
++        signs = np.sign(gradient(np.zeros(2)))  # type: ignore[misc]
++        unit_value, unit_curve = delta_method(
++            lambda psi: float(signs @ psi),
++            [estimates[key].psi for key in chosen],
++            curves,
++            gradient=lambda psi: signs,
++        )
++        value, curve = _unit * unit_value, _unit * unit_curve
+     slopes = _delta_gradient(function, [item.psi for item in inputs], gradient=gradient)
+     if reference_of is not None and not stacked:
+         # Rows that cancel between the inputs are 0 by algebra, so no count reads their rounding.
+@@ -1438,7 +1451,7 @@
+     if transform is not None:
+         estimate = replace(estimate, transform=transform)
+     else:
+-        estimate = _difference_of_means(estimate, inputs)
++        estimate = _difference_of_means(estimate, inputs, _unit, _unit_variance)
+     if any(item._incidence for item in inputs):
+         leaves = _incidence.combine(inputs, slopes)
+         estimate = replace(estimate, _incidence=leaves)
+@@ -1570,7 +1583,10 @@
+ 
+ 
+ def _difference_of_means(
+-    estimate: ParameterEstimate, inputs: Sequence[ParameterEstimate]
++    estimate: ParameterEstimate,
++    inputs: Sequence[ParameterEstimate],
++    unit: float = 1.0,
++    unit_variance: float | None = None,
+ ) -> ParameterEstimate:
+     """A contrast that is the difference of two bounded means of one fit, with its components.
+ 
+@@ -1588,7 +1604,7 @@
+         or any(part.bounds != (0.0, 1.0) or part.scale != "level" for part in inputs)
+     ):
+         return estimate
+-    bounded = replace(estimate, bounds=(-1.0, 1.0))
++    bounded = replace(estimate, bounds=(-unit, unit), _unit=unit, _unit_variance=unit_variance)
+     first, second = inputs
+     for minuend, subtrahend in ((first, second), (second, first)):
+         recorded = with_components(bounded, minuend, subtrahend)
+@@ -2938,6 +2954,21 @@
+     def gradient(psi: FloatArray) -> FloatArray:
+         return vector
+ 
++    pair = vector.size == 2 and constant == 0.0 and vector[0] == -vector[1] != 0.0
++    unit = abs(float(vector[0])) if pair else 1.0
++    unit_variance = None
++    if unit != 1.0:
++        unit_variance = linear_functional(
++            estimates,
++            {key: math.copysign(1.0, weights[key]) for key in chosen},
++            n=n,
++            cluster=cluster,
++            alpha=alpha,
++            name=name,
++            scale=scale,
++            support_kind=support_kind,
++            own_target=own_target,
++        )._default_variance()
+     return smooth_contrast(
+         estimates,
+         value,
+@@ -2948,6 +2979,8 @@
+         name=name,
+         scale=scale,
+         gradient=gradient,
++        _unit=unit,
++        _unit_variance=unit_variance,
+         support_kind=support_kind,
+         own_target=own_target,
+     )
