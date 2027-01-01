@@ -382,7 +382,9 @@ still at risk. Take the full bound with absolute net weights, usual cuts and alp
 without residual credit. Count equal rows and value once. Assign each contained
 last-visit group and shared entry once to the smallest containing level, then by
 row order. For each level take the maximum of that full bound and the assigned
-sum after credit. Compare whole views. Keep earlier and remaining terms intact.
+sum after credit. Compare whole views. Keep earlier and remaining terms intact,
+even if that counts some followers twice, because the same scored rows can
+represent different people at different visits.
 Pay max(0, total minus included node variance) once, regardless of 1.3. Exact
 cancellation is free. Withhold natural-course pairs and unreadable levels.
 
