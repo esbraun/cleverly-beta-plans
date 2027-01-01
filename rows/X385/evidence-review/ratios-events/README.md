@@ -55,3 +55,38 @@ A level whose rows all had the event stays withheld, and so does everything else
 **Event curves.** Fresh draws 100 to 999 of `swapped` and `unequal`, read with the 100 of the pilot, which I have seen. At `swapped` visit 2 and `unequal` visit 3, the intervals with all levels paid must cover no more than .05 less than those without a constant level. At visit 1 of both they must cover at least .925. Otherwise event curves stay withheld.
 
 Before release, the eight gated cells are read again with the rule on all registered draws, as the plan's job does with the wide mask.
+
+## 4. Result of the screens
+
+The lines above are commit `fe9a421c`. The draws came after it. One change to the script followed: a thin draw can show one outcome value in every row, which no version of the package can fit. It is recorded as "no fit" (one draw of 12,000).
+
+**Every ratio route passes, for RR and OR** ([output](ratios.out), [draws](draws/)).
+
+| route | ordinary law, RR / OR | SE over SD | thin law, no caution, RR / OR | given back, RR / OR |
+| --- | --- | --- | --- | --- |
+| rule | .957 / .956 | 1.029 | .958 / .961 | 101 of 102 / 102 of 102 |
+| known stochastic plan | .959 / .956 | 1.035 | .943 / .941 | 125 of 125 / 125 of 125 |
+| three levels | .949 / .946 | .998 | .958 / .958 | 106 of 106 / 106 of 106 |
+| one longitudinal decision, 2,000 draws | .944 / .942 | .969 | .959 / .959 | 245 of 245 / 245 of 245 |
+| two decisions, last outcome | .956 / .955 | 1.012 | .952 / .954 | 129 of 129 / 129 of 129 |
+| two decisions, event risk | .944 / .943 | 1.003 | .942 / .942 | 144 of 144 / 145 of 145 |
+
+One longitudinal decision read .950 for SE over SD in its first block. That is within one Monte Carlo error of the line, so it got its second block.
+
+**Event curves pass** ([output](events.out)), on 1,000 draws of each law.
+
+| law, visit | all levels paid | no constant level |
+| --- | --- | --- |
+| `swapped`, 2 | 346 of 412 (.840) | 469 of 582 (.806) |
+| `unequal`, 3 | 478 of 571 (.837) | 343 of 428 (.801) |
+| `swapped`, 1 | 203 of 203 | 696 of 797 (.873) |
+| `unequal`, 1 | 265 of 265 | 616 of 735 (.838) |
+
+With a paid level the interval covers no worse, and mostly better, than without one.
+
+## 5. What the plan must say now
+
+1. **Ratios.** All six routes return, for RR and OR. In a pair with a constant level, pay every positive amount, with no line of 1.3. Do the same for the difference of the December revision, so that one rule holds for both. All other conditions, exclusions and tests of part A stand. Test A3's "actual unpaid `empty_shared`" becomes a draw that is paid in full, with the line of 1.3 as the mutation.
+2. **Event curves.** Replace "keep withheld" by the narrow rule of section 2, for the single-event, unpooled hazard `LTMLE` within X353's reach. Match by rows, not by counts as my script does. Controls: a level of ones, a level with rows outside every cell, a cell without order or mass, a cell at an earlier visit only, and a fit with one paid and one unpaid level. Functions of such means follow the means.
+3. **Studies.** With these two rules no gate of `policy-ratio-interval` should turn. The reading of the remaining registered draws (five cells of that study, and the eight gated cells of `thin-node-supplement` with the narrow rule) checks that on the finished build, before the merge. That is the only part of the Google job still needed: about 24,400 and 17,300 draws, 3 to 4 CPU-hours. The sentence that the verdicts of `thin-node-supplement` no longer hold goes.
+4. **Evidence page.** X353's intervals cover .80 to .84 at the two reported visits above, with or without a constant level. X387 gets this as a finding.

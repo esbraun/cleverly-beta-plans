@@ -1,0 +1,15 @@
+end rr | ordinary 956/1000 0.956 SE/SD 1.012 | thin clean 494/519 0.952 | given back 129/129 1.000 | thin without a level 819/845 0.969 | {'paid': 82, 'zero': 47, 'domain': 8, 'edge': 7} no fit 0
+end or | ordinary 955/1000 0.955 SE/SD 1.012 | thin clean 495/519 0.954 | given back 129/129 1.000 | thin without a level 821/845 0.972 | {'paid': 107, 'zero': 22, 'domain': 15} no fit 0
+event rr | ordinary 944/1000 0.944 SE/SD 1.003 | thin clean 470/499 0.942 | given back 144/144 1.000 | thin without a level 785/820 0.957 | {'paid': 109, 'zero': 35, 'edge': 18, 'unpaid': 1} no fit 0
+event or | ordinary 943/1000 0.943 SE/SD 1.003 | thin clean 470/499 0.942 | given back 145/145 1.000 | thin without a level 785/820 0.957 | {'paid': 141, 'domain': 18, 'zero': 4} no fit 0
+rule rr | ordinary 957/1000 0.957 SE/SD 1.029 | thin clean 496/518 0.958 | given back 101/102 0.990 | thin without a level 839/861 0.974 | {'paid': 93, 'zero': 9} no fit 1
+rule or | ordinary 956/1000 0.956 SE/SD 1.028 | thin clean 498/518 0.961 | given back 102/102 1.000 | thin without a level 841/861 0.977 | {'paid': 93, 'zero': 9} no fit 1
+share rr | ordinary 959/1000 0.959 SE/SD 1.035 | thin clean 476/505 0.943 | given back 125/125 1.000 | thin without a level 808/838 0.964 | {'paid': 108, 'zero': 17, 'parent': 13} no fit 0
+share or | ordinary 956/1000 0.956 SE/SD 1.035 | thin clean 475/505 0.941 | given back 125/125 1.000 | thin without a level 807/838 0.963 | {'paid': 108, 'zero': 17, 'parent': 13} no fit 0
+single rr | ordinary 938/1000 0.938 SE/SD 0.950 | thin clean 460/479 0.960 | given back 120/120 1.000 | thin without a level 829/848 0.978 | {'paid': 86, 'zero': 34, 'edge': 9, 'domain': 7} no fit 0
+single or | ordinary 936/1000 0.936 SE/SD 0.951 | thin clean 461/479 0.962 | given back 120/120 1.000 | thin without a level 830/848 0.979 | {'paid': 110, 'domain': 16, 'zero': 10} no fit 0
+three rr | ordinary 949/1000 0.949 SE/SD 0.998 | thin clean 497/519 0.958 | given back 106/106 1.000 | thin without a level 847/869 0.975 | {'paid': 89, 'zero': 17} no fit 0
+three or | ordinary 946/1000 0.946 SE/SD 0.998 | thin clean 497/519 0.958 | given back 106/106 1.000 | thin without a level 847/869 0.975 | {'paid': 89, 'zero': 17} no fit 0
+single, both blocks
+single rr | ordinary 1887/2000 0.944 SE/SD 0.969 | thin clean 927/967 0.959 | given back 245/245 1.000 | thin without a level 1666/1706 0.977 | {'paid': 169, 'zero': 76, 'edge': 12, 'domain': 12} no fit 0
+single or | ordinary 1884/2000 0.942 SE/SD 0.969 | thin clean 927/967 0.959 | given back 245/245 1.000 | thin without a level 1666/1706 0.977 | {'paid': 219, 'zero': 26, 'domain': 24} no fit 0

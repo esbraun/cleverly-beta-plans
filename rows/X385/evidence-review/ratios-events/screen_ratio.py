@@ -1,6 +1,6 @@
 """The plan's ratio screens, with the whole bound paid when a level is constant.
 
-Use, in the layout of runner-brief-ratios.md: RATIOS=<evidence/ratios> OUT=<folder> python screen_ratio.py LO HI
+Use, in the layout of runner-brief-ratios.md: RATIOS=<evidence/ratios> OUT=<folder> python screen_ratio.py LO HI [ROUTE ...]
 Only the private candidate of a pair with a constant level changes. A pair without one is the
 package's own ratio, with its line of 1.3.
 """
@@ -15,6 +15,7 @@ from multiprocessing import Pool
 
 import cleverly.inference.influence as influence
 import ratios
+from cleverly.exceptions import DataError
 
 build = ratios.ratio_contrast
 
@@ -32,13 +33,20 @@ import screens
 
 
 def one(a):
-    return [a[0], a[1], a[2], *screens.draw(*a)]
+    try:
+        return [a[0], a[1], a[2], *screens.draw(*a)]
+    except DataError as exc:
+        # A thin draw can show one outcome value in every row. No fit exists, here or on main.
+        if "on every row the outcome regression is fitted on" not in str(exc):
+            raise
+        return [a[0], a[1], a[2], *[0, "no fit", 0, 0, 0, "nan", "nan"] * 2]
 
 
 if __name__ == "__main__":
-    lo, hi = map(int, sys.argv[1:])
+    lo, hi = map(int, sys.argv[1:3])
+    only = sys.argv[3:] or screens.routes
     with Pool(4) as pool:
-        for route in screens.routes:
+        for route in only:
             for thin in (0, 1):
                 path = f"{os.environ['OUT']}/ratio-{route}-{thin}-{lo}.csv"
                 if os.path.exists(path):
