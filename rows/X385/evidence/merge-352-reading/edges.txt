@@ -1,0 +1,12 @@
+long new alpha, records, loss guards, both orders OK (-0.22469654253286422, -0.17273159179948439)
+rule new alpha, records, loss guards, both orders OK (0.17264109114996923, 0.22465502620570932)
+coin new alpha, records, loss guards, both orders OK (0.08634410223185221, 0.11230345001736089)
+par ref 0 missing False H 4.15261451614057e-06
+paf ref 0 missing False H 0.0017915886291803836
+par ref 0 missing True H 4.13313855448113e-06
+paf ref 0 missing True H 0.0017750555800276182
+par ref 1 missing False H 4.152614516140561e-06
+paf ref 1 missing False H 0.0017915904439719985
+par ref 1 missing True H 4.133181639789413e-06
+paf ref 1 missing True H 0.0017750340274857654
+record checks passed
