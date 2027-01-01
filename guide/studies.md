@@ -138,7 +138,7 @@ it. Each shard still runs on one machine from start to finish.
   Eric's hands (auto mode refuses PowerShell steps, or the machine is asleep), count the time to
   his next morning, about 8 AM Pacific, and say in the brief which step needs him.
 - **Google estimate:** the wait for an operator, plus the slowest shard's work divided by one
-  VM's measured rate, plus an hour per VM for boot, setup and upload. At most three VMs run at
+  VM's measured rate, plus an hour per VM for boot, setup and upload. At most eight VMs run at
   once, so later waves add their own time. Without a Google smoke, use the Claude Cloud rate
   for eight cores as a conservative stand-in.
 - **Budget from a smoke, not from `run.log`.** The wall time in a committed `run.log` can come from

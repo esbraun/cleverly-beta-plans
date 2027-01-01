@@ -59,7 +59,7 @@ only when [Where a study runs](studies.md#where-a-study-runs) sends a study here
   Arm families stay out: their floating-point results and wheels differ from the x86
   machines that wrote the committed artifacts. Re-measure before switching family.
 - **Size: eight vCPUs.** Spot prices are linear in vCPUs and RAM, so a wider VM buys wall
-  time, not savings. Get wall time from more shards (up to three VMs at once). Keep 4 GiB per
+  time, not savings. Get wall time from more shards (up to eight VMs at once). Keep 4 GiB per
   vCPU: an out-of-memory crash wastes more than the 17% a high-CPU shape saves.
 - **Reserve what the run needs.** Request the estimate plus one hour for setup and upload,
   rounded up, not the 12-hour maximum. Delete each VM as soon as its final snapshot is
@@ -83,13 +83,14 @@ same k, declaration, seeds, environment and commit for the entire run. A launche
 allocates machines only. It never partitions work inside the driver. For a longer run, choose
 k from measured throughput so the slowest shard fits with time for setup, checkpoints and
 upload. For example, 32 VM-hours of evenly divisible work at the measured eight-core rate
-split into four shards needs four 10-hour reservations, three at once and then one. That
+split into four shards needs four 10-hour reservations, launched in two commands. That
 reserves 40 VM-hours, leaving two hours per VM for overhead. Check the slowest cells before committing to the split.
 
-Use at most three concurrent VMs across the project: the region allows 24 C3D vCPUs (seen
-2026-12-21, when a fourth VM was refused). Coordinate waves with other runners.
+Use at most eight concurrent VMs across the project: the quota is 64 C3D vCPUs in the region and 64
+CPUs in all regions (raised 2027-01-01). One launch command takes at most three, so a larger wave
+needs several commands. Coordinate waves with other runners.
 For six shards request `--shards 6 --indices 1 2 3` then `--shards 6 --indices 4 5 6` under
-the same label. Never change k between waves. For a single unsharded job omit shard flags.
+the same label. Never change k between commands. For a single unsharded job omit shard flags.
 If a long driver cannot split safely, keep it on a cloud runner that can carry it,
 or have the row implement and review deterministic sharding before running. No ad hoc
 replicate cuts, seed edits, reduced replication counts or manual concatenation.
