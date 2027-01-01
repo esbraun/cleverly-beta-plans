@@ -392,6 +392,8 @@ Both frozen replays run unchanged. For every contrast gate compare both readings
 
 ## Revision of 2027-01-01: ratios and event curves
 
+**Not to be built as it stands.** Its [independent review](evidence-review/ratios-events/README.md#5-what-the-plan-must-say-now) changes both parts.
+
 Read the [two findings and answers](evidence/ratios/report.md), including its build inventory, and the [Google protocol](runner-brief-ratios.md). Base for review `ed1d27b3`. A and B are independent. Change no estimate, curve, formula, label, support floor, study threshold or replay. The December difference decision stands in full.
 
 ### A. Direct ratios

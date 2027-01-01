@@ -4,7 +4,7 @@ title: [Withhold the interval of a longitudinal mean when one of its treatment l
 status: built with its floors, cleverly-tmle PR 1392 (draft); its contrast rule is built and reviewed; waits for the replays; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
 hold: waits for the exceptions for ratios and event curves (plan revision, build, independent review), and for the three replays and their reading
-next: revise the plan for ratios ([X352 overlap](evidence-review/x352-overlap/README.md)) and event curves ([X353 overlap](evidence-review/x353-overlap/README.md)); read the replays ([brief](replay/runner-brief.md), [contrast gates](contrasts-build-report.md#what-the-running-replays-must-read)), then the full CI of PR 1392 and the merge
+next: rewrite the January revision of the plan by [its review](evidence-review/ratios-events/README.md) (pay every amount in a pair with a constant level; give back event curves whose levels X353 pays), build it, and review it with the two other commits (study readers, transformed differences); then the last replay readings, the full CI of PR 1392 and the merge
 ---
 
 ## Log
@@ -31,3 +31,4 @@ next: revise the plan for ratios ([X352 overlap](evidence-review/x352-overlap/RE
 - 2027-01-01: the first replay run stopped `thin-node-supplement`. The rule hides most event-curve intervals that X353 widened, and they cover .95 or more ([finding](evidence-review/x353-overlap/README.md)).
 - 2027-01-01: the independent [reading of the second and third run](second-run-reading.md): third run clear; second run not clear (2 majors): the build hides 11 of 989 shown intervals at 10 clusters, ten of them covering, so the sentence that no user loses one is wrong, and the amended extra sample is a sensitivity reading, not a pass.
 - 2027-01-01: the independent [reading of the merge with X352](merge-352-reading.md): 1 major. A difference that the rule gives back, transformed afterwards, shows an interval that should be withheld, also before the merge. The fix is being built on codex/x385-transform-loss.
+- 2027-01-01: the January revision for [ratios and event curves](plan.md#revision-of-2027-01-01-ratios-and-event-curves) has its [independent review](evidence-review/ratios-events/README.md): two majors, it withholds too much. With the two changes all fresh screens pass. **Do not build the revision as it stands.**
