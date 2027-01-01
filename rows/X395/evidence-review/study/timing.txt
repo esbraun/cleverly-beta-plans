@@ -1,6 +1,0 @@
-Each line: law, fits, then the two seconds counters the study script prints last (process, wall).
-primary 8000 549.28574406 549.835806969
-median 8000 1463.723314775 1465.176890756
-fixed 8000 710.4812099469999 711.2590859300001
-ordinary 8000 309.633034431 309.87804201100005
-The full logs are not kept here.

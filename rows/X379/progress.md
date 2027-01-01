@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan rev 2](plan.md) ready for build.
+- State: plan rev 2 cleared ([reading](independent-plan-review-repeat.md)), build free.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: build the learner and stack together under rev 2.
+- Next step: build, then the independent review of the finished change.
 
 ## Log
 

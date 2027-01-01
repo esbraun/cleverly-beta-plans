@@ -49,9 +49,9 @@ Five studies (`follow-up.json` at the driver of that run, `d04f6e10`) run here a
 
 ## The third run
 
-[follow-up.json](follow-up.json) names the studies that the first run stopped because an older check, already in BASE, hides an interval with the rule on and off. Rule 8 of the [withheld-draw ruling](../evidence-review/withheld-draws/README.md) reads such a draw. Today that is `learned-rule-fold-covariance` alone, planned at 3.6 CPU-hours for its screen and pairs.
+[follow-up.json](follow-up.json) names the studies that the first run stopped because an older check, already in BASE, hides an interval with the rule on and off. Rule 8 of the [withheld-draw ruling](../evidence-review/withheld-draws/README.md) reads such a draw. They are `learned-rule-fold-covariance` and `learned-rule-optimal-regret`, planned at 6.2 CPU-hours for their screens and pairs.
 
-1. Do not start before the reviewer sends the driver commit. The list can still grow until the first run's queue has ended.
+1. Do not start before the reviewer sends the driver commit. The first run's queue has ended, so the list is complete.
 2. Use a new directory with its own ledger, one directory only, and a new checkout of the plans at that commit. The limit is 40 CPU-hours for this run, extensions included. BASE, the Python environment and one thread per process stay as in the first run.
 3. Use `replay.py` of the checkout. A draw takes about one CPU-second, so the changed time reservations of the second run are not needed.
 4. Points 2 to 4 of the second run hold here too: dispatch, `check` and a report before `reduce`, and the hourly copy.

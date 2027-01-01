@@ -193,7 +193,7 @@ def test_controls(case):
 
 
 def test_third_run():
-    (job,) = replay.shards()
-    assert {job["study"]} == worker.withheld.EARLIER
-    assert (job["start"], job["end"]) == ("0", "400")
+    jobs = replay.shards()
+    assert {job["study"] for job in jobs} == worker.withheld.EARLIER
+    assert [(job["start"], job["end"]) for job in jobs] == [("0", "400")] * 2
     assert replay.cap() == 40 * 3600

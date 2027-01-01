@@ -24,3 +24,4 @@ next: merge cleverly-tmle PR 1398 at 711143f3 once CI is green and its last two 
 - 2026-12-31: run 1 of the screen at 8d5cf77d met every criterion: the three tables of part A agree with the separate program; low rows in 55 of 60 (0.4% of 6,000) and 60 of 60 (1% of 4,000) data sets; no alarm in 60 (200 rows) and 60 (ten folds).
 - 2027-01-01: runs 2 and 3 of the screen met every criterion too, and the coverage table has all 22 laws (42,200 fits). Low rows in 415 of 420 data sets of the known failures, no alarm in 420 data sets of the ordinary laws.
 - 2027-01-01: cleverly-tmle PR 1398 has the results on the technical page. CI found two gaps at 51d1253b, an undocumented set of parameters and a missing table row with its test; 393e084c and 711143f3 close them. Total for the row: no blocker, 2 majors, 5 minors, 1 repair run.
+- 2027-01-01: the [reading](ci-reading.md) of three small commits for CI: clear.
