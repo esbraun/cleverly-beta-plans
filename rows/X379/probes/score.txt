@@ -1,7 +1,0 @@
--4 0.1 Counter({'accepted': 200}) 1.89681603757208e-11
--4 0.3 Counter({'accepted': 200}) 4.605205106145149e-13
--7 0.3 Counter({'accepted': 200}) 3.638866985511413e-12
--9 0.3 Counter({'accepted': 200}) 4.8091530757687906e-12
--7 0.1 Counter({'singular': 200}) 0
--9 0.1 Counter({'singular': 200}) 0
-LP agreement 972

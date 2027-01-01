@@ -1,6 +1,0 @@
-Haswell ctmle-oat-per-arm-parametric 138 {'ParametricOutcome': 58, 'ParametricMechanism': 122} 23.125
-Haswell ctmle-oat-per-arm-parametric-crossfit 111 {'ParametricOutcome': 304, 'ParametricMechanism': 338} 10.984
-Haswell ctmle-oat-per-arm-parametric-extensions 252 {'ParametricOutcome': 150, 'ParametricMechanism': 304, 'ShippedOutcome': 6} 25.922
-Sandybridge ctmle-oat-per-arm-parametric 138 {'ParametricOutcome': 58, 'ParametricMechanism': 122} 24.938
-Sandybridge ctmle-oat-per-arm-parametric-crossfit 111 {'ParametricOutcome': 304, 'ParametricMechanism': 338} 11.094
-Sandybridge ctmle-oat-per-arm-parametric-extensions 252 {'ParametricOutcome': 150, 'ParametricMechanism': 304, 'ShippedOutcome': 6} 23.797
