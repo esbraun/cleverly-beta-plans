@@ -1,0 +1,32 @@
+Initial and resumed pytest groups, including overlaps and the interrupted extra modules
+broad 2292 completed 2290 passes 0 skips 2 failures 0 errors
+group2 506 completed 506 passes 0 skips 0 failures 0 errors
+group3 715 completed 713 passes 0 skips 0 failures 2 errors
+resume1 1230 completed 1230 passes 0 skips 0 failures 0 errors
+resume2 240 completed 240 passes 0 skips 0 failures 0 errors
+resume3 1989 completed 1972 passes 16 skips 1 failures 0 errors
+resume4 507 completed 507 passes 0 skips 0 failures 0 errors
+resume5 261 completed 260 passes 1 skips 0 failures 0 errors
+resume6 385 completed 385 passes 0 skips 0 failures 0 errors
+Filtered caller set excluding the two focused modules, before individual reruns
+Wanted 7689 missing 0
+Statuses before targeted reruns
+Counter({'.': 7669, 's': 17, 'F': 3})
+tests/unit/test_adaptive_iptw_repeats.py::TestTheMedianRule::test_the_variance_is_the_median_of_within_plus_displacement[odd]
+tests/unit/test_adaptive_iptw_repeats.py::TestTheMedianRule::test_the_variance_is_the_median_of_within_plus_displacement[even]
+tests/unit/test_static_rr_interval.py::test_weights
+ac 96 passed, 123 warnings in 28.63s
+repeat 139 passed, 21 warnings in 98.70s (0:01:38)
+rr 24 passed, 29 warnings in 24.22s
+base.rr 1 passed, 4 warnings in 0.92s
+medians 3 failed, 2 warnings in 5.10s
+base.medians 3 passed, 2 warnings in 5.84s
+ledger 634 passed in 24.70s
+static 2 failed, 12415 passed, 1 skipped in 244.04s (0:04:04)
+base.static 2 failed in 28.06s
+All checks passed!
+4145 files already formatted
+Success: no issues found in 418 source files
+PASS
+Identical BASE and build comparison output
+c2352372dfeb7803c984342df0ae84be0f8e7a719c478679865dacb95d296bf4

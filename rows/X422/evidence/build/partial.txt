@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- tmle/.venv/bin/python
+rootdir: tmle
+configfile: pyproject.toml
+plugins: platformdirs-4.14.5, xdist-3.8.0
+collecting ... collected 8008 items
+
+tests/unit/test_arm_label_invariance.py::test_every_engine_resolves_the_label[TMLE] PASSED [  0%]
+tests/unit/test_arm_label_invariance.py::test_every_engine_resolves_the_label[CTMLE] PASSED [  0%]
+tests/unit/test_arm_label_invariance.py::test_every_engine_resolves_the_label[DRTMLE] PASSED [  0%]
+tests/unit/test_arm_label_invariance.py::test_every_engine_resolves_the_label[AdaptiveIPTW] PASSED [  1%]
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[one_step] PASSED [  1%]
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[drtmle] PASSED [  1%]
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[ctmle] PASSED [  2%]
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[adaptive_iptw] PASSED [  2%]
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[two_phase] PASSED [  2%]
+tests/unit/test_assessment_audit_x178.py::test_an_evalue_row_is_a_refit_exactly_when_its_ratio_fits_a_learner[adaptive_iptw] PASSED [  3%]
+tests/unit/test_assessment_audit_x178.py::test_the_default_run_defers_a_refitting_evalue_and_fits_nothing[drtmle] PASSED [  3%]
+tests/unit/test_assessment_audit_x178.py::test_the_default_run_defers_a_refitting_evalue_and_fits_nothing[adaptive_iptw] PASSED [  3%]
+tests/unit/test_assessment_audit_x178.py::test_every_filed_answer_copies_without_duplicating_the_fit[iptw_known] PASSED [  3%]
+tests/unit/test_assessment_cache_budget.py::test_an_adaptive_iptw_derived_ratio_is_pinned PASSED [  4%]
+tests/unit/test_band_rerun.py::test_every_planned_study_smokes_on_the_smoke_stream[adaptive-iptw] 
+
+=============================== warnings summary ===============================
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[one_step]
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[drtmle]
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[ctmle]
+  tmle/src/cleverly/estimators/tmle.py:3293: PositivityWarning: 6.0% of units have an estimated treatment probability outside the truncation bounds [0.06673, 0.9333] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[one_step]
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[two_phase]
+  tmle/src/cleverly/estimators/tmle.py:3252: OutcomeTailWarning: Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label.
+    return resolved._fit_prepared(prepared)
+
+tests/unit/test_arm_leverage.py::test_each_estimator_of_the_scope_takes_the_correction_and_the_label[adaptive_iptw]
+  tmle/src/cleverly/estimators/tmle.py:7006: ConvergenceWarning: AdaptiveIPTW stopped at max_iter=20 before the relative score reached tol=1e-10 for ['0']. A refit of the reduced regression on each tilted propensity moves the score, and a flexible learner can keep it above the tolerance. The score check reports it.
+    estimates, fluctuations, detail = retarget()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ lean checkout =================================
+15327 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+tmlesite-packages/numpy/_core/_ufunc_config.py:486: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+================== 14 passed, 6 warnings in 161.04s (0:02:41) ==================
+exit 2

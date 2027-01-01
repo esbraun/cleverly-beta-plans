@@ -1,0 +1,11 @@
+AssertionError: (24, 'atmle', 'ordinary', 'note one-follower shift')
+@@ -14 +14 @@
+-24 atmle ordinary note one-follower shift pass
++24 atmle shift measured, no unchecked note
+@@ -32 +32 @@
+-cases 653 records 2144
++cases 253 records 784
+src/cleverly/__init__.py
+253 cases 784 estimate records 311 distinct texts
+codes [('experimental', 44), ('few_clusters', 26), ('few_events', 272), ('few_rows', 237), ('heavy_tail', 12), ('limits_bind', 15), ('not_solved', 19), ('poor_overlap', 125), ('same_rows', 382)]
+unmapped keys []

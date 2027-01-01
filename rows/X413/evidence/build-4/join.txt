@@ -1,0 +1,33 @@
+TMLE                   half   1275.1 shift  1.474 limit  3.326 on the estimate ['poor_overlap', 'limits_bind']
+   plan's script on it 1275.1 1.478
+AdaptiveIPTW default   half   1458.1 shift  1.408 limit 44.741 on the estimate ['poor_overlap', 'limits_bind']
+AdaptiveIPTW one_step  half   1275.1 shift  1.852 limit  4.553 on the estimate ['poor_overlap', 'limits_bind']
+DRTMLE                 half   1275.1 shift  1.593 limit  3.596 on the estimate ['poor_overlap', 'limits_bind']
+LTMLE one visit        half   1275.1 shift  1.853 limit  4.581 on the estimate ['poor_overlap', 'limits_bind', 'limits_bind']
+LTMLE builder (42.39455665827175, 1.6489035131266108) | plan chance 42.39455665827307 1.6493158936540335 true expected 74.25000000000539 ['poor_overlap']
+missingness shape (2000, 2)
+TMLE builder {'arm 0': (842.7490123025184, 0.0628598670630864), 'arm 1': (42.39455665827169, 1.468563180343555)} (Caution(name='fit_setting', code='same_rows', count=None, line=None, where='in-sample learner', share=None), Caution(name='thin_data', code='poor_overlap', count=1.468563180343555, line=1, where='arm 1', share=0.05162103959961776), Caution(name='thin_data', code='few_rows', count=8.675668682525702, line=160.0, where='ey1 arm', share=None))
+rho 1.0 cells 2000
+rho 1.0 cells 2000
+rho 0.48826496547293335 cells 996
+rho 0.2429999883475157 cells 2000
+cluster {'arm 0': (25.86, 0.96), 'arm 1': (13.859, 1.646)}
+cluster {'arm 0': (25.86, 0.96), 'arm 1': (13.859, 1.646)}
+weights [('limits_bind', 'arm 0', 0.72768), ('limits_bind', 'arm 1', 5.7962), ('poor_overlap', 'arm 1', 2.78206)] [('limits_bind', 'arm 0', 0.72768), ('limits_bind', 'arm 1', 5.7962), ('poor_overlap', 'arm 1', 2.78206)]
+one ey1 shift True large [] numerators 1
+continuous ey1 shift True large [] numerators 1
+clusters ey1 shift True large [] numerators 1
+without labels ey1 shift True large [] numerators 1
+multi ey[0.0] shift True large [] numerators 1
+multi ey[1.0] shift True large [] numerators 1
+multi ey[2.0] shift True large [] numerators 1
+1 visits ey_regimen[always] shift True large [] numerators 1
+2 visits ey_regimen[always] shift True large [] numerators 2
+furthest 0.5
+arm counts 2
+ate [('1', 0.5)]
+ey1 [('1', 0.5)]
+ey0 [('1', 0.5)]
+SE 0.007111489507362111 [('poor_overlap', 1.5343949005761044), ('limits_bind', 3.4630872116392064)]
+SE 1.936491673105645e-06 [('poor_overlap', 5634.846453068947), ('limits_bind', 12717.693915592978)]
+SE 0.09682458365518545 []

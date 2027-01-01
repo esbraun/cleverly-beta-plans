@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: parts 1 and 2 built, reviewed and repaired (codex/x413-repair, d78172a3); study cleared; part 3 being built; waits for X385; statistical
+status: parts 1 and 2 built, reviewed and repaired (codex/x413-repair, d78172a3); part 3 joined with them (codex/x413-part3, 37bf3f39), its last points being built; waits for X385; statistical
 owner: cloud thread "Plan named cautions for results"
-next: `caution_counts` runs on Google by its [brief](runner-brief.md); part 3 (codex/x413-part3, 4faa773c) is being joined with the repair, takes the points of the [second reading](build-review-2b.md) and the [answers](build-answers-3.md), then its review
+next: `caution_counts` runs on Google by its [brief](runner-brief.md); part 3 takes the head of PR 1392 and the [answers](build-answers-3.md), then its review and the whole suite
 ---
 
 ## Log
@@ -24,3 +24,4 @@ next: `caution_counts` runs on Google by its [brief](runner-brief.md); part 3 (c
 - 2027-01-01: [part 3](build-report-3.md) is built at 4faa773c, with no changed number in 830 replayed fits. Its six questions are [answered](build-answers-3.md): one line of the mapping was wrong, and no interval changes.
 - 2027-01-01: `caution_counts` runs on Google since about 21:50Z. G1 and G2 take 0.229 CPU-seconds per draw, three times the plan's guess. Timed on development draws, all laws need about 6 CPU-hours, and about 10 if each ran to its cap ([cost](evidence/study-cost/cost.txt)). The limit of 15 stays, decided before any result was read.
 - 2027-01-01: the exported status is settled: every shown interval exports `influence_curve`, and what the eight old names said is in the cautions. A blip projection with few rows carries no caution yet. Both go into the join ([answers 7 and 8](build-answers-3.md)).
+- 2027-01-01: Part 3 is joined with the repaired parts 1 and 2 at 37bf3f39 ([report](build-report.md)). Three tests failed once at 67% of a run and could not be named, so the whole suite runs again on the last commit.
