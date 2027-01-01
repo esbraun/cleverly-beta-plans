@@ -1,8 +1,8 @@
 ---
 title: Default test of the hazard walk reads the coding of a working model
-status: free
-owner: none
-next: plan
+status: plan rev 1, waiting for independent review
+owner: local builds (plan)
+next: independent review of [plan.md](plan.md), then its Google check
 ---
 
 ## Log

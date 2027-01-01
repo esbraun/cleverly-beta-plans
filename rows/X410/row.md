@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Do not let the rounding of the node cuts narrow an interval](scope.md)
-status: free; statistical
+status: being planned; statistical
 owner: local builds (plan)
-next: look for an ordinary design that shows it, then plan ([scope](scope.md))
+next: the plan, then its independent review
 ---
 
 ## Log
