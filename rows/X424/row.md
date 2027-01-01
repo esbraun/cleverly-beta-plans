@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Cover the exact change of the PAF when few responders share one outcome](scope.md)
-status: clearance of plan rev 2 withdrawn, waits for rev 3; statistical
+status: plan rev 3 waiting for independent review; statistical
 owner: local builds (plan)
-next: rev 3 by [this reading](independent-plan-review-rev2-withdrawn.md), then another reading. Eric is asked whether to amend or to withhold the interval. No build and no study before it
+next: independent reading of [rev 3](plan.md). No build and no study before it
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: rev 3 by [this reading](independent-plan-review-rev2-withdrawn.md), then a
 - 2027-01-01: [challenge checked](independent-plan-review-check.md). Confirmed B1 skipped direction and M1 missing extrap study cell. [Rev 2](plan.md) changes the rule and awaits a second reading. Google estimate .637 CPU-hours.
 - 2027-01-01: [second reading](independent-plan-review-rev2.md): plan rev 2 and its study design cleared, 0 blockers, 0 majors, 2 minors. It ships without the clustered fits, which are now X428.
 - 2027-01-01: the clearance of rev 2 is [withdrawn](independent-plan-review-rev2-withdrawn.md): the formula removes the initial prediction where the reported mean holds the targeted one. With 5 folds it covers .840 at `extrap`. A tested repair covers .962. The build was stopped.
+- 2027-01-01: [Plan rev 3](plan.md) ([report](amendment-report-3.md)) takes the fitted part from the two targeted solves. With five folds extrap covers 481 of 500 (main 298). Eric chose to amend once more instead of withholding the interval. Weak places it names: no responder with unequal weights 39 of 46, and one responder of each outcome under a wrong outcome model 0 of 6.

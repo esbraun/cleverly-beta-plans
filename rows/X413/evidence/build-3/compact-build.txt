@@ -1,0 +1,74 @@
+tmle src/cleverly/__init__.py
+caught variance
+caught refusal
+caught warning
+caught licence
+caught verdict
+caught five changes through capture
+0 ordinary 0.91
+10 replicate_ipsi_brr 3.86
+20 iptw_missing 4.94
+30 known_score 6.34
+40 learned_rule 7.42
+50 projection+ctmle_oat+log_ratio 8.59
+60 learned_rule+repeats 14.2
+70 optimal_rule+stacked 15.59
+80 drtmle+composite 18.25
+90 msm+missing 19.47
+100 per_arm+constant_arm 21.02
+110 ltmle_known_sample_weights 22.62
+120 ltmle_policy_weighted 29.77
+130 ltmle_hazard_time_varying_multinode 36.28
+140 att 38.64
+150 ctmle_derivative 41.72
+160 cate_projection 42.91
+170 longitudinal_msm 43.69
+180 continuous_survival 46.83
+190 mtp/band/density 49.0
+200 shift+tuned+missing 49.86
+210 continuous_longitudinal 57.31
+220 blip_projection 58.06
+230 exposure_ranking_ctmle 60.8
+240 riesz:analytic-mtp 62.56
+250 riesz:direct-contrast 80.77
+260 sample-7 82.19
+270 sample-17 84.88
+280 sample-27 86.86
+290 sample-37 88.89
+300 sample-47 90.14
+310 sample-57 93.02
+320 sample-67 94.92
+330 sample-77 96.91
+340 sample-87 97.8
+350 sample-97 100.58
+360 sample-107 102.31
+370 sample-117 104.55
+380 sample-127 106.31
+390 sample-137 108.81
+400 sample-147 110.77
+410 sample-157 111.81
+420 sample-167 113.78
+430 sample-177 116.5
+440 sample-187 118.81
+450 sample-197 119.92
+460 sample-207 122.28
+470 sample-217 124.25
+480 sample-227 126.23
+490 sample-237 127.36
+500 sample-247 129.92
+510 sample-257 132.05
+520 sample-267 134.19
+530 sample-277 135.22
+540 sample-287 138.28
+550 sample-297 140.06
+560 sample-307 141.78
+570 sample-317 143.42
+580 sample-327 146.03
+590 sample-337 148.38
+600 sample-347 149.86
+610 sample-357 151.98
+620 sample-367 154.45
+630 sample-377 156.42
+640 sample-387 157.52
+650 sample-397 160.03
+finished 653 160.52

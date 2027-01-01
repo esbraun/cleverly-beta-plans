@@ -1,0 +1,5 @@
+src/cleverly/__init__.py
+None The ATE fit is not cross-fitted, which no study measures in this configuration.
+[]
+(0.45, 0.55) The ATE fit is not cross-fitted, which no study measures in this configuration. The ATE fit truncates the treatment mechanism at a fixed g_bounds narrower than the studies ran and than the default at this sample size, which leaves a first-order remainder the interval does not include; keep g_bounds='auto' or a bound at least as wide.
+[]
