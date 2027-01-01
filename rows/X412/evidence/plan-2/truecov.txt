@@ -1,4 +1,0 @@
-== cancel: data sets 400, usable 400, true coverage 0.620 []
-== poor1000_ate: data sets 400, usable 400, true coverage 0.990 []
-== good1000_rr: data sets 400, usable 400, true coverage 0.953 []
-== opposite: data sets 400, usable 400, true coverage 0.682 []

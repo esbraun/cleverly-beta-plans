@@ -1,3 +1,0 @@
-True ValueError False inside baseline stratum S=True: a cross-fitting fold has no trainable rows
-record after translation True
-0.01333 0.99534
