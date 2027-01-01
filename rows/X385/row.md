@@ -33,6 +33,7 @@ next: revise the plan for ratios ([X352 overlap](evidence-review/x352-overlap/RE
 - 2026-12-31: the first replay stopped `learned-rule-fold-covariance` at draw 350, which an [older check hides on both sides](evidence-review/withheld-draws/README.md). A [third run](replay/runner-brief.md#the-third-run) takes it, after the first run's queue ends.
 - 2026-12-31: the driver of the third run was read independently (1 major, 2 minors) and [repaired](evidence-review/withheld-draws/README.md). The reading also found a rounding fault in the package, fixed at `ea5f5ec6bfba`.
 - 2027-01-01: the third run stopped both studies in the pair stage. Their [reading](evidence-review/third-run/README.md): every gate of `learned-rule-optimal-regret` holds, and `learned-rule-fold-covariance` waits for its remaining draws.
+- 2027-01-01: [first reading of the first run](evidence-review/first-run/README.md): all 110 gates of 14 studies hold. Nine study readers still need the repair.
 - 2026-12-31: the [reading](scale-reading.md) of `ea5f5ec6`, which gives a constant arm main's rounding scale back: clear.
 - 2027-01-01: main with X352 is merged at `ed1d27b30308`. The rule would hide ratio intervals that X352 corrects and that cover .984 ([finding](evidence-review/x352-overlap/README.md)).
 - 2027-01-01: the second replay run is read ([reading](evidence-review/second-run/README.md)). One gate of `few-cluster-floor-cross-fitted-ltmle` turns when hidden intervals count as misses (923 of 1,000); those shown cover .933. All others hold.

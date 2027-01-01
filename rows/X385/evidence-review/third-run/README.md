@@ -25,6 +25,16 @@ The pair stage exists to show that the rule is the only thing that changes a fla
 - [screen_rate.py](screen_rate.py) gives the likely answer. It loses the flagged draws of the screen and the same share of the rest, at random, five times ([output](fold-screen-rate.out)). **Left out**, every gate holds. **As misses**, ten turn in all five: two `constant_effect__none`, two `no_effect_500_rows`, three `strata`, two `levels` and `five_splits`. `stacked` turns in three of five. This is an estimate, not a verdict.
 - The random choice is fair only if flagged draws cover about as often as others. In the gates and limits that read the value of the learned rule, the flagged draws' committed intervals cover 103 of 110 times (.94; several intervals share a draw). So the rule hides intervals here that are about as good as the rest. It hides about 4% of them with strata, 3% with levels, 1.5% with five splits and 1% or less elsewhere.
 - Fitting every registered draw costs about 110 CPU-hours, most of it for streams without a flag or with one in 400. [fold_extend.py](fold_extend.py) fits the eight streams with a rate near 1% or more, or with a gate of 2,000 draws: about 23 CPU-hours, cap 30. It repeated 548 draws of the screen, all flagged ones among them, with 0 differences. The other streams are reported with their screen rate and bound. Their gates are not called exact.
+- **Six streams are done** (at 17:33 UTC; the primary one, `stacked`, `clusters_200`, `strata`, `levels`, `no_effect_500_rows`). [fold_cells.py](fold_cells.py) refits every flagged property draw on the built package and keeps the status of each estimate, because the rule hides an estimate, not a draw. [fold_cells_read.py](fold_cells_read.py) then reads the gates. Left out, all 10 hold. As misses, 5 turn:
+
+| gate | draws | hidden | as misses |
+| --- | --- | --- | --- |
+| `no_effect_500_rows`, `value` / `none` / `all` | 30,000 | 433 (1.4%) | holds / turns / turns |
+| `strata`, `value` / `value_w2_0` / `value_w2_1` | 12,000 | 42 (0.4%) / 211 (1.8%) / 236 (2.0%) | holds / turns / turns |
+| `levels`, `value_z0` / `value_z1` | 8,000 | 197 (2.5%) / 70 (0.9%) | turns / holds |
+| `clusters_200`, `value` | 8,000 | 34 (0.4%) | holds |
+| `stacked`, `value` | 8,000 | 27 (0.3%) | holds |
+
 - The exact readings of the eight streams use the driver's `Study.read`, with the same rule as above.
 
 The three ledgers must name this cost beside their sum.

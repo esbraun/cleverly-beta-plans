@@ -1,0 +1,40 @@
+main src/cleverly/__init__.py verified
+repeats 3 ('rr', 'ate')
+[('ate', 'identity', False), ('rr', 'log_skew_t', True)]
+['For rr, few rows of one arm without the outcome can skew the log risk ratio. The interval widens one side and the test inverts it.']
+reloaded
+[('ate', 'identity', False), ('rr', 'log_skew_t', True)]
+['For rr, few rows of one arm without the outcome can skew the log risk ratio. The interval widens one side and the test inverts it.']
+repeats 3 ('rr', 'par')
+[('par', 'skew_t', False), ('rr', 'log_skew_t', True)]
+ValueError two notes share a code: ['outcome_assumption', 'spread_scale', 'skew_widened', 'skew_widened', 'curve_t', 'repeated_splits']
+repeats 3 ('rr', 'paf')
+[('paf', 'skew_t', False), ('rr', 'log_skew_t', True)]
+ValueError two notes share a code: ['outcome_assumption', 'spread_scale', 'skew_widened', 'skew_widened', 'curve_t', 'repeated_splits']
+repeats 3 ('rr', 'ate', 'par', 'paf')
+[('ate', 'identity', False), ('par', 'skew_t', False), ('paf', 'skew_t', False), ('rr', 'log_skew_t', True)]
+ValueError two notes share a code: ['outcome_assumption', 'spread_scale', 'skew_widened', 'skew_widened', 'curve_t', 'repeated_splits']
+repeats 1 ('rr', 'ate')
+[('ate', 'skew_t', False), ('rr', 'log_skew_t', True)]
+ValueError two notes share a code: ['outcome_assumption', 'spread_scale', 'skew_widened', 'skew_widened', 'curve_t']
+repeats 1 ('rr', 'par')
+[('par', 'skew_t', False), ('rr', 'log_skew_t', True)]
+ValueError two notes share a code: ['outcome_assumption', 'spread_scale', 'skew_widened', 'skew_widened', 'curve_t']
+repeats 1 ('rr', 'paf')
+[('paf', 'skew_t', False), ('rr', 'log_skew_t', True)]
+ValueError two notes share a code: ['outcome_assumption', 'spread_scale', 'skew_widened', 'skew_widened', 'curve_t']
+repeats 1 ('rr', 'ate', 'par', 'paf')
+[('ate', 'skew_t', False), ('par', 'skew_t', False), ('paf', 'skew_t', False), ('rr', 'log_skew_t', True)]
+ValueError two notes share a code: ['outcome_assumption', 'spread_scale', 'skew_widened', 'skew_widened', 'curve_t']
+arm targets 1 ATE has components True
+[('ate', 'skew_t', False), ('att', 'identity', False), ('atc', 'identity', False), ('ey[0]', 'range_logit', False), ('ey[1]', 'range_logit', False), ('rr', 'log_skew_t', True), ('or', 'log', False)]
+ValueError two notes share a code: ['outcome_assumption', 'spread_scale', 'interval_scale', 'skew_widened', 'skew_widened', 'curve_t']
+arm targets 3 ATE has components False
+[('ate', 'identity', False), ('att', 'identity', False), ('atc', 'identity', False), ('ey[0]', 'range_logit', False), ('ey[1]', 'range_logit', False), ('rr', 'log_skew_t', True), ('or', 'log', False)]
+['For rr, few rows of one arm without the outcome can skew the log risk ratio. The interval widens one side and the test inverts it.']
+[('ey_regime[always 0]', 'range_logit', False), ('ey_regime[rare]', 'range_logit', False), ('ate_regime[rare vs always 0]', 'skew_t', False)]
+['The interval of ate_regime[rare vs always 0] is built from a t distribution with the degrees of freedom in the df column, which widens it when a few rows carry most of the uncertainty, and it is widened further on the side where overlap or strong correlation between the two means makes misses more likely, so it need not be centred on the estimate. The p-value is the level at which the interval would just reach the null value.']
+derived policy ratio log_skew_t False ['ey_regime[always 0]', 'ey_regime[rare]', 'ate_regime[rare vs always 0]']
+estimand(s) ['rr'] do not belong to a fit that declares interventions=
+[('ey_med[a=1,m=1]', 'identity', False), ('ey_med[a=1,m=0]', 'identity', False), ('ey_med[a=0,m=0]', 'identity', False), ('ide_rr', 'log', False), ('iie_rr', 'log_skew_t', False), ('ite_rr', 'log', False)]
+['The interval of iie_rr is built from a t distribution with the degrees of freedom in the df column, which widens it when a few rows carry most of the uncertainty, and it is widened further on the side where few outcomes deciding the contrast because the policies share rows makes misses more likely, so it need not be centred on the estimate. The p-value is the level at which the interval would just reach the null value.']
