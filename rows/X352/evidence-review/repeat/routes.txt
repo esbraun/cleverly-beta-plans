@@ -1,9 +1,0 @@
-tilt residual, outcome 1 seen, and missing: [1.9] [0.15]
-splits .8, 1, 1.2: log ratio 0.05407, paf 0.070, R - paf 0.280; curve alone: paf 0.050, R - paf 0.200
-repeats 1 one-name covariance over variance - 1: -3.3e-16
-   contrast of paf and par ('paf', 'par') accepted: experimental added part 0.0 record False skew False
-   contrast of policy difference and a mean ('ate_regime[rule vs always 1]', 'ey_regime[always 1]') accepted: experimental added part 0.0 record False skew False
-repeats 3 one-name covariance over variance - 1: 2.2e-16
-   contrast of paf and par ('paf', 'par') accepted: experimental added part 0.0 record False skew False
-   contrast of policy difference and a mean ('ate_regime[rule vs always 1]', 'ey_regime[always 1]') accepted: experimental added part 0.0 record False skew False
-(function: 'Callable[[FloatArray], float]', names: 'Sequence[str]', *, name: 'str | None' = None, scale: 'Scale' = 'difference', gradient: 'Callable[[FloatArray], FloatArray] | None' = None, transform: 'Transform | None' = None) -> 'ParameterEstimate'

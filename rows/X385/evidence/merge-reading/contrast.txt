@@ -1,0 +1,8 @@
+level 16 influence_curve returned True leaves 0
+ordinary 16 influence_curve returned False leaves 0
+incidence 16 influence_curve returned False leaves 2
+totals 32 constant_node_plugin
+two screens 16 constant_node_plugin returned False leaves 2
+totals 32 constant_node_plugin
+forced overlap 16 veto and control
+helper returns [1352, 1358, 1363, 1364, 1398, 1399]

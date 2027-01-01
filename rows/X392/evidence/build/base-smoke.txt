@@ -1,8 +1,0 @@
-0 equal10 39 0 40 [{'std_error': 0.12056864840739646, 'trigger': ''}]
-1 equal10_arms 39 0 40 [{'std_error': 0.09846110869826621, 'trigger': ''}]
-2 equal10_crd 39 0 40 [{'std_error': 0.11094510428839136, 'trigger': ''}]
-3 equal10_share 39 0 40 [{'std_error': 0.1286452884601785, 'trigger': ''}]
-4 unequal_arms 39 0 40 [{'std_error': 0.14770526901931208, 'trigger': ''}]
-5 unequal_informative 39 0 40 [{'std_error': 0.13802849120121802, 'trigger': ''}]
-6 unequal_share 10 1 40 [{'std_error': 0.4519916702437807, 'trigger': 'other'}]
-identical points 280 unchanged estimated rows 140

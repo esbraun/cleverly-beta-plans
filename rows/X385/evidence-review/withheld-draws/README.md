@@ -35,6 +35,14 @@ Such a draw is a **flagged draw, not a failure and not a reason to stop**. No ga
 
    The running replay is not restarted. It stops these studies and finishes the others. The changed driver runs the three studies in a second run, with its own directory and limit ([brief](../../replay/runner-brief.md#the-second-run)). A first, more general version was read independently ([reading](limits-reading.md)). This smaller one replaces it.
 
+8. **A draw whose interval an older check hides as well is not a loss.** Draw 350 of `learned-rule-fold-covariance` (cell `exceptional`) stopped the first run. The estimate has the status `separated_score_plugin`, which BASE gives it with the rule off too: .563655 with standard error .020025 both times, and no flag of this row's rule. The study is older than that check, so its reader refuses the estimate at BASE already. This row changes nothing there.
+   - The route is open to a study named in `EARLIER` of [withheld.py](withheld.py), today this one alone. Such a study makes every fit of a draw before it reads the first estimate ([`measured`](https://github.com/esbraun/cleverly-tmle/blob/edd7cb45/tests/studies/_learned_rule_fold_covariance_law.py)), so no flag can come after the error. Check that before a study is added.
+   - Both sides must refuse the same estimate, with the same status, the same two numbers and the same sample seeds. The draw is recorded as `earlier`. It counts as a loss only if the rule flags another part of the draw. The band family can't take this route. All else stays a stop, also a draw where the older check shows up on one side only.
+   - The committed verdicts at BASE stay as they are. Whether that older check moves this study was a question of its own row, not of this one.
+   - The extension fits once with the rule off and stops if the rule also hits the refused estimate, because that hit can change which reason comes first.
+   - "No hit, no change" had one exception, found by an independent reading of the driver. `constant_last_outcome` had come to judge rounding against the scored rows alone, so an arm whose outcomes differ by 1e-15 beside outcomes near 1 lost the withheld status that BASE gives it. That was a fault: the plan leaves a wholly constant visit to X345's rule. PR 1392 at `ea5f5ec6bfba` has BASE's scale back, with a test. The frozen injection keeps the fault. It can only show an interval that BASE and the package withhold, so it hides no loss that the rule causes.
+   - [Tests](../../replay/test_earlier.py). Draw 350 of all 28 streams ran through the driver on both sides. The one of `exceptional` came out unaffected.
+
 ## Restart after draw 23 (history)
 
 The driver changes, so its stamp does, and the run starts again. Only 113 CPU-seconds are lost. The reduction for [sampled gates](../sampled-gates/README.md) goes in the same commit. Add draw 23 to the smoke run: it must be recorded as withheld, and its rule-off fit must finish.

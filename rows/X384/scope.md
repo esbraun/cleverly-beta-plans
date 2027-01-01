@@ -17,7 +17,7 @@ After X334 a flagged median with several nodes says so in its label. With one no
 
 | repeated fit | covers | repaired by |
 | --- | --- | --- |
-| `paf` of `TMLE`, 5 folds, 3 splits, a treated side without events ([paf_median.txt](../X352/evidence/paf_median.txt)) | .878 of 1,000 fits, .801 of the 613 `supported` ones | [X352](../X352/plan.md), which takes complete variances into the median. 1.000 in its trial |
+| `paf` of `TMLE`, 5 folds, 3 splits, a treated side without events ([paf_median.txt](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/evidence/paf_median.txt)) | .878 of 1,000 fits, .801 of the 613 `supported` ones | [X352](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/plan.md), which takes complete variances into the median. 1.000 in its trial |
 | two policies in `AdaptiveIPTW` with a declared treatment chance, 5 splits ([X396](../X396/scope.md)) | .862 of 600 fits, all `supported` | nobody yet |
 | a rule against a static arm in `TMLE`, 3 splits | see the table above | nobody yet. It reads `experimental`: no registered row covers it |
 

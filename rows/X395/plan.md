@@ -17,7 +17,7 @@ I means `inference/influence.py`, B means `estimators/base.py`.
 | locator | use |
 | --- | --- |
 | [Scope](scope.md) and [original fits](evidence/static_near_one.py), sets a–c | laws and severity criterion |
-| [X352 rev 12](../X352/plan.md) §§1–3, T2, [static sums](../X352/evidence/static_arms.py), [sparse fits](../X352/evidence/static_sparse.txt) | shared-policy boundary, planned interval machinery, previous evidence |
+| [X352 rev 12](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/plan.md) §§1–3, T2, [static sums](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/evidence/static_arms.py), [sparse fits](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/evidence/static_sparse.txt) | shared-policy boundary, planned interval machinery, previous evidence |
 | [X334](https://github.com/esbraun/cleverly-beta-plans/blob/8269e88d63/rows/X334/plan.md) §2, groups and reach | variance boundary. Its repair is pending |
 | `CLAUDE.md`, `docs/architecture-invariants.md` Theory and comparators, `docs/roadmap.md:227,366` | eligibility, testing, saved results. No X395 entry there at base |
 | `inference/delta.py:453,728`, I:1772,1823,2813,2873–2927 | implemented widening, chain rule, curve moments and df |

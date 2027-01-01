@@ -4,6 +4,7 @@ import csv
 import gzip
 import hashlib
 import json
+import math
 import platform
 import sqlite3
 import subprocess
@@ -73,7 +74,7 @@ def shards():
 
 
 def follow():
-    """The studies and the CPU limit of this second run, fixed by the commit."""
+    """The studies and the CPU limit of this third run, fixed by the commit."""
     return json.loads((HERE / "follow-up.json").read_text())
 
 
@@ -165,6 +166,33 @@ def verify_keys(s, path, done):
                 assert all(
                     f != simultaneous.FAMILY for f, _ in d["cells"] + d["outputs"]
                 )
+            if any("earlier" in d.get(side, {}) for side in ("on", "off")):
+                import withheld
+                from cleverly._inference_status import supplies_inference
+                from tests.studies.evidence import simultaneous
+
+                assert s["study"] in withheld.EARLIER and d["pair"]
+                assert all(
+                    f != simultaneous.FAMILY for f, _ in d["cells"] + d["outputs"]
+                )
+                assert d["flag"] == bool(d["on"]["hits"])
+                assert type(d["seed"]) is int
+                for side in (d["on"], d["off"]):
+                    earlier = side.get("earlier")
+                    assert isinstance(earlier, list) and len(earlier) == 4
+                    name, status, value, error = earlier
+                    assert isinstance(name, str) and name
+                    assert isinstance(status, str) and status not in withheld.RULE
+                    assert not supplies_inference(status)
+                    assert all(
+                        type(x) in (int, float) and math.isfinite(x)
+                        for x in (value, error)
+                    )
+                    assert not {"failure", "withheld", "band"}.intersection(side)
+                    assert side["rows"] == side["bands"] == []
+                    assert side.get("sample_seeds") == [d["seed"]]
+                    assert type(side["sample_seeds"][0]) is int
+                assert d["on"]["earlier"] == d["off"]["earlier"]
             pairs += d["pair"]
     assert not expected and pairs == done["pairs"]
 

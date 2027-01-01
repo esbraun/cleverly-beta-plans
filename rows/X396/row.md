@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [Give AdaptiveIPTW contrasts of two policies the hidden variance](scope.md)
-status: plan rev 2 cleared by independent review; statistical, with X384
-owner: local builds (plan), branch codex/x396-plan
-next: the build, after X352 is merged, from the [plan](plan.md) on main
-hold: no build until X352 is merged
+status: built and reviewed, X396 and X384 together; the screen may run; statistical
+owner: cleverly-tmle branch claude/project-thread-iozf8w (review and merge)
+next: run the screen ([brief](runner-brief.md)) and read commit a78ef735. Merge only after both, and after X352 is on main and taken in
 ---
 
 ## Log
@@ -20,3 +19,7 @@ hold: no build until X352 is merged
 - 2026-12-31: [reading of the amendment](independent-plan-review-repeat.md): cleared. All six findings are closed. One new minor finding, fixed in the plan by the reviewer: predictions that are 0 up to solver residue decided the added variance.
 - 2026-12-31: [reading](line-reading.md) of the line on predictions below 1e-8: right with a change. It also merges real risks (1e-9 and 9e-9) and jumps at 1e-8. Proposed: tie neighbours within max(1e-10, 1e-9 times the larger). `TMLE` on main meets the same case, on the wide side.
 - 2026-12-31: [ruling](independent-plan-review-repeat.md): the plan takes the tie within max(1e-10, 1e-9 times the larger). No row for `TMLE` on main.
+- 2026-12-31: the build starts from the reviewed branch of X352 (`aa07f609`), whose library code is final.
+- 2027-01-01: built on `codex/x396` at `b825d47a` ([report](../X396/build-report.md)). 15 of 15 planted faults are caught; 220 of 228 compared records are unchanged, and the other eight moved as explained. 16 registered cells move. The example in section 4E of the plan had a wrong number (.00493, not .00580).
+- 2027-01-01: [independent review](independent-review.md) of the build: 0 blockers, 0 majors, 4 minors. The rule is built as planned. Two minors closed by the reviewer in `a78ef735` (a test for the weights in the credit, one type), two are sentences for the commit after the screen. The screen's design is cleared. Its thin laws wait for the cautions of X413 and do not hold the merge.
+- 2027-01-01: the [reading](fix-reading.md) of the reviewer's fix `a78ef735`: clear.

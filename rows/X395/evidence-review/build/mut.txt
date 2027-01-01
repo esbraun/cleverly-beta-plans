@@ -1,0 +1,26 @@
+no change                        survives | 21 passed, 20 warnings in 16.72s
+median drops the mark            CAUGHT test_native_and_saved[3], test_split | 2 failed, 19 passed, 19 warnings in 17.79s
+inference not asked              CAUGHT test_withheld | 1 failed, 20 passed, 16 warnings in 17.56s
+replicates allowed               survives | 21 passed, 20 warnings in 17.77s
+wider t when on                  CAUGHT test_atoms[False], test_atoms[True], test_native_and_saved[1], test_native_and_saved[3], test_split, test_weights, test_score, test_endpoint, test_withheld, test_multi, test_strata, test_readers, test_tilt, test_union | 14 failed, 7 passed, 15 warnings in 14.75s
+stratum loses the mark           CAUGHT test_strata | 1 failed, 20 passed, 20 warnings in 15.93s
+fold mean loses the mark         survives | 21 passed, 20 warnings in 15.48s
+fold status loses the mark       survives | 21 passed, 20 warnings in 14.36s
+two-phase loses the mark         survives | 21 passed, 20 warnings in 14.83s
+iptw stratum loses the mark      survives | 21 passed, 20 warnings in 14.92s
+tilt loses the mark              CAUGHT test_tilt | 1 failed, 20 passed, 20 warnings in 16.21s
+diagnostic reset keeps the mark  survives | 21 passed, 20 warnings in 14.79s
+ratio() marks clusters           CAUGHT test_exclusions | 1 failed, 20 passed, 19 warnings in 14.37s
+ratio() marks odds ratios        survives | 21 passed, 20 warnings in 14.42s
+ratio() marks continuous         survives | 21 passed, 20 warnings in 16.33s
+native marks policies            survives | 21 passed, 20 warnings in 17.26s
+
+After the added tests:
+fold mean loses the mark         survives | 23 passed, 25 warnings in 16.97s
+fold status loses the mark       survives | 23 passed, 25 warnings in 15.56s
+two-phase loses the mark         CAUGHT test_routes | 1 failed, 22 passed, 25 warnings in 16.79s
+iptw stratum loses the mark      CAUGHT test_routes | 1 failed, 22 passed, 24 warnings in 14.76s
+diagnostic reset keeps the mark  CAUGHT test_other_ratios | 1 failed, 22 passed, 25 warnings in 16.06s
+ratio() marks odds ratios        CAUGHT test_other_ratios | 1 failed, 22 passed, 25 warnings in 15.36s
+ratio() marks continuous         CAUGHT test_other_ratios | 1 failed, 22 passed, 25 warnings in 15.68s
+native marks policies            survives | 23 passed, 25 warnings in 16.13s

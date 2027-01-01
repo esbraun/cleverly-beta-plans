@@ -1,0 +1,8 @@
+[("owner swapped","mass / owner.effective[keep, level]","mass / (zero if owner is one else one).effective[keep, level]"),
+("owner prediction swapped","owner.prediction[keep, level]","(zero if owner is one else one).prediction[keep, level]"),
+("no raw order","_reach(raw, mass, y, alpha),","0.0,"),
+("no z","(reach / total / z) ** 2","(reach / total) ** 2"),
+("credit drops weights","np.sum((weights * residual) ** 2)","np.sum(residual ** 2)"),
+("negative side dropped","((one, 1), (zero, -1))","((one, 1),)"),
+("no floor","max(0.0, (reach / total / z) ** 2 - credit)","(reach / total / z) ** 2 - credit"),
+("mass without weight","mass = weights * abs(delta[keep])","mass = abs(delta[keep])")]

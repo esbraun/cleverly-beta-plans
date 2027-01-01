@@ -1,0 +1,34 @@
+plain                      rr               influence_curve supported marked log_skew_t on formula ok untouched sides (False, True) 2|a|/s 12.53
+plain                      derived agrees True supported supported True
+plain saved                rr               influence_curve supported marked log_skew_t on formula ok untouched sides (False, True) 2|a|/s 12.53
+plain saved                derived agrees True supported supported True
+in sample                  rr               influence_curve supported marked log_skew_t on formula ok untouched sides (False, True) 2|a|/s 12.44
+in sample                  derived agrees True supported supported True
+fold targeting             rr               separated_score_plugin experimental marked log 2|a|/s 12.44
+fold targeting             derived agrees True experimental experimental True
+weights                    rr               influence_curve experimental marked log_skew_t on formula ok untouched sides (False, True) 2|a|/s 14.42
+weights                    derived agrees True experimental experimental True
+fold weights               rr               separated_score_plugin experimental marked log 2|a|/s 14.23
+fold weights               derived agrees True experimental experimental True
+cluster                    rr               influence_curve experimental UNMARKED log
+cluster                    derived agrees True experimental experimental True
+fold cluster               rr               separated_score_plugin experimental UNMARKED log 2|a|/s 12.44
+fold cluster               derived agrees True experimental experimental True
+missing                    rr               influence_curve experimental marked log_skew_t on formula ok untouched sides (False, True) 2|a|/s 11.92
+missing                    derived agrees True experimental experimental True
+drtmle                     CapabilityError: reduced_mechanism_residual_learner=None takes outcome_learner=, which is a classifier. The reduced regression g_{r,2} has a signed target, so it needs a regress
+drtmle insample missing    CapabilityError: reduced_mechanism_residual_learner=None takes outcome_learner=, which is a classifier. The reduced regression g_{r,2} has a signed target, so it needs a regress
+ctmle                      rr               working_mechanism_plugin experimental marked log 2|a|/s 12.47
+ctmle                      derived agrees True experimental experimental True
+iptw                       rr               estimated_mechanism_plugin experimental marked log 2|a|/s 12.76
+iptw                       derived agrees True experimental experimental True
+iptw known                 rr               influence_curve experimental marked log_skew_t on formula ok untouched sides (False, True) 2|a|/s 12.98
+iptw known                 derived agrees True experimental experimental True
+iptw known strata          DataError: baseline strata must also be adjustment covariates; add ['S'] to the adjustment set (adjustment= on PointTreatment, covariates= on CausalData.from_frame)
+strata                     DataError: baseline strata must also be adjustment covariates; add ['S'] to the adjustment set (adjustment= on PointTreatment, covariates= on CausalData.from_frame)
+strata fold                DataError: baseline strata must also be adjustment covariates; add ['S'] to the adjustment set (adjustment= on PointTreatment, covariates= on CausalData.from_frame)
+two phase                  CapabilityError: The declared sampling probability is 1 on rows not declared certain. A unit sampled with probability 1 is sampled with certainty: pass certain= a 0/1 column equ
+policy weighted            TypeError: TMLE.__init__() got an unexpected keyword argument 'variance'
+fractional Y               CapabilityError: outcome_learner=LogisticRegression is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() r
+gaussian                   CapabilityError: estimand(s) ['rr'] require a binary outcome (family='binomial'), but this fit has family='gaussian'. The risk ratio and odds ratio are not defined for a continu
+repeats 3 strata           DataError: baseline strata must also be adjustment covariates; add ['S'] to the adjustment set (adjustment= on PointTreatment, covariates= on CausalData.from_frame)

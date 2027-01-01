@@ -1,1 +1,0 @@
-shown truncated_cumulative_plugin

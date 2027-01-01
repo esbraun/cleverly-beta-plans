@@ -4,7 +4,8 @@ import math
 RULE = {"constant_node_plugin", "constant_arm_cell_plugin"}
 
 
-def refused(exc):
+def held(exc):
+    """The estimate a reader refused, or None when the error is something else."""
     from cleverly.exceptions import CapabilityError
     from cleverly.inference.influence import ParameterEstimate
 
@@ -20,22 +21,41 @@ def refused(exc):
             frames = frames[:-1]
         elif "is not defined here" not in str(exc):
             return None
-        held = frames[-1].f_locals.get("self")
-        while not isinstance(held, ParameterEstimate) and len(frames) > 1:
+        found = frames[-1].f_locals.get("self")
+        while not isinstance(found, ParameterEstimate) and len(frames) > 1:
             frames = frames[:-1]
-            held = frames[-1].f_locals.get("self")
+            found = frames[-1].f_locals.get("self")
     else:
         name = str(last.f_globals.get("__name__", ""))
         if not name.startswith("tests.studies.") or "a non-finite estimate or" not in str(exc):
             return None
-        held = last.f_locals.get("estimate")
-    if not isinstance(held, ParameterEstimate) or held.inference not in RULE:
+        found = last.f_locals.get("estimate")
+    if not isinstance(found, ParameterEstimate):
         return None
-    if not (math.isfinite(held.psi) and math.isfinite(held.plugin_std_error)):
+    if not (math.isfinite(found.psi) and math.isfinite(found.plugin_std_error)):
         return None
-    return held.name, held.inference
+    return found
 
 
+def refused(exc):
+    found = held(exc)
+    if found is None or found.inference not in RULE:
+        return None
+    return found.name, found.inference
+
+
+# Rule 8. A check that BASE already has withholds the estimate with the rule on and off.
+# Only for a study that makes every fit of a draw before it reads an estimate, so that no
+# flag of the draw can come after the error.
+EARLIER = {"learned-rule-fold-covariance"}
+
+
+def earlier(slug, exc):
+    """Name, status and numbers of an estimate that an older check withholds, else None."""
+    found = held(exc) if slug in EARLIER else None
+    if found is None or found.inference in RULE or found.supplies_inference:
+        return None
+    return [found.name, found.inference, float(found.psi), float(found.plugin_std_error)]
 
 
 # Rule 7. Three clustered studies write the diagnostic limits of a withheld interval.

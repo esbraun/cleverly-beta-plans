@@ -6,13 +6,81 @@ import sqlite3
 import time
 import warnings
 from collections import defaultdict
-from contextlib import closing
+from contextlib import closing, contextmanager
 from importlib import import_module
 from unittest.mock import patch
 
 import holds
 import inject
 import worker
+from worker import withheld
+
+
+class EstimateReads(dict):
+    """BASE fills this sink with the codes read by each target of one TMLE build."""
+
+    def __init__(self):
+        super().__init__()
+        self.hits = set()
+
+
+@contextmanager
+def track_hits(slug):
+    """Keep the intermediate level and stratum when names repeat within a draw."""
+    affected = set()
+    if slug not in withheld.EARLIER:
+        yield affected
+        return
+
+    tm = import_module("cleverly.estimators.tmle")
+    build = tm.TMLE._estimates_for
+
+    def estimates(self, data, *args, **kw):
+        reads = EstimateReads()
+        token = tm.READS_SINK.set(reads)
+        try:
+            result = build(self, data, *args, **kw)
+        finally:
+            tm.READS_SINK.reset(token)
+        if reads.hits:
+            index = kw.get("index")
+            for name in result:
+                if reads.hits.intersection(reads[name]):
+                    if index is not None:
+                        label = data.stratum_label(data.strata[index[0]])
+                        name = tm.stratum_alias(name, label)
+                    affected.add((kw.get("intermediate_value"), name))
+        return result
+
+    with patch.object(tm.TMLE, "_estimates_for", estimates):
+        yield affected
+
+
+def collision(affected, name, exc):
+    if not any(target == name for _, target in affected):
+        return False
+    if (None, name) in affected:
+        return True
+    # In the levels composition, measured reads the same names at each z.
+    tb = exc.__traceback__
+    while tb:
+        if tb.tb_frame.f_code.co_name == "measured":
+            return (tb.tb_frame.f_locals["z"], name) in affected
+        tb = tb.tb_next
+    raise RuntimeError(f"Missing intermediate level for {name}")
+
+
+def probe_codes(arms, *args, **kw):
+    """Save X385 hits before restoring the arm reads used by BASE."""
+    from cleverly.targets.base import READS_SINK
+
+    arms(*args, **kw)
+    if kw.get("hits") is not None:
+        reads = READS_SINK.get()
+        if isinstance(reads, EstimateReads):
+            reads.hits.update(kw["hits"])
+        kw["hits"].clear()
+    return arms(*args, **dict(kw, outcome=None, hits=None))
 
 
 def observe_only():
@@ -46,10 +114,7 @@ def observe_only():
         return ()
 
     def codes(*args, **kw):
-        arms(*args, **kw)
-        if kw.get("hits") is not None:
-            kw["hits"].clear()
-        return arms(*args, **dict(kw, outcome=None, hits=None))
+        return probe_codes(arms, *args, **kw)
 
     def load(*args, **kw):
         groups, loaded, failed = support(*args, **kw)
@@ -67,7 +132,7 @@ def observe_only():
     bands.S.joint_coverage_rows = joint
 
 
-def fit(key, loop):
+def fit(slug, key, loop):
     from tests.studies.evidence.replication import recordable
 
     import bands
@@ -75,12 +140,28 @@ def fit(key, loop):
     inject.flags.clear()
     inject.availability.clear()
     bands.observations.clear()
-    with worker.seeds() as seen, warnings.catch_warnings():
+    with (
+        track_hits(slug) as affected,
+        worker.seeds() as seen,
+        warnings.catch_warnings(),
+    ):
         warnings.simplefilter("ignore")
         try:
             x = loop["draw"](key) if loop["draw"] else None
             loop["fit_one"](key, x)
         except Exception as exc:
+            older = withheld.earlier(slug, exc)
+            if older and collision(affected, older[0], exc):
+                raise RuntimeError(
+                    f"{slug} draw {key!r}: X385 hit on earlier refusal {older[0]}"
+                ) from exc
+            if older and not bands.observations:
+                return {
+                    "flag": bool(inject.flags),
+                    "hits": sorted(set(inject.flags)),
+                    "earlier": older,
+                    "seeds": seen,
+                }
             if isinstance(exc, AssertionError) or not recordable(exc):
                 raise
             return {
@@ -275,7 +356,7 @@ def finish(db, items, tasks, out, budget, *, final=False):
                     break
                 budget.tick()
                 try:
-                    data = dict(key=worker.stable(key), seed=seed, **fit(key, loop))
+                    data = dict(key=worker.stable(key), seed=seed, **fit(slug, key, loop))
                 except Exception as exc:  # noqa: BLE001 - record the study error
                     holds.record(out, slug, "extend", f"{token} {i} {exc!r}")
                     stops = holds.stopped(out)

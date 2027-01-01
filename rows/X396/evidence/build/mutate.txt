@@ -1,0 +1,16 @@
+('tmle', 'src', 'cleverly', '__init__.py')
+initial test_reduced_keys targeted failed as required
+omit R test_reduced_keys targeted failed as required
+double p test_reduced_keys targeted failed as required
+reverse correction test_reduced_keys one_step failed as required
+ignore second load test_reduced_keys targeted failed as required
+relative alone test_adaptive_prefixes failed as required
+drop split test_complete_split_variance failed as required
+gate twice test_complete_split_variance failed as required
+node variances test_factor_and_paths failed as required
+transform after pooling test_median_complete failed as required
+full SE test_direct_median_band failed as required
+draw zero test_shared_follower_difference 5 failed as required
+pre-retarget test_policy_replay stochastic failed as required
+addition only test_shared_follower_difference 5 failed as required
+omit T test_agreement_isolates_curve failed as required

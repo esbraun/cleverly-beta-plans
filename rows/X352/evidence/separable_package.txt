@@ -1,1 +1,0 @@
-sparse_part (3000, 0.1, (0.5, 0.05), ((0.004, 0.004), (0.1, 0.04)), (0.02, 0.03)) 600 of 600 {'experimental': 597, 'experimental withheld': 3} | today 0.8417 (0.0317, 0.1267) | none 0.8733 (0.0183, 0.1083) | chosen 0.9817 (0.0183, 0.0000) | log length over today, mean 2.40 | SE factor median 1.145 | at slopes (1, -1) against X334's function: 0.0e+00

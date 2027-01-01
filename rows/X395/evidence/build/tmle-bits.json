@@ -1,0 +1,292 @@
+{
+ "ate": [
+  "ate",
+  "supported",
+  "T02.binary",
+  "influence_curve",
+  "mover",
+  "35e0d08a2edfdbba7eb4213247af4e9a1b34c6f5189fb405852b83718446613b"
+ ],
+ "ey[0]": [
+  "ey[0]",
+  "supported",
+  "T02.binary",
+  "influence_curve",
+  "range_logit",
+  "feb813c8afb9737053ffd0873cf79c3d55540797f2516978b04c3e7b1a908b1d"
+ ],
+ "ey[1]": [
+  "ey[1]",
+  "supported",
+  "T02.binary",
+  "influence_curve",
+  "range_logit",
+  "1491287431e83975cdcaa437a61d6b5457191f432024bc24652d88bd8b2d5622"
+ ],
+ "rr": [
+  "rr",
+  "supported",
+  "T02.binary",
+  "influence_curve",
+  null,
+  "6fbe56d83eb01536b64f38e97c02093a9d118e88444d400361b3ca36d04d9acc"
+ ],
+ "or": [
+  "or",
+  "supported",
+  "T02.binary",
+  "influence_curve",
+  "log",
+  "47176acb07cd7b60cea67e51d63d0064195732cedc5fd1d44983f06524d8d979"
+ ],
+ "callback": [
+  "rr",
+  "experimental",
+  null,
+  "influence_curve",
+  "log",
+  "12693169806b2f459079f81309ac9856d6424e6342048baed70a28d51b2d7c83"
+ ],
+ "reference": [
+  "rr",
+  "supported",
+  "T02.binary",
+  "influence_curve",
+  "log",
+  "e72fc8c13db61cc0719de0c2093f8d017b16dddefd0e4ffe4b819da70a7d37f0"
+ ],
+ "curve_t": [
+  "rr",
+  "supported",
+  "T02.binary",
+  "influence_curve",
+  "log",
+  "ed54de644f0237771fad02d4ad2168e01ba7c8a7544aadd4388765ce0820ba83"
+ ],
+ "ordinary": [
+  "rr",
+  "supported",
+  "T02.binary",
+  "influence_curve",
+  "log",
+  "335db32198888078edd7f7a2280a015447aa65ec016e8f1374301af0b4973499"
+ ],
+ "row": [
+  "rr",
+  "experimental",
+  null,
+  "influence_curve",
+  "log",
+  "2abce5d02cfc163dfcdc90cb2425e653811406706617bd38db4ec04ad277e31b"
+ ],
+ "row derived": [
+  "rr",
+  "experimental",
+  null,
+  "influence_curve",
+  "log",
+  "2abce5d02cfc163dfcdc90cb2425e653811406706617bd38db4ec04ad277e31b"
+ ],
+ "c": [
+  "rr",
+  "experimental",
+  null,
+  "influence_curve",
+  "log",
+  "d1c6910f8a0b649d9d9ab1641c86cb046257ba90d7bfa4052d4f2ba2caed842e"
+ ],
+ "c derived": [
+  "rr",
+  "experimental",
+  null,
+  "influence_curve",
+  "log",
+  "bea2a4607fa8dd3efb91ad6eb5dc897d2f2d2472e0721d31adc3b7f81ccb4a28"
+ ],
+ "None": [
+  "rr",
+  "supported",
+  "T02.binary",
+  "influence_curve",
+  null,
+  "c1dc621b56e7f9bb81ab6367ccd12ab016ebdb1e6bdc4f45e9ebc67fe8852bbe"
+ ],
+ "None derived": [
+  "rr",
+  "supported",
+  "T02.binary",
+  "influence_curve",
+  null,
+  "9117c510a1e4ff30cab8825de879c01708a93237388852d92116c3c097b5553f"
+ ],
+ "fold": [
+  "rr",
+  "experimental",
+  null,
+  "separated_score_plugin",
+  "log",
+  "478ad4ae0291e1a7b62be17bae24ab6da4b657c5297e8932f4eb7ded65c9af8a"
+ ],
+ "stopped": [
+  "rr",
+  "experimental",
+  "T02.binary",
+  "influence_curve",
+  null,
+  "e3ab955ac222faaac2f3170064fc70a439b78ba6e9c5aa83c5e7f901048d2cf3"
+ ],
+ "cv": [
+  "CapabilityError",
+  "cv_evaluation=True does not yet support ['rr']: averaging a nonlinear parameter over folds changes its gradient fold by fold, so the ordinary mean/MSM fluctuation no longer solves that cross-validated score. X61 in docs/roadmap.md tracks this. The stacked-validation report (cv_evaluation=False) remains supported. Request linear levels/contrasts or ATT/ATC for fold-wise evaluation."
+ ],
+ "all_one": [
+  "DataError",
+  "cross-fitted TMLE needs both outcome classes among the observed outcomes, and no row has outcome 0. Every training complement would hold one value, so there is no outcome regression to fit; collect observations with outcome 0."
+ ],
+ "constant": [
+  "rr",
+  "supported",
+  "T02.binary",
+  "constant_arm_cell_plugin",
+  "log",
+  "332063e75605abb046052d4c8e0e0af787e682a4170b54fbea3bad3b034d7a11"
+ ],
+ "bca": [
+  NaN,
+  NaN
+ ],
+ "transform": [
+  "contrast(ey[1], ey[0])",
+  "experimental",
+  null,
+  "influence_curve",
+  "log",
+  "12693169806b2f459079f81309ac9856d6424e6342048baed70a28d51b2d7c83"
+ ],
+ "continuous": [
+  "rr",
+  "experimental",
+  null,
+  "sparse_arm_plugin",
+  "log",
+  "d7b575fe3d6040679bdfde9cb3c2d9732bc2ca85d7c47c8c7c10bb8a868619e8"
+ ],
+ "replicates": [
+  "rr",
+  "experimental",
+  null,
+  "sparse_arm_plugin",
+  "log",
+  "8ebe0b743df1f84f4570287c5115a5254e09e7f877369151205513a2fc83d97b"
+ ],
+ "longitudinal": [
+  "rr_regimen[always vs never]",
+  "experimental",
+  "G01",
+  "influence_curve",
+  "log",
+  "879d80996bdb58d45fb1376b3f49b003026877780b510ccc29836816d92d5fc2"
+ ],
+ "survival": [
+  "rr_regimen[always vs never @ t=1]",
+  "experimental",
+  null,
+  "influence_curve",
+  "log",
+  "98d91c982120b306d6f5e626c9eb9f9a4d140dc6888c60f0bd96448312e65b87"
+ ],
+ "mediation": [
+  "rr[ey_med_ipsi[odds x0.5] vs ey_med_ipsi[odds x2]]",
+  "experimental",
+  null,
+  "influence_curve",
+  "log_skew_t",
+  "108e4bda19edb55a12190bba10a2b999f49acc6ef5380696096316c20dcd105d"
+ ],
+ "policy1": [
+  "rr[ey_regime[rare] vs ey_regime[always 0]]",
+  "experimental",
+  null,
+  "influence_curve",
+  "log_skew_t",
+  "c197f4f48affde6d8167bd29e3364ba932c4d3fac8ff1883b96d415d6dffa5e3"
+ ],
+ "policy3": [
+  "rr[ey_regime[rare] vs ey_regime[always 0]]",
+  "experimental",
+  null,
+  "influence_curve",
+  "log_skew_t",
+  "0041f53596c45cc27656f8f6cd769e32f99a6f4d3f81b35984b441bd9b2d7d60"
+ ],
+ "paf ey0": [
+  "ey0",
+  "supported",
+  "T01.binary",
+  "influence_curve",
+  "range_logit",
+  "71f905d20b4870eed9d7417ae4369e8ce86401595703961da9b28fb336f1e421"
+ ],
+ "paf ey_obs": [
+  "ey_obs",
+  "supported",
+  "T01.binary",
+  "influence_curve",
+  "range_logit",
+  "faa2ad984da0c7e88df95323cb2605db31f44537bab36510c15f2bd5453f0837"
+ ],
+ "paf par": [
+  "par",
+  "supported",
+  "T01.binary",
+  "influence_curve",
+  "skew_t",
+  "8ff7a49ffb5de2a2ee7d446c303b4c466e80231a0bcac4ed8f05786b66cffe32"
+ ],
+ "paf paf": [
+  "paf",
+  "supported",
+  "T01.binary",
+  "influence_curve",
+  "skew_t",
+  "1f5866ea892b8f0ce7370379e2b1a6fa0efd271de715823945fa11b99dfee8ea"
+ ],
+ "warnings": [
+  [
+   "OutcomeTailWarning",
+   "Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label."
+  ],
+  [
+   "OutcomeTailWarning",
+   "Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label."
+  ],
+  [
+   "OutcomeTailWarning",
+   "Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label."
+  ],
+  [
+   "ConvergenceWarning",
+   "3 of 5 fold(s) did not converge in the 'mean' targeting step (separation_suspected). The pooled score can still look solved because each fold's score is near zero on its own rows; inspect res.fluctuations[group].folds for the per-fold detail."
+  ],
+  [
+   "ConvergenceWarning",
+   "targeting step did not drive the relative score below 1e-10 after 1 iteration(s) (relative score = 0.0014): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports; step_bound=1e-08 limits each iteration, so a larger max_iter or step_bound may help. Inspect res.fluctuations[group].failure and res.diagnostics.support()."
+  ],
+  [
+   "OutcomeTailWarning",
+   "Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label."
+  ],
+  [
+   "ConvergenceWarning",
+   "the targeting step has no finite solution: a combination of its columns separates the outcomes, so 102 fitted value(s) run to an end of the outcome range. Inspect res.fluctuations[group].failure and res.diagnostics.support()."
+  ],
+  [
+   "OutcomeTailWarning",
+   "No outcome bounds were declared. Rare costs or other extreme outcomes may be absent from this sample. The interval can miss the target even when observed skew is small. Check the outcome tails against independent evidence before relying on this interval."
+  ],
+  [
+   "OutcomeTailWarning",
+   "Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label."
+  ]
+ ]
+}

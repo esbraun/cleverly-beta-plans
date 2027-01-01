@@ -1,0 +1,4 @@
+tmle
+CapabilityError the omitted-variable bound applies to ['atc', 'ate', 'att', 'ey', 'ey0', 'ey1'], not 'rr': the bound is on the bias of a linear functional of the outcome regression, and 'rr' is not one. For a risk ratio or odds ratio use sensitivity.evalue().
+base
+CapabilityError the omitted-variable bound applies to ['atc', 'ate', 'att', 'ey', 'ey0', 'ey1'], not 'rr': the bound is on the bias of a linear functional of the outcome regression, and 'rr' is not one. For a risk ratio or odds ratio use sensitivity.evalue().

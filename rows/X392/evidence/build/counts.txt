@@ -1,2 +1,0 @@
-{'points': 30920, 'label': 0, 'shown': 27630, 'lost': 182, 'gain': 47, "('DataError', 'DataError')": 269, "('LinAlgError', 'LinAlgError')": 8, "('CapabilityError', 'CapabilityError')": 198}
-6 unequal_share 10 1 40 stacked known W1 {'std_error': 0.4519916702437807, 'trigger': 'other'} {'std_error': 0.42508204329651145, 'trigger': ''}

@@ -164,6 +164,8 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
                 else:
                     if "failure" in record["on"]:
                         raise AssertionError("failure changed")
+                    if "earlier" in record["on"]:
+                        raise AssertionError("earlier refusal changed")
                     a, b = side["rows"], record["on"]["rows"]
                     if side["sample_seeds"] != record["on"]["sample_seeds"]:
                         raise AssertionError("random streams changed")
@@ -209,6 +211,7 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
 
             failure = type(exc).__name__ + " " + str(exc)
             held = withheld.refused(exc) if on and fitting else None
+            older = withheld.earlier(slug, exc) if fitting else None
             if (
                 held
                 and (mask or inject.flags)
@@ -224,7 +227,30 @@ def run(slug, start, end, on, db, smoke=False, tick=lambda: None):
                     hits=sorted(set(inject.flags)),
                 )
                 record["flag"] = record["pair"] = True
-            elif not on and "withheld" in record["on"]:
+            elif (
+                older
+                and not bands.observations
+                and all(r["family"] != S.FAMILY for r in rows)
+                and all(family != S.FAMILY for family, _ in record["outputs"])
+                and (
+                    on
+                    or (older, side["sample_seeds"])
+                    == (record["on"].get("earlier"), record["on"]["sample_seeds"])
+                )
+            ):
+                # The interval is hidden without the rule too, so the draw is a loss only
+                # when the rule flags another part of it.
+                side.update(
+                    earlier=older,
+                    seeds=seen,
+                    rows=[],
+                    bands=[],
+                    hits=sorted(set(inject.flags)),
+                )
+                if on:
+                    record["flag"] = bool(mask or inject.flags)
+                    record["pair"] = True
+            elif not on and ("withheld" in record["on"] or "earlier" in record["on"]):
                 record["stop"] = failure
             elif not isinstance(exc, AssertionError) and recordable(exc):
                 side.update(

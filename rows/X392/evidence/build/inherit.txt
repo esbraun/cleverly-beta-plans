@@ -1,9 +1,0 @@
-7254b9abb44574107a1d44929cb75066aa7114195439355b4e4cc9ab1beafcaa
-properties.csv 112329 2520
-property-failure-accounting.csv 49546 484
-property-failures.csv 4829 91
-property-replacements.csv 726 0
-property-moments.parquet 45360 1008
-property-audit-rows.parquet 2267762 50396
-property-timing.csv 736 63
-all inherited rows and floors match
