@@ -2,7 +2,7 @@
 
 Independent reading, 2027-01-01, at `91b14ccb` (the event curves joined with main). The change to pairs cannot move a single risk, so this reading stands for the later commits.
 
-**The rule works as written, and it hides more than my review said.** All 24,400 registered draws of the eight gated cells of `thin-node-supplement` were fitted again with [last.py](../../evidence/ratios-events-build/last.py). No estimate and no standard error moved in any arm, and the same fits fail as before. What changes is which intervals are shown.
+**The rule works as written, and it hides more than my review said.** All 26,800 registered draws of the nine gated cells of `thin-node-supplement` were fitted again with [last.py](../../evidence/ratios-events-build/last.py). The driver and the runner brief name eight cells. `static_late`, the ninth, is a gated cell too, so I added it to the list (2,400 draws). No estimate and no standard error moved in any arm, and the same fits fail as before. What changes is which intervals are shown.
 
 ## The public result against the rule
 
@@ -22,6 +22,7 @@ At the gated visit, for the shipped rule ([table](table.out), [all gates](gates.
 | `rare_zero`, 3 | 2,392 | 0 | 0 | 1.000 | 1.000 |
 | `unequal`, 1 | 2,400 | 0 | 0 | 1.000 | 1.000 |
 | `swapped`, 1 | 2,400 | 0 | 0 | 1.000 | 1.000 |
+| `static_late`, 2 | 2,400 | 0 | 0 | .989 | .989 |
 
 The study's recorded gates read the intervals that are shown, and name the share that is not. Read that way every coverage, width and gain gate holds. One control turns: in `rare_mid` the old variance now covers .905 of the samples left, above its line of .90, because the samples in which it failed most are hidden. With newly hidden intervals as misses, four coverage gates turn red. The page must give both readings.
 
@@ -36,3 +37,7 @@ At earlier visits the same kind of level covers badly (`rare_mid`: 14 of 57 at v
 ## Correction to my review
 
 [My review](../ratios-events/README.md) of the revision said that the sentence on the study's verdicts could go, because no gate would turn. For `policy-ratio-interval` that is still to be read. For this study it was wrong: the pilot already showed 3 to 17 of 100 such losses per cell, and I did not carry them to the gates.
+
+## The December draws of differences
+
+The `before` job of [runner.py](../../evidence/ratios-pairs-build/runner.py) ran here on `91b14ccb`: 1,953 registered pairs of `correlated-contrast-interval` and hazard draw 772. Shown or withheld and covered or not agree with the [December list](../../evidence/contrasts-build/now.tsv) for all 1,953. The digests do not: 1,891 differ, because the last bits of a fit depend on the machine. That is not a change of the code. Commit `88afc139`, whose digests made the list, gives on this machine the same 200 digests and limits as `91b14ccb` (jobs 0, 500, 1000 and 1300). So the assertion on digests in `december()` must compare runs of one machine, and the reading after the repair does that.
