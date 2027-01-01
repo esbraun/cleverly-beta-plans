@@ -44,7 +44,7 @@ The only production calls are `sensitivity/_limits.py:50,54`. Both forward optio
 
 ## Commands and limits
 
-- `python $check` (`$check` points to `rows/X352/evidence/reference-reading/check.py` in plans) ran from each library root with its own src and root on PYTHONPATH. Both verified `cleverly.__file__` and ended `checks complete`.
+- `python $check` (`$check` points to `rows/X420/evidence/reference-reading/check.py` in plans) ran from each library root with its own src and root on PYTHONPATH. Both verified `cleverly.__file__` and ended `checks complete`.
 - `rg -lw 'interval_reference|_contrast' tests -g 'test*.py'` found 30 files. `python -m pytest -q -n 2 --dist loadgroup -p no:cacheprovider --basetemp=<fresh tmp child> --tb=line` on 25 full files ended `4 failed, 2073 passed, 1 skipped, 339 warnings in 273.99s (0:04:33)`.
 - All four failures were in `test_asymmetric_audit.py`. `git ls-files -t` confirmed S for `tmle3_stratified/interval-audit.parquet` and `ltmle/property-replicates.parquet` under `tests/canonical`. Leave those to CI.
 - Same pytest command with `-k` on selected cases in `test_{hazard_mtp_study_design,hazard_time_varying_study_design,ltmle_competing_method_study,ovb_limit_plain_design,sensitivity_limit_causes}.py` ended `45 passed, 9 skipped in 36.25s`. I limited these files to avoid registered draws. The hazard pilots were absent. No study reruns or full suite.
