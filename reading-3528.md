@@ -24,3 +24,29 @@ Offline checks
 - tools/study_vm.py:102–108,153–155,179–183 requests deletion after 1–12 whole hours and rejects crossing a Pacific month including 15 minutes of margin. It pins a template. Spot versus regular, eight CPUs, 32 GiB, 40 GB, disk deletion, prices, quotas and external stops cannot be verified from this checkout (guide/study-vm.md:41–76,89–90).
 - tools/study_vm_boot.sh:5–12 installs Git, Python environment support and uv, then signals readiness. Neither driver starts automatically. Python setup and R Docker installation are manual. The two reported builds do not establish full recovery (guide/study-vm.md:116–124,176–191).
 - The full local diff was available. A separate history check triggered an unsuccessful automatic Git fetch for a missing object despite the offline instruction. No launcher or tests ran.
+
+
+## Repeat at 6016e448
+VERDICT: not clear — 0 blockers, 4 majors, 4 minors
+
+### Closed
+- Budget figures — `guide/decisions.md:11`, `guide/study-vm.md:23–31,49` agree on January’s exception and document manual reset. The reported-spend stop leaves no margin for late charges.
+- Lifetime — `guide/studies.md:109–110`, `guide/study-vm.md:65–68,96–97` include overhead and require reviewed sharding for longer work.
+- Local queue — `guide/studies.md:148–149`, `guide/step-prompts.md:464–466` restrict new local work to Windows checks and preserve started items.
+- Four-shard launch — `guide/study-vm.md:107–109,125–127` uses valid batches and distinct driver indices with the same total.
+- Runner defaults — `guide/studies.md:107,129–131` assigns one shard per runner, eight by default, with approval above eight.
+
+### Open or new
+- Major · Placement — `guide/studies.md:103–115,125–126` still lets Spot win on speed alone. To meet the first reading, prefer eligible cloud runners, use Spot as fallback and measure only on eligible hosts.
+- Major · Shards — `guide/studies.md:117–118,132`, `guide/study-vm.md:71–74,94–95,126–129`. Examples preserve i/k, but one-machine completion conflicts with replacement and “no VM” misses runner starts. State once that any start freezes the index and split across retries. Repartition only provably untouched work, keeping k fixed for a shared split. Link recovery to that rule.
+- Major · R checkpoints — `guide/study-vm.md:69–71,131–132,193–195` requires a named volume and fresh-machine resume before the full run. A successful trial can still precede an incomplete later archive. Require every snapshot to include all finished, readable volume files and verify them before deletion. State that interruption before upload loses local progress.
+- Major · Holds — `guide/study-vm.md:103–104` allows other labels with a manual check. Require a recognized row prefix and current main hold check for every attempt, including retries (`tools/study_vm.py:86–99`).
+- Minor · Fleet — `guide/study-vm.md:91–94` lists running and starting VMs but drops coordination. Serialize the count and batch reservation across operators, including pending requests.
+- Minor · Zones — `guide/study-vm.md:115–119,170–174` covers wave cleanup but explains overrides after SSH. Record each actual zone before connecting and reconcile the wave on SSH failure too.
+- Minor · Settlement — `guide/study-vm.md:34–36` remains unchanged. Specify zero only for a recorded failed insert with no success. Missing records retain the reservation (`tools/study_vm.py:31–52`).
+- Minor · New preview omission — `guide/study-vm.md:102,107–109` launches index 4 without preview. Preview line 109 without `--launch` first.
+
+### Limits
+Only the first reading and requested diff were reviewed. Unchanged guide and launcher details rely on that reading. No live budget, launch or restore checks ran. Saved files are session-scoped.
+
+Fri Jan  1 18:07:50 UTC 2027 — Fri Jan  1 18:09:33 UTC 2027
