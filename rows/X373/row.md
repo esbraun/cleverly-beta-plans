@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Apply `threads_per_fit` to native libraries that load after the thread controller](scope.md)
-status: plan rev 1 reviewed, amendment needed (3 blockers, 2 majors); statistical
+status: plan rev 2 waits for its second review; statistical
 owner: local builds (plan)
-next: the plan's author amends the rule for torch ([review](independent-plan-review.md)), then the reviewer reads the amendment
+next: independent reading of [the amendment](amendment-report.md), with the checks on real torch and MKL
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: the plan's author amends the rule for torch ([review](independent-plan-rev
 - 2026-12-30: Rev 1 ready for independent challenge. Real torch check pending.
 - 2026-12-31: [plan](plan.md) ready. Reproduced: with a learner sensitive to threads the estimate moves from .4083 to .4226 after a late import of torch. The controller is rebuilt when torch appears and no limited block is active. Not tried with the real torch.
 - 2026-12-31: [independent review](independent-plan-review.md) of rev 1, with the real torch: amend. The challenge found that the built-in torch learner loses its limit, that a new thread's first torch call removes the limit, and that overlapping fits leave torch's default wrong. A tried rule closes all three.
+- 2027-01-01: [plan rev 2](plan.md) answers the review ([report](amendment-report.md)).
