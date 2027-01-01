@@ -1,0 +1,363 @@
+diff --git a/src/cleverly/estimators/_arm_leverage.py b/src/cleverly/estimators/_arm_leverage.py
+index a914aebe4..274ac8069 100644
+--- a/src/cleverly/estimators/_arm_leverage.py
++++ b/src/cleverly/estimators/_arm_leverage.py
+@@ -1166,7 +1166,9 @@ def with_arm_leverage(
+                 corrected, record.leverage_count, ARM_LEVERAGE_COUNT_FLOOR, f"{name} leverage"
+             )
+         out[name] = corrected
+-    return out
++    from ..inference._readings import finish
++
++    return finish(out)
+ 
+ 
+ def _readable(count: ArmCount) -> bool:
+@@ -1200,15 +1202,19 @@ def with_draw_leverage(
+     dict of str to ParameterEstimate
+         The estimates, each with a count corrected at it.
+     """
+-    return {
+-        name: apply_leverage(estimate, _record(estimate, [counts[name]], None, reference)[0])
+-        if name in counts
+-        and _readable(counts[name])
+-        and supplies_inference(estimate.inference)
+-        and estimate.leverage is None
+-        else estimate
+-        for name, estimate in estimates.items()
+-    }
++    from ..inference._readings import finish
++
++    return finish(
++        {
++            name: apply_leverage(estimate, _record(estimate, [counts[name]], None, reference)[0])
++            if name in counts
++            and _readable(counts[name])
++            and supplies_inference(estimate.inference)
++            and estimate.leverage is None
++            else estimate
++            for name, estimate in estimates.items()
++        }
++    )
+ 
+ 
+ def uncorrected_arm_note(
+diff --git a/src/cleverly/estimators/iptw.py b/src/cleverly/estimators/iptw.py
+index daff9e368..5fbc5a4c7 100644
+--- a/src/cleverly/estimators/iptw.py
++++ b/src/cleverly/estimators/iptw.py
+@@ -2085,7 +2085,15 @@ class AdaptiveIPTW(TMLE):
+             idx = np.arange(data.n) if rows is None else rows
+             binary = data.family == "binomial"
+             error = unseen_error(ctx.scaled[ctx.observed], binary=binary)
++            from .._cautions import Reading
++
+             owner_readings = {}
++            measures: dict[float, list[Reading]] = {}
++            levels = {
++                next(iter(read)): items[name]
++                for name, read in ctx.reads.items()
++                if read and len(read) == 1 and name in items and items[name].scale == "level"
++            }
+             for owner, mean in ctx.means.items():
+                 pieces = [part for part in solved if part.spec.owner == owner]
+                 if not pieces or error is None:
+@@ -2125,13 +2133,29 @@ class AdaptiveIPTW(TMLE):
+                     )
+                 )
+                 owner_readings[owner] = read_record(
+-                    record, f"arm {owner:g}", se, error, binary, ctx.cluster
++                    record,
++                    f"arm {owner:g}",
++                    levels[owner].plugin_std_error if owner in levels else se,
++                    error,
++                    binary,
++                    ctx.cluster,
++                    readings=measures.setdefault(owner, []),
+                 )
+             for name, part_estimate in items.items():
+                 part_estimate = design(part_estimate, ctx.cluster, binary)
+                 for owner in sorted(ctx.reads.get(name) or ()):
+                     if owner in owner_readings:
+                         part_estimate = annotate(part_estimate, *owner_readings[owner])
++                owners = sorted(ctx.reads.get(name) or ())
++                if part_estimate.scale == "level" and len(owners) == 1:
++                    part_estimate = replace(
++                        part_estimate, _readings=tuple(measures.get(owners[0], ()))
++                    )
++                elif owners:
++                    part_estimate = replace(
++                        part_estimate,
++                        _reading_sources=tuple(levels[key].name for key in owners if key in levels),
++                    )
+                 items[name] = part_estimate
+             if (
+                 data.family != "binomial"
+@@ -2227,6 +2251,10 @@ class AdaptiveIPTW(TMLE):
+                         estimates[name],
+                         cautions=estimate.cautions,
+                         assumptions=estimate.assumptions,
++                        _readings=estimate._readings,
++                        _reading_sources=tuple(
++                            stratum_alias(key, label) for key in estimate._reading_sources
++                        ),
+                         _contrast=estimate._contrast,
+                         _record=estimate._record,
+                     )
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index eeb24050b..520d5f8dc 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -12914,7 +12914,15 @@ class TMLE:
+                     # The record holds the stratum's own fold weights, so it embeds unchanged.
+                     folds=estimate.folds,
+                 )
+-                whole = replace(whole, cautions=estimate.cautions, assumptions=estimate.assumptions)
++                whole = replace(
++                    whole,
++                    cautions=estimate.cautions,
++                    assumptions=estimate.assumptions,
++                    _readings=estimate._readings,
++                    _reading_sources=tuple(
++                        stratum_alias(key, label) for key in estimate._reading_sources
++                    ),
++                )
+                 # The embedding scales every unit's share alike and adds units that hold none.
+                 return replace(
+                     whole,
+@@ -14505,5 +14513,11 @@ def _point_findings(
+             part = annotate(part, *cache[key])
+             if estimate.scale == "level" and len(codes) == 1 and key in measurements:
+                 part = replace(part, _readings=tuple(measurements[key]))
++        if estimate.scale != "level" and conditioning is None:
++            sources = tuple(
++                levels[code].name for code in codes if code is not None and code in levels
++            )
++            if sources:
++                part = replace(part, _reading_sources=sources)
+         out[name] = part
+     return out
+diff --git a/src/cleverly/estimators/two_phase.py b/src/cleverly/estimators/two_phase.py
+index 391d9073a..b9e916ed4 100644
+--- a/src/cleverly/estimators/two_phase.py
++++ b/src/cleverly/estimators/two_phase.py
+@@ -1490,6 +1490,8 @@ def _rebuilt(
+             rebuilt,
+             cautions=estimate.cautions,
+             assumptions=estimate.assumptions,
++            _readings=estimate._readings,
++            _reading_sources=estimate._reading_sources,
+             _record=estimate._record,
+             _contrast=estimate._contrast,
+             propensity_calibration=estimate.propensity_calibration,
+@@ -1526,7 +1528,9 @@ def _mapped(
+             )
+             rebuilt = with_components(rebuilt, minuend, subtrahend)
+         out[name] = rebuilt
+-    return out
++    from ..inference._readings import finish
++
++    return finish(out)
+ 
+ 
+ def augmented(
+diff --git a/src/cleverly/inference/_readings.py b/src/cleverly/inference/_readings.py
+index cbecce7ab..0d7883e77 100644
+--- a/src/cleverly/inference/_readings.py
++++ b/src/cleverly/inference/_readings.py
+@@ -2,7 +2,7 @@
+ 
+ from __future__ import annotations
+ 
+-from collections.abc import Iterable, Sequence
++from collections.abc import Iterable, Mapping, Sequence
+ from dataclasses import replace
+ from typing import TYPE_CHECKING
+ 
+@@ -173,7 +173,10 @@ def read_record(
+         if stay is not None:
+             rho = counts.stay_chance(*stay, rho)
+     if longitudinal:
+-        size = counts.cumulative_bias(clipped, error, se, None)
++        total = counts.cumulative_bias(clipped, error, 1.0, None)
++        if readings is not None:
++            readings.append(Reading(where, None, None, None, total))
++        size = _divide(total, se)
+         items.extend(limit_caution(where, size))
+         if size is None:
+             notes.append(f"limits_bind not checked for {where}.")
+@@ -254,5 +257,34 @@ def remeasure(
+     return replace(current, cautions=merge(items))
+ 
+ 
++def finish(
++    report: dict[str, ParameterEstimate],
++    previous: Mapping[str, ParameterEstimate] | None = None,
++) -> dict[str, ParameterEstimate]:
++    """Replace provisional arm marks, including crossings that disappeared."""
++    if REFIT.get():
++        return report
++    if previous is not None:
++        for name, item in report.items():
++            report[name] = remeasure(previous[name], item)
++    for name, item in report.items():
++        if not item._reading_sources:
++            continue
++        parents = [report[key] for key in item._reading_sources if key in report]
++        places = {r.where for parent in parents for r in parent._readings}
++        if not places:
++            continue
++
++        def measured(mark: Caution) -> bool:
++            return mark.where in places and mark.code in ("poor_overlap", "limits_bind")
++
++        kept = [mark for mark in item.cautions if not measured(mark)]
++        kept.extend(mark for parent in parents for mark in parent.cautions if measured(mark))
++        final = merge(kept)
++        if final != item.cautions:
++            report[name] = replace(item, cautions=final)
++    return report
++
++
+ def _divide(value: float | None, se: float) -> float | None:
+     return None if value is None or not se > 0 or not np.isfinite(se) else value / se
+diff --git a/src/cleverly/inference/influence.py b/src/cleverly/inference/influence.py
+index c47574c5a..348477a35 100644
+--- a/src/cleverly/inference/influence.py
++++ b/src/cleverly/inference/influence.py
+@@ -1439,7 +1439,9 @@ def restamp_cluster_reference(
+         if support_of is not None:
+             changes["support"] = support_of(status, df)
+         out[name] = replace(estimate, **changes)
+-    return out
++    from ._readings import finish
++
++    return finish(out, estimates)
+ 
+ 
+ def _own_cluster_status(
+@@ -1535,6 +1537,9 @@ def stamp_inference(
+                 changes["reference_df"] = reference.reference_df(name, read)
+         final = replace(estimate, **changes) if changes else estimate
+         stamped[name] = _with_deciding_rows(final) if reference is None else final
++    from ._readings import finish
++
++    stamped = finish(stamped, estimates)
+     if classification is None:
+         return stamped
+     from .._support import (
+@@ -2877,6 +2882,9 @@ class ParameterEstimate:
+     assumptions: tuple[str, ...] = field(
+         metadata={"interval_annotation": True}, default=(), compare=False, repr=False, kw_only=True
+     )
++    _reading_sources: tuple[str, ...] = field(
++        metadata={"interval_annotation": True}, default=(), compare=False, repr=False, kw_only=True
++    )
+     _readings: tuple[annotations_for.Reading, ...] = field(
+         metadata={"interval_annotation": True}, default=(), compare=False, repr=False, kw_only=True
+     )
+@@ -3084,7 +3092,12 @@ class ParameterEstimate:
+             note for note in self.assumptions if note != unchecked or self.omission_reach is None
+         ]
+         if self.components:
+-            items.extend(annotations_for.findings(self.components))
++            # A bounded component can predate the final variance correction.
++            items.extend(
++                item
++                for item in annotations_for.findings(self.components)
++                if not self._reading_sources or item.code not in ("poor_overlap", "limits_bind")
++            )
+             notes.extend(annotations_for.notes(self.components))
+         if self.supplies_inference:
+             if self.omission_reach is not None and not np.isfinite(self.omission_reach):
+@@ -4110,7 +4123,15 @@ class ParameterEstimate:
+         return {
+             field_.name: getattr(self, field_.name)
+             for field_ in fields(self)
+-            if field_.name not in {"deciding", "_unspecified_contrast", "cautions", "assumptions", "_readings"}
++            if field_.name
++            not in {
++                "deciding",
++                "_unspecified_contrast",
++                "cautions",
++                "assumptions",
++                "_readings",
++                "_reading_sources",
++            }
+         }
+ 
+     @property
+@@ -4569,6 +4590,7 @@ cast(Any, ParameterEstimate).__signature__ = _estimate_signature.replace(
+             "cautions",
+             "assumptions",
+             "_readings",
++            "_reading_sources",
+             "_record",
+             "_inherited_flag",
+             "_contrast",
+diff --git a/src/cleverly/inference/replicate.py b/src/cleverly/inference/replicate.py
+index fad9578d2..fe4f51c26 100644
+--- a/src/cleverly/inference/replicate.py
++++ b/src/cleverly/inference/replicate.py
+@@ -1006,9 +1006,9 @@ def replicate_estimates(
+             )
+             for name, item in out.items()
+         }
+-    from ._readings import remeasure
++    from ._readings import finish
+ 
+-    return {name: remeasure(estimates[name], item) for name, item in out.items()}
++    return finish(out, estimates)
+ 
+ 
+ def refit_estimates(
+@@ -1102,9 +1102,9 @@ def refit_estimates(
+             continue
+         before = replace(item, inference=item.design_status or "influence_curve")
+         out[name] = keep_withheld(item, with_refit(before, record, floor=floor), replicate=record)
+-    from ._readings import remeasure
++    from ._readings import finish
+ 
+-    return {name: remeasure(estimates[name], item) for name, item in out.items()}
++    return finish(out, estimates)
+ 
+ 
+ def with_refit(
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index 4f82afc6c..66403a0f8 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -18374,6 +18374,9 @@ def _level_findings(
+     error = unseen_error(scaler.unscale_levels(y[np.isfinite(y)]), binary=binary)
+     if error is None:
+         return annotate(estimate, notes=(f"poor_overlap not checked for {where}.",))
++    from .._cautions import Reading
++
++    readings: list[Reading] = []
+     items, notes = read_record(
+         record,
+         where,
+@@ -18382,11 +18385,12 @@ def _level_findings(
+         binary,
+         data.cluster,
+         longitudinal=True,
++        readings=readings,
+         clipped=clipped,
+     )
+     if fit.folds is not None:
+         items.append(Caution("experimental", "experimental", None, None, where))
+-    return annotate(estimate, items, notes)
++    return annotate(replace(estimate, _readings=tuple(readings)), items, notes)
+ 
+ 
+ def _with_level_findings(
+@@ -18397,4 +18401,8 @@ def _with_level_findings(
+     from ..inference._readings import annotate
+ 
+     parts = (one, zero)
+-    return annotate(with_components(estimate, one, zero), findings(parts), notes(parts))
++    return annotate(
++        replace(with_components(estimate, one, zero), _reading_sources=(one.name, zero.name)),
++        findings(parts),
++        notes(parts),
++    )

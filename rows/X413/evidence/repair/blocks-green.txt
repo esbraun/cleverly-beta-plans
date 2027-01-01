@@ -1,0 +1,20 @@
+cells 165 mean g,h,c 0.56427 1.0 1.77466
+cells 165 mean g,h,c 0.43573 1.0 2.30132
+trial []
+pooled ['poor_overlap one-follower shift not checked for trial arm means.', 'limits_bind not checked for trial arms.']
+cells 32768 mean g,h,c 0.5 0.5 1.0
+cells 32768 mean g,h,c 0.5 0.5 1.01607
+cells 32768 mean g,h,c 0.5 0.5 1.01607
+cells 32768 mean g,h,c 0.5 0.5 1.0375
+cells 32768 mean g,h,c 0.5 0.5 1.0375
+ey_med_ipsi[natural] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']
+ey_med_ipsi[odds x0.5] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']
+ey_med_ipsi[odds x0.5|natural mediator] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']
+ey_med_ipsi[odds x2] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']
+ey_med_ipsi[odds x2|natural mediator] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']
+de_ipsi[odds x0.5] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']
+ie_ipsi[odds x0.5] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']
+te_ipsi[odds x0.5] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']
+de_ipsi[odds x2] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']
+ie_ipsi[odds x2] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']
+te_ipsi[odds x2] ['Only the exposure model was checked for overlap and limits. The mediator ratio was not checked.']

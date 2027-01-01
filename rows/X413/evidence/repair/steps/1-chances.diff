@@ -1,0 +1,317 @@
+diff --git a/src/cleverly/_cautions.py b/src/cleverly/_cautions.py
+index e0504e13f..788f03308 100644
+--- a/src/cleverly/_cautions.py
++++ b/src/cleverly/_cautions.py
+@@ -125,6 +125,17 @@ class Caution:
+         return CODES[self.code][2]
+ 
+ 
++@dataclass(frozen=True)
++class Reading:
++    """Counts independent of variance, with shifts and biases in outcome units."""
++
++    where: str
++    followers: float | None
++    share: float | None
++    shift: float | None
++    bias: float | None
++
++
+ def _distance(item: Caution) -> float:
+     """Order readings from furthest past their line to least severe."""
+     if item.line is None or item.count is None:
+diff --git a/src/cleverly/estimators/iptw.py b/src/cleverly/estimators/iptw.py
+index c40766ce1..daff9e368 100644
+--- a/src/cleverly/estimators/iptw.py
++++ b/src/cleverly/estimators/iptw.py
+@@ -566,7 +566,6 @@ class _Solved:
+     """One key's targeting, in full."""
+ 
+     spec: _Spec
+-    raw_tilt: FloatArray | None
+     mechanism_initial: FloatArray
+     mechanism: FloatArray
+     regression_initial: FloatArray
+@@ -1655,7 +1654,6 @@ class AdaptiveIPTW(TMLE):
+             slab = np.clip(np.asarray(fold_mechanism, dtype=float), lower, upper)
+             slab[own, rows] = g
+         g_initial = g.copy()
+-        raw_tilt = None
+         regression = fit(g)
+         regression_initial = regression
+         h = covariate(regression, g)
+@@ -1668,7 +1666,6 @@ class AdaptiveIPTW(TMLE):
+         rounds = 0
+         while relative_score(score, scale) > self.tol and rounds < self.max_iter:
+             fluctuation = solve_bounded_mechanism(indicator, g, h, weights, bounds=(lower, upper))
+-            raw_tilt = apply_mechanism_tilt(g, h, fluctuation.epsilon)
+             g = np.asarray(fluctuation.propensity, dtype=float)
+             steps.append(np.asarray(fluctuation.epsilon, dtype=float))
+             if slab is not None:
+@@ -1695,7 +1692,6 @@ class AdaptiveIPTW(TMLE):
+             rounds += 1
+         return _Solved(
+             spec=spec,
+-            raw_tilt=raw_tilt,
+             mechanism_initial=g_initial,
+             mechanism=g,
+             regression_initial=regression_initial,
+@@ -2096,13 +2092,14 @@ class AdaptiveIPTW(TMLE):
+                     continue
+                 limited = np.column_stack([_ht_terms(part, self.form)[2][idx] for part in pieces])
+                 unlimited = nuisance.propensity.values[idx]
+-                if nuisance.missingness is not None:
+-                    unlimited = unlimited * nuisance.missingness[idx]
++                for factor in (nuisance.missingness, nuisance.treatment_observation):
++                    if factor is not None:
++                        unlimited = unlimited * (
++                            factor[idx, None] if factor.ndim == 1 else factor[idx]
++                        )
+                 raw = np.column_stack(
+                     [
+-                        part.raw_tilt[idx]
+-                        if self.form != "one_step" and part.raw_tilt is not None
+-                        else (unlimited * part.spec.arm_weights[idx]).sum(axis=1)
++                        (unlimited * part.spec.arm_weights[idx]).sum(axis=1)
+                         if part.spec.arm_weights is not None
+                         else part.mechanism_initial[idx]
+                         for part in pieces
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index 978b78a8e..eeb24050b 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -10388,7 +10388,7 @@ class TMLE:
+                 nuisance_bound=self.nuisance_bound if nuisance_bound is None else nuisance_bound,
+                 missingness=missingness,
+             )
+-            if data.family == "binomial" and nuisance.fits_treatment:
++            if nuisance.fits_treatment:
+                 raw_composite = nuisance.propensity.values
+                 for factor in (
+                     nuisance.treatment_observation,
+@@ -10689,7 +10689,7 @@ class TMLE:
+                         data, nuisance, submodel, targeting_submodel, fluctuation
+                     )
+                 continue
+-            if data.family == "binomial":
++            if data.family == "binomial" or raw_composite is not None:
+                 targeted = replace(
+                     targeted,
+                     missingness=targeted.missingness if missingness is None else missingness,
+@@ -12610,7 +12610,9 @@ class TMLE:
+             )
+         if (
+             not REFIT.get()
+-            and not records
++            # The stored record follows the variance mechanism for hidden variance.
++            # Counts follow the fitted and targeting mechanisms even on a calibrated fit.
++            and (not records or (group == "mean" and raw_submodel is not None))
+             and nuisance.fits_outcome
+             and nuisance.fits_treatment
+             and group in ("mean", "att", "atc")
+@@ -14350,7 +14352,7 @@ def _point_findings(
+     lower: float,
+ ) -> dict[str, ParameterEstimate]:
+     """Read each arm once per target population, including unreported component means."""
+-    from .._cautions import Caution
++    from .._cautions import Caution, Reading
+     from ..inference._hidden import Node, PolicyRecord, Population
+     from ..inference._readings import annotate, design, fold_findings, read_record
+     from ..inference.cluster import influence_variance
+@@ -14362,6 +14364,7 @@ def _point_findings(
+     error = unseen_error(y, binary=binary)
+     out = {}
+     cache: dict[tuple[float | None, float | None], tuple[list[Caution], list[str]]] = {}
++    measurements: dict[tuple[float | None, float | None], list[Reading]] = {}
+     levels = {
+         next(iter(read)): estimates[name]
+         for name, read in ctx.reads.items()
+@@ -14485,12 +14488,22 @@ def _point_findings(
+                         )
+                     elif estimate.scale == "level":
+                         se = estimate.plugin_std_error
+-                    found, extra = read_record(record, where, se, error, binary, ctx.cluster)
++                    found, extra = read_record(
++                        record,
++                        where,
++                        se,
++                        error,
++                        binary,
++                        ctx.cluster,
++                        readings=measurements.setdefault(key, []),
++                    )
+                     items.extend(found)
+                     notes.extend(extra)
+                 elif code is not None:
+                     notes.append(f"poor_overlap not checked for {where}.")
+                 cache[key] = (items, notes)
+             part = annotate(part, *cache[key])
++            if estimate.scale == "level" and len(codes) == 1 and key in measurements:
++                part = replace(part, _readings=tuple(measurements[key]))
+         out[name] = part
+     return out
+diff --git a/src/cleverly/inference/_readings.py b/src/cleverly/inference/_readings.py
+index 1ea834446..8dd3f5fb0 100644
+--- a/src/cleverly/inference/_readings.py
++++ b/src/cleverly/inference/_readings.py
+@@ -8,7 +8,15 @@ from typing import TYPE_CHECKING
+ 
+ import numpy as np
+ 
+-from .._cautions import REFIT, Caution, fold_cautions, limit_caution, merge, overlap_cautions
++from .._cautions import (
++    REFIT,
++    Caution,
++    Reading,
++    fold_cautions,
++    limit_caution,
++    merge,
++    overlap_cautions,
++)
+ from .._typing import BoolArray, FloatArray, IntArray
+ from . import thin_data as counts
+ 
+@@ -97,6 +105,7 @@ def read_record(
+     binary: bool,
+     cluster: IntArray | None,
+     *,
++    readings: list[Reading] | None = None,
+     longitudinal: bool = False,
+     clipped: FloatArray | None = None,
+ ) -> tuple[list[Caution], list[str]]:
+@@ -131,24 +140,28 @@ def read_record(
+         c = h / limited
+         own = node.taken[row] == level
+         prior = np.bincount(row[own], weights=c[own], minlength=n)
++        bias = None
+         if not longitudinal:
+             q = (
+                 record.predictions[k][row, level]
+                 if binary and not np.array_equal(g, limited)
+                 else None
+             )
+-            bias = counts.limit_bias(h, g, limited, q, error, se, n=n)
+-            items.extend(limit_caution(place, bias))
++            bias = counts.limit_bias(h, g, limited, q, error, 1.0, n=n)
++            items.extend(limit_caution(place, _divide(bias, se)))
+             if bias is None:
+                 notes.append(f"limits_bind not checked for {place}.")
+         if cluster is not None:
+             h, g, c = _cluster_cells(cluster[row], node.taken[row], level, h, g, c)
+-        visits.append((place, h, g, c))
++        visits.append((place, h, g, c, bias))
+     rho = 1.0
+-    for place, h, g, c in reversed(visits):
++    for place, h, g, c, bias in reversed(visits):
+         followers = counts.half_weight_followers(c, g)
+         share = counts.one_follower_shift(c, g, h, 1.0, n, rho)
+-        shift = None if share is None or not se > 0 or not np.isfinite(se) else share * error / se
++        numerator = None if share is None else share * error
++        if readings is not None:
++            readings.append(Reading(place, followers, share, numerator, bias))
++        shift = _divide(numerator, se)
+         items.extend(overlap_cautions(place, followers, shift, share))
+         if followers is None or shift is None:
+             notes.append(f"poor_overlap not checked in full for {place}.")
+@@ -211,53 +224,30 @@ def design(
+ def remeasure(
+     previous: ParameterEstimate, current: ParameterEstimate, cluster: IntArray | None = None
+ ) -> ParameterEstimate:
+-    """Read a retained point mean again when a variance replacement changes its divisor."""
++    """Only the divisor changes. Never read the variance mechanism as a fitted chance."""
+     if (
+         REFIT.get()
+-        or previous.scale != "level"
++        or not current._readings
+         or previous.variance == current.variance
+         or not current.supplies_inference
+     ):
+         return current
+-    record = previous._record
+-    if (
+-        record is None
+-        or record.splits
+-        or len(record.chances) != 1
+-        or record.population.target != (1, None)
+-    ):
+-        return current
+-    if record.population.nodes[0].continuous or record.representer is not None:
+-        return current
+-    if current.n_clusters < current.n and cluster is None:
+-        return current
+-    if current.variance >= previous.variance and not any(
+-        item.code == "limits_bind" or (item.code == "poor_overlap" and item.line == 1)
+-        for item in current.cautions
+-    ):
+-        return current
+-    if current.outcome_family != "binomial" or record.response is not None:
+-        return current
+-    locations = {
+-        item.where
+-        for item in current.cautions
+-        if item.code in ("poor_overlap", "limits_bind") and item.where.startswith("arm ")
+-    }
+-    if len(locations) > 1:
+-        return current
+-    chance = record.chances[0]
+-    columns = np.flatnonzero(np.any(chance > 0, axis=0))
+-    if not locations and len(columns) != 1:
+-        return current
+-    where = next(iter(locations)) if locations else f"arm {columns[0]}"
++    places = {reading.where for reading in current._readings}
+     items = [
+         item
+         for item in current.cautions
+-        if item.where != where or item.code not in ("poor_overlap", "limits_bind")
++        if item.where not in places or item.code not in ("poor_overlap", "limits_bind")
+     ]
+-    found, notes = read_record(record, where, current.plugin_std_error, 1.0, True, cluster)
+-    return replace(
+-        current,
+-        cautions=merge((*items, *found)),
+-        assumptions=tuple(dict.fromkeys((*current.assumptions, *notes))),
+-    )
++    se = current.plugin_std_error
++    for reading in current._readings:
++        items.extend(
++            overlap_cautions(
++                reading.where, reading.followers, _divide(reading.shift, se), reading.share
++            )
++        )
++        items.extend(limit_caution(reading.where, _divide(reading.bias, se)))
++    return replace(current, cautions=merge(items))
++
++
++def _divide(value: float | None, se: float) -> float | None:
++    return None if value is None or not se > 0 or not np.isfinite(se) else value / se
+diff --git a/src/cleverly/inference/influence.py b/src/cleverly/inference/influence.py
+index f68355dfb..c47574c5a 100644
+--- a/src/cleverly/inference/influence.py
++++ b/src/cleverly/inference/influence.py
+@@ -2877,6 +2877,9 @@ class ParameterEstimate:
+     assumptions: tuple[str, ...] = field(
+         metadata={"interval_annotation": True}, default=(), compare=False, repr=False, kw_only=True
+     )
++    _readings: tuple[annotations_for.Reading, ...] = field(
++        metadata={"interval_annotation": True}, default=(), compare=False, repr=False, kw_only=True
++    )
+     _record: PolicyRecord | None = field(default=None, compare=False, repr=False, kw_only=True)
+     _before_level: ParameterEstimate | None = field(
+         default=None, compare=False, repr=False, kw_only=True
+@@ -4107,7 +4110,7 @@ class ParameterEstimate:
+         return {
+             field_.name: getattr(self, field_.name)
+             for field_ in fields(self)
+-            if field_.name not in {"deciding", "_unspecified_contrast", "cautions", "assumptions"}
++            if field_.name not in {"deciding", "_unspecified_contrast", "cautions", "assumptions", "_readings"}
+         }
+ 
+     @property
+@@ -4565,6 +4568,7 @@ cast(Any, ParameterEstimate).__signature__ = _estimate_signature.replace(
+         not in {
+             "cautions",
+             "assumptions",
++            "_readings",
+             "_record",
+             "_inherited_flag",
+             "_contrast",

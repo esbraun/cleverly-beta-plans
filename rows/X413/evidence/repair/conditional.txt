@@ -1,0 +1,13 @@
+att 0 half 1431.555 shift 0.038
+att 1 half 1452.14 shift 0.037
+att 0 half 1431.555 shift 0.038
+att 1 half 1452.14 shift 0.037
+att 0 half 1431.555 shift 0.038
+att 1 half 1452.14 shift 0.037
+atc 0 half 1537.707 shift 0.036
+atc 1 half 745.486 shift 1.301
+atc 0 half 1537.707 shift 0.036
+atc 1 half 745.486 shift 1.278
+atc 0 half 1537.707 shift 0.036
+atc 1 half 745.486 shift 1.278
+observed {'arm 0 among arm 1': (1431.555, 0.038), 'arm 1 among arm 1': (1452.14, 0.037), 'arm 0 among arm 0': (1537.707, 0.036), 'arm 1 among arm 0': (745.486, 1.278)}

@@ -1,0 +1,30 @@
+calibrated tests/unit/test_cautions.py::test_fitted_counts_follow_targeting[tmle] 1 1 failed in 2.07s
+E   assert (880.27249089...5152499838996) == approx((1275....± 0.00736808))
+limited tests/unit/test_cautions.py::test_fitted_counts_follow_targeting[tmle] 1 1 failed in 0.90s
+E   assert (872.83319736...1586203805691) == approx((1275....± 0.00736808))
+tilted tests/unit/test_cautions.py::test_fitted_counts_follow_targeting[adaptive] 1 1 failed in 0.84s
+E   assert (1032.6621588...5430368851668) == approx((1458....± 0.00704109))
+divisor tests/unit/test_cautions.py::test_variance_replacement_without_labels 1 1 failed in 0.55s
+E   assert 1.5343949005761044 == 5642.826167401067 ± 0.00564283
+jackknife tests/unit/test_cautions.py::test_variance_replacement_without_labels 1 1 failed in 0.58s
+E   assert 1.5343949005761044 == 5634.846453068947 ± 0.00563485
+union tests/unit/test_cautions.py::test_weighted_contrast_final_marks 1 1 failed in 1.29s
+E   AssertionError: assert {Caution(name..., share=None)} == {Caution(name..., share=None)}
+retention tests/unit/test_cautions.py::test_retention_under_requested_arm 1 1 failed in 0.61s
+E   StopIteration
+stay tests/unit/test_cautions.py::test_natural_policy_stays 1 1 failed in 0.63s
+E   assert np.int64(0) == 2
+cluster tests/unit/test_cautions.py::test_cluster_order_and_weighted_chances 1 1 failed in 0.65s
+E   assert 1.6178208313784537 == 1.6482893102215075 ± 1.6e-06
+controls tests/unit/test_caution_counts.py::test_each_control_must_discriminate 1 1 failed in 0.88s
+E   Failed: DID NOT RAISE RuntimeError
+distance tests/unit/test_cautions.py::test_score_distance 1 1 failed in 0.44s
+E   AssertionError: assert (Caution(name... share=None),) == (Caution(name... share=None),)
+refits tests/unit/test_cautions.py::test_one_score_and_one_count_per_arm 1 1 failed in 0.78s
+E   AssertionError: assert 6 == 2
+scores tests/unit/test_cautions.py::test_one_score_and_one_count_per_arm 1 1 failed in 0.91s
+E   AssertionError: assert [('0', 0.02), ('1', 0.5)] == [('1', 0.5)]
+trial tests/unit/test_atmle_workflow.py::test_trial_counts_read_difference 1 1 failed in 0.74s
+E   assert None == 0.2190144212400114 ± 2.2e-07
+mediation tests/unit/test_mediation_incremental.py::test_exposure_cells_per_incremental_block 1 1 failed in 0.99s
+E   AssertionError: 
