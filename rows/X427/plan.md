@@ -1,5 +1,5 @@
 # X427. Finish a direct retarget of one split
-Rev 1, 2027-01-01
+Rev 2, 2027-01-01
 
 ## 0. Sources read
 
@@ -17,6 +17,9 @@ review, X385 plan on later transforms, X413 plan sections 2-3 and mapping, and t
 science, challenge, caution and study rules. X396 plan absent at this pin. Its code is in BASE
 (b825d47a0 is an ancestor), so no decision relies on the absent plan.
 
+Amendment at plans 520be3d48, independent-plan-review.md and its prototype.patch.
+Main 948ca9026 retains the cited retarget and derivative code.
+
 ## 1. Scope
 
 Keep and correct TMLE.retarget. Census on tracked files finds zero attribute uses in production,
@@ -28,7 +31,9 @@ Making it private fits X374's direction and needs no compatibility alias, but re
 single-split operation and leaves raw intervals in research code. Documentation alone already failed
 (T:10033). Correcting it keeps a useful cached calculation and shares one implementation.
 S2. Ordinary fit() users see no change. Direct callers can get a wider interval, different p-value
-and the fit's existing sparse-arm treatment. No new refusal, setting, label or threshold.
+and the fit's existing sparse-arm treatment. A completed, measured derivative C-TMLE ATE
+goes from experimental to supported as its fit does. An incomplete derivative design or a
+walk at its iteration cap cannot gain support. No new refusal, setting, label or threshold.
 
 ## 2. Theory and exact rule
 
@@ -61,12 +66,26 @@ justified by a reduced regression or by a simulation.
    inference and duplicate correction, caps replicate or jackknife df without scaling their
    variances, and scales eligible variances once. A cached replay stays linearized even for
    a replicate-refit parent. Do not synthesize refits, score verdicts (T:1614), or training
-   warnings. Keep the fit's conditions when supplied. Apply no independent status edits.
-4. Use X413 as merged. At be5b42774, estimators/tmle.py:12634,14341 _point_findings
+   warnings. Keep the fit's conditions when supplied.
+   In _leveraged at T:5773-81 keep every complete_design conjunct and add this one:
+   (getattr(self, "strategy", None) != "derivative" or
+   (nuisances[0].treatment_partner is not None and nuisances[0].folds.n == data.n and
+   (not data.has_missing_outcome or nuisances[0].missingness is not None))).
+   This guards completion only. Still apply leverage. CTMLE._retarget_detailed skips the
+   derivative update without its partner (estimators/ctmle.py:4514-45). A:1124-1155 and
+   _support.py:4935-4956 require a completed estimate for the measured procedure.
+   After _leveraged inside finish_split, before record_fit, if any returned fluctuation f
+   has f.failure == "max_iter_reached" or any fold in f.folds has not fold.converged and
+   fold.n_iter >= self.max_iter, replace support on every supported estimate in this call
+   with experimental_for(e.support, "Retargeting reached the iteration limit before convergence.").
+   Use _support.py:6564 once per such estimate. Preserve existing experimental reasons,
+   inference, numbers and warnings. Check folds too because pooling can mask failure
+   (T:12020-62). This is a call-wide condition like T:1614, using the new solve.
+4. Build entirely on main before X413. At be5b42774, estimators/tmle.py:12634,14341 _point_findings
    already uses inference/_readings.py:92,173 read_record and design. It misses the final
    thin_data/few_rows on direct replay. Reuse with_arm_leverage and label_sparse_arms
    (estimators/_arm_leverage.py:1125-1166,1347) including their rows calls. X413 owns
-   all caution types, display, heavy_tail and removal of OutcomeTailWarning. No label work.
+   all caution types, display, heavy_tail and removal of OutcomeTailWarning. No new labels.
 
 ## 2a. Early challenge
 
@@ -82,8 +101,8 @@ justified by a reduced regression or by a simulation.
    This checks replay equivalence, not coverage.
 
 2. Routes. Run probes/check.py, replay.py, truth.py, routes.py, edges.py and census.py
-   on BASE with the library and tests importable. Run caution.py and routes.py again with
-   X413 source first. These are deterministic probes, no registered draws.
+   on BASE with the library and tests importable. Use probes/amend.py --check on the build.
+   X413 owns caution checks. These are deterministic probes, no registered draws.
    In 12 pairs per design at n=300, median raw/fit widths for 3% treated in sample and five
    folds were .817 and .831, balanced .984 and .985, balanced eight clusters .9982.
    The original witness yielded nine clusters and 0/12 changes. With the grouping fixed, all 60 CIs
@@ -102,7 +121,8 @@ justified by a reduced regression or by a simulation.
      derivative and stacked OAT CTMLE, both DRTMLE examples, known AdaptiveIPTW arms and
      ratios, analytic Riesz ATE including weights, missingness and clusters, and BRR refit.
    - L on binary arms and contrasts, rr, or, par, paf, joint ey0, constant-arm ey0 and
-     stacked OAT. V and I on both repeated examples versus their aggregates, also L on
+     stacked OAT. Separately the measured derivative ATE in probes/amend.py gains supported
+     with its partner. V and I on both repeated examples versus their aggregates, also L on
      fold_targeted_repeated. No single-split V. No remaining I after correction except
      repeats and BRR refit. No remaining single-split L.
    - Status alone can differ on RR tilts, dose MSM, stratified projections, intermediate
@@ -119,6 +139,19 @@ justified by a reduced regression or by a simulation.
      projections ran. All-one Y refused at fit. Preserve empty-cell, zero-mass and fold
      checks, withheld constant-arm and unconverged statuses. No change to refits or sweeps.
 
+   Cache attacks on the review patch and amendment (probes/amend.py).
+   - Stacked derivative fit and intact replay [.08437,.17736]. Removing partner and
+     targeting_outcome gives plain TMLE [.08398,.17682], experimental with correction.
+     UnfittedPropensity raises ValueError (estimators/_nuisance.py:403). Removing the
+     response mechanism on missing_outcome moved ATE .1346674 to .1394982 yet the patch
+     said supported. Now experimental. Passing the saved response explicitly restores both.
+   - Shortening the assignment to 1999 rows with five folds also read supported. Now
+     experimental. Four folds raise DataError. Reversing assignments or renaming folds
+     retained supported ATE .1312874. The pooled calculation reads unchanged predictions.
+     Same-size substitutions remain undetected under T:10038-40, no provenance guarantee.
+   - ATE alone or reversed ALL retains supported ATE only. RR alone and ATE with ATT
+     are experimental throughout. Adding MSM raises CapabilityError (T:10255).
+
 3. Hardest witnesses.
    - Saved five-fold triple. Split points .305929, .309456, .301863, median .305929.
      Counts 8 each, second CI [-.238697,.517745]. Compare to that split, never the median.
@@ -134,7 +167,7 @@ justified by a reduced regression or by a simulation.
 
 ## 3. Code
 
-Only T:10003-10136 changes in production. T:5729,5836,5852 consume the returned fluctuations,
+Production edits are T:5773-81 and T:10003-10136. T:5729,5836,5852 consume the returned fluctuations,
 including stored variance propensities. Preserve T:6085 for combined draws. Leave
 sensitivity/positivity.py:1770,1785 and sensitivity/_derived.py:54,71 on their existing
 combine-then-correct path, sensitivity/omitted_variable.py:1537 on raw draws and
@@ -158,9 +191,39 @@ replaced nuisance. Mutate back to cached response and require a count difference
 Check weights with 75 zeros, reverse order (ATE -.257606), 100Y+7 (ATE -25.760618),
 one extreme cost, same-version round trip and refit. Add unequal split counts by varying
 propensities and compare each to its own single-plan refit. Test refused short folds too.
-Pin section 2a differences against full fits, including withheld access, X413 codes and
-counts, convergence, and shifted bounds after loading. For BRR compare to linearization.
-Run direct callers, leverage, repeated, replicate, caution and sensitivity tests plus
+Pin section 2a differences against full fits, including withheld access, convergence,
+and shifted bounds after loading. For BRR compare to linearization.
+
+Change four tests under tests/unit. The first three read a completed public report.
+- test_oat_per_arm_support.py:499 test_a_retarget_at_binding_bounds_withholds_the_interval
+  compares same["ate"].std_error to fit["ate"].std_error at rel=1e-9. Keep the [.2,.8]
+  stack_failure_plugin check. The fit's original bounds still admit the stack.
+- Same file:540 test_a_retarget_to_the_population_targets_reads_the_stack compares
+  out["ate"] to the same corrected SE at rel=1e-9. Keep influence_curve on ate, ey_obs
+  and par. Adding population targets leaves the ATE stack intact.
+- test_oat_per_arm_crossfit_support.py:506 test_a_retarget_rereads_its_own_fold_record
+  requires non-None leverage, the fit's multiplier and SE at rel=1e-12 without rescaling.
+  Keep influence_curve. The same folds supply the same correction.
+- test_ctmle_derivative_support.py:295 test_only_the_completed_headline_and_equivalent_sweep_qualify
+  obtains raw and fluctuations at line 305 from _retarget_draw with identical arguments.
+  Preserve all provisional, incomplete, skipped, unsolved and repeated controls. Only
+  this private report can be fed to _retarget_leverage without correcting twice.
+
+In the derivative module add the stacked and missing_outcome cases of probes/amend.py
+using _fit and ALL. Require public intact ATE support and limits equal to fit, RR still
+experimental. Remove both fields as in tests/studies/canonical_ctmle_derivative.py:345.
+Require leverage, experimental, PROCEDURE in reason, SLUG absent from evidence, limits
+[.08398,.17682] within .0000051. Assert the other cache outcomes in 2a. Remove each
+new completion conjunct in turn and its matching negative must fail.
+
+In test_arm_leverage.py reproduce probes/amend.py's final loop using probes/check.py's
+generator in the test. Use the five-fold fit's conditions, move [.49,.51] to [.01,.99].
+At cap 6 the fit converges but mean replay takes six steps with max_iter_reached.
+Main and review patch both said supported. Require experimental and a retained interval.
+At cap 10 require convergence in nine and supported. Do not infer success from similar
+limits. Even at unchanged bounds a capped replay can differ from the fit's score verdict.
+
+Run direct callers, leverage, repeated, replicate and sensitivity tests plus
 tests/unit/test_estimator_invariances.py when X415 lands (absent here, allow 90 seconds).
 Run static tier, lint, types, docs impact and docs build. Full fast suite in full CI.
 
@@ -199,12 +262,18 @@ ledger. No X427 entry in docs/roadmap.md to remove.
 
 ## 8. Order
 
-Independent challenge before coding. Recheck X374, X385 and X413 after merge, then failing
-tests, public finish, docs and ledger, checks, independent finished review. Rechallenge a
-changed rule. No compatibility shims.
+Have the reviewer read this amendment before implementation. Build the whole row on main
+before X413. X385 does not block it. Failing tests, public finish and guards, docs and
+ledger, checks, independent finished review. Rechallenge a changed rule. No compatibility shims.
+
+Handoff to X413's test list (plan sections 3.3 and 4). Port probes/caution.py and the
+caution comparisons in routes.py to call public retarget directly, without replay.py's
+extra correction. Compare thin_data/few_rows 8 and 142.771, few_events 2 and poor_overlap
+against the fit, once per place. Require not_solved on the capped replay and absent on its
+converged control when labels retire. X413 owns that replacement and its tests.
 
 ## 9. Open questions
 
 Keep the public operation? Yes, preserve corrected cached inference. Promise equality to
 all parent intervals? No, specify the single-split linearized comparison. Wait for X413?
-Build on its final collection path and verify it still needs the one call.
+No. Main already has _leveraged. X413 inherits the call.
