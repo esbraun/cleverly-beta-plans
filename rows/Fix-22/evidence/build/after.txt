@@ -1,0 +1,18 @@
+tmle import verified
+plain False [False] 0 (6, 5) 627cb709ed8a1a666acf7ef82ac0381964a5e6158e679cd1c8b2a273b9bd0396
+plain True [True] 0 (6, 5) 953b9cb3b9890506f047d187189a1d8d2a168bd464d3db06e2034de64f09db1c
+max gap 4.440892098500626e-16
+cluster False [False] 0 (6, 5) d258ccfb8fadd6670be10b6a99b8581bad43a8dfb8c3d0246080afe1ce069a26
+cluster True [False] 0 (6, 5) d258ccfb8fadd6670be10b6a99b8581bad43a8dfb8c3d0246080afe1ce069a26
+max gap 0.0
+weight False [False] 0 (6, 5) f97c9a2926530aab25e5174acb0980cabd1eb809d0c3c3d124139f2ce71f4e6b
+weight True [False] 0 (6, 5) f97c9a2926530aab25e5174acb0980cabd1eb809d0c3c3d124139f2ce71f4e6b
+max gap 0.0
+two-phase False TypeError LTMLE.fit got an unexpected keyword argument 'phase_two'; see docs/user-guide/longitudinal.md for what a longitudinal fit supports
+two-phase True TypeError LTMLE.fit got an unexpected keyword argument 'phase_two'; see docs/user-guide/longitudinal.md for what a longitudinal fit supports
+ten False [False] 0 (6, 5) 4cd92abc3f926d5c05d501fce17c17b467629bff7f86a081bda4aa041f0ea23f
+ten True [True] 0 (6, 5) adebbb20cfee4d4b0cf32d150509138ad6c8d2b8083544434418a4b9d896d7db
+max gap 3.885780586188048e-16
+large False [False] 0 (6, 5) a9f8e3e0a9a5ff26d56e8154813da48dc177309f697b9d7ddc13f56e3b3a999f
+large True [True] 0 (6, 5) 853895aea8a490ed49595dbda92ab0ccd49c45dc10712d6d745f24050849b4c1
+max gap 2.220446049250313e-16

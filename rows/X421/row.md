@@ -14,4 +14,5 @@ next: when PR 1405 is on main: merge main, delete the battery mark, open the PR
 - 2027-01-01: [independent review](independent-plan-review.md) of rev 1: amend, then implement; 0 blockers, 2 majors, 4 minors. The rule stands. Rows of weight 0 stay in the fit and are masked out of its decisions, instead of being deleted.
 - 2027-01-01: [Plan rev 2](plan.md) uses a mask, so rows of weight 0 stay in the sample and in the influence curves ([report](amendment-report.md)). The tried patch alone breaks the integration over a working model; section 2a has the second change it needs.
 - 2027-01-01: [second reading](independent-plan-review-rev2.md): clear, 0 blockers, 0 majors, 2 minors for the builder. Ready to build.
+- 2027-01-01: [Built](build-report.md) on main 99dbbbdf, branch codex/x421 at 7d97554d. Its mark in the invariance file goes once PR 1405 is on main.
 - 2027-01-01: [build review](independent-review.md) of `7d97554d`: 0 blockers, 1 major (only the dose-response curve had tests that fail without the repair; the reviewer added them), 3 minors. The classifier route has a fault of its own: X432.

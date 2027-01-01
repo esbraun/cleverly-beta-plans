@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Do not let the rounding of the node cuts narrow an interval](scope.md)
-status: no sound rule found; waits for one sentence in the docs, then closes
-owner: local builds (plan)
-next: add the sentence of the [third report](plan-report-3.md) to the page on longitudinal variance, then close
+status: docs sentence built, waiting for independent review; then closes
+owner: local builds (build)
+next: independent review of branch codex/small-1 at 839a4c13, then close
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: add the sentence of the [third report](plan-report-3.md) to the page on lo
 - 2027-01-01: the [first attempt](plan-report.md) stopped: both rules that work on the computed orders fail, and rounding can also depend on the scale of the weights. Direction for the next one: cuts defined by cell membership before the weights are added up. The floor is not relaxed, because the scope asks for a rule that never lowers the variance. First measure how often this widens ordinary data with genuine ties; if that is common, apply it only where orders lie within the rounding step of each other.
 - 2027-01-01: the [second attempt](plan-report-2.md) shows that cell membership everywhere widens ordinary data with ties up to 20 times, and that main itself gives one exact tie two values at two weight scales. Direction: keep the floor, use cell membership only where rounding can change a cut, exact ties on an edge included. The plan states how often that happens and by how much it widens, and its review challenges whether main's split value at such a tie is worth keeping as the floor.
 - 2027-01-01: the [third attempt](plan-report-3.md) stopped for good: rounding of rescaled weights makes different inputs equal, so no rule can be independent of the weight scale, never lower than today and leave genuine ties alone at once. The fault stays documented.
+- 2027-01-01: the docs sentence is built on codex/small-1 (839a4c13).
