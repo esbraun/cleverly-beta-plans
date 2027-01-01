@@ -1,0 +1,7 @@
+FAIL snapshot while owned
+restored kill counts []
+sealed history unchanged False
+flags 2M seconds 0.7144
+plan 50k seconds 3.9273
+keys and paths seconds 0.1318
+repeat decodes 3
