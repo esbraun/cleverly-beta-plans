@@ -1,0 +1,2 @@
+Design rules lack runner, reader and would_cover
+563:shard can resume under the same declaration. Use `snapshot` under the writer's lock.
