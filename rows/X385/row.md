@@ -3,8 +3,8 @@ priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
 status: built with its floors, cleverly-tmle PR 1392 (draft); its contrast rule is built and reviewed; waits for the replays; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
-hold: waits for the small repair of the pair rule and its reading, and for the last runs of the first and third replay and their reading
-next: review of the last commit (codex/x385-ratios-pairs, ce2f794c) and its merge with PR 1392, then the end of the replays
+hold: waits for the last study of the first replay and its reading
+next: the end of the first replay, its reading, then one full CI run of PR 1392 and the merge
 ---
 
 ## Log
@@ -35,3 +35,4 @@ next: review of the last commit (codex/x385-ratios-pairs, ce2f794c) and its merg
 - 2027-01-01: [independent review](ratios-pairs-repair-report.md) of the pair rule: sound. A narrowing that the review proposed was withdrawn, because a counterexample shows that the larger of the two bounds can fall short. The amounts stay; one commit with a test for mixed medians and a docs sentence follows. The narrower union is [X430](../X430/scope.md).
 - 2027-01-01: the last registered draws are [read](evidence-review/pairs/README.md) on `36abfc21`: 1,953 differences and 22,935 ratios. Every gate of both studies holds. Of 7,025 ratios with a constant level 26 stay withheld. The cap of the first replay goes from 160 to 180 CPU-hours for the price of its last study ([scripts](replay-room/README.md)).
 - 2027-01-01: the [last commit](ratios-pairs-note-report.md) is built (ce2f794c): a median with one restored split passes its limit on, and the page names where the interval is wider than needed. No amount moved in 1,956 pairs.
+- 2027-01-01: the third replay is complete and [read](evidence-review/third-run/README.md): all 16 exact gates of `learned-rule-fold-covariance` hold over shown intervals, six turn with hidden ones as misses. An independent reading of the merged head found that a moved end point of a restored ratio lost its skew (major, in `interval_reference`). The repair a7106c68 is reviewed and in.
