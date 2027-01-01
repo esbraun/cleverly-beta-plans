@@ -1,0 +1,14 @@
+Measured increases in MiB
+5827 tests/unit/test_interval_audit.py
+4871 tests/unit/test_few_cluster_adaptive_design.py
+3498 tests/unit/test_method_evidence.py
+3486 tests/unit/test_band_rerun.py
+3458 tests/unit/test_band_scale.py
+3128 tests/unit/test_adaptive_tmle_trial_design.py
+1877 tests/unit/test_projection_thin_cells_design.py
+1717 tests/unit/test_two_phase_tmle_design.py
+1681 tests/unit/test_few_cluster_longitudinal_committed_record.py
+1588 tests/unit/test_parametric_gformula_design.py
+1561 tests/unit/test_mtp_pricing_design.py
+Guard estimates in MiB
+1086 tests/unit/test_rm18_comparator_density_diagnostic.py

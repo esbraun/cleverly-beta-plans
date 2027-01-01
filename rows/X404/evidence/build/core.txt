@@ -1,0 +1,7 @@
+77.52s call     tests/unit/test_hidden_variance_refits.py::test_direct_arm_support_with_signed_weights
+23.93s call     tests/unit/test_hidden_flag.py::test_flag_repeated_contrast
+15.37s call     tests/unit/test_policy_ratio_interval.py::test_ratio_builders[G31.survival-risk_regimen[arm0 @ t=1]-risk_regimen[arm0 @ t=2]]
+11.05s call     tests/unit/test_hidden_flag.py::test_flag_saved_bound
+9.23s call     tests/unit/test_restricted_mean_estimand.py::TestRefusals::test_sdr_and_the_collaborative_fit_take_the_field
+7.09s call     tests/unit/test_hidden_flag.py::test_flag_one_decision
+325 passed, 42 warnings in 287.18s (0:04:47)

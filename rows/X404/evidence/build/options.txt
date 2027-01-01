@@ -1,0 +1,52 @@
+missing outcomes 60
+censored first mover
+censored saved and refits
+censored OK
+censored-bootstrap first mover
+censored-bootstrap saved and refits
+censored-bootstrap OK
+weighted first mover
+weighted saved and refits
+weighted OK
+weighted-bootstrap first mover
+weighted-bootstrap saved and refits
+weighted-bootstrap OK
+cluster first identity
+cluster saved and refits
+cluster OK
+cluster-bootstrap first identity
+cluster-bootstrap saved and refits
+cluster-bootstrap OK
+onefold first mover
+onefold saved and refits
+onefold OK
+onefold-bootstrap first mover
+onefold-bootstrap saved and refits
+onefold-bootstrap OK
+repeats first identity
+repeats saved and refits
+repeats OK
+repeats-bootstrap MethodConfigurationError n_bootstrap is not combined with repeats above 1. No registered study measures a bootstrap of the median over fold draws, and each replicate would refit R complete draws. Fit with repeats=1 for the bootstrap, or with n_bootstrap=0 for the s 8757
+hazard first mover
+hazard saved and refits
+hazard CapabilityError the replay re-targets retained initial hazards, and this fit's regressions of the future were fitted on outcomes built from targeted later hazards, which change with g_bounds, so a replay would refit learners. Refit with each g_bounds= valu 16751
+hazard-bootstrap first mover
+hazard-bootstrap saved and refits
+hazard-bootstrap CapabilityError the replay re-targets retained initial hazards, and this fit's regressions of the future were fitted on outcomes built from targeted later hazards, which change with g_bounds, so a replay would refit learners. Refit with each g_bounds= valu 16751
+strata first identity
+strata saved and refits
+strata OK
+strata-bootstrap MethodConfigurationError n_bootstrap is not combined with repeats above 1. No registered study measures a bootstrap of the median over fold draws, and each replicate would refit R complete draws. Fit with repeats=1 for the bootstrap, or with n_bootstrap=0 for the s 8757
+design first identity
+design saved and refits
+design OK
+design-bootstrap CapabilityError n_bootstrap resamples rows or clusters independently, which ignores the strata the replicate weights encode, and the fit would report two variances for one interval. Use the replicate variance alone (n_bootstrap=0). 10707
+bca-bootstrap first mover
+bca-bootstrap saved and refits
+bca-bootstrap OK
+retarget first mover
+retarget saved and refits
+retarget OK
+retarget-bootstrap first mover
+retarget-bootstrap saved and refits
+retarget-bootstrap OK

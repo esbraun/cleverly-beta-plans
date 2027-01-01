@@ -1,0 +1,4 @@
+writing output... [ 50%] development/releases
+writing output... [ 75%] technical-reference/adaptive-iptw
+build succeeded.
+exit 0

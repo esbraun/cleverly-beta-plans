@@ -1,0 +1,7 @@
+tests/unit/test_correlated_contrast_interval.py::test_response_order_and_tilt
+tests/unit/test_interval_check.py::test_mass
+tests/unit/test_interval_check.py::test_refits_build_no_bootstrap_or_band
+tests/unit/test_plotting_core.py::test_forest_draws_each_estimate_and_its_interval
+tests/unit/test_population_intervention.py
+tests/unit/test_binary_band_family.py
+tests/unit/test_datasets_population_impact.py

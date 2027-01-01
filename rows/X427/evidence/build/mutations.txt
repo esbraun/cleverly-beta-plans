@@ -1,0 +1,61 @@
+raw
+test_arm_leverage.py::test_retarget_recovers_the_two_arm_variance[False]
+test_arm_leverage.py::test_retarget_recovers_the_two_arm_variance[True]
+test_arm_leverage.py::test_retarget_uses_the_requested_bounds[0.01--0.182371]
+test_arm_leverage.py::test_retarget_uses_the_requested_bounds[0.2-0.183332]
+test_arm_leverage.py::test_retarget_conditional_bounds_leave_the_population_alone
+test_arm_leverage.py::test_retarget_counts_the_supplied_response_mechanism
+test_arm_leverage.py::test_retarget_checks_its_own_iteration_limit[6-6-max_iter_reached-experimental]
+test_arm_leverage.py::test_retarget_checks_its_own_iteration_limit[10-9-None-supported]
+test_arm_leverage.py::test_retarget_reads_weighted_rows_on_the_outcome_scale[weighted]
+test_arm_leverage.py::test_retarget_reads_weighted_rows_on_the_outcome_scale[reversed]
+test_arm_leverage.py::test_retarget_reads_weighted_rows_on_the_outcome_scale[units]
+test_arm_leverage.py::test_retarget_reads_weighted_rows_on_the_outcome_scale[tail]
+test_arm_leverage.py::test_retarget_uses_only_the_saved_split
+test_arm_leverage.py::test_retarget_linearizes_a_replicate_refit
+test_arm_leverage.py::test_retarget_keeps_withheld_inference[constant_arm_cell]
+test_arm_leverage.py::test_retarget_finishes_once_and_sweeps_finish_after_combining
+test_ctmle_derivative_support.py::test_derivative_retarget_requires_the_measured_procedure[stacked]
+test_ctmle_derivative_support.py::test_derivative_retarget_requires_the_measured_procedure[missing_outcome]
+test_oat_per_arm_support.py::TestRecomputation::test_a_retarget_at_binding_bounds_withholds_the_interval
+test_oat_per_arm_support.py::TestRecomputation::test_a_retarget_to_the_population_targets_reads_the_stack
+test_oat_per_arm_crossfit_support.py::TestRetarget::test_a_retarget_rereads_its_own_fold_record
+21 failed, 2 passed, 182 deselected, 46 warnings in 4.85s
+partner
+test_ctmle_derivative_support.py::test_derivative_retarget_requires_the_measured_procedure[stacked]
+1 failed, 204 deselected, 1 warning in 1.35s
+assignment
+test_ctmle_derivative_support.py::test_derivative_retarget_requires_the_measured_procedure[stacked]
+1 failed, 204 deselected, 1 warning in 1.26s
+response
+test_ctmle_derivative_support.py::test_derivative_retarget_requires_the_measured_procedure[missing_outcome]
+1 failed, 204 deselected, 1 warning in 1.36s
+cached
+test_arm_leverage.py::test_retarget_counts_the_supplied_response_mechanism
+1 failed, 204 deselected, 2 warnings in 1.73s
+conditional
+test_arm_leverage.py::test_retarget_conditional_bounds_leave_the_population_alone
+1 failed, 204 deselected, 4 warnings in 2.02s
+cap
+test_arm_leverage.py::test_retarget_checks_its_own_iteration_limit[6-6-max_iter_reached-experimental]
+1 failed, 1 passed, 203 deselected, 7 warnings in 1.35s
+every
+test_arm_leverage.py::test_retarget_checks_its_own_iteration_limit[10-9-None-supported]
+1 failed, 1 passed, 203 deselected, 7 warnings in 2.18s
+early
+test_arm_leverage.py::test_retarget_finishes_once_and_sweeps_finish_after_combining
+test_ctmle_derivative_support.py::test_only_the_completed_headline_and_equivalent_sweep_qualify
+2 failed, 203 deselected, 3 warnings in 1.56s
+unwithhold
+test_arm_leverage.py::test_retarget_keeps_withheld_inference[constant_arm_cell]
+test_arm_leverage.py::test_retarget_keeps_withheld_inference[iptw]
+test_arm_leverage.py::test_retarget_keeps_withheld_inference[ctmle_oat]
+3 failed, 202 deselected, 2 warnings in 2.16s
+medians
+test_adaptive_iptw_repeats.py::TestTheMedianRule::test_the_variance_is_the_median_of_within_plus_displacement[odd]
+test_adaptive_iptw_repeats.py::TestTheMedianRule::test_the_variance_is_the_median_of_within_plus_displacement[even]
+test_repeated_crossfit.py::TestTheMedianReportStaysCoherent::test_the_variance_uses_every_draw
+3 failed, 136 deselected, 2 warnings in 5.24s
+ratio
+test_static_rr_interval.py::test_weights
+1 failed, 23 deselected, 2 warnings in 1.05s

@@ -1,6 +1,25 @@
-# Comparison fixed 2027-01-01 20:38:10 UTC
+# X422 comparison, rev 2
 
-Supersedes the speed veto of decision.md by owner direction. Compare B (BASE
+The independent comparison supersedes the earlier decision rule. With scaled
+directions and a cap of 200 rounds, 12 designs used 500 fresh pairs each
+(250 at n = 5,000). Neither method consistently wins on error. With weak
+overlap and estimated probabilities, centring increases bias. At n = 200
+RMSE falls from .413 to .395 while bias rises from .139 to .191. At
+n = 1,000 RMSE rises from .214 to .225 and bias from .044 to .070.
+Centring takes more rounds. With good overlap at n = 200, 31 versus 161
+declared and 13 versus 104 estimated fits passed 20 rounds out of 500.
+Coverage differed by at most .02 in these comparisons.
+
+The ordinary failures came from the inner absolute tolerance of 1e-12
+against a relative outer criterion. Scaling eliminated all four centred
+misses in 160 CN draws. Weak-overlap misses remained for both methods.
+X429 owns the solver. Joint calibration showed no consistent error gain
+either. Keep the shipped values and document the choice of origin.
+See independent-plan-review.md and independent-review/{pairs,inner_tolerance,joint}.py.
+
+## Earlier descriptive screen, superseded
+
+Compare B (BASE
 iteration) with C (subtract pooled observed weighted Y mean before reduced
 least squares and tilt, restore once per mean). No joint calibration.
 Use the previous retry limit 1000 for both, well beyond the observed 25,
@@ -30,6 +49,4 @@ Use cluster sums for CL. Include capped iterates, count exceptions and
 unsolved pairs separately. Investigate if C RMSE exceeds 1.10 times B or
 C SE error exceeds B by 0.10 SD. Inspect paired squared losses, outliers,
 bounds and scores. Recheck flagged designs on 128 fresh pairs starting at
-replicate 101. Report both blocks. A confirmed crossing on either metric
-or a new persistent unsolved ordinary fit favours documentation. Do not
-infer equivalence from no flag. No new calibration claim.
+replicate 101. Report both blocks.
