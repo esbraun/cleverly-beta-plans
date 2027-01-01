@@ -1,8 +1,8 @@
 ---
 title: Default test of the hazard walk reads the coding of a working model
-status: built on codex/x372 (bb6c9ac6, from ab7b9df6), waiting for independent review
+status: build reviewed and clear, cleverly-tmle PR 1403 open at 4dcbdcbc; statistical
 owner: local builds (plan and build)
-next: independent review of the build, then its pull request
+next: an independent reading of 4dcbdcbc (one warning text), green CI, merge, close the row
 ---
 
 ## Log
@@ -12,3 +12,4 @@ next: independent review of the build, then its pull request
 - 2027-01-01: [independent plan review](independent-plan-review.md): 0 blockers, 0 majors, 5 minors. Cleared to build. The Google check goes out on one machine.
 - 2027-01-01: Google check passed: all 12 projected gates hold with 240 pairs. working-model-few-events stands, and no study reruns.
 - 2027-01-01: [built](build-report.md).
+- 2027-01-01: [independent build review](independent-review.md): 0 blockers, 0 majors, 1 minor (warning text), repaired by the reviewer in 4dcbdcbc. Repair runs of the builder: 0. No study reruns.

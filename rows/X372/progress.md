@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 1 reviewed and cleared (0 blockers, 0 majors, 5 minors). Ready to build.
-- Branches: none.
-- Open PRs: none.
+- State: built and reviewed (independent-review.md).
+- Branches: cleverly-tmle claude/project-thread-x4bv0a at 4dcbdcbc.
+- Open PRs: cleverly-tmle 1403.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: build from plan rev 1 with the five minors of [the review](independent-plan-review.md). The Google check of section 5 passed: no study reruns.
+- Next step: reading of 4dcbdcbc, green CI, merge, close the row.
 
 ## Log
 
@@ -16,3 +16,4 @@ One dated entry per step, newest last.
 - 2026-12-28: row opened.
 - 2027-01-01: plan rev 1 cleared by independent review.
 - 2027-01-01: Google check passed.
+- 2027-01-01: build reviewed, PR opened.
