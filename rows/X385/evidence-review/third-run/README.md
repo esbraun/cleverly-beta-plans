@@ -1,0 +1,30 @@
+# The third run: two studies read without their pair stage
+
+By the independent reviewer, 2027-01-01. Driver `26ad463f`, BASE `edd7cb45`. The run fitted both screens in full (8,000 and 11,200 draws, 5.73 CPU-hours). Both studies then stopped in the pair stage, so the driver has no verdict for them. This page reads them from the finished screens.
+
+## Why they stopped
+
+Draw 354 of `learned-rule-optimal-regret` (`regret_limits`, `weak_effect`) and draw 131 of `learned-rule-fold-covariance` (`constant_effect`). With the rule on, the estimate has the status `constant_arm_cell_plugin`. With it off it has `separated_score_plugin`, an older check that BASE has. So the reader refuses the draw on both sides, for two reasons. Rule 8 of the [withheld-draw ruling](../withheld-draws/README.md) covers one reason on both sides only, and the driver stops, as it should on a case nobody had ruled on.
+
+**Ruling.** Such a draw is a flagged draw. It counts as a miss and as left out, like any draw the rule hides. That is the careful side: main hides the interval as well, so this row takes nothing from a user there. If a gate turns on such draws alone, say so beside the verdict.
+
+The pair stage exists to show that the rule is the only thing that changes a flagged draw. [off.py](off.py) did that check for every flagged draw of both screens, 12 and 65: the same sample seeds each time, and with the rule off the interval is either shown or hidden by `separated_score_plugin`. No other error came up.
+
+| study | flagged | shown on main | hidden on main too |
+| --- | --- | --- | --- |
+| `learned-rule-optimal-regret` ([output](optimal-regret-off.out)) | 12 | 8 | 4 |
+| `learned-rule-fold-covariance` ([output](fold-off.out)) | 65 | 43 | 22 |
+
+## learned-rule-optimal-regret: all gates hold
+
+[gates.py](gates.py) reads the gates with the driver's own sampled rule. All 9 are closed in both readings ([output](optimal-regret-gates.out)). None of their draws is flagged. The 12 flagged draws are in cells that are only reported. Nothing is left to fit.
+
+## learned-rule-fold-covariance: open until the draws are fitted
+
+- The same reading closes 9 of 48 gates and leaves 39 open. That reading assumes the 99% upper bound of the flag rate and the worst choice of lost draws.
+- [screen_rate.py](screen_rate.py) gives the likely answer. It loses the flagged draws of the screen and the same share of the rest, at random, five times ([output](fold-screen-rate.out)). **Left out**, every gate holds. **As misses**, ten turn in all five: two `constant_effect__none`, two `no_effect_500_rows`, three `strata`, two `levels` and `five_splits`. `stacked` turns in three of five. This is an estimate, not a verdict.
+- The random choice is fair only if flagged draws cover about as often as others. In the gates and limits that read the value of the learned rule, the flagged draws' committed intervals cover 103 of 110 times (.94; several intervals share a draw). So the rule hides intervals here that are about as good as the rest. It hides about 4% of them with strata, 3% with levels, 1.5% with five splits and 1% or less elsewhere.
+- Fitting every registered draw costs about 110 CPU-hours, most of it for streams without a flag or with one in 400. [fold_extend.py](fold_extend.py) fits the eight streams with a rate near 1% or more, or with a gate of 2,000 draws: about 23 CPU-hours, cap 30. It repeated 548 draws of the screen, all flagged ones among them, with 0 differences. The other streams are reported with their screen rate and bound. Their gates are not called exact.
+- The exact readings of the eight streams use the driver's `Study.read`, with the same rule as above.
+
+The three ledgers must name this cost beside their sum.
