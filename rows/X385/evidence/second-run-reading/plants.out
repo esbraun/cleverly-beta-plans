@@ -1,0 +1,23 @@
+True None driver {'key': 'plant', 'seed': 7, 'flag': True, 'hits': ['level'], 'bands': [], 'seeds': [7]} review {'key': 'plant', 'seed': 7, 'flag': True, 'hits': ['level'], 'bands': [], 'seeds': [7]} diff []
+False ey_learned_rule[learned rule] driver {'key': 'plant', 'seed': 7, 'flag': False, 'hits': [], 'earlier': ['ey_learned_rule[learned rule]', 'separated_score_plugin', 0.5, 0.1414213562373095], 'seeds': [7]} review {'key': 'plant', 'seed': 7, 'flag': False, 'hits': [], 'earlier': ['ey_learned_rule[learned rule]', 'separated_score_plugin', 0.5, 0.1414213562373095], 'seeds': [7]} diff []
+True ey_learned_rule[learned rule] driver {'stop': "learned-rule-fold-covariance draw 'plant': X385 hit on earlier refusal ey_learned_rule[learned rule]"} review {'key': 'plant', 'seed': 7, 'flag': True, 'both': 'rule]'} diff ['both', 'flag', 'key', 'seed', 'stop']
+True other driver {'key': 'plant', 'seed': 7, 'flag': True, 'hits': ['level'], 'earlier': ['other', 'separated_score_plugin', 0.5, 0.1414213562373095], 'seeds': [7]} review {'key': 'plant', 'seed': 7, 'flag': True, 'hits': ['level'], 'earlier': ['other', 'separated_score_plugin', 0.5, 0.1414213562373095], 'seeds': [7]} diff []
+learned-rule-fold-covariance on 1 9.31
+learned-rule-fold-covariance off 1 9.31
+separated_score_plugin accepted False
+learned-rule-fold-covariance on 1 9.33
+learned-rule-fold-covariance off 1 9.33
+out_of_range_plugin accepted False
+constant_arm_cell_plugin stopped
+unmeasured_estimand_plugin stopped
+learned-rule-fold-covariance on 1 9.33
+another reason stops True
+learned-rule-fold-covariance on 1 9.33
+learned-rule-fold-covariance off 1 9.33
+a non-finite estimate or corrupt input stops False
+unrelated {'flag': True, 'both': 'wrong'}
+check selection 548 65
+learned-rule-fold-covariance on 1 9.92
+learned-rule-fold-covariance off 1 9.92
+learned-rule-fold-covariance on 1 9.92
+other hit flagged True mixed pair stops True

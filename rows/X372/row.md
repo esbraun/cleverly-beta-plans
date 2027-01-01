@@ -1,7 +1,7 @@
 ---
 title: Default test of the hazard walk reads the coding of a working model
 status: plan reviewed, ready to build; statistical
-owner: none
+owner: local builds (plan and build)
 next: build from plan rev 1 with the five minors of independent-plan-review.md; the Google check runs beside it
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: [Report the solved iterate of a bounded walk under iterate="best"](scope.md)
-status: free; unranked
-owner: none
-next: wait for the decision on the pace of work; then look for a whole fit that shows it and rank the row ([scope](scope.md))
+status: being planned
+owner: local builds (plan)
+next: look for a whole fit that shows it and rank the row ([scope](scope.md)); then the plan and its independent review
 ---
 
 ## Log
