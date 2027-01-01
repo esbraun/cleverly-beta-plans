@@ -1,0 +1,7 @@
+fit_trial_effect
+psi=fit.estimate,
+influence_curve=fit.influence_curve,
+variance=float(fit.std_error**2),
+_block_record
+node = Node(np.zeros(n, dtype=np.int64), unit, unit, weights > 0, continuous=True)
+return PolicyRecord(population, (h[:, None],), (prediction[:, None],), (outcome - targeted,))
