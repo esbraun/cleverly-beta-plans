@@ -54,3 +54,20 @@
 ## The early-challenge questions
 
 Section 2a answers all four. The feasibility check was rerun. Missing from its list of routes: a lost machine (M1), and a shard with a single key (M3). The checkpoint header is worth its lines, because a file copied between two live folders passes every folder check. No simpler form of the reader does as well. No estimate, interval or label that a user sees changes, so nothing here is Eric's choice. Zero studies to rerun is right.
+
+## Second reading: rev 2 is clear, free to build
+
+2027-01-01, plan rev 2 at plans `90a76d7d`, library main `ab7b9df6`. Read: the amendment and the sections it touched. **0 blockers, 0 majors, 3 notes for the build.**
+
+- **B1, M2.** I compared all seven rows of the table of adverse completions with a full enumeration of every (j, v): N up to 8, every W and H, up to 3 losses, exact 99% limits. 4,528 comparisons, none wrong. The limits quoted in the X405 table and in the size mutation are right to the digits shown, .080004526 included.
+- **M1.** Hosts are out of the digest, identity, receipts and headers. The attempt list keeps them private. The restore test moves a shard to another host and merges it.
+- **M3.** Loss policies are declared, and the two stops are judged at the merge in unsplit order. A shard whose only fit fails now seals.
+- **M4.** `_flags` refuses anything but 0 or 1, and the one test that planted a gap gets a valid flag.
+- **M5.** One pool call, whose source stops. With `pre_dispatch="n_jobs"` and `batch_size=1`, 1,500 fits of half a millisecond take .63 s with 4 workers, against .26 s with joblib's own batches and about 4 s in waves. That is small beside any real fit.
+- **m1 to m5** are in. On m2: I counted the 51,994 and 30,006 rows from the committed parquet files. The reading of what those rows mean (a decision beside the earlier interval, and counts of attempts) is right.
+
+Notes:
+
+- **n1. Do not wait for X405.** It is S3 and not built, while section 8 puts its parity first. Build `binary_pairs` here with the tests against the table. Whichever of the two rows merges second switches X405's arithmetic to it, with the unchanged-decision test.
+- **n2. A broken study should still stop early.** With both stops at the merge, a shard whose every fit fails runs to its end. Where a shard holds the first 20 keys of a fit cell in unsplit order, and all 20 failed, it may stop at once: the merge would stop for the same reason.
+- **n3.** `_flags` serves every study, so the strict version needs the `full-ci` run the plan asks for. A study that turns red there has a gap the screens missed. Report it, do not loosen the check.
