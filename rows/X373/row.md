@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Apply `threads_per_fit` to native libraries that load after the thread controller](scope.md)
-status: built, waiting for independent review; statistical
+status: reviewed with one repair (300ffd98), waiting for the reading of that commit and two Google checks; statistical
 owner: local builds (build)
-next: independent review of branch codex/x373 at 18d0c8cb, and the [timing](runner-brief-timing.md) and [memory](runner-brief-memory.md) checks on Google
+next: reading of commit 300ffd98 (cleverly-tmle branch claude/project-thread-4wigqw), the [timing](runner-brief-timing.md) and [memory](runner-brief-memory.md) checks, then the pull request
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: independent review of branch codex/x373 at 18d0c8cb, and the [timing](runn
 - 2027-01-01: [plan rev 2](plan.md) answers the review ([report](amendment-report.md)).
 - 2027-01-01: [second reading](independent-plan-review-2.md): rev 2 closes every finding on the real torch and MKL. One new major, a limit lost after a learner sets its own count, is repaired in rule 6. Cleared for the build.
 - 2027-01-01: [Built](build-report.md), branch codex/x373 at 18d0c8cb. One gate is open: the slowdown without torch must stay within 2%, and two runs on a shared machine gave lower ends of -11.8% and +39.3%. Three later runs on another machine gave -3.0% to -3.6%. A quiet machine decides, also with torch, which nobody has timed.
+- 2027-01-01: [independent review](independent-review.md) of the build: 0 blockers, 1 major, 2 minors. The review of the finished change found that a fit on a thread that outlives the main thread failed with torch loaded. Repaired in 300ffd98.
