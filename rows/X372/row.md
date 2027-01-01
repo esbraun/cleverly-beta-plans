@@ -1,8 +1,8 @@
 ---
 title: Default test of the hazard walk reads the coding of a working model
-status: build reviewed and clear, cleverly-tmle PR 1403 open at 4dcbdcbc; statistical
+status: merged, cleverly-tmle PR 1403 (99dbbbdf)
 owner: local builds (plan and build)
-next: an independent reading of 4dcbdcbc (one warning text), green CI, merge, close the row
+next: none
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: an independent reading of 4dcbdcbc (one warning text), green CI, merge, cl
 - 2027-01-01: Google check passed: all 12 projected gates hold with 240 pairs. working-model-few-events stands, and no study reruns.
 - 2027-01-01: [built](build-report.md).
 - 2027-01-01: [independent build review](independent-review.md): 0 blockers, 0 majors, 1 minor (warning text), repaired by the reviewer in 4dcbdcbc. Repair runs of the builder: 0. No study reruns.
+- 2027-01-01: independent reading of 4dcbdcbc clear (one optional point: a bound just above `tol` can print as equal to it). Merged as 99dbbbdf, PR 1403, CI green.
