@@ -11,3 +11,4 @@ scaling: S3 | X138 Built-in learner kernels and default-stack cost | GLM Gram-Sc
 ## Log
 
 - 2026-12-27: claimed for the calibration phase; cleverly-tmle #1098 is on main with COSTS empty.
+- 2027-01-01: the [reading](review-google-run.md) of the Google timing run's brief and launcher: 6 majors, 3 minors, no blocker. The repair is being built; no machine starts before it.
