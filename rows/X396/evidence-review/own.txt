@@ -1,8 +1,0 @@
-near_one targeted 150 of 150 deciding rows 30 main 0.840 fix 1.000 T>0 0.55 SE/SD 1.06->1.42 width med 1.61 p90 4.74 max 8.86
-null_pred targeted 150 of 150 deciding rows 30 main 0.607 fix 1.000 T>0 0.79 SE/SD 0.83->2.44 width med 6.84 p90 12.46 max 22.56
-small targeted 150 of 150 deciding rows 6 main 0.600 fix 1.000 T>0 0.76 SE/SD 1.03->2.09 width med 3.06 p90 10.58 max 21.98
-strata_g targeted 150 of 150 deciding rows 34 main 0.767 fix 1.000 T>0 0.55 SE/SD 0.88->1.24 width med 1.73 p90 3.75 max 7.67
-two_stoch one_step 150 of 150 deciding rows 26 main 0.800 fix 1.000 T>0 0.66 SE/SD 0.92->1.69 width med 2.51 p90 5.94 max 10.31
-two_stoch targeted 150 of 150 deciding rows 26 main 0.807 fix 1.000 T>0 0.78 SE/SD 0.88->1.70 width med 2.71 p90 5.98 max 10.31
-weights one_step 150 of 150 deciding rows 30 main 0.700 fix 1.000 T>0 0.35 SE/SD 0.95->1.42 width med 1.56 p90 5.08 max 8.37
-weights targeted 150 of 150 deciding rows 30 main 0.700 fix 1.000 T>0 0.64 SE/SD 0.95->1.71 width med 2.50 p90 5.43 max 8.68

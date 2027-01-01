@@ -1,2 +1,0 @@
-main SE 0.00095 critical value 2.201
-complete variance SE 0.00361 critical value 1.960

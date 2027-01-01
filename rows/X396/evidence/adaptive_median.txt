@@ -1,2 +1,0 @@
-rows 4000 splits 1 supported 600 covers 0.860, mean SE 0.00350 {'influence_curve': 600}
-rows 4000 splits 5 supported 600 covers 0.862, mean SE 0.00348 {'influence_curve': 600}

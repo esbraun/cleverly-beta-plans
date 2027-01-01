@@ -1,9 +1,0 @@
-('ate',) 1 caught duplicate skew_widened
-('ate',) 3 caught duplicate skew_widened
-('par',) 1 caught duplicate skew_widened
-('par',) 3 caught duplicate skew_widened
-('paf',) 1 caught duplicate skew_widened
-('paf',) 3 caught duplicate skew_widened
-('ate', 'par', 'paf') 1 caught duplicate skew_widened
-('ate', 'par', 'paf') 3 caught duplicate skew_widened
-All eight cases rejected the second note
