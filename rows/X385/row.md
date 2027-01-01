@@ -4,7 +4,7 @@ title: [Withhold the interval of a longitudinal mean when one of its treatment l
 status: built with its floors, cleverly-tmle PR 1392 (draft); its contrast rule is built and reviewed; waits for the replays; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
 hold: waits for the exceptions for ratios and event curves (plan revision, build, independent review), and for the three replays and their reading
-next: independent review of the pair rule (codex/x385-ratios-pairs, 36abfc21), then the last registered draws and the replays; PR 1392
+next: repair of the pair rule (36abfc21 pays twice across visits), its review, then the last registered draws and the replays; PR 1392
 ---
 
 ## Log
@@ -37,3 +37,5 @@ next: independent review of the pair rule (codex/x385-ratios-pairs, 36abfc21), t
 - 2027-01-01: the rule for event curves is [built](ratios-events-build-report.md) on codex/x385-ratios-events (c8889471) and waits for its review. The pair rule is stopped a second time; a third ruling is being checked.
 - 2027-01-01: event curves cleared at 91b14ccb. The [merge with X395, X412 and X396](merge-396-reading.md) is right. The third ruling for pairs holds, also for the AdaptiveIPTW difference, and is being built.
 - 2027-01-01: the pair rule is [built](ratios-pairs-build-report.md), with the AdaptiveIPTW difference, and waits for its review. Thin draws pay 1.6 times the standard error on event risks and 1.3 times at the last visit.
+- 2027-01-01: all 24,400 registered event draws are read on `91b14ccb` ([reading](evidence-review/event-draws/README.md)): no estimate or width moved. Shown intervals hold every coverage gate; with newly hidden ones as misses four turn, all from levels where everyone had the event.
+- 2027-01-01: the pair rule at `36abfc21` is reviewed: sound, one major from the ruling itself. When plans part at the first visit it pays for the same followers twice, so the standard error is 1.45 times too large at the median of event pairs. The repair is with the build.
