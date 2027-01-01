@@ -7,9 +7,9 @@ from sklearn.preprocessing import PolynomialFeatures
 from cleverly.estimators import TMLE
 
 
-def data(law, i, design="ids"):
-    rng = np.random.default_rng([0xA9C428B1, i, 731])
-    size = {"shared": 4, "unequal": [1, 7]*250, "fewG": 100}.get(design, 1)
+def data(law, i, design="ids", seed=None):
+    rng = np.random.default_rng([0xA9C428B1, i, 731] if seed is None else seed)
+    size = {"mixed": 4, "shared": 4, "unequal": [1, 7]*250, "fewG": 100}.get(design, 1)
     n = 500 if isinstance(size, list) else 2000//size
     w = rng.binomial(1, .25, n)
     a = rng.binomial(1, .4, n)
@@ -21,8 +21,10 @@ def data(law, i, design="ids"):
     y = np.where(r, rng.binomial(1, q), np.nan)
     d = pd.DataFrame(dict(A=a,W=w,R=r,Y=y,Z=np.arange(n)))
     d = d.iloc[np.repeat(np.arange(n),size)].reset_index(drop=True)
-    if design in ("ids","jk","twenty"):
-        d.Z = np.arange(n)//dict(ids=4,jk=50,twenty=100)[design]
+    if design=="mixed":
+        d["Y"] = np.where(d.R,rng.binomial(1,np.repeat(q,4)),np.nan)
+    if design in ("ids","jk","twenty","shrink"):
+        d.Z = np.arange(n)//dict(ids=4,shrink=4,jk=50,twenty=100)[design]
     if design == "smooth":
         d["X"] = rng.normal(size=n)
         d.Z = np.arange(n)//4
@@ -46,7 +48,7 @@ def fit(d, keys, design="ids", opts=None, **kw):
             d[col] = (d.Z!=i)*(40/39)
         d = CausalData.from_frame(d,replicates=ReplicateDesign(cols,"JK1",combined=False),**args)
         args = {}
-    return TMLE(outcome_learner=ix(),treatment_learner=lr(),missingness_learner=ix(),
+    return TMLE(outcome_learner=ix().set_params(logisticregression__C=.1) if design=="shrink" else ix(),treatment_learner=lr(),missingness_learner=ix(),
                 **dict({"cross_fit":False},**(opts or {})),simultaneous=False,random_state=791428,
                 estimands=tuple(keys)).fit(d,**args).single()
 

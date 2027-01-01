@@ -13,7 +13,9 @@ def surfaces(info):
 
     def observe(y,targeted,*args,**kw):
         info["O"] = targeted.observed.copy()
-        return natural(y,targeted,*args,**kw)
+        result = natural(y,targeted,*args,**kw)
+        info.setdefault("obs",{})[result.psi] = info["O"]
+        return result
 
     def capture(context,nuisance,*args,**kw):
         info["pi"] = nuisance.missingness

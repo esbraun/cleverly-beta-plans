@@ -47,14 +47,17 @@ def cuts(d,info,k):
 
 if __name__=="__main__":
     for path in sys.argv[1:]:
-        rows = []
+        z = pd.read_csv(path+".csv")
+        group = {}
+        hits = {}
         for i,d,t,xs,info,ws in samples(path):
-            if i==0:
-                print(path,ws,info["pi"].shape,xs["par"].effective_df)
+            y = d.Y[(d.A==int("ref_p2" not in path))&(d.W==1)].dropna()
+            group[i] = ["none","equal","mixed"][y.nunique()]
             for k,x in xs.items():
                 if x.supplies_inference:
-                    lo,hi = x.ci
-                    m = min((c[1] for c in cuts(d,info,k)),default=999) if k in ("par","paf") else 999
-                    rows.append((k,x.support.label,lo<=t[k]<=hi,m<10,m<999))
-        print(pd.DataFrame(rows,columns="k label hit few anycut".split()).groupby(
-            ["k","label"]).agg({"hit":["size","sum"],"few":"sum","anycut":"sum"}))
+                    l,h=x.ci
+                    hits[k]=hits.get(k,0)+int(l<=t[k]<=h)
+        print(path,hits)
+        z["group"] = z.i.map(group)
+        for (k,g),v in z.groupby(["key","group"]):
+            print(path,k,g,len(v),v.base.sum(),v.full.sum(),v.reasons.isna().sum())

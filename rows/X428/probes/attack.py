@@ -11,14 +11,17 @@ from dataclasses import replace
 orig = results.attributable
 def capture(x,a,n,b,o,**kw):
     if x.scale=="fraction":
-        parts.append(dict(info,parts=(a,n,b,o)))
+        parts.append(dict(info,O=info["obs"][o],parts=(a,n,b,o)))
     return orig(x,a,n,b,o,**kw)
 
 
-for route in "base reverse zero scale stack fold repeat constant0 constant1 jkrefit".split():
+for route in "base strata reverse zero scale stack fold repeat constant0 constant1 jkrefit".split():
     d,t = data("few",2,"jk" if route=="jkrefit" else "ids")
     opts,kw,parts = {},{},[]
     info = {}
+    if route=="strata":
+        d["X"] = d.Z%2
+        kw["strata"] = ["X"]
     if route=="reverse":
         d = d.iloc[::-1].reset_index(drop=True)
     if route in ["zero","scale"]:
@@ -33,7 +36,13 @@ for route in "base reverse zero scale stack fold repeat constant0 constant1 jkre
     try:
         with warnings.catch_warnings(), patch.object(results,"attributable",capture), surfaces(info):
             warnings.simplefilter("ignore")
-            f = fit(d,["par","paf","ey_obs","ey0"],"jk" if opts.get("replicate_variance") else "ids",opts,id="Z",**kw)
+            f = fit(d,["par","paf","ey_obs","ey0"],"jk" if opts.get("replicate_variance") else ("smooth" if route=="strata" else "ids"),opts,id="Z",**kw)
+        if route=="strata":
+            for k,v in f.estimates.items():
+                if k.startswith("paf"):
+                    p = next(p for p in parts if abs(1-p["parts"][2]/p["parts"][3]-v.psi)<1e-10)
+                    print(k,v.psi,check(d,p,v,"paf",t["paf"],False))
+            continue
         x = f["paf"]
         assert loads(dumps(f))["paf"].ci==x.ci
         print(route,x.psi,x.ci,x.inference,len(parts),flush=True)
@@ -42,5 +51,6 @@ for route in "base reverse zero scale stack fold repeat constant0 constant1 jkre
         if route=="base":
             print("derived",f.contrast(lambda v: 1-v[0]/v[1],["ey0","ey_obs"]).ci)
             print("curve t",replace(x,curve_t_reference=True).ci)
+            print("refit",f.estimator.refit(f.data)["paf"].ci)
     except Exception as exc:
         print(route,type(exc).__name__,str(exc)[:420])

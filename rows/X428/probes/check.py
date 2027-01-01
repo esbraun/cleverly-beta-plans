@@ -1,6 +1,6 @@
 import sys
 from read import samples,cuts,np,pd
-from math import fsum,ulp,sqrt
+from math import fsum,ulp
 from scipy.stats import norm
 
 
@@ -48,15 +48,3 @@ def check(d,info,x,k,t,ref):
     scale = np.sqrt(1+add/x.variance)
     hit = (x.psi+(lo-x.psi)*scale<=t)&(t<=x.psi+(hi-x.psi)*scale)
     return [lo<=t<=hi,mmin<10,*hit,add[2]>0,guard]
-
-
-if __name__=="__main__":
-    for path in sys.argv[1:]:
-        for k in ["par","paf"]:
-            rows = []
-            for i,d,t,xs,info,ws in samples(path):
-                x = xs[k]
-                if x.supplies_inference and x.variance>0:
-                    rows.append(check(d,info,x,k,t[k],"ref_p2" in path))
-            v = np.array(rows,dtype=int).reshape(-1,8)
-            print(path,k,len(v),v.sum(axis=0),"kept hits",v[v[:,1]==0,0].sum(),flush=True)
