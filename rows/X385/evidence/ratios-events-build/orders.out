@@ -1,0 +1,6 @@
+AB diff raw=4.19797873e-06 final_credit=1.07438272e-07 old=0 extra_without_credit=4.19797873e-06
+AB rr raw=0.000434148906 final_credit=1.11111111e-05 old=0 extra_without_credit=0.000434148906
+AB or raw=0.00053400667 final_credit=1.36667566e-05 old=0 extra_without_credit=0.00053400667
+BA diff raw=4.19797873e-06 final_credit=1.07438272e-07 old=4.09054046e-06 extra_without_credit=0
+BA rr raw=0.000434148906 final_credit=1.11111111e-05 old=0.000423037795 extra_without_credit=0
+BA or raw=0.00053400667 final_credit=1.36667566e-05 old=0.000520339913 extra_without_credit=0
