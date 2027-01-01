@@ -1,5 +1,0 @@
-replicate cell support role point committed_point [truth old_lo old_hi new_lo new_hi] committed_covered committed_rejected (base_covered, base_rejected) (new_covered, new_rejected)
-555 D-Qwrong_rr_n500 experimental diagnostic 1.69359848 1.69359848 [1.3806561  1.28263547 2.23623617 1.28263547 2.45308408] 1 1 (1, 1) (1, 1)
-1156 D-Qwrong_rr_n500 experimental diagnostic 1.50125938 1.50125938 [1.3806561  1.01859427 2.21263733 1.01859427 2.62708383] 1 1 (1, 1) (1, 1)
-1156 D-both_rr_n500 experimental diagnostic 1.4487987 1.4487987 [1.3806561  1.01726128 2.06340072 1.01726128 2.37709135] 1 1 (1, 1) (1, 1)
-212 D-both_rr_n1000 experimental positive 1.50781031 1.50781031 [1.3806561  1.25126435 1.81695573 1.25126435 1.8911298 ] 1 1 (1, 1) (1, 1)
