@@ -1,0 +1,18 @@
+treated share 0.2 majority       att: covers 0.683 bias +0.078  plan warns 1.00  general warning 1.00
+treated share 0.2 majority       atc: covers 0.650 bias +0.085  plan warns 0.00  general warning 1.00
+treated share 0.2 majority       ate: covers 0.650 bias +0.083  plan warns 0.00  general warning 1.00
+treated share 0.2 constant share att: covers 0.683 bias +0.078  plan warns 0.00  general warning 0.00
+treated share 0.2 constant share atc: covers 0.650 bias +0.085  plan warns 0.00  general warning 0.00
+treated share 0.2 constant share ate: covers 0.650 bias +0.083  plan warns 0.00  general warning 0.00
+treated share 0.2 logistic       att: covers 0.977 bias +0.001  plan warns 0.00  general warning 0.00
+treated share 0.2 logistic       atc: covers 0.983 bias +0.001  plan warns 0.00  general warning 0.00
+treated share 0.2 logistic       ate: covers 0.983 bias +0.001  plan warns 0.00  general warning 0.00
+treated share 0.8 majority       att: covers 0.720 bias +0.067  plan warns 0.00  general warning 1.00
+treated share 0.8 majority       atc: covers 0.660 bias +0.075  plan warns 1.00  general warning 1.00
+treated share 0.8 majority       ate: covers 0.763 bias +0.068  plan warns 0.00  general warning 1.00
+treated share 0.8 constant share att: covers 0.720 bias +0.067  plan warns 0.00  general warning 0.00
+treated share 0.8 constant share atc: covers 0.660 bias +0.075  plan warns 0.00  general warning 0.00
+treated share 0.8 constant share ate: covers 0.763 bias +0.068  plan warns 0.00  general warning 0.00
+treated share 0.8 logistic       att: covers 0.970 bias -0.008  plan warns 0.00  general warning 0.00
+treated share 0.8 logistic       atc: covers 0.967 bias -0.008  plan warns 0.00  general warning 0.00
+treated share 0.8 logistic       ate: covers 0.973 bias -0.008  plan warns 0.00  general warning 0.00
