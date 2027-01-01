@@ -73,6 +73,7 @@ def run(o,s):
             with tmp.open('w') as t:
                 csv.writer(t).writerows(one(j,i,False) for i in range(b*100,b*100+100))
             tmp.replace(f)
+            print(j,b,flush=True)
 
 def merge(o):
     k=design()
