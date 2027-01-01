@@ -1,0 +1,1 @@
+{"study": "few-cluster-arm-means-cross-fitted-ltmle", "stage": "few-cluster-arm-means-cross-fitted-ltmle-0 pair", "error": "('[\"few-cluster-arm-means-cross-fitted-ltmle\", true, 94, [[\"arm_means_equal40_j10\", \"ey_regimen[treat then continue if l2 positive]\"]]]', 'AssertionError Class A rows differ')"}
