@@ -32,6 +32,6 @@ The median ratio is 1.000 everywhere, because main already pays the slope. `ref_
 1. Add one law with continuous covariates to the tests, and check there that the median width is main's.
 2. Name the limit for groups without responders in the docs. Conditional coverage there was .92 with 5 folds and 39 of 46 with unequal weights. The move is a fixed bound, and squaring it into the variance leaves too little for the noise. X426's [review](../X426/independent-plan-review.md) tries a sum instead. Do not change X424 for it: coverage over all fits is above the line, and each of these fits carries a caution.
 3. The docs sentence on mixed responders should name `poor_overlap`, since `few_events` need not fire.
-4. In the widened fits without a responder only `few_events` fires and `poor_overlap` goes silent. The larger standard error switches that count off. Check at the join with X413 that `poor_overlap` uses the standard error before the addition.
+4. In fits without a responder `few_events` fires and `poor_overlap` is silent (34 of 34 in the law `additive`). My reading, not tested: the addition raises the standard error and so switches that count off. Check at the join with X413 that `poor_overlap` uses the standard error before the addition.
 
 The build comes back to me before the study starts.
