@@ -1,0 +1,2782 @@
+canonical-cvtmle
+ support T02.binary binary continuous default_fit
+ support T02.continuous binary continuous
+ summary.csv binary atc
+ summary.csv binary ate
+ summary.csv binary att
+ summary.csv binary ey0
+ summary.csv binary ey1
+ summary.csv binary ey_obs
+ summary.csv binary or
+ summary.csv binary paf
+ summary.csv binary par
+ summary.csv binary rr
+ summary.csv continuous atc
+ summary.csv continuous ate
+ summary.csv continuous att
+ summary.csv continuous ey0
+ summary.csv continuous ey1
+ summary.csv continuous ey_obs
+ summary.csv continuous par
+ properties.csv crossfit_overfitting in_sample_control
+ properties.csv crossfit_overfitting stacked_cvtmle
+ properties.csv double_robustness both_correct
+ properties.csv double_robustness both_wrong
+ properties.csv double_robustness outcome_correct
+ properties.csv double_robustness treatment_correct
+ properties.csv fold_policy treatment_outcome_stratified
+ properties.csv fold_policy treatment_stratified
+ properties.csv fold_policy unstratified
+ properties.csv interval_calibration correctly_specified
+ properties.csv power alternative
+ properties.csv root_n_and_efficiency n_2000
+ properties.csv root_n_and_efficiency n_500
+ properties.csv root_n_and_efficiency n_8000
+ properties.csv root_n_rate empirical_sd
+ properties.csv root_n_rate reported_se
+ properties.csv type_i_error sharp_null
+ performance-tests.csv binary atc
+ performance-tests.csv binary ate
+ performance-tests.csv binary att
+ performance-tests.csv binary ey0
+ performance-tests.csv binary ey1
+ performance-tests.csv binary ey_obs
+ performance-tests.csv binary or
+ performance-tests.csv binary paf
+ performance-tests.csv binary par
+ performance-tests.csv binary rr
+ performance-tests.csv continuous atc
+ performance-tests.csv continuous ate
+ performance-tests.csv continuous att
+ performance-tests.csv continuous ey0
+ performance-tests.csv continuous ey1
+ performance-tests.csv continuous ey_obs
+ performance-tests.csv continuous par
+ equivalence.csv binary atc
+ equivalence.csv binary ate
+ equivalence.csv binary att
+ equivalence.csv binary ey0
+ equivalence.csv binary ey1
+ equivalence.csv binary ey_obs
+ equivalence.csv binary or
+ equivalence.csv binary paf
+ equivalence.csv binary par
+ equivalence.csv binary rr
+ equivalence.csv continuous atc
+ equivalence.csv continuous ate
+ equivalence.csv continuous att
+ equivalence.csv continuous ey0
+ equivalence.csv continuous ey1
+ equivalence.csv continuous ey_obs
+ equivalence.csv continuous par
+repeated-crossfit-tmle
+ support T05.binary binary continuous
+ support T05.continuous binary continuous
+ summary.csv binary atc
+ summary.csv binary ate
+ summary.csv binary att
+ summary.csv binary ey0
+ summary.csv binary ey1
+ summary.csv binary ey_obs
+ summary.csv binary or
+ summary.csv binary paf
+ summary.csv binary par
+ summary.csv binary rr
+ summary.csv continuous atc
+ summary.csv continuous ate
+ summary.csv continuous att
+ summary.csv continuous ey0
+ summary.csv continuous ey1
+ summary.csv continuous ey_obs
+ summary.csv continuous par
+ properties.csv double_robustness both_correct
+ properties.csv double_robustness both_wrong
+ properties.csv double_robustness outcome_correct
+ properties.csv double_robustness treatment_correct
+ properties.csv interval_calibration correctly_specified
+ properties.csv power alternative
+ properties.csv repeat_stability one_repeat
+ properties.csv repeat_stability second_draw_control
+ properties.csv repeat_stability three_repeats
+ properties.csv root_n_and_efficiency n_2000
+ properties.csv root_n_and_efficiency n_500
+ properties.csv root_n_and_efficiency n_8000
+ properties.csv root_n_rate empirical_sd
+ properties.csv root_n_rate reported_se
+ properties.csv type_i_error sharp_null
+ performance-tests.csv binary atc
+ performance-tests.csv binary ate
+ performance-tests.csv binary att
+ performance-tests.csv binary ey0
+ performance-tests.csv binary ey1
+ performance-tests.csv binary ey_obs
+ performance-tests.csv binary or
+ performance-tests.csv binary paf
+ performance-tests.csv binary par
+ performance-tests.csv binary rr
+ performance-tests.csv continuous atc
+ performance-tests.csv continuous ate
+ performance-tests.csv continuous att
+ performance-tests.csv continuous ey0
+ performance-tests.csv continuous ey1
+ performance-tests.csv continuous ey_obs
+ performance-tests.csv continuous par
+longitudinal-repeated-crossfit
+ support G44.law_d.tmle interval_calibration simultaneous_coverage
+ support G44.law_d.sdr interval_calibration simultaneous_coverage
+ support G44.law_s interval_calibration simultaneous_coverage
+ support G44.law_c interval_calibration simultaneous_coverage
+ support G44.law_m interval_calibration simultaneous_coverage
+ support G44.law_i ipsi_primary interval_calibration simultaneous_coverage
+ summary.csv law_c ate_regimen[always vs never]
+ summary.csv law_c ey_regimen[always]
+ summary.csv law_c ey_regimen[never]
+ summary.csv law_d_ltmle ate_regimen[always vs never]
+ summary.csv law_d_ltmle ate_regimen[treat_if_l2 vs never]
+ summary.csv law_d_ltmle ey_regimen[always]
+ summary.csv law_d_ltmle ey_regimen[never]
+ summary.csv law_d_ltmle ey_regimen[treat_if_l2]
+ summary.csv law_d_ltmle rr_regimen[always vs never]
+ summary.csv law_d_sdr ate_regimen[always vs never]
+ summary.csv law_d_sdr ate_regimen[treat_if_l2 vs never]
+ summary.csv law_d_sdr ey_regimen[always]
+ summary.csv law_d_sdr ey_regimen[never]
+ summary.csv law_d_sdr ey_regimen[treat_if_l2]
+ summary.csv law_d_sdr rr_regimen[always vs never]
+ summary.csv law_m msm_regimen[(intercept)]
+ summary.csv law_m msm_regimen[duration]
+ summary.csv law_s ate_regimen[always vs never @ t=1]
+ summary.csv law_s ate_regimen[always vs never @ t=2]
+ summary.csv law_s ate_regimen[always vs never @ t=3]
+ summary.csv law_s risk_regimen[always @ t=1]
+ summary.csv law_s risk_regimen[always @ t=2]
+ summary.csv law_s risk_regimen[always @ t=3]
+ summary.csv law_s risk_regimen[never @ t=1]
+ summary.csv law_s risk_regimen[never @ t=2]
+ summary.csv law_s risk_regimen[never @ t=3]
+ properties.csv interval_calibration c_static__correctly_specified
+ properties.csv interval_calibration c_static__shrunken_se_control
+ properties.csv interval_calibration d_ltmle_dynamic__correctly_specified
+ properties.csv interval_calibration d_ltmle_dynamic__shrunken_se_control
+ properties.csv interval_calibration d_ltmle_static__correctly_specified
+ properties.csv interval_calibration d_ltmle_static__shrunken_se_control
+ properties.csv interval_calibration d_sdr_dynamic__correctly_specified
+ properties.csv interval_calibration d_sdr_dynamic__shrunken_se_control
+ properties.csv interval_calibration d_sdr_static__correctly_specified
+ properties.csv interval_calibration d_sdr_static__shrunken_se_control
+ properties.csv interval_calibration i_contrast_x0_5__correctly_specified
+ properties.csv interval_calibration i_contrast_x0_5__shrunken_se_control
+ properties.csv interval_calibration i_contrast_x2__correctly_specified
+ properties.csv interval_calibration i_contrast_x2__shrunken_se_control
+ properties.csv interval_calibration m_duration__correctly_specified
+ properties.csv interval_calibration m_duration__shrunken_se_control
+ properties.csv interval_calibration s_contrast_h2__correctly_specified
+ properties.csv interval_calibration s_contrast_h2__shrunken_se_control
+ properties.csv ipsi_primary contrast_x0_5__repeated
+ properties.csv ipsi_primary contrast_x2__repeated
+ properties.csv ipsi_primary mean_x0_5__repeated
+ properties.csv ipsi_primary mean_x1__repeated
+ properties.csv ipsi_primary mean_x2__repeated
+ properties.csv repeat_increment h1__repeat_median
+ properties.csv repeat_increment h1__single_draw
+ properties.csv repeat_increment h2__repeat_median
+ properties.csv repeat_increment h2__single_draw
+ properties.csv repeat_increment h3__inflated_se_control
+ properties.csv repeat_increment h3__repeat_median
+ properties.csv repeat_increment h3__single_draw
+ properties.csv repeat_stability d_ltmle_dynamic__one_repeat
+ properties.csv repeat_stability d_ltmle_dynamic__second_draw_control
+ properties.csv repeat_stability d_ltmle_dynamic__three_repeats
+ properties.csv repeat_stability d_ltmle_static__one_repeat
+ properties.csv repeat_stability d_ltmle_static__second_draw_control
+ properties.csv repeat_stability d_ltmle_static__three_repeats
+ properties.csv repeat_stability d_sdr_dynamic__one_repeat
+ properties.csv repeat_stability d_sdr_dynamic__second_draw_control
+ properties.csv repeat_stability d_sdr_dynamic__three_repeats
+ properties.csv repeat_stability d_sdr_static__one_repeat
+ properties.csv repeat_stability d_sdr_static__second_draw_control
+ properties.csv repeat_stability d_sdr_static__three_repeats
+ properties.csv repeat_stability i_contrast_x2__one_repeat
+ properties.csv repeat_stability i_contrast_x2__second_draw_control
+ properties.csv repeat_stability i_contrast_x2__three_repeats
+ properties.csv root_n_and_efficiency ltmle_static__n_2000
+ properties.csv root_n_and_efficiency ltmle_static__n_32000
+ properties.csv root_n_and_efficiency ltmle_static__n_8000
+ properties.csv root_n_and_efficiency sdr_static__n_2000
+ properties.csv root_n_and_efficiency sdr_static__n_32000
+ properties.csv root_n_and_efficiency sdr_static__n_8000
+ properties.csv root_n_rate ltmle_static__empirical_sd
+ properties.csv root_n_rate ltmle_static__reported_se
+ properties.csv root_n_rate sdr_static__empirical_sd
+ properties.csv root_n_rate sdr_static__reported_se
+ properties.csv simultaneous_coverage c_ltmle__pointwise_joint_control
+ properties.csv simultaneous_coverage c_ltmle__simultaneous_band
+ properties.csv simultaneous_coverage d_ltmle__pointwise_joint_control
+ properties.csv simultaneous_coverage d_ltmle__simultaneous_band
+ properties.csv simultaneous_coverage d_sdr__pointwise_joint_control
+ properties.csv simultaneous_coverage d_sdr__simultaneous_band
+ properties.csv simultaneous_coverage i_ipsi__pointwise_joint_control
+ properties.csv simultaneous_coverage i_ipsi__simultaneous_band
+ properties.csv simultaneous_coverage m_ltmle__pointwise_joint_control
+ properties.csv simultaneous_coverage m_ltmle__simultaneous_band
+ properties.csv simultaneous_coverage s_ltmle__pointwise_joint_control
+ properties.csv simultaneous_coverage s_ltmle__simultaneous_band
+ properties.csv single_draw_reading c_static__draw_0
+ properties.csv single_draw_reading d_ltmle_dynamic__draw_0
+ properties.csv single_draw_reading d_ltmle_static__draw_0
+ properties.csv single_draw_reading d_sdr_dynamic__draw_0
+ properties.csv single_draw_reading d_sdr_static__draw_0
+ properties.csv single_draw_reading i_contrast_x0_5__draw_0
+ properties.csv single_draw_reading i_contrast_x2__draw_0
+ properties.csv single_draw_reading m_duration__draw_0
+ properties.csv single_draw_reading s_contrast_h2__draw_0
+ properties.csv split_displacement c_static__share
+ properties.csv split_displacement d_ltmle_dynamic__share
+ properties.csv split_displacement d_ltmle_static__share
+ properties.csv split_displacement d_sdr_dynamic__share
+ properties.csv split_displacement d_sdr_static__share
+ properties.csv split_displacement i_contrast_x0_5__share
+ properties.csv split_displacement i_contrast_x2__share
+ properties.csv split_displacement m_duration__share
+ properties.csv split_displacement s_contrast_h2__share
+ performance-tests.csv law_c ate_regimen[always vs never]
+ performance-tests.csv law_c ey_regimen[always]
+ performance-tests.csv law_c ey_regimen[never]
+ performance-tests.csv law_d_ltmle ate_regimen[always vs never]
+ performance-tests.csv law_d_ltmle ate_regimen[treat_if_l2 vs never]
+ performance-tests.csv law_d_ltmle ey_regimen[always]
+ performance-tests.csv law_d_ltmle ey_regimen[never]
+ performance-tests.csv law_d_ltmle ey_regimen[treat_if_l2]
+ performance-tests.csv law_d_ltmle rr_regimen[always vs never]
+ performance-tests.csv law_d_sdr ate_regimen[always vs never]
+ performance-tests.csv law_d_sdr ate_regimen[treat_if_l2 vs never]
+ performance-tests.csv law_d_sdr ey_regimen[always]
+ performance-tests.csv law_d_sdr ey_regimen[never]
+ performance-tests.csv law_d_sdr ey_regimen[treat_if_l2]
+ performance-tests.csv law_d_sdr rr_regimen[always vs never]
+ performance-tests.csv law_m msm_regimen[(intercept)]
+ performance-tests.csv law_m msm_regimen[duration]
+ performance-tests.csv law_s ate_regimen[always vs never @ t=1]
+ performance-tests.csv law_s ate_regimen[always vs never @ t=2]
+ performance-tests.csv law_s ate_regimen[always vs never @ t=3]
+ performance-tests.csv law_s risk_regimen[always @ t=1]
+ performance-tests.csv law_s risk_regimen[always @ t=2]
+ performance-tests.csv law_s risk_regimen[always @ t=3]
+ performance-tests.csv law_s risk_regimen[never @ t=1]
+ performance-tests.csv law_s risk_regimen[never @ t=2]
+ performance-tests.csv law_s risk_regimen[never @ t=3]
+learned-rule-split-mean
+ summary.csv misspecified_limit ey_learned_rule[learned rule]
+ summary.csv non_exceptional ey_learned_rule[learned rule]
+ properties.csv interval_calibration misspecified_limit__declared
+ properties.csv interval_calibration misspecified_limit__independent_splits_control
+ properties.csv interval_calibration misspecified_limit__noise_control
+ properties.csv interval_calibration misspecified_limit__shrunken_se_control
+ properties.csv interval_calibration non_exceptional__declared
+ properties.csv interval_calibration non_exceptional__independent_splits_control
+ properties.csv interval_calibration non_exceptional__noise_control
+ properties.csv interval_calibration non_exceptional__shrunken_se_control
+ performance-tests.csv misspecified_limit ey_learned_rule[learned rule]
+ performance-tests.csv non_exceptional ey_learned_rule[learned rule]
+projection-compositions
+ support T49.in_sample insample_2k
+ support T49.in_sample.missing_treatment mtreat_4k
+ support T49.in_sample.missing_both mtreat_both_4k
+ support T49.strata strata_4k
+ support T49.repeats rep3_obs_4k band_rep3_4k
+ support T50.in_sample insample_crr_2k
+ support T50.in_sample.missing_treatment mtreat_crr_4k
+ support T50.strata strata_crr_4k
+ support T50.repeats rep3_crr_4k
+ summary.csv mtreat_4k cate_projection[(intercept)]
+ summary.csv mtreat_4k cate_projection[W1]
+ properties.csv bias complete_case_4k_intercept
+ properties.csv bias marginal_as_stratum_4k_W1
+ properties.csv bias marginal_as_stratum_4k_intercept
+ properties.csv bias mtreat_dr_4k_W1
+ properties.csv bias mtreat_dr_4k_intercept
+ properties.csv bias no_treatment_observation_4k_intercept
+ properties.csv interval_calibration boot_stacked_2k_W1__boot_stacked
+ properties.csv interval_calibration boot_stacked_2k_W3__boot_stacked
+ properties.csv interval_calibration boot_stacked_2k_intercept__boot_stacked
+ properties.csv interval_calibration insample_2k_W1__boot_diff
+ properties.csv interval_calibration insample_2k_W1__shrunken_se_control
+ properties.csv interval_calibration insample_2k_W1__wald_diff
+ properties.csv interval_calibration insample_2k_W3__boot_diff
+ properties.csv interval_calibration insample_2k_W3__shrunken_se_control
+ properties.csv interval_calibration insample_2k_W3__wald_diff
+ properties.csv interval_calibration insample_2k_intercept__boot_diff
+ properties.csv interval_calibration insample_2k_intercept__shrunken_se_control
+ properties.csv interval_calibration insample_2k_intercept__wald_diff
+ properties.csv interval_calibration insample_crr_2k_W1__boot_crr
+ properties.csv interval_calibration insample_crr_2k_W1__wald_crr
+ properties.csv interval_calibration insample_crr_2k_W3__boot_crr
+ properties.csv interval_calibration insample_crr_2k_W3__wald_crr
+ properties.csv interval_calibration insample_crr_2k_intercept__boot_crr
+ properties.csv interval_calibration insample_crr_2k_intercept__wald_crr
+ properties.csv interval_calibration mtreat_4k_W1__mtreat
+ properties.csv interval_calibration mtreat_4k_intercept__mtreat
+ properties.csv interval_calibration mtreat_both_4k_W1__mtreat_both
+ properties.csv interval_calibration mtreat_both_4k_intercept__mtreat_both
+ properties.csv interval_calibration mtreat_crr_4k_W1__mtreat_crr
+ properties.csv interval_calibration mtreat_crr_4k_intercept__mtreat_crr
+ properties.csv interval_calibration rep3_crr_4k_W1__rep3_crr
+ properties.csv interval_calibration rep3_crr_4k_W3__rep3_crr
+ properties.csv interval_calibration rep3_crr_4k_intercept__rep3_crr
+ properties.csv interval_calibration rep3_obs_4k_W1__independent_splits_control
+ properties.csv interval_calibration rep3_obs_4k_W1__rep3
+ properties.csv interval_calibration rep3_obs_4k_W3__independent_splits_control
+ properties.csv interval_calibration rep3_obs_4k_W3__rep3
+ properties.csv interval_calibration rep3_obs_4k_intercept__independent_splits_control
+ properties.csv interval_calibration rep3_obs_4k_intercept__rep3
+ properties.csv interval_calibration strata_4k_W1_S0__strata
+ properties.csv interval_calibration strata_4k_W1_S1__strata
+ properties.csv interval_calibration strata_4k_W1__strata
+ properties.csv interval_calibration strata_4k_W3_S0__strata
+ properties.csv interval_calibration strata_4k_W3_S1__strata
+ properties.csv interval_calibration strata_4k_W3__strata
+ properties.csv interval_calibration strata_4k_intercept_S0__strata
+ properties.csv interval_calibration strata_4k_intercept_S1__strata
+ properties.csv interval_calibration strata_4k_intercept__strata
+ properties.csv interval_calibration strata_crr_4k_W1_S0__strata_crr
+ properties.csv interval_calibration strata_crr_4k_W1_S1__strata_crr
+ properties.csv interval_calibration strata_crr_4k_W1__strata_crr
+ properties.csv interval_calibration strata_crr_4k_W3_S0__strata_crr
+ properties.csv interval_calibration strata_crr_4k_W3_S1__strata_crr
+ properties.csv interval_calibration strata_crr_4k_W3__strata_crr
+ properties.csv interval_calibration strata_crr_4k_intercept_S0__strata_crr
+ properties.csv interval_calibration strata_crr_4k_intercept_S1__strata_crr
+ properties.csv interval_calibration strata_crr_4k_intercept__strata_crr
+ properties.csv power heterogeneity__rep3_slope_0.10
+ properties.csv type_i_error heterogeneity__rep3_sharp_null
+ performance-tests.csv mtreat_4k cate_projection[(intercept)]
+ performance-tests.csv mtreat_4k cate_projection[W1]
+projection-evidence
+ support T49 obs_1k obs_4k slow_1k slow_4k slow_16k noweight_dr_4k band_obs_4k
+ support T49.clustered clustered_4k band_clustered_4k
+ support T50 crr_1k crr_4k band_crr_4k
+ support T49.repeats rep3_obs_4k band_rep3_4k
+ support T49.intermediate cde_4k cde_dr_4k
+ support T49.pooled pooled_4k
+ support T50.intermediate cde_crr_4k
+ support T50.pooled pooled_crr_4k
+ summary.csv cde_4k z0:cate_projection[(intercept)]
+ summary.csv cde_4k z1:cate_projection[(intercept)]
+ properties.csv bias cde_dr_4k_z0_W1
+ properties.csv bias cde_dr_4k_z0_intercept
+ properties.csv bias cde_dr_4k_z1_W1
+ properties.csv bias cde_dr_4k_z1_intercept
+ properties.csv bias no_intermediate_weight_4k_z0_intercept
+ properties.csv bias no_intermediate_weight_4k_z1_intercept
+ properties.csv bias no_selection_4k_z0_intercept
+ properties.csv bias no_selection_4k_z1_intercept
+ properties.csv bias plugin_stratum_4k_z0_intercept
+ properties.csv bias plugin_stratum_4k_z1_intercept
+ properties.csv bias plugin_wrong_4k_z0_W1
+ properties.csv bias plugin_wrong_4k_z1_W1
+ properties.csv bias total_effect_4k_z0_intercept
+ properties.csv bias total_effect_4k_z1_intercept
+ properties.csv interval_calibration cde_4k_z0_W1__cde_z0
+ properties.csv interval_calibration cde_4k_z0_intercept__cde_z0
+ properties.csv interval_calibration cde_4k_z0_intercept__shrunken_se_control
+ properties.csv interval_calibration cde_4k_z1_W1__cde_z1
+ properties.csv interval_calibration cde_4k_z1_intercept__cde_z1
+ properties.csv interval_calibration cde_crr_4k_z0_W1__cde_crr_z0
+ properties.csv interval_calibration cde_crr_4k_z0_intercept__cde_crr_z0
+ properties.csv interval_calibration cde_crr_4k_z1_W1__cde_crr_z1
+ properties.csv interval_calibration cde_crr_4k_z1_intercept__cde_crr_z1
+ properties.csv interval_calibration pooled_4k_W1__pooled
+ properties.csv interval_calibration pooled_4k_W3__pooled
+ properties.csv interval_calibration pooled_4k_intercept__pooled
+ properties.csv interval_calibration pooled_crr_4k_W1__pooled_crr
+ properties.csv interval_calibration pooled_crr_4k_W3__pooled_crr
+ properties.csv interval_calibration pooled_crr_4k_intercept__pooled_crr
+ properties.csv simultaneous_coverage band_clustered_4k__pointwise_joint_control
+ properties.csv simultaneous_coverage band_clustered_4k__simultaneous_band
+ properties.csv simultaneous_coverage band_crr_4k__pointwise_joint_control
+ properties.csv simultaneous_coverage band_crr_4k__simultaneous_band
+ properties.csv simultaneous_coverage band_obs_4k__pointwise_joint_control
+ properties.csv simultaneous_coverage band_obs_4k__simultaneous_band
+ properties.csv simultaneous_coverage band_rep3_4k__pointwise_joint_control
+ properties.csv simultaneous_coverage band_rep3_4k__simultaneous_band
+ properties.csv simultaneous_coverage cde_4k_z0__simultaneous_band
+ properties.csv simultaneous_coverage cde_4k_z1__simultaneous_band
+ properties.csv simultaneous_coverage pooled_4k__simultaneous_band
+ performance-tests.csv cde_4k z0:cate_projection[(intercept)]
+ performance-tests.csv cde_4k z1:cate_projection[(intercept)]
+shift-policies
+ support T21 continuous_modified_policy
+ summary.csv continuous_modified_policy ate_policy[+0.25 vs natural course]
+ summary.csv continuous_modified_policy ate_policy[+0.5 capped vs natural course]
+ summary.csv continuous_modified_policy ey_policy[+0.25]
+ summary.csv continuous_modified_policy ey_policy[+0.5 capped]
+ summary.csv continuous_modified_policy ey_policy[natural course]
+ properties.csv cap_necessity shift__declared_cap
+ properties.csv cap_necessity shift__uncapped_control
+ properties.csv double_robustness both_correct
+ properties.csv double_robustness both_wrong
+ properties.csv double_robustness density_correct
+ properties.csv double_robustness outcome_correct
+ properties.csv interval_calibration correctly_specified
+ properties.csv interval_calibration shrunken_se_control
+ properties.csv natural_course_identity natural__mean
+ properties.csv natural_course_identity natural__shift
+ properties.csv power alternative
+ properties.csv ratio_necessity shift__declared
+ properties.csv ratio_necessity shift__reversed_control
+ properties.csv root_n_and_efficiency n_2000
+ properties.csv root_n_and_efficiency n_500
+ properties.csv root_n_and_efficiency n_8000
+ properties.csv root_n_rate empirical_sd
+ properties.csv root_n_rate reported_se
+ properties.csv targeting_necessity shift__targeted
+ properties.csv targeting_necessity shift__untargeted
+ properties.csv type_i_error sharp_null
+ performance-tests.csv continuous_modified_policy ate_policy[+0.25 vs natural course]
+ performance-tests.csv continuous_modified_policy ate_policy[+0.5 capped vs natural course]
+ performance-tests.csv continuous_modified_policy ey_policy[+0.25]
+ performance-tests.csv continuous_modified_policy ey_policy[+0.5 capped]
+ performance-tests.csv continuous_modified_policy ey_policy[natural course]
+ equivalence.csv continuous_modified_policy ate_policy[+0.25 vs natural course]
+ equivalence.csv continuous_modified_policy ate_policy[+0.5 capped vs natural course]
+ equivalence.csv continuous_modified_policy ey_policy[+0.25]
+ equivalence.csv continuous_modified_policy ey_policy[+0.5 capped]
+ equivalence.csv continuous_modified_policy ey_policy[natural course]
+mtp-tuning-extensions
+ support G41.ltmle_atoms interval_calibration/population_quantile_atoms__correctly_specified interval_calibration/population_quantile_in_jump__correctly_specified interval_calibration/population_regression_atoms__correctly_specified
+ support G41.ltmle_cross_fitted_atoms interval_calibration/fold_average_quantile_atoms__correctly_specified
+ support G41.ltmle_cross_fitted_fitted interval_calibration/fold_average_fitted__correctly_specified
+ support G41.ltmle_cross_fitted_stopping interval_calibration/fold_average_stopping__correctly_specified
+ support G41.ltmle_repeated_classifier interval_calibration/population_quantile_repeats__correctly_specified
+ summary.csv population_quantile_atoms_ltmle ey_regimen[tuned_cap]
+ summary.csv population_quantile_atoms_sdr ey_regimen[tuned_cap]
+ properties.csv interval_calibration fold_average_fitted__correctly_specified
+ properties.csv interval_calibration fold_average_fitted__noise_control
+ properties.csv interval_calibration fold_average_fitted__shrunken_se_control
+ properties.csv interval_calibration fold_average_quantile_atoms__correctly_specified
+ properties.csv interval_calibration fold_average_quantile_atoms__noise_control
+ properties.csv interval_calibration fold_average_quantile_atoms__population_truth_control
+ properties.csv interval_calibration fold_average_quantile_atoms__shrunken_se_control
+ properties.csv interval_calibration fold_average_stopping__correctly_specified
+ properties.csv interval_calibration fold_average_stopping__noise_control
+ properties.csv interval_calibration fold_average_stopping__shrunken_se_control
+ properties.csv interval_calibration population_quantile_atoms__atom_normalisation_control
+ properties.csv interval_calibration population_quantile_atoms__correctly_specified
+ properties.csv interval_calibration population_quantile_atoms__noise_control
+ properties.csv interval_calibration population_quantile_atoms__shrunken_se_control
+ properties.csv interval_calibration population_quantile_atoms__term_dropped_control
+ properties.csv interval_calibration population_quantile_in_jump__continuity_form_control
+ properties.csv interval_calibration population_quantile_in_jump__correctly_specified
+ properties.csv interval_calibration population_quantile_in_jump__noise_control
+ properties.csv interval_calibration population_quantile_in_jump__shrunken_se_control
+ properties.csv interval_calibration population_quantile_repeats__correctly_specified
+ properties.csv interval_calibration population_quantile_repeats__noise_control
+ properties.csv interval_calibration population_quantile_repeats__shrunken_se_control
+ properties.csv interval_calibration population_regression_atoms__atom_term_dropped_control
+ properties.csv interval_calibration population_regression_atoms__correctly_specified
+ properties.csv interval_calibration population_regression_atoms__noise_control
+ properties.csv interval_calibration population_regression_atoms__shrunken_se_control
+ properties.csv interval_calibration population_regression_atoms__term_dropped_control
+ performance-tests.csv population_quantile_atoms_ltmle ey_regimen[tuned_cap]
+ performance-tests.csv population_quantile_atoms_sdr ey_regimen[tuned_cap]
+longitudinal-repeated-outcome
+ support G27 interval_calibration all_reported
+ summary.csv censored_repeated_outcome ate_regimen[always vs never @ t=1]
+ summary.csv censored_repeated_outcome ate_regimen[always vs never @ t=2]
+ summary.csv censored_repeated_outcome ate_regimen[always vs never @ t=3]
+ summary.csv censored_repeated_outcome ate_regimen[treat then treat after an outcome vs never @ t=2]
+ summary.csv censored_repeated_outcome ate_regimen[treat then treat after an outcome vs never @ t=3]
+ summary.csv censored_repeated_outcome ey_regimen[always @ t=1]
+ summary.csv censored_repeated_outcome ey_regimen[always @ t=2]
+ summary.csv censored_repeated_outcome ey_regimen[always @ t=3]
+ summary.csv censored_repeated_outcome ey_regimen[never @ t=1]
+ summary.csv censored_repeated_outcome ey_regimen[never @ t=2]
+ summary.csv censored_repeated_outcome ey_regimen[never @ t=3]
+ summary.csv censored_repeated_outcome ey_regimen[treat then treat after an outcome @ t=2]
+ summary.csv censored_repeated_outcome ey_regimen[treat then treat after an outcome @ t=3]
+ properties.csv double_robustness always_t3__both_wrong
+ properties.csv double_robustness always_t3__mechanism_correct
+ properties.csv double_robustness always_t3__outcome_correct
+ properties.csv double_robustness always_vs_never_t3__both_wrong
+ properties.csv double_robustness always_vs_never_t3__mechanism_correct
+ properties.csv double_robustness always_vs_never_t3__outcome_correct
+ properties.csv double_robustness never_t3__both_wrong
+ properties.csv double_robustness never_t3__mechanism_correct
+ properties.csv double_robustness never_t3__outcome_correct
+ properties.csv double_robustness rule_t3__both_wrong
+ properties.csv double_robustness rule_t3__mechanism_correct
+ properties.csv double_robustness rule_t3__outcome_correct
+ properties.csv double_robustness rule_vs_never_t3__both_wrong
+ properties.csv double_robustness rule_vs_never_t3__mechanism_correct
+ properties.csv double_robustness rule_vs_never_t3__outcome_correct
+ properties.csv full_history_necessity always_t3__full_history
+ properties.csv full_history_necessity always_t3__markov_history
+ properties.csv full_history_necessity always_vs_never_t3__full_history
+ properties.csv full_history_necessity always_vs_never_t3__markov_history
+ properties.csv full_history_necessity never_t3__full_history
+ properties.csv full_history_necessity never_t3__markov_history
+ properties.csv full_history_necessity rule_t3__full_history
+ properties.csv full_history_necessity rule_t3__markov_history
+ properties.csv full_history_necessity rule_vs_never_t3__full_history
+ properties.csv full_history_necessity rule_vs_never_t3__markov_history
+ properties.csv interval_calibration always_t1__estimated_mechanisms
+ properties.csv interval_calibration always_t2__estimated_mechanisms
+ properties.csv interval_calibration always_t3__continuous_gaussian
+ properties.csv interval_calibration always_t3__crossfit_boosted
+ properties.csv interval_calibration always_t3__crossfit_glm
+ properties.csv interval_calibration always_t3__estimated_mechanisms
+ properties.csv interval_calibration always_t3__noise_control
+ properties.csv interval_calibration always_t3__shrunken_se_control
+ properties.csv interval_calibration always_vs_never_t1__estimated_mechanisms
+ properties.csv interval_calibration always_vs_never_t2__estimated_mechanisms
+ properties.csv interval_calibration always_vs_never_t3__continuous_gaussian
+ properties.csv interval_calibration always_vs_never_t3__crossfit_boosted
+ properties.csv interval_calibration always_vs_never_t3__crossfit_glm
+ properties.csv interval_calibration always_vs_never_t3__estimated_mechanisms
+ properties.csv interval_calibration always_vs_never_t3__noise_control
+ properties.csv interval_calibration always_vs_never_t3__shrunken_se_control
+ properties.csv interval_calibration never_t1__estimated_mechanisms
+ properties.csv interval_calibration never_t2__estimated_mechanisms
+ properties.csv interval_calibration never_t3__continuous_gaussian
+ properties.csv interval_calibration never_t3__crossfit_boosted
+ properties.csv interval_calibration never_t3__crossfit_glm
+ properties.csv interval_calibration never_t3__estimated_mechanisms
+ properties.csv interval_calibration never_t3__noise_control
+ properties.csv interval_calibration never_t3__shrunken_se_control
+ properties.csv interval_calibration rule_t2__estimated_mechanisms
+ properties.csv interval_calibration rule_t3__continuous_gaussian
+ properties.csv interval_calibration rule_t3__crossfit_boosted
+ properties.csv interval_calibration rule_t3__crossfit_glm
+ properties.csv interval_calibration rule_t3__estimated_mechanisms
+ properties.csv interval_calibration rule_t3__noise_control
+ properties.csv interval_calibration rule_t3__shrunken_se_control
+ properties.csv interval_calibration rule_vs_never_t2__estimated_mechanisms
+ properties.csv interval_calibration rule_vs_never_t3__continuous_gaussian
+ properties.csv interval_calibration rule_vs_never_t3__crossfit_boosted
+ properties.csv interval_calibration rule_vs_never_t3__crossfit_glm
+ properties.csv interval_calibration rule_vs_never_t3__estimated_mechanisms
+ properties.csv interval_calibration rule_vs_never_t3__noise_control
+ properties.csv interval_calibration rule_vs_never_t3__shrunken_se_control
+ properties.csv outcome_history_necessity always_t3__history_free
+ properties.csv outcome_history_necessity always_t3__repeated
+ properties.csv outcome_history_necessity always_vs_never_t3__history_free
+ properties.csv outcome_history_necessity always_vs_never_t3__repeated
+ properties.csv outcome_history_necessity never_t3__history_free
+ properties.csv outcome_history_necessity never_t3__repeated
+ properties.csv repeated_outcome_necessity always_t2__absorbing_reading
+ properties.csv repeated_outcome_necessity always_t2__repeated
+ properties.csv repeated_outcome_necessity always_t3__absorbing_reading
+ properties.csv repeated_outcome_necessity always_t3__repeated
+ properties.csv repeated_outcome_necessity never_t2__absorbing_reading
+ properties.csv repeated_outcome_necessity never_t2__repeated
+ properties.csv repeated_outcome_necessity never_t3__absorbing_reading
+ properties.csv repeated_outcome_necessity never_t3__repeated
+ properties.csv repeated_outcome_necessity rule_t2__absorbing_reading
+ properties.csv repeated_outcome_necessity rule_t2__repeated
+ properties.csv repeated_outcome_necessity rule_t3__absorbing_reading
+ properties.csv repeated_outcome_necessity rule_t3__repeated
+ properties.csv rule_necessity rule_t2__declared
+ properties.csv rule_necessity rule_t2__reversed_rule
+ properties.csv rule_necessity rule_t3__declared
+ properties.csv rule_necessity rule_t3__reversed_rule
+ properties.csv simultaneous_coverage all_reported__pointwise_joint_control
+ properties.csv simultaneous_coverage all_reported__simultaneous_band
+ properties.csv small_sample_calibration always_t3__continuous_gaussian
+ properties.csv small_sample_calibration always_t3__estimated_mechanisms
+ properties.csv small_sample_calibration always_vs_never_t3__continuous_gaussian
+ properties.csv small_sample_calibration always_vs_never_t3__estimated_mechanisms
+ properties.csv small_sample_calibration never_t3__continuous_gaussian
+ properties.csv small_sample_calibration never_t3__estimated_mechanisms
+ properties.csv small_sample_calibration rule_t3__continuous_gaussian
+ properties.csv small_sample_calibration rule_t3__estimated_mechanisms
+ properties.csv small_sample_calibration rule_vs_never_t3__continuous_gaussian
+ properties.csv small_sample_calibration rule_vs_never_t3__estimated_mechanisms
+ properties.csv targeting_necessity always_t3__targeted
+ properties.csv targeting_necessity always_t3__untargeted
+ properties.csv targeting_necessity always_vs_never_t3__targeted
+ properties.csv targeting_necessity always_vs_never_t3__untargeted
+ properties.csv targeting_necessity never_t3__targeted
+ properties.csv targeting_necessity never_t3__untargeted
+ properties.csv targeting_necessity rule_t3__targeted
+ properties.csv targeting_necessity rule_t3__untargeted
+ properties.csv targeting_necessity rule_vs_never_t3__targeted
+ properties.csv targeting_necessity rule_vs_never_t3__untargeted
+ performance-tests.csv censored_repeated_outcome ate_regimen[always vs never @ t=1]
+ performance-tests.csv censored_repeated_outcome ate_regimen[always vs never @ t=2]
+ performance-tests.csv censored_repeated_outcome ate_regimen[always vs never @ t=3]
+ performance-tests.csv censored_repeated_outcome ate_regimen[treat then treat after an outcome vs never @ t=2]
+ performance-tests.csv censored_repeated_outcome ate_regimen[treat then treat after an outcome vs never @ t=3]
+ performance-tests.csv censored_repeated_outcome ey_regimen[always @ t=1]
+ performance-tests.csv censored_repeated_outcome ey_regimen[always @ t=2]
+ performance-tests.csv censored_repeated_outcome ey_regimen[always @ t=3]
+ performance-tests.csv censored_repeated_outcome ey_regimen[never @ t=1]
+ performance-tests.csv censored_repeated_outcome ey_regimen[never @ t=2]
+ performance-tests.csv censored_repeated_outcome ey_regimen[never @ t=3]
+ performance-tests.csv censored_repeated_outcome ey_regimen[treat then treat after an outcome @ t=2]
+ performance-tests.csv censored_repeated_outcome ey_regimen[treat then treat after an outcome @ t=3]
+ equivalence.csv censored_repeated_outcome ate_regimen[always vs never @ t=1]
+ equivalence.csv censored_repeated_outcome ate_regimen[always vs never @ t=2]
+ equivalence.csv censored_repeated_outcome ate_regimen[always vs never @ t=3]
+ equivalence.csv censored_repeated_outcome ate_regimen[treat then treat after an outcome vs never @ t=2]
+ equivalence.csv censored_repeated_outcome ate_regimen[treat then treat after an outcome vs never @ t=3]
+ equivalence.csv censored_repeated_outcome ey_regimen[always @ t=1]
+ equivalence.csv censored_repeated_outcome ey_regimen[always @ t=2]
+ equivalence.csv censored_repeated_outcome ey_regimen[always @ t=3]
+ equivalence.csv censored_repeated_outcome ey_regimen[never @ t=1]
+ equivalence.csv censored_repeated_outcome ey_regimen[never @ t=2]
+ equivalence.csv censored_repeated_outcome ey_regimen[never @ t=3]
+ equivalence.csv censored_repeated_outcome ey_regimen[treat then treat after an outcome @ t=2]
+ equivalence.csv censored_repeated_outcome ey_regimen[treat then treat after an outcome @ t=3]
+longitudinal-repeated-ipsi
+ support G37.in_sample interval_calibration all_reported
+ support G37.cross_fitted interval_calibration
+ support G37.bounded interval_calibration
+ summary.csv repeated_folds_1 ate_regimen[odds x0.5 vs natural course @ t=1]
+ summary.csv repeated_folds_1 ate_regimen[odds x0.5 vs natural course @ t=2]
+ summary.csv repeated_folds_1 ate_regimen[odds x0.5 vs natural course @ t=3]
+ summary.csv repeated_folds_1 ate_regimen[odds x2 vs natural course @ t=1]
+ summary.csv repeated_folds_1 ate_regimen[odds x2 vs natural course @ t=2]
+ summary.csv repeated_folds_1 ate_regimen[odds x2 vs natural course @ t=3]
+ summary.csv repeated_folds_1 ey_regimen[natural course @ t=1]
+ summary.csv repeated_folds_1 ey_regimen[natural course @ t=2]
+ summary.csv repeated_folds_1 ey_regimen[natural course @ t=3]
+ summary.csv repeated_folds_1 ey_regimen[odds x0.5 @ t=1]
+ summary.csv repeated_folds_1 ey_regimen[odds x0.5 @ t=2]
+ summary.csv repeated_folds_1 ey_regimen[odds x0.5 @ t=3]
+ summary.csv repeated_folds_1 ey_regimen[odds x2 @ t=1]
+ summary.csv repeated_folds_1 ey_regimen[odds x2 @ t=2]
+ summary.csv repeated_folds_1 ey_regimen[odds x2 @ t=3]
+ summary.csv repeated_folds_5 ate_regimen[odds x0.5 vs natural course @ t=1]
+ summary.csv repeated_folds_5 ate_regimen[odds x0.5 vs natural course @ t=2]
+ summary.csv repeated_folds_5 ate_regimen[odds x0.5 vs natural course @ t=3]
+ summary.csv repeated_folds_5 ate_regimen[odds x2 vs natural course @ t=1]
+ summary.csv repeated_folds_5 ate_regimen[odds x2 vs natural course @ t=2]
+ summary.csv repeated_folds_5 ate_regimen[odds x2 vs natural course @ t=3]
+ summary.csv repeated_folds_5 ey_regimen[natural course @ t=1]
+ summary.csv repeated_folds_5 ey_regimen[natural course @ t=2]
+ summary.csv repeated_folds_5 ey_regimen[natural course @ t=3]
+ summary.csv repeated_folds_5 ey_regimen[odds x0.5 @ t=1]
+ summary.csv repeated_folds_5 ey_regimen[odds x0.5 @ t=2]
+ summary.csv repeated_folds_5 ey_regimen[odds x0.5 @ t=3]
+ summary.csv repeated_folds_5 ey_regimen[odds x2 @ t=1]
+ summary.csv repeated_folds_5 ey_regimen[odds x2 @ t=2]
+ summary.csv repeated_folds_5 ey_regimen[odds x2 @ t=3]
+ properties.csv booster_calibration ipsi_0.5_t3__crossfit_boosted
+ properties.csv booster_calibration ipsi_0.5_vs_1.0_t3__crossfit_boosted
+ properties.csv booster_calibration ipsi_1.0_t3__crossfit_boosted
+ properties.csv booster_calibration ipsi_2.0_t3__crossfit_boosted
+ properties.csv booster_calibration ipsi_2.0_vs_1.0_t3__crossfit_boosted
+ properties.csv interval_calibration ipsi_0.5_t1__in_sample
+ properties.csv interval_calibration ipsi_0.5_t1__noise_control
+ properties.csv interval_calibration ipsi_0.5_t1__shrunken_se_control
+ properties.csv interval_calibration ipsi_0.5_t2__in_sample
+ properties.csv interval_calibration ipsi_0.5_t2__noise_control
+ properties.csv interval_calibration ipsi_0.5_t2__shrunken_se_control
+ properties.csv interval_calibration ipsi_0.5_t3__continuous
+ properties.csv interval_calibration ipsi_0.5_t3__crossfit
+ properties.csv interval_calibration ipsi_0.5_t3__in_sample
+ properties.csv interval_calibration ipsi_0.5_t3__noise_control
+ properties.csv interval_calibration ipsi_0.5_t3__shrunken_se_control
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t1__in_sample
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t1__noise_control
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t1__shrunken_se_control
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t2__in_sample
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t2__noise_control
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t2__shrunken_se_control
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t3__continuous
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t3__crossfit
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t3__in_sample
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t3__noise_control
+ properties.csv interval_calibration ipsi_0.5_vs_1.0_t3__shrunken_se_control
+ properties.csv interval_calibration ipsi_1.0_t1__in_sample
+ properties.csv interval_calibration ipsi_1.0_t1__noise_control
+ properties.csv interval_calibration ipsi_1.0_t1__shrunken_se_control
+ properties.csv interval_calibration ipsi_1.0_t2__in_sample
+ properties.csv interval_calibration ipsi_1.0_t2__noise_control
+ properties.csv interval_calibration ipsi_1.0_t2__shrunken_se_control
+ properties.csv interval_calibration ipsi_1.0_t3__continuous
+ properties.csv interval_calibration ipsi_1.0_t3__crossfit
+ properties.csv interval_calibration ipsi_1.0_t3__in_sample
+ properties.csv interval_calibration ipsi_1.0_t3__noise_control
+ properties.csv interval_calibration ipsi_1.0_t3__shrunken_se_control
+ properties.csv interval_calibration ipsi_2.0_t1__in_sample
+ properties.csv interval_calibration ipsi_2.0_t1__noise_control
+ properties.csv interval_calibration ipsi_2.0_t1__shrunken_se_control
+ properties.csv interval_calibration ipsi_2.0_t2__in_sample
+ properties.csv interval_calibration ipsi_2.0_t2__noise_control
+ properties.csv interval_calibration ipsi_2.0_t2__shrunken_se_control
+ properties.csv interval_calibration ipsi_2.0_t3__continuous
+ properties.csv interval_calibration ipsi_2.0_t3__crossfit
+ properties.csv interval_calibration ipsi_2.0_t3__in_sample
+ properties.csv interval_calibration ipsi_2.0_t3__noise_control
+ properties.csv interval_calibration ipsi_2.0_t3__shrunken_se_control
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t1__in_sample
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t1__noise_control
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t1__shrunken_se_control
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t2__in_sample
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t2__noise_control
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t2__shrunken_se_control
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t3__continuous
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t3__crossfit
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t3__in_sample
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t3__noise_control
+ properties.csv interval_calibration ipsi_2.0_vs_1.0_t3__shrunken_se_control
+ properties.csv outcome_history_necessity ipsi_0.5_t3__history_free
+ properties.csv outcome_history_necessity ipsi_0.5_t3__repeated
+ properties.csv outcome_history_necessity ipsi_2.0_t3__history_free
+ properties.csv outcome_history_necessity ipsi_2.0_t3__repeated
+ properties.csv repeated_outcome_necessity ipsi_0.5_t2__absorbing_reading
+ properties.csv repeated_outcome_necessity ipsi_0.5_t2__repeated
+ properties.csv repeated_outcome_necessity ipsi_0.5_t3__absorbing_reading
+ properties.csv repeated_outcome_necessity ipsi_0.5_t3__repeated
+ properties.csv repeated_outcome_necessity ipsi_1.0_t2__absorbing_reading
+ properties.csv repeated_outcome_necessity ipsi_1.0_t2__repeated
+ properties.csv repeated_outcome_necessity ipsi_1.0_t3__absorbing_reading
+ properties.csv repeated_outcome_necessity ipsi_1.0_t3__repeated
+ properties.csv repeated_outcome_necessity ipsi_2.0_t2__absorbing_reading
+ properties.csv repeated_outcome_necessity ipsi_2.0_t2__repeated
+ properties.csv repeated_outcome_necessity ipsi_2.0_t3__absorbing_reading
+ properties.csv repeated_outcome_necessity ipsi_2.0_t3__repeated
+ properties.csv simultaneous_coverage all_reported__pointwise_joint_control
+ properties.csv simultaneous_coverage all_reported__simultaneous_band
+ properties.csv single_robustness ipsi_0.5_t3__one_step_necessity
+ properties.csv single_robustness ipsi_0.5_t3__w_only_m
+ properties.csv single_robustness ipsi_0.5_vs_1.0_t3__one_step_necessity
+ properties.csv single_robustness ipsi_0.5_vs_1.0_t3__w_only_m
+ properties.csv single_robustness ipsi_2.0_t3__one_step_necessity
+ properties.csv single_robustness ipsi_2.0_t3__w_only_m
+ properties.csv single_robustness ipsi_2.0_vs_1.0_t3__one_step_necessity
+ properties.csv single_robustness ipsi_2.0_vs_1.0_t3__w_only_m
+ properties.csv small_sample_calibration ipsi_0.5_t3__continuous
+ properties.csv small_sample_calibration ipsi_0.5_t3__in_sample
+ properties.csv small_sample_calibration ipsi_0.5_vs_1.0_t3__continuous
+ properties.csv small_sample_calibration ipsi_0.5_vs_1.0_t3__in_sample
+ properties.csv small_sample_calibration ipsi_1.0_t3__continuous
+ properties.csv small_sample_calibration ipsi_1.0_t3__in_sample
+ properties.csv small_sample_calibration ipsi_2.0_t3__continuous
+ properties.csv small_sample_calibration ipsi_2.0_t3__in_sample
+ properties.csv small_sample_calibration ipsi_2.0_vs_1.0_t3__continuous
+ properties.csv small_sample_calibration ipsi_2.0_vs_1.0_t3__in_sample
+ performance-tests.csv repeated_folds_1 ate_regimen[odds x0.5 vs natural course @ t=1]
+ performance-tests.csv repeated_folds_1 ate_regimen[odds x0.5 vs natural course @ t=2]
+ performance-tests.csv repeated_folds_1 ate_regimen[odds x0.5 vs natural course @ t=3]
+ performance-tests.csv repeated_folds_1 ate_regimen[odds x2 vs natural course @ t=1]
+ performance-tests.csv repeated_folds_1 ate_regimen[odds x2 vs natural course @ t=2]
+ performance-tests.csv repeated_folds_1 ate_regimen[odds x2 vs natural course @ t=3]
+ performance-tests.csv repeated_folds_1 ey_regimen[natural course @ t=1]
+ performance-tests.csv repeated_folds_1 ey_regimen[natural course @ t=2]
+ performance-tests.csv repeated_folds_1 ey_regimen[natural course @ t=3]
+ performance-tests.csv repeated_folds_1 ey_regimen[odds x0.5 @ t=1]
+ performance-tests.csv repeated_folds_1 ey_regimen[odds x0.5 @ t=2]
+ performance-tests.csv repeated_folds_1 ey_regimen[odds x0.5 @ t=3]
+ performance-tests.csv repeated_folds_1 ey_regimen[odds x2 @ t=1]
+ performance-tests.csv repeated_folds_1 ey_regimen[odds x2 @ t=2]
+ performance-tests.csv repeated_folds_1 ey_regimen[odds x2 @ t=3]
+ performance-tests.csv repeated_folds_5 ate_regimen[odds x0.5 vs natural course @ t=1]
+ performance-tests.csv repeated_folds_5 ate_regimen[odds x0.5 vs natural course @ t=2]
+ performance-tests.csv repeated_folds_5 ate_regimen[odds x0.5 vs natural course @ t=3]
+ performance-tests.csv repeated_folds_5 ate_regimen[odds x2 vs natural course @ t=1]
+ performance-tests.csv repeated_folds_5 ate_regimen[odds x2 vs natural course @ t=2]
+ performance-tests.csv repeated_folds_5 ate_regimen[odds x2 vs natural course @ t=3]
+ performance-tests.csv repeated_folds_5 ey_regimen[natural course @ t=1]
+ performance-tests.csv repeated_folds_5 ey_regimen[natural course @ t=2]
+ performance-tests.csv repeated_folds_5 ey_regimen[natural course @ t=3]
+ performance-tests.csv repeated_folds_5 ey_regimen[odds x0.5 @ t=1]
+ performance-tests.csv repeated_folds_5 ey_regimen[odds x0.5 @ t=2]
+ performance-tests.csv repeated_folds_5 ey_regimen[odds x0.5 @ t=3]
+ performance-tests.csv repeated_folds_5 ey_regimen[odds x2 @ t=1]
+ performance-tests.csv repeated_folds_5 ey_regimen[odds x2 @ t=2]
+ performance-tests.csv repeated_folds_5 ey_regimen[odds x2 @ t=3]
+longitudinal-repeated-sdr
+ support G38.in_sample interval_calibration simultaneous_coverage
+ support G38.cross_fitted interval_calibration
+ support G38.continuous interval_calibration
+ summary.csv repeated_folds_1 ate_regimen[always vs never @ t=1]
+ summary.csv repeated_folds_1 ate_regimen[always vs never @ t=2]
+ summary.csv repeated_folds_1 ate_regimen[always vs never @ t=3]
+ summary.csv repeated_folds_1 ate_regimen[treat then treat after an outcome vs never @ t=2]
+ summary.csv repeated_folds_1 ate_regimen[treat then treat after an outcome vs never @ t=3]
+ summary.csv repeated_folds_1 ey_regimen[always @ t=1]
+ summary.csv repeated_folds_1 ey_regimen[always @ t=2]
+ summary.csv repeated_folds_1 ey_regimen[always @ t=3]
+ summary.csv repeated_folds_1 ey_regimen[never @ t=1]
+ summary.csv repeated_folds_1 ey_regimen[never @ t=2]
+ summary.csv repeated_folds_1 ey_regimen[never @ t=3]
+ summary.csv repeated_folds_1 ey_regimen[treat then treat after an outcome @ t=2]
+ summary.csv repeated_folds_1 ey_regimen[treat then treat after an outcome @ t=3]
+ summary.csv repeated_folds_5 ate_regimen[always vs never @ t=1]
+ summary.csv repeated_folds_5 ate_regimen[always vs never @ t=2]
+ summary.csv repeated_folds_5 ate_regimen[always vs never @ t=3]
+ summary.csv repeated_folds_5 ate_regimen[treat then treat after an outcome vs never @ t=2]
+ summary.csv repeated_folds_5 ate_regimen[treat then treat after an outcome vs never @ t=3]
+ summary.csv repeated_folds_5 ey_regimen[always @ t=1]
+ summary.csv repeated_folds_5 ey_regimen[always @ t=2]
+ summary.csv repeated_folds_5 ey_regimen[always @ t=3]
+ summary.csv repeated_folds_5 ey_regimen[never @ t=1]
+ summary.csv repeated_folds_5 ey_regimen[never @ t=2]
+ summary.csv repeated_folds_5 ey_regimen[never @ t=3]
+ summary.csv repeated_folds_5 ey_regimen[treat then treat after an outcome @ t=2]
+ summary.csv repeated_folds_5 ey_regimen[treat then treat after an outcome @ t=3]
+ properties.csv correction_necessity always_t3__corrected
+ properties.csv correction_necessity always_t3__uncorrected
+ properties.csv correction_necessity always_vs_never_t3__corrected
+ properties.csv correction_necessity always_vs_never_t3__uncorrected
+ properties.csv correction_necessity never_t3__corrected
+ properties.csv correction_necessity never_t3__uncorrected
+ properties.csv correction_necessity rule_t3__corrected
+ properties.csv correction_necessity rule_t3__uncorrected
+ properties.csv correction_necessity rule_vs_never_t3__corrected
+ properties.csv correction_necessity rule_vs_never_t3__uncorrected
+ properties.csv double_robustness always_t3__both_wrong
+ properties.csv double_robustness always_t3__mechanism_correct
+ properties.csv double_robustness always_t3__outcome_correct
+ properties.csv double_robustness always_vs_never_t3__both_wrong
+ properties.csv double_robustness always_vs_never_t3__mechanism_correct
+ properties.csv double_robustness always_vs_never_t3__outcome_correct
+ properties.csv double_robustness never_t3__both_wrong
+ properties.csv double_robustness never_t3__mechanism_correct
+ properties.csv double_robustness never_t3__outcome_correct
+ properties.csv double_robustness rule_t3__both_wrong
+ properties.csv double_robustness rule_t3__mechanism_correct
+ properties.csv double_robustness rule_t3__outcome_correct
+ properties.csv double_robustness rule_vs_never_t3__both_wrong
+ properties.csv double_robustness rule_vs_never_t3__mechanism_correct
+ properties.csv double_robustness rule_vs_never_t3__outcome_correct
+ properties.csv full_history_necessity always_t3__full_history
+ properties.csv full_history_necessity always_t3__markov_history
+ properties.csv full_history_necessity always_vs_never_t3__full_history
+ properties.csv full_history_necessity always_vs_never_t3__markov_history
+ properties.csv full_history_necessity never_t3__full_history
+ properties.csv full_history_necessity never_t3__markov_history
+ properties.csv full_history_necessity rule_t3__full_history
+ properties.csv full_history_necessity rule_t3__markov_history
+ properties.csv full_history_necessity rule_vs_never_t3__full_history
+ properties.csv full_history_necessity rule_vs_never_t3__markov_history
+ properties.csv interval_calibration always_t1__in_sample
+ properties.csv interval_calibration always_t1__noise_control
+ properties.csv interval_calibration always_t1__shrunken_se_control
+ properties.csv interval_calibration always_t2__in_sample
+ properties.csv interval_calibration always_t2__noise_control
+ properties.csv interval_calibration always_t2__shrunken_se_control
+ properties.csv interval_calibration always_t3__continuous
+ properties.csv interval_calibration always_t3__crossfit
+ properties.csv interval_calibration always_t3__crossfit_boosted
+ properties.csv interval_calibration always_t3__in_sample
+ properties.csv interval_calibration always_t3__noise_control
+ properties.csv interval_calibration always_t3__shrunken_se_control
+ properties.csv interval_calibration always_vs_never_t1__in_sample
+ properties.csv interval_calibration always_vs_never_t1__noise_control
+ properties.csv interval_calibration always_vs_never_t1__shrunken_se_control
+ properties.csv interval_calibration always_vs_never_t2__in_sample
+ properties.csv interval_calibration always_vs_never_t2__noise_control
+ properties.csv interval_calibration always_vs_never_t2__shrunken_se_control
+ properties.csv interval_calibration always_vs_never_t3__continuous
+ properties.csv interval_calibration always_vs_never_t3__crossfit
+ properties.csv interval_calibration always_vs_never_t3__crossfit_boosted
+ properties.csv interval_calibration always_vs_never_t3__in_sample
+ properties.csv interval_calibration always_vs_never_t3__noise_control
+ properties.csv interval_calibration always_vs_never_t3__shrunken_se_control
+ properties.csv interval_calibration never_t1__in_sample
+ properties.csv interval_calibration never_t1__noise_control
+ properties.csv interval_calibration never_t1__shrunken_se_control
+ properties.csv interval_calibration never_t2__in_sample
+ properties.csv interval_calibration never_t2__noise_control
+ properties.csv interval_calibration never_t2__shrunken_se_control
+ properties.csv interval_calibration never_t3__continuous
+ properties.csv interval_calibration never_t3__crossfit
+ properties.csv interval_calibration never_t3__crossfit_boosted
+ properties.csv interval_calibration never_t3__in_sample
+ properties.csv interval_calibration never_t3__noise_control
+ properties.csv interval_calibration never_t3__shrunken_se_control
+ properties.csv interval_calibration rule_t2__in_sample
+ properties.csv interval_calibration rule_t2__noise_control
+ properties.csv interval_calibration rule_t2__shrunken_se_control
+ properties.csv interval_calibration rule_t3__continuous
+ properties.csv interval_calibration rule_t3__crossfit
+ properties.csv interval_calibration rule_t3__crossfit_boosted
+ properties.csv interval_calibration rule_t3__in_sample
+ properties.csv interval_calibration rule_t3__noise_control
+ properties.csv interval_calibration rule_t3__shrunken_se_control
+ properties.csv interval_calibration rule_vs_never_t2__in_sample
+ properties.csv interval_calibration rule_vs_never_t2__noise_control
+ properties.csv interval_calibration rule_vs_never_t2__shrunken_se_control
+ properties.csv interval_calibration rule_vs_never_t3__continuous
+ properties.csv interval_calibration rule_vs_never_t3__crossfit
+ properties.csv interval_calibration rule_vs_never_t3__crossfit_boosted
+ properties.csv interval_calibration rule_vs_never_t3__in_sample
+ properties.csv interval_calibration rule_vs_never_t3__noise_control
+ properties.csv interval_calibration rule_vs_never_t3__shrunken_se_control
+ properties.csv outcome_history_necessity always_t3__history_free
+ properties.csv outcome_history_necessity always_t3__repeated
+ properties.csv outcome_history_necessity always_vs_never_t3__history_free
+ properties.csv outcome_history_necessity always_vs_never_t3__repeated
+ properties.csv outcome_history_necessity never_t3__history_free
+ properties.csv outcome_history_necessity never_t3__repeated
+ properties.csv repeated_outcome_necessity always_t2__absorbing_reading
+ properties.csv repeated_outcome_necessity always_t2__repeated
+ properties.csv repeated_outcome_necessity always_t3__absorbing_reading
+ properties.csv repeated_outcome_necessity always_t3__repeated
+ properties.csv repeated_outcome_necessity never_t2__absorbing_reading
+ properties.csv repeated_outcome_necessity never_t2__repeated
+ properties.csv repeated_outcome_necessity never_t3__absorbing_reading
+ properties.csv repeated_outcome_necessity never_t3__repeated
+ properties.csv repeated_outcome_necessity rule_t2__absorbing_reading
+ properties.csv repeated_outcome_necessity rule_t2__repeated
+ properties.csv repeated_outcome_necessity rule_t3__absorbing_reading
+ properties.csv repeated_outcome_necessity rule_t3__repeated
+ properties.csv rule_necessity rule_t2__declared
+ properties.csv rule_necessity rule_t2__reversed_rule
+ properties.csv rule_necessity rule_t3__declared
+ properties.csv rule_necessity rule_t3__reversed_rule
+ properties.csv simultaneous_coverage all_reported__pointwise_joint_control
+ properties.csv simultaneous_coverage all_reported__simultaneous_band
+ properties.csv small_sample_calibration always_t3__continuous
+ properties.csv small_sample_calibration always_t3__in_sample
+ properties.csv small_sample_calibration always_vs_never_t3__continuous
+ properties.csv small_sample_calibration always_vs_never_t3__in_sample
+ properties.csv small_sample_calibration never_t3__continuous
+ properties.csv small_sample_calibration never_t3__in_sample
+ properties.csv small_sample_calibration rule_t3__continuous
+ properties.csv small_sample_calibration rule_t3__in_sample
+ properties.csv small_sample_calibration rule_vs_never_t3__continuous
+ properties.csv small_sample_calibration rule_vs_never_t3__in_sample
+ performance-tests.csv repeated_folds_1 ate_regimen[always vs never @ t=1]
+ performance-tests.csv repeated_folds_1 ate_regimen[always vs never @ t=2]
+ performance-tests.csv repeated_folds_1 ate_regimen[always vs never @ t=3]
+ performance-tests.csv repeated_folds_1 ate_regimen[treat then treat after an outcome vs never @ t=2]
+ performance-tests.csv repeated_folds_1 ate_regimen[treat then treat after an outcome vs never @ t=3]
+ performance-tests.csv repeated_folds_1 ey_regimen[always @ t=1]
+ performance-tests.csv repeated_folds_1 ey_regimen[always @ t=2]
+ performance-tests.csv repeated_folds_1 ey_regimen[always @ t=3]
+ performance-tests.csv repeated_folds_1 ey_regimen[never @ t=1]
+ performance-tests.csv repeated_folds_1 ey_regimen[never @ t=2]
+ performance-tests.csv repeated_folds_1 ey_regimen[never @ t=3]
+ performance-tests.csv repeated_folds_1 ey_regimen[treat then treat after an outcome @ t=2]
+ performance-tests.csv repeated_folds_1 ey_regimen[treat then treat after an outcome @ t=3]
+ performance-tests.csv repeated_folds_5 ate_regimen[always vs never @ t=1]
+ performance-tests.csv repeated_folds_5 ate_regimen[always vs never @ t=2]
+ performance-tests.csv repeated_folds_5 ate_regimen[always vs never @ t=3]
+ performance-tests.csv repeated_folds_5 ate_regimen[treat then treat after an outcome vs never @ t=2]
+ performance-tests.csv repeated_folds_5 ate_regimen[treat then treat after an outcome vs never @ t=3]
+ performance-tests.csv repeated_folds_5 ey_regimen[always @ t=1]
+ performance-tests.csv repeated_folds_5 ey_regimen[always @ t=2]
+ performance-tests.csv repeated_folds_5 ey_regimen[always @ t=3]
+ performance-tests.csv repeated_folds_5 ey_regimen[never @ t=1]
+ performance-tests.csv repeated_folds_5 ey_regimen[never @ t=2]
+ performance-tests.csv repeated_folds_5 ey_regimen[never @ t=3]
+ performance-tests.csv repeated_folds_5 ey_regimen[treat then treat after an outcome @ t=2]
+ performance-tests.csv repeated_folds_5 ey_regimen[treat then treat after an outcome @ t=3]
+ equivalence.csv repeated_folds_1 ate_regimen[always vs never @ t=1]
+ equivalence.csv repeated_folds_1 ate_regimen[always vs never @ t=2]
+ equivalence.csv repeated_folds_1 ate_regimen[always vs never @ t=3]
+ equivalence.csv repeated_folds_1 ate_regimen[treat then treat after an outcome vs never @ t=2]
+ equivalence.csv repeated_folds_1 ate_regimen[treat then treat after an outcome vs never @ t=3]
+ equivalence.csv repeated_folds_1 ey_regimen[always @ t=1]
+ equivalence.csv repeated_folds_1 ey_regimen[always @ t=2]
+ equivalence.csv repeated_folds_1 ey_regimen[always @ t=3]
+ equivalence.csv repeated_folds_1 ey_regimen[never @ t=1]
+ equivalence.csv repeated_folds_1 ey_regimen[never @ t=2]
+ equivalence.csv repeated_folds_1 ey_regimen[never @ t=3]
+ equivalence.csv repeated_folds_1 ey_regimen[treat then treat after an outcome @ t=2]
+ equivalence.csv repeated_folds_1 ey_regimen[treat then treat after an outcome @ t=3]
+ equivalence.csv repeated_folds_5 ate_regimen[always vs never @ t=1]
+ equivalence.csv repeated_folds_5 ate_regimen[always vs never @ t=2]
+ equivalence.csv repeated_folds_5 ate_regimen[always vs never @ t=3]
+ equivalence.csv repeated_folds_5 ate_regimen[treat then treat after an outcome vs never @ t=2]
+ equivalence.csv repeated_folds_5 ate_regimen[treat then treat after an outcome vs never @ t=3]
+ equivalence.csv repeated_folds_5 ey_regimen[always @ t=1]
+ equivalence.csv repeated_folds_5 ey_regimen[always @ t=2]
+ equivalence.csv repeated_folds_5 ey_regimen[always @ t=3]
+ equivalence.csv repeated_folds_5 ey_regimen[never @ t=1]
+ equivalence.csv repeated_folds_5 ey_regimen[never @ t=2]
+ equivalence.csv repeated_folds_5 ey_regimen[never @ t=3]
+ equivalence.csv repeated_folds_5 ey_regimen[treat then treat after an outcome @ t=2]
+ equivalence.csv repeated_folds_5 ey_regimen[treat then treat after an outcome @ t=3]
+adaptive-iptw
+ support AI.known_arms.targeted interval_calibration/ey0__known_arms__correctly_specified interval_calibration/ey1__known_arms__correctly_specified interval_calibration/ate__known_arms__correctly_specified interval_calibration/rr__known_arms__correctly_specified interval_calibration/or__known_arms__correctly_specified simultaneous_coverage/known_band__simultaneous_band
+ support AI.known_arms.one_step interval_calibration/ey0__one_step_known_arms__correctly_specified interval_calibration/ey1__one_step_known_arms__correctly_specified interval_calibration/ate__one_step_known_arms__correctly_specified interval_calibration/rr__one_step_known_arms__correctly_specified interval_calibration/or__one_step_known_arms__correctly_specified
+ support AI.known_regimes.targeted interval_calibration/ey_d__known_regimes__correctly_specified interval_calibration/ey_s__known_regimes__correctly_specified interval_calibration/ey_never__known_regimes__correctly_specified interval_calibration/ate_d__known_regimes__correctly_specified interval_calibration/ate_s__known_regimes__correctly_specified
+ support AI.known_regimes.one_step interval_calibration/ey_d__one_step_known_regimes__correctly_specified interval_calibration/ey_s__one_step_known_regimes__correctly_specified interval_calibration/ey_never__one_step_known_regimes__correctly_specified interval_calibration/ate_d__one_step_known_regimes__correctly_specified interval_calibration/ate_s__one_step_known_regimes__correctly_specified
+ support AI.known_weighted interval_calibration/ey0__known_weighted__correctly_specified interval_calibration/ey1__known_weighted__correctly_specified interval_calibration/ate__known_weighted__correctly_specified
+ support AI.known_clustered interval_calibration/ey0__known_clustered__correctly_specified interval_calibration/ey1__known_clustered__correctly_specified interval_calibration/ate__known_clustered__correctly_specified
+ support AI.known_stratified interval_calibration/ate_v0__known_stratified__correctly_specified interval_calibration/ate_v1__known_stratified__correctly_specified interval_calibration/ate_v2__known_stratified__correctly_specified
+ support AI.points.cross_fit bias/ey0__correct bias/ey1__correct bias/ate__correct bias/ey0__rate bias/ey1__rate bias/ate__rate bias/ey1__level_set_breaking_h1 bias/ey1__parametric_q_ne_qr root_n_points/n_500 root_n_points/n_1500 root_n_points/n_4500 targeting_necessity/p_ey0__targeted targeting_necessity/p_ey1__targeted targeting_necessity/p_ate__targeted
+ support AI.points.in_sample bias/ey0__insample_correct bias/ey1__insample_correct bias/ate__insample_correct
+ support AI.points_three_arm bias/ey_low__three_arm bias/ey_medium__three_arm bias/ey_high__three_arm bias/ate_low__three_arm bias/ate_medium__three_arm bias/ey_low__rate_reduced bias/ey_medium__rate_reduced bias/ey_high__rate_reduced bias/ate_low__rate_reduced bias/ate_medium__rate_reduced
+ support AI.points_missing_outcome.cross_fit bias/ey0__composite_l1 bias/ey1__composite_l1 bias/ate__composite_l1 bias/ey0__natural_course bias/ey_obs__natural_course bias/par__natural_course bias/paf__natural_course targeting_necessity/cn_ey_obs__targeted
+ support AI.points_missing_outcome.in_sample bias/ey0__insample_composite_l1 bias/ey1__insample_composite_l1 bias/ate__insample_composite_l1
+ support AI.points_composite_three_arm.cross_fit bias/ey_low__composite_l3 bias/ey_mid__composite_l3 bias/ey_high__composite_l3 bias/ate_low__composite_l3 bias/ate_mid__composite_l3
+ support AI.points_composite_three_arm.in_sample bias/ey_low__insample_composite_l3 bias/ey_mid__insample_composite_l3 bias/ey_high__insample_composite_l3 bias/ate_low__insample_composite_l3 bias/ate_mid__insample_composite_l3
+ support AI.points_weighted bias/ey0__weighted bias/ey1__weighted bias/ate__weighted
+ support AI.points_clustered bias/ey0__clustered bias/ey1__clustered bias/ate__clustered
+ support AI.points_stratified bias/ate_v0__stratified bias/ate_v1__stratified bias/ate_v2__stratified
+ support AI.points_regime bias/ey_d__regime bias/ey_s__regime bias/ey_never__regime bias/ate_d__regime bias/ate_s__regime targeting_necessity/pd_d__targeted targeting_necessity/pd_s__targeted
+ support AI.points_regime_missing.in_sample bias/ey_d__insample_regime_missing bias/ey_s__insample_regime_missing bias/ate_s_vs_d__insample_regime_missing targeting_necessity/rm_d__targeted
+ support AI.points_missing_treatment.cross_fit bias/ey0__missing_treatment_crossfit bias/ey1__missing_treatment_crossfit bias/ate__missing_treatment_crossfit
+ support AI.points_missing_treatment.in_sample bias/ey0__insample_missing_treatment bias/ey1__insample_missing_treatment bias/ate__insample_missing_treatment bias/ey_d__insample_regime_missing_treatment
+ summary.csv known_arms ate
+ summary.csv known_arms ey0
+ summary.csv known_arms ey1
+ properties.csv bias ate__clustered
+ properties.csv bias ate__composite_l1
+ properties.csv bias ate__correct
+ properties.csv bias ate__flexible
+ properties.csv bias ate__insample_composite_l1
+ properties.csv bias ate__insample_correct
+ properties.csv bias ate__insample_missing_treatment
+ properties.csv bias ate__missing_treatment_crossfit
+ properties.csv bias ate__rate
+ properties.csv bias ate__stratified
+ properties.csv bias ate__weighted
+ properties.csv bias ate__wrong_mechanism
+ properties.csv bias ate_d__regime
+ properties.csv bias ate_low__composite_l3
+ properties.csv bias ate_low__insample_composite_l3
+ properties.csv bias ate_low__rate_reduced
+ properties.csv bias ate_low__three_arm
+ properties.csv bias ate_medium__rate_reduced
+ properties.csv bias ate_medium__three_arm
+ properties.csv bias ate_mid__composite_l3
+ properties.csv bias ate_mid__insample_composite_l3
+ properties.csv bias ate_s__regime
+ properties.csv bias ate_s_vs_d__insample_regime_missing
+ properties.csv bias ate_v0__stratified
+ properties.csv bias ate_v1__stratified
+ properties.csv bias ate_v2__stratified
+ properties.csv bias ey0__clustered
+ properties.csv bias ey0__composite_l1
+ properties.csv bias ey0__correct
+ properties.csv bias ey0__flexible
+ properties.csv bias ey0__insample_composite_l1
+ properties.csv bias ey0__insample_correct
+ properties.csv bias ey0__insample_missing_treatment
+ properties.csv bias ey0__missing_treatment_crossfit
+ properties.csv bias ey0__natural_course
+ properties.csv bias ey0__rate
+ properties.csv bias ey0__weighted
+ properties.csv bias ey0__wrong_mechanism
+ properties.csv bias ey1__clustered
+ properties.csv bias ey1__composite_l1
+ properties.csv bias ey1__correct
+ properties.csv bias ey1__flexible
+ properties.csv bias ey1__insample_composite_l1
+ properties.csv bias ey1__insample_correct
+ properties.csv bias ey1__insample_missing_treatment
+ properties.csv bias ey1__level_set_breaking
+ properties.csv bias ey1__level_set_breaking_h1
+ properties.csv bias ey1__missing_treatment_crossfit
+ properties.csv bias ey1__parametric_q_ne_qr
+ properties.csv bias ey1__rate
+ properties.csv bias ey1__weighted
+ properties.csv bias ey1__wrong_mechanism
+ properties.csv bias ey_d__insample_regime_missing
+ properties.csv bias ey_d__insample_regime_missing_treatment
+ properties.csv bias ey_d__regime
+ properties.csv bias ey_high__composite_l3
+ properties.csv bias ey_high__insample_composite_l3
+ properties.csv bias ey_high__rate_reduced
+ properties.csv bias ey_high__three_arm
+ properties.csv bias ey_low__composite_l3
+ properties.csv bias ey_low__insample_composite_l3
+ properties.csv bias ey_low__rate_reduced
+ properties.csv bias ey_low__three_arm
+ properties.csv bias ey_medium__rate_reduced
+ properties.csv bias ey_medium__three_arm
+ properties.csv bias ey_mid__composite_l3
+ properties.csv bias ey_mid__insample_composite_l3
+ properties.csv bias ey_never__regime
+ properties.csv bias ey_obs__natural_course
+ properties.csv bias ey_s__insample_regime_missing
+ properties.csv bias ey_s__regime
+ properties.csv bias paf__natural_course
+ properties.csv bias par__natural_course
+ properties.csv interval_calibration ate__known_arms__correctly_specified
+ properties.csv interval_calibration ate__known_clustered__correctly_specified
+ properties.csv interval_calibration ate__known_stratified__correctly_specified
+ properties.csv interval_calibration ate__known_weighted__correctly_specified
+ properties.csv interval_calibration ate__one_step_known_arms__correctly_specified
+ properties.csv interval_calibration ate_d__known_regimes__correctly_specified
+ properties.csv interval_calibration ate_d__one_step_known_regimes__correctly_specified
+ properties.csv interval_calibration ate_s__known_regimes__correctly_specified
+ properties.csv interval_calibration ate_s__one_step_known_regimes__correctly_specified
+ properties.csv interval_calibration ate_v0__known_stratified__correctly_specified
+ properties.csv interval_calibration ate_v1__known_stratified__correctly_specified
+ properties.csv interval_calibration ate_v2__known_stratified__correctly_specified
+ properties.csv interval_calibration ey0__known_arms__correctly_specified
+ properties.csv interval_calibration ey0__known_clustered__correctly_specified
+ properties.csv interval_calibration ey0__known_weighted__correctly_specified
+ properties.csv interval_calibration ey0__one_step_known_arms__correctly_specified
+ properties.csv interval_calibration ey1__known_arms__correctly_specified
+ properties.csv interval_calibration ey1__known_clustered__correctly_specified
+ properties.csv interval_calibration ey1__known_weighted__correctly_specified
+ properties.csv interval_calibration ey1__one_step_known_arms__correctly_specified
+ properties.csv interval_calibration ey_d__known_regimes__correctly_specified
+ properties.csv interval_calibration ey_d__one_step_known_regimes__correctly_specified
+ properties.csv interval_calibration ey_never__known_regimes__correctly_specified
+ properties.csv interval_calibration ey_never__one_step_known_regimes__correctly_specified
+ properties.csv interval_calibration ey_s__known_regimes__correctly_specified
+ properties.csv interval_calibration ey_s__one_step_known_regimes__correctly_specified
+ properties.csv interval_calibration or__known_arms__correctly_specified
+ properties.csv interval_calibration or__one_step_known_arms__correctly_specified
+ properties.csv interval_calibration rr__known_arms__correctly_specified
+ properties.csv interval_calibration rr__one_step_known_arms__correctly_specified
+ properties.csv root_n_points n_1500
+ properties.csv root_n_points n_4500
+ properties.csv root_n_points n_500
+ properties.csv root_n_rate empirical_sd
+ properties.csv simultaneous_coverage known_band__simultaneous_band
+ properties.csv spread parametric_q_ne_qr
+ properties.csv targeting_necessity cn_ey_obs__targeted
+ properties.csv targeting_necessity cn_ey_obs__untargeted
+ properties.csv targeting_necessity p_ate__targeted
+ properties.csv targeting_necessity p_ate__untargeted
+ properties.csv targeting_necessity p_ey0__targeted
+ properties.csv targeting_necessity p_ey0__untargeted
+ properties.csv targeting_necessity p_ey1__targeted
+ properties.csv targeting_necessity p_ey1__untargeted
+ properties.csv targeting_necessity pd_d__targeted
+ properties.csv targeting_necessity pd_d__untargeted
+ properties.csv targeting_necessity pd_s__targeted
+ properties.csv targeting_necessity pd_s__untargeted
+ properties.csv targeting_necessity rm_d__targeted
+ properties.csv targeting_necessity rm_d__untargeted
+ performance-tests.csv known_arms ate
+ performance-tests.csv known_arms ey0
+ performance-tests.csv known_arms ey1
+adaptive-iptw-pairing
+ summary.csv c_l1_crossfit ate
+ summary.csv c_l1_crossfit ey0
+ summary.csv c_l1_crossfit ey1
+ summary.csv c_l1_crossfit_one_step ate
+ summary.csv c_l1_crossfit_one_step ey0
+ summary.csv c_l1_crossfit_one_step ey1
+ summary.csv c_l1_insample ate
+ summary.csv c_l1_insample ey0
+ summary.csv c_l1_insample ey1
+ summary.csv c_l3_crossfit ate[low vs high]
+ summary.csv c_l3_crossfit ate[mid vs high]
+ summary.csv c_l3_crossfit ey[high]
+ summary.csv c_l3_crossfit ey[low]
+ summary.csv c_l3_crossfit ey[mid]
+ summary.csv c_l3_crossfit_one_step ate[low vs high]
+ summary.csv c_l3_crossfit_one_step ate[mid vs high]
+ summary.csv c_l3_crossfit_one_step ey[high]
+ summary.csv c_l3_crossfit_one_step ey[low]
+ summary.csv c_l3_crossfit_one_step ey[mid]
+ summary.csv c_l3_insample ate[low vs high]
+ summary.csv c_l3_insample ate[mid vs high]
+ summary.csv c_l3_insample ey[high]
+ summary.csv c_l3_insample ey[low]
+ summary.csv c_l3_insample ey[mid]
+ summary.csv cn_crossfit ey0
+ summary.csv cn_crossfit ey_obs
+ summary.csv cn_crossfit paf
+ summary.csv cn_crossfit par
+ summary.csv cn_crossfit_one_step ey0
+ summary.csv cn_crossfit_one_step ey_obs
+ summary.csv cn_crossfit_one_step paf
+ summary.csv cn_crossfit_one_step par
+ summary.csv cn_insample ey0
+ summary.csv cn_insample ey_obs
+ summary.csv cn_insample paf
+ summary.csv cn_insample par
+ summary.csv m_insample ate[low vs high]
+ summary.csv m_insample ate[medium vs high]
+ summary.csv m_insample ey[high]
+ summary.csv m_insample ey[low]
+ summary.csv m_insample ey[medium]
+ summary.csv m_rate_insample ate[low vs high]
+ summary.csv m_rate_insample ate[medium vs high]
+ summary.csv m_rate_insample ey[high]
+ summary.csv m_rate_insample ey[low]
+ summary.csv m_rate_insample ey[medium]
+ summary.csv ma_arms ate
+ summary.csv ma_arms ey0
+ summary.csv ma_arms ey1
+ summary.csv ma_crossfit ate
+ summary.csv ma_crossfit ey0
+ summary.csv ma_crossfit ey1
+ summary.csv ma_crossfit_one_step ate
+ summary.csv ma_crossfit_one_step ey0
+ summary.csv ma_crossfit_one_step ey1
+ summary.csv ma_regime ey_regime[d]
+ summary.csv p_insample ate
+ summary.csv p_insample ey0
+ summary.csv p_insample ey1
+ summary.csv p_rate_insample ate
+ summary.csv p_rate_insample ey0
+ summary.csv p_rate_insample ey1
+ summary.csv pd_known_arms ate
+ summary.csv pd_known_arms ey0
+ summary.csv pd_known_arms ey1
+ summary.csv pd_known_arms or
+ summary.csv pd_known_arms rr
+ summary.csv pd_known_arms_one_step ate
+ summary.csv pd_known_arms_one_step ey0
+ summary.csv pd_known_arms_one_step ey1
+ summary.csv pd_known_arms_one_step or
+ summary.csv pd_known_arms_one_step rr
+ summary.csv pd_known_regimes ate_regime[d vs never]
+ summary.csv pd_known_regimes ate_regime[s vs never]
+ summary.csv pd_known_regimes ey_regime[d]
+ summary.csv pd_known_regimes ey_regime[never]
+ summary.csv pd_known_regimes ey_regime[s]
+ summary.csv pd_known_regimes_one_step ate_regime[d vs never]
+ summary.csv pd_known_regimes_one_step ate_regime[s vs never]
+ summary.csv pd_known_regimes_one_step ey_regime[d]
+ summary.csv pd_known_regimes_one_step ey_regime[never]
+ summary.csv pd_known_regimes_one_step ey_regime[s]
+ summary.csv pd_regimes_insample ate_regime[d vs never]
+ summary.csv pd_regimes_insample ate_regime[s vs never]
+ summary.csv pd_regimes_insample ey_regime[d]
+ summary.csv pd_regimes_insample ey_regime[never]
+ summary.csv pd_regimes_insample ey_regime[s]
+ summary.csv rm ate_regime[s vs d]
+ summary.csv rm ey_regime[d]
+ summary.csv rm ey_regime[s]
+ summary.csv st_known ate
+ summary.csv st_known ate[V=0]
+ summary.csv st_known ate[V=1]
+ summary.csv st_known ate[V=2]
+ performance-tests.csv c_l1_crossfit ate
+ performance-tests.csv c_l1_crossfit ey0
+ performance-tests.csv c_l1_crossfit ey1
+ performance-tests.csv c_l1_crossfit_one_step ate
+ performance-tests.csv c_l1_crossfit_one_step ey0
+ performance-tests.csv c_l1_crossfit_one_step ey1
+ performance-tests.csv c_l1_insample ate
+ performance-tests.csv c_l1_insample ey0
+ performance-tests.csv c_l1_insample ey1
+ performance-tests.csv c_l3_crossfit ate[low vs high]
+ performance-tests.csv c_l3_crossfit ate[mid vs high]
+ performance-tests.csv c_l3_crossfit ey[high]
+ performance-tests.csv c_l3_crossfit ey[low]
+ performance-tests.csv c_l3_crossfit ey[mid]
+ performance-tests.csv c_l3_crossfit_one_step ate[low vs high]
+ performance-tests.csv c_l3_crossfit_one_step ate[mid vs high]
+ performance-tests.csv c_l3_crossfit_one_step ey[high]
+ performance-tests.csv c_l3_crossfit_one_step ey[low]
+ performance-tests.csv c_l3_crossfit_one_step ey[mid]
+ performance-tests.csv c_l3_insample ate[low vs high]
+ performance-tests.csv c_l3_insample ate[mid vs high]
+ performance-tests.csv c_l3_insample ey[high]
+ performance-tests.csv c_l3_insample ey[low]
+ performance-tests.csv c_l3_insample ey[mid]
+ performance-tests.csv cn_crossfit ey0
+ performance-tests.csv cn_crossfit ey_obs
+ performance-tests.csv cn_crossfit paf
+ performance-tests.csv cn_crossfit par
+ performance-tests.csv cn_crossfit_one_step ey0
+ performance-tests.csv cn_crossfit_one_step ey_obs
+ performance-tests.csv cn_crossfit_one_step paf
+ performance-tests.csv cn_crossfit_one_step par
+ performance-tests.csv cn_insample ey0
+ performance-tests.csv cn_insample ey_obs
+ performance-tests.csv cn_insample paf
+ performance-tests.csv cn_insample par
+ performance-tests.csv m_insample ate[low vs high]
+ performance-tests.csv m_insample ate[medium vs high]
+ performance-tests.csv m_insample ey[high]
+ performance-tests.csv m_insample ey[low]
+ performance-tests.csv m_insample ey[medium]
+ performance-tests.csv m_rate_insample ate[low vs high]
+ performance-tests.csv m_rate_insample ate[medium vs high]
+ performance-tests.csv m_rate_insample ey[high]
+ performance-tests.csv m_rate_insample ey[low]
+ performance-tests.csv m_rate_insample ey[medium]
+ performance-tests.csv ma_arms ate
+ performance-tests.csv ma_arms ey0
+ performance-tests.csv ma_arms ey1
+ performance-tests.csv ma_crossfit ate
+ performance-tests.csv ma_crossfit ey0
+ performance-tests.csv ma_crossfit ey1
+ performance-tests.csv ma_crossfit_one_step ate
+ performance-tests.csv ma_crossfit_one_step ey0
+ performance-tests.csv ma_crossfit_one_step ey1
+ performance-tests.csv ma_regime ey_regime[d]
+ performance-tests.csv p_insample ate
+ performance-tests.csv p_insample ey0
+ performance-tests.csv p_insample ey1
+ performance-tests.csv p_rate_insample ate
+ performance-tests.csv p_rate_insample ey0
+ performance-tests.csv p_rate_insample ey1
+ performance-tests.csv pd_known_arms ate
+ performance-tests.csv pd_known_arms ey0
+ performance-tests.csv pd_known_arms ey1
+ performance-tests.csv pd_known_arms or
+ performance-tests.csv pd_known_arms rr
+ performance-tests.csv pd_known_arms_one_step ate
+ performance-tests.csv pd_known_arms_one_step ey0
+ performance-tests.csv pd_known_arms_one_step ey1
+ performance-tests.csv pd_known_arms_one_step or
+ performance-tests.csv pd_known_arms_one_step rr
+ performance-tests.csv pd_known_regimes ate_regime[d vs never]
+ performance-tests.csv pd_known_regimes ate_regime[s vs never]
+ performance-tests.csv pd_known_regimes ey_regime[d]
+ performance-tests.csv pd_known_regimes ey_regime[never]
+ performance-tests.csv pd_known_regimes ey_regime[s]
+ performance-tests.csv pd_known_regimes_one_step ate_regime[d vs never]
+ performance-tests.csv pd_known_regimes_one_step ate_regime[s vs never]
+ performance-tests.csv pd_known_regimes_one_step ey_regime[d]
+ performance-tests.csv pd_known_regimes_one_step ey_regime[never]
+ performance-tests.csv pd_known_regimes_one_step ey_regime[s]
+ performance-tests.csv pd_regimes_insample ate_regime[d vs never]
+ performance-tests.csv pd_regimes_insample ate_regime[s vs never]
+ performance-tests.csv pd_regimes_insample ey_regime[d]
+ performance-tests.csv pd_regimes_insample ey_regime[never]
+ performance-tests.csv pd_regimes_insample ey_regime[s]
+ performance-tests.csv rm ate_regime[s vs d]
+ performance-tests.csv rm ey_regime[d]
+ performance-tests.csv rm ey_regime[s]
+ performance-tests.csv st_known ate
+ performance-tests.csv st_known ate[V=0]
+ performance-tests.csv st_known ate[V=1]
+ performance-tests.csv st_known ate[V=2]
+ equivalence.csv c_l1_crossfit ate
+ equivalence.csv c_l1_crossfit ey0
+ equivalence.csv c_l1_crossfit ey1
+ equivalence.csv c_l1_crossfit_one_step ate
+ equivalence.csv c_l1_crossfit_one_step ey0
+ equivalence.csv c_l1_crossfit_one_step ey1
+ equivalence.csv c_l1_insample ate
+ equivalence.csv c_l1_insample ey0
+ equivalence.csv c_l1_insample ey1
+ equivalence.csv c_l3_crossfit ate[low vs high]
+ equivalence.csv c_l3_crossfit ate[mid vs high]
+ equivalence.csv c_l3_crossfit ey[high]
+ equivalence.csv c_l3_crossfit ey[low]
+ equivalence.csv c_l3_crossfit ey[mid]
+ equivalence.csv c_l3_crossfit_one_step ate[low vs high]
+ equivalence.csv c_l3_crossfit_one_step ate[mid vs high]
+ equivalence.csv c_l3_crossfit_one_step ey[high]
+ equivalence.csv c_l3_crossfit_one_step ey[low]
+ equivalence.csv c_l3_crossfit_one_step ey[mid]
+ equivalence.csv c_l3_insample ate[low vs high]
+ equivalence.csv c_l3_insample ate[mid vs high]
+ equivalence.csv c_l3_insample ey[high]
+ equivalence.csv c_l3_insample ey[low]
+ equivalence.csv c_l3_insample ey[mid]
+ equivalence.csv cn_crossfit ey0
+ equivalence.csv cn_crossfit ey_obs
+ equivalence.csv cn_crossfit paf
+ equivalence.csv cn_crossfit par
+ equivalence.csv cn_crossfit_one_step ey0
+ equivalence.csv cn_crossfit_one_step ey_obs
+ equivalence.csv cn_crossfit_one_step paf
+ equivalence.csv cn_crossfit_one_step par
+ equivalence.csv cn_insample ey0
+ equivalence.csv cn_insample ey_obs
+ equivalence.csv cn_insample paf
+ equivalence.csv cn_insample par
+ equivalence.csv m_insample ate[low vs high]
+ equivalence.csv m_insample ate[medium vs high]
+ equivalence.csv m_insample ey[high]
+ equivalence.csv m_insample ey[low]
+ equivalence.csv m_insample ey[medium]
+ equivalence.csv m_rate_insample ate[low vs high]
+ equivalence.csv m_rate_insample ate[medium vs high]
+ equivalence.csv m_rate_insample ey[high]
+ equivalence.csv m_rate_insample ey[low]
+ equivalence.csv m_rate_insample ey[medium]
+ equivalence.csv ma_arms ate
+ equivalence.csv ma_arms ey0
+ equivalence.csv ma_arms ey1
+ equivalence.csv ma_crossfit ate
+ equivalence.csv ma_crossfit ey0
+ equivalence.csv ma_crossfit ey1
+ equivalence.csv ma_crossfit_one_step ate
+ equivalence.csv ma_crossfit_one_step ey0
+ equivalence.csv ma_crossfit_one_step ey1
+ equivalence.csv ma_regime ey_regime[d]
+ equivalence.csv p_insample ate
+ equivalence.csv p_insample ey0
+ equivalence.csv p_insample ey1
+ equivalence.csv p_rate_insample ate
+ equivalence.csv p_rate_insample ey0
+ equivalence.csv p_rate_insample ey1
+ equivalence.csv pd_known_arms ate
+ equivalence.csv pd_known_arms ey0
+ equivalence.csv pd_known_arms ey1
+ equivalence.csv pd_known_arms or
+ equivalence.csv pd_known_arms rr
+ equivalence.csv pd_known_arms_one_step ate
+ equivalence.csv pd_known_arms_one_step ey0
+ equivalence.csv pd_known_arms_one_step ey1
+ equivalence.csv pd_known_arms_one_step or
+ equivalence.csv pd_known_arms_one_step rr
+ equivalence.csv pd_known_regimes ate_regime[d vs never]
+ equivalence.csv pd_known_regimes ate_regime[s vs never]
+ equivalence.csv pd_known_regimes ey_regime[d]
+ equivalence.csv pd_known_regimes ey_regime[never]
+ equivalence.csv pd_known_regimes ey_regime[s]
+ equivalence.csv pd_known_regimes_one_step ate_regime[d vs never]
+ equivalence.csv pd_known_regimes_one_step ate_regime[s vs never]
+ equivalence.csv pd_known_regimes_one_step ey_regime[d]
+ equivalence.csv pd_known_regimes_one_step ey_regime[never]
+ equivalence.csv pd_known_regimes_one_step ey_regime[s]
+ equivalence.csv pd_regimes_insample ate_regime[d vs never]
+ equivalence.csv pd_regimes_insample ate_regime[s vs never]
+ equivalence.csv pd_regimes_insample ey_regime[d]
+ equivalence.csv pd_regimes_insample ey_regime[never]
+ equivalence.csv pd_regimes_insample ey_regime[s]
+ equivalence.csv rm ate_regime[s vs d]
+ equivalence.csv rm ey_regime[d]
+ equivalence.csv rm ey_regime[s]
+ equivalence.csv st_known ate
+ equivalence.csv st_known ate[V=0]
+ equivalence.csv st_known ate[V=1]
+ equivalence.csv st_known ate[V=2]
+adaptive-iptw-regime-missing-crossfit
+ support AI.points_regime_missing.cross_fit bias/ey_d__regime_missing_crossfit bias/ey_s__regime_missing_crossfit bias/ate_s_vs_d__regime_missing_crossfit targeting_necessity/rm_cf_d__targeted
+ support AI.points_regime_missing_treatment.cross_fit bias/ey_d__regime_missing_treatment_crossfit
+ summary.csv regime_missing_crossfit ate_regime[s vs d]
+ summary.csv regime_missing_crossfit ey_regime[d]
+ summary.csv regime_missing_crossfit ey_regime[s]
+ properties.csv bias ate_s_vs_d__regime_missing_crossfit
+ properties.csv bias ey_d__regime_missing_crossfit
+ properties.csv bias ey_d__regime_missing_treatment_crossfit
+ properties.csv bias ey_s__regime_missing_crossfit
+ properties.csv targeting_necessity rm_cf_d__targeted
+ properties.csv targeting_necessity rm_cf_d__untargeted
+ performance-tests.csv regime_missing_crossfit ate_regime[s vs d]
+ performance-tests.csv regime_missing_crossfit ey_regime[d]
+ performance-tests.csv regime_missing_crossfit ey_regime[s]
+adaptive-iptw-repeats
+ support AI.known_arms.targeted.repeated interval_calibration/ey0__known_arms_repeated__correctly_specified interval_calibration/ey1__known_arms_repeated__correctly_specified interval_calibration/ate__known_arms_repeated__correctly_specified interval_calibration/rr__known_arms_repeated__correctly_specified interval_calibration/or__known_arms_repeated__correctly_specified
+ support AI.known_arms.one_step.repeated interval_calibration/ey0__one_step_known_arms_repeated__correctly_specified interval_calibration/ey1__one_step_known_arms_repeated__correctly_specified interval_calibration/ate__one_step_known_arms_repeated__correctly_specified interval_calibration/rr__one_step_known_arms_repeated__correctly_specified interval_calibration/or__one_step_known_arms_repeated__correctly_specified
+ support AI.known_regimes.targeted.repeated interval_calibration/ey_d__known_regimes_repeated__correctly_specified interval_calibration/ey_s__known_regimes_repeated__correctly_specified interval_calibration/ey_never__known_regimes_repeated__correctly_specified interval_calibration/ate_d__known_regimes_repeated__correctly_specified interval_calibration/ate_s__known_regimes_repeated__correctly_specified
+ support AI.known_regimes.one_step.repeated interval_calibration/ey_d__one_step_known_regimes_repeated__correctly_specified interval_calibration/ey_s__one_step_known_regimes_repeated__correctly_specified interval_calibration/ey_never__one_step_known_regimes_repeated__correctly_specified interval_calibration/ate_d__one_step_known_regimes_repeated__correctly_specified interval_calibration/ate_s__one_step_known_regimes_repeated__correctly_specified
+ support AI.points.cross_fit.repeated bias/ey0__correct_repeated bias/ey1__correct_repeated bias/ate__correct_repeated
+ summary.csv known_arms_repeated ate
+ summary.csv known_arms_repeated ey0
+ summary.csv known_arms_repeated ey1
+ properties.csv bias ate__correct_repeated
+ properties.csv bias ey0__correct_repeated
+ properties.csv bias ey1__correct_repeated
+ properties.csv bias ey1__level_set_breaking_repeated
+ properties.csv interval_calibration ate__known_arms_repeated__correctly_specified
+ properties.csv interval_calibration ate__one_step_known_arms_repeated__correctly_specified
+ properties.csv interval_calibration ate_d__known_regimes_repeated__correctly_specified
+ properties.csv interval_calibration ate_d__one_step_known_regimes_repeated__correctly_specified
+ properties.csv interval_calibration ate_s__known_regimes_repeated__correctly_specified
+ properties.csv interval_calibration ate_s__one_step_known_regimes_repeated__correctly_specified
+ properties.csv interval_calibration ey0__known_arms_repeated__correctly_specified
+ properties.csv interval_calibration ey0__one_step_known_arms_repeated__correctly_specified
+ properties.csv interval_calibration ey1__known_arms_repeated__correctly_specified
+ properties.csv interval_calibration ey1__one_step_known_arms_repeated__correctly_specified
+ properties.csv interval_calibration ey_d__known_regimes_repeated__correctly_specified
+ properties.csv interval_calibration ey_d__one_step_known_regimes_repeated__correctly_specified
+ properties.csv interval_calibration ey_never__known_regimes_repeated__correctly_specified
+ properties.csv interval_calibration ey_never__one_step_known_regimes_repeated__correctly_specified
+ properties.csv interval_calibration ey_s__known_regimes_repeated__correctly_specified
+ properties.csv interval_calibration ey_s__one_step_known_regimes_repeated__correctly_specified
+ properties.csv interval_calibration or__known_arms_repeated__correctly_specified
+ properties.csv interval_calibration or__one_step_known_arms_repeated__correctly_specified
+ properties.csv interval_calibration rr__known_arms_repeated__correctly_specified
+ properties.csv interval_calibration rr__one_step_known_arms_repeated__correctly_specified
+ properties.csv repeat_stability ate__five_draws
+ properties.csv repeat_stability ate__one_draw
+ properties.csv repeat_stability ey1__five_draws
+ properties.csv repeat_stability ey1__one_draw
+ properties.csv spread parametric_q_ne_qr_repeated
+ performance-tests.csv known_arms_repeated ate
+ performance-tests.csv known_arms_repeated ey0
+ performance-tests.csv known_arms_repeated ey1
+structural-nested-mean
+ support G42.two_nodes interval_calibration/s2_ate_r11__correctly_specified interval_calibration/s2_blip_a1_l1__correctly_specified interval_calibration/s2_blip_a2_l1__correctly_specified interval_calibration/s2_ey0__correctly_specified interval_calibration/s2_ey_r10__correctly_specified interval_calibration/s2_ey_r11__correctly_specified root_n_and_efficiency/s2_ate_r11__n_500 root_n_and_efficiency/s2_ate_r11__n_2000 root_n_and_efficiency/s2_ate_r11__n_8000 root_n_rate/s2_ate_r11__empirical_sd root_n_rate/s2_ate_r11__reported_se interval_calibration/h_ate_r10__correctly_specified interval_calibration/h_ate_r11__correctly_specified interval_calibration/h_blip_a1_l1__correctly_specified interval_calibration/h_blip_a1_l1_w__correctly_specified interval_calibration/h_blip_a2_l1__correctly_specified interval_calibration/h_blip_a2_l1_a1__correctly_specified interval_calibration/h_blip_a2_l1_w__correctly_specified interval_calibration/h_ey0__correctly_specified interval_calibration/h_ey_r11__correctly_specified root_n_and_efficiency/h_ate_r11__n_500 root_n_and_efficiency/h_ate_r11__n_2000 root_n_and_efficiency/h_ate_r11__n_8000 root_n_rate/h_ate_r11__empirical_sd root_n_rate/h_ate_r11__reported_se interval_calibration/p_ate_r11__correctly_specified interval_calibration/p_blip_a1_l1__correctly_specified interval_calibration/p_blip_a2_l1__correctly_specified interval_calibration/p_blip_a2_l1_a1__correctly_specified interval_calibration/p_ey0__correctly_specified interval_calibration/p_ey_r01__correctly_specified interval_calibration/m_ate_r11__correctly_specified interval_calibration/m_blip_a1_l1__correctly_specified interval_calibration/m_blip_a2_l1__correctly_specified interval_calibration/m_ey0__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_ate_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_blip_a1_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_blip_a2_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_ey0_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_ey_r10_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_ey_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_ate_r10_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_ate_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_blip_a1_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_blip_a1_l1_w_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_blip_a2_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_blip_a2_l1_a1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_blip_a2_l1_w_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_ey0_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_ey_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_ate_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_blip_a1_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_blip_a2_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_blip_a2_l1_a1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_ey0_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_ey_r01_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/m_ate_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/m_blip_a1_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/m_blip_a2_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/m_ey0_k5__correctly_specified
+ support G42.three_nodes interval_calibration/s3_ate_r101__correctly_specified interval_calibration/s3_ate_r111__correctly_specified interval_calibration/s3_blip_a1_l1__correctly_specified interval_calibration/s3_blip_a2_l1__correctly_specified interval_calibration/s3_blip_a3_l1__correctly_specified interval_calibration/s3_ey0__correctly_specified
+ support G42.categorical interval_calibration/k_ate_r12__correctly_specified interval_calibration/k_ate_r21__correctly_specified interval_calibration/k_blip_a1_l1__correctly_specified interval_calibration/k_blip_a1_l2__correctly_specified interval_calibration/k_blip_a2_l1__correctly_specified interval_calibration/k_blip_a2_l2__correctly_specified interval_calibration/k_ey0__correctly_specified interval_calibration/k_ey_r12__correctly_specified root_n_and_efficiency/k_ate_r12__n_1000 root_n_and_efficiency/k_ate_r12__n_4000 root_n_and_efficiency/k_ate_r12__n_16000 root_n_rate/k_ate_r12__empirical_sd root_n_rate/k_ate_r12__reported_se
+ support G42.dose interval_calibration/c_ate_dose_high__correctly_specified interval_calibration/c_ate_dose_mid__correctly_specified interval_calibration/c_blip_a1__correctly_specified interval_calibration/c_blip_a2__correctly_specified interval_calibration/c_ey0__correctly_specified interval_calibration/c_ey_dose_mid__correctly_specified root_n_and_efficiency/c_ate_dose_high__n_500 root_n_and_efficiency/c_ate_dose_high__n_2000 root_n_and_efficiency/c_ate_dose_high__n_8000 root_n_rate/c_ate_dose_high__empirical_sd root_n_rate/c_ate_dose_high__reported_se
+ support G42.covariate_feature interval_calibration/l_blip_a1_l1__correctly_specified interval_calibration/l_blip_a2_l1__correctly_specified interval_calibration/l_blip_a2_l1_s2__correctly_specified interval_calibration/l_ey0__correctly_specified structural-nested-mean-repeated:interval_calibration/l_blip_a1_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/l_blip_a2_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/l_blip_a2_l1_s2_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/l_ey0_k5__correctly_specified
+ support G42.weighted interval_calibration/s2w_ate_r11__correctly_specified interval_calibration/s2w_blip_a1_l1__correctly_specified interval_calibration/s2w_ey0__correctly_specified interval_calibration/s2w_ey_r11__correctly_specified
+ support G42.clustered interval_calibration/s2c_ate_r11__correctly_specified interval_calibration/s2c_blip_a1_l1__correctly_specified interval_calibration/s2c_ey0__correctly_specified interval_calibration/s2c_ey_r11__correctly_specified clustered_thin_calibration/spread0__first__deciding clustered_thin_calibration/spread0__modifier__deciding clustered_thin_calibration/spread1__modifier__deciding clustered_thin_calibration/spread1__contrast__deciding clustered_thin_calibration/spread1__level_a__deciding clustered_thin_calibration/packed__first__deciding clustered_thin_calibration/packed__modifier__deciding
+ summary.csv c ate_regimen[dose_high vs dose0]
+ summary.csv c ate_regimen[dose_mid vs dose0]
+ summary.csv c blip[A1:dose:intercept]
+ summary.csv c blip[A2:dose:intercept]
+ summary.csv c ey_reference
+ summary.csv c ey_regimen[dose_mid]
+ summary.csv h ate_regimen[r10 vs r00]
+ summary.csv h ate_regimen[r11 vs r00]
+ summary.csv h blip[A1:1.0:W]
+ summary.csv h blip[A1:1.0:intercept]
+ summary.csv h blip[A2:1.0:A1]
+ summary.csv h blip[A2:1.0:W]
+ summary.csv h blip[A2:1.0:intercept]
+ summary.csv h ey_reference
+ summary.csv h ey_regimen[r11]
+ summary.csv k ate_regimen[r12 vs r00]
+ summary.csv k ate_regimen[r21 vs r00]
+ summary.csv k blip[A1:1.0:intercept]
+ summary.csv k blip[A1:2.0:intercept]
+ summary.csv k blip[A2:1.0:intercept]
+ summary.csv k blip[A2:2.0:intercept]
+ summary.csv k ey_reference
+ summary.csv k ey_regimen[r12]
+ summary.csv l blip[A1:1.0:intercept]
+ summary.csv l blip[A2:1.0:S2]
+ summary.csv l blip[A2:1.0:intercept]
+ summary.csv l ey_reference
+ summary.csv m ate_regimen[r11 vs r00]
+ summary.csv m blip[A1:1.0:intercept]
+ summary.csv m blip[A2:1.0:intercept]
+ summary.csv m ey_reference
+ summary.csv n ate_regimen[r11 vs r00]
+ summary.csv n blip[A1:1.0:intercept]
+ summary.csv n blip[A2:1.0:intercept]
+ summary.csv n ey_reference
+ summary.csv p ate_regimen[r11 vs r00]
+ summary.csv p blip[A1:1.0:intercept]
+ summary.csv p blip[A2:1.0:A1]
+ summary.csv p blip[A2:1.0:intercept]
+ summary.csv p ey_reference
+ summary.csv p ey_regimen[r01]
+ summary.csv s2 ate_regimen[r11 vs r00]
+ summary.csv s2 blip[A1:1.0:intercept]
+ summary.csv s2 blip[A2:1.0:intercept]
+ summary.csv s2 ey_reference
+ summary.csv s2 ey_regimen[r10]
+ summary.csv s2 ey_regimen[r11]
+ summary.csv s2c ate_regimen[r11 vs r00]
+ summary.csv s2c blip[A1:1.0:intercept]
+ summary.csv s2c ey_reference
+ summary.csv s2c ey_regimen[r11]
+ summary.csv s2w ate_regimen[r11 vs r00]
+ summary.csv s2w blip[A1:1.0:intercept]
+ summary.csv s2w ey_reference
+ summary.csv s2w ey_regimen[r11]
+ summary.csv s3 ate_regimen[r101 vs r000]
+ summary.csv s3 ate_regimen[r111 vs r000]
+ summary.csv s3 blip[A1:1.0:intercept]
+ summary.csv s3 blip[A2:1.0:intercept]
+ summary.csv s3 blip[A3:1.0:intercept]
+ summary.csv s3 ey_reference
+ properties.csv blip_feature_control lu_ate_r01__too_few_features
+ properties.csv blip_feature_control lu_ate_r10__too_few_features
+ properties.csv blip_feature_control lu_ey_r11__too_few_features
+ properties.csv blip_feature_control vb_ate_r01__too_few_features
+ properties.csv blip_feature_control vb_ate_r10__too_few_features
+ properties.csv blip_feature_control vb_ate_r11__too_few_features
+ properties.csv blip_feature_control vb_ey_r11__too_few_features
+ properties.csv interval_calibration c_ate_dose_high__correctly_specified
+ properties.csv interval_calibration c_ate_dose_high__noise_control
+ properties.csv interval_calibration c_ate_dose_high__shrunken_se_control
+ properties.csv interval_calibration c_ate_dose_mid__correctly_specified
+ properties.csv interval_calibration c_ate_dose_mid__noise_control
+ properties.csv interval_calibration c_ate_dose_mid__shrunken_se_control
+ properties.csv interval_calibration c_blip_a1__correctly_specified
+ properties.csv interval_calibration c_blip_a1__noise_control
+ properties.csv interval_calibration c_blip_a1__shrunken_se_control
+ properties.csv interval_calibration c_blip_a2__correctly_specified
+ properties.csv interval_calibration c_blip_a2__noise_control
+ properties.csv interval_calibration c_blip_a2__shrunken_se_control
+ properties.csv interval_calibration c_ey0__correctly_specified
+ properties.csv interval_calibration c_ey0__noise_control
+ properties.csv interval_calibration c_ey0__shrunken_se_control
+ properties.csv interval_calibration c_ey_dose_mid__correctly_specified
+ properties.csv interval_calibration c_ey_dose_mid__noise_control
+ properties.csv interval_calibration c_ey_dose_mid__shrunken_se_control
+ properties.csv interval_calibration h_ate_r10__correctly_specified
+ properties.csv interval_calibration h_ate_r10__noise_control
+ properties.csv interval_calibration h_ate_r10__shrunken_se_control
+ properties.csv interval_calibration h_ate_r11__correctly_specified
+ properties.csv interval_calibration h_ate_r11__noise_control
+ properties.csv interval_calibration h_ate_r11__shrunken_se_control
+ properties.csv interval_calibration h_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration h_blip_a1_l1__noise_control
+ properties.csv interval_calibration h_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration h_blip_a1_l1_w__correctly_specified
+ properties.csv interval_calibration h_blip_a1_l1_w__noise_control
+ properties.csv interval_calibration h_blip_a1_l1_w__shrunken_se_control
+ properties.csv interval_calibration h_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration h_blip_a2_l1__noise_control
+ properties.csv interval_calibration h_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration h_blip_a2_l1_a1__correctly_specified
+ properties.csv interval_calibration h_blip_a2_l1_a1__noise_control
+ properties.csv interval_calibration h_blip_a2_l1_a1__shrunken_se_control
+ properties.csv interval_calibration h_blip_a2_l1_w__correctly_specified
+ properties.csv interval_calibration h_blip_a2_l1_w__noise_control
+ properties.csv interval_calibration h_blip_a2_l1_w__shrunken_se_control
+ properties.csv interval_calibration h_ey0__correctly_specified
+ properties.csv interval_calibration h_ey0__noise_control
+ properties.csv interval_calibration h_ey0__shrunken_se_control
+ properties.csv interval_calibration h_ey_r11__correctly_specified
+ properties.csv interval_calibration h_ey_r11__noise_control
+ properties.csv interval_calibration h_ey_r11__shrunken_se_control
+ properties.csv interval_calibration k_ate_r12__correctly_specified
+ properties.csv interval_calibration k_ate_r12__noise_control
+ properties.csv interval_calibration k_ate_r12__shrunken_se_control
+ properties.csv interval_calibration k_ate_r21__correctly_specified
+ properties.csv interval_calibration k_ate_r21__noise_control
+ properties.csv interval_calibration k_ate_r21__shrunken_se_control
+ properties.csv interval_calibration k_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration k_blip_a1_l1__noise_control
+ properties.csv interval_calibration k_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration k_blip_a1_l2__correctly_specified
+ properties.csv interval_calibration k_blip_a1_l2__noise_control
+ properties.csv interval_calibration k_blip_a1_l2__shrunken_se_control
+ properties.csv interval_calibration k_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration k_blip_a2_l1__noise_control
+ properties.csv interval_calibration k_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration k_blip_a2_l2__correctly_specified
+ properties.csv interval_calibration k_blip_a2_l2__noise_control
+ properties.csv interval_calibration k_blip_a2_l2__shrunken_se_control
+ properties.csv interval_calibration k_ey0__correctly_specified
+ properties.csv interval_calibration k_ey0__noise_control
+ properties.csv interval_calibration k_ey0__shrunken_se_control
+ properties.csv interval_calibration k_ey_r12__correctly_specified
+ properties.csv interval_calibration k_ey_r12__noise_control
+ properties.csv interval_calibration k_ey_r12__shrunken_se_control
+ properties.csv interval_calibration l_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration l_blip_a1_l1__noise_control
+ properties.csv interval_calibration l_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration l_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration l_blip_a2_l1__noise_control
+ properties.csv interval_calibration l_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration l_blip_a2_l1_s2__correctly_specified
+ properties.csv interval_calibration l_blip_a2_l1_s2__noise_control
+ properties.csv interval_calibration l_blip_a2_l1_s2__shrunken_se_control
+ properties.csv interval_calibration l_ey0__correctly_specified
+ properties.csv interval_calibration l_ey0__noise_control
+ properties.csv interval_calibration l_ey0__shrunken_se_control
+ properties.csv interval_calibration m_ate_r11__correctly_specified
+ properties.csv interval_calibration m_ate_r11__noise_control
+ properties.csv interval_calibration m_ate_r11__shrunken_se_control
+ properties.csv interval_calibration m_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration m_blip_a1_l1__noise_control
+ properties.csv interval_calibration m_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration m_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration m_blip_a2_l1__noise_control
+ properties.csv interval_calibration m_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration m_ey0__correctly_specified
+ properties.csv interval_calibration m_ey0__noise_control
+ properties.csv interval_calibration m_ey0__shrunken_se_control
+ properties.csv interval_calibration n_ate_r11__correctly_specified
+ properties.csv interval_calibration n_ate_r11__noise_control
+ properties.csv interval_calibration n_ate_r11__shrunken_se_control
+ properties.csv interval_calibration n_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration n_blip_a1_l1__noise_control
+ properties.csv interval_calibration n_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration n_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration n_blip_a2_l1__noise_control
+ properties.csv interval_calibration n_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration n_ey0__correctly_specified
+ properties.csv interval_calibration n_ey0__noise_control
+ properties.csv interval_calibration n_ey0__shrunken_se_control
+ properties.csv interval_calibration p_ate_r11__correctly_specified
+ properties.csv interval_calibration p_ate_r11__noise_control
+ properties.csv interval_calibration p_ate_r11__shrunken_se_control
+ properties.csv interval_calibration p_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration p_blip_a1_l1__noise_control
+ properties.csv interval_calibration p_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration p_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration p_blip_a2_l1__noise_control
+ properties.csv interval_calibration p_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration p_blip_a2_l1_a1__correctly_specified
+ properties.csv interval_calibration p_blip_a2_l1_a1__noise_control
+ properties.csv interval_calibration p_blip_a2_l1_a1__shrunken_se_control
+ properties.csv interval_calibration p_ey0__correctly_specified
+ properties.csv interval_calibration p_ey0__noise_control
+ properties.csv interval_calibration p_ey0__shrunken_se_control
+ properties.csv interval_calibration p_ey_r01__correctly_specified
+ properties.csv interval_calibration p_ey_r01__noise_control
+ properties.csv interval_calibration p_ey_r01__shrunken_se_control
+ properties.csv interval_calibration s2_ate_r11__correctly_specified
+ properties.csv interval_calibration s2_ate_r11__noise_control
+ properties.csv interval_calibration s2_ate_r11__shrunken_se_control
+ properties.csv interval_calibration s2_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration s2_blip_a1_l1__noise_control
+ properties.csv interval_calibration s2_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration s2_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration s2_blip_a2_l1__noise_control
+ properties.csv interval_calibration s2_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration s2_ey0__correctly_specified
+ properties.csv interval_calibration s2_ey0__noise_control
+ properties.csv interval_calibration s2_ey0__shrunken_se_control
+ properties.csv interval_calibration s2_ey_r10__correctly_specified
+ properties.csv interval_calibration s2_ey_r10__noise_control
+ properties.csv interval_calibration s2_ey_r10__shrunken_se_control
+ properties.csv interval_calibration s2_ey_r11__correctly_specified
+ properties.csv interval_calibration s2_ey_r11__noise_control
+ properties.csv interval_calibration s2_ey_r11__shrunken_se_control
+ properties.csv interval_calibration s2c_ate_r11__correctly_specified
+ properties.csv interval_calibration s2c_ate_r11__noise_control
+ properties.csv interval_calibration s2c_ate_r11__shrunken_se_control
+ properties.csv interval_calibration s2c_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration s2c_blip_a1_l1__noise_control
+ properties.csv interval_calibration s2c_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration s2c_ey0__correctly_specified
+ properties.csv interval_calibration s2c_ey0__noise_control
+ properties.csv interval_calibration s2c_ey0__shrunken_se_control
+ properties.csv interval_calibration s2c_ey_r11__correctly_specified
+ properties.csv interval_calibration s2c_ey_r11__noise_control
+ properties.csv interval_calibration s2c_ey_r11__shrunken_se_control
+ properties.csv interval_calibration s2w_ate_r11__correctly_specified
+ properties.csv interval_calibration s2w_ate_r11__noise_control
+ properties.csv interval_calibration s2w_ate_r11__shrunken_se_control
+ properties.csv interval_calibration s2w_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration s2w_blip_a1_l1__noise_control
+ properties.csv interval_calibration s2w_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration s2w_ey0__correctly_specified
+ properties.csv interval_calibration s2w_ey0__noise_control
+ properties.csv interval_calibration s2w_ey0__shrunken_se_control
+ properties.csv interval_calibration s2w_ey_r11__correctly_specified
+ properties.csv interval_calibration s2w_ey_r11__noise_control
+ properties.csv interval_calibration s2w_ey_r11__shrunken_se_control
+ properties.csv interval_calibration s3_ate_r101__correctly_specified
+ properties.csv interval_calibration s3_ate_r101__noise_control
+ properties.csv interval_calibration s3_ate_r101__shrunken_se_control
+ properties.csv interval_calibration s3_ate_r111__correctly_specified
+ properties.csv interval_calibration s3_ate_r111__noise_control
+ properties.csv interval_calibration s3_ate_r111__shrunken_se_control
+ properties.csv interval_calibration s3_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration s3_blip_a1_l1__noise_control
+ properties.csv interval_calibration s3_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration s3_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration s3_blip_a2_l1__noise_control
+ properties.csv interval_calibration s3_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration s3_blip_a3_l1__correctly_specified
+ properties.csv interval_calibration s3_blip_a3_l1__noise_control
+ properties.csv interval_calibration s3_blip_a3_l1__shrunken_se_control
+ properties.csv interval_calibration s3_ey0__correctly_specified
+ properties.csv interval_calibration s3_ey0__noise_control
+ properties.csv interval_calibration s3_ey0__shrunken_se_control
+ properties.csv positivity_reporting sp_ate_r01__weak_positivity
+ properties.csv positivity_reporting sp_ate_r10__weak_positivity
+ properties.csv positivity_reporting sp_ate_r11__weak_positivity
+ properties.csv positivity_reporting sp_blip_a1_l1__weak_positivity
+ properties.csv positivity_reporting sp_blip_a1_l1_w__weak_positivity
+ properties.csv positivity_reporting sp_blip_a2_l1__weak_positivity
+ properties.csv positivity_reporting sp_blip_a2_l1_a1__weak_positivity
+ properties.csv positivity_reporting sp_blip_a2_l1_w__weak_positivity
+ properties.csv positivity_reporting sp_ey0__weak_positivity
+ properties.csv positivity_reporting sp_ey_r11__weak_positivity
+ properties.csv power lu_f10__model_check
+ properties.csv power lu_f2__model_check
+ properties.csv root_n_and_efficiency c_ate_dose_high__n_2000
+ properties.csv root_n_and_efficiency c_ate_dose_high__n_500
+ properties.csv root_n_and_efficiency c_ate_dose_high__n_8000
+ properties.csv root_n_and_efficiency h_ate_r11__n_2000
+ properties.csv root_n_and_efficiency h_ate_r11__n_500
+ properties.csv root_n_and_efficiency h_ate_r11__n_8000
+ properties.csv root_n_and_efficiency k_ate_r12__n_1000
+ properties.csv root_n_and_efficiency k_ate_r12__n_16000
+ properties.csv root_n_and_efficiency k_ate_r12__n_4000
+ properties.csv root_n_and_efficiency n_ate_r11__n_2000
+ properties.csv root_n_and_efficiency n_ate_r11__n_500
+ properties.csv root_n_and_efficiency n_ate_r11__n_8000
+ properties.csv root_n_and_efficiency n_blip_a1_l1__n_2000
+ properties.csv root_n_and_efficiency n_blip_a1_l1__n_500
+ properties.csv root_n_and_efficiency n_blip_a1_l1__n_8000
+ properties.csv root_n_and_efficiency n_blip_a2_l1__n_2000
+ properties.csv root_n_and_efficiency n_blip_a2_l1__n_500
+ properties.csv root_n_and_efficiency n_blip_a2_l1__n_8000
+ properties.csv root_n_and_efficiency s2_ate_r11__n_2000
+ properties.csv root_n_and_efficiency s2_ate_r11__n_500
+ properties.csv root_n_and_efficiency s2_ate_r11__n_8000
+ properties.csv root_n_rate c_ate_dose_high__empirical_sd
+ properties.csv root_n_rate c_ate_dose_high__reported_se
+ properties.csv root_n_rate h_ate_r11__empirical_sd
+ properties.csv root_n_rate h_ate_r11__reported_se
+ properties.csv root_n_rate k_ate_r12__empirical_sd
+ properties.csv root_n_rate k_ate_r12__reported_se
+ properties.csv root_n_rate n_ate_r11__empirical_sd
+ properties.csv root_n_rate n_ate_r11__reported_se
+ properties.csv root_n_rate n_blip_a1_l1__empirical_sd
+ properties.csv root_n_rate n_blip_a1_l1__reported_se
+ properties.csv root_n_rate n_blip_a2_l1__empirical_sd
+ properties.csv root_n_rate n_blip_a2_l1__reported_se
+ properties.csv root_n_rate s2_ate_r11__empirical_sd
+ properties.csv root_n_rate s2_ate_r11__reported_se
+ properties.csv unclustered_se s2c_ate_r11__unclustered
+ properties.csv unclustered_se s2c_blip_a1_l1__unclustered
+ properties.csv unclustered_se s2c_ey0__unclustered
+ properties.csv unclustered_se s2c_ey_r11__unclustered
+ properties.csv warning_rate h_f10__model_check
+ properties.csv warning_rate h_f2__model_check
+ properties.csv warning_rate h_n2000_f10__model_check
+ properties.csv warning_rate h_n2000_f2__model_check
+ properties.csv warning_rate s2_f10__model_check
+ properties.csv warning_rate s2_f2__model_check
+ properties.csv warning_rate s2_n2000_f10__model_check
+ properties.csv warning_rate s2_n2000_f2__model_check
+ properties.csv warning_rate sp_f10__model_check
+ properties.csv warning_rate sp_f2__model_check
+ performance-tests.csv c ate_regimen[dose_high vs dose0]
+ performance-tests.csv c ate_regimen[dose_mid vs dose0]
+ performance-tests.csv c blip[A1:dose:intercept]
+ performance-tests.csv c blip[A2:dose:intercept]
+ performance-tests.csv c ey_reference
+ performance-tests.csv c ey_regimen[dose_mid]
+ performance-tests.csv h ate_regimen[r10 vs r00]
+ performance-tests.csv h ate_regimen[r11 vs r00]
+ performance-tests.csv h blip[A1:1.0:W]
+ performance-tests.csv h blip[A1:1.0:intercept]
+ performance-tests.csv h blip[A2:1.0:A1]
+ performance-tests.csv h blip[A2:1.0:W]
+ performance-tests.csv h blip[A2:1.0:intercept]
+ performance-tests.csv h ey_reference
+ performance-tests.csv h ey_regimen[r11]
+ performance-tests.csv k ate_regimen[r12 vs r00]
+ performance-tests.csv k ate_regimen[r21 vs r00]
+ performance-tests.csv k blip[A1:1.0:intercept]
+ performance-tests.csv k blip[A1:2.0:intercept]
+ performance-tests.csv k blip[A2:1.0:intercept]
+ performance-tests.csv k blip[A2:2.0:intercept]
+ performance-tests.csv k ey_reference
+ performance-tests.csv k ey_regimen[r12]
+ performance-tests.csv l blip[A1:1.0:intercept]
+ performance-tests.csv l blip[A2:1.0:S2]
+ performance-tests.csv l blip[A2:1.0:intercept]
+ performance-tests.csv l ey_reference
+ performance-tests.csv m ate_regimen[r11 vs r00]
+ performance-tests.csv m blip[A1:1.0:intercept]
+ performance-tests.csv m blip[A2:1.0:intercept]
+ performance-tests.csv m ey_reference
+ performance-tests.csv n ate_regimen[r11 vs r00]
+ performance-tests.csv n blip[A1:1.0:intercept]
+ performance-tests.csv n blip[A2:1.0:intercept]
+ performance-tests.csv n ey_reference
+ performance-tests.csv p ate_regimen[r11 vs r00]
+ performance-tests.csv p blip[A1:1.0:intercept]
+ performance-tests.csv p blip[A2:1.0:A1]
+ performance-tests.csv p blip[A2:1.0:intercept]
+ performance-tests.csv p ey_reference
+ performance-tests.csv p ey_regimen[r01]
+ performance-tests.csv s2 ate_regimen[r11 vs r00]
+ performance-tests.csv s2 blip[A1:1.0:intercept]
+ performance-tests.csv s2 blip[A2:1.0:intercept]
+ performance-tests.csv s2 ey_reference
+ performance-tests.csv s2 ey_regimen[r10]
+ performance-tests.csv s2 ey_regimen[r11]
+ performance-tests.csv s2c ate_regimen[r11 vs r00]
+ performance-tests.csv s2c blip[A1:1.0:intercept]
+ performance-tests.csv s2c ey_reference
+ performance-tests.csv s2c ey_regimen[r11]
+ performance-tests.csv s2w ate_regimen[r11 vs r00]
+ performance-tests.csv s2w blip[A1:1.0:intercept]
+ performance-tests.csv s2w ey_reference
+ performance-tests.csv s2w ey_regimen[r11]
+ performance-tests.csv s3 ate_regimen[r101 vs r000]
+ performance-tests.csv s3 ate_regimen[r111 vs r000]
+ performance-tests.csv s3 blip[A1:1.0:intercept]
+ performance-tests.csv s3 blip[A2:1.0:intercept]
+ performance-tests.csv s3 blip[A3:1.0:intercept]
+ performance-tests.csv s3 ey_reference
+ equivalence.csv c ate_regimen[dose_high vs dose0]
+ equivalence.csv c ate_regimen[dose_mid vs dose0]
+ equivalence.csv c blip[A1:dose:intercept]
+ equivalence.csv c blip[A2:dose:intercept]
+ equivalence.csv k ate_regimen[r12 vs r00]
+ equivalence.csv k ate_regimen[r21 vs r00]
+ equivalence.csv k blip[A1:1.0:intercept]
+ equivalence.csv k blip[A1:2.0:intercept]
+ equivalence.csv k blip[A2:1.0:intercept]
+ equivalence.csv k blip[A2:2.0:intercept]
+ equivalence.csv m ate_regimen[r11 vs r00]
+ equivalence.csv m blip[A1:1.0:intercept]
+ equivalence.csv m blip[A2:1.0:intercept]
+ equivalence.csv s2 ate_regimen[r11 vs r00]
+ equivalence.csv s2 blip[A1:1.0:intercept]
+ equivalence.csv s2 blip[A2:1.0:intercept]
+ equivalence.csv s3 ate_regimen[r101 vs r000]
+ equivalence.csv s3 ate_regimen[r111 vs r000]
+ equivalence.csv s3 blip[A1:1.0:intercept]
+ equivalence.csv s3 blip[A2:1.0:intercept]
+ equivalence.csv s3 blip[A3:1.0:intercept]
+ctmle-oat-per-arm
+ support C05.binary binary_active
+ support C05.three_arm three_arm_active
+ support C05.binary_stacked interval_calibration
+ support C05.three_arm_stacked simultaneous_coverage
+ support C05.weighted_stacked binary_weighted__correctly_specified
+ support C05.repeated binary_repeats__correctly_specified
+ summary.csv binary_active ate
+ summary.csv binary_active ey0
+ summary.csv binary_active ey1
+ summary.csv binary_active or
+ summary.csv binary_active paf
+ summary.csv binary_active par
+ summary.csv binary_active rr
+ summary.csv three_arm_active ate[1 vs 0]
+ summary.csv three_arm_active ate[2 vs 0]
+ summary.csv three_arm_active ey[0]
+ summary.csv three_arm_active ey[1]
+ summary.csv three_arm_active ey[2]
+ summary.csv three_arm_active or[1 vs 0]
+ summary.csv three_arm_active or[2 vs 0]
+ summary.csv three_arm_active rr[1 vs 0]
+ summary.csv three_arm_active rr[2 vs 0]
+ properties.csv crossfit_overfitting cross_fitted_oat
+ properties.csv crossfit_overfitting in_sample_control
+ properties.csv generated_design binary_active__estimated
+ properties.csv generated_design binary_active__oracle_design
+ properties.csv generated_design three_arm_active__estimated
+ properties.csv generated_design three_arm_active__oracle_design
+ properties.csv interval_calibration binary_active__correctly_specified
+ properties.csv interval_calibration binary_active__noise_control
+ properties.csv interval_calibration binary_active__shrunken_se_control
+ properties.csv interval_calibration binary_repeats__correctly_specified
+ properties.csv interval_calibration binary_weighted__correctly_specified
+ properties.csv interval_calibration three_arm_active__correctly_specified
+ properties.csv interval_calibration three_arm_active__noise_control
+ properties.csv interval_calibration three_arm_active__shrunken_se_control
+ properties.csv power alternative
+ properties.csv robustness_contract outcome_correct
+ properties.csv robustness_contract outcome_wrong
+ properties.csv root_n_and_efficiency n_2000
+ properties.csv root_n_and_efficiency n_500
+ properties.csv root_n_and_efficiency n_8000
+ properties.csv root_n_rate empirical_sd
+ properties.csv root_n_rate reported_se
+ properties.csv simultaneous_coverage three_arm_active__pointwise_joint_control
+ properties.csv simultaneous_coverage three_arm_active__simultaneous_band
+ properties.csv type_i_error sharp_null
+ performance-tests.csv binary_active ate
+ performance-tests.csv binary_active ey0
+ performance-tests.csv binary_active ey1
+ performance-tests.csv binary_active or
+ performance-tests.csv binary_active paf
+ performance-tests.csv binary_active par
+ performance-tests.csv binary_active rr
+ performance-tests.csv three_arm_active ate[1 vs 0]
+ performance-tests.csv three_arm_active ate[2 vs 0]
+ performance-tests.csv three_arm_active ey[0]
+ performance-tests.csv three_arm_active ey[1]
+ performance-tests.csv three_arm_active ey[2]
+ performance-tests.csv three_arm_active or[1 vs 0]
+ performance-tests.csv three_arm_active or[2 vs 0]
+ performance-tests.csv three_arm_active rr[1 vs 0]
+ performance-tests.csv three_arm_active rr[2 vs 0]
+ equivalence.csv binary_active ate
+ equivalence.csv binary_active ey0
+ equivalence.csv binary_active ey1
+ equivalence.csv binary_active or
+ equivalence.csv binary_active paf
+ equivalence.csv binary_active par
+ equivalence.csv binary_active rr
+ equivalence.csv three_arm_active ate[1 vs 0]
+ equivalence.csv three_arm_active ate[2 vs 0]
+ equivalence.csv three_arm_active ey[0]
+ equivalence.csv three_arm_active ey[1]
+ equivalence.csv three_arm_active ey[2]
+ equivalence.csv three_arm_active or[1 vs 0]
+ equivalence.csv three_arm_active or[2 vs 0]
+ equivalence.csv three_arm_active rr[1 vs 0]
+ equivalence.csv three_arm_active rr[2 vs 0]
+ctmle-oat-per-arm-parametric-crossfit
+ support C11.stacked crossfit_1500__ey0__corrected crossfit_1500__ey1__corrected crossfit_1500__ate__corrected crossfit_1500__log_rr__corrected crossfit_1500__log_or__corrected crossfit_500__ey0__corrected crossfit_500__ey1__corrected crossfit_500__ate__corrected crossfit_8000__ey0__corrected crossfit_8000__ey1__corrected crossfit_8000__ate__corrected crossfit_pseudo_true__ey0__corrected crossfit_pseudo_true__ey1__corrected crossfit_pseudo_true__ate__corrected binary_active__estimated sharp_null
+ support C11.repeated repeats__ey0__corrected repeats__ey1__corrected repeats__ate__corrected
+ summary.csv binary_active ate
+ summary.csv binary_active ey0
+ summary.csv binary_active ey1
+ summary.csv binary_active or
+ summary.csv binary_active rr
+ properties.csv generated_design binary_active__estimated
+ properties.csv generated_design binary_active__oracle_design
+ properties.csv interval_calibration crossfit_1500__ate__corrected
+ properties.csv interval_calibration crossfit_1500__ate__noise_control
+ properties.csv interval_calibration crossfit_1500__ate__shipped_curve__shrunken_se_control
+ properties.csv interval_calibration crossfit_1500__ate__shrunken_se_control
+ properties.csv interval_calibration crossfit_1500__ey0__corrected
+ properties.csv interval_calibration crossfit_1500__ey1__corrected
+ properties.csv interval_calibration crossfit_1500__log_or__corrected
+ properties.csv interval_calibration crossfit_1500__log_rr__corrected
+ properties.csv interval_calibration crossfit_500__ate__corrected
+ properties.csv interval_calibration crossfit_500__ate__noise_control
+ properties.csv interval_calibration crossfit_500__ate__shrunken_se_control
+ properties.csv interval_calibration crossfit_500__ey0__corrected
+ properties.csv interval_calibration crossfit_500__ey1__corrected
+ properties.csv interval_calibration crossfit_8000__ate__corrected
+ properties.csv interval_calibration crossfit_8000__ate__noise_control
+ properties.csv interval_calibration crossfit_8000__ate__shrunken_se_control
+ properties.csv interval_calibration crossfit_8000__ey0__corrected
+ properties.csv interval_calibration crossfit_8000__ey1__corrected
+ properties.csv interval_calibration crossfit_pseudo_true__ate__corrected
+ properties.csv interval_calibration crossfit_pseudo_true__ate__noise_control
+ properties.csv interval_calibration crossfit_pseudo_true__ate__shrunken_se_control
+ properties.csv interval_calibration crossfit_pseudo_true__ey0__corrected
+ properties.csv interval_calibration crossfit_pseudo_true__ey1__corrected
+ properties.csv interval_calibration repeats__ate__corrected
+ properties.csv interval_calibration repeats__ate__noise_control
+ properties.csv interval_calibration repeats__ate__shipped_curve__shrunken_se_control
+ properties.csv interval_calibration repeats__ate__shrunken_se_control
+ properties.csv interval_calibration repeats__ey0__corrected
+ properties.csv interval_calibration repeats__ey1__corrected
+ properties.csv type_i_error sharp_null
+ performance-tests.csv binary_active ate
+ performance-tests.csv binary_active ey0
+ performance-tests.csv binary_active ey1
+ performance-tests.csv binary_active or
+ performance-tests.csv binary_active rr
+learned-rule-ovb-limits
+ summary.csv S1 value_lower
+ summary.csv S1 value_upper
+ summary.csv S2 value_lower
+ summary.csv S2 value_upper
+ summary.csv S3 value_lower
+ summary.csv S3 value_upper
+ summary.csv S4 all_lower
+ summary.csv S4 all_upper
+ summary.csv S4 s0_lower
+ summary.csv S4 s0_upper
+ summary.csv S4 s1_lower
+ summary.csv S4 s1_upper
+ summary.csv S4 s2_lower
+ summary.csv S4 s2_upper
+ summary.csv S6 natural_lower
+ summary.csv S6 natural_upper
+ summary.csv S6 static0_lower
+ summary.csv S6 static0_upper
+ summary.csv S6 value_lower
+ summary.csv S6 value_upper
+ summary.csv S7 optimal_lower
+ summary.csv S7 optimal_upper
+ properties.csv exact_endpoint_coverage S10_optimal_lower__exact
+ properties.csv exact_endpoint_coverage S10_optimal_upper__exact
+ properties.csv exact_endpoint_coverage S1_value_lower__exact
+ properties.csv exact_endpoint_coverage S1_value_upper__exact
+ properties.csv exact_endpoint_coverage S2_value_lower__exact
+ properties.csv exact_endpoint_coverage S2_value_upper__exact
+ properties.csv exact_endpoint_coverage S3_value_lower__exact
+ properties.csv exact_endpoint_coverage S3_value_upper__exact
+ properties.csv exact_endpoint_coverage S4_all_lower__exact
+ properties.csv exact_endpoint_coverage S4_all_upper__exact
+ properties.csv exact_endpoint_coverage S4_s0_lower__exact
+ properties.csv exact_endpoint_coverage S4_s0_upper__exact
+ properties.csv exact_endpoint_coverage S4_s1_lower__exact
+ properties.csv exact_endpoint_coverage S4_s1_upper__exact
+ properties.csv exact_endpoint_coverage S4_s2_lower__exact
+ properties.csv exact_endpoint_coverage S4_s2_upper__exact
+ properties.csv exact_endpoint_coverage S5_z0_lower__exact
+ properties.csv exact_endpoint_coverage S5_z0_upper__exact
+ properties.csv exact_endpoint_coverage S5_z1_lower__exact
+ properties.csv exact_endpoint_coverage S5_z1_upper__exact
+ properties.csv exact_endpoint_coverage S6_natural_lower__exact
+ properties.csv exact_endpoint_coverage S6_natural_upper__exact
+ properties.csv exact_endpoint_coverage S6_static0_lower__exact
+ properties.csv exact_endpoint_coverage S6_static0_upper__exact
+ properties.csv exact_endpoint_coverage S6_value_lower__exact
+ properties.csv exact_endpoint_coverage S6_value_upper__exact
+ properties.csv exact_endpoint_coverage S7_optimal_lower__exact
+ properties.csv exact_endpoint_coverage S7_optimal_upper__exact
+ properties.csv exact_endpoint_coverage S8_value_lower__exact
+ properties.csv exact_endpoint_coverage S8_value_upper__exact
+ properties.csv exact_endpoint_coverage S9_optimal_lower__exact
+ properties.csv exact_endpoint_coverage S9_optimal_upper__exact
+ properties.csv fold_norm_gap exceptional_value_lower__exact
+ properties.csv fold_norm_gap exceptional_value_lower__fold_norm
+ properties.csv fold_norm_gap exceptional_value_upper__exact
+ properties.csv fold_norm_gap exceptional_value_upper__fold_norm
+ properties.csv fold_norm_gap weak_blip_value_lower__exact
+ properties.csv fold_norm_gap weak_blip_value_lower__fold_norm
+ properties.csv fold_norm_gap weak_blip_value_upper__exact
+ properties.csv fold_norm_gap weak_blip_value_upper__fold_norm
+ properties.csv interval_calibration S10_optimal_lower__declared
+ properties.csv interval_calibration S10_optimal_lower__inflated_se_control
+ properties.csv interval_calibration S10_optimal_upper__declared
+ properties.csv interval_calibration S10_optimal_upper__inflated_se_control
+ properties.csv interval_calibration S1_value_lower__declared
+ properties.csv interval_calibration S1_value_lower__inflated_se_control
+ properties.csv interval_calibration S1_value_upper__declared
+ properties.csv interval_calibration S1_value_upper__inflated_se_control
+ properties.csv interval_calibration S2_value_lower__declared
+ properties.csv interval_calibration S2_value_lower__inflated_se_control
+ properties.csv interval_calibration S2_value_upper__declared
+ properties.csv interval_calibration S2_value_upper__inflated_se_control
+ properties.csv interval_calibration S3_value_lower__declared
+ properties.csv interval_calibration S3_value_lower__inflated_se_control
+ properties.csv interval_calibration S3_value_upper__declared
+ properties.csv interval_calibration S3_value_upper__inflated_se_control
+ properties.csv interval_calibration S4_all_lower__declared
+ properties.csv interval_calibration S4_all_lower__inflated_se_control
+ properties.csv interval_calibration S4_all_upper__declared
+ properties.csv interval_calibration S4_all_upper__inflated_se_control
+ properties.csv interval_calibration S4_s0_lower__declared
+ properties.csv interval_calibration S4_s0_lower__inflated_se_control
+ properties.csv interval_calibration S4_s0_upper__declared
+ properties.csv interval_calibration S4_s0_upper__inflated_se_control
+ properties.csv interval_calibration S4_s1_lower__declared
+ properties.csv interval_calibration S4_s1_lower__inflated_se_control
+ properties.csv interval_calibration S4_s1_upper__declared
+ properties.csv interval_calibration S4_s1_upper__inflated_se_control
+ properties.csv interval_calibration S4_s2_lower__declared
+ properties.csv interval_calibration S4_s2_lower__inflated_se_control
+ properties.csv interval_calibration S4_s2_upper__declared
+ properties.csv interval_calibration S4_s2_upper__inflated_se_control
+ properties.csv interval_calibration S5_z0_lower__declared
+ properties.csv interval_calibration S5_z0_lower__inflated_se_control
+ properties.csv interval_calibration S5_z0_upper__declared
+ properties.csv interval_calibration S5_z0_upper__inflated_se_control
+ properties.csv interval_calibration S5_z1_lower__declared
+ properties.csv interval_calibration S5_z1_lower__inflated_se_control
+ properties.csv interval_calibration S5_z1_upper__declared
+ properties.csv interval_calibration S5_z1_upper__inflated_se_control
+ properties.csv interval_calibration S6_natural_lower__declared
+ properties.csv interval_calibration S6_natural_lower__inflated_se_control
+ properties.csv interval_calibration S6_natural_upper__declared
+ properties.csv interval_calibration S6_natural_upper__inflated_se_control
+ properties.csv interval_calibration S6_static0_lower__declared
+ properties.csv interval_calibration S6_static0_lower__inflated_se_control
+ properties.csv interval_calibration S6_static0_upper__declared
+ properties.csv interval_calibration S6_static0_upper__inflated_se_control
+ properties.csv interval_calibration S6_value_lower__declared
+ properties.csv interval_calibration S6_value_lower__inflated_se_control
+ properties.csv interval_calibration S6_value_upper__declared
+ properties.csv interval_calibration S6_value_upper__inflated_se_control
+ properties.csv interval_calibration S7_optimal_lower__declared
+ properties.csv interval_calibration S7_optimal_lower__inflated_se_control
+ properties.csv interval_calibration S7_optimal_upper__declared
+ properties.csv interval_calibration S7_optimal_upper__inflated_se_control
+ properties.csv interval_calibration S8_value_lower__declared
+ properties.csv interval_calibration S8_value_lower__inflated_se_control
+ properties.csv interval_calibration S8_value_upper__declared
+ properties.csv interval_calibration S8_value_upper__inflated_se_control
+ properties.csv interval_calibration S9_optimal_lower__declared
+ properties.csv interval_calibration S9_optimal_lower__inflated_se_control
+ properties.csv interval_calibration S9_optimal_upper__declared
+ properties.csv interval_calibration S9_optimal_upper__inflated_se_control
+ properties.csv reporting_necessity S9_optimal_upper_upper_scale__control
+ properties.csv reporting_necessity S9_optimal_upper_upper_scale__declared
+ properties.csv rule_bound_necessity S4_s0_lower_stratum_share__control
+ properties.csv rule_bound_necessity S4_s0_lower_stratum_share__declared
+ properties.csv rule_bound_necessity S4_s0_upper_stratum_share__control
+ properties.csv rule_bound_necessity S4_s0_upper_stratum_share__declared
+ properties.csv rule_bound_necessity S4_s1_lower_stratum_share__control
+ properties.csv rule_bound_necessity S4_s1_lower_stratum_share__declared
+ properties.csv rule_bound_necessity S4_s1_upper_stratum_share__control
+ properties.csv rule_bound_necessity S4_s1_upper_stratum_share__declared
+ properties.csv rule_bound_necessity S4_s2_lower_stratum_share__control
+ properties.csv rule_bound_necessity S4_s2_lower_stratum_share__declared
+ properties.csv rule_bound_necessity S4_s2_upper_stratum_share__control
+ properties.csv rule_bound_necessity S4_s2_upper_stratum_share__declared
+ properties.csv rule_bound_necessity S5_z0_lower_level_mask__control
+ properties.csv rule_bound_necessity S5_z0_lower_level_mask__declared
+ properties.csv rule_bound_necessity S5_z0_upper_level_mask__control
+ properties.csv rule_bound_necessity S5_z0_upper_level_mask__declared
+ properties.csv rule_bound_necessity S5_z1_lower_level_mask__control
+ properties.csv rule_bound_necessity S5_z1_lower_level_mask__declared
+ properties.csv rule_bound_necessity S5_z1_upper_level_mask__control
+ properties.csv rule_bound_necessity S5_z1_upper_level_mask__declared
+ properties.csv rule_bound_necessity S6_natural_lower_difference_natural_course__control
+ properties.csv rule_bound_necessity S6_natural_lower_difference_natural_course__declared
+ properties.csv rule_bound_necessity S6_natural_upper_difference_natural_course__control
+ properties.csv rule_bound_necessity S6_natural_upper_difference_natural_course__declared
+ properties.csv rule_bound_necessity S6_static0_lower_difference_known__control
+ properties.csv rule_bound_necessity S6_static0_lower_difference_known__declared
+ properties.csv rule_bound_necessity S6_static0_upper_difference_known__control
+ properties.csv rule_bound_necessity S6_static0_upper_difference_known__declared
+ properties.csv rule_bound_necessity S7_optimal_upper_upper_scale__control
+ properties.csv rule_bound_necessity S7_optimal_upper_upper_scale__declared
+ performance-tests.csv S1 value_lower
+ performance-tests.csv S1 value_upper
+ performance-tests.csv S2 value_lower
+ performance-tests.csv S2 value_upper
+ performance-tests.csv S3 value_lower
+ performance-tests.csv S3 value_upper
+ performance-tests.csv S4 all_lower
+ performance-tests.csv S4 all_upper
+ performance-tests.csv S4 s0_lower
+ performance-tests.csv S4 s0_upper
+ performance-tests.csv S4 s1_lower
+ performance-tests.csv S4 s1_upper
+ performance-tests.csv S4 s2_lower
+ performance-tests.csv S4 s2_upper
+ performance-tests.csv S6 natural_lower
+ performance-tests.csv S6 natural_upper
+ performance-tests.csv S6 static0_lower
+ performance-tests.csv S6 static0_upper
+ performance-tests.csv S6 value_lower
+ performance-tests.csv S6 value_upper
+ performance-tests.csv S7 optimal_lower
+ performance-tests.csv S7 optimal_upper
+structural-nested-mean-repeated
+ support G42.two_nodes interval_calibration/s2_ate_r11__correctly_specified interval_calibration/s2_blip_a1_l1__correctly_specified interval_calibration/s2_blip_a2_l1__correctly_specified interval_calibration/s2_ey0__correctly_specified interval_calibration/s2_ey_r10__correctly_specified interval_calibration/s2_ey_r11__correctly_specified root_n_and_efficiency/s2_ate_r11__n_500 root_n_and_efficiency/s2_ate_r11__n_2000 root_n_and_efficiency/s2_ate_r11__n_8000 root_n_rate/s2_ate_r11__empirical_sd root_n_rate/s2_ate_r11__reported_se interval_calibration/h_ate_r10__correctly_specified interval_calibration/h_ate_r11__correctly_specified interval_calibration/h_blip_a1_l1__correctly_specified interval_calibration/h_blip_a1_l1_w__correctly_specified interval_calibration/h_blip_a2_l1__correctly_specified interval_calibration/h_blip_a2_l1_a1__correctly_specified interval_calibration/h_blip_a2_l1_w__correctly_specified interval_calibration/h_ey0__correctly_specified interval_calibration/h_ey_r11__correctly_specified root_n_and_efficiency/h_ate_r11__n_500 root_n_and_efficiency/h_ate_r11__n_2000 root_n_and_efficiency/h_ate_r11__n_8000 root_n_rate/h_ate_r11__empirical_sd root_n_rate/h_ate_r11__reported_se interval_calibration/p_ate_r11__correctly_specified interval_calibration/p_blip_a1_l1__correctly_specified interval_calibration/p_blip_a2_l1__correctly_specified interval_calibration/p_blip_a2_l1_a1__correctly_specified interval_calibration/p_ey0__correctly_specified interval_calibration/p_ey_r01__correctly_specified interval_calibration/m_ate_r11__correctly_specified interval_calibration/m_blip_a1_l1__correctly_specified interval_calibration/m_blip_a2_l1__correctly_specified interval_calibration/m_ey0__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_ate_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_blip_a1_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_blip_a2_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_ey0_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_ey_r10_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/s2_ey_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_ate_r10_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_ate_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_blip_a1_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_blip_a1_l1_w_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_blip_a2_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_blip_a2_l1_a1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_blip_a2_l1_w_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_ey0_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/h_ey_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_ate_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_blip_a1_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_blip_a2_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_blip_a2_l1_a1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_ey0_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/p_ey_r01_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/m_ate_r11_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/m_blip_a1_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/m_blip_a2_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/m_ey0_k5__correctly_specified
+ support G42.covariate_feature interval_calibration/l_blip_a1_l1__correctly_specified interval_calibration/l_blip_a2_l1__correctly_specified interval_calibration/l_blip_a2_l1_s2__correctly_specified interval_calibration/l_ey0__correctly_specified structural-nested-mean-repeated:interval_calibration/l_blip_a1_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/l_blip_a2_l1_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/l_blip_a2_l1_s2_k5__correctly_specified structural-nested-mean-repeated:interval_calibration/l_ey0_k5__correctly_specified
+ support G42.repeated interval_calibration/s2_ate_r11__correctly_specified split_variance_witness/s2_ate_r11__indep root_n_and_efficiency/s2_ate_r11__n_500 root_n_and_efficiency/s2_ate_r11__n_2000 root_n_and_efficiency/s2_ate_r11__n_8000 root_n_rate/s2_ate_r11__empirical_sd root_n_rate/s2_ate_r11__reported_se interval_calibration/s2_blip_a1_l1__correctly_specified split_variance_witness/s2_blip_a1_l1__indep root_n_and_efficiency/s2_blip_a1_l1__n_500 root_n_and_efficiency/s2_blip_a1_l1__n_2000 root_n_and_efficiency/s2_blip_a1_l1__n_8000 root_n_rate/s2_blip_a1_l1__empirical_sd root_n_rate/s2_blip_a1_l1__reported_se interval_calibration/s2_blip_a2_l1__correctly_specified split_variance_witness/s2_blip_a2_l1__indep root_n_and_efficiency/s2_blip_a2_l1__n_500 root_n_and_efficiency/s2_blip_a2_l1__n_2000 root_n_and_efficiency/s2_blip_a2_l1__n_8000 root_n_rate/s2_blip_a2_l1__empirical_sd root_n_rate/s2_blip_a2_l1__reported_se interval_calibration/s2_ey0__correctly_specified split_variance_witness/s2_ey0__indep root_n_and_efficiency/s2_ey0__n_500 root_n_and_efficiency/s2_ey0__n_2000 root_n_and_efficiency/s2_ey0__n_8000 root_n_rate/s2_ey0__empirical_sd root_n_rate/s2_ey0__reported_se interval_calibration/s2_ey_r10__correctly_specified split_variance_witness/s2_ey_r10__indep root_n_and_efficiency/s2_ey_r10__n_500 root_n_and_efficiency/s2_ey_r10__n_2000 root_n_and_efficiency/s2_ey_r10__n_8000 root_n_rate/s2_ey_r10__empirical_sd root_n_rate/s2_ey_r10__reported_se interval_calibration/s2_ey_r11__correctly_specified split_variance_witness/s2_ey_r11__indep root_n_and_efficiency/s2_ey_r11__n_500 root_n_and_efficiency/s2_ey_r11__n_2000 root_n_and_efficiency/s2_ey_r11__n_8000 root_n_rate/s2_ey_r11__empirical_sd root_n_rate/s2_ey_r11__reported_se interval_calibration/h_ate_r10__correctly_specified split_variance_witness/h_ate_r10__indep root_n_and_efficiency/h_ate_r10__n_500 root_n_and_efficiency/h_ate_r10__n_2000 root_n_and_efficiency/h_ate_r10__n_8000 root_n_rate/h_ate_r10__empirical_sd root_n_rate/h_ate_r10__reported_se interval_calibration/h_ate_r11__correctly_specified split_variance_witness/h_ate_r11__indep root_n_and_efficiency/h_ate_r11__n_500 root_n_and_efficiency/h_ate_r11__n_2000 root_n_and_efficiency/h_ate_r11__n_8000 root_n_rate/h_ate_r11__empirical_sd root_n_rate/h_ate_r11__reported_se interval_calibration/h_blip_a1_l1__correctly_specified split_variance_witness/h_blip_a1_l1__indep root_n_and_efficiency/h_blip_a1_l1__n_500 root_n_and_efficiency/h_blip_a1_l1__n_2000 root_n_and_efficiency/h_blip_a1_l1__n_8000 root_n_rate/h_blip_a1_l1__empirical_sd root_n_rate/h_blip_a1_l1__reported_se interval_calibration/h_blip_a1_l1_w__correctly_specified split_variance_witness/h_blip_a1_l1_w__indep root_n_and_efficiency/h_blip_a1_l1_w__n_500 root_n_and_efficiency/h_blip_a1_l1_w__n_2000 root_n_and_efficiency/h_blip_a1_l1_w__n_8000 root_n_rate/h_blip_a1_l1_w__empirical_sd root_n_rate/h_blip_a1_l1_w__reported_se interval_calibration/h_blip_a2_l1__correctly_specified split_variance_witness/h_blip_a2_l1__indep root_n_and_efficiency/h_blip_a2_l1__n_500 root_n_and_efficiency/h_blip_a2_l1__n_2000 root_n_and_efficiency/h_blip_a2_l1__n_8000 root_n_rate/h_blip_a2_l1__empirical_sd root_n_rate/h_blip_a2_l1__reported_se interval_calibration/h_blip_a2_l1_a1__correctly_specified split_variance_witness/h_blip_a2_l1_a1__indep root_n_and_efficiency/h_blip_a2_l1_a1__n_500 root_n_and_efficiency/h_blip_a2_l1_a1__n_2000 root_n_and_efficiency/h_blip_a2_l1_a1__n_8000 root_n_rate/h_blip_a2_l1_a1__empirical_sd root_n_rate/h_blip_a2_l1_a1__reported_se interval_calibration/h_blip_a2_l1_w__correctly_specified split_variance_witness/h_blip_a2_l1_w__indep root_n_and_efficiency/h_blip_a2_l1_w__n_500 root_n_and_efficiency/h_blip_a2_l1_w__n_2000 root_n_and_efficiency/h_blip_a2_l1_w__n_8000 root_n_rate/h_blip_a2_l1_w__empirical_sd root_n_rate/h_blip_a2_l1_w__reported_se interval_calibration/h_ey0__correctly_specified split_variance_witness/h_ey0__indep root_n_and_efficiency/h_ey0__n_500 root_n_and_efficiency/h_ey0__n_2000 root_n_and_efficiency/h_ey0__n_8000 root_n_rate/h_ey0__empirical_sd root_n_rate/h_ey0__reported_se interval_calibration/h_ey_r11__correctly_specified split_variance_witness/h_ey_r11__indep root_n_and_efficiency/h_ey_r11__n_500 root_n_and_efficiency/h_ey_r11__n_2000 root_n_and_efficiency/h_ey_r11__n_8000 root_n_rate/h_ey_r11__empirical_sd root_n_rate/h_ey_r11__reported_se interval_calibration/p_ate_r11__correctly_specified split_variance_witness/p_ate_r11__indep interval_calibration/p_blip_a1_l1__correctly_specified split_variance_witness/p_blip_a1_l1__indep interval_calibration/p_blip_a2_l1__correctly_specified split_variance_witness/p_blip_a2_l1__indep interval_calibration/p_blip_a2_l1_a1__correctly_specified split_variance_witness/p_blip_a2_l1_a1__indep interval_calibration/p_ey0__correctly_specified split_variance_witness/p_ey0__indep interval_calibration/p_ey_r01__correctly_specified split_variance_witness/p_ey_r01__indep interval_calibration/m_ate_r11__correctly_specified split_variance_witness/m_ate_r11__indep interval_calibration/m_blip_a1_l1__correctly_specified split_variance_witness/m_blip_a1_l1__indep interval_calibration/m_blip_a2_l1__correctly_specified split_variance_witness/m_blip_a2_l1__indep interval_calibration/m_ey0__correctly_specified split_variance_witness/m_ey0__indep
+ support G42.repeated_covariate_feature interval_calibration/l_blip_a1_l1__correctly_specified split_variance_witness/l_blip_a1_l1__indep root_n_and_efficiency/l_blip_a1_l1__n_500 root_n_and_efficiency/l_blip_a1_l1__n_2000 root_n_and_efficiency/l_blip_a1_l1__n_8000 root_n_rate/l_blip_a1_l1__empirical_sd root_n_rate/l_blip_a1_l1__reported_se interval_calibration/l_blip_a2_l1__correctly_specified split_variance_witness/l_blip_a2_l1__indep root_n_and_efficiency/l_blip_a2_l1__n_500 root_n_and_efficiency/l_blip_a2_l1__n_2000 root_n_and_efficiency/l_blip_a2_l1__n_8000 root_n_rate/l_blip_a2_l1__empirical_sd root_n_rate/l_blip_a2_l1__reported_se interval_calibration/l_blip_a2_l1_s2__correctly_specified split_variance_witness/l_blip_a2_l1_s2__indep root_n_and_efficiency/l_blip_a2_l1_s2__n_500 root_n_and_efficiency/l_blip_a2_l1_s2__n_2000 root_n_and_efficiency/l_blip_a2_l1_s2__n_8000 root_n_rate/l_blip_a2_l1_s2__empirical_sd root_n_rate/l_blip_a2_l1_s2__reported_se interval_calibration/l_ey0__correctly_specified split_variance_witness/l_ey0__indep root_n_and_efficiency/l_ey0__n_500 root_n_and_efficiency/l_ey0__n_2000 root_n_and_efficiency/l_ey0__n_8000 root_n_rate/l_ey0__empirical_sd root_n_rate/l_ey0__reported_se
+ summary.csv h ate_regimen[r10 vs r00]
+ summary.csv h ate_regimen[r11 vs r00]
+ summary.csv h blip[A1:1.0:W]
+ summary.csv h blip[A1:1.0:intercept]
+ summary.csv h blip[A2:1.0:A1]
+ summary.csv h blip[A2:1.0:W]
+ summary.csv h blip[A2:1.0:intercept]
+ summary.csv h ey_reference
+ summary.csv h ey_regimen[r11]
+ summary.csv l blip[A1:1.0:intercept]
+ summary.csv l blip[A2:1.0:S2]
+ summary.csv l blip[A2:1.0:intercept]
+ summary.csv l ey_reference
+ summary.csv m ate_regimen[r11 vs r00]
+ summary.csv m blip[A1:1.0:intercept]
+ summary.csv m blip[A2:1.0:intercept]
+ summary.csv m ey_reference
+ summary.csv p ate_regimen[r11 vs r00]
+ summary.csv p blip[A1:1.0:intercept]
+ summary.csv p blip[A2:1.0:A1]
+ summary.csv p blip[A2:1.0:intercept]
+ summary.csv p ey_reference
+ summary.csv p ey_regimen[r01]
+ summary.csv s2 ate_regimen[r11 vs r00]
+ summary.csv s2 blip[A1:1.0:intercept]
+ summary.csv s2 blip[A2:1.0:intercept]
+ summary.csv s2 ey_reference
+ summary.csv s2 ey_regimen[r10]
+ summary.csv s2 ey_regimen[r11]
+ properties.csv interval_calibration h_ate_r10__correctly_specified
+ properties.csv interval_calibration h_ate_r10__noise_control
+ properties.csv interval_calibration h_ate_r10__shrunken_se_control
+ properties.csv interval_calibration h_ate_r10_k5__correctly_specified
+ properties.csv interval_calibration h_ate_r10_k5__noise_control
+ properties.csv interval_calibration h_ate_r10_k5__shrunken_se_control
+ properties.csv interval_calibration h_ate_r11__correctly_specified
+ properties.csv interval_calibration h_ate_r11__noise_control
+ properties.csv interval_calibration h_ate_r11__shrunken_se_control
+ properties.csv interval_calibration h_ate_r11_k5__correctly_specified
+ properties.csv interval_calibration h_ate_r11_k5__noise_control
+ properties.csv interval_calibration h_ate_r11_k5__shrunken_se_control
+ properties.csv interval_calibration h_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration h_blip_a1_l1__noise_control
+ properties.csv interval_calibration h_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration h_blip_a1_l1_k5__correctly_specified
+ properties.csv interval_calibration h_blip_a1_l1_k5__noise_control
+ properties.csv interval_calibration h_blip_a1_l1_k5__shrunken_se_control
+ properties.csv interval_calibration h_blip_a1_l1_w__correctly_specified
+ properties.csv interval_calibration h_blip_a1_l1_w__noise_control
+ properties.csv interval_calibration h_blip_a1_l1_w__shrunken_se_control
+ properties.csv interval_calibration h_blip_a1_l1_w_k5__correctly_specified
+ properties.csv interval_calibration h_blip_a1_l1_w_k5__noise_control
+ properties.csv interval_calibration h_blip_a1_l1_w_k5__shrunken_se_control
+ properties.csv interval_calibration h_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration h_blip_a2_l1__noise_control
+ properties.csv interval_calibration h_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration h_blip_a2_l1_a1__correctly_specified
+ properties.csv interval_calibration h_blip_a2_l1_a1__noise_control
+ properties.csv interval_calibration h_blip_a2_l1_a1__shrunken_se_control
+ properties.csv interval_calibration h_blip_a2_l1_a1_k5__correctly_specified
+ properties.csv interval_calibration h_blip_a2_l1_a1_k5__noise_control
+ properties.csv interval_calibration h_blip_a2_l1_a1_k5__shrunken_se_control
+ properties.csv interval_calibration h_blip_a2_l1_k5__correctly_specified
+ properties.csv interval_calibration h_blip_a2_l1_k5__noise_control
+ properties.csv interval_calibration h_blip_a2_l1_k5__shrunken_se_control
+ properties.csv interval_calibration h_blip_a2_l1_w__correctly_specified
+ properties.csv interval_calibration h_blip_a2_l1_w__noise_control
+ properties.csv interval_calibration h_blip_a2_l1_w__shrunken_se_control
+ properties.csv interval_calibration h_blip_a2_l1_w_k5__correctly_specified
+ properties.csv interval_calibration h_blip_a2_l1_w_k5__noise_control
+ properties.csv interval_calibration h_blip_a2_l1_w_k5__shrunken_se_control
+ properties.csv interval_calibration h_ey0__correctly_specified
+ properties.csv interval_calibration h_ey0__noise_control
+ properties.csv interval_calibration h_ey0__shrunken_se_control
+ properties.csv interval_calibration h_ey0_k5__correctly_specified
+ properties.csv interval_calibration h_ey0_k5__noise_control
+ properties.csv interval_calibration h_ey0_k5__shrunken_se_control
+ properties.csv interval_calibration h_ey_r11__correctly_specified
+ properties.csv interval_calibration h_ey_r11__noise_control
+ properties.csv interval_calibration h_ey_r11__shrunken_se_control
+ properties.csv interval_calibration h_ey_r11_k5__correctly_specified
+ properties.csv interval_calibration h_ey_r11_k5__noise_control
+ properties.csv interval_calibration h_ey_r11_k5__shrunken_se_control
+ properties.csv interval_calibration l_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration l_blip_a1_l1__noise_control
+ properties.csv interval_calibration l_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration l_blip_a1_l1_k5__correctly_specified
+ properties.csv interval_calibration l_blip_a1_l1_k5__noise_control
+ properties.csv interval_calibration l_blip_a1_l1_k5__shrunken_se_control
+ properties.csv interval_calibration l_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration l_blip_a2_l1__noise_control
+ properties.csv interval_calibration l_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration l_blip_a2_l1_k5__correctly_specified
+ properties.csv interval_calibration l_blip_a2_l1_k5__noise_control
+ properties.csv interval_calibration l_blip_a2_l1_k5__shrunken_se_control
+ properties.csv interval_calibration l_blip_a2_l1_s2__correctly_specified
+ properties.csv interval_calibration l_blip_a2_l1_s2__noise_control
+ properties.csv interval_calibration l_blip_a2_l1_s2__shrunken_se_control
+ properties.csv interval_calibration l_blip_a2_l1_s2_k5__correctly_specified
+ properties.csv interval_calibration l_blip_a2_l1_s2_k5__noise_control
+ properties.csv interval_calibration l_blip_a2_l1_s2_k5__shrunken_se_control
+ properties.csv interval_calibration l_ey0__correctly_specified
+ properties.csv interval_calibration l_ey0__noise_control
+ properties.csv interval_calibration l_ey0__shrunken_se_control
+ properties.csv interval_calibration l_ey0_k5__correctly_specified
+ properties.csv interval_calibration l_ey0_k5__noise_control
+ properties.csv interval_calibration l_ey0_k5__shrunken_se_control
+ properties.csv interval_calibration m_ate_r11__correctly_specified
+ properties.csv interval_calibration m_ate_r11__noise_control
+ properties.csv interval_calibration m_ate_r11__shrunken_se_control
+ properties.csv interval_calibration m_ate_r11_k5__correctly_specified
+ properties.csv interval_calibration m_ate_r11_k5__noise_control
+ properties.csv interval_calibration m_ate_r11_k5__shrunken_se_control
+ properties.csv interval_calibration m_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration m_blip_a1_l1__noise_control
+ properties.csv interval_calibration m_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration m_blip_a1_l1_k5__correctly_specified
+ properties.csv interval_calibration m_blip_a1_l1_k5__noise_control
+ properties.csv interval_calibration m_blip_a1_l1_k5__shrunken_se_control
+ properties.csv interval_calibration m_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration m_blip_a2_l1__noise_control
+ properties.csv interval_calibration m_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration m_blip_a2_l1_k5__correctly_specified
+ properties.csv interval_calibration m_blip_a2_l1_k5__noise_control
+ properties.csv interval_calibration m_blip_a2_l1_k5__shrunken_se_control
+ properties.csv interval_calibration m_ey0__correctly_specified
+ properties.csv interval_calibration m_ey0__noise_control
+ properties.csv interval_calibration m_ey0__shrunken_se_control
+ properties.csv interval_calibration m_ey0_k5__correctly_specified
+ properties.csv interval_calibration m_ey0_k5__noise_control
+ properties.csv interval_calibration m_ey0_k5__shrunken_se_control
+ properties.csv interval_calibration p_ate_r11__correctly_specified
+ properties.csv interval_calibration p_ate_r11__noise_control
+ properties.csv interval_calibration p_ate_r11__shrunken_se_control
+ properties.csv interval_calibration p_ate_r11_k5__correctly_specified
+ properties.csv interval_calibration p_ate_r11_k5__noise_control
+ properties.csv interval_calibration p_ate_r11_k5__shrunken_se_control
+ properties.csv interval_calibration p_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration p_blip_a1_l1__noise_control
+ properties.csv interval_calibration p_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration p_blip_a1_l1_k5__correctly_specified
+ properties.csv interval_calibration p_blip_a1_l1_k5__noise_control
+ properties.csv interval_calibration p_blip_a1_l1_k5__shrunken_se_control
+ properties.csv interval_calibration p_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration p_blip_a2_l1__noise_control
+ properties.csv interval_calibration p_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration p_blip_a2_l1_a1__correctly_specified
+ properties.csv interval_calibration p_blip_a2_l1_a1__noise_control
+ properties.csv interval_calibration p_blip_a2_l1_a1__shrunken_se_control
+ properties.csv interval_calibration p_blip_a2_l1_a1_k5__correctly_specified
+ properties.csv interval_calibration p_blip_a2_l1_a1_k5__noise_control
+ properties.csv interval_calibration p_blip_a2_l1_a1_k5__shrunken_se_control
+ properties.csv interval_calibration p_blip_a2_l1_k5__correctly_specified
+ properties.csv interval_calibration p_blip_a2_l1_k5__noise_control
+ properties.csv interval_calibration p_blip_a2_l1_k5__shrunken_se_control
+ properties.csv interval_calibration p_ey0__correctly_specified
+ properties.csv interval_calibration p_ey0__noise_control
+ properties.csv interval_calibration p_ey0__shrunken_se_control
+ properties.csv interval_calibration p_ey0_k5__correctly_specified
+ properties.csv interval_calibration p_ey0_k5__noise_control
+ properties.csv interval_calibration p_ey0_k5__shrunken_se_control
+ properties.csv interval_calibration p_ey_r01__correctly_specified
+ properties.csv interval_calibration p_ey_r01__noise_control
+ properties.csv interval_calibration p_ey_r01__shrunken_se_control
+ properties.csv interval_calibration p_ey_r01_k5__correctly_specified
+ properties.csv interval_calibration p_ey_r01_k5__noise_control
+ properties.csv interval_calibration p_ey_r01_k5__shrunken_se_control
+ properties.csv interval_calibration s2_ate_r11__correctly_specified
+ properties.csv interval_calibration s2_ate_r11__noise_control
+ properties.csv interval_calibration s2_ate_r11__shrunken_se_control
+ properties.csv interval_calibration s2_ate_r11_k5__correctly_specified
+ properties.csv interval_calibration s2_ate_r11_k5__noise_control
+ properties.csv interval_calibration s2_ate_r11_k5__shrunken_se_control
+ properties.csv interval_calibration s2_blip_a1_l1__correctly_specified
+ properties.csv interval_calibration s2_blip_a1_l1__noise_control
+ properties.csv interval_calibration s2_blip_a1_l1__shrunken_se_control
+ properties.csv interval_calibration s2_blip_a1_l1_k5__correctly_specified
+ properties.csv interval_calibration s2_blip_a1_l1_k5__noise_control
+ properties.csv interval_calibration s2_blip_a1_l1_k5__shrunken_se_control
+ properties.csv interval_calibration s2_blip_a2_l1__correctly_specified
+ properties.csv interval_calibration s2_blip_a2_l1__noise_control
+ properties.csv interval_calibration s2_blip_a2_l1__shrunken_se_control
+ properties.csv interval_calibration s2_blip_a2_l1_k5__correctly_specified
+ properties.csv interval_calibration s2_blip_a2_l1_k5__noise_control
+ properties.csv interval_calibration s2_blip_a2_l1_k5__shrunken_se_control
+ properties.csv interval_calibration s2_ey0__correctly_specified
+ properties.csv interval_calibration s2_ey0__noise_control
+ properties.csv interval_calibration s2_ey0__shrunken_se_control
+ properties.csv interval_calibration s2_ey0_k5__correctly_specified
+ properties.csv interval_calibration s2_ey0_k5__noise_control
+ properties.csv interval_calibration s2_ey0_k5__shrunken_se_control
+ properties.csv interval_calibration s2_ey_r10__correctly_specified
+ properties.csv interval_calibration s2_ey_r10__noise_control
+ properties.csv interval_calibration s2_ey_r10__shrunken_se_control
+ properties.csv interval_calibration s2_ey_r10_k5__correctly_specified
+ properties.csv interval_calibration s2_ey_r10_k5__noise_control
+ properties.csv interval_calibration s2_ey_r10_k5__shrunken_se_control
+ properties.csv interval_calibration s2_ey_r11__correctly_specified
+ properties.csv interval_calibration s2_ey_r11__noise_control
+ properties.csv interval_calibration s2_ey_r11__shrunken_se_control
+ properties.csv interval_calibration s2_ey_r11_k5__correctly_specified
+ properties.csv interval_calibration s2_ey_r11_k5__noise_control
+ properties.csv interval_calibration s2_ey_r11_k5__shrunken_se_control
+ properties.csv root_n_and_efficiency h_ate_r10__n_2000
+ properties.csv root_n_and_efficiency h_ate_r10__n_500
+ properties.csv root_n_and_efficiency h_ate_r10__n_8000
+ properties.csv root_n_and_efficiency h_ate_r11__n_2000
+ properties.csv root_n_and_efficiency h_ate_r11__n_500
+ properties.csv root_n_and_efficiency h_ate_r11__n_8000
+ properties.csv root_n_and_efficiency h_blip_a1_l1__n_2000
+ properties.csv root_n_and_efficiency h_blip_a1_l1__n_500
+ properties.csv root_n_and_efficiency h_blip_a1_l1__n_8000
+ properties.csv root_n_and_efficiency h_blip_a1_l1_w__n_2000
+ properties.csv root_n_and_efficiency h_blip_a1_l1_w__n_500
+ properties.csv root_n_and_efficiency h_blip_a1_l1_w__n_8000
+ properties.csv root_n_and_efficiency h_blip_a2_l1__n_2000
+ properties.csv root_n_and_efficiency h_blip_a2_l1__n_500
+ properties.csv root_n_and_efficiency h_blip_a2_l1__n_8000
+ properties.csv root_n_and_efficiency h_blip_a2_l1_a1__n_2000
+ properties.csv root_n_and_efficiency h_blip_a2_l1_a1__n_500
+ properties.csv root_n_and_efficiency h_blip_a2_l1_a1__n_8000
+ properties.csv root_n_and_efficiency h_blip_a2_l1_w__n_2000
+ properties.csv root_n_and_efficiency h_blip_a2_l1_w__n_500
+ properties.csv root_n_and_efficiency h_blip_a2_l1_w__n_8000
+ properties.csv root_n_and_efficiency h_ey0__n_2000
+ properties.csv root_n_and_efficiency h_ey0__n_500
+ properties.csv root_n_and_efficiency h_ey0__n_8000
+ properties.csv root_n_and_efficiency h_ey_r11__n_2000
+ properties.csv root_n_and_efficiency h_ey_r11__n_500
+ properties.csv root_n_and_efficiency h_ey_r11__n_8000
+ properties.csv root_n_and_efficiency l_blip_a1_l1__n_2000
+ properties.csv root_n_and_efficiency l_blip_a1_l1__n_500
+ properties.csv root_n_and_efficiency l_blip_a1_l1__n_8000
+ properties.csv root_n_and_efficiency l_blip_a2_l1__n_2000
+ properties.csv root_n_and_efficiency l_blip_a2_l1__n_500
+ properties.csv root_n_and_efficiency l_blip_a2_l1__n_8000
+ properties.csv root_n_and_efficiency l_blip_a2_l1_s2__n_2000
+ properties.csv root_n_and_efficiency l_blip_a2_l1_s2__n_500
+ properties.csv root_n_and_efficiency l_blip_a2_l1_s2__n_8000
+ properties.csv root_n_and_efficiency l_ey0__n_2000
+ properties.csv root_n_and_efficiency l_ey0__n_500
+ properties.csv root_n_and_efficiency l_ey0__n_8000
+ properties.csv root_n_and_efficiency s2_ate_r11__n_2000
+ properties.csv root_n_and_efficiency s2_ate_r11__n_500
+ properties.csv root_n_and_efficiency s2_ate_r11__n_8000
+ properties.csv root_n_and_efficiency s2_blip_a1_l1__n_2000
+ properties.csv root_n_and_efficiency s2_blip_a1_l1__n_500
+ properties.csv root_n_and_efficiency s2_blip_a1_l1__n_8000
+ properties.csv root_n_and_efficiency s2_blip_a2_l1__n_2000
+ properties.csv root_n_and_efficiency s2_blip_a2_l1__n_500
+ properties.csv root_n_and_efficiency s2_blip_a2_l1__n_8000
+ properties.csv root_n_and_efficiency s2_ey0__n_2000
+ properties.csv root_n_and_efficiency s2_ey0__n_500
+ properties.csv root_n_and_efficiency s2_ey0__n_8000
+ properties.csv root_n_and_efficiency s2_ey_r10__n_2000
+ properties.csv root_n_and_efficiency s2_ey_r10__n_500
+ properties.csv root_n_and_efficiency s2_ey_r10__n_8000
+ properties.csv root_n_and_efficiency s2_ey_r11__n_2000
+ properties.csv root_n_and_efficiency s2_ey_r11__n_500
+ properties.csv root_n_and_efficiency s2_ey_r11__n_8000
+ properties.csv root_n_rate h_ate_r10__empirical_sd
+ properties.csv root_n_rate h_ate_r10__reported_se
+ properties.csv root_n_rate h_ate_r11__empirical_sd
+ properties.csv root_n_rate h_ate_r11__reported_se
+ properties.csv root_n_rate h_blip_a1_l1__empirical_sd
+ properties.csv root_n_rate h_blip_a1_l1__reported_se
+ properties.csv root_n_rate h_blip_a1_l1_w__empirical_sd
+ properties.csv root_n_rate h_blip_a1_l1_w__reported_se
+ properties.csv root_n_rate h_blip_a2_l1__empirical_sd
+ properties.csv root_n_rate h_blip_a2_l1__reported_se
+ properties.csv root_n_rate h_blip_a2_l1_a1__empirical_sd
+ properties.csv root_n_rate h_blip_a2_l1_a1__reported_se
+ properties.csv root_n_rate h_blip_a2_l1_w__empirical_sd
+ properties.csv root_n_rate h_blip_a2_l1_w__reported_se
+ properties.csv root_n_rate h_ey0__empirical_sd
+ properties.csv root_n_rate h_ey0__reported_se
+ properties.csv root_n_rate h_ey_r11__empirical_sd
+ properties.csv root_n_rate h_ey_r11__reported_se
+ properties.csv root_n_rate l_blip_a1_l1__empirical_sd
+ properties.csv root_n_rate l_blip_a1_l1__reported_se
+ properties.csv root_n_rate l_blip_a2_l1__empirical_sd
+ properties.csv root_n_rate l_blip_a2_l1__reported_se
+ properties.csv root_n_rate l_blip_a2_l1_s2__empirical_sd
+ properties.csv root_n_rate l_blip_a2_l1_s2__reported_se
+ properties.csv root_n_rate l_ey0__empirical_sd
+ properties.csv root_n_rate l_ey0__reported_se
+ properties.csv root_n_rate s2_ate_r11__empirical_sd
+ properties.csv root_n_rate s2_ate_r11__reported_se
+ properties.csv root_n_rate s2_blip_a1_l1__empirical_sd
+ properties.csv root_n_rate s2_blip_a1_l1__reported_se
+ properties.csv root_n_rate s2_blip_a2_l1__empirical_sd
+ properties.csv root_n_rate s2_blip_a2_l1__reported_se
+ properties.csv root_n_rate s2_ey0__empirical_sd
+ properties.csv root_n_rate s2_ey0__reported_se
+ properties.csv root_n_rate s2_ey_r10__empirical_sd
+ properties.csv root_n_rate s2_ey_r10__reported_se
+ properties.csv root_n_rate s2_ey_r11__empirical_sd
+ properties.csv root_n_rate s2_ey_r11__reported_se
+ properties.csv split_variance_witness h_ate_r10__draw0
+ properties.csv split_variance_witness h_ate_r10__indep
+ properties.csv split_variance_witness h_ate_r10__n_2000_draw0
+ properties.csv split_variance_witness h_ate_r10__n_2000_indep
+ properties.csv split_variance_witness h_ate_r10__n_2000_nospread
+ properties.csv split_variance_witness h_ate_r10__n_500_draw0
+ properties.csv split_variance_witness h_ate_r10__n_500_indep
+ properties.csv split_variance_witness h_ate_r10__n_500_nospread
+ properties.csv split_variance_witness h_ate_r10__n_8000_draw0
+ properties.csv split_variance_witness h_ate_r10__n_8000_indep
+ properties.csv split_variance_witness h_ate_r10__n_8000_nospread
+ properties.csv split_variance_witness h_ate_r10__nospread
+ properties.csv split_variance_witness h_ate_r11__draw0
+ properties.csv split_variance_witness h_ate_r11__indep
+ properties.csv split_variance_witness h_ate_r11__n_2000_draw0
+ properties.csv split_variance_witness h_ate_r11__n_2000_indep
+ properties.csv split_variance_witness h_ate_r11__n_2000_nospread
+ properties.csv split_variance_witness h_ate_r11__n_500_draw0
+ properties.csv split_variance_witness h_ate_r11__n_500_indep
+ properties.csv split_variance_witness h_ate_r11__n_500_nospread
+ properties.csv split_variance_witness h_ate_r11__n_8000_draw0
+ properties.csv split_variance_witness h_ate_r11__n_8000_indep
+ properties.csv split_variance_witness h_ate_r11__n_8000_nospread
+ properties.csv split_variance_witness h_ate_r11__nospread
+ properties.csv split_variance_witness h_blip_a1_l1__draw0
+ properties.csv split_variance_witness h_blip_a1_l1__indep
+ properties.csv split_variance_witness h_blip_a1_l1__n_2000_draw0
+ properties.csv split_variance_witness h_blip_a1_l1__n_2000_indep
+ properties.csv split_variance_witness h_blip_a1_l1__n_2000_nospread
+ properties.csv split_variance_witness h_blip_a1_l1__n_500_draw0
+ properties.csv split_variance_witness h_blip_a1_l1__n_500_indep
+ properties.csv split_variance_witness h_blip_a1_l1__n_500_nospread
+ properties.csv split_variance_witness h_blip_a1_l1__n_8000_draw0
+ properties.csv split_variance_witness h_blip_a1_l1__n_8000_indep
+ properties.csv split_variance_witness h_blip_a1_l1__n_8000_nospread
+ properties.csv split_variance_witness h_blip_a1_l1__nospread
+ properties.csv split_variance_witness h_blip_a1_l1_w__draw0
+ properties.csv split_variance_witness h_blip_a1_l1_w__indep
+ properties.csv split_variance_witness h_blip_a1_l1_w__n_2000_draw0
+ properties.csv split_variance_witness h_blip_a1_l1_w__n_2000_indep
+ properties.csv split_variance_witness h_blip_a1_l1_w__n_2000_nospread
+ properties.csv split_variance_witness h_blip_a1_l1_w__n_500_draw0
+ properties.csv split_variance_witness h_blip_a1_l1_w__n_500_indep
+ properties.csv split_variance_witness h_blip_a1_l1_w__n_500_nospread
+ properties.csv split_variance_witness h_blip_a1_l1_w__n_8000_draw0
+ properties.csv split_variance_witness h_blip_a1_l1_w__n_8000_indep
+ properties.csv split_variance_witness h_blip_a1_l1_w__n_8000_nospread
+ properties.csv split_variance_witness h_blip_a1_l1_w__nospread
+ properties.csv split_variance_witness h_blip_a2_l1__draw0
+ properties.csv split_variance_witness h_blip_a2_l1__indep
+ properties.csv split_variance_witness h_blip_a2_l1__n_2000_draw0
+ properties.csv split_variance_witness h_blip_a2_l1__n_2000_indep
+ properties.csv split_variance_witness h_blip_a2_l1__n_2000_nospread
+ properties.csv split_variance_witness h_blip_a2_l1__n_500_draw0
+ properties.csv split_variance_witness h_blip_a2_l1__n_500_indep
+ properties.csv split_variance_witness h_blip_a2_l1__n_500_nospread
+ properties.csv split_variance_witness h_blip_a2_l1__n_8000_draw0
+ properties.csv split_variance_witness h_blip_a2_l1__n_8000_indep
+ properties.csv split_variance_witness h_blip_a2_l1__n_8000_nospread
+ properties.csv split_variance_witness h_blip_a2_l1__nospread
+ properties.csv split_variance_witness h_blip_a2_l1_a1__draw0
+ properties.csv split_variance_witness h_blip_a2_l1_a1__indep
+ properties.csv split_variance_witness h_blip_a2_l1_a1__n_2000_draw0
+ properties.csv split_variance_witness h_blip_a2_l1_a1__n_2000_indep
+ properties.csv split_variance_witness h_blip_a2_l1_a1__n_2000_nospread
+ properties.csv split_variance_witness h_blip_a2_l1_a1__n_500_draw0
+ properties.csv split_variance_witness h_blip_a2_l1_a1__n_500_indep
+ properties.csv split_variance_witness h_blip_a2_l1_a1__n_500_nospread
+ properties.csv split_variance_witness h_blip_a2_l1_a1__n_8000_draw0
+ properties.csv split_variance_witness h_blip_a2_l1_a1__n_8000_indep
+ properties.csv split_variance_witness h_blip_a2_l1_a1__n_8000_nospread
+ properties.csv split_variance_witness h_blip_a2_l1_a1__nospread
+ properties.csv split_variance_witness h_blip_a2_l1_w__draw0
+ properties.csv split_variance_witness h_blip_a2_l1_w__indep
+ properties.csv split_variance_witness h_blip_a2_l1_w__n_2000_draw0
+ properties.csv split_variance_witness h_blip_a2_l1_w__n_2000_indep
+ properties.csv split_variance_witness h_blip_a2_l1_w__n_2000_nospread
+ properties.csv split_variance_witness h_blip_a2_l1_w__n_500_draw0
+ properties.csv split_variance_witness h_blip_a2_l1_w__n_500_indep
+ properties.csv split_variance_witness h_blip_a2_l1_w__n_500_nospread
+ properties.csv split_variance_witness h_blip_a2_l1_w__n_8000_draw0
+ properties.csv split_variance_witness h_blip_a2_l1_w__n_8000_indep
+ properties.csv split_variance_witness h_blip_a2_l1_w__n_8000_nospread
+ properties.csv split_variance_witness h_blip_a2_l1_w__nospread
+ properties.csv split_variance_witness h_ey0__draw0
+ properties.csv split_variance_witness h_ey0__indep
+ properties.csv split_variance_witness h_ey0__n_2000_draw0
+ properties.csv split_variance_witness h_ey0__n_2000_indep
+ properties.csv split_variance_witness h_ey0__n_2000_nospread
+ properties.csv split_variance_witness h_ey0__n_500_draw0
+ properties.csv split_variance_witness h_ey0__n_500_indep
+ properties.csv split_variance_witness h_ey0__n_500_nospread
+ properties.csv split_variance_witness h_ey0__n_8000_draw0
+ properties.csv split_variance_witness h_ey0__n_8000_indep
+ properties.csv split_variance_witness h_ey0__n_8000_nospread
+ properties.csv split_variance_witness h_ey0__nospread
+ properties.csv split_variance_witness h_ey_r11__draw0
+ properties.csv split_variance_witness h_ey_r11__indep
+ properties.csv split_variance_witness h_ey_r11__n_2000_draw0
+ properties.csv split_variance_witness h_ey_r11__n_2000_indep
+ properties.csv split_variance_witness h_ey_r11__n_2000_nospread
+ properties.csv split_variance_witness h_ey_r11__n_500_draw0
+ properties.csv split_variance_witness h_ey_r11__n_500_indep
+ properties.csv split_variance_witness h_ey_r11__n_500_nospread
+ properties.csv split_variance_witness h_ey_r11__n_8000_draw0
+ properties.csv split_variance_witness h_ey_r11__n_8000_indep
+ properties.csv split_variance_witness h_ey_r11__n_8000_nospread
+ properties.csv split_variance_witness h_ey_r11__nospread
+ properties.csv split_variance_witness l_blip_a1_l1__draw0
+ properties.csv split_variance_witness l_blip_a1_l1__indep
+ properties.csv split_variance_witness l_blip_a1_l1__n_2000_draw0
+ properties.csv split_variance_witness l_blip_a1_l1__n_2000_indep
+ properties.csv split_variance_witness l_blip_a1_l1__n_2000_nospread
+ properties.csv split_variance_witness l_blip_a1_l1__n_500_draw0
+ properties.csv split_variance_witness l_blip_a1_l1__n_500_indep
+ properties.csv split_variance_witness l_blip_a1_l1__n_500_nospread
+ properties.csv split_variance_witness l_blip_a1_l1__n_8000_draw0
+ properties.csv split_variance_witness l_blip_a1_l1__n_8000_indep
+ properties.csv split_variance_witness l_blip_a1_l1__n_8000_nospread
+ properties.csv split_variance_witness l_blip_a1_l1__nospread
+ properties.csv split_variance_witness l_blip_a2_l1__draw0
+ properties.csv split_variance_witness l_blip_a2_l1__indep
+ properties.csv split_variance_witness l_blip_a2_l1__n_2000_draw0
+ properties.csv split_variance_witness l_blip_a2_l1__n_2000_indep
+ properties.csv split_variance_witness l_blip_a2_l1__n_2000_nospread
+ properties.csv split_variance_witness l_blip_a2_l1__n_500_draw0
+ properties.csv split_variance_witness l_blip_a2_l1__n_500_indep
+ properties.csv split_variance_witness l_blip_a2_l1__n_500_nospread
+ properties.csv split_variance_witness l_blip_a2_l1__n_8000_draw0
+ properties.csv split_variance_witness l_blip_a2_l1__n_8000_indep
+ properties.csv split_variance_witness l_blip_a2_l1__n_8000_nospread
+ properties.csv split_variance_witness l_blip_a2_l1__nospread
+ properties.csv split_variance_witness l_blip_a2_l1_s2__draw0
+ properties.csv split_variance_witness l_blip_a2_l1_s2__indep
+ properties.csv split_variance_witness l_blip_a2_l1_s2__n_2000_draw0
+ properties.csv split_variance_witness l_blip_a2_l1_s2__n_2000_indep
+ properties.csv split_variance_witness l_blip_a2_l1_s2__n_2000_nospread
+ properties.csv split_variance_witness l_blip_a2_l1_s2__n_500_draw0
+ properties.csv split_variance_witness l_blip_a2_l1_s2__n_500_indep
+ properties.csv split_variance_witness l_blip_a2_l1_s2__n_500_nospread
+ properties.csv split_variance_witness l_blip_a2_l1_s2__n_8000_draw0
+ properties.csv split_variance_witness l_blip_a2_l1_s2__n_8000_indep
+ properties.csv split_variance_witness l_blip_a2_l1_s2__n_8000_nospread
+ properties.csv split_variance_witness l_blip_a2_l1_s2__nospread
+ properties.csv split_variance_witness l_ey0__draw0
+ properties.csv split_variance_witness l_ey0__indep
+ properties.csv split_variance_witness l_ey0__n_2000_draw0
+ properties.csv split_variance_witness l_ey0__n_2000_indep
+ properties.csv split_variance_witness l_ey0__n_2000_nospread
+ properties.csv split_variance_witness l_ey0__n_500_draw0
+ properties.csv split_variance_witness l_ey0__n_500_indep
+ properties.csv split_variance_witness l_ey0__n_500_nospread
+ properties.csv split_variance_witness l_ey0__n_8000_draw0
+ properties.csv split_variance_witness l_ey0__n_8000_indep
+ properties.csv split_variance_witness l_ey0__n_8000_nospread
+ properties.csv split_variance_witness l_ey0__nospread
+ properties.csv split_variance_witness m_ate_r11__draw0
+ properties.csv split_variance_witness m_ate_r11__indep
+ properties.csv split_variance_witness m_ate_r11__nospread
+ properties.csv split_variance_witness m_blip_a1_l1__draw0
+ properties.csv split_variance_witness m_blip_a1_l1__indep
+ properties.csv split_variance_witness m_blip_a1_l1__nospread
+ properties.csv split_variance_witness m_blip_a2_l1__draw0
+ properties.csv split_variance_witness m_blip_a2_l1__indep
+ properties.csv split_variance_witness m_blip_a2_l1__nospread
+ properties.csv split_variance_witness m_ey0__draw0
+ properties.csv split_variance_witness m_ey0__indep
+ properties.csv split_variance_witness m_ey0__nospread
+ properties.csv split_variance_witness p_ate_r11__draw0
+ properties.csv split_variance_witness p_ate_r11__indep
+ properties.csv split_variance_witness p_ate_r11__nospread
+ properties.csv split_variance_witness p_blip_a1_l1__draw0
+ properties.csv split_variance_witness p_blip_a1_l1__indep
+ properties.csv split_variance_witness p_blip_a1_l1__nospread
+ properties.csv split_variance_witness p_blip_a2_l1__draw0
+ properties.csv split_variance_witness p_blip_a2_l1__indep
+ properties.csv split_variance_witness p_blip_a2_l1__nospread
+ properties.csv split_variance_witness p_blip_a2_l1_a1__draw0
+ properties.csv split_variance_witness p_blip_a2_l1_a1__indep
+ properties.csv split_variance_witness p_blip_a2_l1_a1__nospread
+ properties.csv split_variance_witness p_ey0__draw0
+ properties.csv split_variance_witness p_ey0__indep
+ properties.csv split_variance_witness p_ey0__nospread
+ properties.csv split_variance_witness p_ey_r01__draw0
+ properties.csv split_variance_witness p_ey_r01__indep
+ properties.csv split_variance_witness p_ey_r01__nospread
+ properties.csv split_variance_witness s2_ate_r11__draw0
+ properties.csv split_variance_witness s2_ate_r11__indep
+ properties.csv split_variance_witness s2_ate_r11__n_2000_draw0
+ properties.csv split_variance_witness s2_ate_r11__n_2000_indep
+ properties.csv split_variance_witness s2_ate_r11__n_2000_nospread
+ properties.csv split_variance_witness s2_ate_r11__n_500_draw0
+ properties.csv split_variance_witness s2_ate_r11__n_500_indep
+ properties.csv split_variance_witness s2_ate_r11__n_500_nospread
+ properties.csv split_variance_witness s2_ate_r11__n_8000_draw0
+ properties.csv split_variance_witness s2_ate_r11__n_8000_indep
+ properties.csv split_variance_witness s2_ate_r11__n_8000_nospread
+ properties.csv split_variance_witness s2_ate_r11__nospread
+ properties.csv split_variance_witness s2_blip_a1_l1__draw0
+ properties.csv split_variance_witness s2_blip_a1_l1__indep
+ properties.csv split_variance_witness s2_blip_a1_l1__n_2000_draw0
+ properties.csv split_variance_witness s2_blip_a1_l1__n_2000_indep
+ properties.csv split_variance_witness s2_blip_a1_l1__n_2000_nospread
+ properties.csv split_variance_witness s2_blip_a1_l1__n_500_draw0
+ properties.csv split_variance_witness s2_blip_a1_l1__n_500_indep
+ properties.csv split_variance_witness s2_blip_a1_l1__n_500_nospread
+ properties.csv split_variance_witness s2_blip_a1_l1__n_8000_draw0
+ properties.csv split_variance_witness s2_blip_a1_l1__n_8000_indep
+ properties.csv split_variance_witness s2_blip_a1_l1__n_8000_nospread
+ properties.csv split_variance_witness s2_blip_a1_l1__nospread
+ properties.csv split_variance_witness s2_blip_a2_l1__draw0
+ properties.csv split_variance_witness s2_blip_a2_l1__indep
+ properties.csv split_variance_witness s2_blip_a2_l1__n_2000_draw0
+ properties.csv split_variance_witness s2_blip_a2_l1__n_2000_indep
+ properties.csv split_variance_witness s2_blip_a2_l1__n_2000_nospread
+ properties.csv split_variance_witness s2_blip_a2_l1__n_500_draw0
+ properties.csv split_variance_witness s2_blip_a2_l1__n_500_indep
+ properties.csv split_variance_witness s2_blip_a2_l1__n_500_nospread
+ properties.csv split_variance_witness s2_blip_a2_l1__n_8000_draw0
+ properties.csv split_variance_witness s2_blip_a2_l1__n_8000_indep
+ properties.csv split_variance_witness s2_blip_a2_l1__n_8000_nospread
+ properties.csv split_variance_witness s2_blip_a2_l1__nospread
+ properties.csv split_variance_witness s2_ey0__draw0
+ properties.csv split_variance_witness s2_ey0__indep
+ properties.csv split_variance_witness s2_ey0__n_2000_draw0
+ properties.csv split_variance_witness s2_ey0__n_2000_indep
+ properties.csv split_variance_witness s2_ey0__n_2000_nospread
+ properties.csv split_variance_witness s2_ey0__n_500_draw0
+ properties.csv split_variance_witness s2_ey0__n_500_indep
+ properties.csv split_variance_witness s2_ey0__n_500_nospread
+ properties.csv split_variance_witness s2_ey0__n_8000_draw0
+ properties.csv split_variance_witness s2_ey0__n_8000_indep
+ properties.csv split_variance_witness s2_ey0__n_8000_nospread
+ properties.csv split_variance_witness s2_ey0__nospread
+ properties.csv split_variance_witness s2_ey_r10__draw0
+ properties.csv split_variance_witness s2_ey_r10__indep
+ properties.csv split_variance_witness s2_ey_r10__n_2000_draw0
+ properties.csv split_variance_witness s2_ey_r10__n_2000_indep
+ properties.csv split_variance_witness s2_ey_r10__n_2000_nospread
+ properties.csv split_variance_witness s2_ey_r10__n_500_draw0
+ properties.csv split_variance_witness s2_ey_r10__n_500_indep
+ properties.csv split_variance_witness s2_ey_r10__n_500_nospread
+ properties.csv split_variance_witness s2_ey_r10__n_8000_draw0
+ properties.csv split_variance_witness s2_ey_r10__n_8000_indep
+ properties.csv split_variance_witness s2_ey_r10__n_8000_nospread
+ properties.csv split_variance_witness s2_ey_r10__nospread
+ properties.csv split_variance_witness s2_ey_r11__draw0
+ properties.csv split_variance_witness s2_ey_r11__indep
+ properties.csv split_variance_witness s2_ey_r11__n_2000_draw0
+ properties.csv split_variance_witness s2_ey_r11__n_2000_indep
+ properties.csv split_variance_witness s2_ey_r11__n_2000_nospread
+ properties.csv split_variance_witness s2_ey_r11__n_500_draw0
+ properties.csv split_variance_witness s2_ey_r11__n_500_indep
+ properties.csv split_variance_witness s2_ey_r11__n_500_nospread
+ properties.csv split_variance_witness s2_ey_r11__n_8000_draw0
+ properties.csv split_variance_witness s2_ey_r11__n_8000_indep
+ properties.csv split_variance_witness s2_ey_r11__n_8000_nospread
+ properties.csv split_variance_witness s2_ey_r11__nospread
+ performance-tests.csv h ate_regimen[r10 vs r00]
+ performance-tests.csv h ate_regimen[r11 vs r00]
+ performance-tests.csv h blip[A1:1.0:W]
+ performance-tests.csv h blip[A1:1.0:intercept]
+ performance-tests.csv h blip[A2:1.0:A1]
+ performance-tests.csv h blip[A2:1.0:W]
+ performance-tests.csv h blip[A2:1.0:intercept]
+ performance-tests.csv h ey_reference
+ performance-tests.csv h ey_regimen[r11]
+ performance-tests.csv l blip[A1:1.0:intercept]
+ performance-tests.csv l blip[A2:1.0:S2]
+ performance-tests.csv l blip[A2:1.0:intercept]
+ performance-tests.csv l ey_reference
+ performance-tests.csv m ate_regimen[r11 vs r00]
+ performance-tests.csv m blip[A1:1.0:intercept]
+ performance-tests.csv m blip[A2:1.0:intercept]
+ performance-tests.csv m ey_reference
+ performance-tests.csv p ate_regimen[r11 vs r00]
+ performance-tests.csv p blip[A1:1.0:intercept]
+ performance-tests.csv p blip[A2:1.0:A1]
+ performance-tests.csv p blip[A2:1.0:intercept]
+ performance-tests.csv p ey_reference
+ performance-tests.csv p ey_regimen[r01]
+ performance-tests.csv s2 ate_regimen[r11 vs r00]
+ performance-tests.csv s2 blip[A1:1.0:intercept]
+ performance-tests.csv s2 blip[A2:1.0:intercept]
+ performance-tests.csv s2 ey_reference
+ performance-tests.csv s2 ey_regimen[r10]
+ performance-tests.csv s2 ey_regimen[r11]

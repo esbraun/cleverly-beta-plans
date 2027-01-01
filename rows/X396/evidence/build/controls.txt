@@ -1,0 +1,782 @@
+{
+ "(0, 0, 0, 'ate_regime[d vs never]', 'first')": [
+  0.003822208705907826,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.018241169210640333,
+   "lo": -0.03192982598284815,
+   "hi": 0.039574243394663804,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 0, 0, 'ate_regime[d vs never]', 'median')": [
+  0.0029992683417237598,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.01821559175626273,
+   "lo": -0.0327026354576359,
+   "hi": 0.03870117214108342,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 0, 0, 'ate_regime[s vs never]', 'first')": [
+  -0.003187603779964132,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.017463528196915868,
+   "lo": -0.037415490088918944,
+   "hi": 0.03104028252899068,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 0, 0, 'ate_regime[s vs never]', 'median')": [
+  -0.003180334583757327,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.017463529709817804,
+   "lo": -0.03740822385794544,
+   "hi": 0.031047554690430787,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 0, 1, 'ate_regime[d vs never]', 'first')": [
+  0.024453823070645087,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.01856731077062772,
+   "lo": -0.011937437329547884,
+   "hi": 0.06084508347083806,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 0, 1, 'ate_regime[d vs never]', 'median')": [
+  0.023995258611365144,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.018493155983278033,
+   "lo": -0.012250661076341207,
+   "hi": 0.060241178299071496,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 0, 1, 'ate_regime[s vs never]', 'first')": [
+  0.019527216580246143,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.018498136277732752,
+   "lo": -0.016728464305223865,
+   "hi": 0.05578289746571615,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 0, 1, 'ate_regime[s vs never]', 'median')": [
+  0.019393056115949603,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.018480063978798915,
+   "lo": -0.016827203714492242,
+   "hi": 0.05561331594639145,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 1, 0, 'ate_regime[d vs never]', 'first')": [
+  0.0026636596774104737,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.008034403537839211,
+   "lo": -0.013083481894015574,
+   "hi": 0.018410801248836522,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 1, 0, 'ate_regime[d vs never]', 'median')": [
+  0.0023443923683726664,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.007987999455681375,
+   "lo": -0.013311798873288386,
+   "hi": 0.01800058361003372,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 1, 0, 'ate_regime[s vs never]', 'first')": [
+  0.004329318866068466,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.007941152570118588,
+   "lo": -0.011235054167101653,
+   "hi": 0.019893691899238584,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 1, 0, 'ate_regime[s vs never]', 'median')": [
+  0.004160099807586692,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.00789407449423672,
+   "lo": -0.011312001892393522,
+   "hi": 0.019632201507566907,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 1, 1, 'ate_regime[d vs never]', 'first')": [
+  0.01344772619618731,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.00881528095024504,
+   "lo": -0.0038299069798949925,
+   "hi": 0.03072535937226961,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 1, 1, 'ate_regime[d vs never]', 'median')": [
+  0.013939943197516014,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.008985425443658138,
+   "lo": -0.003671167057823773,
+   "hi": 0.031551053452855804,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 1, 1, 'ate_regime[s vs never]', 'first')": [
+  0.020538391062386835,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.010129864759144165,
+   "lo": 0.0006842209662027629,
+   "hi": 0.04039256115857091,
+   "below": false,
+   "above": true,
+   "hit": false
+  }
+ ],
+ "(0, 1, 1, 'ate_regime[s vs never]', 'median')": [
+  0.020538391062386835,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.01013974566638853,
+   "lo": 0.0006648547438692261,
+   "hi": 0.04041192738090445,
+   "below": false,
+   "above": true,
+   "hit": false
+  }
+ ],
+ "(0, 2, 0, 'ate_regime[d vs never]', 'first')": [
+  -0.002901943228136389,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.0028169562813656146,
+   "lo": -0.008423076085636872,
+   "hi": 0.0026191896293640948,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 2, 0, 'ate_regime[d vs never]', 'median')": [
+  -0.0024903916755362743,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.002810470186010745,
+   "lo": -0.007998812019740922,
+   "hi": 0.0030180286686683723,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 2, 0, 'ate_regime[s vs never]', 'first')": [
+  -0.0022418707479675837,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.0024889619248462877,
+   "lo": -0.007120146479557796,
+   "hi": 0.002636404983622629,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 2, 0, 'ate_regime[s vs never]', 'median')": [
+  -0.002244785036562308,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.0024889774588097327,
+   "lo": -0.00712309121416141,
+   "hi": 0.002633521141036794,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 2, 1, 'ate_regime[d vs never]', 'first')": [
+  0.0031310902865555323,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.004675979354057811,
+   "lo": -0.006033660839850644,
+   "hi": 0.012295841412961708,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 2, 1, 'ate_regime[d vs never]', 'median')": [
+  0.0028530955624455623,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.004593078442236332,
+   "lo": -0.006149172762504984,
+   "hi": 0.011855363887396109,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 2, 1, 'ate_regime[s vs never]', 'first')": [
+  0.0036749988767879327,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.004599483653253001,
+   "lo": -0.005339823431068664,
+   "hi": 0.01268982118464453,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(0, 2, 1, 'ate_regime[s vs never]', 'median')": [
+  0.003604107118822031,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.0045593960580725575,
+   "lo": -0.005332144946254074,
+   "hi": 0.012540359183898135,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 0, 0, 'ate_regime[d vs never]', 'first')": [
+  0.004016452518289776,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.016325896605661427,
+   "lo": -0.027981716844131338,
+   "hi": 0.03601462188071089,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 0, 0, 'ate_regime[d vs never]', 'median')": [
+  0.0033402807642979038,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.01633989315202654,
+   "lo": -0.028685321324906775,
+   "hi": 0.03536588285350258,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 0, 0, 'ate_regime[s vs never]', 'first')": [
+  -0.004556446814342502,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.016252183517106947,
+   "lo": -0.03641014117800762,
+   "hi": 0.02729724754932262,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 0, 0, 'ate_regime[s vs never]', 'median')": [
+  -0.005037232444753542,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.01624381016392449,
+   "lo": -0.03687451533775121,
+   "hi": 0.026800050448244128,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 0, 1, 'ate_regime[d vs never]', 'first')": [
+  0.014760103194445706,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.01759343628639197,
+   "lo": -0.01972239829118267,
+   "hi": 0.04924260468007408,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 0, 1, 'ate_regime[d vs never]', 'median')": [
+  0.01495591180516928,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.017644734613259147,
+   "lo": -0.019627132553585926,
+   "hi": 0.04953895616392449,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 0, 1, 'ate_regime[s vs never]', 'first')": [
+  0.017107451220941372,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.017539086887498143,
+   "lo": -0.017268527400273702,
+   "hi": 0.051483429842156446,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 0, 1, 'ate_regime[s vs never]', 'median')": [
+  0.017107451220941372,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.01755133780745069,
+   "lo": -0.01729253876215818,
+   "hi": 0.051507441204040924,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 1, 0, 'ate_regime[d vs never]', 'first')": [
+  -0.004551126440833608,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.007666301377607982,
+   "lo": -0.019576801035575055,
+   "hi": 0.010474548153907836,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 1, 0, 'ate_regime[d vs never]', 'median')": [
+  -0.004611521956242565,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.007666539273400714,
+   "lo": -0.019637662818169838,
+   "hi": 0.01041461890568471,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 1, 0, 'ate_regime[s vs never]', 'first')": [
+  -0.0026056815470768824,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.0070815319581540815,
+   "lo": -0.016485229140428288,
+   "hi": 0.011273866046274523,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 1, 0, 'ate_regime[s vs never]', 'median')": [
+  -0.002402506264189863,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.007076328157253226,
+   "lo": -0.016271854595192876,
+   "hi": 0.011466842066813148,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 1, 1, 'ate_regime[d vs never]', 'first')": [
+  0.013614482249691723,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.008715358013194976,
+   "lo": -0.003467305568542991,
+   "hi": 0.030696270067926437,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 1, 1, 'ate_regime[d vs never]', 'median')": [
+  0.013566933959840127,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.00872370033654273,
+   "lo": -0.0035312045117035715,
+   "hi": 0.030665072431383826,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 1, 1, 'ate_regime[s vs never]', 'first')": [
+  0.009221971561706621,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.008281178307476239,
+   "lo": -0.007008839670501168,
+   "hi": 0.02545278279391441,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 1, 1, 'ate_regime[s vs never]', 'median')": [
+  0.009372122271232713,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.00828258370064135,
+   "lo": -0.006861443480962813,
+   "hi": 0.02560568802342824,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 2, 0, 'ate_regime[d vs never]', 'first')": [
+  0.0021843701773570923,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.004415251452693396,
+   "lo": -0.0064693636526101175,
+   "hi": 0.010838104007324302,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 2, 0, 'ate_regime[d vs never]', 'median')": [
+  0.00230698529277118,
+  "sparse_arm_plugin",
+  "experimental",
+  {
+   "se": 0.004356619262757252,
+   "lo": -0.006231831556586475,
+   "hi": 0.010845802142128835,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 2, 0, 'ate_regime[s vs never]', 'first')": [
+  0.0008462834066250979,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.0040688923507159755,
+   "lo": -0.007128599057748732,
+   "hi": 0.008821165870998928,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 2, 0, 'ate_regime[s vs never]', 'median')": [
+  0.0010657580875860495,
+  "sparse_arm_plugin",
+  "experimental",
+  {
+   "se": 0.00406799805438573,
+   "lo": -0.006907371588188993,
+   "hi": 0.009038887763361092,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 2, 1, 'ate_regime[d vs never]', 'first')": [
+  0.0005972840387170608,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.003910618781659352,
+   "lo": -0.007067387930601175,
+   "hi": 0.008261956008035296,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 2, 1, 'ate_regime[d vs never]', 'median')": [
+  0.0007171578623429986,
+  "sparse_arm_plugin",
+  "experimental",
+  {
+   "se": 0.0038576337512658855,
+   "lo": -0.006843665355684282,
+   "hi": 0.00827798108037028,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 2, 1, 'ate_regime[s vs never]', 'first')": [
+  0.0005082409204524851,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.0033435303483289425,
+   "lo": -0.0060449581434889035,
+   "hi": 0.007061439984393874,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(1, 2, 1, 'ate_regime[s vs never]', 'median')": [
+  0.0006726595228535581,
+  "sparse_arm_plugin",
+  "experimental",
+  {
+   "se": 0.003334324548240596,
+   "lo": -0.005862496504465796,
+   "hi": 0.007207815550172913,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(2, 0, 0, 'ate_regime[two vs one]', 'median')": [
+  -0.004838055942094369,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.005616814169216075,
+   "lo": -0.015846809421612137,
+   "hi": 0.006170697537423402,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(2, 0, 1, 'ate_regime[two vs one]', 'median')": [
+  -0.005346058028654538,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.005331404658593236,
+   "lo": -0.015795419146506343,
+   "hi": 0.005103303089197268,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(2, 1, 0, 'ate_regime[rule vs always 1]', 'median')": [
+  -0.01620685989860579,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.006226227395406232,
+   "lo": -0.02841004135315863,
+   "hi": -0.004003678444052949,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(2, 1, 1, 'ate_regime[rule vs always 1]', 'median')": [
+  -0.024803337604020953,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.00636222346921999,
+   "lo": -0.03727306646528761,
+   "hi": -0.012333608742754295,
+   "below": true,
+   "above": false,
+   "hit": false
+  }
+ ],
+ "(2, 2, 0, 'ate_regime[rule vs always 1]', 'median')": [
+  -0.0009217453994908587,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.0027105688606942307,
+   "lo": -0.0062343627440673175,
+   "hi": 0.0043908719450856,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(2, 2, 1, 'ate_regime[rule vs always 1]', 'median')": [
+  0.0006260612687738198,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.002778862849419523,
+   "lo": -0.004820409834064797,
+   "hi": 0.006072532371612436,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(3, 0, 0, 'ate_regimen[one vs zero]', 'median')": [
+  0.033239657640612735,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.007391448016260048,
+   "lo": 0.018752685735143014,
+   "hi": 0.04772662954608246,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(3, 0, 1, 'ate_regimen[one vs zero]', 'median')": [
+  0.031479538678764823,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.008178836664611359,
+   "lo": 0.01544931338069086,
+   "hi": 0.04750976397683879,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(3, 1, 0, 'ate_regimen[one vs zero]', 'median')": [
+  -0.0001265608320691891,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.0011151634593515192,
+   "lo": -0.0023122410492732635,
+   "hi": 0.0020591193851348852,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(3, 1, 1, 'ate_regimen[one vs zero]', 'median')": [
+  0.00024057081347778064,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.001016247666892843,
+   "lo": -0.0017512380130050497,
+   "hi": 0.002232379639960611,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ],
+ "(3, 2, 0, 'ate_regimen[one vs zero]', 'median')": [
+  1.5964055412043265e-06,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 3.2652897207141143e-06,
+   "lo": -4.803444710484189e-06,
+   "hi": 7.996255792892841e-06,
+   "below": true,
+   "above": false,
+   "hit": false
+  }
+ ],
+ "(3, 2, 1, 'ate_regimen[one vs zero]', 'median')": [
+  8.550640980861668e-05,
+  "influence_curve",
+  "experimental",
+  {
+   "se": 0.0004921757969442484,
+   "lo": -0.000879140426264409,
+   "hi": 0.0010501532458816424,
+   "below": false,
+   "above": false,
+   "hit": true
+  }
+ ]
+}

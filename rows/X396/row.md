@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Give AdaptiveIPTW contrasts of two policies the hidden variance](scope.md)
-status: being built from plan rev 2 on the branch of X352, X396 and X384 together; statistical
+status: built, X396 and X384 together; waiting for independent review; statistical
 owner: local builds (build), cleverly-tmle branch codex/x396
-next: the build report, then its independent review
-hold: no merge until X352 is on main and taken in, and the build is reviewed
+next: independent review of the build and of the screen, then take in X352 and run the screen
+hold: no screen and no merge until the build is reviewed, and no merge until X352 is on main and taken in
 ---
 
 ## Log
@@ -21,3 +21,4 @@ hold: no merge until X352 is on main and taken in, and the build is reviewed
 - 2026-12-31: [reading](line-reading.md) of the line on predictions below 1e-8: right with a change. It also merges real risks (1e-9 and 9e-9) and jumps at 1e-8. Proposed: tie neighbours within max(1e-10, 1e-9 times the larger). `TMLE` on main meets the same case, on the wide side.
 - 2026-12-31: [ruling](independent-plan-review-repeat.md): the plan takes the tie within max(1e-10, 1e-9 times the larger). No row for `TMLE` on main.
 - 2026-12-31: the build starts from the reviewed branch of X352 (`aa07f609`), whose library code is final.
+- 2027-01-01: built on `codex/x396` at `b825d47a` ([report](../X396/build-report.md)). 15 of 15 planted faults are caught; 220 of 228 compared records are unchanged, and the other eight moved as explained. 16 registered cells move. The example in section 4E of the plan had a wrong number (.00493, not .00580).

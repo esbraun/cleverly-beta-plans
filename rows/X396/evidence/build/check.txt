@@ -1,0 +1,26 @@
+import verified src/cleverly/__init__.py
+canonical-cvtmle ['repeat'] 102 2 ['binary', 'continuous']
+repeated-crossfit-tmle ['repeat', 'table'] 49 2 ['binary', 'continuous']
+longitudinal-repeated-crossfit ['repeat', 'table'] 137 2 ['law_d_ltmle', 'law_d_sdr', 'law_s', 'law_c', 'law_m']
+learned-rule-split-mean ['repeat'] 12 2 ['non_exceptional', 'misspecified_limit']
+projection-compositions ['repeat'] 63 2 ['mtreat_4k']
+projection-evidence ['repeat'] 44 2 ['cde_4k']
+shift-policies ['repeat'] 46 2 ['continuous_modified_policy']
+mtp-tuning-extensions ['repeat', 'table'] 31 2 ['population_quantile_atoms_ltmle', 'population_quantile_atoms_sdr']
+longitudinal-repeated-outcome ['repeat', 'table'] 172 2 ['censored_repeated_outcome']
+longitudinal-repeated-ipsi ['repeat', 'table'] 156 2 ['repeated_folds_5', 'repeated_folds_1']
+longitudinal-repeated-sdr ['repeat', 'table'] 253 2 ['repeated_folds_1', 'repeated_folds_5']
+adaptive-iptw ['AI'] 129 2 ['known_arms']
+adaptive-iptw-pairing ['AI'] 470 2 ['pd_known_arms', 'pd_known_arms_one_step', 'pd_known_regimes', 'pd_known_regimes_one_step', 's
+adaptive-iptw-regime-missing-crossfit ['AI'] 12 2 ['regime_missing_crossfit']
+adaptive-iptw-repeats ['repeat', 'AI', 'table'] 35 2 ['known_arms_repeated']
+structural-nested-mean ['repeat'] 436 2 ['s2', 's3', 'k', 'c', 'h', 'p', 'm', 'l', 'n', 's2w', 's2c']
+ctmle-oat-per-arm ['repeat', 'table'] 105 2 ['binary_active', 'three_arm_active']
+ctmle-oat-per-arm-parametric-crossfit ['repeat', 'table'] 42 2 ['binary_active']
+learned-rule-ovb-limits ['repeat'] 180 2 ['S1', 'S2', 'S3', 'S4', 'S6', 'S7']
+structural-nested-mean-repeated ['repeat', 'table'] 585 2 ['s2', 'h', 'p', 'm', 'l']
+total 253
+plan 252 430604 20
+BASE 253 430648 20
+changed msm-cumulative-bound None 44 []
+removed []
