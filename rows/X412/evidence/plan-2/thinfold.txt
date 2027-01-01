@@ -1,8 +1,0 @@
-== thinfold: data sets 8, usable 8, true coverage 1.000 []
-  low       n=  8 covers 10/50/90%: [ 97.  99. 100.]
-  low half  n=  8 covers 10/50/90%: [ 97.  99. 100.]
-  fitted    n=  8 covers 10/50/90%: [ 97.  99. 100.]
-  high half n=  8 covers 10/50/90%: [96.4 99.  99.3]
-  high      n=  8 covers 10/50/90%: [ 97.1  98.5 100. ]
-  lowest    10/50/90%: [95.  97.  98.6]  under 90: 0 of 8; as fitted under 90: 0
-  group {1: {'people': 281, 'expected': 13.32, 'followers': 12, 'events': 8, 'L': 0.35, 'U': 0.9}} | failed 0 withheld 12 | s per check 43.3 | 

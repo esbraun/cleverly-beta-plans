@@ -1,3 +1,0 @@
-checked 281 bad 0 ties 0
-checked 267 bad 0 ties 0
-checked 323 bad 0 ties 0

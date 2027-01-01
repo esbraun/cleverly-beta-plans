@@ -1,4 +1,0 @@
-Dead globs in tracked list ['src/cleverly/_interval.py', 'src/cleverly/validation/interval_check.py']
-Dead globs with both modules []
-Unmapped paths with both modules []
-Tier every
