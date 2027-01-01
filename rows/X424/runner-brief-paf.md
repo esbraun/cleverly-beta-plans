@@ -5,8 +5,13 @@ tests/studies/x424.py under the declared run guard, with control patch verified 
 BASE. Pin the pushed x424-study declaration SHA D and locked environment in this ticket
 before assignment. Never run from BASE. Stop on hold, dirty tree, seed collision or
 HEAD differing from D or upstream. No historical inputs. One Spot VM, 8 logical shards,
-0.276 CPU-hours before overhead, allow 0.5, about 30 minutes to verified upload at
+0.637 CPU-hours before overhead, allow 1, about 45 minutes to verified upload at
 two workers plus setup allowance. Reserve two hours.
+Run ordinary, few, reference, few_slope, extrap and extrap_slope at n=2000,
+4000 draws each. Require >=3724 hits per production law, <3724 per control.
+Report empty extrap separately, expected near .92, descriptive only. Stop on
+missing rows or red, retain evidence. Remove only the BASE smoke adapter when
+porting, preserve both control patches. Run design and smoke before registration.
 
 From plans main check fleet and private monthly ledger. Preview
 `python tools/study_vm.py x424-a --hours 2`, repeat with --launch only when assigned
@@ -43,10 +48,11 @@ SHA256 under a unique create-only object per call via attached identity as in
 guide/study-vm.md. Snapshot before expiry too. Operator downloads and verifies each,
 pushes from separate worktree to x424-study-ckpt with git add -f --sparse.
 On preemption confirm deletion, use new label, restore verified CSVs to empty O
-at same D and repeat supervisor. Existing files skip. Expect 20 files of 100 rows
+at same D and repeat supervisor. Existing files skip. Expect 30 files of 100 rows
 per shard. Registration owner merges on clean D with
 `source "$ENVFILE" && python -m tests.studies.x424 merge "$O"`.
-Keep all rows and failures. Publish declared outputs including manifest to x424-results
+Keep all 24000 rows and failures. Publish rows.parquet, agreement.csv, verdicts.csv,
+manifest and all declared outputs to x424-results
 PR only, use git data API on commit_refs. Never change code or repeat for a better result.
 Apply plan §5. Delete VM and disk on verified receipt.
 
