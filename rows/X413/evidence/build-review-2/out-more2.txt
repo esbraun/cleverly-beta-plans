@@ -1,0 +1,18 @@
+DRTMLE CapabilityError('reduced_mechanism_residual_learner=None takes outcome_learner=, which is a classifier. The reduced regression g_{r,2} has a signed target, so it needs a regressor. Pass a regressor as reduced_mechanism_residual_learner=, such as Line
+LTMLE 5 folds {'ey_regimen[always], visit 1': (2.367, 2.702), 'ey_regimen[never], visit 1': (1445.498, 0.063)} {'ey_regimen[always]': 0.12348736246823816, 'ey_regimen[never]': 0.0}
+    ey_regimen[always] [('poor_overlap', 2.37, 'ey_regimen[always], visit 1')] []
+    ey_regimen[never] [] []
+    ate_regimen[always vs never] [('poor_overlap', 2.37, 'ey_regimen[always], visit 1')] []
+weights {'arm 0': (1378.858, 0.089), 'arm 1': (7.087, 0.809)} {'arm 0': 0.7376544387026971, 'arm 1': 0.635148631314326}
+    ate [('limits_bind', 0.74, 'arm 0'), ('limits_bind', 0.66, 'arm 1'), ('poor_overlap', 7.09, 'arm 1'), ('few_rows', 15.21, 'ate arm')] []
+    ey1 [('poor_overlap', 7.09, 'arm 1'), ('few_rows', 15.21, 'ey1 arm')] []
+    ey0 [('limits_bind', 0.74, 'arm 0')] []
+script 32.45472393326621 2.8720434574529965
+cluster {'arm 0': (25.749, 0.999), 'arm 1': (13.688, 1.541)} {'arm 0': 0.0, 'arm 1': 0.0}
+    ate [('poor_overlap', 1.54, 'arm 1')] []
+    ey1 [('poor_overlap', 1.54, 'arm 1')] []
+    ey0 [] []
+cluster {'arm 0': (25.961, 0.999), 'arm 1': (13.573, 1.846)} {'arm 0': 0.0, 'arm 1': 0.0}
+    ate [('poor_overlap', 1.85, 'arm 1')] []
+    ey1 [('poor_overlap', 1.85, 'arm 1')] []
+    ey0 [] []
