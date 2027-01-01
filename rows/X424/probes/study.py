@@ -1,4 +1,4 @@
-"""Design only until registered. Run as a module after porting."""
+"""Port under the run guard before any registered draw."""
 import csv,sys,time,warnings
 from contextlib import nullcontext
 from pathlib import Path
@@ -10,18 +10,22 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PolynomialFeatures
 from cleverly.estimators import TMLE
-from cleverly.inference import _hidden
+from cleverly.inference import _hidden,results
 from cleverly.utils.quantiles import beta_quantile
 
 R=4000
-laws=('ordinary','few','reference','control')
+laws=('ordinary','few','reference','few_slope','extrap','extrap_slope')
+controls=(3,5)
+
 def design():
     k=3724
     assert beta_quantile(.005,k,R-k+1)>=.92>beta_quantile(.005,k-1,R-k+2)
     p=binom.sf(k-1,R,.95)
-    c=binom.cdf(k-1,R,.909)
-    print(p,c,1-3*(1-p)-(1-c))
-    assert 3*(1-p)+(1-c)<.1
+    c=binom.cdf(k-1,R,.92)
+    e=binom.cdf(k-1,R,.602)
+    family=p**4*c*e
+    print(p,c,e,family,binom.sf(k-1,R,.962))
+    assert family>=.90
     return k
 
 def lr():
@@ -31,30 +35,37 @@ def ix():
     return make_pipeline(PolynomialFeatures(2,interaction_only=True),lr())
 
 def one(j,i,smoke):
-    name=laws[j]
     ref=j==2
+    extra=j>=4
     rng=np.random.default_rng([42481979 if smoke else 42481973,j+1,i,17,91])
-    w=rng.binomial(1,.25,2000)
-    a=rng.binomial(1,.4,2000)
+    w=rng.binomial(1,.5 if extra else .25,2000)
+    a=rng.binomial(1,.5 if extra else .4,2000)
     cell=(w==1)&(a!=int(ref))
-    r=rng.binomial(1,np.where(cell,[.65,.01,.007,.01][j],.9))
-    y=rng.binomial(1,np.where(cell,.22,np.where(ref & (a==1),.10,.05)))
+    r=rng.binomial(1,np.where(cell,[.65,.01,.007,.01,.002,.002][j],.9))
+    Q=np.array([[.01,.30],[.05,.01]]) if extra else (
+        np.array([[.05,.22],[.10,.10]]) if ref else np.array([[.05,.05],[.05,.22]]))
+    y=rng.binomial(1,Q[a,w])
     d=pd.DataFrame(dict(W=w,A=a,R=r,Y=np.where(r,y,np.nan)))
-    with warnings.catch_warnings(record=True) as ws, (
-        patch.object(_hidden,'_ratio_reach',return_value=0.) if j==3 and not smoke else nullcontext()
-    ) as m:
+    ctx=nullcontext()
+    if smoke and not hasattr(_hidden,'_ratio_reach'):
+        if j not in controls:
+            import reset
+            ctx=patch.object(results,'attributable',reset.bind)
+    elif j in controls:
+        ctx=patch.object(_hidden,'_ratio_reach',return_value=0.)
+    with warnings.catch_warnings(record=True) as ws,ctx as m:
         warnings.simplefilter('always')
         e=TMLE(outcome_learner=ix(),treatment_learner=lr(),missingness_learner=ix(),
                cross_fit=False,simultaneous=False,random_state=71,estimands=('par','paf')).fit(
                d,outcome='Y',treatment='A',delta='R',covariates=['W']).single()['paf']
-        if m is not None: assert m.called
+        if j in controls and m is not None: assert m.called
         l,h=e.ci
     return [j,i,e.psi,e.std_error,l,h,r[cell].sum(),(r*y)[cell].sum(),str(e.inference),
             '|'.join(sorted(set(z.category.__name__ for z in ws)))]
 
 def run(o,s):
-    assert 1<=s<=8
-    for j in range(4):
+    assert 1<=s<=8 and hasattr(_hidden,'_ratio_reach')
+    for j in range(len(laws)):
         for b in range(s-1,40,8):
             f=o/f'{j}-{b}.csv'
             if f.exists(): continue
@@ -66,31 +77,41 @@ def run(o,s):
 def merge(o):
     k=design()
     files=list(o.glob('*/*.csv'))
-    assert len(files)==160
-    d=pd.concat([pd.read_csv(f,header=None) for f in files])
+    assert len(files)==240
+    d=pd.concat([pd.read_csv(f,header=None) for f in files],ignore_index=True)
     d.columns='j i psi se lo hi m events status warnings'.split()
-    assert sorted(zip(d.j,d.i))==[(j,i) for j in range(4) for i in range(R)]
+    d=d.sort_values(['j','i'])
+    assert list(zip(d.j,d.i))==[(j,i) for j in range(len(laws)) for i in range(R)]
     assert np.isfinite(d.iloc[:,:8]).all().all() and (d.se>0).all() and (d.lo<=d.hi).all()
-    truth=np.where(d.j==2,1-.0925/.0955,1-.05/.067)
-    d['below']=d.hi<truth
-    d['above']=d.lo>truth
+    d['truth']=np.where(d.j>=4,1-.155/.0925,np.where(d.j==2,1-.0925/.0955,1-.05/.067))
+    d['below']=d.hi<d.truth
+    d['above']=d.lo>d.truth
     d['hit']=~(d.below|d.above)
     d['width']=d.hi-d.lo
     d['seen']=np.select([d.m==0,d.events==0,d.events==d.m],['empty','zeros','ones'],'mixed')
-    print(d.groupby(['j','seen']).agg({'hit':['size','mean'],'below':'sum','above':'sum',
-                                      'width':['mean','median']}))
-    hits=d.groupby('j').hit.sum()
-    print(hits)
-    assert (hits>=k).tolist()==[True,True,True,False]
+    d.to_parquet('rows.parquet',index=False)
+    groups=d.groupby(['j','seen']).agg({'hit':['size','sum','mean'],'below':'sum','above':'sum',
+                                       'width':['mean','median']})
+    groups.to_csv('agreement.csv')
+    print(groups)
+    v=d.groupby('j').agg(hits=('hit','sum'),below=('below','sum'),above=('above','sum'),
+                        length=('width','mean'),median=('width','median'))
+    v['law']=laws
+    v['lower']=[beta_quantile(.005,h,R-h+1) if h else 0. for h in v.hits]
+    v['clear']=(v.hits>=k)==~v.index.isin(controls)
+    v.to_csv('verdicts.csv')
+    print(v)
+    assert v.clear.all()
 
 if __name__=='__main__':
     mode,*args=sys.argv[1:]
     if mode=='smoke':
         design()
         t=time.process_time()
-        for j in range(4):
+        for j in range(len(laws)):
             for i in range(10): one(j,i,True)
-        print(time.process_time()-t)
+        seconds=time.process_time()-t
+        print(seconds,seconds*400/3600)
     elif mode=='run': run(Path(args[0]),int(args[1]))
     elif mode=='merge': merge(Path(args[0]))
     else: raise ValueError(mode)
