@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: stopped at feasibility.
+- State: closing refuted by the [independent review](review.md); plan open.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: keep the cap or revisit the scope.
-- Next step: recommend closing with the existing X385 warning.
+- Open decisions: none.
+- Next step: after the S1 and S2 rows, plan the counted union of the review.
 
 ## Log
 
