@@ -1,4 +1,0 @@
-as fitted 94 96 0.934416 +1.77
-halfway higher 85 96 0.915675 -1.07
-highest 84 96 0.849877 +0.69
-This interval check may take 15 minutes. Consider increasing n_jobs= or reducing n_draws=.

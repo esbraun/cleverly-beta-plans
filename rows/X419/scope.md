@@ -1,6 +1,6 @@
 # X419: withhold an ATT or ATC interval when no one can be in its group
 
-Found by the second plan review of [X412](../X412/independent-plan-review-2.md), finding 2, and checked on 2026-12-31 at cleverly-tmle `83bee4ba`.
+Found by the second plan review of [X412](../../archive/closed/2027-01-01-X412.md), finding 2, and checked on 2026-12-31 at cleverly-tmle `83bee4ba`.
 
 **What happens.** The effect among the treated (ATT) weights people by their fitted chance of treatment. When the treatment model gives everyone a chance of exactly 0, that weight is 0 in total. The fit still shows an interval. The same holds for the ATC with chances of 1. A majority-class learner does this on any data where one arm is the smaller one, and a tree or another classifier that returns 0 for everyone would too.
 

@@ -98,46 +98,42 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
 
 The row thread chooses the machine when writing the brief. Put the placement, measured rate,
 estimated time to a pushed result and any fallback reason at the top. Include queue, setup,
-checkpoint and merge time. Compare the three places.
+checkpoint and merge time.
 
-**Take the place that reaches a pushed result soonest** (Eric, 2026-12-30: use cloud runners and local compute
-as well as Google). When two finish within two hours of each other, take the earlier in this list, because Google
-costs money. This holds for every row, wherever it was built.
+**Take whichever of the first two places reaches a pushed result soonest.** When they finish within two hours of each
+other, take cloud runners. The local machine is no alternative to them (Eric, 2027-01-01: Google "instead of the
+laptop"). This holds for every row, wherever it was built.
 
 1. **Cloud runners**, for any Python study whose driver shards. Up to eight shards for one study by default. No
    shard over about 12 hours, and none that needs more memory than the runner has.
-2. **Local Study queue**, for R phases, checks on Windows and studies that cannot be split. Builds run on the same
-   machine and memory is short, so a Python study starts there only when it leaves the builds enough. Leave started
-   assignments in place.
-3. **Google Compute Engine (Spot)**, for long or memory-heavy shards, or when no cloud runner is free. Use the
+2. **Google Compute Engine (Spot)**, for R phases, long or memory-heavy shards, studies that cannot be split but
+   finish within about 11 hours, or when no cloud runner is free. Use the
    [VM guide](study-vm.md) and its [cost policy](study-vm.md#cost-policy) for private access, the shared monthly
    limit, wave sizing, artifact review and cleanup. The coordinator assigns one operator to reserve the wave and one
-   runner per shard. Never launch from public CI. Over the monthly cap, use the other two places or ask Eric.
+   runner per shard. Never launch from public CI. Over the monthly cap, use a cloud runner or ask Eric.
+3. **Local machine**, only for a check that must run on Windows. Work that neither other place can run goes to
+   Eric as a question. Leave started assignments in place.
 
 Independent shards of one study may be split over places when that finishes soonest and the driver's merge accepts
-it. Each shard still runs on one machine from start to finish.
+it. **Once a shard has started anywhere, its index and split stay fixed through every retry.** It stays on its machine,
+or resumes from its last verified checkpoint on a machine of the same type when that one is lost. Only work that has
+provably not started may be split anew.
 
-- **R phases run locally**, always: R package downloads are blocked in the cloud. They never block
-  a merge, so they queue behind every Python item that gates one.
+- **R phases run on Google**, in the study's own Docker image ([setup](study-vm.md#r-phases)). Cloud runners
+  cannot download R packages. R phases never block a merge, so they queue behind every Python item that gates one.
 - **Measure throughput, not cores.** Convert the smoke into replicates (or cells) per hour on each
   machine. Core counts mislead: item 62 ran at about 5 replicates an hour while Windows held it on
   the E-cores and about 25 to 30 an hour once unthrottled, and its pilot's CPU-hours were a
-  quarter of the laptop's measured cost. Use the latest local rate the local Study queue thread
-  recorded for a comparable study, and a cloud smoke for the cloud rate; when one is missing,
-  smoke a few replicates there first.
+  quarter of the laptop's measured cost. Use the latest rate recorded there for a
+  comparable study, or smoke a few replicates there first.
 - **Codex Cloud and Claude Cloud estimates.** For balanced shards divide the work by the sum of
   the runners' measured rates. For uneven shards use the slowest finish. Allow about an hour
   per runner to set up, register and push. A driver with `--shard` (for example
-  `continuous-time-longitudinal`) splits across runners; use up to four by default, and more when
-  the coordinator agrees. A runner whose own share would take over 12 hours is too exposed to
+  `continuous-time-longitudinal`) splits across runners, one shard each: up to eight by default, and
+  more when the coordinator agrees. A runner whose own share would take over 12 hours is too exposed to
   restarts and session limits. Shard it further or evaluate the fallback routes above.
-- **Local estimate:** the wait for the items ahead in the Study queue (their ETAs; one heavy job
-  runs at a time), plus the wait for a launch, plus the work divided by the local rate. The launch
-  wait is zero when the local Study queue thread can start the job itself. When a step needs
-  Eric's hands (auto mode refuses PowerShell steps, or the machine is asleep), count the time to
-  his next morning, about 8 AM Pacific, and say in the brief which step needs him.
 - **Google estimate:** the wait for an operator, plus the slowest shard's work divided by one
-  VM's measured rate, plus an hour per VM for boot, setup and upload. At most three VMs run at
+  VM's measured rate, plus an hour per VM for boot, setup and upload. At most eight VMs run at
   once, so later waves add their own time. Without a Google smoke, use the Claude Cloud rate
   for eight cores as a conservative stand-in.
 - **Budget from a smoke, not from `run.log`.** The wall time in a committed `run.log` can come from
@@ -146,10 +142,12 @@ it. Each shard still runs on one machine from start to finish.
 - **Check at the first checkpoint.** The runner or the queue thread compares its measured rate
   with the brief's. When the run is on track to finish more than 50% later than estimated
   (throttling, a sleeping laptop, repeated restarts), it tells the row thread, which re-estimates.
-  Only shards that have not started move; a started shard finishes where it started, so one
-  shard's results never mix two machines.
+  Only shards that have not started move ([the rule](#where-a-study-runs)).
 
 ## The local Study queue
+
+Since 2027-01-01 the queue takes only checks that must run on Windows, and the items that had already started.
+The rules for Python and R phases below are for those.
 
 The local thread owns the local queue. A local item is a file,
 `queue/<n>.md`, with: row and study; branch and commit; the full command with
@@ -389,7 +387,7 @@ A study validates an estimator, never a nuisance learner
 - `npcausal` 0.1.0: `nsplits=1` trains on an empty set.
 - `survtmle` CRAN 1.1.1: call `method="mean"` once per arm with `trtOfInterest`.
 - KernSmooth binning ties can differ by one bit between R and Python.
-- R package downloads are blocked in the cloud, so R runs go to the local queue.
+- R package downloads are blocked on cloud runners, so R runs go to [Google](study-vm.md#r-phases).
 - A pending comparator sets `pending_reference=` and `pending_reason=` on the `StudyRecord`; the
   fast tier asserts the pending state. Until its run lands, docs call the evidence "Python
   property evidence, comparator runs pending".

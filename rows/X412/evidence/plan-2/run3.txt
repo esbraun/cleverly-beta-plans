@@ -1,6 +1,0 @@
-== opposite: data sets 12, usable 12, true coverage 0.750 []
-  fitted    n= 12 covers 10/50/90%: [92.  94.  95.3]
-  high half n= 12 covers 10/50/90%: [87.5 90.7 93.2]
-  high      n= 12 covers 10/50/90%: [78.7 82.3 84.6]
-  lowest    10/50/90%: [78.7 82.3 84.6]  under 90: 12 of 12; as fitted under 90: 0
-  group {1: {'people': 5002, 'expected': 440.18, 'followers': 433, 'events': 325, 'L': 0.71, 'U': 0.79}, 0: {'people': 4998, 'expected': 439.82, 'followers': 448, 'events': 124, 'L': 0.24, 'U': 0.32}} | failed 0 withheld 0 | s per check 267.3 | 

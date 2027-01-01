@@ -3,7 +3,7 @@ priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
 status: plan final (rev 3), waits for its build; statistical, takes in X357, X391 and X406, and the caution for the laws of X395
 owner: cloud thread "Plan named cautions for results"
-next: build [the plan](plan.md). The build waits for X352, X385 and X392, and the merge for X412
+next: build [the plan](plan.md). The build waits for X385. X352, X392 and X412 are on main
 ---
 
 ## Log

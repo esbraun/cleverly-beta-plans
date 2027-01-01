@@ -27,7 +27,7 @@ file the table names.
 
 ### Cautions in place of the support label (Eric, 2026-12-31, top priority)
 
-X412, X413 and X414 go before everything else, the S1 rows included. X412 and X413 are planned side by side. X413 merges after X412, and X414 after X413. The rule, and what no longer starts, is in [guide/cautions.md](guide/cautions.md).
+X413 and X414 go before everything else, the S1 rows included. X412 is done, so X413 can merge. X414 merges after X413. The rule, and what no longer starts, is in [guide/cautions.md](guide/cautions.md).
 
 ### External follow-up audit (priority, 2026-12-19)
 
