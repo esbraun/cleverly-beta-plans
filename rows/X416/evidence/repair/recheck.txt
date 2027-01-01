@@ -1,0 +1,15 @@
+flags 2M main 0.031
+flags 2M build 0.04
+flags 2M vector 0.004
+zero paused
+resume complete complete
+merge [None, 2, None, None, None, None]
+read after a kill: ok {'cov': Counts(n=5, w=0, h=5, k=1)}
+sealed root, torn history write: ValueError: Checkpoint mismatch: missing [], repeated [], foreign ['.attempts.json.abcdefgh.tmp'].
+merge on another machine type: ok [(Task(label='a', cell='c', replicate=0, request=b'{"coordinates":{"i":0},"options":{},"phase":"p","recipe":"r","scenarios":["f/c"],"seed":0,"stream":
+20 of 1000 withheld passes, one more lost fails: True False
+ban, all hits: passes, one loss fails: True False
+split rule 231 wrong 0
+plan 50k 2.7
+keys 0.03
+exit 0
