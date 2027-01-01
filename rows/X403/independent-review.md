@@ -34,3 +34,7 @@ It makes 13 replacements of `.repeats` by `._repeats` in 6 files and nothing els
 ## Studies
 
 No study needs a rerun. The change moves no fitted value, and every study reader now gets the records it had.
+
+## Reading of the repair
+
+e2f757a2 was read by a second reviewer: one major, which the build had too. A test in `tests/e2e/test_sensitivity_and_validation.py` still passed the old field name; my selection of end-to-end tests had not run it. Repaired in 7a5fe794, 119 tests of that file pass. Everything else is clear.
