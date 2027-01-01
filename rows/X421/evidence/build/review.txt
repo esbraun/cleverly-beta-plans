@@ -1,0 +1,15 @@
+0 500 psi gap/SE 1.4e-06 SE after the n factor 1.8e-06 kish gap 2.1e-04 rows equal True status equal True warnings equal True curve len 560
+1 500 psi gap/SE 1.1e-06 SE after the n factor 2.2e-06 kish gap 1.3e-04 rows equal True status equal True warnings equal True curve len 560
+2 500 psi gap/SE 1.9e-06 SE after the n factor 3.3e-06 kish gap 1.2e-04 rows equal True status equal True warnings equal True curve len 560
+3 500 psi gap/SE 8.0e-07 SE after the n factor 2.4e-06 kish gap 1.1e-04 rows equal True status equal True warnings equal True curve len 560
+4 500 psi gap/SE 1.4e-08 SE after the n factor 1.8e-08 kish gap 8.7e-07 rows equal True status equal True warnings equal True curve len 560
+5 500 psi gap/SE 3.0e-07 SE after the n factor 5.4e-07 kish gap 2.0e-05 rows equal True status equal True warnings equal True curve len 560
+6 980 psi gap/SE 6.7e-06 SE after the n factor 5.4e-06 kish gap 3.1e-04 rows equal True status equal True warnings equal True curve len 1040
+7 980 psi gap/SE 2.4e-06 SE after the n factor 4.8e-06 kish gap 7.0e-04 rows equal True status equal True warnings equal True curve len 1040
+8 980 psi gap/SE 3.7e-06 SE after the n factor 4.0e-06 kish gap 7.9e-04 rows equal True status equal True warnings equal True curve len 1040
+9 980 psi gap/SE 1.2e-06 SE after the n factor 6.2e-06 kish gap 4.8e-04 rows equal True status equal True warnings equal True curve len 1040
+10 980 psi gap/SE 1.3e-05 SE after the n factor 9.8e-06 kish gap 3.4e-03 rows equal True status equal True warnings equal True curve len 1040
+11 980 psi gap/SE 1.3e-06 SE after the n factor 2.5e-06 kish gap 1.7e-04 rows equal True status equal True warnings equal True curve len 1040
+16 980 deletion: DataError the dose interval [1, 4] must lie inside the observed dose range [1.15036, 4]: the fitted densi | padded: DataError the dose interval [1, 4] must lie inside the observed dose range among rows with positive weigh
+17 980 deletion: DataError the dose interval [1, 4] must lie inside the observed dose range [1.06673, 4]: the fitted densi | padded: DataError the dose interval [1, 4] must lie inside the observed dose range among rows with positive weigh
+18 980 deletion: DataError the dose interval [1, 4] must lie inside the observed dose range [1.09204, 4]: the fitted densi | padded: DataError the dose interval [1, 4] must lie inside the observed dose range among rows with positive weigh

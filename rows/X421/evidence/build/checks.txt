@@ -1,0 +1,40 @@
+static
+E   FileNotFoundError: [Errno 2] No such file or directory: 'tmle/tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'tmle/tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+SKIPPED [1] tests/unit/test_lean_checkout.py:74: a lean checkout cannot measure the files it leaves out
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 12412 passed, 1 skipped in 153.71s (0:02:33)
+basefailed
+E   FileNotFoundError: [Errno 2] No such file or directory: 'base/tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'base/tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 86 deselected in 17.67s
+alllint
+All checks passed!
+allformat
+3471 files already formatted
+mypy
+Success: no issues found in 418 source files
+guards
+77 passed, 310 deselected in 14.67s
+secondary
+95 passed, 201 deselected in 17.46s
+core
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+29 passed, 3 deselected, 5 warnings in 143.04s (0:02:23)
+nearest
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'weights'
+FAILED tests/unit/test_continuous_msm_weighted_fluctuation.py::test_a_zero_density_on_a_row_with_a_zero_numerator_gives_no_nan
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 185 passed, 3 deselected, 6 warnings in 51.09s
+basemsm
+1 passed in 0.33s
+fixed
+18 passed in 8.05s
+fixedtype
+Success: no issues found in 418 source files
+routes
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+458 passed, 4 deselected, 21 warnings in 81.73s (0:01:21)
