@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Report the tilted bounds that are withheld with few responders](scope.md)
-status: plan rev 4 waiting for independent review; statistical
+status: plan rev 4 cleared, builds after X424; statistical
 owner: local builds (plan)
-next: independent reading of [rev 4](plan.md); builds after X424
+next: build [rev 4](plan.md) after X424, with multi_tree as a reported cell of the study
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: independent reading of [rev 4](plan.md); builds after X424
 - 2027-01-01: Plan rev 3 stopped: with the rule of X424, tilted attributable fractions still miss, 174 of 386 restored intervals in the law ref_p2, 35 of 247 where the reference group has no responder. Rev 2's wider rule covered 386 of 386 with intervals about three times as long. Chosen for now: restore PAR only (385 of 387 restored, 1,998 of 2,000 overall) and keep the PAF withheld, as today.
 - 2027-01-01: [reading of rev 3](independent-plan-review-rev3.md): the misses come from removing the initial prediction in place of the targeted one. The corrected formula covers 77 of 77 restored PAF intervals in `ref_p2`.
 - 2027-01-01: [Plan rev 4](plan.md) gives back both the PAR and the PAF with the rule of X424 rev 3: in ref_p2 the PAF covers 299 of 300 (main 273) and all 58 intervals given back.
+- 2027-01-01: Plan rev 4 and its study design are cleared, 0 blockers, 0 majors, 3 minors.

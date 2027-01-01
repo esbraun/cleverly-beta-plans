@@ -1,0 +1,15 @@
+0 500 psi gap/SE 1.2e-01 SE after the n factor 1.2e-01 kish gap 2.0e+01 rows equal False status equal True warnings equal True curve len 560
+1 500 psi gap/SE 1.4e-01 SE after the n factor 1.4e-01 kish gap 2.2e+01 rows equal False status equal True warnings equal True curve len 560
+2 500 psi gap/SE 1.4e-02 SE after the n factor 6.1e-02 kish gap 2.0e+01 rows equal False status equal True warnings equal True curve len 560
+3 500 psi gap/SE 5.2e-02 SE after the n factor 5.1e-02 kish gap 1.9e+01 rows equal False status equal True warnings equal True curve len 560
+4 500 psi gap/SE 1.2e-01 SE after the n factor 8.6e-02 kish gap 2.2e+01 rows equal False status equal True warnings equal True curve len 560
+5 500 psi gap/SE 7.2e-02 SE after the n factor 1.4e-01 kish gap 2.4e+01 rows equal False status equal True warnings equal True curve len 560
+6 980 psi gap/SE 8.4e-02 SE after the n factor 2.1e-02 kish gap 1.9e+01 rows equal False status equal True warnings equal True curve len 1040
+7 980 psi gap/SE 1.3e-01 SE after the n factor 6.7e-02 kish gap 1.8e+01 rows equal False status equal True warnings equal True curve len 1040
+8 980 psi gap/SE 3.3e-02 SE after the n factor 4.0e-02 kish gap 1.2e+01 rows equal False status equal True warnings equal True curve len 1040
+9 980 psi gap/SE 7.4e-02 SE after the n factor 1.7e-01 kish gap 2.0e+01 rows equal False status equal False warnings equal False curve len 1040
+10 980 psi gap/SE 2.3e-01 SE after the n factor 1.0e-02 kish gap 2.2e+01 rows equal False status equal False warnings equal False curve len 1040
+11 980 psi gap/SE 5.7e-02 SE after the n factor 6.3e-02 kish gap 2.1e+01 rows equal False status equal True warnings equal True curve len 1040
+16 980 deletion: DataError the dose interval [1, 4] must lie inside the observed dose range [1.15036, 4]: the fitted densi | padded: fits
+17 980 deletion: DataError the dose interval [1, 4] must lie inside the observed dose range [1.06673, 4]: the fitted densi | padded: fits
+18 980 deletion: DataError the dose interval [1, 4] must lie inside the observed dose range [1.09204, 4]: the fitted densi | padded: fits

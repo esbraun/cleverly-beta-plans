@@ -1,0 +1,160 @@
+docs/architecture-invariants.md 33 same ### Theory and comparators
+docs/architecture-invariants.md 86 same ### Option defaults keep the shipped code path
+docs/architecture-invariants.md 1099 same ## Weights, bounds, and sensitivity
+docs/roadmap.md 229 same ## Eligibility
+docs/roadmap.md 368 same ## Definition of done
+docs/technical-reference/dose-response.md 93 same ## Influence function and remainder
+docs/technical-reference/dose-response.md 126 same With one nuisance inconsistent the remainder is first order. The estimate stays consistent, and the
+docs/technical-reference/dose-response.md 277 same `CausalStudy.identify(DoseResponseCurve(curve))` binds the declaration to a `PointTreatment`
+docs/technical-reference/dose-response.md 289 same restriction. Its remainder condition is the product form above.
+docs/technical-reference/dose-response.md 323 same | `rows` | rows whose observed dose gets a nonzero weight |
+docs/technical-reference/dose-response.md 329 same | `below_floor` | whether `kish`, or `rows`, is below `DoseResponse.support_floor` (default 60) |
+docs/technical-reference/longitudinal-tmle.md 1314 same **The grid of the density route.** The pooled-hazard fit gives each row a probability for each
+docs/technical-reference/longitudinal-tmle.md 1338 same explicit `density_bins=` sets the requested count. The analyst chooses and
+docs/development/testing-strategy.md 140 same ## What belongs in the fast suite
+docs/development/testing-strategy.md 315 same ## Choose affected studies
+docs/development/method-benchmarking.md 680 same ### When a study reruns
+docs/development/method-benchmarking.md 713 same and a **Recorded before** note in its method-evidence section; its labels, verdicts and grid row
+src/cleverly/data/weighting.py 151 same towards :math:`n`.  Under the i.i.d.-weights model that is correct: drawing a zero weight
+src/cleverly/estimators/dose_response.py 1109 same raise DataError(
+src/cleverly/data/validate.py 607 same def check_weights(weights: np.ndarray | None, n: int, name: str = "weights") -> FloatArray:
+src/cleverly/learners/density.py 163 same def default_density_bins(n: int) -> int:
+src/cleverly/dose_response.py 541 same def influence_curve(
+src/cleverly/dose_response.py 670 same def cap_score_weight(
+src/cleverly/estimators/dose_response.py 541 same parameter_keys: dict[str, Any] = field(default_factory=dict, compare=False)
+src/cleverly/estimators/dose_response.py 670 same ----------
+tests/studies/dose_response.py 541 same error = group["estimate"] - group["truth"]
+src/cleverly/data/weighting.py 138 same is a convention with two deliberate effects.
+src/cleverly/data/weighting.py 153 same 
+src/cleverly/_inference_status.py 1953 same "low_dose_support_plugin": StatusRecord(
+src/cleverly/inference/influence.py 3934 changed )
+src/cleverly/msm.py 1175 same if data.two_phase is not None:
+src/cleverly/longitudinal/msm.py 1175 same enters beside the weighted bracket, on the outcome scale.
+src/cleverly/learners/density.py 2568 same mask = None if fit_mask is None else np.asarray(fit_mask, dtype=bool).reshape(-1)
+src/cleverly/estimators/dose_response.py 1080 same def dose_response_preflight(data: CausalData, curve: DoseResponse) -> None:
+src/cleverly/estimators/dose_response.py 1143 same raise CapabilityError(
+src/cleverly/estimators/dose_response.py 1878 same def _prepared(
+src/cleverly/estimators/dose_response.py 1917 same breaks = density_breaks(edges)
+src/cleverly/dose_response.py 908 same def node_kish(rows: int, pair_weights: FloatArray, inverse_sum: float) -> float:
+src/cleverly/dose_response.py 944 same def support_from(
+src/cleverly/estimators/dose_response.py 908 same 
+src/cleverly/estimators/dose_response.py 944 same "score": np.asarray(self.scores, dtype=float),
+src/cleverly/learners/density.py 1769 same def _grid(
+src/cleverly/learners/density.py 2305 same sample_weight = np.asarray(weights, dtype=float).reshape(-1)
+src/cleverly/learners/density.py 2347 same def fit_on(rows: IntArray) -> Learner:
+src/cleverly/learners/density.py 2563 same del weights
+src/cleverly/learners/density.py 2600 same target = (index == bins[source]).astype(float)
+src/cleverly/msm.py 1174 same doses = np.asarray(data.treatment, dtype=float)
+src/cleverly/msm.py 1181 same return MSMRule.build(msm.doses[0], msm.doses[-1], breaks, msm.nodes_per_piece)
+src/cleverly/longitudinal/msm.py 1174 same ``tuner_terms`` is each cell's already weighted tuner term (:func:`_tuning_terms`).  It
+src/cleverly/longitudinal/msm.py 1181 same "ikp,ik->ip",
+src/cleverly/estimators/_strata.py 524 same full = msm_rule(msm, data, density_bins)
+src/cleverly/msm.py 1419 same rule = msm_rule(msm, data, density_bins)
+src/cleverly/msm.py 1488 same rule = msm_rule(msm, data, density_bins)
+src/cleverly/msm.py 2044 same rule = msm_rule(msm, data, density_bins)
+src/cleverly/longitudinal/msm.py 1419 same outcome_block(
+src/cleverly/longitudinal/msm.py 1488 same scaler: OutcomeScaler,
+src/cleverly/estimators/_nuisance.py 2999 same declared = tuple(float(atom) for atom in atoms)
+src/cleverly/estimators/_nuisance.py 3049 same fit_mask=none,
+src/cleverly/estimators/_nuisance.py 3279 same phase_two = np.asarray(data.weights > 0.0) if data.two_phase is not None else None
+src/cleverly/estimators/_nuisance.py 3390 same data.weights,
+src/cleverly/estimators/_nuisance.py 3411 same fit_mask=phase_two,
+src/cleverly/estimators/_nuisance.py 4253 same plan_conditional_density(
+src/cleverly/estimators/_nuisance.py 4418 same index = _atom_index(a, tuple(float(atom) for atom in data.dose_atoms))
+src/cleverly/estimators/_nuisance.py 4447 same fit_mask=none,
+src/cleverly/estimators/_nuisance.py 5126 same layout = NodeLayout(
+src/cleverly/estimators/_nuisance.py 5135 same inputs = joint_density_inputs(layout, (), (), n_bins=density_bins)
+src/cleverly/estimators/two_phase.py 908 same user = np.ones(n) if weights is None else np.asarray(column_array(filled, weights))
+src/cleverly/estimators/two_phase.py 927 same prepared = replace(built.with_weights(pass_weights, estimated=False), two_phase=record)
+src/cleverly/estimators/two_phase.py 1276 same def cohort_folds(estimator: TMLE, data: CausalData) -> tuple[Any, int]:
+src/cleverly/estimators/two_phase.py 1837 same first_engine, data.with_weights(indicator * user / initial, estimated=False)
+src/cleverly/estimators/two_phase.py 1852 same second_data = data.with_weights(indicator * user / sampling, estimated=False)
+src/cleverly/longitudinal/sequential.py 1549 same def preflight_mechanism_support(
+src/cleverly/longitudinal/sequential.py 1632 same def preflight_declared_doses(
+src/cleverly/longitudinal/sequential.py 1677 same refuse_component_atoms(
+src/cleverly/longitudinal/sequential.py 1722 same density_bins if density_bins is not None else default_density_bins(continuous.size)
+src/cleverly/longitudinal/sequential.py 2413 same at_risk = fit_masks.uncensored[:, time - 1] & fit_masks.event_free[:, time - 1]
+src/cleverly/longitudinal/sequential.py 2518 same nominal_folds=nominal,
+src/cleverly/longitudinal/sequential.py 3268 same if ratio == "density" and atoms:
+src/cleverly/longitudinal/sequential.py 3311 same groups=data.cluster,
+src/cleverly/longitudinal/sequential.py 3638 same layout, branches, owners, targets, evaluations = _mixed_node_inputs(data, plans, time, at_risk)
+src/cleverly/longitudinal/sequential.py 3691 same layout = NodeLayout(
+src/cleverly/interventions/policy.py 3145 same def recorded_dose_rows(data: CausalData) -> BoolArray:
+src/cleverly/interventions/policy.py 3248 same everyone = recorded_dose_rows(data)
+src/cleverly/interventions/policy.py 3259 same _refuse_undeclared_atoms(
+src/cleverly/interventions/policy.py 3281 same def check_declared_atoms(
+src/cleverly/interventions/policy.py 4717 same _warn_outside_support(label, branch.cap, columns[-1][everyone], a[everyone])
+src/cleverly/interventions/policy.py 5289 same refuse_component_atoms(
+src/cleverly/interventions/policy.py 5496 same bins = density_bins if density_bins is not None else default_density_bins(continuous)
+src/cleverly/interventions/policy.py 5520 same layout = NodeLayout(
+src/cleverly/interventions/policy.py 5584 same inputs = joint_density_inputs(layout, branches, evaluations, n_bins=n_bins)
+src/cleverly/interventions/policy.py 5720 same _warn_outside_support(label, branch.cap, shifted[rows, column], a[rows])
+src/cleverly/interventions/policy.py 5953 same def _warn_outside_support(
+src/cleverly/interventions/policy.py 6344 same check_observed_support(
+src/cleverly/interventions/policy.py 6364 same f"{', '.join(labels)}: {reason}, so positivity fails by declaration.",
+src/cleverly/interventions/joint_density.py 968 same return np.unique(np.quantile(distinct, levels, method="inverted_cdf"))
+src/cleverly/interventions/joint_density.py 1443 same def joint_density_inputs(
+src/cleverly/interventions/joint_density.py 1478 same cells = layout.cells()
+src/cleverly/interventions/joint_density.py 1520 same requests = _Requests(layout, [{} for _ in doses], [{} for _ in doses])
+src/cleverly/interventions/joint_density.py 1624 same inputs = joint_density_inputs(layout, branches, evaluations, n_bins=n_bins, fit_rows=fit_rows)
+src/cleverly/interventions/joint_density.py 1698 same density, report, predicted_values = fit_conditional_density(
+src/cleverly/interventions/joint_density.py 1953 same preflight_conditional_densities(
+src/cleverly/interventions/joint_density.py 2000 same plan_conditional_density(
+src/cleverly/_ratio_route.py 175 same if not policy_dose:
+src/cleverly/_ratio_route.py 183 same return RatioRoute("classifier", POLICY_DOSE)
+src/cleverly/_support.py 7180 same core = default_density_bins(data.n)
+src/cleverly/learners/density.py 1811 same def _table_at(
+src/cleverly/learners/density.py 1844 same 
+src/cleverly/learners/density.py 1904 same grid = _grid(a, mask, n_bins, None, name)
+src/cleverly/learners/density.py 1943 same _PREDICTION_PER_BIN = 6
+src/cleverly/learners/density.py 2075 same mask = None if fit_mask is None else np.asarray(fit_mask, dtype=bool).reshape(-1)
+src/cleverly/learners/density.py 2099 same retained += a.size * grid.n_total * 8 + cost.kept
+src/cleverly/learners/density.py 2121 same grid = _grid(treatment, mask, n_bins, edges, name, occupied)
+src/cleverly/estimators/dose_response.py 2124 same mechanism, reading, kept = density_fit_memory(
+src/cleverly/estimators/tmle.py 6908 same mechanism, reading, kept = density_fit_memory(
+src/cleverly/interventions/joint_density.py 1644 same preflight_conditional_densities(
+src/cleverly/interventions/joint_density.py 1953 same preflight_conditional_densities(
+src/cleverly/longitudinal/_baseline_memory.py 159 same def _density_bytes(estimator: Any, data: Any) -> tuple[int, int]:
+src/cleverly/longitudinal/_baseline_memory.py 195 same 
+src/cleverly/longitudinal/_memory_guard.py 2754 same def refined_bins(data: Any, nominal: int) -> int:
+src/cleverly/longitudinal/_memory_guard.py 2789 same return most
+src/cleverly/longitudinal/_memory_guard.py 3002 same bins = refined_bins(data, int(estimator.density_bins or default_density_bins(n)))
+src/cleverly/estimators/base.py 942 changed def split_plan(self) -> SplitPlan:
+src/cleverly/estimators/base.py 1258 changed def contrast(
+src/cleverly/estimators/serialize.py 63 same def _saved_result_classes() -> tuple[type, ...]:
+src/cleverly/estimators/serialize.py 322 same def dumps(result: Any) -> bytes:
+src/cleverly/estimators/serialize.py 347 same def loads(blob: bytes) -> Any:
+src/cleverly/inference/bootstrap.py 153 same sample = data.subset(index)
+src/cleverly/inference/bootstrap.py 788 same def bootstrap_indices(
+src/cleverly/estimators/tmle.py 2705 same if data.treatment_kind == "vector" or data.is_continuous_treatment:
+src/cleverly/estimators/tmle.py 2708 same )
+src/cleverly/longitudinal/estimator.py 8989 same if data.has_continuous_node:
+src/cleverly/longitudinal/estimator.py 8993 same known = set(_known_factors(data))
+src/cleverly/estimators/dose_response.py 1150 same raise CapabilityError(
+src/cleverly/estimators/dose_response.py 1160 same if data.cluster is not None:
+tests/studies/evidence/registry.py 645 same def property_record_files(record: StudyRecord) -> tuple[str, ...]:
+tests/studies/evidence/registry.py 652 same def registered() -> tuple[StudyRecord, ...]:
+tests/studies/_two_phase_tmle_law.py 443 same arguments: dict[str, Any] = {**common, "phase_two": "C", "phase_one": _phase_one(family)}
+tests/studies/_two_phase_tmle_law.py 459 same return Planned(_base(family, kept, seed), kept, {**common, "weights": "w"}, float(pi.min()))
+src/cleverly/estimators/_nuisance.py 3279 same phase_two = np.asarray(data.weights > 0.0) if data.two_phase is not None else None
+tests/studies/working_model_few_events_law.py 189 same if law.weighted:
+tests/studies/working_model_few_events_law.py 190 same frame["weight"] = rng.lognormal(0.0, 0.5, law.n)
+tests/studies/structural_nested_mean_properties.py 285 same result = estimator.fit(
+tests/studies/structural_nested_mean_laws.py 62 same #: The known observation weight of ``S2W``: ``w = 0.5 + 1.5 W``.  The weights are 0.5 and 2.
+tests/studies/hazard_time_varying_multinode_law.py 317 same """The law as data: one row per support point, its probability in ``wt``."""
+tests/studies/hazard_time_varying_multinode_law.py 323 same """``n`` independent units, in the layout of :meth:`exact_frame` without ``wt``."""
+tests/studies/longitudinal_sdr_properties.py 611 same def weighted_fit(frame: pd.DataFrame) -> Any:
+tests/studies/longitudinal_sdr_properties.py 620 same ).fit(frame, weights="obs_weight", **COLUMNS)
+tests/studies/sequential_baselines_properties.py 428 same if law == "D2" and estimator in ("ice", "hajek"):
+tests/studies/sequential_baselines_properties.py 430 same label = f"{estimator}_d2w_static_12"
+tests/studies/point_survival_common.py 176 same DOSE = Scenario("dose", 5, dose="discrete", grid=(1.0, 2.0, 3.0, 4.0, 5.0))
+docs/development/method-benchmarking.md 680 same ### When a study reruns
+docs/development/method-benchmarking.md 713 same and a **Recorded before** note in its method-evidence section; its labels, verdicts and grid row
+src/cleverly/estimators/dose_response.py 961 same def dose_support_report(result: DoseResponseResult) -> DoseResponseSupportReport:
+src/cleverly/estimators/dose_response.py 1018 same def dose_nuisance_report(result: DoseResponseResult) -> Any:
+src/cleverly/estimators/dose_response.py 2336 same )
+src/cleverly/estimators/targeting.py 207 same def _negligible_bar(n: int) -> float:
+src/cleverly/estimators/targeting.py 2906 same negligible = _negligible_bar(data.n)
+src/cleverly/riesz/direct.py 273 same dictionaries = []
+src/cleverly/riesz/dictionary.py 213 same def _ecdf(knots: FloatArray, values: FloatArray) -> FloatArray:
+src/cleverly/riesz/min_distance.py 128 same def penalty_level(n: int, p: int, c1: float, c2: float) -> float:

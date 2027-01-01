@@ -1,0 +1,8 @@
+20 2019599 True refused, retry 13 955320
+20 2019599 False refused, retry 13 955320
+20 2019601 True accepted
+20 2019601 False accepted
+12 835407 True refused, retry 7 354816
+12 835407 False refused, retry 7 354816
+12 835409 True accepted
+12 835409 False accepted
