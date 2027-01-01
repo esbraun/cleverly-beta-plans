@@ -1,0 +1,29 @@
+base/src/cleverly/__init__.py
+Traceback (most recent call last):
+  File "/home/user/x385b/plans/rows/X385/replay/replay.py", line 320, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/x385b/plans/rows/X385/replay/replay.py", line 282, in main
+    return run(jobs)
+  File "/home/user/x385b/plans/rows/X385/replay/replay.py", line 253, in run
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        [sys.executable, __file__, stage, s["study"], s["start"]], check=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/root/.local/share/uv/python/cpython-3.13.7-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/user/x385b/env/bin/python', '/home/user/x385b/plans/rows/X385/replay/replay.py', 'screen', 'projection-thin-cells', '0']' died with <Signals.SIGXCPU: 24>.
+base/src/cleverly/__init__.py
+projection-thin-cells on 3600 689.88
+base/src/cleverly/__init__.py
+projection-thin-cells off 3600 26.19
+COMPLETE projection-thin-cells-0 3600 153
+STOPS 5
+{"study": "few-cluster-cross-fitted-ltmle", "stage": "few-cluster-cross-fitted-ltmle-400 pair", "error": "('[\"few-cluster-cross-fitted-ltmle\", true, 667, [[\"few_equal_j20\", \"ey_regimen[treat then continue if l2 positive]\"]]]', 'AssertionError Class A rows differ')"}
+{"study": "learned-rule-ep", "stage": "review", "error": "moved to the second run by the reviewer for its price"}
+{"study": "learned-rule-ep-declared", "stage": "review", "error": "moved to the second run by the reviewer for its price"}
+{"study": "learned-rule-fold-covariance", "stage": "learned-rule-fold-covariance-0 screen", "error": "('[\"learned-rule-fold-covariance\", true, 350, [[\"exceptional\", \"ey_learned_rule[learned rule]\"]]]', 'RuntimeError a non-finite estimate or standard error (rule L4): ParameterEstimate(ey_learned_rule[learned rule]=0.564 (no interval), experimental, one-sided rule)')"}
+{"study": "learned-rule-optimal-regret", "stage": "learned-rule-optimal-regret-0 screen", "error": "('[\"learned-rule-optimal-regret\", false, 195, [[\"regret_limits\", \"small_constant_effect__all\"], [\"regret_limits\", \"small_constant_effect__none\"], [\"regret_limits\", \"small_constant_effect__value\"]]]', 'RuntimeError a non-finite estimate or standard error (rule L4): ParameterEstimate(ey_optimal_rule[learned rule]=0.582 (no interval), experimental, one-sided rule)')"}
