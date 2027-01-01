@@ -33,6 +33,7 @@ The names here are reason codes. The user sees four cautions: `few_clusters` is 
 | mediation in sample | `same_rows` |
 | `g_bounds`, `nuisance_bound`, mediation bounds | `limits_bind`, by the bias they can leave and not by the setting |
 | score unsolved; separation; dropped collinear direction | `not_solved` |
+| hazard working model walk whose `coding_bound` exceeds the score report’s tolerance (X372) | `not_solved` |
 | quadrature shift of a continuous working model (`estimators/tmle.py:6215`) | `not_solved` |
 | undeclared outcome bounds | `heavy_tail` where a few rows hold the variance, and a sentence under the table for every such fit |
 | cluster population; tied policies; one-sided rule; rate condition | sentence among the assumptions |
