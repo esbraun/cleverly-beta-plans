@@ -1,104 +1,235 @@
-import sys
-import warnings
+"""Blocked design. Smoke only on BASE."""
+import sys,time,warnings
+from contextlib import ExitStack
+from dataclasses import replace
 from pathlib import Path
-from time import process_time
 from unittest.mock import patch
 import numpy as np
 import pandas as pd
-from scipy.special import expit, logit
+from scipy.special import expit,logit
 from scipy.stats import binom
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures
 from sklearn.tree import DecisionTreeClassifier
-from repro import TMLE, _ix, _lr, missingness_tilt
-from repair import trial, _hidden, original
+from cleverly.estimators import TMLE
+from cleverly.inference import results
+from cleverly.inference.delta import reference_quantile
+from cleverly.inference.influence import apply_leverage
+from cleverly.sensitivity.missingness import missingness_tilt
+from cleverly.utils.quantiles import beta_quantile
 
+cells=('ordinary','few','ref_p2','slope','rev1','multi_tree','multi_logit','extrap','extrap_slope')
+R=(4000,12000,12000,4000,4000,4000,4000,12000,4000)
 
-def slope(*args, **kw):
-    linear, _ = original(*args, **kw)
-    return linear, linear
+def line(n):
+    return binom.isf(.005,n,.92).astype(int)+1
 
-R = 4000
-cells = ("ordinary", "few", "multi", "slope")
+def design():
+    for n in (800,4000,12000):
+        k=int(line(n))
+        assert beta_quantile(.005,k,n-k+1)>=.92>beta_quantile(.005,k-1,n-k+2)
+        print(n,k,binom.sf(k-1,n,.95))
+    def random_gate(N,h,p,control=False,multi=False):
+        n=np.arange(1,N+1)
+        k=np.ceil(.9*n) if multi else line(n)
+        prob=binom.cdf(k-1,n,p) if control else binom.sf(k-1,n,p)
+        return np.sum(binom.pmf(n,N,h)*prob)
+    good=random_gate(12000,.15,.95)
+    stress=random_gate(4000,.08,.95,multi=True)
+    controls=[binom.cdf(line(4000)-1,4000,p) for p in (.91,.894,.65)]
+    sub=[random_gate(4000,.15,p,True) for p in (.65,.46,.05)]
+    loss=sum(2*binom.cdf(line(n)-1,n,.95) for n in (*R[:3],R[7]))
+    family=1-loss-6*(1-good)-4*(1-stress)-sum(1-x for x in controls+sub)
+    print(good,stress,controls,sub,family)
+    assert family>=.90
 
+def legacy(a,n,alpha,B,O,paf):
+    """Independently compute both BASE bounds before node subtraction."""
+    b,c=(-1/O,B/O**2) if paf else (-1.,1.)
+    p=a.population
+    node=p.nodes[0]
+    w=p.weights
+    total=w.sum()
+    z=reference_quantile(alpha)
+    out=np.zeros(2)
+    for j,G in enumerate(n.chances[0].T):
+        k=n.kappa[:,j]
+        pi=n.response[:,j]
+        u=b*a.chances[0][:,j]
+        H=w*abs(u+c*G)
+        L=w*k*u/node.bounded[:,j]
+        U=w*k*c/pi
+        f=(node.taken==j)&np.isfinite(p.outcome)
+        credit=(((L*a.residuals[0]+U*n.residuals[0])[f]/total)**2).sum()
+        with np.errstate(divide='ignore',invalid='ignore'):
+            raw=H*k/np.where(G>0,node.raw[:,j],1.)
+        S=E=0.
+        pred=a.predictions[0][:,j]
+        for order,v in ((abs(L+U),None),(raw,None),(-pred,0),(pred,1)):
+            idx=np.argsort(-order,kind='stable')
+            idx=idx[H[idx]>0]
+            m=0
+            seen=v
+            slope=obs=mis=0.
+            for l,i in enumerate(idx):
+                if f[i]:
+                    y=p.outcome[i]
+                    if seen is not None and seen!=y: break
+                    seen=y
+                    m+=1
+                slope+=H[i]*k[i]
+                obs+=H[i]*pi[i]
+                mis+=H[i]*(1-pi[i])
+                if l+1<len(idx):
+                    x,y=order[idx[l:l+2]]
+                    if x==y or (np.isfinite(x) and abs(x-y)<=1e-9*max(abs(x),abs(y))): continue
+                q=-np.expm1(np.log(alpha/2)/m) if m else 1.
+                h=expit(logit(q)+(-1 if seen==1 else 1)*n.tilt[j])
+                S=max(S,q*slope)
+                E=max(E,q*obs+h*mis)
+        out+=np.maximum(0,(np.array([S,max(S,E)])/total/z)**2-credit)
+    return out
 
-def draw(j, i, smoke):
-    seed = np.random.SeedSequence([399826519, 247, 1 if smoke else 2, j+1, i+1])
-    rng = np.random.default_rng(seed)
-    n = 2000
-    multi = j == 2
-    prob = np.array([.5, .25, .25] if multi else [.75, .25])
-    w = rng.choice(len(prob), n, p=prob)
-    a = rng.binomial(1, .4, n)
-    q = np.full((2, len(prob)), .05)
-    pi = np.full_like(q, .9)
-    q[1, 1:] = .22
-    pi[1, 1:] = .65 if j == 0 else .01
-    d = rng.binomial(1, pi[a, w])
-    y = np.where(d, rng.binomial(1, q[a, w]), np.nan)
-    frame = pd.DataFrame(dict(A=a, W=w, R=d, Y=y))
-    means = (pi*q+(1-pi)*expit(logit(q)+2)) @ prob
-    obs = means @ [.6, .4]
-    targets = dict(par=obs-means[0], paf=1-means[0]/obs)
-    m = int(d[(a == 1) & (w > 0)].sum())
-    events = int(np.nansum(y[(a == 1) & (w > 0)]))
-    state = int(seed.generate_state(1)[0])
-    with warnings.catch_warnings(record=True) as seen:
-        f = TMLE(outcome_learner=DecisionTreeClassifier(max_depth=3, random_state=state)
-                 if multi else _ix(), treatment_learner=_lr(), missingness_learner=_ix(),
-                 cross_fit=multi, n_folds=5, simultaneous=False, random_state=state,
-                 estimands=("par", "paf")).fit(frame, delta="R", treatment="A",
-                 outcome="Y", covariates=["W"]).single()
-        if not smoke or not hasattr(_hidden, "withhold_tilt"):
-            with patch.object(_hidden, "observed_variance", slope if j == 3 else original):
-                t = missingness_tilt(f, [2.]).to_frame()
-            assert "few_responders" not in set(t.interval_status)
-        elif j == 3:
-            with patch.object(_hidden, "withhold_tilt", return_value=False):
-                t = missingness_tilt(f, [2.]).to_frame()
-        else:
-            t = trial(f, [2.])
-    rows = []
-    for x in t.itertuples():
-        v = targets[x.estimand]
-        rows.append(dict(cell=j, i=i, target=x.estimand, m=m, events=events, truth=v, psi=x.psi,
-                         se=x.std_err, lo=x.ci_lower, hi=x.ci_upper,
-                         cover=int(x.ci_lower <= v <= x.ci_upper),
-                         warnings="|".join(sorted({w.category.__name__ for w in seen}))))
+def lr():
+    return LogisticRegression(C=1e6,max_iter=500)
+
+def ix():
+    return make_pipeline(PolynomialFeatures(2,interaction_only=True),lr())
+
+def draw(j,i,smoke):
+    seed=np.random.SeedSequence([39986271,2 if smoke else 1,j+1,i+1,39])
+    rng=np.random.default_rng(seed)
+    multi=j in (5,6)
+    extra=j>=7
+    g=.5 if extra else .4
+    ref=j in (2,4)
+    pw=np.array([.5,.25,.25] if multi else [.5,.5] if extra else [.75,.25])
+    w=rng.choice(len(pw),2000,p=pw)
+    a=rng.binomial(1,g,len(w))
+    Q=np.full((2,len(pw)),.05)
+    pi=np.full_like(Q,.9)
+    if ref: Q[1]=.10
+    Q[int(not ref),1:]=.22
+    pi[int(not ref),1:]=.007 if ref else (.65 if j==0 else .01)
+    if extra:
+        Q[:]=[[.01,.30],[.05,.01]]
+        pi[1,1]=.002
+    d=rng.binomial(1,pi[a,w])
+    y=rng.binomial(1,Q[a,w])
+    frame=pd.DataFrame(dict(A=a,W=(w==1)*1,R=d,Y=np.where(d,y,np.nan)))
+    if multi: frame['V']=(w==2)*1
+    B,T=(pi*Q+(1-pi)*expit(logit(Q)+2))@pw
+    O=(1-g)*B+g*T
+    state=int(seed.generate_state(1)[0])
+    old={}
+    attr=results.attributable
+    def capture(e,arm,natural,b,o,**kw):
+        x=attr(e,arm,natural,b,o,**kw)
+        s,v=legacy(arm,natural,e.alpha,b,o,e.scale=='fraction')
+        def alt(bound):
+            u=replace(x,_contrast=replace(x._contrast,bound=bound))
+            lev=f[e.name].leverage
+            return apply_leverage(u,lev) if lev is not None else u
+        l,h=alt(s),alt(v)
+        hide=np.sqrt(l.variance+v)>1.1*np.sqrt(l.variance+l._added)
+        old[e.name]=(l,h,hide)
+        return x
+    with warnings.catch_warnings(record=True) as ws,ExitStack() as ctx:
+        warnings.simplefilter('always')
+        f=TMLE(outcome_learner=DecisionTreeClassifier(max_depth=3,random_state=state)
+               if j==5 else ix(),treatment_learner=lr(),missingness_learner=ix(),
+               cross_fit=multi,n_folds=5,simultaneous=False,random_state=state,
+               estimands=('par','paf')).fit(frame,delta='R',outcome='Y',treatment='A',
+               covariates=['W','V'] if multi else ['W']).single()
+        if smoke:
+            import replay
+            base=missingness_tilt(f,[2.]).to_frame().set_index('estimand')
+            attr=replay.revised
+            ctx.enter_context(patch.object(replay.fix.H,'withhold_tilt',return_value=False))
+        ctx.enter_context(patch.object(results,'attributable',capture))
+        tab=missingness_tilt(f,[2.]).to_frame()
+    mask=(w>0)&(a!=int(ref))&(d==1)
+    qhat=f.repeats[0].nuisance.outcome.arms
+    err=np.sqrt(np.mean([(qhat[h]-Q[h,w])**2 for h in (0,1)]))
+    rows=[]
+    for x in tab.itertuples():
+        name=x.estimand
+        l,h,hide=old[name]
+        if smoke: assert hide==(base.loc[name].interval_status=='few_responders')
+        assert x.interval_status in ('targeted','targeted_descriptive')
+        assert x.psi==l.psi==h.psi and x.std_err+1e-10>=h.std_error
+        assert np.isfinite([x.ci_lower,x.ci_upper,x.std_err]).all()
+        lo,hi=l.ci if j in (3,8) else h.ci if j==4 else (x.ci_lower,x.ci_upper)
+        truth=O-B if name=='par' else 1-B/O
+        rows.append(dict(j=j,i=i,target=name,m=mask.sum(),ev=y[mask].sum(),hide=int(hide),
+            psi=x.psi,truth=truth,lo=lo,hi=hi,se=l.std_error if j in (3,8) else h.std_error if j==4 else x.std_err,
+            slope_lo=l.ci[0],slope_hi=l.ci[1],status=x.interval_status,qrmse=err,
+            notes='|'.join(sorted(set(z.category.__name__ for z in ws)))))
     return rows
 
+def run(o,s):
+    raise RuntimeError("B1 open. Do not launch.")
+    assert 1<=s<=8 and not hasattr(__import__('cleverly.inference._hidden',fromlist=['x']),'withhold_tilt')
+    for j,N in enumerate(R):
+        for b in range(s-1,N//100,8):
+            f=o/f'{j}-{b}.csv'
+            if f.exists(): continue
+            rows=[r for i in range(100*b,100*b+100) for r in draw(j,i,False)]
+            tmp=f.with_suffix('.tmp')
+            pd.DataFrame(rows).to_csv(tmp,index=False)
+            tmp.replace(f)
+            print(j,b,flush=True)
 
-if __name__ == "__main__":
-    mode = sys.argv[1]
-    if mode == "smoke":
-        for j in range(4):
-            start = process_time()
-            rows = [r for i in range(10) for r in draw(j, i, True)]
-            assert len(rows) == 20 and np.isfinite([r["se"] for r in rows]).all()
-            print(cells[j], round(process_time()-start, 3), flush=True)
-        k = int(binom.ppf(.995, R, .92))+1
-        print(k, binom.sf(k-1, R, .95), binom.cdf(k-1, R, .905))
-    elif mode == "run":
-        out = Path(sys.argv[2])
-        s = int(sys.argv[3])
-        assert 1 <= s <= 8
-        for j in range(4):
-            for b in range(s-1, R//50, 8):
-                p = out/f"{j}-{b}.csv"
-                if p.exists():
-                    continue
-                rows = [r for i in range(50*b, 50*b+50) for r in draw(j, i, False)]
-                pd.DataFrame(rows).to_csv(p.with_suffix(".tmp"), index=False)
-                p.with_suffix(".tmp").replace(p)
-                print(j, b, flush=True)
-    elif mode == "merge":
-        files = [p for d in sys.argv[2:] for p in Path(d).glob("*.csv")]
-        df = pd.concat([pd.read_csv(p) for p in files])
-        keys = ["cell", "i", "target"]
-        assert sorted(map(tuple, df[keys].values)) == [
-            (j, i, t) for j in range(4) for i in range(R) for t in ("paf", "par")]
-        df.sort_values(keys).to_parquet("rows.parquet", index=False)
-        hits = df.groupby(["cell", "target"]).cover.sum()
-        print(hits)
-        assert np.isfinite(df[["se", "lo", "hi"]]).all().all()
-        assert (hits.loc[[0, 1]] >= 3724).all() and hits.loc[3, "par"] < 3724
-    else:
-        raise ValueError(mode)
+def merge(o):
+    files=list(o.glob('*/*.csv'))
+    assert len(files)==sum(R)//100
+    d=pd.concat([pd.read_csv(f) for f in files],ignore_index=True)
+    keys=['j','i','target']
+    d=d.sort_values(keys)
+    assert list(map(tuple,d[keys].values))==[(j,i,t) for j,N in enumerate(R)
+        for i in range(N) for t in ('paf','par')]
+    assert np.isfinite(d.drop(columns=['notes','status','target'])).all().all()
+    assert ((d.se>0)&(d.lo<=d.hi)&d.hide.isin([0,1])).all()
+    d['below']=d.hi<d.truth
+    d['above']=d.lo>d.truth
+    d['hit']=~(d.below|d.above)
+    d['width']=d.hi-d.lo
+    d['seen']=np.select([d.m==0,d.ev==0,d.m==d.ev],['empty','zeros','ones'],'mixed')
+    d.to_parquet('rows.parquet',index=False)
+    d.groupby(keys[::2]+['hide','seen']).agg({'width':['mean','median'],'hit':['size','mean'],
+        'below':'sum','above':'sum','qrmse':'mean'}).to_csv('agreement.csv')
+    d.groupby(['j','target','seen']).agg({'width':['mean','median'],'hit':['size','mean']}).to_csv('states.csv')
+    checks=[]
+    for (j,t),x in d.groupby(['j','target']):
+        for label,z in [('all',x),('shown',x[x.hide==0]),('restored',x[x.hide==1])]:
+            n=len(z)
+            k=int(z.hit.sum())
+            low=beta_quantile(.005,k,n-k+1) if k else 0.
+            high=beta_quantile(.995,k+1,n-k) if k<n else 1.
+            gate='report'
+            if label=='all' or label=='restored' and j!=0:
+                if j<=2 or j==7: gate='pass'
+                if (j,t) in ((3,'par'),(4,'paf'),(8,'paf')): gate='fail'
+                if j in (5,6) and label=='restored': gate='review'
+            ok=gate=='report' or n>0 and (k/n>=.90 if gate=='review' else (low>=.92)==(gate=='pass'))
+            checks.append([cells[j],t,label,k,n,low,high,gate,ok])
+    table=pd.DataFrame(checks,columns='cell target part hits n lower upper gate clear'.split())
+    table.to_csv('verdicts.csv',index=False)
+    print(table.to_string(index=False))
+    assert table.clear.all()
+
+if __name__=='__main__':
+    mode,*args=sys.argv[1:]
+    design()
+    if mode=='smoke':
+        times=[]
+        for j,name in enumerate(cells):
+            start=time.process_time()
+            for i in range(10): assert len(draw(j,i,True))==2
+            times.append(time.process_time()-start)
+            print(name,times[-1],flush=True)
+        print(np.dot(times,R)/36000)
+    elif mode=='run': run(Path(args[0]),int(args[1]))
+    elif mode=='merge': merge(Path(args[0]))
+    elif mode!='design': raise ValueError(mode)
