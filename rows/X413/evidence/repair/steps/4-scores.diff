@@ -1,0 +1,198 @@
+diff --git a/src/cleverly/_cautions.py b/src/cleverly/_cautions.py
+index 788f03308..b09613aea 100644
+--- a/src/cleverly/_cautions.py
++++ b/src/cleverly/_cautions.py
+@@ -140,13 +140,13 @@ def _distance(item: Caution) -> float:
+     """Order readings from furthest past their line to least severe."""
+     if item.line is None or item.count is None:
+         return float("inf")
+-    if (
+-        item.code in ("limits_bind", "same_rows")
+-        or item.where.endswith(", fold bias")
+-        or (item.code == "poor_overlap" and item.line == 1)
+-    ):
+-        return item.line / item.count if item.count else float("inf")
+-    return item.count / item.line if item.line else 0.0
++    low, high = sorted((abs(item.line), abs(item.count)))
++    return low / high if high else 0.0
++
++
++def worst_score(rows: list[Caution]) -> list[Caution]:
++    """Report a single failed equation for the fit, wherever the result is read."""
++    return [min(rows, key=_distance)] if rows else []
+ 
+ 
+ def merge(cautions: Iterable[Caution]) -> tuple[Caution, ...]:
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index 520d5f8dc..369cf35de 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -1651,7 +1651,7 @@ def score_verdict_support(
+         return result, classification
+     equations = _score_equations(result, check)
+     reason = score_reason(equations)
+-    from .._cautions import Caution
++    from .._cautions import Caution, worst_score
+     from .._support import _NOT_AN_EQUATION
+     from ..inference._readings import annotate
+ 
+@@ -1664,6 +1664,7 @@ def score_verdict_support(
+                         "not_solved", "not_solved", float(row.score), float(row.threshold), row.name
+                     )
+                 )
++    items = worst_score(items)
+     if separated:
+         items.append(Caution("not_solved", "not_solved", None, None, "separation"))
+     for row in check.rows:
+@@ -11420,23 +11421,24 @@ class TMLE:
+         intermediate_value: float | None = None,
+     ) -> dict[str, PropensityCalibration]:
+         """Each estimate's plug-in variance at the variance propensity over the one at raw ``g``."""
+-        before, after = (
+-            self._estimates_for(
+-                data,
+-                targeted,
+-                group,
+-                submodel,
+-                fluctuation,
+-                requested,
+-                level,
+-                reference,
+-                natural_course=natural_course if group == "mean" else None,
+-                raw_submodel=aligned_to,
+-                intermediate_value=intermediate_value,
+-                align_folds=_alignment_groups(fluctuation, data),
++        with variance_refit():
++            before, after = (
++                self._estimates_for(
++                    data,
++                    targeted,
++                    group,
++                    submodel,
++                    fluctuation,
++                    requested,
++                    level,
++                    reference,
++                    natural_course=natural_course if group == "mean" else None,
++                    raw_submodel=aligned_to,
++                    intermediate_value=intermediate_value,
++                    align_folds=_alignment_groups(fluctuation, data),
++                )
++                for submodel, aligned_to in ((raw, None), (calibrated, raw))
+             )
+-            for submodel, aligned_to in ((raw, None), (calibrated, raw))
+-        )
+         return _calibration_records(before, after, variance)
+ 
+     def _submodel(
+@@ -14362,7 +14364,7 @@ def _point_findings(
+     """Read each arm once per target population, including unreported component means."""
+     from .._cautions import Caution, Reading
+     from ..inference._hidden import Node, PolicyRecord, Population
+-    from ..inference._readings import annotate, design, fold_findings, read_record
++    from ..inference._readings import annotate, design, fold_findings, read_record, with_readings
+     from ..inference.cluster import influence_variance
+     from ..inference.thin_data import unseen_error
+ 
+@@ -14512,12 +14514,12 @@ def _point_findings(
+                 cache[key] = (items, notes)
+             part = annotate(part, *cache[key])
+             if estimate.scale == "level" and len(codes) == 1 and key in measurements:
+-                part = replace(part, _readings=tuple(measurements[key]))
++                part = with_readings(part, tuple(measurements[key]))
+         if estimate.scale != "level" and conditioning is None:
+             sources = tuple(
+                 levels[code].name for code in codes if code is not None and code in levels
+             )
+             if sources:
+-                part = replace(part, _reading_sources=sources)
++                part = with_readings(part, sources=sources)
+         out[name] = part
+     return out
+diff --git a/src/cleverly/inference/_readings.py b/src/cleverly/inference/_readings.py
+index 0d7883e77..237228612 100644
+--- a/src/cleverly/inference/_readings.py
++++ b/src/cleverly/inference/_readings.py
+@@ -3,7 +3,7 @@
+ from __future__ import annotations
+ 
+ from collections.abc import Iterable, Mapping, Sequence
+-from dataclasses import replace
++from copy import copy
+ from typing import TYPE_CHECKING
+ 
+ import numpy as np
+@@ -25,6 +25,25 @@ if TYPE_CHECKING:
+     from .influence import ParameterEstimate
+ 
+ 
++def with_readings(
++    estimate: ParameterEstimate, readings: tuple[Reading, ...] = (), sources: tuple[str, ...] = ()
++) -> ParameterEstimate:
++    """Attach annotations to a fresh shallow copy without recomputing the interval."""
++    result = copy(estimate)
++    object.__setattr__(result, "_readings", readings)
++    object.__setattr__(result, "_reading_sources", sources)
++    return result
++
++
++def _marked(
++    estimate: ParameterEstimate, cautions: tuple[Caution, ...], assumptions: tuple[str, ...]
++) -> ParameterEstimate:
++    result = copy(estimate)
++    object.__setattr__(result, "cautions", cautions)
++    object.__setattr__(result, "assumptions", assumptions)
++    return result
++
++
+ def annotate(
+     estimate: ParameterEstimate, items: Iterable[Caution] = (), notes: Iterable[str] = ()
+ ) -> ParameterEstimate:
+@@ -35,7 +54,7 @@ def annotate(
+     assumptions = tuple(dict.fromkeys((*estimate.assumptions, *notes)))
+     if estimate.cautions == cautions and estimate.assumptions == assumptions:
+         return estimate
+-    return replace(estimate, cautions=cautions, assumptions=assumptions)
++    return _marked(estimate, cautions, assumptions)
+ 
+ 
+ def rows(estimate: ParameterEstimate, count: float, floor: float, where: str) -> ParameterEstimate:
+@@ -254,7 +273,7 @@ def remeasure(
+             )
+         )
+         items.extend(limit_caution(reading.where, _divide(reading.bias, se)))
+-    return replace(current, cautions=merge(items))
++    return _marked(current, merge(items), current.assumptions)
+ 
+ 
+ def finish(
+@@ -282,7 +301,7 @@ def finish(
+         kept.extend(mark for parent in parents for mark in parent.cautions if measured(mark))
+         final = merge(kept)
+         if final != item.cautions:
+-            report[name] = replace(item, cautions=final)
++            report[name] = _marked(item, final, item.assumptions)
+     return report
+ 
+ 
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index 66403a0f8..85a6fc048 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -7783,7 +7783,7 @@ def _with_score_verdict(
+         ),
+     )
+     updated = with_score_condition(updated, longitudinal_score_reason(check))
+-    from .._cautions import Caution, merge
++    from .._cautions import Caution, merge, worst_score
+     from .._support import _unsolved_row
+     from ..validation._longitudinal_summary import _score_node
+ 
+@@ -7805,6 +7805,7 @@ def _with_score_verdict(
+         floor = getattr(row, "outcome_floor", None)
+         if floor is not None and floor.few_events:
+             thin.append(Caution("thin_data", "few_events", floor.events, 10, _score_node(row)))
++    unsolved = worst_score(unsolved)
+     if repeats and repeats[0].learned_regimen is not None:
+         resolved = resolved_fold_covariance(updated, repeats[0].fits.values())
+         assert resolved is not None

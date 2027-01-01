@@ -1,0 +1,91 @@
+src/cleverly/_cautions.py
+129 Reading
+139 _distance
+147 worst_score
+src/cleverly/estimators/_arm_leverage.py
+1058 with_arm_leverage
+1179 with_draw_leverage
+src/cleverly/estimators/atmle_result.py
+1155 fit_trial_effect
+src/cleverly/estimators/iptw.py
+565 _Solved
+968 AdaptiveIPTW
+1575 AdaptiveIPTW._solve_key
+2048 AdaptiveIPTW._assemble
+2076 AdaptiveIPTW._assemble.with_records
+src/cleverly/estimators/mediation.py
+925 MediationTMLE
+1479 MediationTMLE._incremental_estimates
+1578 MediationTMLE._result
+src/cleverly/estimators/tmle.py
+1615 score_verdict_support
+1807 TMLE
+10217 TMLE._retarget_detailed
+11408 TMLE._calibration_shifts
+12223 TMLE._estimates_for
+12820 TMLE._stratum_estimates
+12892 TMLE._stratum_estimates.embedded
+14353 _point_findings
+src/cleverly/estimators/two_phase.py
+1455 _rebuilt
+1504 _mapped
+src/cleverly/inference/_readings.py
+28 with_readings
+38 _marked
+47 annotate
+106 _cluster_cells
+119 read_record
+251 remeasure
+280 finish
+298 finish.measured
+309 _divide
+src/cleverly/inference/cluster_jackknife.py
+731 jackknife_estimates
+src/cleverly/inference/influence.py
+1343 restamp_cluster_reference
+1464 stamp_inference
+2472 ParameterEstimate
+3077 ParameterEstimate._annotate_interval
+4119 ParameterEstimate._cache_token
+src/cleverly/inference/replicate.py
+942 replicate_estimates
+1014 refit_estimates
+src/cleverly/longitudinal/estimator.py
+7704 _with_score_verdict
+18291 _retention_record
+18331 _level_findings
+18397 _with_level_findings
+tests/studies/caution_counts.py
+318 policy
+473 report
+580 main
+tests/unit/test_atmle_workflow.py
+808 test_trial_counts_read_difference
+818 test_trial_counts_read_difference.capture
+822 test_trial_counts_read_difference.bias
+tests/unit/test_caution_counts.py
+45 test_each_control_must_discriminate
+tests/unit/test_cautions.py
+555 _rare_group
+571 _plan_counts
+574 _plan_counts.upto
+587 test_fitted_counts_follow_targeting
+606 test_fitted_counts_follow_targeting.capture
+629 test_fitted_counts_follow_targeting.record
+658 test_retention_under_requested_arm
+665 test_retention_under_requested_arm.Cells
+666 test_retention_under_requested_arm.Cells.features
+670 test_retention_under_requested_arm.Cells.fit
+673 test_retention_under_requested_arm.Cells.predict_proba
+709 test_natural_policy_stays
+732 test_natural_policy_stays.record
+751 test_cluster_order_and_weighted_chances
+767 test_cluster_order_and_weighted_chances.read
+785 _arm_marks
+793 test_weighted_contrast_final_marks
+807 test_variance_replacement_without_labels
+832 test_score_distance
+843 test_one_score_and_one_count_per_arm
+tests/unit/test_mediation_incremental.py
+509 test_exposure_cells_per_incremental_block
+515 test_exposure_cells_per_incremental_block.capture

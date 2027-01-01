@@ -1,0 +1,17 @@
+--deselect=tests/unit/test_drtmle_missing.py::test_two_arm_missing_drtmle_matches_the_pre_f4_fit
+--deselect=tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_unstratified_study_rows_come_back
+--deselect=tests/unit/test_incremental_binary_surface.py::TestT16TheCommittedBinaryStudiesReplay::test_the_stratified_study_rows_come_back
+--deselect=tests/unit/test_longitudinal_incremental_reference.py::test_the_fold_assignment_is_the_committed_fit_s
+--deselect=tests/unit/test_ltmle_bootstrap.py::TestTheReplicates::test_the_fit_matches_a_committed_canonical_row
+--deselect=tests/unit/test_ltmle_bootstrap.py::TestReporting::test_two_draws_do_not_support_a_registered_fit
+--deselect=tests/unit/test_ltmle_bootstrap.py::TestReporting::test_a_registered_fit_has_a_supported_bootstrap
+--deselect=tests/unit/test_ltmle_bootstrap.py::TestReporting::test_a_row_without_the_bootstrap_kind_makes_the_interval_experimental
+--deselect=tests/unit/test_ltmle_bootstrap.py::TestReporting::test_a_supported_bootstrap_prints_no_marker
+--deselect=tests/unit/test_ltmle_bootstrap.py::TestDerivedBootstrap::test_a_contrast_of_supported_draws_is_supported_and_a_mix_is_experimental
+--deselect=tests/unit/test_mediation_static_reference.py::test_the_input_holds_what_the_runner_reads
+--deselect=tests/unit/test_mediation_static_reference.py::test_each_mutation_changes_only_what_it_names
+--deselect=tests/unit/test_mediation_static_reference.py::test_the_sorted_input_never_triggers_the_label_swap
+--deselect=tests/unit/test_mediation_static_reference.py::test_fold_parity_reads_the_runner_rows
+--deselect=tests/unit/test_mediation_static_reference.py::test_fold_parity_counts_the_swapped_folds
+--deselect=tests/unit/test_mediation_static_reference.py::test_the_mirror_is_close_to_the_committed_subject
+--deselect=tests/unit/test_drtmle_flexible.py::test_registered

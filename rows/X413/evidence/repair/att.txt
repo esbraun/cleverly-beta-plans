@@ -1,0 +1,8 @@
+1 0 half 1431.555 1431.555 share 0.00035 shift x se / range 0.038
+   script shift 0.038
+1 1 half 1452.14 1452.14 share 0.00034 shift x se / range 0.037
+   script shift 0.037
+0 0 half 1537.707 1537.707 share 0.00032 shift x se / range 0.036
+   script shift 0.036
+0 1 half 745.486 745.486 share 0.02084 shift x se / range 1.278
+   script shift 1.162
