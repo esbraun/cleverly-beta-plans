@@ -1,0 +1,13 @@
+Run from the library checkout. Use the locked interpreter with PYTHONPATH set to src and the library root, bytecode disabled and a single numerical thread.
+Each pytest invocation uses -q -p no:cacheprovider, a fresh --basetemp below tmp and no worker processes.
+Static selection: CLEVERLY_TEST_TIER=static, tests/unit
+16 failed, 12381 passed, 1 skipped in 527.37s
+The additional centring failure was fixed and covered by check7 and check20.
+check14: tests/unit/test_*memory_guard*.py -k "not slow and not parallel and not concurrent and not workers and not large and not subprocess"
+check20: tests/unit/test_test_tiers.py tests/unit/test_docs_map.py tests/unit/test_design_width_longitudinal_sites.py tests/unit/test_longitudinal_mixed_node_sites.py tests/unit/test_cluster_centring_sites.py tests/unit/test_caution_sites.py tests/unit/test_caution_counts.py tests/unit/test_cautions.py tests/unit/test_thin_data.py tests/unit/test_hidden_flag.py tests/unit/test_two_phase_weight_label.py
+check22: tests/unit/test_longitudinal_ratio_trim.py tests/unit/test_longitudinal_option_fixtures.py tests/unit/test_longitudinal_truncation_refit.py tests/unit/test_cautions.py -k "truncation_replay_keeps_the_trim or changed_trim_fails or active_replay_exactly_matches or dynamic_categorical_weighted_clustered_recipe_replays or conditional_fold or derived_inside or bootstrap_band_reads" --maxfail=3
+check25: tests/unit/test_cautions.py tests/unit/test_caution_counts.py tests/unit/test_caution_sites.py tests/unit/test_thin_data.py tests/unit/test_hidden_flag.py tests/unit/test_longitudinal_truncation_refit.py tests/unit/test_missingness_tilt_interval_registry.py tests/unit/test_omitted_variable_part_g.py -k "caution or thin_data or flag_replay or flag_saved_bound or flag_median or fitted_bound_gate_refuses or active_replay_rejects or studied_events_answer_no_wider or registered_row_licenses_exactly"
+ruff check --no-cache, ruff format --check --no-cache, mypy on changed sources, docs_map, tiers, the new tests and both study scripts
+All checks passed!
+32 files already formatted
+Success: no issues found in 32 source files

@@ -1,0 +1,9 @@
+rule smooth constant_arm_cell_plugin constant_arm_cell_plugin same support False labels experimental experimental
+rule restored first False median constant_arm_cell_plugin mean constant_arm_cell_plugin
+rule restored first True median constant_arm_cell_plugin mean constant_arm_cell_plugin
+coin smooth constant_arm_cell_plugin constant_arm_cell_plugin same support False labels experimental experimental
+coin restored first False median constant_arm_cell_plugin mean constant_arm_cell_plugin
+coin restored first True median constant_arm_cell_plugin mean constant_arm_cell_plugin
+long smooth constant_node_plugin constant_node_plugin same support True labels experimental experimental
+long restored first False median constant_node_plugin mean constant_node_plugin
+long restored first True median constant_node_plugin mean constant_node_plugin

@@ -1,0 +1,5 @@
+import verified in tmle
+visits 1250 maximum absolute errors [3.01980663e-14 6.03961325e-14]
+different floats then different decisions [858. 493.   0.   0.]
+unchanged bound_hides(.96,.65) False over False at least True
+10k learner-free retarget seconds 0.010933710006065666 two-arm count seconds 0.00014392149983905256 percent 1.3163098322455014

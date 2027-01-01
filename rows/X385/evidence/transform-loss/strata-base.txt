@@ -1,0 +1,20 @@
+ey_regime[always 0] influence_curve 0.3466666666666667 0.0 False
+ey_regime[r] constant_arm_cell_plugin 0.14833333333333334 0.0 False
+ate_regime[r vs always 0] influence_curve -0.19833333333333333 8.794134629657341e-06 True
+direct influence_curve direct x100 constant_arm_cell_plugin nested constant_arm_cell_plugin
+ratio on difference ValueError
+ey_regime[always 0] influence_curve 0.3466666666666667 0.0 False
+ey_regime[r] constant_arm_cell_plugin 0.14833333333333334 0.0 False
+ey_regime[always 0][S=0] influence_curve 0.3466666666666667 0.0 False
+ey_regime[r][S=0] constant_arm_cell_plugin 0.14833333333333334 0.0 False
+ey_regime[always 0][S=1] influence_curve 0.3466666666666667 0.0 False
+ey_regime[r][S=1] constant_arm_cell_plugin 0.14833333333333334 0.0 False
+ate_regime[r vs always 0] influence_curve -0.19833333333333333 1.993168761077583e-06 True
+direct influence_curve direct x100 constant_arm_cell_plugin nested constant_arm_cell_plugin
+ratio on difference ValueError
+ate_regime[r vs always 0][S=0] influence_curve -0.19833333333333333 0.0 False
+direct constant_arm_cell_plugin direct x100 constant_arm_cell_plugin nested influence_curve
+ratio on difference ValueError
+ate_regime[r vs always 0][S=1] influence_curve -0.19833333333333333 0.0 False
+direct constant_arm_cell_plugin direct x100 constant_arm_cell_plugin nested influence_curve
+ratio on difference ValueError
