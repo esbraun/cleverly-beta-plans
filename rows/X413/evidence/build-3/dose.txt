@@ -1,0 +1,9 @@
+src/cleverly/__init__.py
+dose_response[h=0.6,a=1] supported design None curve 186.15864492637195 old note True []
+dose_response[h=0.6,a=2.5] supported design None curve 677.2290624551357 old note False []
+dose_response[h=0.6,a=4] experimental design None curve 81.78288542618161 old note False [('few_rows', 35.96592036684726)]
+dose_response[h=1,a=1] supported design None curve 169.5113664568594 old note True []
+dose_response[h=1,a=2.5] supported design None curve 1251.81750620549 old note False []
+dose_response[h=1,a=4] experimental design None curve 62.34364239028027 old note False [('few_rows', 26.35118612793799)]
+1161 "a dose-response curve does not yet support clustered rows: its intervals and "
+1273 df = estimate.effective_df

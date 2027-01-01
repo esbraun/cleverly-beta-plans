@@ -1,0 +1,64 @@
+src/cleverly/__init__.py
+src/cleverly/_cautions.py:278 from .inference.influence import REACH_CUT
+src/cleverly/_cautions.py:280 if reach is not None and math.isfinite(reach) and reach >= REACH_CUT:
+src/cleverly/_cautions.py:281 return (Caution("fit_setting", "limits_bind", reach, REACH_CUT, where),)
+src/cleverly/_inference_status.py:1634 "level it reads (bound_ratio below 0.95 with an omission_reach of at least 0.65), "
+src/cleverly/_inference_status.py:1649 "weights before the cumulative bound (g_bounds=), and its omission_reach is "
+src/cleverly/_support_families/_exempt.py:585 "whether the bound_ratio and the omission_reach of an estimate withhold it (X340). The "
+src/cleverly/_support_families/_exempt.py:590 "It measures whether the bound_ratio and the omission_reach of a working-model or blip "
+src/cleverly/inference/influence.py:226 "omission_reach",
+src/cleverly/inference/influence.py:2746 An estimate below :data:`BOUND_RATIO_CUT` whose :attr:`omission_reach` is
+src/cleverly/inference/influence.py:2747 at least :data:`REACH_CUT` takes the ``"truncated_cumulative_plugin"`` status. Any
+src/cleverly/inference/influence.py:2758 omission_reach : float or None
+src/cleverly/inference/influence.py:2759 :attr:`omission_error` in standard errors of the estimate (:func:`omission_reach`). It
+src/cleverly/inference/influence.py:2930 omission_reach: float | None = None
+src/cleverly/inference/influence.py:3090 note for note in self.assumptions if note != unchecked or self.omission_reach is None
+src/cleverly/inference/influence.py:3119 or self.omission_reach is None
+src/cleverly/inference/influence.py:3120 or np.isfinite(self.omission_reach)
+src/cleverly/inference/influence.py:3136 if self.omission_reach is not None and not np.isfinite(self.omission_reach):
+src/cleverly/inference/influence.py:3139 annotations_for.limit_caution("stored omission reach", self.omission_reach)
+src/cleverly/inference/influence.py:5804 #: The reach (:func:`omission_reach`) from which a ratio below :data:`BOUND_RATIO_CUT`
+src/cleverly/inference/influence.py:5809 REACH_CUT: Final = 0.65
+src/cleverly/inference/influence.py:5812 def omission_reach(
+src/cleverly/inference/influence.py:5843 def bound_hides(ratio: float, reach: float) -> bool:
+src/cleverly/inference/influence.py:5854 :func:`omission_reach`.
+src/cleverly/inference/influence.py:5860 :data:`REACH_CUT`.
+src/cleverly/inference/influence.py:5862 return ratio < BOUND_RATIO_CUT and reach >= REACH_CUT
+src/cleverly/inference/influence.py:5865 def deciding_draw(draws: Sequence[ParameterEstimate]) -> ParameterEstimate | None:
+src/cleverly/inference/influence.py:5881 hidden = [draw for draw in read if bound_hides(*_omission_pair(draw))]
+src/cleverly/inference/influence.py:5882 return min(hidden or read, key=lambda draw: _omission_pair(draw)[0], default=None)
+src/cleverly/inference/influence.py:5885 def _omission_pair(estimate: ParameterEstimate) -> tuple[float, float]:
+src/cleverly/inference/influence.py:5887 assert estimate.bound_ratio is not None and estimate.omission_reach is not None
+src/cleverly/inference/influence.py:5888 return estimate.bound_ratio, estimate.omission_reach
+src/cleverly/inference/influence.py:5931 omission_reach: float | None = None,
+src/cleverly/inference/influence.py:6076 omission_reach : float or None, default=None
+src/cleverly/inference/influence.py:6077 The same in standard errors (:attr:`ParameterEstimate.omission_reach`).
+src/cleverly/inference/influence.py:6300 omission_reach=omission_reach,
+src/cleverly/inference/influence.py:6682 decider = deciding_draw(parts)
+src/cleverly/inference/influence.py:6763 omission_reach=None if decider is None else decider.omission_reach,
+src/cleverly/inference/results.py:101 omission_reach,
+src/cleverly/inference/results.py:795 ratio, reach = estimate.bound_ratio, estimate.omission_reach
+src/cleverly/inference/results.py:796 if ratio is not None and reach is not None and bound_hides(ratio, reach):
+src/cleverly/inference/results.py:1556 The ``omitted_curve``, ``bound_ratio``, ``omission_error`` and ``omission_reach`` of
+src/cleverly/inference/results.py:1588 reach = omission_reach(error, curve, cluster, centring)
+src/cleverly/inference/results.py:1589 if bound_hides(ratio, reach):
+src/cleverly/inference/results.py:1596 "omission_reach": reach,
+src/cleverly/inference/results.py:1816 omission_reach=estimate.omission_reach,
+src/cleverly/longitudinal/blip.py:1658 f"{item.name} ({_omission_text(item)})"
+src/cleverly/longitudinal/estimator.py:272 omission_reach,
+src/cleverly/longitudinal/estimator.py:6477 def _omission_text(estimate: ParameterEstimate) -> str:
+src/cleverly/longitudinal/estimator.py:6489 reach = estimate.omission_reach
+src/cleverly/longitudinal/estimator.py:6490 return text if reach is None or np.isinf(reach) else f"{text}, omission_reach {down(reach)}"
+src/cleverly/longitudinal/estimator.py:6578 assert omission.bound_ratio is not None and omission.omission_reach is not None
+src/cleverly/longitudinal/estimator.py:6579 flagged = bound_hides(omission.bound_ratio, omission.omission_reach)
+src/cleverly/longitudinal/estimator.py:6862 omission_reach: float | None
+src/cleverly/longitudinal/estimator.py:6892 omission_reach(error, curve, data.cluster, centring),
+src/cleverly/longitudinal/estimator.py:8221 f"{name} ({_omission_text(estimates[name])})"
+src/cleverly/longitudinal/estimator.py:8381 reach = omission_reach(error, curve, data.cluster, mass)
+src/cleverly/longitudinal/estimator.py:8412 item.omitted_curve, item.bound_ratio, item.omission_error, item.omission_reach
+src/cleverly/longitudinal/estimator.py:14439 :attr:`~cleverly.inference.ParameterEstimate.omission_reach` at least 0.65: the bound then
+truncated_cumulative_plugin 0.539530356275313 inf inf
+warning values bound_ratio 0.53
+estimate ds=) leaves too much out of the estimate or of a level it reads (bound_ratio below 0.95 with an omission_reach of at least 0.65), or a plan admits weights so lar
+fit ds=) leaves too much out of the estimate or of a level it reads (bound_ratio below 0.95 with an omission_reach of at least 0.65), or a plan admits weights so lar
+CapabilityError .ci is not defined here. The cumulative bound can leave too much out of this coefficient, including retention before a blip visit. A ratio below 0.95 together with reach at least 0.65 withholds inference. The point remains available. The plug-in spread and interval are diagnostics. A function inherits a refusal from a named input. An LTMLE or SDR plan estimate reports no confidence interval, no p-value and no standard error in three cases. First, its bound_ratio is below 0.95: the ratio of its standard error to the error that the same residuals give at the weights before the cumulative bound (g_bounds=), and its omission_reach is at least 0.65: the clipped part of the population is large enough to hide an error of that many standard errors. Second, it is a contrast of a level that is withheld. Third

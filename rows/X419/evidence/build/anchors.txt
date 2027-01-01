@@ -1,0 +1,30 @@
+src/cleverly/estimators/tmle.py 2401 _design_pass: bool = False 
+src/cleverly/estimators/tmle.py 5386-5474 def _fit_single( self._warn_on_estimated_weights(data)
+src/cleverly/estimators/tmle.py 8950-8987 def _refuse_folds_without_a_value( data.arm_label(arm)
+src/cleverly/estimators/tmle.py 9035-9038 @property return self.targeting_scheme == "fold" and self.cross_fit
+src/cleverly/estimators/tmle.py 9880 def _warn_on_positivity( 
+src/cleverly/estimators/tmle.py 10111 estimates, fluctuations, _ = self._retarget_detailed( 
+src/cleverly/estimators/tmle.py 10180 def _retarget_detailed( 
+src/cleverly/estimators/tmle.py 12986 estimates, _, _ = self._retarget_detailed( 
+src/cleverly/inference/influence.py 8251-8275 """ return out
+src/cleverly/fluctuation/submodel.py 1131-1142 pz = _arm_matrix(n, k, intermediate_density, "intermediate probabilities") return _contrast_submodel(a, arms, keep, r, contrasts, own, against, "att")
+src/cleverly/fluctuation/submodel.py 1181-1189 keep = _selection_indicator(n, selection) return _contrast_submodel(a, arms, keep, r, contrasts, own, against, "atc")
+src/cleverly/estimators/iptw.py 2453-2462 def _fit_single( fluctuation = next(iter(result.repeats[0].fluctuations.values()))
+src/cleverly/riesz/engine.py 623-640 def _warn_on_positivity( 
+src/cleverly/riesz/engine.py 741-748 def _fit_single(self, data: CausalData, **kwargs: Any) -> TMLEResult: result, stacks, strategy=self.representer.kind, submodel=self.submodel
+src/cleverly/estimators/_nuisance.py 222-242 class Propensity: values: FloatArray
+src/cleverly/estimators/_nuisance.py 1079-1095 def fits_treatment(self) -> bool: return not isinstance(self.propensity, UnfittedPropensity)
+src/cleverly/longitudinal/estimator.py 13338-13428 def _warn_on_at_risk_positivity( PositivityWarning,
+src/cleverly/estimators/two_phase.py 1729-1735 with warnings.catch_warnings(record=True) as caught: return first
+src/cleverly/estimators/two_phase.py 1812 first_engine = copy.copy(engine) 
+src/cleverly/estimators/two_phase.py 1854 second = engine._fit_single(second_data, intermediate_value=None) 
+src/cleverly/estimators/two_phase.py 2156 fitted = engine._fit_single(data, intermediate_value=None) 
+src/cleverly/_warnings.py 1-20 """Warnings the package raises, recorded on the result of the fit that raised them. a bootstrap replicate's warning does not become a note on the main fit.
+src/cleverly/_warnings.py 126-151 def warn( if recorder is not None:
+src/cleverly/sensitivity/positivity.py 1770 estimator._retarget_draw( 
+src/cleverly/estimators/serialize.py 322 def dumps(result: Any) -> bytes: 
+src/cleverly/estimators/serialize.py 347 def loads(blob: bytes) -> Any: 
+src/cleverly/estimators/base.py 1258 def contrast( 
+tests/studies/evidence/registry.py 652 def registered() -> tuple[StudyRecord, ...]: 
+docs/development/method-benchmarking.md 680-713 ### When a study reruns and a **Recorded before** note in its method-evidence section; its labels, verdicts and grid row
+docs/technical-reference/point-treatment-tmle.md 95 `ATT` and `ATC` condition the effect on the population that received one observed arm. Their 
