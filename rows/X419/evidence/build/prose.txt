@@ -1,0 +1,12 @@
+docs/technical-reference/point-treatment-tmle.md:1277  paragraph-length  7 sentences: The residual in standard errors is $\lvert P...
+docs/technical-reference/point-treatment-tmle.md:1475  paragraph-length  7 sentences: By the Cauchy-Schwarz inequality, $\lvert a^...
+docs/technical-reference/point-treatment-tmle.md:3189  paragraph-length  8 sentences: **The label.** Every fit of the optimal valu...
+
+297 sentence(s) over 30 words.
+   297  longest 168w at line 4172  docs/technical-reference/point-treatment-tmle.md
+    line 4172, 168w: With $D = 8nw$ the bytes of one design of $n$ rows and $w$ columns (the wider of the outco
+    line 4314, 93w: A fit under about 100 MiB whose band the fit skips, such as a clustered fit with a Student
+    line 4193, 73w: On the binned density's route it is the fold's hazard table on the grid the fit reads (the
+    line 929, 72w: **Evidence.** checks the curve as the Gateaux derivative on an exact law with mutation con
+    line 810, 71w: The sampling tilt fits $\operatorname{logit}\pi_\epsilon = \operatorname{logit}\pi + \epsi
+  Split one only where it carries more than one idea.
