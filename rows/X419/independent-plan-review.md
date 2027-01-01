@@ -54,3 +54,15 @@ It warns for ATT, ATC and ATE alike and stays silent for the logistic model. It 
 ## Early challenge
 
 Section 2a answers its four questions. The route it leaves out is the sweep (finding 2), and the input that breaks the rule is the other arm at 0 (finding 1). The fix changes the rule, so I read the amendment once before the build.
+
+# Second reading: rev 2
+
+**Clear. Build it.** · 0 blockers, 0 majors, 1 minor. Rev 2 read at plans `aa0172da`, code at cleverly-tmle `f53face3`. `estimators/tmle.py` is unchanged since rev 2's base; `estimators/iptw.py` moved, so its line anchors have shifted.
+
+All five findings are settled. I reran [rev2.py](probes/rev2.py): it warns in all six cases, stays silent for the logistic model, gives one warning for three repeats and none in the sweep, and every number is identical.
+
+I tried the rule where that script does not ([axes.py](evidence-review/axes.py), [output](evidence-review/axes.txt)). Three arms: it names both empty ones. Missing outcomes, `AdaptiveIPTW` and updates in each fold: it warns. Natural course: silent, as nothing was fitted. `CTMLE`: silent, rightly, because its selected model gives up to 0.225. Estimates and intervals are the same with and without the check in each. Read in the code only, not run: a missing treatment, DR-TMLE, a continuous treatment (no arm columns, so nothing to scan), direct Riesz and the two-phase first pass. Its flag is needed, because the filter there hides the message but not the stored record.
+
+6. **Minor, for the build.** With updates in each fold, an arm at 0 everywhere gives one sentence per fold and repeat: five in my run, 50 with ten folds and five repeats. When an arm is hit in every scanned cell of every repeat, write one sentence with no place, and count the used rows of the whole sample. Otherwise list the cells as planned. Test both. This changes only the text, so it needs no further reading of the plan.
+
+The finished change still gets its independent review.
