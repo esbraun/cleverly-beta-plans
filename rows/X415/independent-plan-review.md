@@ -12,14 +12,14 @@ folder on `PYTHONPATH`, and one numerical thread.
 
 **1. The one change that every estimator gets cannot fail because of the estimator.** B casts a 0/1 column to bool. The data container turns it back
 into the same floats before any estimator code runs. `inert.py` hashed the inputs of every linear, logistic, GLM and Cox learner fit: they are
-byte-identical on **28 of 28 routes** (462 fits for DR-TMLE alone), and the prototype's gap is exactly 0 on all 28. So for the 18 rows with a dash, and
-for the three that add only a fixed targeted pair or T, the battery tests the container. Scope asks for the listed changes on each public estimator, with a reason where one is left out.
+byte-identical on **28 of 28 routes** (462 fits for DR-TMLE alone), and the prototype's gap is exactly 0 on all 28. So for the 21 routes that get B alone, and
+for the two that add one targeted pair or T, the battery tests little but the container. Scope asks for the listed changes on each public estimator, with a reason where one is left out.
 
 The plan leaves the other cells out to avoid "arbitrary refits of scale-sensitive learners or randomized histories". Nearly all of them can be made fair:
 
 | change | result on the routes the plan skips |
 | --- | --- |
-| S, shuffle inside cells of (every fold drawn at full n, every 0/1 column), library unpatched (`cell.py`, `sdr.py`) | 25 routes agree to 2e-8 SE or better, cross-fitted ones included. `gformula` differs by .034 SE: it simulates histories by row position |
+| S, shuffle inside cells of (every fold drawn at full n, every 0/1 column), library unpatched (`cell.py`, `sdr.py`) | 25 routes agree to 2e-8 SE or better, cross-fitted ones included. `gformula` differs by .034 SE: it simulates histories by row position. I did not run `curve_projection` |
 | W, weights times 7 (`wide.py`, `sdr.py`) | agrees to 1e-8 SE on every route that takes weights. `survival_drtmle`, `atmle` and mediation refuse weights on both sides; the two continuous-time classes have no weight argument |
 | Z, add 60 rows of weight 0 (`wide.py`) | points agree to 5e-9 SE with unpenalized learners, except dose response (finding 2), `survival_ctmle` (4e-4, its inner selection folds move) and the direct Riesz fit (below) |
 | U, every covariate to 3 + 8W with standardized learners | agrees to 1e-7 SE, except where the covariate is also part of the declared rule, domain or basis (`analytic_regimen`, `curve_ep`, the blip intercept; the blip slope maps back) and `continuous_longitudinal`, whose default learners are penalized |
