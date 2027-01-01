@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Cover the exact change of the PAF when few responders share one outcome](scope.md)
-status: plan rev 3 waiting for independent review; statistical
+status: plan rev 3 and its study design cleared, build can start; statistical
 owner: local builds (plan)
-next: independent reading of [rev 3](plan.md). No build and no study before it
+next: build [rev 3](plan.md), then the independent review of the build, then the study on Google
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: independent reading of [rev 3](plan.md). No build and no study before it
 - 2027-01-01: [second reading](independent-plan-review-rev2.md): plan rev 2 and its study design cleared, 0 blockers, 0 majors, 2 minors. It ships without the clustered fits, which are now X428.
 - 2027-01-01: the clearance of rev 2 is [withdrawn](independent-plan-review-rev2-withdrawn.md): the formula removes the initial prediction where the reported mean holds the targeted one. With 5 folds it covers .840 at `extrap`. A tested repair covers .962. The build was stopped.
 - 2027-01-01: [Plan rev 3](plan.md) ([report](amendment-report-3.md)) takes the fitted part from the two targeted solves. With five folds extrap covers 481 of 500 (main 298). Eric chose to amend once more instead of withholding the interval. Weak places it names: no responder with unequal weights 39 of 46, and one responder of each outcome under a wrong outcome model 0 of 6.
+- 2027-01-01: [fourth reading](independent-plan-review-rev3.md): plan rev 3 and its study design cleared, 0 blockers, 0 majors, 4 minors. B2 is closed. Ordinary fits with continuous covariates keep their intervals.
