@@ -40,8 +40,12 @@ The relative score in any coding is therefore at most `B = L sqrt(s'G+s)`, as th
 
 **m4. The support label does not see B.** `_support.py:5335` reads the raw relative score against 1e-3, so such a fit keeps its label and interval beside the new warning. That is better than today, where nothing warns, and the plan leaves labels to X413. *Write it into X413's mapping as a named case of `not_solved`: a walk whose `coding_bound` is above the report's tolerance.*
 
-**m5. Three machines are too many for 0.6 CPU-hours.** *Run the three shards as three processes on one machine.* The scripts, seeds and reading stay as they are. The brief's checkpoints are not needed for a run of about 15 minutes.
+**m5. Three machines are too many for 0.6 CPU-hours.** *Run the three shards as three processes on one machine, each in its own folder*, because `project.py` writes through one fixed temporary name. The scripts, seeds and reading stay as they are. The brief's checkpoints are not needed for a run of about 15 minutes.
 
 ## Open questions
 
 Keep the metric and the point solver as they are: agreed. The ridge on raw columns still decides where a stalled walk stops, which is another fault than a false verdict. The extra steps on ordinary fits are acceptable. The Google check decides the loose study, and the build need not wait for it.
+
+## The Google check
+
+Run on 2027-01-01 at the plan's library commit, 240 pairs. All 12 projected gates pass ([merge.log](evidence/projection-merge.out)). Two moved: coverage of `hazard_dose__V__kept` by -0.0042 to 0.9886 (floor 0.94), and the control `hazard_dose__V__today` by -0.0083 to 0.8833 (limit 0.95). **`working-model-few-events` stands**, so no study reruns for X372.
