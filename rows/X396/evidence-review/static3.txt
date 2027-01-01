@@ -1,4 +1,0 @@
-(1000, 2, 0, 0.5) skew in all draws 0.07 added 0.00 width 1.0000 max 1.002 one-split/median 0.9934 supported 1.00 cover main 0.925 plan 0.925
-(1000, 3, -2, 0.5) skew in all draws 1.00 added 0.00 width 1.0011 max 1.003 one-split/median 0.9986 supported 1.00 cover main 0.975 plan 0.975
-(500, 3, -3, 0.3) skew in all draws 0.82 added 0.03 width 1.0123 max 1.034 one-split/median 1.0015 supported 0.70 cover main 0.850 plan 0.850
-(1000, 3, -5, 0.1) skew in all draws 0.03 added 0.03 width 1.0000 max 1.343 one-split/median 1.0012 supported 0.00 cover main 0.950 plan 0.950

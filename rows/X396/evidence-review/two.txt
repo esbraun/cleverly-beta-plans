@@ -1,4 +1,0 @@
-['ey_regime[never]', 'ey_regime[d]', 'ey_regime[h]', 'ate_regime[d vs never]', 'ate_regime[h vs never]']
--0.004324679712066626 0.0010932152758054696 identity No registered study checks this point contrast and its interval construction. Support for the inputs applies to those estimates only. A custom function cannot establish a match to a registered target. No registered study covers th
--0.004324679712066626 0.001098372564473578 identity No registered study checks this point contrast and its interval construction. Support for the inputs applies to those estimates only. A custom function cannot establish a match to a registered target. No registered study covers th
-T for d vs h 0.004925467739759313

@@ -1,6 +1,0 @@
-(0, 1, 'ate_regime[d vs never]') 200 main 0.935 fix 0.965 one_main 0.935 one 0.97 T>0 0.045 SE/SD main 1.003 fix 1.005 w med 1.120 max 1.55 w1 med 1.000 bias 0.00015
-(0, 1, 'ate_regime[s vs never]') 200 main 0.945 fix 0.98 one_main 0.945 one 0.985 T>0 0.065 SE/SD main 1.005 fix 1.006 w med 1.143 max 1.46 w1 med 1.000 bias 0.00034
-(2, 0, 'ate_regime[two vs one]') 200 main 0.945 fix 0.945 one_main 0.945 one 0.945 T>0 0.53 SE/SD main 0.987 fix 0.989 w med 1.004 max 1.02 w1 med 1.000 bias -0.00001
-(2, 1, 'ate_regime[rule vs alw') 200 main 0.94 fix 0.975 one_main 0.965 one 0.965 T>0 0.0 SE/SD main 1.012 fix 1.012 w med 1.136 max 1.45 w1 med 1.001 bias 0.00004
-(3, 0, 'ate_regimen[one vs zer') 1300 main 0.9546153846153846 fix 0.96 one_main 0.9607692307692308 one 0.9607692307692308 T>0 0.016153846153846154 SE/SD main 1.018 fix 1.020 w med 1.048 max 1.70 w1 med 1.002 bias -0.00031
-(3, 1, 'ate_regimen[one vs zer') 200 main 0.95 fix 0.97 one_main 0.97 one 0.97 T>0 0.125 SE/SD main 0.998 fix 1.010 w med 1.090 max 1.64 w1 med 1.002 bias -0.00016
