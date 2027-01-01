@@ -1,8 +1,8 @@
 ---
 priority: S3
 title: [Ignore rows of weight 0 in DR-TMLE's stop and the Riesz dictionary](scope.md)
-status: free
-owner: none
+status: claimed for the plan; statistical
+owner: local builds (plan)
 next: plan, after X421
 ---
 

@@ -1,8 +1,8 @@
 ---
 priority: S3
 title: [Make adaptive IPTW independent of the outcome's origin](scope.md)
-status: free
-owner: none
+status: claimed for the plan; statistical
+owner: local builds (plan)
 next: plan
 ---
 
