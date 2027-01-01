@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Fit ParametricMechanism where its Newton steps stall at rounding size](scope.md)
-status: plan rev 2 cleared, build free; statistical
-owner: local builds (plan)
-next: build from [rev 2](plan.md), then the independent review of the finished change
+status: being built from plan rev 2; statistical
+owner: local builds (build), cleverly-tmle branch codex/x379
+next: the build report, then its independent review
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: build from [rev 2](plan.md), then the independent review of the finished c
 - 2026-12-31: [independent plan review](independent-plan-review.md): 0 blockers, 1 major, 3 minors. The check on raw coefficients still refuses 15 to 22 percent of ordinary cross-fitted binary fits; a tried repair recovers them. Amend M1 before the build.
 - 2026-12-31: [rev 2](plan.md) resolves M1 and all three minors. The [checks](independent-plan-review-check.md) cover both kernels, interval coverage and coefficient readers.
 - 2027-01-01: [rev 2 cleared](independent-plan-review-repeat.md), nothing open. The rule on cautions changes no behavior of the build; two sentences on labels changed in the plan.
+- 2027-01-01: claimed for the build, from the newest main.
