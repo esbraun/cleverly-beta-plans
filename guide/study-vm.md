@@ -27,11 +27,13 @@ the brief to the coordinator for an equipped runner. Keep public CI offline.
   billed. Billing data lags, storage and transfers cost extra, and direct launches bypass the
   reservation. [Google spend caps](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
   do not cover these resources. **There is no guaranteed dollar ceiling.**
-- Use only [the launcher](../tools/study_vm.py). It estimates the Pacific
-  month's spend at USD 0.13 per VM-hour and refuses a wave that could pass the cap. Finished
+- Before the first timing reservation, **all operators** must update [the launcher](../tools/study_vm.py)
+  from plans main and retire every older copy, including those used for Spot waves. Older copies
+  price even existing timing reservations as Spot. Use only the current launcher. It estimates the Pacific
+  month's spend at USD 0.13 per Spot hour and USD 0.42 per timing hour. It refuses waves over the cap. Finished
   VMs count the hours they ran, from the cloud's own start and delete records. Running VMs and
-  the new wave count every hour requested, and so does a finished VM whose records are missing.
-  A VM that was never created counts zero. The estimate is not the bill, so check billing
+  the new wave count every hour requested, and so does a finished VM whose records are missing or ambiguous.
+  A confirmed failed insert with no conflicting history counts zero. The estimate is not the bill, so check billing
   privately when it nears the cap. One conditional write to a shared ledger records each wave
   before creation. After Eric's yes to a higher cap, the operator sets `cap_usd` in the private
   settings and removes it at the month's end. Preview each wave and allow for later ones. Avoid crossing the month boundary.
@@ -72,8 +74,8 @@ only when [Where a study runs](studies.md#where-a-study-runs) sends a study here
   the hours it ran are charged. Snapshot at least every hour (every 30 minutes on runs longer than six hours).
   Resume the shard from its latest verified snapshot on a fresh attempt label with the same
   template. When the zone has no Spot capacity, retry another zone of the same region with
-  `--zone`. When one shard is preempted twice, shard the work further or move unstarted
-  shards to the local queue.
+  `--zone` and a fresh label after checking the fleet and ledger. If preempted twice,
+  split that shard further or move unstarted shards to the local queue.
 - **Nothing standing.** No static addresses, NAT, persistent disks or idle VMs. The artifact
   bucket deletes snapshots after 30 days, so download and push results promptly. Download only
   the declared results, to keep egress small.

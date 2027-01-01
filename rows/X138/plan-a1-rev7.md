@@ -151,12 +151,13 @@ instead of discarding on two set readings. The model, the band test and the chec
   40-minute sample to the whole run. That changes what the attempt accepts as a usable machine
   state, and it is why attempt 1 would have been retained (point 5 above). It does not change
   what passes the gate.
-- **`SPREAD`** is unchanged at 3.0, and still covers 1.5 x 1.37 = 2.06. Its docstring line gains
+- **`SPREAD`** remains an allowance of 3.0. The earlier comparison gives 1.5 x 1.37 = 2.06,
+  with no bound on other machines or sessions. Its docstring line gains
   the measured facts, filled from the frozen file:
   > Within the calibration attempt the machine state ranged over [min S, max S] by member, and
   > short spells of 1.2-1.75x occurred (share of fits beyond 1.15x per window: [spell share]).
   > The price is at the attempt's median state, which sat at a(m) = [values] of the burn-in
-  > reference. Between sessions on the same VM type states differed by 1.22-1.37x by member. A
+  > reference. In attempts 1 and 3, states differed by 1.22-1.37x by member. A
   > user's fit in a slow spell reads above the price.
 
 **Options weighed and not taken.**
@@ -451,8 +452,9 @@ with each tested class unadjusted.
 
 **Why Google.** Eric moved studies and simulations from the laptop to Google on 2027-01-01 and approved the
 usage. The result does not depend on which machine it is, only on one machine serving the whole attempt:
-"the calibration machine" is one launch with one CPU model and core count, and every other machine is covered
-by `SPREAD = 3.0`. The prices then state the speed of this VM, and the `_cost.py` docstring names its CPU model.
+"the calibration machine" is one launch with one CPU model and core count, and `SPREAD = 3.0` is an allowance
+for other machines, with no guarantee of coverage. The prices state this VM's speed.
+The `_cost.py` docstring names its CPU model.
 
 **Which machine.** One on-demand `c3d-standard-8` with one thread per core, from the launcher's `--timing`.
 
@@ -469,14 +471,14 @@ by `SPREAD = 3.0`. The prices then state the speed of this VM, and the `_cost.py
 state is estimated and divided out, V1 tests the adjustment, and the raw-also rule stops an adjustment from
 passing a pair. Google may move an on-demand VM to another host during the run (live migration), which slows it
 briefly. A move to a host of another CPU model is not expected within a machine family, and the harness compares
-the model only at a restart, so the brief records it at the start and the end: if it changed, the attempt is
-not fitted.
+the model only at a restart, so the runner compares the start and end CPU model strings and flags any
+change as ineligible for fitting.
 
-**Pace.** Not measured on this CPU. Section 7's 13.1-18.5 h holds at 0.86-1.19x of the queue's estimate. A newer
-CPU with whole cores should be faster; at 0.6x the run takes about 10 h with about 17 windows of 30 minutes,
-above the 8 from which the 25% stop counts, and each window holds more fits, not fewer. Slower than about
-1.19x, the run stops itself at the projection, about 6.6 h in. Reserve 24 h: 1 h of setup, at most
-20 h of run clock, and the rest for one restart or the finish.
+**Pace.** Unmeasured here. At 0.6x the queue estimate, about 8.45 h of work could give about 17 half-hour
+windows with more fits each. Only estimable and discarded windows count toward eight. Section 7's roughly
+1.19x break-even pace assumes its burn-in and overhead. Longer burn-in or extra overhead lowers it.
+The projection uses elapsed time, observed block 1 pace and a 0.5 h reserve, with trims against 18 h.
+Reserve 24 h for 1 h of setup, up to 20 h of run clock and the rest for one restart or the finish.
 
 **Cost.** At most 24 VM-hours at a listed USD 0.363, about USD 9. That is 4 cores for up to 24 h, so up to 96
 core-hours, one shard.

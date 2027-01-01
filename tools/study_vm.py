@@ -18,14 +18,18 @@ SETTINGS = Path.home() / ".config" / "tmle-studies" / "settings.json"
 
 
 def rate(name):
-    return TIMING_RATE if name.startswith(TIMING) else RATE
+    if name.startswith(TIMING):
+        if TIMING_RATE <= RATE:
+            raise ValueError("Check timing pricing before reserving hours")
+        return TIMING_RATE
+    return RATE
 
 
 def wave(run, shards, indices, timing=False):
     if not re.fullmatch(r"[a-z][a-z0-9-]{0,29}", run):
         raise ValueError("Use a short lowercase run label starting with a letter")
-    if run.startswith("timing-"):
-        raise ValueError("Use --timing instead of a label that starts with timing-")
+    if run == "timing" or run.startswith("timing-"):
+        raise ValueError("Labels timing and timing-* are reserved. Use --timing with another label")
     if timing and shards != 1:
         raise ValueError("A timing run is one VM")
     if not 1 <= shards <= 999:
@@ -38,27 +42,43 @@ def wave(run, shards, indices, timing=False):
     return [f"{TIMING if timing else 'study-'}{run}-s{i}-of-{shards}" for i in selected]
 
 
-def settle(entries, operations, existing):
-    """Replace the reserved hours of finished VMs with the hours they ran."""
-    started, ended, failed = {}, {}, set()
+def settle(entries, operations, existing, month=None):
+    """Settle only an unambiguous instance in the reservation's Pacific month."""
+    histories = {}
     for op in operations:
         name = op["targetLink"].rsplit("/", 1)[-1]
-        when = datetime.fromisoformat(op["insertTime"])
-        kind = op["operationType"].lower()
-        if kind == "insert" and op.get("error"):
-            failed.add(name)
-        elif kind == "insert":
-            started[name] = when
-        elif (kind == "delete" or "preempted" in kind) and op.get("status") == "DONE" and not op.get("error"):
-            ended[name] = max(ended.get(name, when), datetime.fromisoformat(op.get("endTime", op["insertTime"])))
-    result = dict(entries)
-    for name in entries:
-        if name in existing:
+        if name not in entries or name in existing:
             continue
-        if name in started and name in ended:
-            result[name] = round((ended[name] - started[name]).total_seconds() / 3600, 2)
-        elif name in failed and name not in started:
-            result[name] = 0
+        kind = op["operationType"].lower()
+        if kind == "insert" or kind == "delete" or "preempted" in kind:
+            starts, ends = histories.setdefault(name, ([], []))
+            (starts if kind == "insert" else ends).append(op)
+
+    result = dict(entries)
+    for name, (starts, ends) in histories.items():
+        if len(starts) != 1 or starts[0].get("status") != "DONE":
+            continue
+        start = starts[0]
+        if not start.get("insertTime"):
+            continue
+        when = datetime.fromisoformat(start["insertTime"])
+        if month and when.astimezone(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m") != month:
+            continue
+        if start.get("error"):
+            if not ends:
+                result[name] = 0
+            continue
+        if len(ends) != 1 or not start.get("targetId"):
+            continue
+        end = ends[0]
+        if (end.get("status") != "DONE" or end.get("error") or end.get("targetId") != start["targetId"]
+                or end["targetLink"] != start["targetLink"] or not end.get("insertTime")):
+            continue
+        requested = datetime.fromisoformat(end["insertTime"])
+        finished = datetime.fromisoformat(end.get("endTime", end["insertTime"]))
+        created = datetime.fromisoformat(start.get("endTime", start["insertTime"]))
+        if when <= created <= requested <= finished:
+            result[name] = round((finished - when).total_seconds() / 3600, 2)
     return result
 
 
@@ -67,6 +87,8 @@ def reserve(ledger, month, names, hours, cap=CAP):
     if not 1 <= hours <= limit:
         raise ValueError(f"Reserve 1 to {limit} whole hours")
     entries = ledger.get(month, {})
+    if any(h < 0 for h in entries.values()):
+        raise ValueError("Negative hours in the ledger. Inspect reservations before launching")
     if any(name in entries for name in names):
         raise ValueError("Already reserved. Check partial launches before any recovery")
     total = sum(h * rate(name) for name, h in entries.items()) + sum(hours * rate(name) for name in names)
@@ -121,7 +143,7 @@ def period(hours):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("run")
     parser.add_argument("--hours", required=True, type=int, choices=range(1, 25))
     parser.add_argument("--shards", type=int, default=1)
@@ -171,9 +193,9 @@ def main():
         raise SystemExit("Missing reservation generation")
     old = json.loads(cloud("storage", "cat", ledger + "#" + generation))
     operations = json.loads(cloud("compute", "operations", "list", "--filter=targetLink~/instances/study-",
-                                  "--format=json(operationType,targetLink,insertTime,endTime,status,error)") or "[]")
+                                  "--format=json(operationType,targetLink,targetId,insertTime,endTime,status,error)") or "[]")
     existing = set(cloud("compute", "instances", "list", "--format=value(name)").split())
-    old[month] = settle(old.get(month, {}), operations, existing)
+    old[month] = settle(old.get(month, {}), operations, existing, month)
     new, left = reserve(old, month, names, args.hours, cfg.get("cap_usd", CAP))
     print(f"{month} Pacific | {len(names) * args.hours} VM-hours, up to ${sum(args.hours * rate(n) for n in names):.2f} | "
           f"${left:.2f} left this month after this wave")

@@ -54,9 +54,62 @@ class StudyVMTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Ask Eric"):
             reserve({"current": {"spot": fits + 1}}, "current", [name], 24)
 
+    def test_explicit_switches_only(self):
+        for label, switch in (("timing", "--launch"), ("row", "--t"), ("row", "--la"),
+                              ("row", "--hou=24")):
+            argv = ["study_vm", label, "--hours", "24" if switch != "--la" else "3", switch]
+            if switch in ("--t", "--hou=24"):
+                argv.append("--launch")
+            with (self.subTest(argv=argv), patch("sys.argv", argv), patch("sys.stderr"),
+                  patch("study_vm.period", return_value="month") as period, patch("study_vm.check_hold"),
+                  patch("subprocess.run") as cloud, patch("pathlib.Path.is_file", return_value=False)):
+                with self.assertRaises((ValueError, SystemExit)):
+                    main()
+                period.assert_not_called()
+                cloud.assert_not_called()
+
+    def test_ambiguous_history_keeps_reservation(self):
+        name, = wave("row", 1, None, timing=True)
+        entries = {name: 24}
+
+        def event(kind, day, hour, instance):
+            return dict(operationType=kind, targetLink=f"x/instances/{name}", status="DONE",
+                        insertTime=f"{day}T{hour}:00:00-08:00", targetId=instance)
+
+        start = event("insert", "2027-01-01", "22", "2")
+        end = event("delete", "2027-01-01", "23", "2")
+        old = event("delete", "2026-12-31", "23", "1")
+        self.assertEqual(settle(entries, [end, start], set(), "2027-01"), {name: 1})
+        self.assertEqual(settle(entries, [start, end], set(), "2027-02"), entries)
+        for ops in ([old, start], [start, dict(old, targetId="2")],
+                    [start, dict(end, targetId="1")], [start, dict(start, targetId="1"), end],
+                    [start, dict(end, endTime=start["insertTime"])],
+                    [dict(start, endTime="2027-01-01T23:30:00-08:00"), end],
+                    [start, dict(end, targetId=None)], [dict(start, status="RUNNING"), end]):
+            with self.subTest(ops=ops):
+                self.assertEqual(settle(entries, ops, set()), entries)
+
+    def test_no_negative_ledger_credit(self):
+        with self.assertRaises(ValueError):
+            reserve({"month": {"study-timing-row-s1-of-1": -23}}, "month", ["spot"], 1)
+
+    def test_timing_cannot_use_spot_price(self):
+        timing = wave("row", 1, None, timing=True)
+        spot = wave("timing2", 1, None)
+        self.assertEqual(spot, ["study-timing2-s1-of-1"])
+        booked, left = reserve({}, "month", timing, 24)
+        self.assertAlmostEqual(left, 39.92)
+        self.assertAlmostEqual(reserve(booked, "month", spot, 12)[1], 38.36)
+        with self.assertRaises(ValueError):
+            reserve({}, "month", spot, 13)
+        with patch("study_vm.TIMING_RATE", RATE):
+            for ledger, names in (({}, timing), (booked, spot)):
+                with self.subTest(names=names), self.assertRaises(ValueError):
+                    reserve(ledger, "month", names, 12)
+
     def test_settle_charges_run_time(self):
         def op(kind, name, hour, **extra):
-            return dict(operationType=kind, targetLink=f"x/instances/{name}", status="DONE",
+            return dict(operationType=kind, targetLink=f"x/instances/{name}", status="DONE", targetId=name,
                         insertTime=f"2026-12-01T{hour:02}:00:00-08:00", **extra)
 
         ops = [op("insert", "done", 1), op("delete", "done", 3), op("insert", "up", 1),
@@ -146,6 +199,7 @@ class StudyVMTest(unittest.TestCase):
                 self.assertEqual(sum(json.loads(Path(args[2]).read_text())["month"].values()), 24 if timing else 6)
                 code = int(scenario == "race")
             elif args[:3] == ["compute", "operations", "list"]:
+                self.assertIn("targetId", args[-1])
                 out = "[]"
             elif args[:3] == ["compute", "instances", "list"]:
                 out = ""
@@ -171,11 +225,13 @@ class StudyVMTest(unittest.TestCase):
                                             template="vm", template_id="123", controls="ctrl", artifacts="out")))
             with (patch.dict("os.environ", TMLE_VM_SETTINGS=str(path)), patch("sys.argv", argv),
                   patch("study_vm.period", return_value="month"), patch("shutil.which", return_value="cli"),
-                  patch("subprocess.run", side_effect=fake), patch("builtins.print")):
+                  patch("subprocess.run", side_effect=fake), patch("builtins.print") as printed):
                 if scenario in ("blocked", "late-lock", "race"):
                     with self.assertRaises(SystemExit):
                         main()
                 else:
                     main()
+                    price = "$10.08" if timing else "$0.78"
+                    self.assertIn(price, printed.call_args_list[1].args[0])
         self.assertEqual(any(a[:2] == ["storage", "cp"] for a in calls), scenario not in ("blocked", "preview"))
         self.assertEqual(any(a[:3] == ["compute", "instances", "create"] for a in calls), scenario in ("launch", "timing"))
