@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Warn when a fitted arm probability is zero throughout a cell](scope.md)
-status: built, waiting for independent review; statistical
+status: build reviewed and clear, cleverly-tmle PR 1409 waits for CI; statistical
 owner: local builds (build)
-next: independent review of branch codex/x419 at 8b61b727
+next: merge PR 1409 once CI is green, then close the row
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: independent review of branch codex/x419 at 8b61b727
 - 2027-01-01: [Check](independent-plan-review-check.md) confirmed the major and four minors. Rev 2 warns by arm once per fit. Awaiting a second reading.
 - 2027-01-01: second reading: rev 2 clear, 0 blockers, 0 majors, 1 minor on the length of the message, left to the build.
 - 2027-01-01: [Built](build-report.md) on main 99dbbbdf, branch codex/x419 at 8b61b727.
+- 2027-01-01: [independent review of the build](independent-review.md): 0 blockers, 0 majors, 0 minors. PR 1409 opened.
