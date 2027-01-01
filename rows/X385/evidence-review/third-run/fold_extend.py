@@ -27,7 +27,7 @@ import extend
 import worker
 
 SLUG = "learned-rule-fold-covariance"
-CAP = 30 * 3600
+CAP = 45 * 3600
 # The streams where the screen flagged 1% or more, or whose gate has 2,000 draws.
 # Cheapest first, then the largest one.
 ORDER = [
