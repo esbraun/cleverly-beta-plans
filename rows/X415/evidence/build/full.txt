@@ -1,0 +1,14 @@
+collected 139 items
+30.57s call     tests/unit/test_estimator_invariances.py::test_invariance[continuous_longitudinal-T]
+28.85s call     tests/unit/test_estimator_invariances.py::test_invariance[continuous_longitudinal-S]
+25.62s call     tests/unit/test_estimator_invariances.py::test_invariance[continuous_longitudinal-B]
+20.23s call     tests/unit/test_estimator_invariances.py::test_invariance[survival_ctmle-Z]
+XFAIL tests/unit/test_estimator_invariances.py::test_invariance[drtmle-Z] - X423 stopping
+XFAIL tests/unit/test_estimator_invariances.py::test_invariance[iptw-Y] - X422 outcome origin
+XFAIL tests/unit/test_estimator_invariances.py::test_invariance[dose_response-Z] - X421 dose edges
+XFAIL tests/unit/test_estimator_invariances.py::test_invariance[direct_ate-Zdefault] - X423 empirical dictionary
+XFAIL tests/unit/test_estimator_invariances.py::test_node_shuffle[node-shuffle] - X410 documented rounding limit, docs/technical-reference/longitudinal-tmle.md#a-node-with-no-event
+================== 134 passed, 5 xfailed in 313.21s (0:05:13) ==================
+real	5m23.599s
+user	4m55.993s
+sys	0m26.906s
