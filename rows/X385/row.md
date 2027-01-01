@@ -3,8 +3,8 @@ priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
 status: built with its floors, cleverly-tmle PR 1392 (draft); its contrast rule is built and reviewed; waits for the replays; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
-hold: waits for the exception for ratios (plan revision, build, independent review), and for the three replays and their reading
-next: revise the plan for ratios after the [X352 overlap](evidence-review/x352-overlap/README.md); read the replays ([brief](replay/runner-brief.md), [contrast gates](contrasts-build-report.md#what-the-running-replays-must-read)), then the full CI of PR 1392 and the merge
+hold: waits for the exceptions for ratios and event curves (plan revision, build, independent review), and for the three replays and their reading
+next: revise the plan for ratios ([X352 overlap](evidence-review/x352-overlap/README.md)) and event curves ([X353 overlap](evidence-review/x353-overlap/README.md)); read the replays ([brief](replay/runner-brief.md), [contrast gates](contrasts-build-report.md#what-the-running-replays-must-read)), then the full CI of PR 1392 and the merge
 ---
 
 ## Log
@@ -12,7 +12,6 @@ next: revise the plan for ratios after the [X352 overlap](evidence-review/x352-o
 - 2026-12-29: X385 opened, split from X345 after the independent challenge of its plan rev 6.
 - 2026-12-30: claimed for the plan phase.
 - 2026-12-30: plan revs 1 to 4 and their challenges are in [progress.md](progress.md#moved-from-the-log).
-- 2026-12-30: [plan rev 1](plan.md). Any constant level withholds the interval, for every outcome. A refined share gives back none of 306 registered estimates. Three findings widen the scope: hazard fits have the same gap, so does a treatment rule at one visit in `TMLE` (a cost covered in 0 of 95 draws), and a level at an earlier visit must be read too (0 of 91). [X386](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X386/scope.md) opened for event curves.
 - 2026-12-30: the coordinator, not Eric, chose question 1 of the plan: this fix first, then [X387](../X387/scope.md) for a wider yes/no interval. Eric can change it until the build merges. The rule under review is unchanged.
 - 2026-12-30: section 5 has both fixes of the review of rev 5, the reviewer compared the text and lifted the review's hold. Only the merges of X345 and X353 hold the build.
 - 2026-12-30: the [gate list](replay-gates.md) of the replay is made and [checked](evidence-review/gates/README.md). 76 of 245 studies have reachable gates, 1,388 cells are closed, none could turn so far, 1,259 wait for fits after the merges (4 to 44 CPU-hours). The floor runs may be split into shards of whole keys. A cap of 800 CPU-hours is proposed, and 384 stays in force until the owner agrees.
@@ -36,3 +35,4 @@ next: revise the plan for ratios after the [X352 overlap](evidence-review/x352-o
 - 2026-12-31: the [reading](scale-reading.md) of `ea5f5ec6`, which gives a constant arm main's rounding scale back: clear.
 - 2027-01-01: main with X352 is merged at `ed1d27b30308`. The rule would hide ratio intervals that X352 corrects and that cover .984 ([finding](evidence-review/x352-overlap/README.md)).
 - 2027-01-01: the second replay run is read ([reading](evidence-review/second-run/README.md)). One gate of `few-cluster-floor-cross-fitted-ltmle` turns when hidden intervals count as misses (923 of 1,000); those shown cover .933. All others hold.
+- 2027-01-01: the first replay run stopped `thin-node-supplement`. The rule hides most event-curve intervals that X353 widened, and they cover .95 or more ([finding](evidence-review/x353-overlap/README.md)).
