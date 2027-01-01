@@ -1,0 +1,109 @@
+solved [0.28374465 0.29017773 0.27873532]
+oracle None {} 1 5.298390255278456
+beta [0.25222593 0.25265204 0.27892098] SE distance [0.56550475 0.70690788 0.00320883]
+oracle None {} 2 0.9629714185001933
+beta [0.28256723 0.28906269 0.27032863] SE distance [0.02112524 0.02100512 0.14529943]
+oracle 2 {} 3 1.791040025910642
+oracle 2 {} 4 0.8109728020536168
+oracle 2 {'id': 'C'} 3 1.117070397493651
+oracle 2 {'id': 'C'} 4 0.46676763554620126
+oracle 2 {'weights': 'W'} 12 0.8682663584380524
+oracle 65 {} 3 14.194920644840701
+oracle 65 {} 4 11.420808561553896
+PASS oracle 10 changed 0 failures 5
+plain 4 4 None 0.8109728020536171 []
+contrast -0.001795819395738224 (-0.13476859648675388, 0.13117695769527743)
+contrast -0.001795819395738224 (-0.13476859648675388, 0.13117695769527743)
+contrast -0.001795819395738224 (-0.13476859648675388, 0.13117695769527743)
+PASS plain 5 changed 4 failures 0
+weights 12 12 None 0.8682663584380508 []
+PASS weights 5 changed 0 failures 0
+pairs 4 4 None 0.46676763554620077 []
+PASS pairs 5 changed 4 failures 0
+reverse 4 4 None 0.5674499408985276 []
+PASS reverse 5 changed 4 failures 0
+limits 2 2 None 0.23947527155303178 []
+PASS limits 5 changed 0 failures 0
+repeats 4 4 None 0.48738252159703455 []
+PASS repeats 8 changed 3 failures 0
+fold 64 None separation_suspected 14.753029332455274 ['ConvergenceWarning']
+fold 5 5 True True
+fold 12 12 True True
+fold 20 19 False False
+fold 8 8 True True
+fold 19 19 True True
+PASS fold 25 changed 4 failures 5
+REFUSAL single DataError cross-fitted TMLE needs both outcome classes among the observed outcomes, and no row has outcome 1. Every training complement would hold one value, so there is no ou
+REFUSAL refused CapabilityError a declared stopping rule leaves a residual score in every bootstrap refit, and no derivation bounds what those residuals do to the bootstrap law, so a bootstrap inte
+bootstrap 32 32 None None []
+bootstrap 3 0
+PASS bootstrap 11 changed 5 failures 0
+target_weights 4 4 None 0.8127865006809729 []
+PASS target_weights 5 changed 4 failures 0
+sample_size 5 5 None 0.5670878161331604 []
+PASS sample_size 5 changed 0 failures 0
+PASS identity strata 4 changed 0 failures 0
+PASS identity clusters 4 changed 0 failures 0
+PASS identity weights 4 changed 0 failures 0
+retarget status msm[one] sparse_arm_plugin influence_curve
+retarget status msm[a] sparse_arm_plugin influence_curve
+retarget status msm[V] sparse_arm_plugin influence_curve
+retarget status msm[a:V] sparse_arm_plugin influence_curve
+PASS identity missing 4 changed 0 failures 0
+PASS identity fold 20 changed 0 failures 0
+PASS identity arms 4 changed 0 failures 0
+retarget status msm[a] sparse_arm_plugin influence_curve
+retarget status msm[V] sparse_arm_plugin influence_curve
+retarget status msm[a:V] sparse_arm_plugin influence_curve
+PASS identity dose 4 changed 0 failures 0
+PASS difference strata 4 changed 0 failures 0
+PASS difference clusters 4 changed 0 failures 0
+PASS difference weights 4 changed 0 failures 0
+retarget status cate_projection[(intercept)] sparse_arm_plugin influence_curve
+retarget status cate_projection[V] sparse_arm_plugin influence_curve
+PASS difference missing 4 changed 0 failures 0
+PASS difference fold 20 changed 0 failures 0
+PASS difference reduction 4 changed 0 failures 0
+PASS log_ratio strata 68 changed 0 failures 0
+PASS log_ratio clusters 28 changed 0 failures 0
+PASS log_ratio weights 24 changed 0 failures 0
+retarget status log_crr_projection[(intercept)] sparse_arm_plugin influence_curve
+retarget status log_crr_projection[V] sparse_arm_plugin influence_curve
+PASS log_ratio missing 32 changed 0 failures 0
+PASS log_ratio fold 176 changed 0 failures 0
+best RefutationResult(msm[c], 1 test, no pass or fail)
+last RefutationResult(msm[c], 1 test, no pass or fail)
+PASS refutation 8 changed 1 failures 0
+PASS identity repeats 6 changed 0 failures 0
+PASS identity bootstrap 7 changed 0 failures 0
+PASS difference repeats 6 changed 0 failures 0
+PASS difference bootstrap 7 changed 0 failures 0
+PASS difference collaborative 4 changed 0 failures 0
+PASS log_ratio repeats 42 changed 0 failures 0
+PASS log_ratio bootstrap 54 changed 0 failures 0
+REFUSAL dose repeats MethodConfigurationError repeats combines independent cross-fitting splits, and cross_fit=False makes no split to draw or repeat. Enable cross-fitting or set repeats=1
+retarget status msm[a] sparse_arm_plugin influence_curve
+retarget status msm[V] sparse_arm_plugin influence_curve
+retarget status msm[a:V] sparse_arm_plugin influence_curve
+PASS dose bootstrap 7 changed 0 failures 0
+retarget status msm[a] sparse_arm_plugin influence_curve
+retarget status msm[V] sparse_arm_plugin influence_curve
+retarget status msm[a:V] sparse_arm_plugin influence_curve
+PASS dose weights 4 changed 0 failures 0
+retarget status msm[a] sparse_arm_plugin influence_curve
+retarget status msm[V] sparse_arm_plugin influence_curve
+retarget status msm[a:V] sparse_arm_plugin influence_curve
+PASS dose clusters 4 changed 0 failures 0
+retarget status msm[a] sparse_arm_plugin influence_curve
+retarget status msm[V] sparse_arm_plugin influence_curve
+retarget status msm[a:V] sparse_arm_plugin influence_curve
+retarget status msm[one][S=0] sparse_arm_plugin influence_curve
+retarget status msm[a][S=0] sparse_arm_plugin influence_curve
+retarget status msm[V][S=0] sparse_arm_plugin influence_curve
+retarget status msm[a:V][S=0] sparse_arm_plugin influence_curve
+retarget status msm[one][S=1] sparse_arm_plugin influence_curve
+retarget status msm[a][S=1] sparse_arm_plugin influence_curve
+retarget status msm[V][S=1] sparse_arm_plugin influence_curve
+retarget status msm[a:V][S=1] sparse_arm_plugin influence_curve
+PASS dose strata 4 changed 0 failures 0
+REFUSAL dose missing CapabilityError An MSM (msm=) on a continuous dose does not yet support missing outcomes (delta=), in sample or cross-fitted. The fluctuation that this package fits is weighted by t

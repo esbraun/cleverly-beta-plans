@@ -1,0 +1,71 @@
+
+31 sentence(s) over 30 words.
+    31  longest  56w at line 133   docs/technical-reference/evidence.md
+    line 133, 56w: Its controls are an IID variance that ignores the design, Fay and JKn variances with the w
+    line 480, 56w: Support rows to cite , and for a cross-fitted point fit with the direct representer on the
+    line 502, 56w: The options , and have no registered study. has the registered study patience on the cross
+    line 675, 56w: The finite law of states each functional longhand: for the interventional blocks with a co
+    line 315, 51w: Its acceptance chain starts at the bivariate remainder representation of Benkeser, Carone,
+  Split one only where it carries more than one idea.
+docs/technical-reference/longitudinal-tmle.md:461  paragraph-length  7 sentences: computes the threshold and the ratio of ever...
+docs/technical-reference/longitudinal-tmle.md:941  paragraph-length  8 sentences: The construction is a reduction to the end-o...
+docs/technical-reference/longitudinal-tmle.md:1191  paragraph-length  8 sentences: Where a node held one value, SE counts its s...
+docs/technical-reference/longitudinal-tmle.md:1850  paragraph-length  8 sentences: - The weights are fitted. A treatment model...
+docs/technical-reference/longitudinal-tmle.md:1871  paragraph-length  11 sentences: The registered study [ ](method-evidence/bo...
+docs/technical-reference/longitudinal-tmle.md:1895  paragraph-length  7 sentences: The supplement is a bound, so it costs width...
+docs/technical-reference/longitudinal-tmle.md:2218  paragraph-length  7 sentences: An excluded target keeps the plug-in and its...
+docs/technical-reference/longitudinal-tmle.md:2353  paragraph-length  9 sentences: and read a TMLE, SDR, IPSI or Riesz-TMLE fit...
+docs/technical-reference/longitudinal-tmle.md:2867  paragraph-length  7 sentences: To see the identity behind this approximatio...
+docs/technical-reference/longitudinal-tmle.md:2886  paragraph-length  7 sentences: The new interval contains the curve interval...
+
+379 sentence(s) over 30 words.
+   379  longest 128w at line 4830  docs/technical-reference/longitudinal-tmle.md
+    line 4830, 128w: The guard covers with every outcome form and every survival model (the iterated mean, and 
+    line 5197, 99w: A held-out run ( , 32 cells off that grid: other node, regimen, network, fold and worker c
+    line 5422, 98w: Because the largest reading without the band is 3.50, the refusal states: "At one worker i
+    line 5469, 92w: Over the 34 traced and 45 resident default-library cells the constants were fitted to (500
+    line 5041, 88w: The refit ( , whose last output line the points are) solves a linear program per family an
+  Split one only where it carries more than one idea.
+docs/technical-reference/msm-projections.md:543  paragraph-length  8 sentences: An absent omission or zero denominator gives...
+docs/technical-reference/msm-projections.md:550  paragraph-length  7 sentences: Write $w$ for mean-one observation weights,...
+docs/technical-reference/msm-projections.md:559  paragraph-length  10 sentences: For $B_c(a;n)$ sum over visits the incoming...
+docs/technical-reference/msm-projections.md:585  paragraph-length  11 sentences: Leaving the plan-only trigger off coefficie...
+docs/technical-reference/msm-projections.md:653  paragraph-length  7 sentences: The rule applies to , and , in each stratum...
+
+52 sentence(s) over 30 words.
+    52  longest  80w at line 122   docs/technical-reference/msm-projections.md
+    line 122, 80w: No theorem is cited for it here: the remainder is small under the usual conditions, a dens
+    line 784, 76w: The continuous-dose integral has an exact witness: recovers the integral truth from a wron
+    line 150, 72w: For the same reason the warning of about targeted predictions outside the outcome's range 
+    line 163, 69w: A design that varies by row (one with , or a design function) adds its array, and a functi
+    line 187, 68w: The point fit's memory guard adds this footprint ( , times the draws the fit keeps and the
+  Split one only where it carries more than one idea.
+docs/technical-reference/point-treatment-tmle.md:1261  paragraph-length  7 sentences: The residual in standard errors is $\lvert P...
+docs/technical-reference/point-treatment-tmle.md:1462  paragraph-length  7 sentences: By the Cauchy-Schwarz inequality, $\lvert a^...
+docs/technical-reference/point-treatment-tmle.md:3176  paragraph-length  8 sentences: **The label.** Every fit of the optimal valu...
+
+297 sentence(s) over 30 words.
+   297  longest 168w at line 4159  docs/technical-reference/point-treatment-tmle.md
+    line 4159, 168w: With $D = 8nw$ the bytes of one design of $n$ rows and $w$ columns (the wider of the outco
+    line 4301, 93w: A fit under about 100 MiB whose band the fit skips, such as a clustered fit with a Student
+    line 4180, 73w: On the binned density's route it is the fold's hazard table on the grid the fit reads (the
+    line 913, 72w: **Evidence.** checks the curve as the Gateaux derivative on an exact law with mutation con
+    line 794, 71w: The sampling tilt fits $\operatorname{logit}\pi_\epsilon = \operatorname{logit}\pi + \epsi
+  Split one only where it carries more than one idea.
+docs/user-guide/methods-learners.md:1401  unlinked-claim  A longitudinal fit refuses a point-only control such as i...
+
+83 sentence(s) over 30 words.
+    83  longest  80w at line 306   docs/user-guide/methods-learners.md
+    line 306, 80w: Let the data choose the treatment and censoring models says when it helps, what the study 
+    line 1027, 58w: On one core, with five folds and five time points, the chain took about 1 second with a qu
+    line 755, 57w: The first four run by default, on a dose fit the density and balance checks too, and the h
+    line 837, 57w: The history test asks whether each yes-or-no or categorical treatment, censoring or compet
+    line 1014, 55w: The defaults follow the published Deep LTMLE network with two exceptions, each measured in
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  57w at line 27    docs/user-guide/settings.md
+    line 27, 57w: The "used on" column names the fits that read the setting: *point* is a single treatment d
+    line 311, 43w: On exact times, stops the correction once each score's mean divided by its standard deviat
+    line 36, 40w: Every learner slot takes an unfitted scikit-learn estimator. uses the default library, a S
+  Split one only where it carries more than one idea.

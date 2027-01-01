@@ -1,0 +1,160 @@
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 44%]
+........................................................................ [ 58%]
+........................................................................ [ 73%]
+........................................................................ [ 88%]
+..........................................................               [100%]
+=============================== warnings summary ===============================
+tests/unit/test_best_iterate.py: 12 warnings
+tests/unit/test_step_bound.py: 34 warnings
+tests/unit/test_stopping_rule_engines.py: 21 warnings
+  src/cleverly/estimators/tmle.py:3253: OutcomeTailWarning: No outcome bounds were declared. Rare costs or other extreme outcomes may be absent from this sample. The interval can miss the target even when observed skew is small. Check the outcome tails against independent evidence before relying on this interval.
+    return resolved._fit_prepared(prepared)
+
+tests/unit/test_best_iterate.py::TestPlumbing::test_a_ltmle_default_fit_equals_a_fit_that_names_the_default
+tests/unit/test_best_iterate.py::TestPlumbing::test_a_ltmle_default_fit_equals_a_fit_that_names_the_default
+  tests/unit/test_step_bound.py:834: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 10, relative SD 0.306, Edgeworth coverage loss 0.017); ey_regimen[never] (Kish 9, relative SD 0.330, Edgeworth coverage loss 0.002); ate_regimen[never vs always] (Kish 13, relative SD 0.265, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return estimator.fit(frame, outcome="Y", **longitudinal.NODES, **columns)
+
+tests/unit/test_best_iterate.py::TestPlumbing::test_the_replay_recipe_and_a_truncation_replay_repeat_the_iterate
+tests/unit/test_best_iterate.py::TestPlumbing::test_a_longitudinal_result_round_trips_the_best_index
+  tests/unit/test_step_bound.py:834: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 10, relative SD 0.308, Edgeworth coverage loss 0.017); ey_regimen[never] (Kish 9, relative SD 0.330, Edgeworth coverage loss 0.002); ate_regimen[never vs always] (Kish 13, relative SD 0.264, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return estimator.fit(frame, outcome="Y", **longitudinal.NODES, **columns)
+
+tests/unit/test_best_iterate.py::TestEveryPointGroupFitsUnderTheBestIterate::test_the_fit_runs_and_each_solve_reports_the_replay_of_its_best_iterate[multi-arm]
+tests/unit/test_step_bound.py::TestEveryPointGroupFitsUnderABound::test_the_fit_runs_and_walks_the_bounded_step[multi-arm-True]
+tests/unit/test_step_bound.py::TestEveryPointGroupFitsUnderABound::test_the_fit_runs_and_walks_the_bounded_step[multi-arm-False]
+tests/unit/test_stopping_rule_engines.py::TestEveryPointGroupFitsUnderADeclaredRule::test_the_fit_runs_and_each_threshold_counts_the_units[multi-arm-scaled_var]
+tests/unit/test_stopping_rule_engines.py::TestEveryPointGroupFitsUnderADeclaredRule::test_the_fit_runs_and_each_threshold_counts_the_units[multi-arm-sample_size]
+  src/cleverly/estimators/tmle.py:3294: PositivityWarning: 8.2% of units have an estimated treatment probability outside the truncation bounds [0.03191, 0.9681] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_best_iterate.py::TestEveryPointGroupFitsUnderTheBestIterate::test_the_fit_runs_and_each_solve_reports_the_replay_of_its_best_iterate[shift]
+tests/unit/test_step_bound.py::TestEveryPointGroupFitsUnderABound::test_the_fit_runs_and_walks_the_bounded_step[shift-True]
+tests/unit/test_step_bound.py::TestEveryPointGroupFitsUnderABound::test_the_fit_runs_and_walks_the_bounded_step[shift-False]
+tests/unit/test_stopping_rule_engines.py::TestEveryPointGroupFitsUnderADeclaredRule::test_the_fit_runs_and_each_threshold_counts_the_units[shift-scaled_var]
+tests/unit/test_stopping_rule_engines.py::TestEveryPointGroupFitsUnderADeclaredRule::test_the_fit_runs_and_each_threshold_counts_the_units[shift-sample_size]
+  src/cleverly/estimators/tmle.py:9288: PositivityWarning: policy '+0.5' has cap=5, which lies above the largest dose observed (4.91), and 0.3% of rows are assigned a dose above it. The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    estimates = fit_nuisances(
+
+tests/unit/test_best_iterate.py::TestTheAlternatingLoopsApplyTheBestIteratePerInnerSolve::test_drtmle_rounds_read_the_hand_ratio[drtmle-guard0]
+tests/unit/test_best_iterate.py::TestTheAlternatingLoopsApplyTheBestIteratePerInnerSolve::test_drtmle_rounds_read_the_hand_ratio[benkeser-guard1]
+tests/unit/test_best_iterate.py::TestTheAlternatingLoopsApplyTheBestIteratePerInnerSolve::test_drtmle_rounds_read_the_hand_ratio[drtmle-guard2]
+tests/unit/test_best_iterate.py::TestTheAlternatingLoopsApplyTheBestIteratePerInnerSolve::test_drtmle_rounds_read_the_hand_ratio[benkeser-guard3]
+tests/unit/test_best_iterate.py::TestTheAlternatingLoopsApplyTheBestIteratePerInnerSolve::test_every_inner_solve_of_a_drtmle_round_reports_a_best_iterate
+  src/cleverly/estimators/targeting.py:801: ConvergenceWarning: targeting step did not meet the sample_size stopping rule after 20 iteration(s) (largest score over its threshold = 5.1): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports; step_bound=0.01 limits each iteration, so a larger max_iter or step_bound may help. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    return solve_fluctuation(
+
+tests/unit/test_best_iterate.py::TestTheAlternatingLoopsApplyTheBestIteratePerInnerSolve::test_the_missing_outcome_loop_reads_the_hand_ratio
+  src/cleverly/estimators/targeting.py:2428: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 12 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+    return _solve_missing_outcome_reduction(
+
+tests/unit/test_best_iterate.py::TestTheLongitudinalNode::test_the_node_reports_the_best_iterate_of_its_reference_walk
+  src/cleverly/longitudinal/sequential.py:5203: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 12 iteration(s) (relative score = 0.00885): the targeted predictions are pinned against the outcome floor or ceiling, so further fluctuation cannot move the score; check positivity; step_bound=0.4 limits each iteration, so a larger max_iter or step_bound may help. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    return solve_fluctuation(
+
+tests/unit/test_best_iterate.py::TestEveryPerRegimenEngine::test_every_node_of_an_end_of_study_fit_reports_its_best_iterate[1]
+tests/unit/test_step_bound.py::TestEveryPerRegimenEngine::test_every_node_of_an_end_of_study_fit_follows_the_reference[1-False]
+  tests/unit/test_step_bound.py:834: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 12, relative SD 0.287, Edgeworth coverage loss 0.012); ey_regimen[never] (Kish 37, relative SD 0.153, Edgeworth coverage loss 0.001); ate_regimen[never vs always] (Kish 47, relative SD 0.134, Edgeworth coverage loss 0.002). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' (Inference(n_bootstrap=199, bootstrap_interval='bca') on a method object) for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    return estimator.fit(frame, outcome="Y", **longitudinal.NODES, **columns)
+
+tests/unit/test_best_iterate.py::TestEveryPerRegimenEngine::test_every_node_of_an_end_of_study_fit_reports_its_best_iterate[3]
+  tests/unit/test_step_bound.py:834: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 9, relative SD 0.332, Edgeworth coverage loss 0.016); ey_regimen[never] (Kish 11, relative SD 0.295, Edgeworth coverage loss 0.007); ate_regimen[never vs always] (Kish 17, relative SD 0.237, Edgeworth coverage loss 0.006). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return estimator.fit(frame, outcome="Y", **longitudinal.NODES, **columns)
+
+tests/unit/test_best_iterate.py::TestEveryPerRegimenEngine::test_a_survival_fit
+  tests/unit/test_best_iterate.py:1160: SparseInfluenceWarning: 5 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[always @ t=1] (Kish 20, relative SD 0.214, Edgeworth coverage loss 0.011); risk_regimen[always @ t=2] (Kish 30, relative SD 0.175, Edgeworth coverage loss 0.005); risk_regimen[never @ t=1] (Kish 39, relative SD 0.149, Edgeworth coverage loss 0.005); risk_regimen[never @ t=2] (Kish 23, relative SD 0.199, Edgeworth coverage loss 0.001); ate_regimen[never vs always @ t=2] (Kish 45, relative SD 0.137, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    result = estimator.fit(frame, **longitudinal.SURVIVAL)
+
+tests/unit/test_best_iterate.py::TestEveryPerRegimenEngine::test_a_competing_risks_fit
+  tests/unit/test_best_iterate.py:1168: SparseInfluenceWarning: 12 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: cif_regimen[always, relapse @ t=1] (Kish 16, relative SD 0.247, Edgeworth coverage loss 0.014); cif_regimen[always, relapse @ t=2] (Kish 31, relative SD 0.170, Edgeworth coverage loss 0.004); cif_regimen[always, death @ t=1] (Kish 3, relative SD 0.563, Edgeworth coverage loss 0.070); cif_regimen[always, death @ t=2] (Kish 4, relative SD 0.493, Edgeworth coverage loss 0.049); cif_regimen[never, relapse @ t=1] (Kish 30, relative SD 0.174, Edgeworth coverage loss 0.007); and 7 more. The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    result = estimator.fit(frame, **longitudinal.COMPETING)
+
+tests/unit/test_step_bound.py: 18 warnings
+  src/cleverly/estimators/tmle.py:3253: OutcomeTailWarning: Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label.
+    return resolved._fit_prepared(prepared)
+
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[True]
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[False]
+  src/cleverly/longitudinal/sequential.py:5203: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 1 iteration(s) (relative score = 0.158): the targeted predictions are pinned against the outcome floor or ceiling, so further fluctuation cannot move the score; check positivity; step_bound=0.05 limits each iteration, so a larger max_iter or step_bound may help. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    return solve_fluctuation(
+
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[True]
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[False]
+  src/cleverly/longitudinal/sequential.py:5203: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 2 iteration(s) (relative score = 0.151): the targeted predictions are pinned against the outcome floor or ceiling, so further fluctuation cannot move the score; check positivity; step_bound=0.05 limits each iteration, so a larger max_iter or step_bound may help. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    return solve_fluctuation(
+
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[True]
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[False]
+  src/cleverly/longitudinal/sequential.py:5203: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 3 iteration(s) (relative score = 0.143): the targeted predictions are pinned against the outcome floor or ceiling, so further fluctuation cannot move the score; check positivity; step_bound=0.05 limits each iteration, so a larger max_iter or step_bound may help. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    return solve_fluctuation(
+
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[True]
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[False]
+  src/cleverly/longitudinal/sequential.py:5203: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 4 iteration(s) (relative score = 0.136): the targeted predictions are pinned against the outcome floor or ceiling, so further fluctuation cannot move the score; check positivity; step_bound=0.05 limits each iteration, so a larger max_iter or step_bound may help. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    return solve_fluctuation(
+
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[True]
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[False]
+  src/cleverly/longitudinal/sequential.py:5203: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 5 iteration(s) (relative score = 0.129): the targeted predictions are pinned against the outcome floor or ceiling, so further fluctuation cannot move the score; check positivity; step_bound=0.05 limits each iteration, so a larger max_iter or step_bound may help. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    return solve_fluctuation(
+
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[True]
+tests/unit/test_step_bound.py::TestTheLongitudinalNode::test_the_node_steps_along_the_sign_of_its_score[False]
+  src/cleverly/longitudinal/sequential.py:5203: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 6 iteration(s) (relative score = 0.122): the targeted predictions are pinned against the outcome floor or ceiling, so further fluctuation cannot move the score; check positivity; step_bound=0.05 limits each iteration, so a larger max_iter or step_bound may help. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    return solve_fluctuation(
+
+tests/unit/test_step_bound.py::TestEveryPerRegimenEngine::test_every_node_of_an_end_of_study_fit_follows_the_reference[1-True]
+  tests/unit/test_step_bound.py:834: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 12, relative SD 0.286, Edgeworth coverage loss 0.012); ey_regimen[never] (Kish 37, relative SD 0.154, Edgeworth coverage loss 0.001); ate_regimen[never vs always] (Kish 47, relative SD 0.134, Edgeworth coverage loss 0.002). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' (Inference(n_bootstrap=199, bootstrap_interval='bca') on a method object) for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    return estimator.fit(frame, outcome="Y", **longitudinal.NODES, **columns)
+
+tests/unit/test_step_bound.py::TestEveryPerRegimenEngine::test_every_node_of_an_end_of_study_fit_follows_the_reference[3-True]
+  tests/unit/test_step_bound.py:834: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 9, relative SD 0.333, Edgeworth coverage loss 0.016); ey_regimen[never] (Kish 11, relative SD 0.294, Edgeworth coverage loss 0.007); ate_regimen[never vs always] (Kish 17, relative SD 0.237, Edgeworth coverage loss 0.006). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return estimator.fit(frame, outcome="Y", **longitudinal.NODES, **columns)
+
+tests/unit/test_step_bound.py::TestEveryPerRegimenEngine::test_every_node_of_an_end_of_study_fit_follows_the_reference[3-False]
+  tests/unit/test_step_bound.py:834: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 9, relative SD 0.334, Edgeworth coverage loss 0.016); ey_regimen[never] (Kish 11, relative SD 0.294, Edgeworth coverage loss 0.007); ate_regimen[never vs always] (Kish 17, relative SD 0.236, Edgeworth coverage loss 0.006). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return estimator.fit(frame, outcome="Y", **longitudinal.NODES, **columns)
+
+tests/unit/test_step_bound.py::TestEveryPerRegimenEngine::test_a_survival_fit
+  tests/unit/test_step_bound.py:852: SparseInfluenceWarning: 5 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[always @ t=1] (Kish 20, relative SD 0.214, Edgeworth coverage loss 0.010); risk_regimen[always @ t=2] (Kish 30, relative SD 0.174, Edgeworth coverage loss 0.005); risk_regimen[never @ t=1] (Kish 39, relative SD 0.149, Edgeworth coverage loss 0.005); risk_regimen[never @ t=2] (Kish 23, relative SD 0.200, Edgeworth coverage loss 0.001); ate_regimen[never vs always @ t=2] (Kish 45, relative SD 0.137, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    result = estimator.fit(frame, **longitudinal.SURVIVAL)
+
+tests/unit/test_step_bound.py::TestEveryPerRegimenEngine::test_a_competing_risks_fit
+  tests/unit/test_step_bound.py:859: SparseInfluenceWarning: 12 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: cif_regimen[always, relapse @ t=1] (Kish 16, relative SD 0.246, Edgeworth coverage loss 0.014); cif_regimen[always, relapse @ t=2] (Kish 31, relative SD 0.169, Edgeworth coverage loss 0.004); cif_regimen[always, death @ t=1] (Kish 3, relative SD 0.564, Edgeworth coverage loss 0.070); cif_regimen[always, death @ t=2] (Kish 4, relative SD 0.493, Edgeworth coverage loss 0.049); cif_regimen[never, relapse @ t=1] (Kish 29, relative SD 0.175, Edgeworth coverage loss 0.007); and 7 more. The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    result = ltmle(n_folds=3).fit(frame, **longitudinal.COMPETING)
+
+tests/unit/test_step_bound.py::TestPlumbing::test_the_replay_recipe_and_a_truncation_replay_repeat_the_bound
+  tests/unit/test_step_bound.py:834: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 10, relative SD 0.308, Edgeworth coverage loss 0.017); ey_regimen[never] (Kish 9, relative SD 0.330, Edgeworth coverage loss 0.002); ate_regimen[never vs always] (Kish 13, relative SD 0.265, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return estimator.fit(frame, outcome="Y", **longitudinal.NODES, **columns)
+
+tests/unit/test_step_bound.py::TestEveryPointGroupFitsUnderABound::test_a_truncation_curve_a_retarget_and_a_bootstrap_run_under_the_bound
+  tests/unit/test_step_bound.py:1535: OutcomeTailWarning: No outcome bounds were declared. Rare costs or other extreme outcomes may be absent from this sample. The interval can miss the target even when observed skew is small. Check the outcome tails against independent evidence before relying on this interval.
+    estimates, fluctuations = result.estimator.retarget(
+
+tests/unit/test_stopping_rule_engines.py::TestTruncationAndBootstrapUnderADeclaredRule::test_a_retarget_of_a_fitted_result_reproduces_it
+  tests/unit/test_stopping_rule_engines.py:554: OutcomeTailWarning: No outcome bounds were declared. Rare costs or other extreme outcomes may be absent from this sample. The interval can miss the target even when observed skew is small. Check the outcome tails against independent evidence before relying on this interval.
+    estimates, fluctuations = result.estimator.retarget(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ lean checkout =================================
+15327 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+============================= slowest 12 durations =============================
+14.19s call     tests/unit/test_projection_basis_longitudinal.py::test_the_scaled_rule_reads_the_reported_curves
+13.36s call     tests/unit/test_projection_basis.py::test_a_stratified_dose_model_is_the_same_at_every_coding
+11.13s call     tests/unit/test_projection_basis.py::test_a_flag_lost_on_a_dose_model_is_caught
+9.76s call     tests/unit/test_projection_basis_longitudinal.py::test_the_curves_of_one_cause_for_both_are_caught
+7.84s call     tests/unit/test_projection_basis.py::test_folds_meet_the_bound_of_their_sum[sizes1]
+7.53s call     tests/unit/test_projection_basis.py::test_a_flag_lost_on_the_way_to_a_fold_is_caught
+6.92s call     tests/unit/test_projection_basis_longitudinal.py::test_a_rule_on_the_hazard_walk_does_not_read_the_tolerance
+6.44s call     tests/unit/test_projection_basis.py::test_folds_meet_the_bound_of_their_sum[sizes0]
+5.18s call     tests/unit/test_projection_basis_longitudinal.py::test_curves_centred_cell_by_cell_are_caught
+4.86s call     tests/unit/test_projection_basis_longitudinal.py::test_a_hazard_walk_under_a_rule_is_the_same_at_every_coding[age-1e-06-sample_size]
+4.86s call     tests/unit/test_projection_basis_longitudinal.py::test_a_hazard_walk_under_a_rule_is_the_same_at_every_coding[age-1e-06-scaled_var]
+4.82s call     tests/unit/test_projection_basis_longitudinal.py::test_a_hazard_walk_under_a_rule_is_the_same_at_every_coding[1000-1e-06-scaled_var]
+490 passed, 131 warnings in 237.81s (0:03:57)
+
+real	4m2.142s
+user	3m58.385s
+sys	0m3.621s

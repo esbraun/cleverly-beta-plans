@@ -1,0 +1,25 @@
+........................................................................ [ 34%]
+..................................................................
+================================ lean checkout =================================
+15327 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+============================= slowest 12 durations =============================
+16.09s call     tests/unit/test_drtmle_projection_coding.py::test_coding[hgb-9-True]
+5.24s call     tests/unit/test_drtmle_projection_coding.py::test_witness[hgb-9]
+2.22s call     tests/unit/test_continuous_msm_weighted_fluctuation.py::test_the_one_step_walk_and_the_ruled_and_bounded_solvers_move_along_the_fitting_form[options0]
+1.29s call     tests/unit/test_fluctuation.py::TestNewtonSolver::test_matches_a_brute_force_grid_search
+1.07s call     tests/unit/test_continuous_msm_weighted_fluctuation.py::test_the_score_row_reads_the_solved_equation_not_the_initial_residual_mean[True]
+1.03s call     tests/unit/test_continuous_msm_weighted_fluctuation.py::test_the_curve_reads_the_initial_residual_and_the_targeted_one_fails[True]
+1.00s call     tests/unit/test_continuous_msm_weighted_fluctuation.py::test_each_fold_moves_its_nodes_along_the_fitting_covariate
+0.91s call     tests/unit/test_continuous_msm_weighted_fluctuation.py::test_the_efficient_score_is_solved_and_dropping_the_density_weights_fails
+0.88s call     tests/unit/test_continuous_msm_weighted_fluctuation.py::test_the_linear_fluctuation_curve_reads_the_initial_residual
+0.87s call     tests/unit/test_continuous_msm_weighted_fluctuation.py::test_the_score_row_reads_the_solved_equation_not_the_initial_residual_mean[False]
+0.86s call     tests/unit/test_continuous_msm_weighted_fluctuation.py::test_the_curve_reads_the_initial_residual_and_the_targeted_one_fails[False]
+0.86s call     tests/unit/test_continuous_msm_weighted_fluctuation.py::test_the_fit_is_the_weighted_fluctuation_of_an_independent_reimplementation[500000]
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+sklearn/ensemble/_hist_gradient_boosting/grower.py:745: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+138 passed in 86.22s (0:01:26)
+
+real	1m30.175s
+user	1m21.210s
+sys	0m8.902s

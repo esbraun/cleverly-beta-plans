@@ -1,0 +1,29 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/technical-reference/longitudinal-tmle.md` | routed: src/cleverly/longitudinal/estimator.py (longitudinal TMLE) | ok | tests/unit/test_point_memory_guard.py |
+| `docs/technical-reference/msm-projections.md` | routed: src/cleverly/longitudinal/msm.py (working-model projections) | ok |  |
+| `docs/technical-reference/point-treatment-tmle.md` | routed: src/cleverly/estimators/targeting.py (targeting step); src/cleverly/estimators/tmle.py (point-treatment TMLE); src/cleverly/fluctuation/_score.py (targeting step); src/cleverly/fluctuation/iterative.py (targeting step) | ok | tests/unit/test_point_memory_guard.py |
+| `docs/user-guide/longitudinal-estimators.md` | routed: src/cleverly/longitudinal/estimator.py (longitudinal TMLE) | waived: The choice of estimator and its default remain unchanged. This page does not describe iterate selection. |  |
+| `docs/user-guide/longitudinal-plans.md` | routed: src/cleverly/longitudinal/estimator.py (longitudinal TMLE) | waived: The intervention and regimen definitions do not change. This page does not describe iterate selection. |  |
+| `docs/user-guide/longitudinal.md` | routed: src/cleverly/longitudinal/estimator.py (longitudinal TMLE) | waived: The workflow and its default walk are unchanged. The optional selection rule is described in settings and the technical reference. |  |
+| `docs/user-guide/methods-learners.md` | routed: src/cleverly/methods.py (typed methods and settings) | ok | tests/unit/test_documentation_capability_map.py, tests/unit/test_documentation_settings.py |
+
+Also worth a look (never fails):
+- `docs/api/methods.md`: src/cleverly/methods.py (typed methods and settings)
+- `docs/api/results-assessment.md`: src/cleverly/estimators/targeting.py (targeting step); src/cleverly/fluctuation/_score.py (targeting step); src/cleverly/fluctuation/iterative.py (targeting step)
+- `docs/examples/msm-projections.ipynb`: src/cleverly/longitudinal/msm.py (working-model projections)
+- `docs/examples/point-treatment-tmle.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/examples/sampling-weights.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/examples/sequential-pricing.ipynb`: src/cleverly/longitudinal/estimator.py (longitudinal TMLE)
+- `docs/examples/survey-nonresponse.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/examples/two-decision-rules.ipynb`: src/cleverly/longitudinal/estimator.py (longitudinal TMLE)
+- `docs/examples/weekly-outcomes.ipynb`: src/cleverly/longitudinal/estimator.py (longitudinal TMLE)
+- `docs/technical-reference/method-evidence/learned-regimen-fold-covariance.md`: src/cleverly/longitudinal/estimator.py (longitudinal TMLE)
+- `docs/user-guide/capabilities.md`: src/cleverly/methods.py (typed methods and settings)
+- `docs/user-guide/estimands.md`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/user-guide/settings.md`: src/cleverly/estimators/targeting.py (targeting step); src/cleverly/fluctuation/_score.py (targeting step); src/cleverly/fluctuation/iterative.py (targeting step); src/cleverly/methods.py (typed methods and settings)
+
+
+PASS
