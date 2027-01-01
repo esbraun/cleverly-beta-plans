@@ -8,4 +8,4 @@ next: plan
 
 ## Log
 
-- 2026-12-31: X419 opened. Found by the second plan review of [X412](../X412/independent-plan-review-2.md), finding 2.
+- 2026-12-31: X419 opened. Found by the second plan review of [X412](../../archive/closed/2027-01-01-X412.md), finding 2.

@@ -50,7 +50,7 @@ The numbers at which each reason fires are set in [X413](../rows/X413/scope.md).
 | cautions fire when the data are thin | whether the interval holds for their sample size, outcome and setup |
 | the evidence page of each method says what was simulated and what failed | reading that page when the stakes are high |
 
-`result.check_interval()` ([X412](../rows/X412/scope.md)) simulates from the user's own fit. It never prints a pass and never removes a caution.
+`result.check_interval()` ([X412](../archive/closed/2027-01-01-X412.md)) simulates from the user's own fit. It never prints a pass and never removes a caution.
 
 ## 4. When a study is needed
 

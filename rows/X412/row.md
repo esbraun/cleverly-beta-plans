@@ -1,9 +1,9 @@
 ---
 priority: S1.1
 title: [Check an interval on data simulated from the user's own fit](scope.md)
-status: reviewed and repaired, all three runs of the screen met every criterion, results in the docs; cleverly-tmle PR 1398 waits for CI; statistical, first of the three rows for cautions
+status: merged, cleverly-tmle PR 1398 (ab7b9df6)
 owner: Plan interval check on own data (plan), local builds (build)
-next: merge cleverly-tmle PR 1398 at 711143f3 once CI is green and its last two commits are read, then close the row
+next: nothing
 ---
 
 ## Log
@@ -25,3 +25,5 @@ next: merge cleverly-tmle PR 1398 at 711143f3 once CI is green and its last two 
 - 2027-01-01: runs 2 and 3 of the screen met every criterion too, and the coverage table has all 22 laws (42,200 fits). Low rows in 415 of 420 data sets of the known failures, no alarm in 420 data sets of the ordinary laws.
 - 2027-01-01: cleverly-tmle PR 1398 has the results on the technical page. CI found two gaps at 51d1253b, an undocumented set of parameters and a missing table row with its test; 393e084c and 711143f3 close them. Total for the row: no blocker, 2 majors, 5 minors, 1 repair run.
 - 2027-01-01: the [reading](ci-reading.md) of three small commits for CI: clear.
+- 2027-01-01: a third gap found by CI, a roadmap item passed by position, closed in eb4315d4. X352 and X395 taken in (930ce253). Fourteen data sets of the screen recomputed after that, three of the risk ratio among them, match the recorded ones in every count.
+- 2027-01-01: [cleverly-tmle PR 1398](https://github.com/esbraun/cleverly-tmle/pull/1398) merged as `ab7b9df6`, CI green. Known limits, with numbers on the technical page: a sound interval can show a low row when almost nobody in a group was treated, and a difference that the outcome model misses outside the chosen group stays unseen.
