@@ -1,0 +1,8 @@
+src/cleverly/__init__.py
+caught variance
+caught refusal
+caught warning
+caught licence
+caught verdict
+caught five changes through capture
+cases 265 refusals 21 changed 0

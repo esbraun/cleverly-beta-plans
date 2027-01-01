@@ -1,0 +1,11 @@
+base transform rule True permission assertion failed as expected
+base transform coin True permission assertion failed as expected
+base transform long True permission assertion failed as expected
+base contrast_separate user assertion failed as expected
+base transform_saved permission assertion failed as expected
+base transform_retarget permission assertion failed as expected
+base transform_draws permission assertion failed as expected
+base transform_band permission assertion failed as expected
+base median median assertion failed as expected
+base embedded embedded assertion failed as expected
+base split_mean median assertion failed as expected

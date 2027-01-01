@@ -1,0 +1,255 @@
+src/cleverly/__init__.py
+0 ordinary 5 few_rows
+1 tmle_known_sample_weights 7 
+2 replicate_brr 1 few_rows
+3 replicate_brr_refit 1 few_rows
+4 replicate_fay_crossfit ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+5 replicate_jkn_missing 5 few_rows,heavy_tail,poor_overlap
+6 replicate_brr_repeats 7 few_rows,poor_overlap
+7 replicate_ltmle_jk1 3 few_clusters,poor_overlap
+8 replicate_ltmle_refit 3 few_clusters,poor_overlap
+9 replicate_sdr_brr ERROR MethodConfigurationError refuse_few_folds 1680 SDR cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate
+10 replicate_ipsi_brr 3 few_clusters
+11 replicate_survival_brr 4 few_clusters,poor_overlap
+12 replicate_drtmle_known 1 
+13 tmle_two_phase 7 few_rows,poor_overlap
+14 tmle_case_control 7 few_rows
+15 iptw 3 
+16 iptw_known 5 
+17 iptw_regime 3 limits_bind
+18 iptw_stochastic 5 limits_bind
+19 iptw_natural_course 1 
+20 iptw_missing 3 
+21 iptw_missing_treatment 3 few_rows
+22 iptw_missing_treatment_crossfit 3 limits_bind
+23 iptw_regime_missing 5 few_rows,limits_bind
+24 iptw_regime_missing_crossfit 5 limits_bind
+25 iptw_regime_missing_treatment_crossfit 5 limits_bind
+26 iptw_repeats_known 5 
+27 iptw_repeats 3 
+28 binary 7 few_rows
+29 constant_arm_cell 7 few_events,few_rows,poor_overlap
+30 known_score 3 
+31 missing 5 few_rows,poor_overlap
+32 shift 1 
+33 cde 5 few_rows
+34 multi_arm 5 few_rows,poor_overlap
+35 ctmle_oat 1 
+36 ctmle_oat_shared 1 
+37 ctmle_oat+missing 1 
+38 msm 2 
+39 regime 5 
+40 learned_rule 1 experimental
+41 projection 2 
+42 projection+missing_treatment 2 few_rows
+43 projection+strata 6 few_rows
+44 projection+strata+log_ratio 6 few_rows
+45 projection+repeats 2 
+46 projection+bootstrap 2 
+47 projection+intermediate 2 few_rows
+48 projection+intermediate+log_ratio 2 few_rows
+49 projection+ctmle_oat 2 few_rows
+50 projection+ctmle_oat+log_ratio 2 few_rows
+51 projection+drtmle 2 few_rows
+52 projection+drtmle_known 2 
+53 learned_rule_ep_sieve 1 experimental
+54 learned_rule_ep_learner 1 experimental
+55 learned_rule_ep_benchmark 1 experimental
+56 learned_rule+estimated_weights 1 experimental
+57 learned_rule+level 1 experimental,poor_overlap
+58 optimal_rule_level_study 1 experimental,poor_overlap
+59 learned_rule+stacked 1 experimental
+60 learned_rule+repeats 1 experimental
+61 learned_rule+strata 3 experimental
+62 learned_rule+arms3 1 experimental
+63 optimal_rule 1 experimental
+64 optimal_rule+weights 1 experimental
+65 optimal_rule+strata 3 experimental
+66 optimal_rule+known_regimes 5 experimental
+67 optimal_rule+in_sample 1 experimental,few_rows
+68 optimal_rule+intermediate 1 experimental
+69 optimal_rule+repeats 1 experimental
+70 optimal_rule+stacked 1 experimental
+71 optimal_rule+arms3 1 experimental
+72 optimal_rule+ep_sieve 1 experimental
+73 weighted 5 few_rows
+74 stratified 15 few_rows
+75 clustered 5 few_rows
+76 clustered+adaptive_nuisance 3 few_rows,poor_overlap,same_rows
+77 drtmle 1 few_rows
+78 drtmle+missing 3 few_rows,poor_overlap
+79 drtmle+missing+multi_arm 5 few_rows
+80 drtmle+composite 3 few_rows,poor_overlap
+81 missing_treatment 3 few_rows
+82 tmle+missing_treatment+weights 3 few_rows,poor_overlap
+83 drtmle+missing_treatment+multi_arm 5 few_rows,same_rows
+84 drtmle+missing_treatment+id 3 few_rows,poor_overlap
+85 ctmle_ordered 1 
+86 shift+missing 1 
+87 incremental 1 
+88 incremental+missing 1 few_rows
+89 regime+missing 5 few_rows
+90 msm+missing 2 few_rows
+91 rr+missing 1 few_rows
+92 par+missing 2 few_events,few_rows
+93 joint+missing 4 few_events,few_rows
+94 natural_course 1 
+95 split_plan ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+96 drtmle_companion 1 few_rows
+97 per_arm+constant_fold ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 3 folds. The standard error of one split cannot see how far the estimat
+98 constant_fold ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 3 folds. The standard error of one split cannot see how far the estimat
+99 cv_evaluation+constant_fold ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 3 folds. The standard error of one split cannot see how far the estimat
+100 per_arm+constant_arm 7 few_events,few_rows,poor_overlap,same_rows
+101 drtmle+constant_pair 1 few_rows
+102 policy_means 2 same_rows
+103 natural_course_study 1 
+104 reconfigured_stratified ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+105 reconfigured_unbounded_scale ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+106 reconfigured_unbounded_scale_ate ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+107 reconfigured_ctmle_clustered 1 
+108 ltmle 2 
+109 ltmle+adaptive_nuisance 3 
+110 ltmle_known_sample_weights 2 
+111 ltmle_hazard 4 
+112 ltmle_boundary_node 4 few_events
+113 ltmle_boundary_node_iterated 4 few_events,poor_overlap
+114 ltmle_jackknife 3 few_clusters
+115 ltmle_jackknife_cross_fitted 3 poor_overlap
+116 ltmle_jackknife_refit_withheld 3 few_clusters,few_events,few_rows,poor_overlap
+117 tmle_stacked_jackknife ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+118 ltmle_bca 3 
+119 study_ltmle_bca 2 
+120 ltmle_policy_weighted 5 limits_bind
+121 study_ltmle_policy_weighted 2 limits_bind
+122 study_ltmle_jackknife 2 few_clusters
+123 study_ipsi_bca 1 
+124 study_continuous_survival_settings 8 few_events
+125 ltmle_hazard_one_step 4 
+126 ltmle_hazard_msm 3 
+127 ltmle_hazard_ratio_trim 4 
+128 ltmle_hazard_mtp 4 limits_bind
+129 ltmle_hazard_time_varying 3 
+130 ltmle_hazard_time_varying_multinode 4 
+131 ltmle_hazard_multinode 2 
+132 ltmle_isotonic 4 
+133 ltmle_mtp_censored 3 limits_bind
+134 sdr_mtp_censored 3 limits_bind
+135 ipsi 1 
+136 gcomp 2 
+137 ipw 2 
+138 gformula 2 
+139 gformula_rule 2 
+140 att 1 
+141 atc 1 
+142 rr 1 few_rows
+143 or 1 few_rows
+144 survival_drtmle 3 
+145 survival_ctmle 3 
+146 ctmle_greedy 1 
+147 ctmle_discrete 1 
+148 ctmle_lasso 1 poor_overlap
+149 ctmle_learners 1 
+150 ctmle_derivative 1 few_rows,poor_overlap
+151 ctmle_oat_stack 1 few_rows
+152 rr_tilt 3 few_rows
+153 learned_rule_known 3 experimental
+154 optimal_rule+estimated_g 1 experimental
+155 learned_rule_contrast_study 5 experimental
+156 learned_rule_natural_course 3 experimental
+157 optimal_rule_contrast_study 3 experimental
+158 optimal_rule_natural_course_study 3 experimental
+159 optimal_rule_strata_study 3 experimental
+160 cate_projection ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+161 log_crr_projection ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+162 four_arm 7 few_rows
+163 few_clusters 5 few_rows,heavy_tail,poor_overlap
+164 floor_mixed_tmle 3 few_clusters,few_rows,heavy_tail,same_rows
+165 floor_mixed_ltmle 3 few_clusters
+166 fold_targeted_repeated 1 
+167 vector_policy 3 
+168 atmle 1 experimental
+169 sdr ERROR MethodConfigurationError refuse_few_folds 1680 SDR cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate
+170 longitudinal_msm 2 
+171 competing 12 few_events,poor_overlap
+172 repeated 9 few_events
+173 stochastic_categorical 3 
+174 categorical_mtp 3 limits_bind
+175 mixed_mtp 3 limits_bind
+176 eliminated 6 few_events,poor_overlap
+177 separable 30 few_events,few_rows,limits_bind,poor_overlap
+178 learned_regimen 1 experimental
+179 learned_regimen_three_node ERROR MethodConfigurationError refuse_few_folds 1680 LTMLE cross-fits one split of 3 folds. The standard error of one split cannot see how far the estima
+180 continuous_survival 16 few_events
+181 continuous_survival+restricted 25 few_events
+182 study_continuous_survival_restricted 25 few_events
+183 ltmle_restricted 18 
+184 study_time_to_event_restricted 12 
+185 study_time_to_event_restricted_contrast 6 
+186 mtp/shift/default 1 
+187 mtp/shift/density 1 
+188 mtp/shift/classifier 1 
+189 mtp/band/default 3 
+190 mtp/band/density 3 
+191 mtp/band/classifier 3 
+192 mtp/panel/default 3 limits_bind
+193 mtp/panel/density 3 limits_bind
+194 mtp/panel/classifier 3 limits_bind
+195 mtp/atoms/default 1 same_rows
+196 mtp/atoms/density 1 same_rows
+197 mtp/atoms/classifier 1 same_rows
+198 shift+tuned 3 
+199 shift+tuned+strata 9 
+200 shift+tuned+missing 3 
+201 cde+tuned 3 
+202 shift+tuned+atoms 3 
+203 shift+fitted ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+204 ltmle_tuned_atoms 3 limits_bind
+205 ltmle_fitted 3 limits_bind
+206 ltmle_fold_average_stopping ERROR MethodConfigurationError refuse_few_folds 1680 LTMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estima
+207 ltmle_tuned_repeats 3 limits_bind
+208 continuous_survival+influence_curve 16 few_events
+209 continuous_survival+bootstrap 16 few_events,few_rows
+210 continuous_longitudinal 16 few_events,few_rows
+211 curve_projection ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+212 curve_projection_crr ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+213 curve_projection_one_modifier ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+214 curve_projection_repeated 0 
+215 curve_ep 0 
+216 curve_projection+ctmle_oat 0 
+217 curve_projection+drtmle 0 
+218 curve_without_fit ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimat
+219 snmm 6 
+220 blip_projection 3 
+221 blip_projection_censored 3 
+222 dose_response 3 few_rows
+223 dose_response_study 3 few_rows
+224 mediation_interventional 6 
+225 mediation_natural 6 
+226 mediation_three_arm 6 few_events
+227 mediation_continuous_outcome 6 
+228 exposure_ranking 0 
+229 exposure_ranking_drtmle 0 
+230 exposure_ranking_ctmle 0 
+231 exposure_ranking_mixed 0 
+232 exposure_ranking_no_fits 0 
+233 riesz:analytic-ate 1 
+234 riesz:analytic-ate-weighted 1 
+235 riesz:direct-ate 1 
+236 riesz:direct-rr 1 
+237 riesz:direct-or 1 
+238 riesz:analytic-mar 1 
+239 riesz:direct-mar 1 
+240 riesz:analytic-mtp ERROR MethodConfigurationError refuse_few_folds 1680 TMLE cross-fits one split of 4 folds. The standard error of one split cannot see how far the estimat
+241 riesz:direct-mtp 1 
+242 riesz:direct-saturated 1 
+243 riesz:direct-fixed-dictionary 1 
+244 riesz:direct-appendix-tuning 1 
+245 riesz:direct-repeats 1 
+246 riesz:analytic-clustered-point 1 
+247 riesz:analytic-regimen 1 poor_overlap
+248 riesz:analytic-regimen-weighted 1 poor_overlap
+249 riesz:direct-regimen-dynamic 1 
+250 riesz:direct-contrast 1 
+251 riesz:analytic-regimen-repeats 1 poor_overlap
+252 riesz:analytic-clustered-regimen 1 few_events,few_rows,poor_overlap
+CPU seconds 124.15625 of 253 kinds

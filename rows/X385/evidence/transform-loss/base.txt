@@ -1,0 +1,6 @@
+base rule hit False returned False H 5.518166202776956e-06 direct influence_curve later influence_curve later H 0.00014267019771615225 later CI (0.17261346397469668, 0.22477022034743385)
+base rule hit True returned True H 8.196916199218417e-06 direct constant_arm_cell_plugin later influence_curve later H 0.0 later CI (0.17461960921250474, 0.22526743295617344)
+base coin hit False returned False H 1.379541550694239e-06 direct influence_curve later influence_curve later H 0.00014267019771615222 later CI (0.0863274210647293, 0.11235760696802388)
+base coin hit True returned True H 2.0492290498046043e-06 direct constant_arm_cell_plugin later influence_curve later H 0.0 later CI (0.08734549245251473, 0.11258769630412283)
+base long hit False returned False H 6.240963022494549e-06 direct influence_curve later influence_curve later H 0.00016135784890103692 later CI (0.1726891756304683, 0.22481021109268207)
+base long hit True returned True H 9.008280461465318e-06 direct constant_node_plugin later influence_curve later H 0.0 later CI (0.1747743587863093, 0.2250679755558769)

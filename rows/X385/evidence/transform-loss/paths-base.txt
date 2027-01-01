@@ -1,0 +1,64 @@
+rule fit raw ('influence_curve', True) 8.196916199218417e-06 direct ('constant_arm_cell_plugin', False) later ('influence_curve', True)
+separate ('separated_score_plugin', False)
+separate user ('constant_arm_cell_plugin', False)
+support equal False
+interval_reference True True True
+linear ('constant_arm_cell_plugin', False)
+ratios [('rr', ('constant_arm_cell_plugin', False)), ('or', ('constant_arm_cell_plugin', False))]
+scale direct ('constant_arm_cell_plugin', False)
+nested helper ('constant_arm_cell_plugin', False)
+mean ('constant_arm_cell_plugin', False)
+one draw ('influence_curve', True)
+median ('influence_curve', True) then T ('influence_curve', True) callback ('influence_curve', True)
+band ey_regime[r] False CapabilityError bootstrap diagnostic True
+band contrast(ey_regime[always 0], ey_regime[r]) False CapabilityError bootstrap diagnostic True
+band contrast(ey_regime[always 0], ey_regime[r]) False CapabilityError bootstrap diagnostic True
+band contrast(ey_regime[always 0], ey_regime[r]) True SimultaneousBands bootstrap diagnostic False
+band d True SimultaneousBands bootstrap diagnostic False
+median band CapabilityError
+rule load raw ('influence_curve', True) 8.196916199218417e-06 direct ('constant_arm_cell_plugin', False) later ('influence_curve', True)
+rule retarget raw ('influence_curve', True) 8.196916199218417e-06 direct ('constant_arm_cell_plugin', False) later ('influence_curve', True)
+rule repeat raw ('constant_arm_cell_plugin', False) 0.0 direct ('constant_arm_cell_plugin', False) later ('constant_arm_cell_plugin', False)
+coin fit raw ('influence_curve', True) 2.0492290498046043e-06 direct ('constant_arm_cell_plugin', False) later ('influence_curve', True)
+separate ('separated_score_plugin', False)
+separate user ('constant_arm_cell_plugin', False)
+support equal False
+interval_reference True True True
+linear ('constant_arm_cell_plugin', False)
+ratios [('rr', ('constant_arm_cell_plugin', False)), ('or', ('constant_arm_cell_plugin', False))]
+scale direct ('constant_arm_cell_plugin', False)
+nested helper ('constant_arm_cell_plugin', False)
+mean ('constant_arm_cell_plugin', False)
+one draw ('influence_curve', True)
+median ('influence_curve', True) then T ('influence_curve', True) callback ('influence_curve', True)
+band ey_regime[r] False CapabilityError bootstrap diagnostic True
+band contrast(ey_regime[always 0], ey_regime[r]) False CapabilityError bootstrap diagnostic True
+band contrast(ey_regime[always 0], ey_regime[r]) False CapabilityError bootstrap diagnostic True
+band contrast(ey_regime[always 0], ey_regime[r]) True SimultaneousBands bootstrap diagnostic False
+band d True SimultaneousBands bootstrap diagnostic False
+median band CapabilityError
+coin load raw ('influence_curve', True) 2.0492290498046043e-06 direct ('constant_arm_cell_plugin', False) later ('influence_curve', True)
+coin retarget raw ('influence_curve', True) 2.0492290498046043e-06 direct ('constant_arm_cell_plugin', False) later ('influence_curve', True)
+coin repeat raw ('constant_arm_cell_plugin', False) 0.0 direct ('constant_arm_cell_plugin', False) later ('constant_arm_cell_plugin', False)
+long fit raw ('influence_curve', True) 9.008280461465318e-06 direct ('constant_node_plugin', False) later ('influence_curve', True)
+separate ('separated_score_plugin', False)
+separate user ('constant_node_plugin', False)
+support equal False
+interval_reference True True True
+linear ('constant_node_plugin', False)
+ratios [('rr', ('constant_node_plugin', False)), ('or', ('constant_node_plugin', False))]
+scale direct ('constant_node_plugin', False)
+nested helper ('constant_node_plugin', False)
+stored ate_regimen[r vs never] function ('constant_node_plugin', False) nested ('constant_node_plugin', False) ratio ValueError
+mean ('constant_node_plugin', False)
+one draw ('influence_curve', True)
+median ('influence_curve', True) then T ('influence_curve', True) callback ('influence_curve', True)
+band ey_regimen[r] False CapabilityError bootstrap diagnostic True
+band contrast(ey_regimen[never], ey_regimen[r]) False CapabilityError bootstrap diagnostic True
+band contrast(ey_regimen[never], ey_regimen[r]) False CapabilityError bootstrap diagnostic True
+band contrast(ey_regimen[never], ey_regimen[r]) True SimultaneousBands bootstrap diagnostic False
+band d True SimultaneousBands bootstrap diagnostic False
+median band CapabilityError
+long load raw ('influence_curve', True) 9.008280461465318e-06 direct ('constant_node_plugin', False) later ('influence_curve', True)
+long retarget raw ('influence_curve', True) 9.008280461465318e-06 direct ('constant_node_plugin', False) later ('influence_curve', True)
+long repeat raw ('constant_node_plugin', False) 0.0 direct ('constant_node_plugin', False) later ('constant_node_plugin', False)
