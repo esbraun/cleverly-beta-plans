@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Fit ParametricMechanism where its Newton steps stall at rounding size](scope.md)
-status: being built from plan rev 2; statistical
+status: build reviewed and clear, pull request open; statistical
 owner: local builds (build), cleverly-tmle branch codex/x379
-next: the build report, then its independent review
+next: a reading of the reviewer's test commit, then the merge on green CI
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: the build report, then its independent review
 - 2027-01-01: [rev 2 cleared](independent-plan-review-repeat.md), nothing open. The rule on cautions changes no behavior of the build; two sentences on labels changed in the plan.
 - 2027-01-01: claimed for the build, from the newest main.
 - 2027-01-01: [built](build-report.md) on codex/x379 (050bede0, from ab7b9df6); waits for the independent review. The report names a crash of the multiplier bootstrap (inference/multiplier.py:919) under a forced Haswell kernel, which main has too.
+- 2027-01-01: [independent review](independent-review.md) of the build: 0 blockers, 0 majors, 2 minors, both repaired in 05a20728. The crash of the multiplier bootstrap could not be reproduced, and gets no row.

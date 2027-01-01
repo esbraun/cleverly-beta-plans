@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 2 cleared ([reading](independent-plan-review-repeat.md)), build free.
+- State: build reviewed and clear ([review](independent-review.md)), pull request open.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: build, then the independent review of the finished change.
+- Next step: merge on green CI, then close the row.
 
 ## Log
 
