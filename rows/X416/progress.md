@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 1 reviewed, waiting for its amendment.
+- State: plan rev 2 cleared, ready to build.
 - Branches: plans only, no library branch.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: amend by the [independent review](independent-plan-review.md), then one reading of the amendment, then build.
+- Next step: build from rev 2 with the three notes at the end of the [review](independent-plan-review.md).
 
 ## Log
 
@@ -18,3 +18,4 @@ One dated entry per step, newest last.
 - 2027-01-01: [probe results](probes/results.md) reproduce two saved studies and recover after Windows termination. No study or simulation launched.
 - 2027-01-01: [plan rev 1](plan.md) ready for independent challenge. No library change.
 - 2027-01-01: [independent review](independent-plan-review.md): 1 blocker, 5 majors, 5 minors.
+- 2027-01-01: second reading cleared rev 2.
