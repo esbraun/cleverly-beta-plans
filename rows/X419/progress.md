@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 1 reviewed, 1 major open.
+- State: build reviewed, clear.
 - Branches: none.
-- Open PRs: none.
+- Open PRs: cleverly-tmle 1409.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: amend the plan for independent-plan-review.md.
+- Next step: merge PR 1409 once CI is green, then close the row.
 
 ## Log
 

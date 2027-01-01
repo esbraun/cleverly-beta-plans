@@ -1,0 +1,10 @@
+weights [('limits_bind', 'arm 0', 0.73789), ('limits_bind', 'arm 1', 0.65564), ('poor_overlap', 'arm 1', 7.08693)] [('limits_bind', 'arm 0', 0.73765), ('poor_overlap', 'arm 1', 7.08693)]
+one ey1 shift True large [] numerators 0
+continuous ey1 shift False large [('limits_bind', 'arm 1', 2.22759)] numerators 0
+clusters ey1 shift True large [] numerators 0
+without labels ey1 shift False large [] numerators 0
+multi ey[0.0] shift True large [] numerators 0
+multi ey[1.0] shift True large [] numerators 0
+multi ey[2.0] shift True large [] numerators 0
+1 visits ey_regimen[always] shift True large [] numerators 0
+2 visits ey_regimen[always] shift False large [] numerators 0

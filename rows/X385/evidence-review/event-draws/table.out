@@ -1,0 +1,40 @@
+light 1 draws 2400 const 5 newly hidden 5 covered 5 | others hidden 2 already 2 | all shown now 2221/2393 | recorded shown 2226/2398
+light 2 draws 2400 const 65 newly hidden 65 covered 39 | others hidden 27 already 27 | all shown now 2184/2308 | recorded shown 2223/2373
+light 3 draws 2400 const 167 newly hidden 167 covered 136 | others hidden 66 already 66 | all shown now 2107/2167 | recorded shown 2243/2334
+   misses [('coverage', 3, 0.872, 1472, 'red')]
+   left out [('coverage', 3, 0.983, 1305, 'pass')]
+rare 1 draws 3989 const 94 newly hidden 94 covered 64 | others hidden 17 already 17 | all shown now 3440/3878 | recorded shown 3504/3972
+rare 2 draws 3989 const 459 newly hidden 459 covered 320 | others hidden 182 already 182 | all shown now 3152/3348 | recorded shown 3472/3807
+rare 3 draws 3989 const 707 newly hidden 707 covered 609 | others hidden 356 already 356 | all shown now 2881/2926 | recorded shown 3490/3633
+   misses [('coverage', 3, 0.745, 2871, 'red'), ('control', 3, 0.644, 2871, 'pass')]
+   left out [('coverage', 3, 0.988, 2164, 'pass'), ('control', 3, 0.854, 2164, 'pass')]
+rare_mid 1 draws 5983 const 57 newly hidden 57 covered 14 | others hidden 15 already 15 | all shown now 5437/5911 | recorded shown 5451/5968
+rare_mid 2 draws 5983 const 218 newly hidden 218 covered 72 | others hidden 240 already 240 | all shown now 5167/5525 | recorded shown 5239/5743
+rare_mid 3 draws 5983 const 446 newly hidden 446 covered 314 | others hidden 451 already 451 | all shown now 4893/5086 | recorded shown 5207/5532
+   misses [('coverage', 3, 0.881, 4418, 'red'), ('control', 3, 0.813, 4418, 'pass')]
+   left out [('coverage', 3, 0.98, 3972, 'pass'), ('control', 3, 0.905, 3972, 'red')]
+rare_high 1 draws 2389 const 126 newly hidden 126 covered 105 | others hidden 5 already 5 | all shown now 1974/2258 | recorded shown 2079/2384
+rare_high 2 draws 2389 const 474 newly hidden 474 covered 402 | others hidden 94 already 94 | all shown now 1776/1821 | recorded shown 2178/2295
+rare_high 3 draws 2389 const 577 newly hidden 577 covered 562 | others hidden 193 already 193 | all shown now 1609/1619 | recorded shown 2171/2196
+   misses [('coverage', 3, 0.688, 1870, 'red')]
+   left out [('coverage', 3, 0.995, 1293, 'pass')]
+rare_low 1 draws 2389 const 4 newly hidden 4 covered 0 | others hidden 1 already 1 | all shown now 2313/2384 | recorded shown 2313/2388
+rare_low 2 draws 2389 const 5 newly hidden 5 covered 3 | others hidden 36 already 36 | all shown now 2308/2348 | recorded shown 2311/2353
+rare_low 3 draws 2389 const 8 newly hidden 8 covered 7 | others hidden 92 already 92 | all shown now 2260/2289 | recorded shown 2267/2297
+   misses [('coverage', 3, 0.989, 2272, 'pass')]
+   left out [('coverage', 3, 0.992, 2264, 'pass')]
+rare_zero 1 draws 2392 const 0 newly hidden 0 covered 0 | others hidden 0 already 0 | all shown now 2392/2392 | recorded shown 2392/2392
+rare_zero 2 draws 2392 const 0 newly hidden 0 covered 0 | others hidden 7 already 7 | all shown now 2385/2385 | recorded shown 2385/2385
+rare_zero 3 draws 2392 const 0 newly hidden 0 covered 0 | others hidden 27 already 27 | all shown now 2365/2365 | recorded shown 2365/2365
+   misses [('coverage', 3, 1.0, 2365, 'pass')]
+   left out [('coverage', 3, 1.0, 2365, 'pass')]
+unequal 1 draws 2400 const 0 newly hidden 0 covered 0 | others hidden 0 already 0 | all shown now 2135/2400 | recorded shown 2135/2400
+unequal 2 draws 2400 const 0 newly hidden 0 covered 0 | others hidden 0 already 0 | all shown now 2063/2400 | recorded shown 2063/2400
+unequal 3 draws 2400 const 0 newly hidden 0 covered 0 | others hidden 3 already 3 | all shown now 1922/2397 | recorded shown 1922/2397
+   misses [('coverage', 1, 1.0, 693, 'pass'), ('control', 1, 0.69, 693, 'pass'), ('control', 1, 0.69, 693, 'pass')]
+   left out [('coverage', 1, 1.0, 693, 'pass'), ('control', 1, 0.69, 693, 'pass'), ('control', 1, 0.69, 693, 'pass')]
+swapped 1 draws 2400 const 0 newly hidden 0 covered 0 | others hidden 0 already 0 | all shown now 2141/2400 | recorded shown 2141/2400
+swapped 2 draws 2400 const 0 newly hidden 0 covered 0 | others hidden 13 already 13 | all shown now 1965/2387 | recorded shown 1965/2387
+swapped 3 draws 2400 const 0 newly hidden 0 covered 0 | others hidden 30 already 30 | all shown now 2255/2370 | recorded shown 2255/2370
+   misses [('coverage', 1, 1.0, 485, 'pass'), ('control', 1, 0.01, 485, 'pass'), ('control', 1, 0.01, 485, 'pass')]
+   left out [('coverage', 1, 1.0, 485, 'pass'), ('control', 1, 0.01, 485, 'pass'), ('control', 1, 0.01, 485, 'pass')]

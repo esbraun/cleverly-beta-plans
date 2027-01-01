@@ -1,0 +1,44 @@
+src/cleverly/__init__.py
+8 learned_rule projection experimental pass
+9 constant_arm_cell binary withheld pass
+10 ltmle_jackknife ltmle few_clusters pass
+11 replicate_ltmle_jk1 ltmle few_clusters pass
+12 clustered+adaptive_nuisance clustered same_rows pass
+13 ordinary known_score few_rows pass
+14 riesz:direct-ate riesz:analytic-ate note No expected count exists pass
+15 dose_response known_score few_rows pass
+16 ltmle_boundary_node ltmle_hazard few_events pass
+18 continuous_survival ltmle_hazard few_events pass
+19 continuous_longitudinal continuous_survival few_rows pass
+24 atmle ordinary experimental pass
+24 atmle ordinary note one-follower shift pass
+25 learned_rule natural_course experimental pass
+25 learned_rule+repeats natural_course experimental pass
+25 optimal_rule natural_course experimental pass
+25 learned_regimen natural_course experimental pass
+31 ltmle ltmle_hazard same_rows pass
+35 drtmle+missing+multi_arm drtmle not_solved pass
+37 few_clusters ordinary heavy_tail pass
+38 clustered ordinary note sampled clusters pass
+40 optimal_rule mtp/shift/classifier experimental pass
+41 learned_rule snmm experimental pass
+42 learned_rule dose_response experimental pass
+52 learned_rule ctmle_oat experimental pass
+71 riesz:direct-ate ordinary note few_rows not checked pass
+82 learned_rule continuous_survival+restricted experimental pass
+83 learned_rule tmle_case_control experimental pass
+83 learned_rule ctmle_derivative experimental pass
+85 ordinary binary note No outcome bounds pass
+cases 653 records 2144
+27 learned_rule_contrast_study fixed leak caught
+27 optimal_rule+known_regimes fixed leak caught
+54 gcomp lost condition caught
+54 learned_rule_ep_sieve lost condition caught
+54 learned_rule_ep_learner lost condition caught
+9 withholding removal caught
+ctmle_oat spurious theory mark caught
+ctmle_ordered spurious theory mark caught
+shift spurious theory mark caught
+mtp/shift/classifier spurious theory mark caught
+tmle_case_control spurious theory mark caught
+ctmle_derivative spurious theory mark caught

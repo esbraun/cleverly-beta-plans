@@ -1,0 +1,10 @@
+difference None n 480 chances 0.25 0.75 {'risk t': 0.0, 'risk r': 0.0, 'cal1 (centred) t': 0.0, 'cal1 (centred) r': 0.0, 'paired t': 0.0, 'paired r': 0.0}
+difference (0.2, 0.8) n 480 chances 0.25 0.75 {'risk t': 0.0, 'risk r': 0.0, 'cal1 (centred) t': 0.0, 'cal1 (centred) r': 0.0, 'paired t': 0.0, 'paired r': 0.0}
+difference (0.3, 0.7) n 480 chances 0.25 0.75 {'risk t': 1.06, 'risk r': 1.29, 'cal1 (centred) t': 0.17, 'cal1 (centred) r': 0.18, 'paired t': 1.39, 'paired r': 0.92}
+difference (0.4, 0.6) n 480 chances 0.25 0.75 {'risk t': 2.68, 'risk r': 3.03, 'cal1 (centred) t': 0.46, 'cal1 (centred) r': 0.5, 'paired t': 3.39, 'paired r': 2.59}
+difference (0.45, 0.55) n 480 chances 0.25 0.75 {'risk t': 3.18, 'risk r': 3.54, 'cal1 (centred) t': 0.57, 'cal1 (centred) r': 0.63, 'paired t': 3.92, 'paired r': 3.54}
+log_ratio None n 480 chances 0.25 0.75 {'risk t': 0.0, 'risk r': 0.0, 'cal1 (centred) t': 0.0, 'cal1 (centred) r': 0.0, 'paired t': 0.0, 'paired r': 0.0}
+log_ratio (0.2, 0.8) n 480 chances 0.25 0.75 {'risk t': 0.0, 'risk r': 0.0, 'cal1 (centred) t': 0.0, 'cal1 (centred) r': 0.0, 'paired t': 0.0, 'paired r': 0.0}
+log_ratio (0.3, 0.7) n 480 chances 0.25 0.75 {'risk t': 0.77, 'risk r': 0.79, 'cal1 (centred) t': 0.12, 'cal1 (centred) r': 0.25, 'paired t': 1.0, 'paired r': 1.25}
+log_ratio (0.4, 0.6) n 480 chances 0.25 0.75 {'risk t': 1.88, 'risk r': 2.28, 'cal1 (centred) t': 0.34, 'cal1 (centred) r': 0.68, 'paired t': 2.49, 'paired r': 3.53}
+log_ratio (0.45, 0.55) n 480 chances 0.25 0.75 {'risk t': 2.23, 'risk r': 3.06, 'cal1 (centred) t': 0.43, 'cal1 (centred) r': 0.86, 'paired t': 2.96, 'paired r': 4.54}

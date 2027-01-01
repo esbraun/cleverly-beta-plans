@@ -1,0 +1,11 @@
+{'one': 25, 'several': 9, 'cluster': 3}
+accepted None
+rejected G1 one controls failed to discriminate (off still passing=['G1'], on=True)
+rejected G2 one controls failed to discriminate (off still passing=['G2'], on=True)
+rejected G3 one controls failed to discriminate (off still passing=['G3'], on=True)
+rejected G4 one controls failed to discriminate (off still passing=['G4'], on=True)
+rejected G5 one controls failed to discriminate (off still passing=['G5'], on=True)
+rejected N2 several controls failed to discriminate (off still passing=['N2'], on=True)
+rejected R6491 one controls failed to discriminate (off still passing=['R6491'], on=True)
+rejected V5 several controls failed to discriminate (off still passing=['V5'], on=True)
+rejected k3_l3_none_end cluster controls failed to discriminate (off still passing=['k3_l3_none_end'], on=True)

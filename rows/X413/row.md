@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: parts 1 and 2 built on codex/x413 (be5b4277), part 2 reviewed and sent back once; waits for X385; statistical
+status: parts 1 and 2 built, reviewed and repaired (codex/x413-repair, d78172a3); study cleared; part 3 being built; waits for X385; statistical
 owner: cloud thread "Plan named cautions for results"
-next: repair part 2 by its [review](build-review-2.md) (1 blocker, 6 majors, 3 minors), then the study `caution_counts` on Google; part 3 is being built
+next: `caution_counts` runs on Google by its [brief](runner-brief.md); part 3 (codex/x413-part3, 4faa773c) is being joined with the repair, takes the points of the [second reading](build-review-2b.md) and the [answers](build-answers-3.md), then its review
 ---
 
 ## Log
@@ -18,3 +18,7 @@ next: repair part 2 by its [review](build-review-2.md) (1 blocker, 6 majors, 3 m
 - 2027-01-01: [part 2](build-report-2.md) is built: readings are collected on every route, and 265 replayed cases do not change. The study of the counts is written, its design waits for review, and no registered key was drawn.
 - 2027-01-01: part 2 [reviewed](build-review-2.md): 1 blocker (`TMLE` reads the calibrated chances, so the overlap count is silent on the laws it is for), 6 majors, 3 minors. The four questions are answered there. The study's design is cleared with two changes, and runs after the repair.
 - 2027-01-01: left by X396 and X384, now closed: their screen has 4,000 fits at four thin laws (i = 0 to 999) whose coverage without a caution was never read, because no frozen count existed. They cover .966 to .975 over all fits. The draws are in `git show 1f657493ecfa308da78c513fe89e5940a8a5b6b6:rows/X396/evidence/screen/draws.tar.gz`, and `tests/studies/policy_difference_interval.py` in cleverly-tmle fits them again. Declared gate: coverage of the silent fits at .90 or more, on at least 200 of them. Read it once the counts are final.
+- 2027-01-01: All ten findings on the second part are repaired on codex/x413-repair at d78172a3 and wait for their second reading. A replay of 265 cases found no change, and the counts cost 1.28% (limit 2%).
+- 2027-01-01: [second reading](build-review-2b.md) of the repair: all ten findings are repaired and the study is cleared at d78172a3. One new minor goes into part 3: the default `AdaptiveIPTW` counts its own targeting as the bias of a limit. Of part 2's findings, 1 blocker, 6 majors and 3 minors were confirmed, and it took one repair run.
+- 2027-01-01: part 3 is [built](build-report-3.md) (codex/x413-part3, 4faa773c): 830 replayed fits show no changed number. It is being joined with the repair, and its six questions are with the reviewer.
+- 2027-01-01: [part 3](build-report-3.md) is built at 4faa773c, with no changed number in 830 replayed fits. Its six questions are [answered](build-answers-3.md): one line of the mapping was wrong, and no interval changes.

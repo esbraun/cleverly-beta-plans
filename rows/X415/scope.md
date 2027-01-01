@@ -7,7 +7,7 @@ reviewer who thought of that input, and got its own plan, repair and tests.
 
 | the change that should change nothing | rows |
 | --- | --- |
-| units or coding of a covariate, basis or score | [X351](../../archive/closed/2026-12-28-X351.md), [X356](../../archive/closed/2026-12-31-X356.md), [X372](../X372/scope.md), [X381](../../archive/closed/2026-12-31-X381.md), [X388](../../archive/closed/2026-12-31-X388.md) |
+| units or coding of a covariate, basis or score | [X351](../../archive/closed/2026-12-28-X351.md), [X356](../../archive/closed/2026-12-31-X356.md), [X372](../../archive/closed/2027-01-01-X372.md), [X381](../../archive/closed/2026-12-31-X381.md), [X388](../../archive/closed/2026-12-31-X388.md) |
 | the unit of time | [X404](../X404/scope.md) |
 | rows of weight 0 | [X382](../../archive/closed/2026-12-31-X382.md) |
 | the order of the rows | [X410](../X410/scope.md) |

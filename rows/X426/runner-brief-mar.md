@@ -1,0 +1,30 @@
+PRIORITY: fix study
+# X426 mar_hidden
+Place: Google. Draft blocked until declaration, design and finished-change reviews clear.
+Bind SHA to the reviewed pushed codex/x426-mar declaration before dispatch.
+One public clone per VM, worktree at SHA, git sparse-checkout add tests/canonical/mar_hidden
+(cone, include source, tools and tests/studies). Check git rev-parse HEAD equals
+upstream and SHA, LF, empty git status -s, locked uv sync --python 3.13 --locked
+--extra dev. No other study data. Smoke all eight groups before dispatch.
+
+Preview python tools/study_vm.py x426-mar --shards 8 --indices 1 2 3 --hours 2
+then append --launch. Repeat for 4 5 6 then 7 8 within quota. Record zone, wait
+for each ready.txt, SSH via IAP. Source private env each shell block defining s
+(assigned 1..8), O (empty external shard directory), bucket, locked Python on
+PATH, PYTHONPATH=src:., OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS,
+VECLIB_MAXIMUM_THREADS and NUMEXPR_NUM_THREADS all 1. nproc --all, one job.
+All groups, blocks b mod 8 = s-1. Keep session alive.
+(python -m tests.studies.mar_hidden run "$O" "$s" && touch "$O.done") >"$O.log" 2>&1 &
+pid=$!
+python tools/wait_run.py --pid "$pid" --log "$O.log" --done-file "$O.done" --progress-cmd 'ls "$O" | wc -l' --checkpoint-cmd 'snapshot' --max-minutes 50
+Stage plans wait tool externally. Timeout 3300000 ms, fallback 9 min/600000 ms,
+report fallback. Repeat until exit. Env exports snapshot function per study-vm.md
+141-155, tar completed j-b.csv only, unique label, SHA256 and create-only upload
+at every part, hourly and before expiry. Operator verifies, extracts separately,
+pushes git add -f --sparse from second tree to codex/x426-mar-ckpt. Delete VM
+after verification. Resume only after deletion, fresh label, clean SHA, restore
+verified CSV to O, same command skips complete blocks. No duplicate jobs.
+Row merges python -m tests.studies.mar_hidden merge "$ROOT" over eight directories,
+1280 CSV, 768000 rows. Send one result or failure. Preserve red runs. Only declared
+outputs to codex/x426-mar-results and results PR. No edits or retries for color.
+Clean snapshots and scratch after receipt.

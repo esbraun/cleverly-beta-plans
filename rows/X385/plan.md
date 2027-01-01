@@ -351,121 +351,69 @@ Shard replay by study and block of draws. Allow a separate 310 CPU-hours for the
 | 1. Should a yes/no mean keep a wider interval in place of none? | Not in this row. The largest variance that a level without an event can hide has a closed form for any risks and weights ([widen.py](probes/rev1/widen.py)): when outcomes are independent, the risks that remain possible satisfy $\prod(1-p_i)\ge\alpha/2$, each risk counts with at most 1/2 in $p(1-p)$, and with equal weights and $\hat h_U\le.5$ the bound is the shipped $\hat h_U(1-\hat h_U)$. The probe caps $\hat h_U$ at .5, the shipped code does not. It makes the standard error 11% longer with a tenth treated and covers .973 there. It still covers .124 in the stress law of six rows with large weights. The proposed mean bound needs a registered study, so it is a row of its own after this fix, [X387](../X387/scope.md). The coordinator chose this on 2026-12-30, not Eric, who can change it until the build merges. The choice was made on figures that were too low for yes/no outcomes. The corrected ones (section 1) make X387 more urgent. The recommendation stands, because no validated rule yet separates the .62 case |
 | 2. Should the level rule for one visit be a row of its own? | No. It is the same defect and the same rule, and a one-visit `LTMLE` and `TMLE` must not disagree |
 
-## Revision of 2026-12-31: contrasts
+## Revision of 2027-01-01: pairs and event curves
 
-This replaces the blanket inheritance in 2.2. Use X334 as shipped at `830b94d61c45` (archived plan at `8269e88d63`, sections 1–2), the [review](evidence-review/x334-overlap/README.md) and [cautions §§2,4,5](../../guide/cautions.md). The [build and reader inventory](evidence/overlap/sites.md) is part of this section. X387 owns means only.
+The [review](evidence-review/ratios-events/README.md) and third pair ruling
+replace the earlier contrast exception. Keep the [label rules](../../guide/cautions.md),
+support floors, warnings, gates, seeds and frozen replays. Pairs without a proper
+level hit stay unchanged.
 
-**1. Decide the difference on its own rows.** Only an X385 proper level hit in a varying node can be set aside. Keep separate causes by mean, including visit, horizon, cause, level, value and count. Require a direct, untransformed difference of two binomial outcome means of one fit, including an individual event risk at one horizon. Require resolved family *and* binary outcome semantics. Bounds, observed values and the string `skew_t` alone prove nothing.
+### Direct pairs
 
-Build the candidate with only the two proper-level causes omitted. Run all ordinary checks to completion, including both component checks, whole-arm and whole-node checks, separation, range, unseen histories, design, truncation, leverage and support. A competing refusal vetoes release even if it lost precedence originally. Require the ordinary reported candidate and both internal means to supply inference. Use `with_components` in subtraction order (same units, curve, covariance and point identities, existing tolerance), `_difference_arms()` present, `_mover_arms()` absent and actual `interval_scale == "skew_t"`. Require two complete ordered policy records of this fit, matching endpoint, cause, indexed rows and decisions, `compatible`, not `identical`, with at least one positive-mass group from `_groups`. Compare all levels using X334's gap tolerance. An inactive, zero-weight or unreachable discrepancy alone does not qualify.
+For one independent categorical TMLE or LTMLE split, recover the two original
+binary means before just the proper level refusal. Both and the candidate must
+pass all other checks. Require matching fit, units, horizon, covariance rule,
+indexed rows, complete distinct policies, positive deciding mass, point and curve
+identities and finite inference. Use subtraction and skew t for a difference.
+Allow unpooled event risks under either engine and the single-decision longitudinal
+fold average with all maps and equal-fold weights. Keep point folds diagnostic.
 
-At the fit alpha compute B by `hidden_variance(left,right,alpha)`, with both signs, full paths, fold weights, residual credit and cross-node combination unchanged. Require finite nonnegative B. Let N be the existing node variance already included (zero absent) and H = max(0, B − N). Require a completed calculation, finite valid reported spread and limits and `_hidden == _added == H` from that calculation. No positive tolerance. The added amount enters exactly once. Require the parameters and level provenance to refer to the same original fit and split, including after loading. A shared level with equal coefficients can cancel, different coefficients on that level need their own bound. A genuine zero after credit or node overlap qualifies. A default zero from an early return never qualifies. The user gets the candidate's exact SE, asymmetric limits, p-value, variance source and ordinary support, with the existing X334 flag where applicable.
+For RR and OR require both means interior and the shared-policy log skew t.
+Use log risk or log odds slopes throughout. Allow unweighted known point rules
+against fixed, known rule or known stochastic assignments, including three levels.
+Allow one or two binary longitudinal decisions with fixed or known deterministic
+plans and a final binary endpoint or iterated risk. Exclude hazard ratios, survival
+complements and fold averages. No clipping. Require finite positive limits and
+spread and a finite inverted test.
 
-**2. Several decisions.** Count non-held decisions as in X334, including shared ones. One decision always takes H. With more, retain zero H or positive H only when the existing factor sqrt(1 + H/V) exceeds `1.3 * (1 + 1e-9)` using the reported pre-addition variance V and X334's infinite factor for positive H at zero V. Otherwise withhold for missing H. Do not change a no-hit fit. This avoids both an unpaid term and a new interval requiring registration. Positive additions at several decisions retain `experimental` today, mapped to `thin_data / few_events`. Do not create an experimental-theory caution for that label. In every restored case, including zero, carry the inputs' cautions once, with `thin_data / few_events` (rarer count 0). Keep current warnings, floors and any stricter labels. For example, “One treatment level had 0 events. The mean has no interval. The difference accounts for that level, but sparse events can make its interval too narrow. Check the follower counts at this visit.” Use non-events for all ones.
+For each constant level of either mean, keep its final scored rows with nonzero
+net coefficient. At a risk horizon use the event at that step on observed rows
+still at risk. Take the full bound with absolute net weights, usual cuts and alpha,
+without residual credit. Count equal rows and value once. Assign each contained
+last-visit group and shared entry once to the smallest containing level, then by
+row order. For each level take the maximum of that full bound and the assigned
+sum after credit. Compare whole views. Keep earlier and remaining terms intact.
+Pay max(0, total minus included node variance) once, regardless of 1.3. Exact
+cancellation is free. Withhold natural-course pairs and unreadable levels.
 
-**3. Limits of the exception.** Allow pooled, single-split categorical TMLE or LTMLE comparisons of fixed, rule and known stochastic plans with ordinary influence-curve inference, including three or more levels, several visits and unpooled single-event horizons under either survival engine. Also allow single-decision LTMLE fold-average fitted categorical policies with all validation maps and their actual equal-fold weights. No extension to point fold averages. Their ordinary SE/SD was 1.265 unweighted and 1.270 weighted. Finish the candidate arithmetic there and retain the computed `_hidden` and `_added` as private diagnostics before applying the existing withholding status. Do not expose these as a reported SE, interval, test or band, or let the diagnostic alter the original on-side replay spread. Gate the public variance-source and hidden-error columns on release.
+Other refusals, MOVER, learned policies, clusters, replicate inference, repetitions,
+projections, competing causes and policy-weighted unions stay closed. Recheck
+direct pairs on load, reversal, retargeting and replacement. Move an interval with
+its allowance once. No transfer to further functions, bootstrap intervals or bands.
+Warn about sparse events even at zero. Preserve stricter labels.
 
-Everything else keeps the original on-side decision. This includes costs and other continuous outcomes, MOVER, missing records, identical policies, coefficients, learned rules, clusters (also singleton designs), replicate inference, repeated splits including means and medians, projections, pooled horizons, competing causes, policy-weighted unions and unscreened engines. Only the January revision can admit a direct RR or OR. Other log and transformed targets stay withheld. Affected means always stay withheld. Retain `constant_arm_cell_plugin` at a point or `constant_node_plugin` longitudinally, with ordinary precedence and the point and permitted plug-in diagnostics only. State the missing level variance or lack of a validated bound for this target, or the independent refusal when it wins. An excluded route without a level hit is unchanged.
+For X384 also admit a direct AdaptiveIPTW difference of distinct policies
+sharing followers with known treatment probabilities, independent rows,
+complete outcomes and fixed weights. Use the net outcome load $w|p_1/G_1-p_0/G_0|$
+including equal chances. Keep means hidden. Check each stratum and split before
+the median, saved results, replays and an exact later subtraction. Mutate the
+denominator and omit the full group where chances agree. Preserve the three
+existing replay and shared-follower expectations.
 
-**4. Propagation.** Store both original causes and the pre-level inputs privately. Point synthetic components must retain the real code-to-mean association. Never expose a private unblocked mean through the public components. Use a private eligible pair for interval algebra and diagnostic MOVER comparisons. Resolve after final variance assembly and before status inheritance or band selection. Re-evaluate on replacement, retargeting and bound replay, clearing stale fields. Persist the decision, records and support across same-version save/load. Summaries, exports, plots and tests read the final estimate. Older results without evidence cannot be promoted.
+### Event means in the first change
 
-For a later two-mean subtraction require slopes (+1,−1) in subtraction order, no transform and the same identity and record checks, including on reloaded results. Use the same decision as the stored ordered pair when present, reversing sign, endpoints and tails when reversed. Without a stored contrast rerun the full check on the private inputs. If evidence is incomplete inherit the loss. Leave unrelated no-hit calls alone. A later function reading the restored difference inherits the saved withholding cause since its curve alone drops H. No new bootstrap interval or simultaneous coverage. Exclude restored members as well as withheld means from automatic families, preserve other members' normal rules, and refuse an explicit family requiring them. Preserve existing full-family refusal where applicable. A pointwise bound supplies no joint covariance.
+Only single-event unpooled hazard LTMLE within X353 can lift the level refusal.
+Require all hits zero and every scored row with nonzero coefficient inside a
+zero-event cell for that plan at the horizon with mass and order. Earlier payments
+do not qualify. Functions follow the mean. Refer the weak reported visits to X387.
 
-**5. Tests and single mutations.** Keep the four regression cases in the inventory byte-for-byte. Add the following checks. Run each mutation separately and require the named test to fail.
+### Verification
 
-| Test | Required observation | Mutation |
-| --- | --- | --- |
-| C1 | Both orientations, two and three levels, the [hand reaches](evidence/overlap/exact.out), same-level unequal gaps, exact cancellation and net-of-node zero. Verify SE, endpoints and inverted p against the paired off fit | drop the addition, require H positive, or add B twice |
-| C2 | Delete either record in turn, permute rows, change horizon or cause, duplicate a policy, change only dead rows, force MOVER or a bounded cost | read the left record alone, or accept an empty group as zero |
-| C3 | At 1.3 and relative offsets 5e-10 and 2e-9 require withheld, withheld, paid with flag. Use registered policy_pair draw 1955 and a no-hit twin | accept zero added without comparing H, or use the curve variance instead of V |
-| C4 | Both mean orders, separation hidden behind a level status, whole-cell, cluster and repeat controls, RR and OR outside the January exception. No lost mean regains inference | clear a final status by name or let any complete variance qualify |
-| C5 | Unequal fold masses, stored fold maps and weighted point fixture. Check private amount and public refusal independently, and public longitudinal eligibility | use the first map throughout, or promote the point diagnostic |
-| C6 | Later direct subtraction, reverse, save/load, plot, export, changed bound, 100 times the difference and a difference of differences | lose the provenance on load or derive from the bare curve |
-| C7 | Mixed automatic and explicit bands, bootstrap and an unchanged neighbor. Include zero H | filter solely on supplies_inference or positive added variance |
-| C8 | Replay both sides of the registered affected cells, including private MOVER controls and full-family counts | read public withheld limits, switch a whole draw instead of a contrast, or drop a miss |
-
-**6. Evidence and replay.** [Protocol and scripts](evidence/overlap/README.md), [final screens with Monte Carlo errors](evidence/overlap/report.out), [registered counts](evidence/overlap/raw.out) and [other streams](evidence/overlap/other.out). The exact-law checks and the section 4 screens assess the existing interval. Every restored draw has a caution. Use the unmarked stratum of the whole thin law and report restored draws separately. No claim of unmarked conditional coverage on a constant level. Refit with just the level test disabled to detect masked losses, including 57 of 61 apparent longitudinal fold restorations. On a fresh asymmetric fold stress 325 of 335 restored differences covered.
-
-Across 88,000 registered correlated draws restore 770 low_correlation, 828 half_hidden, 290 two_ways, 26 subset_pair and 31 empty_side. Seven prior separations stay lost. Only 21 of 26 restored subset_pair intervals covered. Publish that limitation. One former hit in policy_pair (1955, seed 8404816690885, factor 1.234359) loses its interval. Its [gate reconstruction](evidence/overlap/gates.out) still passes. Do not carry that row unchanged. On 45,600 hazard draws the rule at horizon three in the 1,000-row ladder, draw 772, qualifies. The ladder reads the static and stochastic comparisons. Check whole-fit readers separately because the mean stays lost. All 82,400 MTP seeds are continuous-dose designs. Verify against full artifacts before asserting registered equivalence.
-
-Both frozen replays run unchanged. For every contrast gate compare both readings. Two passes need nothing, two failures remain red. With one pass, mix by study, stream, draw and estimand using the off row only for a verified restoration and the on row otherwise, then recompute the whole gate with the original pairing, windows, band rules and stops. Missing proof requires a paired check, never imputation. The second run's clusters and learned rules have no exception. No change to means, floors, budgets, seeds or ledgers.
-
-## Revision of 2027-01-01: ratios and event curves
-
-**A is on hold.** Keep December's direct difference decision and the existing
-ratio refusals. The revised proposal to cover a flat level by testing membership
-in flat groups fails too. A group on a shared prefix can carry arbitrarily
-little of a row's signed coefficient. See [the counterexample](evidence/ratios-events-build/overlap.py)
-and [the reading](ratios-events-build-report.md). The accepted jump at 1.3
-does not resolve the missing variance. Section A and its tests below describe
-deferred work. The fresh screens did not test the revised group calculation.
-
-A transform, rescaling, split summary or stratum embedding must not reuse
-the restored difference's exception. Keep stronger refusals. Check direct
-and later transforms, saving, retargeting, means and medians over splits,
-and bands. Recheck December's two named keys on the runner. No change
-to any direct pair bound, its cutoff or its registered gates.
-
-B incorporates the independent review.
-
-Read the [two findings and answers](evidence/ratios/report.md), including its build inventory, and the [Google protocol](runner-brief-ratios.md). Base for review `ed1d27b3`. A and B are independent. Change no estimate, curve, formula, label, support floor, study threshold or replay. The December difference decision stands in full.
-
-### A. Direct ratios
-
-**Release condition.** No ratio route is cleared yet. Admit each RR or OR only after its hand checks and both fresh screens pass [cautions §4](../../guide/cautions.md) under the protocol. A missing, inconclusive or failed result retains withholding for that route and kind. Read the registered gates again with that exact set of releases. Publish red gates as such. A failure from an omitted term cannot justify returning it, or a new variance default.
-
-**One pair decision.** Extend December §§1–4 at the existing level decision. Keep `_level_loss`, the two public inputs and their ordered record identities, each hit and its private pre-level mean. Keep public difference components exclusive to differences. For a ratio retain its ordered inputs and kind privately alongside X352's `_contrast`. Do not run difference assembly on it or clear its bound. Re-enter ordinary ratio construction once on the two pre-level inputs before inherited refusal. No recursion into the exception. Require public statuses to supply inference or carry only the matching proper-level refusal, both private means and the candidate to supply ordinary inference, and at least one proper hit. Every other refusal, including one masked by precedence, vetoes release.
-
-Keep the same binary semantics, matching fit, cause, horizon, rows, policy order, split, covariance, support, ordinary checks and record completeness as in December. Require compatible, nonidentical policies that actually share rows by `shared`, no response or split records, and nonempty positive-mass `_groups` at the actual slopes. Check point, covariance and curve identities against both input pairs at the December tolerance. Replace subtraction, `with_components`, difference-arm and MOVER tests by these identities for `ratio_contrast` and an actual `log_skew_t` procedure.
-
-For ordered means a,b take log(a) − log(b) for RR or logit(a) − logit(b) for OR. Use (1/a, −1/b) or (1/[a(1−a)], −1/[b(1−b)]) respectively on the reported mean curves and all carried terms. Require the same log point, its exponential and this linear combination. Preserve domain errors (nonpositive RR input, OR outside the open unit interval). For restoration require both strictly interior. No clipping. Require finite slopes, log point, positive finite ratio, finite positive spread, finite log limits and positive finite ordered exponentiated limits, and a finite inverted test against one. Underflow or overflow fails closed.
-
-Use X352 `hidden_variance(left,right,alpha,slopes,require_group=True)` with the existing signs, cuts, residual credit and paths. Require finite B ≥ 0 matching the candidate bound, finite nonnegative node variance N on that scale (zero absent) and pre-addition V. Require `_hidden == _added == max(0,B−N)` exactly and the ordinary procedure to have run. Call that net amount H. Require the reported SE to be sqrt(V+H). December §2 applies unchanged, including strict > 1.3 × (1+1e−9) at several decisions for H positive and infinite factor at zero V. Credit a computed zero. Check every group even when both means hit. Never clear a level by cancellation of the unscaled policy weights.
-
-**Scope by screen.** One pooled split, ordinary independent unweighted categorical TMLE or LTMLE, fixed static or known deterministic rule pairs sharing rows. Point binary treatment needs rule, three or more levels also need three. A point rule against a known stochastic policy needs share. Binary-treatment longitudinal pairs need single for one decision, end for two with a final binary endpoint, event for two with an individual iterated risk. Only these combinations. Test additional level counts for agreement. No survival complements, hazard engine, fold averages, fitted or learned policies, extra decisions, repeated splits, clusters including singletons, alternative designs or other December exclusions. A no-hit result is unchanged.
-
-Use the same check at construction and on a later `ratio()` including after loading. Rebuild from current evidence on replacement, retargeting or bound change. In reverse, negate log point and curve, swap and negate log tails, invert and swap limits and preserve H, SE and p. A moved `interval_reference` takes the moved log point and supplied pre-addition variance (otherwise V), carrying the original addition once, without testing the moved point as a new fitted pair. Do not save that temporary reference as a restoration. Keep the public means withheld. All later functions of a released ratio inherit its saved loss, even at H zero. Apply December's export, band, bootstrap and old-artifact rules. Never release arbitrary smooth or transformed functions, user log contrasts, `par` or `paf` under this provision.
-
-**Display.** Keep today's ordinary support, including `experimental` for policy ratios and the existing several-decision flag. In support.reason append “A treatment level had 0 events. The ratio accounts for that level, but sparse events can make its interval too narrow. Check the follower counts.” Say non-events for ones, both when needed. Carry each input caution once including `thin_data / few_events` (rarer count 0). No new theory caution. Withheld means and ineligible pairs keep `constant_arm_cell_plugin` or `constant_node_plugin` with missing level variance, an unpaid amount or no validated bound for this target, subject to ordinary precedence. Show point and permitted diagnostic SE only.
-
-### B. Hazard event curves
-
-For an individual risk from single-event, unpooled hazard LTMLE within X353, use
-the ordinary supplemented mean if every proper constant level is zero and every
-scored row of each such level carrying a nonzero horizon coefficient belongs to
-a zero-event cell of that fit at that horizon with order and mass. Check exact
-rows across all visits and the mean's own loadings. Keep every independent
-refusal, including unseen histories judged with the binomial part alone. Keep
-the support label and explain zero events, possible undercoverage and checking
-followers (thin_data / few_events, count 0).
-
-Leave ones, unpaid rows, projections, competing events, later covariates,
-pooled fits, repeats, unsupported designs and other engines closed. Preserve
-whole-node decisions. Functions follow their inputs and ordinary variance
-rules. Decide direct differences separately under December. No change to
-bands, bootstrap, frozen replays or study gates.
-
-Test earlier and final hits together and apart, equal counts on different rows,
-a paid and unpaid level together, missing order or mass, earlier cells only,
-both values among four followers, censoring, weights, small coefficients,
-shared paths, independent vetoes, saved and retargeted fits, functions and bands.
-Check hidden keys miss on every arm and retain width. Mutate the row and
-loading checks and the unseen-history variance separately.
-
-Read all eight gated cells of thin-node-supplement on the finished build before
-merge. Publish the two weak reported visits in the evidence page for X387.
-See [the review](evidence-review/ratios-events/README.md) and
-[build report](ratios-events-build-report.md).
-
-### Deferred pair tests
-
-Run each mutation alone. Keep C1–C8 with the narrowed C4 above.
-
-| Test | Observation | Mutation |
-| --- | --- | --- |
-| A1 | Paired off fit and hand X352 bound for both kinds and orders, one and both inputs hit, 2 and 3 levels, unequal slopes on shared mass, cancellation and node credit | use unit slopes or credit N twice |
-| A2 | Each boundary and its interior neighbor in each position, log underflow and overflow, moved point with and without supplied spread, inverted p | clip a zero or count H twice |
-| A3 | C3 cutoff offsets, zero V and paid zero, empty and dead groups, missing or mismatched records, separation behind the level, actual unpaid empty_shared | accept zero added without checking H |
-| A4 | Every excluded route, transformed two-mean target, par/paf and unsupported kind, direct and later ratio, refit and load, reverse and later function | promote on the presence of a bound alone |
-| A5 | C6–C7 exports, bands and bootstrap even at zero H, unchanged neighboring mean and difference | clear the saved cause or filter on H alone |
-| A6 | Reproduce lost counts and paired controls in the report, including tilt_few | encode a loss as withheld |
+Check both orders, equal and overlapping sets, crossing shares, changing signs,
+weights, censoring, earlier events, net node credit and closed paths. Compare to
+the old bound, full groups and always adding. Mutate weights, omit a group, sum
+instead of taking a maximum and reinstate the cutoff. Test persistence, derived
+results and refusal propagation. Report sparse-level limitations and distinguish
+old readings from new evidence. Follow the [runner brief](runner-brief-ratios.md)
+for the registered readings before merge. Report every changed interval and red
+gate. Never infer unchanged limits from a coverage bit.

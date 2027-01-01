@@ -1,0 +1,11 @@
+{'one': 26, 'several': 9, 'cluster': 3}
+accepted None
+accepted G1
+accepted G2
+accepted G3
+accepted G4
+accepted G5
+accepted N2
+accepted R6491
+accepted V5
+rejected k3_l3_none_end cluster controls failed to discriminate (off=False, on=True)
