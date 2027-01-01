@@ -1,5 +1,0 @@
-rows, share of S, treated, risks outside S (untreated, treated), risks in S | "treat all except in S" against the known natural course
-(1000, 0.13, 0.05, (0.13, 0.02), (0.02, 0.6)) 989 fits with an interval, {'mover'} {'experimental'} r 0.129, under .3 in 1.000 | coverage 0.763; one side constant in 0.078, coverage there 0.701, else 0.769
-(3000, 0.2, 0.05, (0.1, 0.01), (0.01, 0.4)) 1000 fits with an interval, {'mover'} {'supported', 'experimental'} r 0.109, under .3 in 1.000 | coverage 0.850; one side constant in 0.000, coverage there nan, else 0.850
-(1000, 0.14, 0.05, (0.08, 0.03), (0.01, 0.9)) 1000 fits with an interval, {'mover'} {'experimental'} r 0.156, under .3 in 0.998 | coverage 0.686; one side constant in 0.504, coverage there 0.716, else 0.655
-"one side constant" looks at the treated rows of S only. Outside S the second law expects 1.2 treated events, and that side is constant in about .3 of samples.

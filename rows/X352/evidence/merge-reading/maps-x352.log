@@ -1,9 +1,0 @@
-verified x352
-failed jackknife and missing codes OK
-policy 1 log public hidden_variance True late None None True
-policy 1 logit public hidden_variance True late None None True
-late positive median split_hidden_variance True becomes influence_curve False
-raw double call variance quotient 5.279018002253273 expected extra factor 5.279018002253273
-policy 3 log public split_hidden_variance True late False None False
-policy 3 logit public split_hidden_variance True late False None False
-done

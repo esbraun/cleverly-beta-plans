@@ -1,3 +1,0 @@
-no missing outcomes: 800 parts, 150 above 0, 80 with a chance under the bound, largest relative difference 4.9e-15, fits lost 0
-par, chance of the arm .8, to be observed .5, regressions .2 and .4, an event: two residuals -0.80, one residual (.2) -0.40, one residual (.4) -0.30
-paf, chance of the arm .8, to be observed .5, regressions .2 and .4, an event: two residuals -4.16, one residual (.2) -2.88, one residual (.4) -2.16

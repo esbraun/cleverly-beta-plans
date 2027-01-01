@@ -1,8 +1,0 @@
-3 followers, risks .5, .1, .8 | all 1488 of 1500 today 0.614 (0.176, 0.210) | none 0.769 (0.167, 0.065) | chosen 0.950 (0.050, 0.000) | always 0.950 (0.050, 0.000) | flagged 0.40
-3 followers, risks .5, .1, .8 | interval shown 1481 of 1500 today 0.612 (0.177, 0.211) | none 0.768 (0.167, 0.065) | chosen 0.949 (0.051, 0.000) | always 0.949 (0.051, 0.000) | flagged 0.40
-3 followers, risks .5, .4, .6 | all 1500 of 1500 today 0.928 (0.044, 0.028) | none 0.937 (0.043, 0.019) | chosen 0.957 (0.043, 0.000) | always 0.959 (0.041, 0.000) | flagged 0.19
-3 followers, risks .5, .4, .6 | interval shown 1483 of 1500 today 0.927 (0.045, 0.028) | none 0.937 (0.044, 0.020) | chosen 0.957 (0.043, 0.000) | always 0.958 (0.042, 0.000) | flagged 0.19
-8 followers, risks .5, .1, .8 | all 1500 of 1500 today 0.895 (0.083, 0.021) | none 0.928 (0.053, 0.019) | chosen 0.952 (0.048, 0.000) | always 0.952 (0.048, 0.000) | flagged 0.04
-8 followers, risks .5, .1, .8 | interval shown 1489 of 1500 today 0.895 (0.083, 0.021) | none 0.927 (0.054, 0.019) | chosen 0.952 (0.048, 0.000) | always 0.952 (0.048, 0.000) | flagged 0.04
-8 followers, risks .5, .4, .6 | all 1500 of 1500 today 0.936 (0.050, 0.014) | none 0.944 (0.049, 0.007) | chosen 0.947 (0.049, 0.004) | always 0.947 (0.049, 0.004) | flagged 0.02
-8 followers, risks .5, .4, .6 | interval shown 1494 of 1500 today 0.936 (0.050, 0.014) | none 0.944 (0.050, 0.007) | chosen 0.946 (0.050, 0.004) | always 0.947 (0.049, 0.004) | flagged 0.02
