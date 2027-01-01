@@ -1,9 +1,9 @@
 ---
 priority: S1.1
 title: [Check an interval on data simulated from the user's own fit](scope.md)
-status: reviewed and repaired at f1ec3921, no finding open but the results on the docs page; run 1 of the screen met every criterion, runs 2 and 3 asked for; statistical, first of the three rows for cautions
+status: reviewed and repaired, all three runs of the screen met every criterion, results in the docs; cleverly-tmle PR 1398 waits for CI; statistical, first of the three rows for cautions
 owner: Plan interval check on own data (plan), local builds (build)
-next: read runs 2 and 3 of the screen ([brief](runner-brief.md)) and the coverage action; then the docs numbers and the pull request
+next: merge cleverly-tmle PR 1398 at 711143f3 once CI is green and its last two commits are read, then close the row
 ---
 
 ## Log
@@ -22,3 +22,5 @@ next: read runs 2 and 3 of the screen ([brief](runner-brief.md)) and the coverag
 - 2026-12-31: the seven findings are [repaired](build-report.md) at f1ec3921. Laws, seeds, thresholds and output of the check are unchanged, so the screen at 8d5cf77d stays valid.
 - 2026-12-31: the repair at f1ec3921 is [read and clear](independent-review.md). The screen's result at 8d5cf77d will hold for it.
 - 2026-12-31: run 1 of the screen at 8d5cf77d met every criterion: the three tables of part A agree with the separate program; low rows in 55 of 60 (0.4% of 6,000) and 60 of 60 (1% of 4,000) data sets; no alarm in 60 (200 rows) and 60 (ten folds).
+- 2027-01-01: runs 2 and 3 of the screen met every criterion too, and the coverage table has all 22 laws (42,200 fits). Low rows in 415 of 420 data sets of the known failures, no alarm in 420 data sets of the ordinary laws.
+- 2027-01-01: cleverly-tmle PR 1398 has the results on the technical page. CI found two gaps at 51d1253b, an undocumented set of parameters and a missing table row with its test; 393e084c and 711143f3 close them. Total for the row: no blocker, 2 majors, 5 minors, 1 repair run.
