@@ -2,7 +2,7 @@
 
 Place: Google
 
-The reviewed design has 25 one-visit laws including F16, nine several-visit laws and three clustered laws. R6491 covers both means and their difference. Wait for the repaired revision and the runner handoff. Publish the record only with its artifacts and documentation.
+The reviewed design has 25 one-visit laws including F16, nine several-visit laws and three clustered laws. R6491 covers both means and their difference. The design and the repaired code are [cleared](build-review-2b.md): run at `d78172a3` of `codex/x413-repair`, and at no other revision. Publish the record only with its artifacts and documentation.
 
 Run a single worker with OpenBLAS, MKL and OpenMP threads set to one. Use the locked environment at the reviewed revision. Run from the library root with `python -m tests.studies.caution_counts counts.sqlite`. One law per shard in declaration order. Resume the same ledger with the same command and revision. Preserve SQLite state and stdout. Export the samples table in law and draw order. It holds both pre-merge readings by place, limit sizes, and the fitted marks. Keep refusals in the denominator. Check progress and cumulative CPU from the ledger at least every 20 minutes. Stop at 15 CPU-hours across all shards, including interrupted workers. Never replace a key or run another study.
 
