@@ -1,0 +1,2 @@
+blank.py, keep against blank over the 253 kinds of the capability sweep:
+kinds 253 refused 21 estimates 784, fields that differ: warnings of 27 kinds, each time one OutcomeTailWarning less

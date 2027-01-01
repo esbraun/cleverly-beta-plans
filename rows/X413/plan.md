@@ -18,7 +18,7 @@ No outside theorem is used. The counts are plain descriptions of the data, check
 
 **Ships.** Estimates carry zero or more cautions from the closed list of four, each with a reason code and a count. Results, summaries, plots and exports print each once. The label `supported` / `experimental`, its reason, evidence and conditions leave every public surface. Three texts change with it: DR-TMLE, outcomes without declared bounds, and adjusted p-values.
 
-**Does not change.** Every estimate, standard error, interval, p-value, status, refusal and withheld interval. The registry of support rows, its floors, its classifier and the field `support` stay in the code until X414 deletes them, because many places decide more than text from them (section 3.5). They only stop being shown.
+**Does not change.** Every estimate, standard error, interval, p-value, refusal and withheld interval, and every status that withholds one. The eight statuses of a shown interval are exported as `influence_curve` ([answer 7](build-answers-3.md)). The registry of support rows, its floors, its classifier and the field `support` stay in the code until X414 deletes them, because many places decide more than text from them (section 3.5). They only stop being shown.
 
 **Out of scope, each with its place.**
 - X395's repair of the risk-ratio interval. It changes intervals, and this row must be bit-identical, so it cannot travel here. It is its own row again, [X395](https://github.com/esbraun/cleverly-beta-plans/blob/a54da9704047066a0aa41cfcfbafe6724fbf3b71/rows/X395/scope.md) (section 8). Its cleared plan and audit stay valid.
@@ -180,7 +180,7 @@ Raw chances exist where they are needed: the point fits keep them (`nuisance.pro
 | bootstrap and bands | `inference/results.py:1068`, `:2415-2456`, `:2592`, `:2943-2959`, `inference/multiplier.py:597` | bootstrap column has its own cautions |
 | curves and score assessment | `effect_curves.py:1549`, `:2916-2927`, `targeting_curves.py:176`, `:1920` | per the mapping |
 | method list | `methods.py:2830`, `:3122`, `:3278`, `study.py:8023` (`available_methods`) | names a theory gap where the method decides it, and nothing about studies |
-| status texts | `_inference_status.py` | the 8 shown statuses keep driving the reference distribution. Their text comes from the caution |
+| status texts | `_inference_status.py` | the 8 shown statuses keep driving the reference distribution inside the code. Every export shows them as `influence_curve`, and their text comes from the caution ([answer 7](build-answers-3.md)) |
 
 ### 3.4 What a user reads
 

@@ -1,0 +1,16 @@
+8 {'ate': ('few_cluster_plugin', 0.1125, 6, ['few_clusters']), 'ey1': ('few_cluster_plugin', 0.0723, 6, ['few_clusters']), 'paf': ('few_cluster_plugin', 0.1188, 6, ['few_clusters']), 'rr': ('few_cluster_plugin', 0.2467, 6, ['few_clusters'])}
+9 {'ate': ('sparse_arm_plugin', 0.0306, 7, ['few_clusters']), 'ey1': ('few_cluster_estimand_plugin', 0.0481, 7, ['few_clusters']), 'paf': ('sparse_arm_plugin', 0.0322, 7, ['few_clusters']), 'rr': ('sparse_arm_plugin', 0.0614, 7, ['few_clusters'])}
+10 {'ate': ('sparse_arm_plugin', 0.074, 8, ['few_clusters']), 'ey1': ('few_cluster_estimand_plugin', 0.0438, 8, ['few_clusters']), 'paf': ('sparse_arm_plugin', 0.0864, 8, ['few_clusters']), 'rr': ('sparse_arm_plugin', 0.1985, 8, ['few_clusters'])}
+14 {'ate': ('sparse_arm_plugin', 0.0617, 12, ['few_clusters']), 'ey1': ('few_cluster_estimand_plugin', 0.0577, 12, ['few_clusters']), 'paf': ('sparse_arm_plugin', 0.0605, 12, ['few_clusters']), 'rr': ('sparse_arm_plugin', 0.1218, 12, ['few_clusters'])}
+15 {'ate': ('sparse_arm_plugin', 0.0773, 13, ['few_clusters']), 'ey1': ('sparse_arm_plugin', 0.0506, 13, ['few_clusters']), 'paf': ('sparse_arm_plugin', 0.1018, 13, ['few_clusters']), 'rr': ('sparse_arm_plugin', 0.2124, 13, ['few_clusters'])}
+19 {'ate': ('sparse_arm_plugin', 0.0368, 17, ['few_clusters']), 'ey1': ('influence_curve', 0.0367, 17, ['few_clusters']), 'paf': ('sparse_arm_plugin', 0.0407, 17, ['few_clusters']), 'rr': ('sparse_arm_plugin', 0.07, 17, ['few_clusters'])}
+20 {'ate': ('influence_curve', 0.0601, 18, []), 'ey1': ('influence_curve', 0.0403, 18, []), 'paf': ('influence_curve', 0.078, 18, []), 'rr': ('influence_curve', 0.1468, 18, [])}
+39 {'ate': ('influence_curve', 0.0298, 37, []), 'ey1': ('influence_curve', 0.0317, 37, []), 'paf': ('influence_curve', 0.0305, 37, []), 'rr': ('influence_curve', 0.0642, 37, [])}
+40 {'ate': ('influence_curve', 0.0365, None, []), 'ey1': ('influence_curve', 0.0349, None, []), 'paf': ('influence_curve', 0.0461, None, []), 'rr': ('influence_curve', 0.0882, None, [])}
+
+all 117 point floors set to 3 in memory, 50 cluster bootstrap refits (too few to read, enough to compare)
+8 estimates, intervals, cautions equal True bootstrap limits equal True (status, bootstrap is a range) before and after {}
+10 estimates, intervals, cautions equal True bootstrap limits equal True (status, bootstrap is a range) before and after {'ey1': (('few_cluster_estimand_plugin', True), ('sparse_arm_plugin', False))}
+14 estimates, intervals, cautions equal True bootstrap limits equal True (status, bootstrap is a range) before and after {'ey1': (('few_cluster_estimand_plugin', True), ('sparse_arm_plugin', False))}
+25 estimates, intervals, cautions equal True bootstrap limits equal True (status, bootstrap is a range) before and after {}
+39 estimates, intervals, cautions equal True bootstrap limits equal True (status, bootstrap is a range) before and after {}
