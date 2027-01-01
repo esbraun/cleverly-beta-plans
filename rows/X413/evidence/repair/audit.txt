@@ -1,0 +1,77 @@
+binary False places 6 calibrated False
+arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 0 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 0 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+binary True places 6 calibrated True
+arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 0 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 0 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+identical under calibration binary
+att False places 2 calibrated False
+arm 0 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+att True places 2 calibrated True
+arm 0 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+identical under calibration att
+atc False places 2 calibrated False
+arm 0 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+atc True places 2 calibrated True
+arm 0 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+identical under calibration atc
+regime False places 3 calibrated False
+arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 2 raw discrepancy 0.0 limited discrepancy 0.0
+regime True places 3 calibrated False
+arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 2 raw discrepancy 0.0 limited discrepancy 0.0
+identical under calibration regime
+incremental False places 0 calibrated False
+incremental True places 0 calibrated False
+identical under calibration incremental
+multi_arm False places 3 calibrated False
+arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 2 raw discrepancy 0.0 limited discrepancy 0.0
+multi_arm True places 3 calibrated True
+arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 2 raw discrepancy 0.0 limited discrepancy 0.0
+identical under calibration multi_arm
+missing False places 6 calibrated False
+arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 0 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 0 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+missing True places 6 calibrated True
+arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 0 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 0 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 among arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+identical under calibration missing
+incremental_missing False places 0 calibrated False
+incremental_missing True places 0 calibrated False
+identical under calibration incremental_missing
+regime_missing False places 3 calibrated False
+arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 2 raw discrepancy 0.0 limited discrepancy 0.0
+regime_missing True places 3 calibrated False
+arm 0 raw discrepancy 0.0 limited discrepancy 0.0
+arm 1 raw discrepancy 0.0 limited discrepancy 0.0
+arm 2 raw discrepancy 0.0 limited discrepancy 0.0
+identical under calibration regime_missing

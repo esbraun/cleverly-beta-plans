@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Apply `threads_per_fit` to native libraries that load after the thread controller](scope.md)
-status: reviewed with one repair (300ffd98), waiting for the reading of that commit and two Google checks; statistical
+status: reviewed and repaired (9d28c4b1), pull request open, waiting for CI and the reading of that commit; statistical
 owner: local builds (build)
-next: reading of commit 300ffd98 (cleverly-tmle branch claude/project-thread-4wigqw), the [timing](runner-brief-timing.md) and [memory](runner-brief-memory.md) checks, then the pull request
+next: merge the pull request of branch claude/project-thread-4wigqw, then close the row
 ---
 
 ## Log
@@ -20,3 +20,5 @@ next: reading of commit 300ffd98 (cleverly-tmle branch claude/project-thread-4wi
 - 2027-01-01: [second reading](independent-plan-review-2.md): rev 2 closes every finding on the real torch and MKL. One new major, a limit lost after a learner sets its own count, is repaired in rule 6. Cleared for the build.
 - 2027-01-01: [Built](build-report.md), branch codex/x373 at 18d0c8cb. One gate is open: the slowdown without torch must stay within 2%, and two runs on a shared machine gave lower ends of -11.8% and +39.3%. Three later runs on another machine gave -3.0% to -3.6%. A quiet machine decides, also with torch, which nobody has timed.
 - 2027-01-01: [independent review](independent-review.md) of the build: 0 blockers, 1 major, 2 minors. The review of the finished change found that a fit on a thread that outlives the main thread failed with torch loaded. Repaired in 300ffd98.
+- 2027-01-01: the [Google checks](evidence/google-checks.md) pass: timing under the 2% gate in every run, 41 memory tests. The cost with torch loaded is accepted ([review](independent-review.md)).
+- 2027-01-01: the reading of 300ffd98 found 1 major, in a guard test, and 1 minor. Both repaired in 9d28c4b1. The review's statement on the cost with torch loaded is [corrected](independent-review.md#timing).

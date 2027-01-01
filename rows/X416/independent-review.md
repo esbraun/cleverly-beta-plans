@@ -44,3 +44,17 @@ The code is right in all five; my witnesses for the first two behave as they sho
 ## Next
 
 One repair run by the builder on M1 to M4 and the minors, then I read only the repair. The pull request takes the label `full-ci`. No study runs.
+
+## Second reading: the repair is clear
+
+2027-01-01, `codex/x416` at `2ec9914f`, one commit on `69cd14d4`. Read: the repair, its tests, and the guide text on `codex/x416-repair-report` at `5959fc9c`. **0 blockers, 0 majors, 0 minors.** The build may merge after the join below.
+
+- **Tests.** 211 pass in a full checkout (the four changed or affected modules, with both artifact identities).
+- **Wrong versions.** All nine are caught now. I added five for the repair itself, and all are caught: the reader demands attempt 1 again, no machine check on resume, machines in the digest, a snapshot that leaves markers uncounted, and no check in the fast flag path.
+- **M1.** My interrupted run now reads: five fits kept, one loss, attempt 2.
+- **M2.** Merge works on another machine type and still checks commit, versions and inputs. Each shard keeps the type of its first attempt.
+- **M4.** The guide text says what the code does. It lands when the change merges, not before.
+- **m1, m5.** Two million flags take .013 s. A plan of 50,000 fits still takes 4 s to build, once, which is fine; looking up its keys fell from .19 to .04 s. A fit that closes over its plan still reaches a real worker, although the cached declaration is now read-only.
+- **m2.** A sealed shard is no longer written to. A temporary file planted there by hand is still refused, which is right.
+
+**Left before the merge:** X405 ([PR 1404](https://github.com/esbraun/cleverly-tmle/pull/1404)) merges first. The builder then joins main, removes X405's copy of the pair arithmetic and uses `binary_pairs` in both. That touches X405's verdicts, so I read the join. The pull request opens on the joined commit, with `full-ci`, so that CI runs once.

@@ -1,0 +1,14 @@
+incremental False complete 1 ['ey_ipsi[odds x2]']
+raw gap 0.0
+ey_ipsi[odds x2] calibrated False unchecked []
+incremental False missing 1 ['ey_ipsi[odds x2]']
+raw gap 0.0
+ey_ipsi[odds x2] calibrated False unchecked []
+incremental True complete 1 ['ey_ipsi[odds x2]']
+raw gap 0.0
+ey_ipsi[odds x2] calibrated False unchecked []
+incremental True missing 1 ['ey_ipsi[odds x2]']
+raw gap 0.0
+ey_ipsi[odds x2] calibrated False unchecked []
+fit_hazard 4 calibrated 0
+fit_continuous_survival 16 calibrated 0

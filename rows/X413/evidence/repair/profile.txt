@@ -1,0 +1,50 @@
+merge keeps 0.5 of .02 and .5 over a line of .01
+('<string>', 'on') 1010.47 0.0 0.0 0.0 1.0 0.0
+('~', '<built-in method builtins.len>') 129.29 100.57 81.43 62.78 399522.0 399492.0
+('influence.py', '__post_init__') 71.93 45.6 0.38 0.32 59.0 51.0
+('dataclasses.py', 'replace') 63.74 37.63 0.21 0.21 125.0 117.0
+('dataclasses.py', '_replace') 63.4 37.28 3.94 1.91 125.0 117.0
+('influence.py', '_acceleration') 49.73 32.19 0.07 0.07 59.0 51.0
+('influence.py', 'curve_acceleration') 48.68 31.27 46.23 29.92 59.0 51.0
+('~', "<method 'append' of 'list' objects>") 41.12 26.94 41.12 26.94 240935.0 240907.0
+('influence.py', '_assemble_difference') 11.97 7.89 0.09 0.08 59.0 51.0
+('fromnumeric.py', '_wrapfunc') 9.52 4.71 0.11 0.11 91.0 78.0
+('~', "<method 'reduce' of 'numpy.ufunc' objects>") 9.46 6.36 9.46 6.36 1433.0 1322.0
+('_hidden.py', 'identical') 9.05 5.87 3.27 2.14 18.0 14.0
+('influence.py', '_small_sample_df') 8.52 5.17 0.13 0.09 59.0 51.0
+('fromnumeric.py', 'argsort') 8.4 3.8 0.02 0.01 8.0 4.0
+('~', "<method 'argsort' of 'numpy.ndarray' objects>") 8.36 3.78 8.36 3.78 8.0 4.0
+('influence.py', '_mover_arms') 7.62 4.69 0.08 0.08 9.0 7.0
+('_readings.py', 'read_record') 7.12 0.0 1.51 0.0 2.0 0.0
+('influence.py', 'satterthwaite_df') 6.29 3.81 0.86 0.77 59.0 51.0
+('~', "<method 'mean' of 'numpy.ndarray' objects>") 5.61 2.8 0.14 0.12 194.0 170.0
+('fromnumeric.py', '_wrapreduction') 5.57 3.69 1.55 1.24 728.0 696.0
+('_methods.py', '_mean') 5.54 2.77 1.46 0.74 198.0 174.0
+('_hidden.py', '_gap') 5.41 3.51 5.41 3.51 18.0 14.0
+('fromnumeric.py', 'sum') 5.32 3.63 0.74 0.73 650.0 618.0
+('thin_data.py', '_prefix') 5.24 0.0 0.42 0.0 4.0 0.0
+('_readings.py', 'annotate') 4.25 0.0 0.04 0.0 10.0 3.0
+('influence.py', '_curve_squares') 4.15 1.74 1.03 0.97 59.0 51.0
+('thin_data.py', 'half_weight_followers') 3.26 0.0 0.06 0.0 2.0 0.0
+('influence.py', '_carrying_curve') 3.07 2.11 0.48 0.38 118.0 102.0
+('~', "<method 'max' of 'numpy.ndarray' objects>") 2.46 1.54 0.34 0.24 168.0 152.0
+('cluster.py', 'carrying_rows') 2.43 1.62 1.08 0.95 118.0 102.0
+('_methods.py', '_amax') 2.13 1.3 0.12 0.12 168.0 152.0
+('tmle.py', '_point_records') 2.07 1.22 0.61 0.31 4.0 3.0
+('thin_data.py', 'one_follower_shift') 2.05 0.0 0.01 0.0 2.0 0.0
+('_readings.py', 'remeasure') 1.62 0.0 0.02 0.0 6.0 3.0
+('_methods.py', '_count_reduce_items') 1.57 0.55 0.5 0.49 213.0 189.0
+('influence.py', '_annotate_interval') 1.14 0.0 0.31 0.0 33.0 0.0
+('~', '<built-in method numpy.asarray>') 1.13 0.39 1.13 0.39 1364.0 1264.0
+('~', '<built-in method numpy.lib.array_utils.normalize_axis_index>') 1.08 0.07 1.08 0.07 225.0 201.0
+('~', '<built-in method builtins.all>') 0.88 0.16 0.04 0.04 34.0 32.0
+('fromnumeric.py', '_all_dispatcher') 0.71 0.02 0.71 0.02 114.0 106.0
+('~', '<built-in method builtins.issubclass>') 0.63 0.16 0.63 0.16 698.0 650.0
+('~', '<built-in method fromkeys>') 0.63 0.14 0.06 0.05 73.0 23.0
+('_cautions.py', 'notes') 0.5 0.01 0.01 0.0 8.0 1.0
+('_cautions.py', '<genexpr>') 0.47 0.0 0.47 0.0 11.0 1.0
+('_readings.py', 'finish') 0.03 0.0 0.02 0.0 2.0 2.0
+('_readings.py', 'design') 0.02 0.0 0.01 0.0 3.0 0.0
+('_readings.py', '_divide') 0.01 0.0 0.01 0.0 8.0 0.0
+('_readings.py', 'rows') 0.01 0.01 0.01 0.01 3.0 3.0
+('_readings.py', '<genexpr>') 0.0 0.0 0.0 0.0 2.0 0.0

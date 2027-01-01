@@ -54,16 +54,44 @@ opens about 31 blocks and takes 47 ms. I read the cloud's +39.3% as noise of tha
 **The loaded outer block.** The builder's 2.13 ms is that machine, not the code. On the machine where I measured .65 ms for
 the plan's rule, the build costs .61 to .66 ms, and .55 to .62 ms with the repair. Almost all of it is starting and ending one thread at
 entry and one at exit, about .1 ms each for a plain thread and .2 ms for an executor, before torch does anything. It is the price of leaving
-torch's process default right, and it does not grow with the data.
+torch's process default right.
 
 - With `threads_per_fit`, one outer block per serial estimator call: 47.4 ms against 49.1 ms, lower end -1.1%.
 - With `set_thread_limit` or `CLEVERLY_THREAD_LIMIT` alone, one per learner fit and predict: 45.2 ms against 75.9 ms for these very small
-  learners, and a constant of about 20 ms per five-fold fit in general.
+  learners. See the next table for larger data.
 
-Acceptable: it occurs only with torch loaded and a limit set. No change asked.
+The default fit by data size (`probes/review/grow_compare.py` with `grow.py`, torch loaded, limit 1 from `set_thread_limit`, 4 cores,
+medians in ms, the last two runs). An earlier version of this review said that the cost does not grow with the data. That was
+not measured, and it is not quite true:
 
-## Before the merge
+| rows | main | build | added |
+| ---: | ---: | ---: | ---: |
+| 300 | 50, 52 | 84, 86 | 34, 34 (about +66%) |
+| 3,000 | 179, 182 | 222, 226 | 42, 44 (about +24%) |
+| 20,000 | 861, 864 | 926, 967 | 65, 103 (+8% and +12%) |
 
-- A reading of `300ffd98` from outside this review's model family.
-- Google: the timing ([brief](runner-brief-timing.md)), with TMLE at `300ffd98` for the half with torch, and the
-  [memory check](runner-brief-memory.md). The results without torch hold for both commits.
+An earlier run at 20,000 rows gave 123 ms, and another 51 ms. The fit starts 60 helper threads at every size. With the numerical
+libraries at one thread from the start, the added time is level (31 ms at 300 rows, 24 ms at 20,000). With four it rises, so
+each start seems to cost more while the libraries use all cores. I did not trace that further.
+
+Acceptable: it occurs only with torch loaded and a limit set, it buys right counts, its share falls as the data grow, and
+`threads_per_fit` in place of the process default avoids nearly all of it. No change asked. One helper kept for a whole fit would be a
+fair later improvement.
+
+## The Google checks, read
+
+[Both pass](evidence/google-checks.md), at `18d0c8cb`. Timing: every lower end is between -1.2% and +0.9%, under the 2% gate. Memory: all 41 tests pass.
+
+With torch loaded, the default fit goes from about 38.8 to 49.8 ms (+28%, the limit set as the process default) and an outer block from about 18.6 to 255 µs. That is the cost
+judged above: about 31 outer blocks at .24 ms each explain 7 to 8 ms of the 11. Accepted, for the same reason. These runs are not repeated at `300ffd98`: without torch
+the repair does not run, and with torch it starts a cheaper thread (.55 to .62 ms against .61 to .66 ms here).
+
+## The reading of my commit
+
+The outside reading of `300ffd98` found 1 major and 1 minor, and no fault in what the change does. Both are repaired in `9d28c4b1`:
+
+- Major, in the guard test only: it lost the number of threads and missed an aliased import. It now counts each construction, allows
+  one, and has a test with seven cases.
+- Minor: an interrupt during the helper's start could leave one thread. The cleanup is registered first. A probe leaves 1 thread before, 0 after.
+
+Before the merge: the reading of `9d28c4b1`, and green CI.

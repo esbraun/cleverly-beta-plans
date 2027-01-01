@@ -5,16 +5,22 @@ treatment level has the same outcome. The estimate remains available.
 The package usually withholds the interval for the affected mean or
 coefficient and functions that read it. A single-event hazard fit can
 keep the risk interval when all such groups have zero events and the
-extra variance covers every contributing row at that horizon. A direct difference of two
-yes/no means can keep its interval if the fit accounts for the missing
-variation. Sparse events can still make that interval too narrow.
-A ratio cannot use this exception. A later transformation of a difference
-that needed the exception now keeps the original refusal. This also applies
-when combining results across splits or embedding a stratum in a larger fit.
-Even a reported difference can miss variation after the plans diverge. For an
-event, inspect followers still at risk at the horizon.
+extra variance covers every contributing row at that horizon.
+
+A direct difference, risk ratio or odds ratio of binary means can have an
+interval even when one mean has none. The fit uses the larger of the
+allowance for each constant level and the allowances already assigned to it.
+It includes the full amount above any variance already counted, even for
+a small increase. Sparse events can still make the interval too narrow.
+Check followers still at risk at the horizon. Comparisons with the observed
+course and further functions of a restored pair have no such exception.
 If the value is fixed by design, use the known value. Otherwise inspect
 a clinically relevant regimen or longer horizon where outcomes vary.
+
+For `AdaptiveIPTW`, a direct difference between policies that share followers
+can retain an interval when a policy mean loses one. Each split checks the
+difference in the weights the two fitted mechanisms give to the same outcome.
+The check requires known treatment probabilities and complete outcomes.
 
 ## Floors awaiting verification
 

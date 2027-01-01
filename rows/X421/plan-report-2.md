@@ -1,6 +1,6 @@
 # X421 — ready for review
 
-The owner-approved deletion rule is feasible. The original shell and files were gone, so I rebuilt the pinned checkouts and environment. The earlier six probes were already in the requested plans commit. This turn adds four probes and the plan.
+The deletion rule (chosen in row.md, 2027-01-01) is feasible. The original shell and files were gone, so I rebuilt the pinned checkouts and environment. The earlier six probes were already in the requested plans commit. This turn adds four probes and the plan.
 
 ## Rule
 

@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Check every estimator against one battery of invariances](scope.md)
-status: built, waiting for independent review
-owner: local builds (build)
-next: independent review of branch codex/x415 at 448c5bcc
+status: reviewed, cleverly-tmle PR 1405 open, waits for CI
+owner: cloud thread "Review shared invariance tests plan"
+next: merge PR 1405 when every job is green, then close
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: independent review of branch codex/x415 at 448c5bcc
 - 2027-01-01: [plan rev 2](plan.md) answers all seven findings of the review and waits for its second reading.
 - 2027-01-01: second reading of rev 2: clear, 0 blockers, 0 majors, 3 minors for the builder. Opened [X422](../X422/scope.md) and [X423](../X423/scope.md), both S3.
 - 2027-01-01: [Built](build-report.md) on main f53face3, branch codex/x415 at 448c5bcc, one new test file. 139 checks in 90 s, with five strict expected failures: X421, X422, X423 twice, and the documented limit of X410. Whichever of those rows lands later removes its own mark.
+- 2027-01-01: [independent review of the build](independent-review.md): clear, 0 blockers, 0 majors, 1 minor (fixed). PR 1405 opened with `full-ci`.

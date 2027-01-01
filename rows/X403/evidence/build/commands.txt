@@ -1,0 +1,63 @@
+date -u
+Fri Jan  1 19:15:19 UTC 2027
+git clone --filter=blob:none --no-checkout https://github.com/esbraun/cleverly-tmle tmle
+Cloning into 'tmle'...
+git clone --filter=blob:none --no-checkout https://github.com/esbraun/cleverly-beta-plans plans
+Cloning into 'plans'...
+git sparse-checkout set --no-cone --stdin and checkout --detach at the supplied commits
+HEAD is now at ab7b9df6a
+HEAD is now at fd1ea8e13
+uv sync --project tmle --python 3.13 --locked --extra dev --no-install-project
+ + wcwidth==0.9.4
+python -m pytest -q tests/unit/test_few_folds.py -k test_split_ on unchanged source
+25 failed, 62 deselected, 6 warnings in 5.77s
+python -Wignore mutations.py
+_fold_norm_limit AssertionError
+python reports.py OUTPUT and python options.py OUTPUT on each tree, cmp paired digests
+exit 0, 22 reports and 31 outcomes
+python writers.py OUTPUT on each tree
+simultaneous 8713448f840ced4411c77d587cd84919671bf52b0916a96155c799a6eb2ddf65
+python overlay.py
+6b8cea04c60c08272cc1220a7d27733c19ad98e3aad76690e26c9f8e6d6e79aa
+python count.py on parent
+253 manifests, 771700 rows, 913 absent
+python -m tests.prose --path FILE for 13 pages
+Split one only where it carries more than one idea.
+python -m tests.docs_impact --base ab7b9df6ae9d323ca24831803b1a2ad1e06a211b --worktree --body-file waivers.md
+PASS
+python offline.py
+Could not import extension myst_nb
+CLEVERLY_TEST_TIER=static python -m pytest -q -n 0 --tb=short tests/unit
+2 failed, 12410 passed, 1 skipped in 232.47s (0:03:52)
+Same two test_red_cell_ledger cases on BASE
+2 failed in 29.53s
+mypy
+Success: no issues found in 418 source files
+python -m pytest -q -n 0 --tb=short --disable-warnings on priority list and targets
+13 passed, 72 warnings in 79.89s (0:01:19), interrupted
+python -m pytest -v -n 0 --tb=short --disable-warnings --maxfail=3 on targets
+21 passed in 74.88s (0:01:14), interrupted
+python -m pytest -v --disable-warnings -n 0 --tb=short on quick selection
+2 failed, 49 passed, 6 warnings in 20.99s
+python -m pytest -q -n 0 on failed tilt_cap cases, parent then repaired build
+2 passed in 3.08s
+2 passed in 3.18s
+python -m pytest -q -n 0 on repeated ratios and draw components
+3 passed, 3 warnings in 3.02s
+python -m pytest -q -n 0 --tb=short tests/unit/test_few_folds.py -k 'test_split_ or every_listed'
+35 passed, 61 deselected, 11 warnings in 8.78s
+git fetch --filter=blob:none origin NAME and git diff --name-only on changed areas
+See branches.txt
+Sites requested by shell commands were github.com and the Python package index including its file distribution service.
+python -m pytest -q -n 0 test_learned_rule_bound_limits.py -k test_a_later_refused_split_drops_the_first_splits_scale
+1 passed in 1.90s
+ruff check on changed Python files
+All checks passed!
+ruff format --check on changed files
+163 files already formatted
+git -C tmle add -A -N
+git -C tmle diff --binary ab7b9df6ae9d323ca24831803b1a2ad1e06a211b
+git apply --check on parent
+exit 0
+date -u
+Fri Jan  1 19:41:10 UTC 2027

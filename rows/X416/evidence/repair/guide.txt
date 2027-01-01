@@ -1,0 +1,1 @@
+Reverse apply and whitespace checks passed

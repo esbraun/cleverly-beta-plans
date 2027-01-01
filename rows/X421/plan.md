@@ -1,64 +1,41 @@
 # X421 — Ignore zero observation weights in treatment densities
-Rev 1, 2027-01-01
+Rev 2, 2027-01-01
 
 ## 0. Sources read
 
 Library ab7b9df6ae9d323ca24831803b1a2ad1e06a211b. Source anchors below start at src/cleverly.
-Plans 281d74590678eee1fc7c63b21f066eeef807c91f. X421 row.md accepts the range refusal in plan-report.md.
+Plans 340eeb945cb46a2ce46e6de07289d9bc318c645c. X421 row.md:12–14 and independent-plan-review.md findings 1–6 settle scope.
 X415 independent-plan-review.md:37–47 names the battery cell. X413 mapping.md:81 and build-report-2.md:39 locate the caution reader.
 CLAUDE.md, docs/architecture-invariants.md:33,86,1099 and docs/roadmap.md:229,368 give the independent check, default and weight contracts.
 docs/technical-reference/dose-response.md:93–126,277–289,323–329 gives the gradient, assumptions and support.
 docs/technical-reference/longitudinal-tmle.md:1314–1338 gives the tail rule.
 docs/development/testing-strategy.md:140,315 and method-benchmarking.md:680–713 govern tests and reruns.
 Apply guide/science.md, early-challenge.md, studies.md:246,308,344 and cautions.md §§4–5.
-No external theorem needed. X382 was absent. No conclusion depends on it.
+X415 plan.md:145–184,221–231 gives the comparison. X423 scope.md gives the reuse sites. No claim depends on the absent X382 or outside literature.
 
 ## 1. Scope
 
-S3. Restore deletion equivalence for the empirical treatment density, the dose curve and every fit using that density, including planning and diagnostics.
-Keep support thresholds, notices and inference rules. No new setting. A curve outside the retained range loses the whole fit by owner decision.
-Use the existing DataError template at estimators/dose_response.py:1109 with retained extrema, including its advice.
-Do not extrapolate, contract the target, or make an observed range a new conditional support for a policy.
-For MSM and policy requests run exactly the deleted fit's support checks. A shift past an empirical extreme can already warn (interventions/policy.py:5956).
-No standalone change to classifier ratios, arbitrary learners, discrete fits or design variance. Section 3 lists separate work.
+S3. Correct empirical binned treatment densities and their support readings. Keep data, predictions, folds, design, n and curves aligned (data/weighting.py:151).
+The pre-fit range refusal was chosen in row.md, 2027-01-01. It removes a whole curve if only excluded rows span its interval.
+At estimators/dose_response.py:1109 with any zero use DataError with this template, all four bounds formatted g.
+“the dose interval [L, U] must lie inside the observed dose range among rows with positive weight [lo, hi]: the fitted density is zero outside it. Declare the interval with a margin inside the expected range.”
+Accept equality. Keep the old text without zeros.
+No new refusal for policies or MSMs. No new option, weighted quantile, classifier, split, outcome, label or variance change.
 
 ## 2. Rule and argument
 
-Let I be the increasing indices of strictly positive supplied observation weights. Unweighted means all rows.
-Validate row alignment, numeric finite nonnegative weights and positive total first (data/validate.py:607).
-Both signed zeros drop. No tolerance, no multiplication by a kernel, policy, MSM, inverse probability or censoring weight to decide I.
-Use original weights before normalization. If I is full, execute the original path without copying, sorting, re-normalizing or changing any guard.
-
-For a proper subset run the existing fit on the stable selection I, from preparation through export.
-Its reference is the same call on physically deleted inputs with the same seed, declarations, retained order and weight column.
-This is necessary even with exact edges. The sample size sets variance corrections, penalties, warnings and random splits.
-Use the same column order, dtypes, backend and construction routines as deletion. Remove whole units in a panel, keeping their full trajectories or none.
-Apply to DoseResponseTMLE and to point and sequential fits resolving to a binned treatment density, including continuous MSM, scalar, mixed and joint nodes.
-Resolve from declarations and the existing route resolver (_ratio_route.py:175–183) before drawing folds. Keep the classifier route separate.
-For an explicit dose declaration construct the active input before encoding strata, levels, outcome family, missingness, dose support or standardization.
-Select row-valued declarations, known probabilities, designs, clusters, row-bound policies and supplied split labels by the same I.
-Rebuild cluster and stratum codes on survivors. Normalize surviving weights once. Keep weights_type, estimated flag and declared constants.
-Do not leave a zero-only category, predictor level, cluster, visit or outcome value in any decision.
-Store the compact analysis rows throughout, including predictions, curves, folds, bootstrap inputs and case diagnostics.
-Do not pad an influence curve back to the old n. Keep the original study input immutable.
-
-For already prepared input use the same selection on its declared schema. At construction preserve the active reconstruction inputs for dose containers
-with zeros only, before encoding, including raw weight scale and original declarations. Rebuild using those inputs at the density entry point.
-Subset or replace these inputs together with rows and weight changes. Discard them on the compact result.
-Never replay a preparation warning twice. Compare fit warnings separately from a stand-alone constructor's prior warnings.
-For prepared arrays with no raw source the encoded columns are the declaration. Select aligned arrays, re-code groups and validate as for a subset.
-A constructor that already rejected an invalid input cannot be repaired at fit time. Apply selection at the original density interface.
-Filter before the weight-count warning (data/weighting.py:446–504) on the frame route. Run minimum size, Kish and fold checks on survivors.
-
-For node j let E be I intersected with recorded, finite, at-risk rows before j, excluding declared atoms of that component only.
-Training T is E intersected with the existing training restriction. Never use T to redefine a shared grid.
-Let a be natural doses on E. Use the explicit K or default_density_bins(len(a)), max(20,ceil(2 n^(1/3))) with existing floating evaluation.
-Use the unchanged type-7 quantiles, tie collapse, endpoint padding, median, width cap, gap search and thin-tail merges on a alone.
-Positive magnitudes remain loss weights because weighting quantiles would change valid all-positive fits and has no role in deletion equivalence.
-Read occupancy on E even when training on T. Explicit edges stay fixed. Honor paired occupancy supplied by the grid owner.
-An all-atom component has no continuous fit. A declared atom supported only by excluded rows behaves as absent.
-For an empty risk set, empty fold, tied grid or one-class target run the deleted path's existing skip, constant fit or error, in that order of execution.
-Keep all prediction destinations required by the compact fit even where the component is untrained.
+Add private positive_rows(weights, rows=None) in data/weighting.py after validation (data/validate.py:607).
+For aligned 1-D observation weights return rows unchanged if all positive, else return weights>0 intersected with rows (None means all).
+Both signed zeros fail. No cutoff. Use current analysis weights, never kernel signs, intervention probabilities or score weights.
+Apply locally to density decisions. With no zero in any invocation keep BASE operations and results bit for bit, including the None path.
+Let E be positive recorded finite rows at risk before the node, excluding that component's declared atoms for its continuous part.
+T is E intersected with the training restriction and then fold training indices. Read shared edges before these restrictions.
+For direct calls without a separate grid owner use positive fit_mask rows before splitting. Preserve original order.
+Use explicit edges and their owner occupancy if supplied. Otherwise compute missing occupancy on E.
+For generated edges take explicit K or default_density_bins(|E|) (learners/density.py:163), then unchanged quantiles, ties, padding, gaps, refinement and tail merges on E.
+Weight magnitudes belong in the loss because weighting quantiles would change all-positive designs without helping zero exclusion.
+Use the same empty-component skip, tie error, one-class fit and empty-training refusal as on the eligible input. Never fall back to excluded rows.
+Predict on all n. Keep schema validation and declared objects intact. Leave unrelated masks alone.
 
 The dose target is E_W integral_D k(a)Q(a,W) da for the fixed signed kernel k.
 Under consistency, conditional exchangeability, support and square integrability, conditioning identifies Q as the observed conditional mean.
@@ -67,142 +44,86 @@ The latter has conditional mean zero given A,W, so the treatment score adds noth
 Adding the true mean of this gradient at fitted Q,g to the plug-in difference cancels the marginal term and leaves
 E_0 integral k (g-g0)(Q-Q0)/g. This is a product, with no new linear remainder or estimated-index regression.
 Keep the initial residual, centering, cap and existing consistency and product-rate requirements (dose_response.py:541,670).
-For every other target, sum(w f)/sum(w) equals the identical sum over I for each integrable f.
-After projection the same random draws index the same units. Induction through nuisance fits, targeting, joint curves and variance gives the deleted estimator,
-including its existing identification and remainder conditions. No new gradient, dependence assumption or coverage claim.
+For every other target, sum(w f)/sum(w) equals the identical sum over positive rows for each integrable f.
+Here expectations are under the tilted law. Differentiating its numerator and denominator multiplies the centered gradient by w/Ew (data/weighting.py:138–153).
+For fixed fitted functions the weighted sums are identical after omission. The n-row curve is n/k times the k-positive-row curve with zeros inserted.
+Thus for mean-zero iid curves multiply the deleted SE by sqrt(n(k-1)/(k(n-1))). In general recenter the mapped vector and use the existing variance and interval routine at n.
+For clusters sum mapped curves within original clusters before covariance. Keep zero-mass units and original df rules. Never rescale a bootstrap percentile by this formula.
+No new identification, rate, inference or coverage claim for the other targets. Only their nuisance inputs change.
 
 ## 2a. Early challenge
 
-1. Can it work? In probes/check.py all 8 paired fits moved by up to 0.169 SE and 14.24% in SE.
-In probes/ordinary.py all 8 moved, up to 0.131 SE and 11.38%, with all 24 intervals supplied. These samples condition on added zeros.
-The scope overstates withholding. _inference_status.py:1953 and inference/influence.py:3934 supply experimental intervals below 60.
-The oracle knows the original observations. probes/oracle.py matched all 16 grids but still missed points by up to 9.98e-6 SE and SE by 0.0113%.
-The target is zero discrepancy. probes/delete.py projected before preparation and matched the original sample exactly in four checks, including a refusal.
+1. Can this work? probes/ordinary.py moved 8/8 conditioned examples by up to .131 SE and 11.38% in SE, with 24 intervals shown.
+The scope overstates withholding (_inference_status.py:1953, inference/influence.py:3934). No prevalence estimate beyond those designs.
+Against known original rows independent-review/mask_check.py passed 12/12 window, warning and status checks.
+Max point gap 1.3e-5 SE, corrected SE relative gap 9.8e-6, Kish gap .0034. Three excluded minima reproduced deletion refusals.
+The unpenalized solver stops slightly differently after weight normalization. Edges alone miss counts.
 
-2. Routes and tests. A through F below cover raw, prepared, folds, repeats, weights, clusters, empty cells, refits, saved copies and contrasts.
-Dose clusters and replicate designs retain their refusals (estimators/dose_response.py:1150,1160). Keep the original solver error at :2275.
-Unrelated fit paths stay untouched. These are build gates. Only the probes named as run supply current results.
+2. Routes. Apply independent-review/mask.patch to a source copy. Alone it fails MSM with missing quadrature breaks starting at 1.222139.
+For probes/rev2.py also use positive doses at msm.py:1175, intersect the planning mask at learners/density.py:2568, pass mask to both point memory calls in §3 and insert the range qualifier.
+Run against BASE and that copy, one thread. Six positive route signatures and both positive dose signatures matched, including curves. Policy refit and retarget matched, saved estimates round-tripped.
+On 500+60 rows max point gaps in SE for policy, MSM, LTMLE and SDR fell from .02534/.00778/.00923/.00874 to below 4.1e-10.
+Raw SE gaps up to .01074% and limit gaps .000239 SE include finite-n effects. Point routes emitted no warnings.
+Both sequential fits warned once. LTMLE contrast Kish rounded to 39 on both, relative SD .153 versus .154.
+On both trees ey_regimen[up] in LTMLE went from supported to experimental because G40.tau2 differs on weighting. Keep this classification and the supplied interval.
+Compare label and warning identity to BASE for unchanged configurations and to the mapped reference with the actual design for padded fits.
 
-3. Hardest inputs.
-- Case 9 at dose 4, 980+60. BASE window 389, Kish 57.69967. Edges alone give 60.26310 and lose the warning.
-  Deletion gives 361 and 55.66986, point .36229287 and SE .06418395. Early projection restores the warning.
-- probes/range.py case 18, one excluded minimum. BASE .30186 [.19100,.41600] at 1. First positive 1.001600.
-  Even neutralizing that observed row leaves eight unsupported nodes from 1.000032 to 1.001568. Refuse [1,4] before learning.
-- probes/routes.py, 1,000 doses in two stretches plus a zero-weight gap filler. BASE builds 23 bins versus 20.
-  On fixed edges the empty-bin count changes from 0 to 1. Five-fold retained probabilities match deletion with max gap 0.
+3. Three hard inputs.
+- Case 9, dose 4, 980+60. BASE counts 389 with Kish 57.69967. Edges alone reach 60.26310 and lose the warning. Deletion counts 361 with 55.66986. Mask restores the warning.
+- Case 16, one excluded minimum. BASE fits [1,4]. Both references refuse against [1.15036,4]. No extrapolation.
+- Five folds, three repeats, 250 clusters. Adding 30 zero-only clusters changes splits and moves a point .05540 SE. Keeping original clusters gives aligned splits and gaps under 8e-11 SE through limits.
+Four bootstrap draws gave limit gaps below 9e-10 SE here. No equality guarantee across different draws or assignments.
 
-4. Stop if projection changes an all-positive result, cannot reproduce a valid deletion, or removes another ordinary result beyond the authorized deletion semantics.
-Return the counterexample for decision. Never loosen the floor or discard failed draws.
+4. Stop for changed positive fits, lost alignment, a new unsupported refusal or a failed matched oracle. Report the fixture before relaxing any check.
 
-## 3. Code and interfaces
+## 3. Code
 
-A. Add private active index and selection helpers in data/weighting.py. Return None for identity, otherwise flatnonzero(w>0).
-Use backend row selection, integer indexing for arrays and the original builders, never a positional join on frame labels.
-Wire data/causal_data.py:603,830,912,1008,1992,2050 and longitudinal/data.py:710,1310,1651,2267,2763.
-At study.py:966,1615,1988,6729 use the same active input for identification, planning and execution.
-Point entries are estimators/tmle.py:3223,4304,4467,4547,4751 and longitudinal/estimator.py:10542,10643,11006,13009,13048.
-Preserve declaration errors independent of data. Project before data-dependent preflight. No eager subset of an all-positive fit.
+A. estimators/dose_response.py:1080–1143,1878–1917. Use positive distinct doses, extrema, K and edges for preflight, preview and both quadratures. Keep pooled breaks across strata.
+At :195 set mask to positive members of this stratum, row_weights to weights times mask and weight_obs to kernel on positive rows and zero elsewhere before division.
+At :2219 require positive observation weight, nonzero signed kernel and nonpositive density. At :2261 with exclusions say “the fitted density is zero at an observed dose with positive observation weight and nonzero kernel weight” after the pair name.
+At :2241 pass temporary codes with excluded rows set to len(labels). At :275–296 restrict the node zero test to codes below that sentinel.
+Compute minima by real code and slice bincount to n_strata before accumulation. Keep predictions full. At :2291–2305 pass only masked arrays and their row count.
+For each stratum use positive count N and J=sum over those rows and nodes of mass times kernel squared divided by density.
+Node Kish is N²(sum of absolute quadrature pair weights)²/J with existing zero guard (dose_response.py:908–944). Window rows count nonzero kernel separately.
+Leave caps, solver refusal, support floor and interval dispatch unchanged (:2222,2275,2321).
 
-B. estimators/dose_response.py:1796,1878–1917 use the compact data for both rules and the fit.
-At :1134 count distinct positive doses. At :1106 use their actual min and max before padding. Equality at an endpoint passes.
-At :195,275–296,2219,2259,2291–2305 use only retained people. The observed failure requires nonzero kernel and positive observation weight.
-On the compact path all observation weights are positive. Keep the all-positive stratum and kernel logic unchanged.
-For stratum S compute N=|S|, J=sum over i in S and nodes l of mass_l k_l²/g_l(i).
-Use N²(sum_l mass_l |k_l|)²/J with existing zero guard (dose_response.py:908), counting window rows separately by nonzero kernel.
-Compute observed Kish, extrema, caps, inverse sums, zero-node flags and warnings from the same retained input. Never count a padded prediction.
-Use :1913 and msm.py:1174–1181 on E, including two-phase restriction. Keep the common full-sample breaks for strata
-(estimators/_strata.py:524, msm.py:1419,1488,2044). The fit and both rules must agree edge for edge.
+B. learners/density.py:1769,2305,2347,2563–2600. Replace fit_mask by positive_rows(weights, fit_mask) in fit and plan before grid and training. Remove del weights. Keep nominal counts nominal.
+Digitize every row. Fit hazard records, targets, groups and units on T for dense, sparse and table-free routes. Keep pure grid helpers unchanged.
+At msm.py:1174–1181 replace two_phase condition by two_phase present or any zero. Use the same pooled grid for design checks and fitting (estimators/_strata.py:524, msm.py:1419,1488,2044).
+At estimators/_nuisance.py:2999–3049,3279,3390–3411,4253,4418–4447,5126–5135 apply positivity to density training and edge_rows only. Mask atom classes before off-atom selection.
+Keep two-phase training as is (estimators/two_phase.py:908–927,1276,1837,1852). Applying the helper twice is idempotent.
+At longitudinal/sequential.py:1549,1632,1677,1722,2413–2518,3268–3311,3638,3691 use positive at_risk and fit_at locally for density. Pass E edges and occupancy together when restricted, including mixed fits and planning.
+At interventions/policy.py:3145,3248–3259,3281,4717,5289,5496,5520,5584,5720,5953,6344–6364 intersect density layout, excursion numerator and denominator and declared interval violation masks with positivity. Keep observed input validation.
+At interventions/joint_density.py:968,1443,1478–1520,1624,1698,1953,2000 use positive layout rows before cells, coverage points, component ranges, edges and occupancy. Use restricted train only for fits. Preserve full preimage shapes and ordering.
+Treat excluded rows as inactive in density ratios, using the existing inactive-row fill before division and zero checks. Preserve classifier dispatch (_ratio_route.py:175–183). Leave classifier warning :200 alone. Use E for the density default at _support.py:7180.
 
-C. In learners/density.py:1769,1811,1834,1904,2082,2121,2305,2347,2563–2600 carry grid and training masks separately.
-In fit_conditional_density and plan_conditional_density intersect existing fit_mask with weights>0 before table expansion and learner counts.
-Stop discarding weights in planning. Without supplied edges the resulting mask owns the grid. Restricted callers must pass the full E edges and occupancy.
-Keep bin_edges and bin_occupancy pure (:332,447,557,657). Digitize every prediction row. Use T for targets, groups and units, including table-free and sparse paths.
-For direct low-level calls keep aligned predictions, restrict given fold labels, and compare only retained predictions. Nominal counts stay nominal.
-At estimators/_nuisance.py:2999–3049,3279,3390–3411,4253,4418–4447,5126–5135 use the positive recorded mask for atom classes and off-atom rows.
-At longitudinal/sequential.py:1549,1632,1677,1722,2413–2518,3268–3311 use E before atom checks, planning and actual fitting.
-At interventions/policy.py:3145,3248–3259,3281,5289,5496,5520,5584 and longitudinal/sequential.py:2425,3638,3691
-pass positive recorded risk rows into each density layout. Preserve the categorical cells, preimage order and declared support checks on survivors.
-In interventions/joint_density.py:968,1443,1478–1520,1624,1698,1953,2000 use E per component for edges, occupancy, ranges and coverage points.
-Train on T. Keep the layout's risk rows separate from restricted training. Never let an excluded dose complete a cell or a gap.
+C. learners/density.py:1811–1844,1904–1943,2075–2099,2121. Pass E for grid and retry K, T for training sizes, all allocated rows for predictions, gathers and retained buffers.
+Pass mask to density_fit_memory at estimators/dose_response.py:2124 and estimators/tmle.py:6908. Carry the same masks into both joint preflights at interventions/joint_density.py:1644,1953.
+At longitudinal/_baseline_memory.py:159–195 and _memory_guard.py:2754–2789,3002 use each density component's E for its default and refined count when zeros occur.
+Take maximum of requested and realized counts across fitted components, including vector components. Keep n for full arrays and existing margins. Never shrink K to pass a guard.
 
-D. Memory uses exactly the deleted input, including existing conservative bounds. Preserve the same overestimates as deletion on atom and vector routes.
-In learners/density.py:1811–1844,1904–1943,2075–2099 use the same sources at each candidate K for retry advice.
-Charge actual training records and all allocated prediction rows. Do not use training size for prediction buffers.
-Pass compact data through estimators/dose_response.py:2114–2160, estimators/tmle.py:6908, longitudinal/_baseline_memory.py:159–195,
-longitudinal/_memory_guard.py:2754–2789,3002 and both joint checks at interventions/joint_density.py:1644,1953.
-Keep the original nominal upper bound at compact n. For a residual component mask charge at least the realized refined count for E.
-Read the same requested core at _support.py:7180 and the same retained values at _ratio_route.py:200 when reached.
-Do not redesign unrelated all-positive memory estimates or choose a smaller K to make a fit pass.
-
-E. Make generated folds after projection (estimators/tmle.py:8700,8795, longitudinal/estimator.py:13969).
-For an explicit plan on original rows restrict assignment by I per draw, keeping labels and declared fold count. Accept a plan already on retained rows.
-Recheck nonempty folds and cluster integrity (learners/crossfit.py:446,873,1128). Drop generated origin on a restricted assignment, never claim seed replay.
-Use Folds.single for in-sample. Keep each repeat's seed and the same split for its paired policies. Recompute grids on each new sample.
-Bootstrap from compact units or whole clusters with replacement, retaining multiplicities (inference/bootstrap.py:153,788).
-Restrict frozen folds on jackknife deletion (estimators/tmle.py:6398, longitudinal/estimator.py:9211).
-For replicate designs validate the full declaration first. Subset the design with I (data/replicates.py:453), preserving constants.
-Linearized columns never redefine the fit. For refitted columns project after multiplying, restrict the frozen labels and retain the seed
-(data/causal_data.py:2080, longitudinal/data.py:2839, estimators/tmle.py:6484, longitudinal/estimator.py:9073).
-Keep existing failure accounting for vanished followers, arms and failed columns. No replacement draws.
-For two-phase data retain phase-one-only people for sampling, cohort folds and augmentation. Their internal zero is a missing-dose marker.
-Remove genuine user zeros among selected people before building the cohort. Never delete an unselected person by the constructed pass weight.
-Use recorded positive phase-two rows for the grid on both passes (estimators/two_phase.py:908–927,1276,1837,1852).
-
-F. Keep the compact data and per-draw inputs through estimators/base.py:1258 and estimators/serialize.py:63,322,347.
-Reuse existing result types and exports. No migration, backfill or reseeding. A loaded contrast reads the same ordered curves and clusters.
-
-### Separate rows to open after review
-
-probes/choices.py prints file, line and operation for the source inventory and measures the following mechanisms.
-The fixture appends 20 excluded rows to 100. These are component sensitivities, not claims that every caller accepts zero weights.
-
-- Shared splitting and tuning. learners/crossfit.py:1263, learners/super_learner.py:395, learners/library.py:328,
-  estimators/ctmle.py:3433,3456,4015, longitudinal/collaborative.py:2615 and _planned_fits.py:1053.
-  Changed assignments per 100 are 46 ordinary, 86 stratified, 42 clustered and 0 grouped penalty folds here.
-  Audit the other random_partition and make_folds hits, including rule learning, mediation, sensitivity and validation, with the same witness.
-- Screening. estimators/_nuisance.py:2219 and learners/screeners.py:112,138,492. Minimum 5 to 6, hash splits 83/100 changed
-  if all rows enter. :314 already filters before spline knots at :214. Test interleaved zeros for original index effects.
-- Working basis and direct representers. estimators/_working_basis.py:120–131,479, estimators/atmle.py:4127,
-  riesz/direct.py:265–277, riesz/longitudinal.py:271–278, riesz/dictionary.py:550–556.
-  First standardized knot -1.14321 to -1.14512, rank at 49 from .5 to .41667, SD 28.866 to 34.640. Check moment masks before changing them.
-- Tuning outside this path. interventions/tuning.py:295,351,747,790,858,958,1135,1162 uses weighted ranks but length in bandwidth
-  (10.34261 to 9.97227). longitudinal/_kernel.py:56,149 middle bandwidth 10.39471 to 12.01708.
-  longitudinal/ratio_trim.py:246 pooled 95th percentile 95.05 to 114.05. Keep zero ratios of real people.
-- Cuts and reporting. targeting_curves.py:1588 top 1% goes from one untied to 21 tied rows. data/weighting.py:477 count warning 1 to 0.
-  For scores (i+1)/125 the .1, .5 and .99 quantiles move .0872 to .1032, .404 to .484 and .79208 to .95048.
-  Audit _curve_assessment.py:808, validation/nuisance.py:1928, validation/_density_checks.py:763, survival/_pit.py:562,
-  validation/_weight_calibration.py:914 and validation/_weight_longitudinal.py:306 (row 49 groups stay 3 and 4).
-  The inventory also lists descriptive quantiles in policy, support, learned rules, survival, sensitivity and representer reports.
-  Check caller masks before assigning defects. Arbitrary external learner internals cannot be enumerated by this scan.
+D. No changes to constructors, split generation, serialization or resampling. Recompute eligibility inside each actual fit from its current weights. Retarget reads cached density and original order.
+Keep two aligned domain curves through estimators/base.py:942,1258 and estimators/serialize.py:63,322,347. Keep bootstrap sampling units (inference/bootstrap.py:153,788).
+Preserve jackknife and replicate refusals (estimators/tmle.py:2705–2708, longitudinal/estimator.py:8989–8993, estimators/dose_response.py:1150,1160).
+A BRR column can have zeros with a positive main weight. Both trees refuse continuous refit. Fitting column r0 directly as observation weights (640/1280 positive) changed 28 bins to 20 and contrast .00802971 to .00828452, SE .00576144 to .00533272. Linearized replication draws no new grid.
 
 ## 4. Tests
 
-Use single-thread deterministic learners, fixed fresh seeds from the probes and the existing exact laws.
-Compare a hand-selected positive input, the padded input and the unchanged BASE positive fit. Rebuild both calls independently.
-Require equal keys, labels, status, warnings in order, stored counts, refusal type, reason and text. Compare IEEE bits for points, SEs, limits,
-influence arrays, bands, grids and diagnostics on the same backend, thread count, seed and arithmetic order. Compare NaN masks separately.
-Only for reordered sums, different prediction block sizes or a second normalization of already normalized input allow 64 machine eps times
-max(1,abs(reference)) plus 1e-6 reference SE for estimates, SEs and limits. Use only the first term for zero SE and dimensionless diagnostics.
-No tolerance for selection, discrete decisions or ordinary same-order results. A branch flip fails even inside tolerance.
-Compare real memory decisions under fixed available bytes. Do not compare wall time, provenance timestamps or pickle bytes.
+Require exact keys, eligibility, windows, edges, occupancy, warnings in order, statuses and refusal reasons for matched density decisions. Compare range text modulo §1.
+Check BASE bits for unchanged fits including ordered curve bytes. Use exact deletion comparisons for fixed arithmetic with identical folds, training weights and predictions.
+With normalized unpenalized solver fits on the 12 review fixtures allow 2e-5 deleted SE for points and corrected SE and .004 absolute Kish, covering the recorded solver residuals. No discrete tolerance.
+Reconstruct limits at n via :2321 on the mapped curve. For the stratified fixture allow 4e-6 SE across values and limits (largest 3.15e-6). Keep X415's own 1e-6 SE gate.
+For matched policy and sequential points use 1e-6 SE. Compare SE and limits at the original n against the same estimator on full arrays with independently calculated positive grids and training indices, also within 1e-6 SE. For zero SE require exact constant results.
+Never apply iid scaling to policy corrections. Compare arbitrary learners, changing folds or penalized fits only against that full-design reference.
 
-- A/B. Extend the dose tests with probes/delete.py, boundary.py and range.py via direct fit, preview and study.
-  Case 14 reverses rows with integer weights. Case 16 refuses [1,4] against [1.15036,4]. A constant outcome matched ValueError.
-  Reversal and multiplying dose by 8 gave the same 21 edges after inversion. Check declared endpoints, signed zero, tiny positive,
-  empty strata, zero-only levels, nonuniform weights, row interleaving and a positive row outside another stratum.
-  Mutate numerator, N, J, window, minimum and observed guard one at a time to read a discarded row. Assert warning and support changes.
-- C/D. Extend tests/unit/test_density_bins_consistency.py and test_vector_density_route.py with the gap case and off-atom exclusion.
-  Cross 1,000 to 1,001, force a tied core, gap filler, empty continuous part, empty training cell, right endpoint, rare atom,
-  held visit, censoring and competing event. Compare point MSM, Shift, mixed and two-dose joint policies, LTMLE and SDR.
-  Rerun exact-law g-formula and derivative comparisons with zero copies. Break occupancy alone and use T for E as negative controls.
-  Count learner calls and bytes against the deleted fit with one byte either side of the guard, including nominal preview and retries.
-- E/F. probes/routes.py tests public projected inputs on 250 clusters. Four bootstrap draws give contrast .0032969310, SE .0058739589.
-  Five folds and three repeats give .0035544475, SE .0061354514. Both round-trip all three estimates.
-  Replace prototype filtering by the real entry points. Assert identical bootstrap draws, custom differences, ratios, covariance,
-  retained learners, summaries and loaded refits. Include partially deleted and empty clusters, jackknife, replicate failure, frozen splits,
-  both two-phase passes and unchanged refusals. Add a solver failure that deletion also produces.
-- In X415 remove only the known failure for Z × dose_response (60 zero rows, in sample, unpenalized). Keep the cell and all assertions.
-  The pinned plans checkout has the instruction at independent-plan-review.md:47, no implemented exemption to delete yet.
+- Remove only X415 plan.md:221–231 dose_response Z exception and signature. Keep all three mapped checks. BASE windows 99/233/102 become 87/204/86. Largest mapped limit gap 2.50e-12 SE.
+- Exercise direct, prepared, study and preview routes. Include signed zero, tiny positive, one-value outcome, ties, row reversal, dose times eight, zero-only strata and the negative kernel lobe.
+  Mutate window, N, J, minimum and observed and node zero masks separately. A zero-weight row alone must never trigger the guard. A positive exposed row must.
+- Extend tests/unit/test_density_bins_consistency.py and test_vector_density_route.py. Use probes/routes.py gap filler (23 versus 20 bins, one empty fixed bin), fixed folds, atoms, missingness, held visits, censoring and competing events.
+  Compare mixed and joint policies and both recursions to existing exact laws with zero copies. Mutate occupancy, use T for E and count a zero tail row. Check preview and retry one byte either side of the memory guard.
+- For two-phase run both passes with extreme phase-one-only doses, compare unchanged grids and predictions to BASE and retain cohort size. Reject a mask union.
+- Reproduce probes/rev2.py. Reject originless splits, retain actual assignments across repeats, round-trip saved estimates, recompute custom contrasts and test bootstrap, refit and retarget.
+  On 800 rows in 100 clusters the domain difference is -.0168871. Norm of cluster sums of curve differences divided by 800 is .0275448 versus independent .0261363. Require aligned sums and zero contributions outside each domain.
 
 ## 5. Studies
 
@@ -210,57 +131,33 @@ probes/studies.py reads tests/studies/evidence/registry.py:645,652, declared tes
 It counts available rows and flags syntax for review. It cannot infer weight signs from a summary or resolve all dynamically assembled calls.
 Of 253 studies (4,260 summary and 421,129 property rows), 64 contain a dose marker (1,235 and 404,799 rows).
 21 also mention weights or a design at a scanned site (580 and 2,558). No demonstrated moving study, no rerun.
-The 21 intersections group as follows. Paths here start at tests/studies.
-
-- two-phase-tmle and two-phase-tmle-small. _two_phase_tmle_law.py:443–459 uses design indicators or kept rows with 1/pi.
-  Phase-one rows remain in the cohort. The fit already masks at estimators/_nuisance.py:3279. Require unchanged study fits.
-- working-model-few-events uses positive lognormal weights (working_model_few_events_law.py:189–190).
-  structural-nested-mean and structural-nested-mean-repeated use positive support masses or .5 and 2
-  (structural_nested_mean_properties.py:285, structural_nested_mean_laws.py:62).
-- hazard-mtp uses container(frame) at canonical_hazard_mtp.py:457. hazard-time-varying, hazard-time-varying-multinode,
-  correlated-contrast-interval, mtp-policy-variance, cumulative-bound-omission and msm-cumulative-bound include shared hazard helpers.
-  The multinode exact weights are support probabilities (hazard_time_varying_multinode_law.py:317–323). No zero observation dose fit identified.
-- longitudinal-sdr and sequential-baselines separate weighted static arms from doses (longitudinal_sdr_properties.py:611–620,
-  sequential_baselines_properties.py:428–430). point-treatment-survival-policies uses a discrete dose (point_survival_common.py:176).
-- ovb-limit-default-level, ovb-limit-plain, default-simultaneous-bands, band-t-reference, band-t-reference-held-out and
-  band-t-reference-stochastic include shared weighted helpers. No evidence their dose fits receive zeros.
-  Replicate-weight registrations did not match the dose scan. Treat no evidence as stands under method-benchmarking.md:707–713.
-
-The lean tree lacks 260 declared property files, 71 for dose candidates, including property-replicates.parquet and the few-cluster
-property-moments, property-audit-rows, property-looks and property-lost parquet files. Missing primary replicates.parquet also prevents paired counts.
-These are source classifications, not a measured zero changed draws. Treat proven all-positive and disjoint paths as unaffected.
-For uncertain intersections that can move, record stands in tests/canonical/recorded-before.md and the respective method-evidence pages.
-At build verify the source classifications on the full checkout. No red target, wrong truth, omitted variance term or projected failed gate found.
-If invalidated, stop for a fresh declaration under the existing study sizes. Diagnose red cells before changing anything. Never relax a gate.
-No new formula, default setting, pairing or threshold. No new calibration claim, ladder, comparator, power calculation or screen under cautions §4.
-Budget 0 study CPU-hours. Timed checks used 52.96 CPU seconds for inventory, 12.18 for deletion and 6.39 for routes, about .020 CPU-hours total.
-No Google job or runner brief.
+Of the 21, two-phase-tmle and its small version already restrict training (_two_phase_tmle_law.py:443–459, estimators/_nuisance.py:3279).
+Working-model-few-events uses positive weights (working_model_few_events_law.py:189–190). The two structural nested registrations use positive masses or .5 and 2 (structural_nested_mean_properties.py:285, structural_nested_mean_laws.py:62).
+Seven hazard-related and six band or sensitivity matches include shared helpers. Support probabilities alone do not count (hazard_time_varying_multinode_law.py:317–323).
+Longitudinal SDR and sequential baselines separate weighted static arms from doses (longitudinal_sdr_properties.py:611–620, sequential_baselines_properties.py:428–430). The point survival policy dose is discrete (point_survival_common.py:176). Replicate registrations missed the dose scan.
+Missing replicates.parquet and 260 declared property files including property-replicates.parquet (71 files among dose candidates) prevent exact changed-draw counts.
+At build check full inputs including replicates. Under method-benchmarking.md:680–713 classify proven disjoint paths unaffected. Record uncertain movable results as stands in tests/canonical/recorded-before.md and method evidence pages.
+No red gate, wrong truth, variance omission, new default or calibration claim identified. If invalidated, redeclare before rerunning and diagnose red cells without relaxing gates.
+Budget 0 study CPU-hours. Inventory 58.458 CPU seconds, final paired smoke 23.313 seconds (.00648 CPU-hours). No Google run.
 
 ## 6. Plots and assessment
 
-No new result, method, engine, family, estimand, key, plot kind or matrix entry.
-All plotting, refutation, validation and sensitivity capabilities keep their dispatch and refusal contracts.
-They read existing compact results or re-enter the same preparation on refit. Test retained row alignment through plot data,
-dose support report (estimators/dose_response.py:961), nuisance report (:1018), assessment caches, a subset refit and exports.
+No new class, method, engine, family, estimand, support key, plot kind or matrix entry. All dispatch and refusals stay.
+Exercise plot data, dose support and nuisance reports (estimators/dose_response.py:961,1018), validation, refutation and sensitivity refits. Keep original row keys and corrected readings.
 
 ## 7. Docs
 
-Under docs/technical-reference update dose-response.md (range and support), longitudinal-tmle.md (grid and risk rows),
-point-treatment-tmle.md (MSM and policies), nuisance-learners.md (grid ownership and user validation),
-scope-and-refusals.md (range message), replicate-weights.md (refitted columns) and the evidence notes in §5 where applicable.
-Explain prediction alignment and split restriction in public fit and density docstrings. No X421 entry found in docs/roadmap.md.
-Update this row and X415 on delivery. No label work.
+Update docs/technical-reference/{dose-response,longitudinal-tmle,point-treatment-tmle,nuisance-learners,scope-and-refusals,replicate-weights}.md and fit docstrings with §1, grid ownership, n alignment and the BRR limitation.
+No X421 entry found in docs/roadmap.md. Update X421 and X415 on delivery.
 
-## 8. Order and overlap
+## 8. Order and dependencies
 
-Independent challenge first. Build A/B, C/D, E/F with tests, then docs and study classification. Independent finished review before any launch.
-Rebase against X385 b3db01331 (positive owners of mixed cells), X396 b825d47a0 (per-draw policy differences,
-X396 plan.md:274) and X413 be5b42774 (dose readings at estimators/dose_response.py:2336 on that branch).
-Feed X413 thin_data/few_rows the retained window and Kish inputs. Preserve same_rows, few_clusters, all current floors and warnings.
-Use the same compact owners for X385 and curves for X396. Resolve overlaps by joint deletion tests.
+Reread amendment, then helper, grids, support, guards with tests, then docs and full registration check.
+Coordinate X385 b3db01331 on positive mixed cells, X396 b825d47a0 on aligned per-draw differences and X413 be5b42774 on estimators/dose_response.py:2336.
+Feed corrected counts and Kish to thin_data/few_rows. Keep existing labels, warnings and floors. Start no label work.
+X423 can reuse positive_rows, the mapped oracle and positive identity tests for estimators/targeting.py:207,2906 (stop count), riesz/direct.py:273 and dictionary.py:213 (training ranks), riesz/min_distance.py:128 (penalty count). Keep those edits separate.
 
 ## 9. Open questions
 
-Is a support loss acceptable? Yes, the owner chose the deleted fit, including its pre-fit refusal.
-Should prior constructor warnings be replayed? No. Compare each public call at its own boundary.
-Should other estimators inherit projection now? No. Give each separate mechanism above a public witness before extending scope.
+Change splitting or tuning? No. probes/choices.py inventories possible effects on folds, screening, knots, tuning and reporting. Require a public witness before opening any row.
+Permit BRR density refit? No. Preserve its existing inference restriction. Does the scope need a new calibration? No. Retain existing gates and revisit only on evidence in §5.
