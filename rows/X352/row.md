@@ -36,3 +36,4 @@ next: merge the pull request from claude/project-thread-dkwaqq on green checks, 
 - 2026-12-31: the owner accepts the lower power of the indirect effect at doubled odds and drops its power claim. The rerun of `mediation_incremental` is registered (`ad1c307b`) with that row printed as failed, so the hold is lifted.
 - 2026-12-31: the [reading](rerun-reading.md) of the registered `mediation_incremental` rerun (`ad1c307b`): the result holds; two majors and two minors, all sentences on the evidence pages. No new run.
 - 2027-01-01: the [reading](ci-fix-reading.md) of one test updated for CI: clear.
+- 2027-01-01: the [second](ci-fix-2-reading.md) test change: clear, one minor with its four lines.
