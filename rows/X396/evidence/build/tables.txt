@@ -1,0 +1,4 @@
+summary.csv 1
+properties.csv 42
+performance-tests.csv 1
+equivalence.csv 0
