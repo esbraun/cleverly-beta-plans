@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Give sharded studies one tested runner](scope.md)
-status: plan rev 1 reviewed (amend, then implement); waiting for the amendment
+status: plan rev 1 reviewed, being amended
 owner: local builds (plan)
-next: amend [plan rev 1](plan.md) by its [review](independent-plan-review.md) (1 blocker, 5 majors), then one reading of the amendment
+next: plan rev 2 after the [review](independent-plan-review.md), then its second reading
 ---
 
 ## Log

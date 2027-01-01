@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Keep rows of weight 0 out of the density bin edges](scope.md)
-status: free
-owner: none
-next: plan
+status: being planned; statistical
+owner: local builds (plan)
+next: the plan, then its independent review
 ---
 
 ## Log

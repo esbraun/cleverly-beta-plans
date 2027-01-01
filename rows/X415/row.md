@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Check every estimator against one battery of invariances](scope.md)
-status: plan rev 1 reviewed, waits for its amendment
+status: plan rev 1 reviewed, being amended
 owner: local builds (plan)
-next: amend the plan for the [independent review](independent-plan-review.md), then a reading of the amendment
+next: plan rev 2 after the [review](independent-plan-review.md), then its second reading
 ---
 
 ## Log
