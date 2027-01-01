@@ -42,3 +42,20 @@ The other departures hold: a contrast under `estimated_weight_plugin` shows an i
 - **The thin laws wait.** Their gate reads fits without a caution under X413's frozen rules, which do not exist yet. It can't clear now and **does not hold this merge**: main already covers .935 to .95 there, these contrasts stay `experimental`, and the row claims no coverage at thin data. The draws are kept, so X413 can read them.
 
 **Before the merge**, in place of a `hold:` line, which would stop the screen too: the screen clears the ordinary and the fault laws, findings 3 and 4 are closed, `a78ef735` is read, and X352 is on main and taken in.
+
+## Reading of the screen
+
+**Cleared.** Run at `a78ef735`, 12,000 first draws and 3,000 for the one confirmation ([record](evidence/screen/run-record.md), [first](evidence/screen/read-first.txt), [second](evidence/screen/read-confirm.txt)). No failed and no withheld fit. I counted the hits again from the draws.
+
+| laws | ten comparisons, new interval | the old interval on the same fits | gate |
+| --- | --- | --- | --- |
+| ordinary | .952 to .971 | .941 to .966 | clear |
+| fault | .995 to 1.000 | .685 to .853 | both clear |
+| thin | .966 to .975 over all shown | .927 to .951 | waits for X413 |
+
+- **Ratios.** Six of the ten clear at once (.985 to 1.023). The four `targeted` ones were 1.027 to 1.040 on 1,000 draws, inconclusive, and clear on 3,000 new ones at .991 to 1.001.
+- No new interval is shorter than the old one on the same fit, in any draw. All differences read `experimental`.
+- At the fault laws the new interval covers more than 95% because it is long. No claim of 95% coverage is made there.
+- The confirmation also reads `missing_cautions` 3,000: the thin gate stays with X413, as ruled above.
+
+**Findings 3 and 4 are closed** in `b8f9e3b5` and `df006ab8`, with the half sentence that the [reading](fix-reading.md) of `a78ef735` asked for. X352 is taken in without a conflict. The change is cleverly-tmle PR 1399.
