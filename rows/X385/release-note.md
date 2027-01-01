@@ -11,7 +11,10 @@ A direct difference, risk ratio or odds ratio of binary means can have an
 interval even when one mean has none. The fit uses the larger of the
 allowance for each constant level and the allowances already assigned to it.
 It includes the full amount above any variance already counted, even for
-a small increase. Sparse events can still make the interval too narrow.
+a small increase. If plans first differ at an earlier visit, counting the
+same followers twice can widen the interval more than needed, but those
+followers can represent different people at each visit.
+Sparse events can still make the interval too narrow.
 Check followers still at risk at the horizon. Comparisons with the observed
 course and further functions of a restored pair have no such exception.
 If the value is fixed by design, use the known value. Otherwise inspect
