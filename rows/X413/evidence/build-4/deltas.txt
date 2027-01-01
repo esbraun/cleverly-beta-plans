@@ -1,0 +1,152 @@
+253 cases 81 different from archive 36 match local PART3 exactly
+replicate_jkn_missing
+ey0 order only
+replicate_ltmle_jk1
+ey_regimen[never] [['poor_overlap', 'ey_regimen[never], visit 2', 11.091167682551408, 12]] -> [['poor_overlap', 'ey_regimen[never], visit 2', 10.571749076379351, 12]]
+ate_regimen[never vs always] [['poor_overlap', 'ey_regimen[never], visit 2', 11.091167682551408, 12]] -> [['poor_overlap', 'ey_regimen[never], visit 2', 10.571749076379351, 12]]
+replicate_ltmle_refit
+ey_regimen[never] [['poor_overlap', 'ey_regimen[never], visit 2', 11.091167682551408, 12]] -> [['poor_overlap', 'ey_regimen[never], visit 2', 10.571749076379351, 12]]
+ate_regimen[never vs always] [['poor_overlap', 'ey_regimen[never], visit 2', 11.091167682551408, 12]] -> [['poor_overlap', 'ey_regimen[never], visit 2', 10.571749076379351, 12]]
+replicate_ipsi_brr
+ey_regimen[natural course] ['limits_bind not checked for ey_regimen[natural course].'] -> ['poor_overlap and limits_bind not checked for ey_regimen[natural course]. No retention by level.']
+ey_regimen[odds x2] ['limits_bind not checked for ey_regimen[odds x2].'] -> ['poor_overlap and limits_bind not checked for ey_regimen[odds x2]. No retention by level.']
+ate_regimen[odds x2 vs natural course] ['limits_bind not checked for ey_regimen[odds x2].', 'limits_bind not checked for ey_regimen[natural course].'] -> ['poor_overlap and limits_bind not checked for ey_regimen[odds x2]. No retention by level.', 'poor_overlap and limits_bind not checked for ey_regimen[natural course]. No retention by level.']
+replicate_survival_brr
+ate_regimen[a1 vs a0 @ t=2] [['poor_overlap', 'risk_regimen[a1 @ t=2], visit 2', 1.9476551873620327, 1], ['poor_overlap', 'risk_regimen[a0 @ t=2], visit 2', 9.362876478774135, 12]] -> [['poor_overlap', 'risk_regimen[a1 @ t=2], visit 2', 1.875598897373969, 1], ['poor_overlap', 'risk_regimen[a0 @ t=2], visit 2', 9.337089304065115, 12]]
+ate_regimen[a1 vs a0 @ t=3] [['poor_overlap', 'risk_regimen[a1 @ t=3], visit 3', 2.1063489459241267, 1], ['poor_overlap', 'risk_regimen[a1 @ t=3], visit 2', 2.33132714766966, 1], ['poor_overlap', 'risk_regimen[a0 @ t=3], visit 3', 8.429268390569202, 12], ['poor_overlap', 'risk_regimen[a0 @ t=3], visit 2', 1.2939423491628501, 1]] -> [['poor_overlap', 'risk_regimen[a1 @ t=3], visit 3', 2.121851929714046, 1], ['poor_overlap', 'risk_regimen[a1 @ t=3], visit 2', 2.2450865818288426, 1], ['poor_overlap', 'risk_regimen[a0 @ t=3], visit 3', 8.439474547570626, 12], ['poor_overlap', 'risk_regimen[a0 @ t=3], visit 2', 1.2863904252040228, 1]]
+ate_regimen[a1 vs a0 @ t=4] [['poor_overlap', 'risk_regimen[a1 @ t=4], visit 4', 1.9180954201184115, 1], ['poor_overlap', 'risk_regimen[a1 @ t=4], visit 3', 2.239577623315228, 1], ['poor_overlap', 'risk_regimen[a1 @ t=4], visit 2', 2.4831334476645424, 1], ['poor_overlap', 'risk_regimen[a0 @ t=4], visit 4', 8.349766362177018, 12], ['poor_overlap', 'risk_regimen[a0 @ t=4], visit 3', 8.429268390569202, 12], ['poor_overlap', 'risk_regimen[a0 @ t=4], visit 2', 9.362876478774135, 12]] -> [['poor_overlap', 'risk_regimen[a1 @ t=4], visit 4', 6.368719216448461, 12], ['poor_overlap', 'risk_regimen[a1 @ t=4], visit 3', 2.2336758326641757, 1], ['poor_overlap', 'risk_regimen[a1 @ t=4], visit 2', 2.3677890836808104, 1], ['poor_overlap', 'risk_regimen[a0 @ t=4], visit 4', 8.292898187025088, 12], ['poor_overlap', 'risk_regimen[a0 @ t=4], visit 3', 8.439474547570626, 12], ['poor_overlap', 'risk_regimen[a0 @ t=4], visit 2', 9.337089304065115, 12]]
+iptw_regime
+ey_regime[rule] [] -> [['limits_bind', 'arm 1', 6.9356078334300175, 0.65]]
+ate_regime[rule vs never] [] -> [['limits_bind', 'arm 1', 6.9356078334300175, 0.65]]
+iptw_stochastic
+ey_regime[rule] [] -> [['limits_bind', 'arm 1', 6.9356078334300175, 0.65]]
+ate_regime[rule vs never] [] -> [['limits_bind', 'arm 1', 6.9356078334300175, 0.65]]
+iptw_missing_treatment_crossfit
+ate [] -> [['limits_bind', 'arm 0', 0.8109226364713122, 0.65]]
+ey0 [] -> [['limits_bind', 'arm 0', 0.8109226364713122, 0.65]]
+iptw_regime_missing
+ey_regime[rule] [] -> [['limits_bind', 'arm 1', 1.960076290377197, 0.65]]
+ate_regime[rule vs never] [] -> [['limits_bind', 'arm 1', 1.960076290377197, 0.65]]
+iptw_regime_missing_crossfit
+ey_regime[rule] [] -> [['limits_bind', 'arm 1', 1.5689961965049586, 0.65]]
+ate_regime[rule vs never] [] -> [['limits_bind', 'arm 1', 1.5689961965049586, 0.65]]
+iptw_regime_missing_treatment_crossfit
+ey_regime[never] [] -> [['limits_bind', 'arm 0', 1.235948716974522, 0.65]]
+ey_regime[tilt] [] -> [['limits_bind', 'arm 2', 0.9797662387697363, 0.65]]
+ate_regime[rule vs never] [] -> [['limits_bind', 'arm 0', 1.235948716974522, 0.65]]
+ate_regime[tilt vs never] [] -> [['limits_bind', 'arm 0', 1.235948716974522, 0.65], ['limits_bind', 'arm 2', 0.9797662387697363, 0.65]]
+constant_arm_cell
+ate [['poor_overlap', 'arm 1', 93881777081.228, 1]] -> [['poor_overlap', 'arm 1', 86236367555.98157, 1]]
+ey1 [['poor_overlap', 'arm 1', 93881777081.228, 1]] -> [['poor_overlap', 'arm 1', 86236367555.98157, 1]]
+rr [['poor_overlap', 'arm 1', 93881777081.228, 1]] -> [['poor_overlap', 'arm 1', 86236367555.98157, 1]]
+or [['poor_overlap', 'arm 1', 93881777081.228, 1]] -> [['poor_overlap', 'arm 1', 86236367555.98157, 1]]
+missing
+ey0 order only
+multi_arm
+ey[high] order only
+ey[medium] order only
+clustered+adaptive_nuisance
+ate [['poor_overlap', 'arm 0', 6.123356376720685, 12]] -> [['poor_overlap', 'arm 0', 6.281335092391867, 12]]
+ey0 [['poor_overlap', 'arm 0', 6.123356376720685, 12]] -> [['poor_overlap', 'arm 0', 6.281335092391867, 12]]
+drtmle+missing
+ey[0] order only
+drtmle+missing+multi_arm
+ate[low vs high] [['not_solved', 'mean', 5.21052574905633e-06, 4.9895453199721465e-06], ['not_solved', 'ate[low vs high]', 7.4885384678916956e-06, 4.9895453199721465e-06], ['not_solved', 'ate[medium vs high]', 7.635677005760992e-06, 4.8624405308108524e-06], ['not_solved', 'ey[high]', 7.633755328437057e-06, 4.328301381876029e-06]] -> []
+ate[medium vs high] [['not_solved', 'mean', 5.21052574905633e-06, 4.9895453199721465e-06], ['not_solved', 'ate[low vs high]', 7.4885384678916956e-06, 4.9895453199721465e-06], ['not_solved', 'ate[medium vs high]', 7.635677005760992e-06, 4.8624405308108524e-06], ['not_solved', 'ey[high]', 7.633755328437057e-06, 4.328301381876029e-06]] -> []
+ey[high] [['not_solved', 'mean', 5.21052574905633e-06, 4.9895453199721465e-06], ['not_solved', 'ate[low vs high]', 7.4885384678916956e-06, 4.9895453199721465e-06], ['not_solved', 'ate[medium vs high]', 7.635677005760992e-06, 4.8624405308108524e-06], ['not_solved', 'ey[high]', 7.633755328437057e-06, 4.328301381876029e-06]] -> []
+ey[low] [['not_solved', 'mean', 5.21052574905633e-06, 4.9895453199721465e-06], ['not_solved', 'ate[low vs high]', 7.4885384678916956e-06, 4.9895453199721465e-06], ['not_solved', 'ate[medium vs high]', 7.635677005760992e-06, 4.8624405308108524e-06], ['not_solved', 'ey[high]', 7.633755328437057e-06, 4.328301381876029e-06]] -> []
+ey[medium] [['not_solved', 'mean', 5.21052574905633e-06, 4.9895453199721465e-06], ['not_solved', 'ate[low vs high]', 7.4885384678916956e-06, 4.9895453199721465e-06], ['not_solved', 'ate[medium vs high]', 7.635677005760992e-06, 4.8624405308108524e-06], ['not_solved', 'ey[high]', 7.633755328437057e-06, 4.328301381876029e-06]] -> []
+drtmle+composite
+ey0 order only
+tmle+missing_treatment+weights
+ate [['poor_overlap', 'arm 0', 1.1863984980972924, 1]] -> [['poor_overlap', 'arm 0', 1.1863984980972921, 1]]
+ey0 [['poor_overlap', 'arm 0', 1.1863984980972924, 1]] -> [['poor_overlap', 'arm 0', 1.1863984980972921, 1]]
+drtmle+missing_treatment+multi_arm
+ate[low vs high] [['not_solved', 'mean (mechanism)', 9.327479426508234e-06, 5.271693210052117e-06], ['not_solved', 'mean (D*_g)[high]', 9.327479426508234e-06, 5.271693210052117e-06], ['not_solved', 'ate[low vs high]', 9.327223217086258e-06, 5.271693210052117e-06], ['not_solved', 'ate[medium vs high]', 9.32812220568143e-06, 5.1815063955742035e-06]] -> []
+ate[medium vs high] [['not_solved', 'mean (mechanism)', 9.327479426508234e-06, 5.271693210052117e-06], ['not_solved', 'mean (D*_g)[high]', 9.327479426508234e-06, 5.271693210052117e-06], ['not_solved', 'ate[low vs high]', 9.327223217086258e-06, 5.271693210052117e-06], ['not_solved', 'ate[medium vs high]', 9.32812220568143e-06, 5.1815063955742035e-06]] -> []
+ey[high] [['not_solved', 'mean (mechanism)', 9.327479426508234e-06, 5.271693210052117e-06], ['not_solved', 'mean (D*_g)[high]', 9.327479426508234e-06, 5.271693210052117e-06], ['not_solved', 'ate[low vs high]', 9.327223217086258e-06, 5.271693210052117e-06], ['not_solved', 'ate[medium vs high]', 9.32812220568143e-06, 5.1815063955742035e-06]] -> []
+ey[low] [['not_solved', 'mean (mechanism)', 9.327479426508234e-06, 5.271693210052117e-06], ['not_solved', 'mean (D*_g)[high]', 9.327479426508234e-06, 5.271693210052117e-06], ['not_solved', 'ate[low vs high]', 9.327223217086258e-06, 5.271693210052117e-06], ['not_solved', 'ate[medium vs high]', 9.32812220568143e-06, 5.1815063955742035e-06]] -> []
+ey[medium] [['not_solved', 'mean (mechanism)', 9.327479426508234e-06, 5.271693210052117e-06], ['not_solved', 'mean (D*_g)[high]', 9.327479426508234e-06, 5.271693210052117e-06], ['not_solved', 'ate[low vs high]', 9.327223217086258e-06, 5.271693210052117e-06], ['not_solved', 'ate[medium vs high]', 9.32812220568143e-06, 5.1815063955742035e-06]] -> []
+drtmle+missing_treatment+id
+ate [['poor_overlap', 'arm 0', 1.0363644509743983, 1]] -> [['poor_overlap', 'arm 0', 1.0363644509743986, 1]]
+ey0 [['poor_overlap', 'arm 0', 1.0363644509743983, 1]] -> [['poor_overlap', 'arm 0', 1.0363644509743986, 1]]
+par+missing
+par order only
+joint+missing
+par order only
+per_arm+constant_arm
+ate [['poor_overlap', 'arm 1', 177752786669.52417, 1]] -> [['poor_overlap', 'arm 1', 163277210145.5897, 1]]
+ey1 [['poor_overlap', 'arm 1', 177752786669.52417, 1]] -> [['poor_overlap', 'arm 1', 163277210145.5897, 1]]
+rr [['poor_overlap', 'arm 1', 177752786669.52417, 1]] -> [['poor_overlap', 'arm 1', 163277210145.5897, 1]]
+or [['poor_overlap', 'arm 1', 177752786669.52417, 1]] -> [['poor_overlap', 'arm 1', 163277210145.5897, 1]]
+ltmle_boundary_node_iterated
+ate_regimen[a1 vs a0 @ t=3] [['poor_overlap', 'risk_regimen[a1 @ t=3], visit 3', 1.3648012971212253, 1], ['poor_overlap', 'risk_regimen[a1 @ t=3], visit 2', 1.4461256399271325, 1]] -> [['poor_overlap', 'risk_regimen[a1 @ t=3], visit 3', 1.3553741921072406, 1], ['poor_overlap', 'risk_regimen[a1 @ t=3], visit 2', 1.4049693205063478, 1]]
+ate_regimen[a1 vs a0 @ t=4] [['poor_overlap', 'risk_regimen[a1 @ t=4], visit 3', 1.2134071294769921, 1], ['poor_overlap', 'risk_regimen[a1 @ t=4], visit 2', 1.2812050876634553, 1]] -> [['poor_overlap', 'risk_regimen[a1 @ t=4], visit 3', 1.2015487554149828, 1], ['poor_overlap', 'risk_regimen[a1 @ t=4], visit 2', 1.2423761233456794, 1]]
+ltmle_jackknife_cross_fitted
+ey_regimen[never] [['poor_overlap', 'ey_regimen[never], visit 2', 11.852969821156979, 12]] -> [['poor_overlap', 'ey_regimen[never], visit 2', 11.648740096996404, 12]]
+ate_regimen[never vs always] [['poor_overlap', 'ey_regimen[never], visit 2', 11.852969821156979, 12]] -> [['poor_overlap', 'ey_regimen[never], visit 2', 11.648740096996404, 12]]
+ltmle_policy_weighted
+ate_regimen[price_up vs natural_prices] order only
+ate_regimen[price_down vs natural_prices] order only
+study_ltmle_policy_weighted
+ate_regimen[price_up vs natural_prices] order only
+ate_regimen[price_down vs natural_prices] order only
+study_ipsi_bca
+ate_regimen[odds x2 vs natural course] ['limits_bind not checked for ey_regimen[odds x2].', 'limits_bind not checked for ey_regimen[natural course].'] -> ['poor_overlap and limits_bind not checked for ey_regimen[odds x2]. No retention by level.', 'poor_overlap and limits_bind not checked for ey_regimen[natural course]. No retention by level.']
+ltmle_mtp_censored
+ate_regimen[price_up vs natural_prices] order only
+sdr_mtp_censored
+ate_regimen[price_up vs natural_prices] order only
+ipsi
+ate_regimen[odds x2 vs natural course] ['limits_bind not checked for ey_regimen[odds x2].', 'limits_bind not checked for ey_regimen[natural course].'] -> ['poor_overlap and limits_bind not checked for ey_regimen[odds x2]. No retention by level.', 'poor_overlap and limits_bind not checked for ey_regimen[natural course]. No retention by level.']
+few_clusters
+ey0 order only
+atmle
+ate ['poor_overlap one-follower shift not checked for trial arm means.'] -> []
+competing
+cif_regimen[always, death @ t=2] [['poor_overlap', 'cif_regimen[always, death @ t=2], visit 2', 1.276798390890853, 1], ['poor_overlap', 'cif_regimen[always, death @ t=2], visit 1', 1.1134668679580002, 1]] -> [['poor_overlap', 'cif_regimen[always, death @ t=2], visit 2', 1.3331891862719294, 1], ['poor_overlap', 'cif_regimen[always, death @ t=2], visit 1', 1.1242718887883125, 1]]
+cif_regimen[never, relapse @ t=2] [['poor_overlap', 'cif_regimen[never, relapse @ t=2], visit 2', 7.482688795210606, 12]] -> [['poor_overlap', 'cif_regimen[never, relapse @ t=2], visit 2', 7.7534469520015525, 12]]
+cif_regimen[never, death @ t=2] [['poor_overlap', 'cif_regimen[never, death @ t=2], visit 2', 7.482688795210606, 12]] -> [['poor_overlap', 'cif_regimen[never, death @ t=2], visit 2', 7.7534469520015525, 12]]
+ate_regimen[always vs never, relapse @ t=2] [['poor_overlap', 'cif_regimen[never, relapse @ t=2], visit 2', 7.482688795210606, 12]] -> [['poor_overlap', 'cif_regimen[never, relapse @ t=2], visit 2', 7.7534469520015525, 12]]
+ate_regimen[always vs never, death @ t=2] [['poor_overlap', 'cif_regimen[always, death @ t=2], visit 2', 1.276798390890853, 1], ['poor_overlap', 'cif_regimen[always, death @ t=2], visit 1', 1.1134668679580002, 1], ['poor_overlap', 'cif_regimen[never, death @ t=2], visit 2', 7.482688795210606, 12]] -> [['poor_overlap', 'cif_regimen[always, death @ t=2], visit 2', 1.3331891862719294, 1], ['poor_overlap', 'cif_regimen[always, death @ t=2], visit 1', 1.1242718887883125, 1], ['poor_overlap', 'cif_regimen[never, death @ t=2], visit 2', 7.7534469520015525, 12]]
+mixed_mtp
+ate_regimen[dose up vs natural] order only
+eliminated
+risk_regimen[never @ t=2] [['poor_overlap', 'risk_regimen[never @ t=2], visit 2', 7.563433757821449, 12]] -> [['poor_overlap', 'risk_regimen[never @ t=2], visit 2', 6.59535933782904, 12]]
+ate_regimen[always vs never @ t=2] [['poor_overlap', 'risk_regimen[never @ t=2], visit 2', 7.563433757821449, 12]] -> [['poor_overlap', 'risk_regimen[never @ t=2], visit 2', 6.59535933782904, 12]]
+separable
+ate_regimen[a1 vs a0, death @ t=2] order only
+ate_regimen[a1 vs a0, death @ t=3] order only
+ate_regimen[a1 vs a0, relapse @ t=2] order only
+ate_regimen[a1 vs a0, relapse @ t=3] order only
+ate_regimen[sep vs a0, death @ t=2] order only
+ate_regimen[sep vs a0, death @ t=3] order only
+ate_regimen[sep vs a0, relapse @ t=2] order only
+ate_regimen[sep vs a0, relapse @ t=3] order only
+mtp/panel/default
+ate_regimen[up vs natural] order only
+mtp/panel/density
+ate_regimen[up vs natural] order only
+mtp/panel/classifier
+ate_regimen[up vs natural] order only
+shift+tuned+strata
+ey_policy[tuned, stratum caps] [['not_solved', 'ey_policy[tuned, stratum caps]', 0.0005155825750969967, 1.0248176202493086e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=0]', 0.0006286031690060756, 1.662736185941238e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=1]', 0.000412295812242206, 9.920342526763477e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps]', 0.0005155825751047261, 4.2604504759285854e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps][S=1]', 0.0004122958122570042, 6.638190580229074e-07]] -> []
+ey_policy[natural course] [['not_solved', 'ey_policy[tuned, stratum caps]', 0.0005155825750969967, 1.0248176202493086e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=0]', 0.0006286031690060756, 1.662736185941238e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=1]', 0.000412295812242206, 9.920342526763477e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps]', 0.0005155825751047261, 4.2604504759285854e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps][S=1]', 0.0004122958122570042, 6.638190580229074e-07]] -> []
+ey_policy[tuned, stratum caps][S=0] [['not_solved', 'ey_policy[tuned, stratum caps]', 0.0005155825750969967, 1.0248176202493086e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=0]', 0.0006286031690060756, 1.662736185941238e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=1]', 0.000412295812242206, 9.920342526763477e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps]', 0.0005155825751047261, 4.2604504759285854e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps][S=1]', 0.0004122958122570042, 6.638190580229074e-07]] -> []
+ey_policy[natural course][S=0] [['not_solved', 'ey_policy[tuned, stratum caps]', 0.0005155825750969967, 1.0248176202493086e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=0]', 0.0006286031690060756, 1.662736185941238e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=1]', 0.000412295812242206, 9.920342526763477e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps]', 0.0005155825751047261, 4.2604504759285854e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps][S=1]', 0.0004122958122570042, 6.638190580229074e-07]] -> []
+ey_policy[tuned, stratum caps][S=1] [['not_solved', 'ey_policy[tuned, stratum caps]', 0.0005155825750969967, 1.0248176202493086e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=0]', 0.0006286031690060756, 1.662736185941238e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=1]', 0.000412295812242206, 9.920342526763477e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps]', 0.0005155825751047261, 4.2604504759285854e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps][S=1]', 0.0004122958122570042, 6.638190580229074e-07]] -> []
+ey_policy[natural course][S=1] [['not_solved', 'ey_policy[tuned, stratum caps]', 0.0005155825750969967, 1.0248176202493086e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=0]', 0.0006286031690060756, 1.662736185941238e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=1]', 0.000412295812242206, 9.920342526763477e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps]', 0.0005155825751047261, 4.2604504759285854e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps][S=1]', 0.0004122958122570042, 6.638190580229074e-07]] -> []
+ate_policy[natural course vs tuned, stratum caps] [['not_solved', 'ey_policy[tuned, stratum caps]', 0.0005155825750969967, 1.0248176202493086e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=0]', 0.0006286031690060756, 1.662736185941238e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=1]', 0.000412295812242206, 9.920342526763477e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps]', 0.0005155825751047261, 4.2604504759285854e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps][S=1]', 0.0004122958122570042, 6.638190580229074e-07]] -> []
+ate_policy[natural course vs tuned, stratum caps][S=0] [['not_solved', 'ey_policy[tuned, stratum caps]', 0.0005155825750969967, 1.0248176202493086e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=0]', 0.0006286031690060756, 1.662736185941238e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=1]', 0.000412295812242206, 9.920342526763477e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps]', 0.0005155825751047261, 4.2604504759285854e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps][S=1]', 0.0004122958122570042, 6.638190580229074e-07]] -> []
+ate_policy[natural course vs tuned, stratum caps][S=1] [['not_solved', 'ey_policy[tuned, stratum caps]', 0.0005155825750969967, 1.0248176202493086e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=0]', 0.0006286031690060756, 1.662736185941238e-06], ['not_solved', 'ey_policy[tuned, stratum caps][S=1]', 0.000412295812242206, 9.920342526763477e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps]', 0.0005155825751047261, 4.2604504759285854e-07], ['not_solved', 'ate_policy[natural course vs tuned, stratum caps][S=1]', 0.0004122958122570042, 6.638190580229074e-07]] -> []
+ltmle_tuned_atoms
+ey_regimen[tuned] order only
+ey_regimen[natural] order only
+ate_regimen[natural vs tuned] order only
+ltmle_fitted
+ey_regimen[fitted, fold average] order only
+ey_regimen[natural] order only
+ate_regimen[natural vs fitted, fold average] order only
+ltmle_tuned_repeats
+ate_regimen[natural vs tuned] order only
+Counter({'order': 34, 'poor_overlap': 32, 'not_solved': 19, 'limits_bind': 14, 'note': 6})
