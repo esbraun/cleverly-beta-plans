@@ -47,7 +47,7 @@ def refused(exc):
 # Rule 8. A check that BASE already has withholds the estimate with the rule on and off.
 # Only for a study that makes every fit of a draw before it reads an estimate, so that no
 # flag of the draw can come after the error.
-EARLIER = {"learned-rule-fold-covariance"}
+EARLIER = {"learned-rule-fold-covariance", "learned-rule-optimal-regret"}
 
 
 def earlier(slug, exc):
