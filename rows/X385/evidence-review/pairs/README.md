@@ -11,7 +11,7 @@ Independent review, 2027-01-01. **Clear, with one minor for the build.** The rul
 
 ## Registered draws of differences
 
-[compare.py](compare.py) sets 1,953 pairs of `correlated-contrast-interval` on `91b14ccb` against `36abfc21` ([every moved interval](moved.out)). No interval is lost and none is shorter. `policy_pair/1955`, the one that December's rule withheld, is back and covers. All 144 gates hold on the frozen table, on December's and on this one.
+[compare.py](compare.py) sets 1,953 pairs of `correlated-contrast-interval` on `91b14ccb` against `36abfc21` ([every moved interval](moved.out)). No interval is lost and none is shorter. `policy_pair/1955`, the one that December's rule withheld, is back and covers. All 107 checks across the study's 144 rows hold on the frozen table, on December's and on this one. Against the recorded run, where this pair had an interval, it is 23.4% longer.
 
 | cell | pairs | moved | largest length ratio |
 | --- | ---: | ---: | ---: |
@@ -29,7 +29,7 @@ Hazard draw 772 keeps its bands and its members. The interval of `rule vs never`
 
 All 22,935 remaining keys of `policy-ratio-interval` were read on `36abfc21` with [runner.py](../../evidence/ratios-pairs-build/runner.py), and no fit failed. A lost interval counts as a miss. Every gate of the ten laws holds ([all numbers](ratio-gates.out)).
 
-| law | level hits read | newly withheld | coverage before | coverage now | mean length before | mean length now | median length ratio of the hits |
+| law | level hits read | newly withheld | coverage before | coverage now | mean log length before | mean log length now | median length ratio of the hits |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `empty_shared` | 2,407 | 0 | .975 | .985 | .919 | 1.023 | 1.23 |
 | `shared_event` | 2,114 | 2 | .982 | .981 | 4.350 | 5.070 | 1.31 |
