@@ -105,3 +105,21 @@ runners there, the new one included, and all return rows (`sweep.py`). The rest 
 
 Inputs of my own that the plan does not name: 901 zero weights, 5 events in 2,000 rows, a treated arm with one outcome value, a stratum's arm with one
 outcome value, 30 clusters, and 197 draws over the nine `coverage_limits` settings, which no screen had fitted. None breaks the reader's rule.
+
+## Second reading: the amendment (rev 2, at `c87de917`), 2027-01-01
+
+**Verdict: clear. Free to build.** 0 blockers, 0 majors, 2 notes for the build. All seven findings are answered. Only the amendment was read.
+
+- **Finding 1 is repaired in both verdict paths.** Floors read delivered hits, upper bounds read shown hits, in `row_passes` and in the four wrapped clauses. I checked the loss
+  accounting by brute force, letting each lost draw be a shown hit, a shown miss or a withheld interval: the plan's two binding
+  ends are the worst case in 300 of 300 random cells (`independent-review/amend.py`). The same script gives every exact limit in sections 2 and 4 to six places.
+- **The selective case** (hiding 160 hits moves an upper end from .920093 to .918455) is stated honestly. It needs a cell within .002 of its bound, and no rule on observed draws
+  removes it. Reporting W and both rates on green rows is the right answer.
+- **The recount that the author could not do is done.** From the committed raw rows, the withheld counts and lost hits are 36 and 33 in fold targeting, 8 and 8, 4 and 4 in `levels`,
+  2 and 2, 6 and 6, 3 and 3 in `strata`, and 19 with 17, 15 and 19 at 500 rows. All nine projections match `projection.csv`.
+
+Notes for the build, no further round needed:
+
+1. **Three cells are expected red, not one.** The plan's own projection also puts two `strata` values below .92: W2 = 0 at .9166 and W2 = 1 at .9197. The
+   declaration and the reference page should name them beside `fold_targeting` (.8794). They are scenarios, as the plan says.
+2. **Keep the smoke's selectors few.** Write one only for a module whose grid varies the fold or cluster count, and use the first key everywhere else.
