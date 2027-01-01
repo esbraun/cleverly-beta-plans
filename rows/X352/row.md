@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: built, reviewed and registered; in its pull request; statistical
+status: merged; statistical
 owner: local builds (build), cleverly-tmle branch codex/x352
-next: merge the pull request from claude/project-thread-dkwaqq on green checks, then close the row
+next: none
 ---
 
 ## Log
@@ -37,3 +37,4 @@ next: merge the pull request from claude/project-thread-dkwaqq on green checks, 
 - 2026-12-31: the [reading](rerun-reading.md) of the registered `mediation_incremental` rerun (`ad1c307b`): the result holds; two majors and two minors, all sentences on the evidence pages. No new run.
 - 2027-01-01: the [reading](ci-fix-reading.md) of one test updated for CI: clear.
 - 2027-01-01: the [second](ci-fix-2-reading.md) test change: clear, one minor with its four lines.
+- 2027-01-01: merged as cleverly-tmle #1397 (`584db511`). The full run of its checks found three tests with readings of the earlier interval: a support reason, the audit screen of `mediation_incremental`, and the refit check of `mediation_static`. Each was corrected and [read](ci-fix-2-reading.md). [X399](../X399/scope.md) is a row of its own again.

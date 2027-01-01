@@ -6,7 +6,7 @@ Rev 2, 2026-12-31
 All library anchors are at the hash in §1, relative to src/cleverly unless specified.
 - docs/technical-reference/adaptive-iptw.md:63–145,146–239 gives key recodings, conditions C1–C5, the open path regularity assumption and the fixed-repeat argument.
 - docs/technical-reference/inference.md:150–280 and plans `8269e88d63:rows/X334/plan.md` §2 give reach, credit, flags and limitations. Use the shipped calculation below.
-- plans rows/X352/plan.md §§2,2a.2,3 and `origin/codex/x352-build-report:rows/X352/build-report.md` “Scope and departures”, “X334 and implementation” and “Open questions” give the planned
+- plans [X352's plan](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/plan.md) §§2,2a.2,3 and `origin/codex/x352-build-report:rows/X352/build-report.md` “Scope and departures”, “X334 and implementation” and “Open questions” give the planned
   common interface and its outstanding review issues. No access assumed to unmerged code.
 - CLAUDE.md, docs/architecture-invariants.md:33,369–375, docs/development/contributing.md:152, testing-strategy.md:140 and method-benchmarking.md:633 govern scope and validation.
   No outside paper opened or relied on. The algebra below is local. No claim to have established an open learner condition, uniform coverage or a new limit theorem.

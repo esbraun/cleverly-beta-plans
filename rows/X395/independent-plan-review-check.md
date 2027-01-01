@@ -22,7 +22,7 @@ and [table](evidence-review/short.txt). No dispute remains on the seven findings
 ## Shared-policy boundary
 
 [check2.py](probes/check2.py) replays the first 1,000 seeds per law of nine point contrasts in the
-[X352 pilot](../X352/evidence/pilot.py). Triples give today, a wider t with the
+[X352 pilot](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/evidence/pilot.py). Triples give today, a wider t with the
 shared variance addition and skew shift, then the same addition and shift with
 today's t. No static screen. Length is the mean log length factor, rejection
 tests 1. Restrict to a finite, positive log length today (970 natural, 998 empty_side, 1,000 otherwise). The base lacks X334 records, so both alternatives use the pilot's
