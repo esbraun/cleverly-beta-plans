@@ -1,0 +1,9 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/development/pull-requests.md` | routed: tests/tiers.py (CI) | ok |  |
+| `docs/development/testing-strategy.md` | routed: tests/tiers.py (CI) | ok |  |
+
+
+PASS

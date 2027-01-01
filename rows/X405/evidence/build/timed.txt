@@ -1,0 +1,4 @@
+no_effect_5_folds 5 0.51 0.512
+covariates_20_5_folds 1 0.509 0.509
+equal40 15 0.291 0.276
+unequal40 15 0.144 0.144
