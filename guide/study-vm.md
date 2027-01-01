@@ -70,8 +70,8 @@ only when [Where a study runs](studies.md#where-a-study-runs) sends a study here
   the hours it ran are charged. Snapshot at least every hour (every 30 minutes on runs longer than six hours).
   Resume the shard from its latest verified snapshot on a fresh attempt label with the same
   template. When the zone has no Spot capacity, retry another zone of the same region with
-  `--zone`. A shard that has started keeps its index and total k. After two
-  preemptions tell the row thread: only work that no VM has started may be split anew or moved to cloud runners.
+  `--zone`. A started shard [keeps its index and split](studies.md#where-a-study-runs). After two
+  preemptions tell the row thread.
 - **Nothing standing.** No static addresses, NAT, persistent disks or idle VMs. The artifact
   bucket deletes snapshots after 30 days, so download and push results promptly. Download only
   the declared results, to keep egress small.
@@ -90,7 +90,8 @@ reserves 40 VM-hours, leaving two hours per VM for overhead. Check the slowest c
 
 Use at most eight concurrent VMs across the project: the quota is 64 C3D vCPUs in the region and 64
 CPUs in all regions (raised 2027-01-01). One launch command takes at most three, so a larger wave
-needs several commands. The launcher does not count the fleet: list running and starting VMs before each command.
+needs several commands. The launcher does not count the fleet: one operator launches at a time, and lists running and starting VMs before
+each command.
 For six shards request `--shards 6 --indices 1 2 3` then `--shards 6 --indices 4 5 6` under
 the same label. Never change k between commands. For a single unsharded job omit shard flags.
 If a long driver cannot split safely, have the row implement and review deterministic sharding before running. No ad hoc
@@ -100,12 +101,13 @@ replicate cuts, seed edits, reduced replication counts or manual concatenation.
 
 Use Python 3.11+ with Pacific timezone data (install `tzdata` if absent), gcloud and the
 plans checkout. In PowerShell, preview first. Add `--launch` only for an assigned, reviewed
-run. Start the label with the row ID, so that the launcher checks the row's hold on plans main. For any other label
-check it by hand. Replace the example label, shard count, time and index with the brief's values.
+run. Start the label with the row ID, also on a retry, so that the launcher checks the row's hold on plans
+main. If it prints that no hold was checked, do not launch before you have read the row's `row.md` on main. Replace the example label, shard count, time and index with the brief's values.
 
 ```powershell
 python tools/study_vm.py x42-a --shards 4 --indices 1 2 3 --hours 10
 python tools/study_vm.py x42-a --shards 4 --indices 1 2 3 --hours 10 --launch
+python tools/study_vm.py x42-a --shards 4 --indices 4 --hours 10
 python tools/study_vm.py x42-a --shards 4 --indices 4 --hours 10 --launch
 $path = if ($env:TMLE_VM_SETTINGS) { $env:TMLE_VM_SETTINGS } else { "$HOME/.config/tmle-studies/settings.json" }
 $c = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
@@ -116,7 +118,7 @@ gcloud @flags compute ssh $vm --zone=$($c.zone) --tunnel-through-iap
 ```
 
 If you launched with `--zone`, use that zone in place of `$c.zone` in the `ssh` command above and in every command
-below. After a failed or partial launch, list the VMs: each one that exists is billed until it is deleted.
+below, and note each VM's zone at launch. After a failed launch or connection, list the VMs: each one that exists is billed until it is deleted.
 Wait for each VM's own ready file. Boot installs Git and uv. In the VM shell clone the
 public code repository at the assigned upstream branch, verify the exact commit, LF inputs
 and clean tree, and use the brief's locked Python environment per
@@ -192,7 +194,7 @@ sudo usermod -aG docker "$USER"
 - Sign out and back in, or start the driver with `sg docker -c '<command>'`. The drivers call `docker` without `sudo`.
 - Some drivers keep R checkpoints in a Docker volume, which the snapshot example above misses and which goes with the
   VM. The brief names the volume, copies its finished files into the snapshot, and shows before the full run that a
-  fresh VM resumes from them.
+  fresh VM resumes from them. Check that every later snapshot holds them too, before the VM is deleted.
 - Containers write files as root. Delete inside a folder that a container made with `sudo`.
 - `tests/canonical/econml_dynamic_dml` uses a BuildKit mount, which this Docker leaves off: set `DOCKER_BUILDKIT=1`
   for its build.

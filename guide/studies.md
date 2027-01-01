@@ -115,7 +115,9 @@ laptop"). This holds for every row, wherever it was built.
    Eric as a question. Leave started assignments in place.
 
 Independent shards of one study may be split over places when that finishes soonest and the driver's merge accepts
-it. Each shard still runs on one machine from start to finish.
+it. **Once a shard has started anywhere, its index and split stay fixed through every retry.** It stays on its machine,
+or resumes from its last verified checkpoint on a machine of the same type when that one is lost. Only work that has
+provably not started may be split anew.
 
 - **R phases run on Google**, in the study's own Docker image ([setup](study-vm.md#r-phases)). Cloud runners
   cannot download R packages. R phases never block a merge, so they queue behind every Python item that gates one.
@@ -140,8 +142,7 @@ it. Each shard still runs on one machine from start to finish.
 - **Check at the first checkpoint.** The runner or the queue thread compares its measured rate
   with the brief's. When the run is on track to finish more than 50% later than estimated
   (throttling, a sleeping laptop, repeated restarts), it tells the row thread, which re-estimates.
-  Only shards that have not started move; a started shard finishes where it started, so one
-  shard's results never mix two machines.
+  Only shards that have not started move ([the rule](#where-a-study-runs)).
 
 ## The local Study queue
 
