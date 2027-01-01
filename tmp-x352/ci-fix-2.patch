@@ -1,0 +1,93 @@
+From d6a18cfb643d52f9a9f75123bbcfd4e9b110d73a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 1 Jan 2027 00:41:21 +0000
+Subject: [PATCH] Update two committed readings of the mediation intervals
+ (X352)
+
+The audit screens hold the rerun of mediation-incremental. The refit check of mediation-static
+compares every limit but the indirect effect's, whose interval is now wider.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Ln1E4XnnT8NGcywbu41eTa
+---
+ tests/canonical/asymmetric-audit-screen.csv |  2 +-
+ tests/canonical/interval-audit-screen.csv   |  2 +-
+ tests/studies/evidence/asymmetric_audit.py  |  2 +-
+ tests/unit/test_mediation_static_design.py  | 16 +++++++++++++++-
+ 4 files changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/tests/canonical/asymmetric-audit-screen.csv b/tests/canonical/asymmetric-audit-screen.csv
+index ac7ab0b4..26fd9122 100644
+--- a/tests/canonical/asymmetric-audit-screen.csv
++++ b/tests/canonical/asymmetric-audit-screen.csv
+@@ -165,7 +165,7 @@ mar-drtmle,neutral,1,0,1,0.00375,,interval_calibration/ate__correctly_specified,
+ mar-natural-course-tmle,neutral,0,0,0,0.0,,,10,interval_calibration/ey_obs__correctly_specified@1.25,ok,1,,0,R_a bound: no verdict moves at either end of either side
+ mar-tmle,neutral,1,0,1,0.00125,,interval_calibration/ate__correctly_specified;missingness_necessity/ate__declared;targeting_necessity/ate__targeted,9,,ok,10,,0,R_a bound: no verdict moves at either end of either side
+ marginal-bound-limit-coverage,neutral,0,0,0,0.0,,interval_calibration/SH1_ate_lower__correctly_specified;interval_calibration/SH1_ate_upper__correctly_specified;interval_calibration/SH2_ate_lower__correctly_specified;interval_calibration/SH2_ate_upper__correctly_specified,4,,ok,8,,0,R_a bound: no verdict moves at either end of either side
+-mediation-incremental,current,0,0,0,0.0,,,0,,,0,,0,run under the shipped intervals (X5 PR 2 declared run at 84741ebc)
++mediation-incremental,current,0,0,0,0.0,,,0,,,0,,0,run under the shipped intervals (X352 declared run at 5047b1ab)
+ mediation-incremental-slow-g,current,0,0,0,0.0,,,0,,,0,,0,run under the shipped intervals (X5 PR 2 declared run at 84741ebc)
+ mediation-static,current,0,0,0,0.0,,,0,,,0,,0,run under the shipped intervals (X5 PR 1 declared run)
+ missingness-tilt-inference,neutral,18,0,18,0.003452,,cross_fit/att[gamma=-1];cross_fit/att[gamma=1];cross_fit/att[gamma=2];cv_evaluation/att[gamma=-1];cv_evaluation/att[gamma=1];cv_evaluation/att[gamma=2];in_sample/att[gamma=-1];in_sample/att[gamma=1];in_sample/att[gamma=2];in_sample_4k/att[gamma=-1];in_sample_4k/att[gamma=1];in_sample_4k/att[gamma=2];interval_calibration/ate_gamma2__correctly_specified;targeting_necessity/ate_gamma2__targeted;weighted/att[gamma=-1];weighted/att[gamma=1];weighted/att[gamma=2],36,,ok,2,,0,R_a bound: no verdict moves at either end of either side
+diff --git a/tests/canonical/interval-audit-screen.csv b/tests/canonical/interval-audit-screen.csv
+index ea612191..bca0b41f 100644
+--- a/tests/canonical/interval-audit-screen.csv
++++ b/tests/canonical/interval-audit-screen.csv
+@@ -165,7 +165,7 @@ mar-drtmle,neutral,9,7,0.01125,,corrected_mar_inference/both_correct;corrected_m
+ mar-natural-course-tmle,neutral,10,6,0.003333,,,0,
+ mar-tmle,neutral,11,9,0.02,,missingness_necessity/ate__declared;power/alternative,0,
+ marginal-bound-limit-coverage,neutral,2,2,0.002353,,,0,
+-mediation-incremental,neutral,59,59,0.061364,,power/S0_ie_x2__alternative,0,
++mediation-incremental,neutral,59,59,0.059091,,,0,
+ mediation-incremental-slow-g,neutral,5,5,0.012,,,0,
+ mediation-static,neutral,138,137,0.0245,,mediation_robustness/S0_b3__nie;mediation_robustness/S0_g1+h1__nte;mediation_robustness/S0_h1+p1__nde;mediation_robustness/S_b2+p2__iie;mediation_robustness/S_b2__iie;mediation_robustness/S_g1+h1__ite;mediation_robustness/S_g1__ide;mediation_robustness/S_h1__ide;mediation_robustness/S_q3+h1__ide;targeting_necessity/S0_nie__targeted,0,
+ missingness-tilt-inference,neutral,38,35,0.006548,,,0,
+diff --git a/tests/studies/evidence/asymmetric_audit.py b/tests/studies/evidence/asymmetric_audit.py
+index ededd099..5d198167 100644
+--- a/tests/studies/evidence/asymmetric_audit.py
++++ b/tests/studies/evidence/asymmetric_audit.py
+@@ -226,7 +226,7 @@ CURRENT: dict[str, str] = {
+     "blip-projection": "run under the shipped intervals (X99 declared run at 08459dcf)",
+     "blip-projection-ladder": "run under the shipped intervals (X99 declared run at 08459dcf)",
+     "mediation-static": "run under the shipped intervals (X5 PR 1 declared run)",
+-    "mediation-incremental": "run under the shipped intervals (X5 PR 2 declared run at 84741ebc)",
++    "mediation-incremental": "run under the shipped intervals (X352 declared run at 5047b1ab)",
+     "mediation-incremental-slow-g": "run under the shipped intervals (X5 PR 2 declared run at "
+     "84741ebc)",
+     "learned-rule-ovb-limits": "run under the intervals shipped at 80da1a41 (X11 (n2) declared run)"
+diff --git a/tests/unit/test_mediation_static_design.py b/tests/unit/test_mediation_static_design.py
+index cf94d549..2dafe431 100644
+--- a/tests/unit/test_mediation_static_design.py
++++ b/tests/unit/test_mediation_static_design.py
+@@ -1679,6 +1679,10 @@ def test_the_static_engine_still_reproduces_the_committed_primary_fits(scenario:
+     The incremental engine shares ``_mediation_targeting.py`` with the static path, so this
+     shows the static fits did not move and ``mediation-static`` needs no rerun. The tolerance
+     admits rounding from floating library versions only.
++
++    The limits of the indirect effect are the exception: its two blocks share rows, and its
++    interval is a skew-widened ``t`` since X352 (``tests/canonical/recorded-before.md``). Its
++    estimate and standard error are unchanged, and its interval is wider than the committed one.
+     """
+     record = study.STUDY
+     committed = pd.read_parquet(record.artifacts / "replicates.parquet")
+@@ -1691,6 +1695,16 @@ def test_the_static_engine_still_reproduces_the_committed_primary_fits(scenario:
+             (committed["scenario"] == scenario) & (committed["replicate"] == replicate)
+         ]
+         refit = refit.set_index("estimand").loc[expected["estimand"], columns]
++        expected = expected.set_index("estimand")[columns]
++        indirect = {"S": "iie", "S0": "nie"}[scenario]
++        np.testing.assert_allclose(
++            refit[columns[:2]].to_numpy(), expected[columns[:2]].to_numpy(), rtol=1e-9, atol=1e-12
++        )
+         np.testing.assert_allclose(
+-            refit.to_numpy(), expected[columns].to_numpy(), rtol=1e-9, atol=1e-12
++            refit.drop(index=indirect).to_numpy(),
++            expected.drop(index=indirect).to_numpy(),
++            rtol=1e-9,
++            atol=1e-12,
+         )
++        width = [rows["ci_upper"] - rows["ci_lower"] for rows in (refit, expected)]
++        assert width[0][indirect] > width[1][indirect]
+-- 
+2.43.0
+
