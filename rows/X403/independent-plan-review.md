@@ -124,3 +124,27 @@ were not walked. The plan's test A should include one. The plan's 17-cell study 
 
 The amendment is read once, for findings 1 and 2. Neither changes the rule, so no second full round is
 needed.
+
+# Reading of the amendment (rev 2), 2027-01-01
+
+**Verdict: clear, free to build.** 0 blockers, 0 majors, 0 minors. Rev 2 read at plans main 4120bba4,
+library at ab7b9df6 (main that day). Only the amendment was read.
+
+| finding of rev 1 | rev 2 |
+| --- | --- |
+| 1, structural fits | closed. `StructuralSplit` leaves out `reference_design`. Test A holds the 11-split fixture |
+| 2, scale of a ratio's spread | closed. `scale` and `spread_scale` are both printed, and test B checks RR, OR and transforms. The raw spreads in `diagnostics` take the same scale. That is right: for all three estimates of a five-fold `TMLE` fit, `DrawInference.se` equals the plug-in standard error, which is the log scale for RR and OR |
+| 3, internal readers | closed. A syntax-tree scan of my own over `src` (attributes, `getattr`, `hasattr`) finds the same 218 lines in 54 files. What it finds beside them is estimator, configuration or count fields, and `plotting.repeats`, which the plan leaves public on purpose. Test D fails on a fall-back to split 0 |
+| 4, texts that send a user to a draw | closed, with the right limits for supplied folds and redraws |
+| 5, anchors | closed, taken again at ab7b9df6 |
+
+**A correction to my review.** Finding 1 said that the structural studies read only counts from the draws.
+That was wrong: `structural_nested_mean_repeated_properties.py:273` and `snmm_few_folds.py:510` read the
+first split's interval and the splits' variances. Rev 2 found both and moves them to the private records.
+The count of 0 reruns stands, because those records do not change.
+
+**The cautions rule** (guide/cautions.md) asks for an interval with a caution by default. The owner kept
+this row under that rule (log of 2026-12-31), and the report's own interval is untouched.
+
+Not rerun: the 20 report snapshots, and the recount of studies. The build's review checks the reports
+against the parent commit, and the study readers by running them.
