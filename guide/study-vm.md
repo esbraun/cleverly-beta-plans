@@ -23,8 +23,9 @@ the brief to the coordinator for an equipped runner. Keep public CI offline.
 - The shared monthly cap is USD 50 of real spend before credits. For January 2027 only, Eric raised it to USD 150
   (2027-01-01), and the stop below with it. **Ask Eric before spending
   over it.** Another agent's request, or a study's approval, is not a yes to a higher cap. Billing alerts at 50%, 80%, 90% and
-  100% cover all services in the study project. At USD 40 reported spend, a workflow requests
-  stops for running VMs and blocks the launcher for that Pacific month. Stops can leave disks
+  100% cover all services in the study project. At USD 40 reported spend (USD 150 in January 2027), a workflow requests
+  stops for running VMs and blocks the launcher for that Pacific month. The launcher's own `cap_usd` does not expire:
+  the operator removes it on the month's last day. Stops can leave disks
   billed. Billing data lags, storage and transfers cost extra, and direct launches bypass the
   reservation. [Google spend caps](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
   do not cover these resources. **There is no guaranteed dollar ceiling.**
@@ -45,7 +46,7 @@ the brief to the coordinator for an equipped runner. Keep public CI offline.
 
 ## Cost policy
 
-The aim is the most study work per dollar while staying under USD 50 a month. Google is used
+The aim is the most study work per dollar while staying under the [monthly cap](#access-and-cost). Google is used
 only when [Where a study runs](studies.md#where-a-study-runs) sends a study here.
 
 - **Spot only.** Spot capacity costs about a third of on-demand. Never launch on-demand VMs.
@@ -62,14 +63,15 @@ only when [Where a study runs](studies.md#where-a-study-runs) sends a study here
   time, not savings. Get wall time from more shards (up to eight VMs at once). Keep 4 GiB per
   vCPU: an out-of-memory crash wastes more than the 17% a high-CPU shape saves.
 - **Reserve what the run needs.** Request the estimate plus one hour for setup and upload,
-  rounded up, not the 12-hour maximum. Delete each VM as soon as its final snapshot is
+  rounded up, not the 12-hour maximum. Setup, checkpoints and upload count inside the 12 hours, so
+  one VM carries at most about 11 hours of work. Longer work needs reviewed sharding first. Delete each VM as soon as its final snapshot is
   verified.
 - **Preemption.** A preempted VM is deleted with its disk, and only
   the hours it ran are charged. Snapshot at least every hour (every 30 minutes on runs longer than six hours).
   Resume the shard from its latest verified snapshot on a fresh attempt label with the same
   template. When the zone has no Spot capacity, retry another zone of the same region with
-  `--zone`. When one shard is preempted twice, shard the work further or move unstarted
-  Python shards to cloud runners.
+  `--zone`. A shard that has started keeps its index and total k. After two
+  preemptions tell the row thread: only work that no VM has started may be split anew or moved to cloud runners.
 - **Nothing standing.** No static addresses, NAT, persistent disks or idle VMs. The artifact
   bucket deletes snapshots after 30 days, so download and push results promptly. Download only
   the declared results, to keep egress small.
@@ -88,22 +90,23 @@ reserves 40 VM-hours, leaving two hours per VM for overhead. Check the slowest c
 
 Use at most eight concurrent VMs across the project: the quota is 64 C3D vCPUs in the region and 64
 CPUs in all regions (raised 2027-01-01). One launch command takes at most three, so a larger wave
-needs several commands. Coordinate waves with other runners.
+needs several commands. The launcher does not count the fleet: list running and starting VMs before each command.
 For six shards request `--shards 6 --indices 1 2 3` then `--shards 6 --indices 4 5 6` under
 the same label. Never change k between commands. For a single unsharded job omit shard flags.
-If a long driver cannot split safely, keep it on a cloud runner that can carry it,
-or have the row implement and review deterministic sharding before running. No ad hoc
+If a long driver cannot split safely, have the row implement and review deterministic sharding before running. No ad hoc
 replicate cuts, seed edits, reduced replication counts or manual concatenation.
 
 ## Operator steps
 
 Use Python 3.11+ with Pacific timezone data (install `tzdata` if absent), gcloud and the
 plans checkout. In PowerShell, preview first. Add `--launch` only for an assigned, reviewed
-run. Replace the example label, shard count, time and index with the brief's values.
+run. Start the label with the row ID, so that the launcher checks the row's hold on plans main. For any other label
+check it by hand. Replace the example label, shard count, time and index with the brief's values.
 
 ```powershell
-python tools/study_vm.py x42-a --shards 4 --hours 10
-python tools/study_vm.py x42-a --shards 4 --hours 10 --launch
+python tools/study_vm.py x42-a --shards 4 --indices 1 2 3 --hours 10
+python tools/study_vm.py x42-a --shards 4 --indices 1 2 3 --hours 10 --launch
+python tools/study_vm.py x42-a --shards 4 --indices 4 --hours 10 --launch
 $path = if ($env:TMLE_VM_SETTINGS) { $env:TMLE_VM_SETTINGS } else { "$HOME/.config/tmle-studies/settings.json" }
 $c = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
 $flags = @("--configuration=$($c.configuration)", "--project=$($c.project)")
@@ -112,7 +115,8 @@ gcloud @flags storage cat "$($c.artifacts)/$vm/ready.txt"
 gcloud @flags compute ssh $vm --zone=$($c.zone) --tunnel-through-iap
 ```
 
-If you launched with `--zone`, use that zone in place of `$c.zone` in every command below.
+If you launched with `--zone`, use that zone in place of `$c.zone` in the `ssh` command above and in every command
+below. After a failed or partial launch, list the VMs: each one that exists is billed until it is deleted.
 Wait for each VM's own ready file. Boot installs Git and uv. In the VM shell clone the
 public code repository at the assigned upstream branch, verify the exact commit, LF inputs
 and clean tree, and use the brief's locked Python environment per
@@ -121,7 +125,8 @@ runner session active with the blocking check of the
 [keepalive rule](studies.md#runner-briefs). The brief must give the
 driver's exact command for **each** VM. For the example, VM 1 gets `--shard 1/4` and its own
 empty output directory outside the checkout, VM 2 gets `--shard 2/4` and so on. Keep stdout
-and logs outside output. Never start the same shard twice.
+and logs outside output. Never start the same shard twice: the launcher refuses only a repeated VM name. Before a
+shard resumes under a new label, confirm that its old VM is gone.
 
 Use the attached VM identity to save completed files to a unique snapshot. Example for a
 stable directory `$O` from the brief, with a unique `$snapshot` for each checkpoint or final
@@ -162,8 +167,8 @@ tree and environment and the driver's own `--merge D1 ... Dk` in index order, ch
 every key exactly once, no gaps, matching run keys and complete shards. Push only declared
 results to the named results branch. Report the commit and relative snapshot labels to
 the row for review. Keep the final review copy private. Delete the run's snapshots, scratch and
-temporary copies once [the run is finished](studies.md#scratch-and-caches). The operator deletes each VM as soon as its work is backed up
-and checks for leftover disks, even after a budget stop.
+temporary copies once [the run is finished](studies.md#scratch-and-caches). The operator deletes each VM of the wave, in the zone it
+ran in, as soon as its work is backed up, and checks for leftover VMs and disks, even after a budget stop.
 
 ```powershell
 gcloud @flags compute instances delete $vm --zone=$($c.zone)
@@ -185,6 +190,9 @@ sudo usermod -aG docker "$USER"
 ```
 
 - Sign out and back in, or start the driver with `sg docker -c '<command>'`. The drivers call `docker` without `sudo`.
+- Some drivers keep R checkpoints in a Docker volume, which the snapshot example above misses and which goes with the
+  VM. The brief names the volume, copies its finished files into the snapshot, and shows before the full run that a
+  fresh VM resumes from them.
 - Containers write files as root. Delete inside a folder that a container made with `sudo`.
 - `tests/canonical/econml_dynamic_dml` uses a BuildKit mount, which this Docker leaves off: set `DOCKER_BUILDKIT=1`
   for its build.
