@@ -1,236 +1,299 @@
-# X399 rev 3 · stopped at B1
-2027-01-01. Decision record only. Supersedes the rev 2 handoff.
-Do not build or launch. Rev 1 failed the reference-arm check and the
-requested X424 rev 2 rule fails it again. Keep BASE pending owner decision.
+# X399 Restore tilted attributable intervals using both solves
+Rev 4, 2027-01-01
 
-## 0. Evidence
-Library ab7b9df6ae9d323ca24831803b1a2ad1e06a211b, paths omit src/cleverly/.
-Plans 525e00eea3801a8e05072cc8467942df27285a58 plus the handed-over X424
-rev 2. X399 scope, independent review, cover.py, fix.py, probes/oracle.py,
-X424 review pole.py, CLAUDE.md:24,39, guides early-challenge, science,
-studies, cautions and step-prompts §1. External X352 links unavailable.
-No result depends on them.
+## 0. Sources read
+BASE ab7b9df6ae9d323ca24831803b1a2ad1e06a211b. Paths omit src/cleverly/.
+CLAUDE.md:24,39 and docs/architecture-invariants.md:33,1099 give
+compatibility, witnesses and weights. Plans ac97cb6c7702df19196ac0386babf276c96b0c90,
+X399 scope, rev 1 and rev 3 readings, X424 withdrawn reading, targeted.py
+and X424 rev 3 handoff supply the fault and shared repair. Apply guides
+early-challenge, science, cautions, studies and step-prompts §1.
+X352 external links unavailable. No claim depends on them.
+sensitivity/_tilt_targeting.py:118-148,310-334,383-397,910-927 gives
+the transform, scores, reported means and curves used below.
 
-## 1. User effect
-S3. At tilt +2 probes/repro.py gives PAR .093475 and PAF .573678,
+## 1. Scope
+S3. Restore eligible binary PAR and PAF limits off gamma zero, including
+arm directions. No option. Keep points, warnings, licences and all other
+refusals with existing text. Already displayed limits can widen by more
+than 10%. On probes/repro.py at +2 BASE shows .093475 and .573678 with
 few_responders, no SE or limits, Missing limits, OutcomeTailWarning and
-PositivityWarning. In probes/frequency.py 0/1/18 of 100 fits per law lose
-any interval at ±2 (n=500, binary W with prevalence .25, independent A
-with prevalence .4, risk .15 and response .9 except A=W=1 with risk .95
-and response .8/.2/.1). These are design frequencies. Nothing ships.
-The tested candidate restores eligible binary nonzero tilts, including
-arm-specific shifts. It can widen limits already shown by more than 10%
-for PAF. It keeps points, warnings, licences and other refusals.
+PositivityWarning. Rev 4 gives [.047394,.140455] targeted and
+[.383664,.752628] targeted_descriptive. No label work.
+probes/frequency.py, n=500, P(W=1)=.25, independent A prevalence .4,
+risk .15, response .9 except A=W=1 with risk .95 and response .8/.2/.1.
+At ±2 any loss affects 0/1/18 per 100 respectively, design frequencies.
 
-## 2. Calculation tested
-Given covariates and arm a, let Q be responder risk, P response probability,
-D response indicator, g treatment probability. With fixed finite arm shift t,
-missing risk h(x)=expit(logit(x)+t), M(x)=Px+(1-P)h(x). At x=0,1 or t=0
-use h(x)=x. Assume consistency, exchangeability for reference r, positivity
-and independent units with fixed weights. B=E M_r(Q_r), O=E M_A(Q_A)>0.
-PAR=O-B, PAF=1-B/O. Differentiating Q and P gives
-F=Dk(Y-Q)/P+(Q-h(Q))(D-P), k=M_Q. Outer differentiation gives curves
-M_r-B+I(A=r)F/g_r and M_A-O+F at respective solves with weight over mean
-weight. Combine with (b,c)=(-1,1) or (-1/O,B/O²).
-See sensitivity/_tilt_targeting.py:1,310,383,777.
+## 2. Rule and derivation
+Take a fixed finite shift t_a=gamma times the declared multiplier (default 1).
+Conditional on W and arm a let g be treatment chance, P response chance,
+Q responder risk, R response indicator and h_t(x)=expit(logit x+t).
+Set h_t(0)=0, h_t(1)=1, h_0(x)=x. Assume missing risk h_t(Q),
+consistency, reference exchangeability, positivity, fixed nonnegative
+weights defining the expectation and independent units. Then
+M_t(x,P)=Px+(1-P)h_t(x) by total probability,
+B=E M_r(Q_r,P_r), O=E M_A(Q_A,P_A). PAR=O-B, PAF=1-B/O for O>0.
 
-With dQ=Q0-Q, dP=P0-P the expected fitted F is k P0 dQ/P+M_P dP.
-Subtracting M0-M gives k dP dQ/P minus the integral from 0 to 1 of (1-s)
-times the Hessian along the segment applied twice to (dQ,dP). For B add
-(g0/g-1) times expected F. At truth increments u,v in B,O the ratio
-remainder beyond bu+cv is v(Ou-Bv)/(O²(O+v)). Require bounded derivatives,
-denominators away from zero, finite second moments, these errors and solve
-error o_p(n^-1/2), consistent curves and empirical process control or valid
-cross-fitting. None of this ensures coverage for the sparse cells below.
+Write k=M_Q=P+(1-P)h(1-h)/(Q(1-Q)), M_P=Q-h.
+Differentiating the two conditional means contributes
+Z=k R(Y-Q)/P+(Q-h)(R-P) by conditional centering. Differentiate
+the outer laws too. The curves before multiplying by weight over mean
+weight are M_r-B+I(A=r)Z_r/g_r and M_A-O+Z_A. Use each solve separately.
+Combine with (b,c)=(-1,1) or (-1/O,B/O²) respectively for PAR and PAF.
+With d=(Q0-Q,P0-P), conditional E0 Z=k P0 dQ/P+M_P dP.
+Subtract M0-M. The result is k dQ dP/P minus the integral over s in
+[0,1] of (1-s) d' Hessian(M)((Q,P)+sd) d. For B add (g0/g-1) E0 Z.
+At truth increments u,v of fitted B,O, PAF beyond bu+cv has remainder
+v(Ou-Bv)/(O²(O+v)). No linear estimated-index remainder. Require finite
+variance, consistent curves, bounded derivatives, denominators bounded
+below, those errors and score error o_p(n^-1/2), empirical process
+control or valid cross-fitting. No double robustness in Q.
 
-Keep inference/_hidden.py:519-573. J=I(a=r), G fitted treatment chance,
-U initial repeat.nuisance.outcome.arms on every route, P=arm.mechanism,
-k at targeted arm risk, L=node.bounded[:,a], Wt=sum w, H=w|bJ+cG|.
-For H>0 sort descending by |wk(bJ/L+c/P)|, Hk/(node.raw[:,a] if G>0 else 1),
--U and U separately. Count only finite observed followers of a. Keep whole
-adjacent ties (:234-251, relative 1e-9, infinite distinct from finite).
-First two orders admit either unanimous endpoint, third zeros, fourth ones.
-Empty qualifies everywhere, mixed never. With m responders take
-q=hazard_bound(m,alpha) solving (1-q)^m=alpha/2 for common opposite risk,
-q=1 if empty. No simultaneous binomial guarantee over selected prefixes.
+For each repeat take u_i=w_i/Wt with Wt=sum w. From the arm solve take
+PB=arm.mechanism[:,r], F=M_r(arm.outcome[:,r],PB). From the natural
+solve take PO=natural.mechanism[i,A_i], D=M_A(natural.outcome[i,A_i],PO).
+Thus B=sum u F and O=sum u D. On arm a, J=I(a=r), K=I(A_i=a).
+For any disjoint partition of the rows the sums of u J F and u K D over
+its parts and all arms recover B and O, since both indicators sum to one
+over arms. Include the complement. Overlapping cuts are alternatives.
 
-Keep slope S=q sum Hk/Wt and endpoint reach E=sum H Dstar/Wt.
-For zeros Dstar=M(q)-M(0), for ones M(1)-M(1-q), for empty 1.
-Rev 1 stopped there. Rev 2 moved each mean by signed Dstar times its
-own mass for the extra PAF ratio reach. Rev 3 substitutes one risk instead.
-For zeros T=q, ones T=1-q, empty evaluate both 0 and 1. These are the
-extremes under the responder bound since h is increasing. For K=J,G put
-u=wK/Wt. Removing the initial fitted contribution and inserting T gives
-C_K=sum u M(U), A_K=T sum uP+h(T) sum u(1-P) on the cut. Thus
-B'=clip(fsum(B,-C_J,A_J),0,1), O'=fsum(O,-C_G,A_G), uncapped, starting
-from actual reported means. Before projection the signed PAF movement is
-[b(A_J-C_J)+c(A_G-C_G)]O/O'. No extra k. The reported solves need not
-sum to the initial predictions. This is a sensitivity calculation.
+Keep inference/_hidden.py:526-568. Only for ordering, slope, endpoint
+and credit let U be the initial prediction, G fitted treatment chance,
+P=arm.mechanism[:,a], k at arm.outcome[:,a]. H=w|bJ+cG|,
+L=wkbJ/node.bounded[:,a], V=wkc/P. Keep rows H>0. Sort descending
+by |L+V|, Hk/(node.raw[:,a] if G>0 else 1), -U and U separately.
+Follow X424 §2 ties and summation including deterministic tie breaks
+(append PB,PO before outcome). Count finite observed followers only.
+Allow whole prefixes with zeros or ones in either first order, zeros
+only in third and ones only in fourth. Empty always qualifies. Mixed
+never does. At m>0, (1-q)^m=alpha/2 for common opposite probability
+q=hazard_bound(m,alpha). At m=0 use q=1. This is a sensitivity envelope,
+without simultaneous coverage over selected prefixes.
 
-Use X424 rev 2 §2 unchanged. Reject just this ratio candidate before
-division for O'<=8*ulp(max(O,C_G,A_G)), including 0/0, nonfinite means,
-nonfinite changes or squared SE overflow. No floor. At zero with positive
-numerator no finite ratio bound exists. Keep S,E and other candidates.
-Otherwise R=|B/O-B'/O'|. Over all cuts and directions per arm take
-Z=max(S,E,R), default zero, omit R for PAR. Add max(0,(Z/z)^2-credit)
-per arm with z=reference_quantile(alpha). Credit sums over all observed
-followers [wk(bJ residual_arm/L+c residual_natural/P)/Wt]^2 using separate
-targeted residuals and calibrated coefficients. Subtract once after
-cancellation. This cannot reduce BASE variance.
+Keep S=q sum Hk/Wt and E=sum H delta/Wt. For unanimous value v,
+delta=Pq+(1-P)h_((1-2v)t)(q) by h_t(1-q)=1-h_(-t)(q).
+Empty gives delta=1. Also try T=q after zeros, T=1-q after ones,
+both 0 and 1 separately if empty. M is increasing so these give the
+opposite extremes. For each (mass,Z,p)=(J,F,PB),(K,D,PO) remove
+C=sum_cut u mass Z and insert A=T sum_cut u mass p +
+h_t(T) sum_cut u mass (1-p). No second tilt or k multiplier.
+B'=clip(fsum(B,-C_B,A_B),0,1), O'=fsum(O,-C_O,A_O) uncapped.
+At PAR take R=|(O'-B')-(O-B)|, including zero O'. At PAF take
+R=|B/O-B'/O'|. Before clipping this is
+|b(A_B-C_B)+c(A_O-C_O)| O/O'. Even with an unchanged ratio slope
+the last factor can be large. Rev 3 wrongly removed M(U,P) on J,G.
+O' is a sum of nonnegative remaining and replacement contributions.
+For PAF reject just this candidate before division if O'<=
+8*ulp(max(O,C_O,A_O)), including 0/0. At zero with B'>0 there is
+no finite fraction bound. Reject nonfinite movement or squared SE
+overflow as in X424. Retain all other candidates and both prior reaches.
 
-For bounded shifts h is exp(|t|)-Lipschitz. Assume fixed arms, bounded
-weights and k, Wt proportional to n, O bounded below, cut weight uniformly
-O_p(m+log n) and sum w|U-v|=o_p(sqrt(n)) on nonempty cuts at endpoint v.
-Then sum w|T-U| <= q sum w + sum w|U-v|. First term is O_p(log n) since
-q<=-log(alpha/2)/m, also for empty by weight alone. Hence mean changes
-are o_p(n^-1/2), clipping is nonexpansive and O' stays positive with high
-probability. Thus R²=o_p(1/n), as are S²,E². Rev 2's mass condition alone
-no longer suffices.
+Per arm take Zmax=max(S,E,R) over all candidates, default 0. Sum
+max(0,(Zmax/z)²-credit) over arms with z=reference_quantile(alpha).
+Credit=sum of squares of (L residual_arm+V residual_natural)/Wt over all observed
+followers, including those outside the prefix. Preserve calibrated
+coefficients, cancel before squaring and subtract once. This weakly
+increases the single-solve bound. No new withholding.
+
+For bounded shifts, h and M are exp(|t|)-Lipschitz in x. Assume fixed
+arms and repeats, Wt of order n, bounded weights and slopes, O bounded
+below for PAF, uniform cut weight O_p(m+log n), and uniformly for
+unanimous nonempty cuts sum_cut w(J|F-v|+K|D-v|)=o_p(sqrt(n)).
+Since M(v,p)=v, each unnormalized change is bounded by this sum plus
+exp(|t|) q times cut weight. The latter is O_p(log n) since
+q<=-log(alpha/2)/m or by weight alone if empty. Hence S,E and the mean
+changes are o_p(n^-1/2). Projection is nonexpansive and O' stays positive
+with high probability, so R too is o_p(n^-1/2). The increase is bounded
+by the sum of squared reaches divided by z², hence o_p(1/n).
+Sufficient only, with no uniform guarantee near zero or for growing tilts.
 
 ## 2a. Early challenge
-1. probes/known.py. Two successes at risk .18 and response .01. Slope
-lower ends .074043/.474284 miss truths .054122/.425749. True opposite
-risk .82 in both finite reaches with slope and credit retained gives
-.051015/.401545. Proposed q=.841886 gives [.047394,.140455] and
-[.385074,.751300]. This example alone passed.
-2. Record built at sensitivity/_tilt_targeting.py:776-823 only for binary
-eligible fits. Clusters and replicates bypass, stamped df and curve-t
-bypass inference/results.py:1133. Fold evaluation refused at
-estimators/tmle.py:7670, explicit strata refused and skipped by default at
-sensitivity/missingness.py:819. Keep exclusions, constant statuses (:671,
-_tilt_targeting.py:409), unsolved warnings (:975 of missingness.py), zero
-shift, original contrasts and saved fit unchanged.
-3. probes/witness.py checks three attacks.
-- ref_p2 draw 5. Empty reference cut of 498. B=.279373, O=.183546,
-  mean U=.042128, mean M(U)=.243242. Direct odds arithmetic at T=0,1
-  gives O'=.147789,.294790 and R=.041563,.064827. True T=.22 gives
-  R=.043851. Neither proposed nor truth substitution extends rev 1
-  [-.694693,-.346226] to -.187052. Need another .159174 at the top.
-  Rev 2 reached .191736. This failure is independent of the pole guard.
-- Cut holds all O=.25. Down gives 0, one float up gives 5.55e-17,
-  O=.20 gives -.05. Reject these, retain R=.1,.1,.138889 respectively.
-  Same after reversal and 37x weights including zero.
-- Three stacked folds and three repeats, PAF .572679, SE .127670,
-  [.305119,.824522]. Reload and refit agree on SE.
-4. Stop on two failed rules. Rev 1 and rev 3 fail the same B1 check.
-No change of gates or untested combination. See §9.
+1. Run probes/known.py using four.trial in both calls after importing
+four first. Two successes, risk .18. Slope lower limits .074043/.474284
+miss .054122/.425749. Substitute .82 for q in both finite reaches on
+the two-success cuts, retain slope and credit. Lower ends .051015/.400267
+suffice. Proposed q=.841886 gives §1.
+2. Use four.trial also in probes/attack.py. Stacked pooled solves, repeats,
+weights, reversal, reload and refit covered. Three repeats, three folds,
+PAF .572679 SE .129646 [.300979,.828420]. Cluster and replicate bypass
+at _tilt_targeting.py:776, stamped df and curve-t at results.py:1133.
+One split of three folds refused. Missing fold evaluation refused X53
+(estimators/tmle.py:7670). Explicit strata refused, skipped by default
+(sensitivity/missingness.py:819). Preserve fit exclusions, CTMLE/DRTMLE
+diagnostic, constant and unsolved behavior (:671,975, _tilt_targeting.py:409),
+undefined ratios and zero shift. Other contrasts and saved input untouched.
+3. Three hardest cases:
+- ref_p2 draw 5, empty reference. Both initial endpoints failed. Across
+  2000 pairs restored PAF hits 174 to 386 of 386, empty 35 to 247 of
+  247, restored median width .428 to 1.543. Draw 5 B=.279373 O=.183546,
+  cut contributions .225017/.105754 on 498/294 rows. Replacing just that
+  cut by true responder risk .22 gives PAF -.255177, upper -.229636,
+  missing -.187052 due to remaining fit error. Both extremes yield
+  [-1.354200,.325700] vs rev 3 [-.694693,-.346226].
+- ratio_p2, 6 PAR and 3 PAF restored misses in 193, all two successes.
+  Draw 76 lower .139395/.833014 vs truth .133299/.810808.
+- At +3 on that law PAR 178/200. Every miss already shown with mixed
+  responses and poor_overlap, 14 one of each. Restored 29/29 on both.
+4. Stop on failed two-success oracle, reconstruction, lost limits, wrong points,
+clear restored or uncautioned shortfall below .90, or §5 failure.
+Escalate, no silent fallback. Mixed shown shortfalls are descriptive.
 
-### Paired review screens
-Run probes/replay.py ref_p2:2000 ratio_p2:1000 ratio_p1:1000 ratio_m1:1000
-few:1000 extrap:1000 in scratch with probes on the import path. Use separate
-scratch and insert former before the law arguments for rev 2. These are
-zero-based review keys, cover.py laws and pole.py extrap with t=+2.
-Restored means BASE few_responders for that target. Each pair is all hits
-then restored hits. Both columns for PAF use the same denominators.
+Run probes/four.py with probes and both review directories on PYTHONPATH
+from scratch. Six arguments ref_p2:2000 ratio_p2:1000 ratio_p1:1000
+ratio_m1:1000 few:1000 extrap:1000 replay rev 3. Also run each attacks
+key with :200. Prefix check_ on ref_p2,few,ordinary at 330 and ratio_p2,
+ratio_m1,extrap at 250 for the separate targeted.py keys and bound checks.
+Use X413 d78172a38 src first for cautions, compare BASE draws 0,1,5.
+Use source for quiet per X413 plan:253. Internal checks the constructed
+estimate (inference/influence.py:3124 on X413), not public sweep output.
+Review restored PAF 27 to 77 of 77 on ref_p2. All restored estimates
+have internal few_events and input cautions. Quiet fits only on ordinary.
+Screens use extended precision prefixes, no registered draws.
+Across original and attack keys 2547/2562 PAR, 2547/2557 PAF restored.
+Every restored miss had one to four successes and no failure. At extrap
+408/412 restored per target, empty 408/408. No poles, max gap <1.71e-14.
+Guard witness F=.05,D=.25,U=.5, all A=1,g=.5,P=k=1,t=2, all empty,
+w=(0,1,3), alpha=.05, node loads divide by 1, synthetic inputs.
+At O=.25+8 ulps reject T=0 on arm 1, at 9 retain, bound 2.60734e27.
+Reversal with weights times 37 agrees. No uniform near-pole guarantee.
 
-    law       N     PAR rev 3           PAF rev 1         PAF rev 3
-    ref_p2   2000   1998 385/387        1787 174/386      1787 174/386
-    ratio_p2 1000    902 187/193         913 167/193       923 177/193
-    ratio_p1 1000    973 268/269         933 247/269       948 262/269
-    ratio_m1 1000   1000 558/558         815 558/558       926 558/558
-    few      1000    977 197/198         963 193/198       966 196/198
-    extrap   1000    991 408/412         583   0/412       991 408/412
+## 3. Code
+X424 rev 3 merges first. It adds surfaces=(F,D) to attributable,
+ratio components (size,B,O,F,D) for native untilted fractions and
+_qualifying_cuts, _ratio_inputs, _risk_moves, _moved_means, _ratio_reach.
+At sensitivity/_tilt_targeting.py:780-823 pass (F,D) for both targets
+using tilted_regression on already sliced arm,natural as at :327,394.
+Add keyword response_pair=(PB,PO) here only. Preserve arm.mechanism
+in the existing second record for S,E and credit. Keep propensity
+calibration :785-797 and scaled inputs. No re-solve or cache writes.
 
-All 212 restored ref_p2 PAF misses were in empty groups (35/247 hits).
-Shown PAF covered 1613/1614. Rev 2 gave 1999/2000 and 386/386 restored.
-Median restored PAF length fell from 1.3860 to .4280. The exact 99%
-interval for 174/386 is [.3852,.5176] and for 1787/2000 [.8745,.9106].
-In ratio_m1 126/442 shown PAF intervals widen vs BASE, hits 257 to 368.
-Even restored ratio_p2 PAF is only 177/193. In few median lengths are
-.8358 PAR and 13.279 PAF. In extrap empty both targets cover 408/408,
-mixed 0/5, slope-only PAF 583/1000 and 0/412 restored.
-Rev 2 extrap PAF also gave 991/1000 and 408/412 restored, median
-restored length 2.7385 versus 2.2236 under replacement.
+In inference/results.py:1121-56 keep :1133 exits. Thread response_pair
+and fraction=(estimate.scale=="fraction") through observed_variance. For tilt
+require both pairs and build one X424 component also for PAR. Extend
+_ratio_inputs with optional response_pair. If present return J,K,F,D,
+PB,PO,t_a from this payload and natural.tilt[a]. Otherwise unchanged.
+At _hidden.py:519-573 reuse _qualifying_cuts and feed masked vectors
+with a single group, u=w/Wt to X424 _ratio_reach for PAF. For tilted
+PAR consume _risk_moves and _moved_means on those same inputs, ignoring
+the ratio validity mask. Keep only finite means and changes, §2.
+Reuse :252-262 for S and E. Return the single §2 bound. No context
+for untilted PAR. Default fraction to ratio is not None on other routes.
+Retain X424 fold pooling for untilted PAF only.
 
-## 3. Dependency
-X424 merges first in any continuation. Both rows meet at attributable
-(inference/results.py:1121-1156), observed_variance (_hidden.py:519-573)
-and _PolicyInterval.pooled (inference/influence.py:2403-2419). X424 adds
-ratio context and _qualifying_cuts, _risk_moves, _moved_means and
-_ratio_reach(cuts,group,weights,H,G,U,P,t,B,O,alpha). For the failed
-candidate, context is active also at tilted fraction, group one solve,
-weights w/Wt, H argument J, arm t. No change to untilted folds.
-No such code exists yet. Prototype uses fix.py with initial columns and
-extended precision prefixes in place of X424's deterministic compensated
-sums. The direct positive-denominator counterexample is far from rounding.
+Remove withhold_tilt and the second return, drop [0] at _hidden.py:485,487. In inference/influence.py
+remove only _PolicyInterval.exact and its propagation (:2400,2429-39),
+consume scalar at :2418. Delete _split_withheld, _tilt_factor,
+_withheld_tilt and :6433-34. Preserve node subtraction once (:3050),
+split variance, median with split dispersion (:6386), leverage after
+combination (missingness.py:984) and skew limits. One bound per repeat.
+No change to leverage records named exact.
 
-## 4. Checks
-First ten draws per law compare reconstructed limits to public sweeps with
-the candidate patched in memory. Slope limits match BASE widths where shown.
-Recheck skew limits, split medians, leverage, zero shift and all §2a routes
-before any future release. Keep BASE pair and withhold_tilt while blocked.
-A joint restoration would leave one bound with independent study controls.
+In sensitivity/missingness.py:598-645,803,861-875,907-909 delete
+withheld plumbing. Use tilted.std_error and tilted.ci directly, include
+all targeted nonzero keys in readings. Drop withheld and few_responders
+from _objects.py:420,491,537. Remove Missing limits in _summaries.py:1558
+only. Preserve the diagnostic and other withholding paths. Update tests/unit/
+test_policy_ratio_interval.py:300,495,526,713,956,1082,1102 and
+test_missingness_tilt_targeted.py:280. Preserve historical readers of old rows. No saved-format shim.
 
-## 5. Frozen study comparison, blocked
-probes/count.py finds policy_ratio_interval 13 reads, 52000 intervals,
-832 withheld and missingness_tilt_inference three PAR reads, 25200 intervals.
-Missing rows.parquet, replicates.parquet and property-replicates.parquet
-prevent individual recounts. No change, no rerun under docs/development/
-method-benchmarking.md:680-712. For joint restoration the latter ATE gates
-are untouched (tests/studies/missingness_tilt_properties.py:4), ordinary
-PAR limits only expand and shifted PAF is descriptive. The tilt_few
-shown-only claim would be retired since production and old control would
-coincide (tests/studies/policy_ratio_interval.py:489,771,803,830).
+## 4. Tests
+Extend tests/unit/test_policy_ratio_interval.py and tilt tests. Enumerate
+all whole ties directly with odds arithmetic and assert §2a points, SE,
+limits, statuses and warning sets. Require both weighted reconstruction
+identities before masking. Kill initial U on either side, G for K, swapped
+P, common t, double tilt, missing slope or E, delta PAF, dropped PAR move,
+lost empty direction, wrong sign and credit twice or before cancellation.
+Use unequal explicit PB,PO on a synthetic cut and a nonzero witness for
+each. Include O'=0 with either B', negative roundoff, 8 vs 9 ulps, valid
+opposite direction, clipping, overflow, ties at infinity, alpha .10,
+zero and rescaled weights, permuted rows, reversal, relevelled reference,
+three arms including zero multiplier, one success and one failure.
+Check §2a routes, even and odd medians, leverage, covariance, no mutation
+of saved fits, refits and other tilt targets. Match exact branches and
+numeric atol 1e-10 rtol 1e-9. Confirm independent hide and controls on
+paired BASE fixtures and synthetic red, duplicate and missing rows.
 
-probes/study.py fixes iid n=2000, +2, nominal 95%, W probabilities .75,.25,
-independent A probability .4. Defaults Q=.05, P=.9. Ordinary and few treated
-W=1 use (.22,.65) and (.22,.01). In ref_p2 reference W=1 uses (.22,.007)
-and treated both levels (.10,.9). In extrap both marginals .5, Q rows
-(.01,.30),(.05,.01), P=.9 except .002 for treated W=1. One expected focal
-responder there. Expect empty extrap to drive a large gain over slope and
-empty ref_p2 to fail. Report both separately. Truth by §2 enumeration.
-Logistic g main effects, Q and P with interactions, in sample unless multi.
-Internal controls only. No external comparator identified.
+## 5. Studies
+probes/count.py at BASE finds policy_ratio_interval 13 nonzero reads,
+52000 intervals, 832 withheld and missingness_tilt_inference three PAR
+reads, 25200 intervals. Missing rows.parquet, replicates.parquet and
+property-replicates.parquet prevent individual recounts. Both historical
+results stand under docs/development/method-benchmarking.md:680-714.
+Record both in tests/canonical/recorded-before.md and evidence notes.
+The latter's property gates read ATE (tests/studies/missingness_tilt_properties.py:4).
+Ordinary PAR coverage and tail gates face only widening. Tilted PAF is
+descriptive. Retire the tilt_few shown-only claim and paired shown
+control together. They measure a removed decision and would coincide
+under production (tests/studies/policy_ratio_interval.py:491,771,803,831).
+Keep archived verdicts. Replace that evidence with this new declaration,
+no label rerun. No external comparator identified.
 
-Both targets overall in ordinary, few, ref_p2 and extrap, also restored
-in the last three, require exact two-sided 99% binomial lower endpoint
->=.92. At actual count n need binom.isf(.005,n,.92)+1 hits, 756/800,
-3724/4000 or 11117/12000. Any empty required subset fails. Independent
-controls slope (few PAR), rev1 (ref_p2 PAF) and extrap_slope (extrap PAF)
-must each fail both overall and restored on that target. Other control
-target descriptive. Record hide by independent legacy loop per target,
-sqrt(V+rev1 addition)>1.1 sqrt(V+slope addition) after leverage for these
-one-repeat cells (inference/influence.py:2975). Matched BASE on 180 smoke
-rows. Keep warnings, SE, counts, tails, lengths and coverage by hide and
-focal responses empty, zeros, ones, mixed. Include shown separately.
+Port probes/study.py per runner-brief-tilt.md. Independent keys per cell.
+Coverage only, nominal 95%, n=2000 iid, tilt +2. Default W binary with
+probability .25, independent A probability .4. Conditional on W,A draw
+response P and responders' Y risk Q. Defaults Q=.05,P=.9. Ordinary and
+few set (Q,P)=(.22,.65) and (.22,.01) in treated W=1. ref_p2 sets
+(.22,.007) in reference W=1 and (.10,.9) in treated. For extrap W and
+A probabilities .5, Q rows (.01,.30),(.05,.01), P=.9 except treated
+W=1 .002. Expected focal responders 130,2,2.1,1. Enumerate §2 truth.
+Logistic g main effects, Q and P with interactions, C=1e6, in sample.
+Multi uses W indicators with probabilities .5,.25,.25 for levels 0,1,2,
+few on both nonzero levels, five stacked folds once. Compare depth-three
+tree Q to logistic. Expect overall shortfall especially mixed and partial
+logistic improvement. Compare Q RMSE. Overall descriptive. Stop on empty
+or hits/n <.90 among restored per target per multi. Report exact 99% limits.
 
-Multi uses indicators, W probabilities .5,.25,.25, few on both nonzero
-levels, five stacked folds once. Compare depth-three tree Q with logistic.
-Old numeric W misspecifies response. Prior PAR screens with unchanged rule
-gave 266/300, shown 247/278 and mixed 144/178. Indicators tree 268/300,
-restored 21/22, logistic 273/300, restored 34/37. Expect tree shortfall
-especially mixed and partial logistic improvement. Compare Q error. Overall
-descriptive. Stop only on restored below .90 or empty per target per multi.
+12000 draws each few, ref_p2, extrap. 4000 each ordinary, both multi
+and three independent controls. Legacy loop computes BASE slope and
+endpoint bounds before node subtraction. Store hide by target using
+sqrt(V+endpoint bound)>1.1 sqrt(V+slope addition) after leverage in
+these one-repeat cells. Verified against BASE on 180 smoke estimates.
+Both targets overall on ordinary, few, ref_p2 and extrap and restored
+in the last three require exact two-sided 99% binomial lower >=.92.
+At actual n need binom.isf(.005,n,.92)+1 hits, 756/800, 3724/4000 or
+11117/12000. Empty required subset fails. Controls must fail the same
+line overall AND restored on their designated target. Slope uses few
+PAR, extrap_slope uses extrap PAF, rev3 uses ref_p2 PAF with §2 except
+initial M(U,P) for both surfaces, J,G masses and shared arm P, exactly
+the failed rule. Other control target descriptive. Require finite rows,
+unchanged points, SE at least max-reach rev 1 SE. Retain warnings, tails,
+length and coverage by hide and focal empty, zeros, ones, mixed. Expect
+large empty-group gains in ref_p2 vs rev3 and extrap vs slope.
 
-4000 fits per cell except 12000 each few, ref_p2 and extrap. design()
-integrates random denominators. At .95 coverage and .15 restoration,
-conditional pass probability .99498, multi at .08 restoration .99987.
-Assume controls .91/.894/.65 overall and .65/.46/.05 restored at .15
-restoration. Family success >=.9693 by union bound for a working rule
-under those assumptions. Require complete finite output, identical points,
-nondecreasing SE. Keep every red, investigate implementation, nuisances
-and agreement, escalate unresolved failures. No extensions or retuning.
-Google only, runner-brief-tilt.md. Ten smoke fits per cell in script order
-took 1.678,1.218,1.328,1.228,1.193,2.295,2.594,1.399,1.373 CPU seconds.
-60000 fits project 2.466 CPU-hours. Synthetic merge only. No registered draw.
+design() integrates random denominators. At .95 and .15 restoration
+pass .99498 restored, overall >=.9999999. At .08 restoration multi
+passes .99987 per target. At control rates .91/.90/.65 overall and
+.65/.46/.05 restored with .15 restoration, each failure power >.99999.
+Union bound family >=.96938 under those assumptions. At .907 restored
+tree PAR coverage with .10 restoration that gate passes .69410 and
+family lower bound falls to .66360. Keep gate and investigate learner
+and responder mix on red. Preserve every failure, investigate design,
+implementation, solves and sparsity, escalate unresolved failures,
+fresh declaration for defects. No rescue draws or calibration claim.
+Smoke ten fits per cell projects 2.726 CPU-hours for 60000 fits.
+Google only after review. No registered draw.
 
-## 6. Assessment
-No plot, key or tipping change. Future checks include MissingnessTilt.plot
-(sensitivity/_objects.py:575) and use_ci tipping grid (missingness.py:2046).
+## 6. Plots and assessment
+Test MissingnessTilt.plot (_objects.py:575), summaries, exports and
+use_ci tipping search (missingness.py:2046) with newly finite limits.
+Point search, fit validation, refits and other sensitivities keep their
+inputs. No new method, class, key or plot matrix entry.
 
-## 7. Communication
-Keep Missing limits. Any future restoration must explain possible widening,
-loss of this notice and mixed-response misses in the PR, user guide,
-technical reference and missingness_tilt docstring (missingness.py:545-548).
+## 7. Docs
+Update missingness_tilt docstring (missingness.py:537-539,593), object,
+docs/api/sensitivity-validation.md:72, technical-reference/
+validation-methods.md:4264 and evidence pages plus PR body. Explain
+restoration, loss of Missing limits, potentially very wide intervals,
+mixed misses even with one success and one failure, weak overlap, and
+user validation of learners. No roadmap entry to remove for X399.
 
 ## 8. Order
-No label work. X413 meets the sensitivity reader (plan:253), preserve input
-cautions and licences per cautions.md. Prior branch checks X385 b3db01331,
-X396 b825d47a0 and X413 be5b42774 do not change this arithmetic. No release
-without owner decision and renewed independent review.
+Owner requested this amendment. X424 rev 3 first, fresh independent
+clearance, build, independent code and declaration reviews, Google, release.
+No label change. Preserve X385 eligibility and X396 b825d47a0 credit. X413 reads
+input cautions and keeps licences (plan:196,253). Verify the integration
+on restored fits. X425 owns separate slope work.
 
-## 9. Owner choice
-Park joint restoration. Prefer considering PAR alone, leaving PAF withheld
-where BASE withholds. In ref_p2 that would return 387 PAR intervals with
-385 hits and leave 386 PAF intervals absent. PAR alone still needs review
-and a matching declaration. No threshold, label or mixed-cut workaround.
+## 9. Questions
+Restore both? Yes, subject to the independent reading and gates. Keep
+slope and endpoint? Yes. Add a mixed rule? No inversion here warrants one.

@@ -1,17 +1,16 @@
 PRIORITY: fix study
 
-Place: Google. BLOCKED. B1 remains open. No launch, allocation, declaration
-or registered draw. study.py deliberately refuses run. The following budget
-and procedure document the frozen comparison only.
+Place: Google. Wait for X424, X399 code and design reviews. Port probes/study.py
+to tests/studies/x399.py under the run guard. Remove BASE comparisons and `four`
+imports after verifying on paired fixtures. Keep legacy and smoke stream.
+Run design and smoke. Pin pushed x399-study SHA D in this ticket first.
+Require clean LF HEAD = upstream = D, no hold or seed collision. No historical inputs.
+Run ordinary, few, ref_p2, slope, rev3, multi_tree, multi_logit, extrap,
+extrap_slope per plan §5. 12000 each few/ref_p2/extrap, 4000 each other.
+Both targets, including restored. Rev3 PAF must fail overall and restored.
 
-A future ticket needs owner resolution, a cleared rule after X424, reviewed
-code and registration, and a fresh budget if changed. Port probes/study.py
-to tests/studies/x399.py under the approved guard with smoke adapter excluded.
-Require exact pushed declaration SHA D on x399-study, clean LF checkout
-HEAD = upstream = D, no hold and stream audit. No historical inputs.
-
-One Spot VM, two workers, eight shards. Smoke projects 2.466 CPU-hours,
-74 compute minutes. Reserve three hours including setup and verification.
+One Spot VM, two workers, eight shards. Smoke projects 2.726 CPU-hours,
+82 compute minutes. Reserve three hours including setup and verification.
 Check fleet, ledger and cap. Preview on current plans main with
 `python tools/study_vm.py x399-c --hours 3`. Only after authorization and
 assignment repeat with --launch. Wait for ready.txt. Use IAP and private
