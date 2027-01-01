@@ -3,8 +3,8 @@ priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
 status: built with its floors, cleverly-tmle PR 1392 (draft); its contrast rule is built and reviewed; waits for the replays; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
-hold: waits for the three replays to end and for their reading
-next: read the replays ([brief](replay/runner-brief.md), [contrast gates](contrasts-build-report.md#what-the-running-replays-must-read)), then the full CI of PR 1392 and the merge
+hold: waits for the exception for ratios (plan revision, build, independent review), and for the three replays and their reading
+next: revise the plan for ratios after the [X352 overlap](evidence-review/x352-overlap/README.md); read the replays ([brief](replay/runner-brief.md), [contrast gates](contrasts-build-report.md#what-the-running-replays-must-read)), then the full CI of PR 1392 and the merge
 ---
 
 ## Log
@@ -14,8 +14,6 @@ next: read the replays ([brief](replay/runner-brief.md), [contrast gates](contra
 - 2026-12-30: plan revs 1 to 4 and their challenges are in [progress.md](progress.md#moved-from-the-log).
 - 2026-12-30: [plan rev 1](plan.md). Any constant level withholds the interval, for every outcome. A refined share gives back none of 306 registered estimates. Three findings widen the scope: hazard fits have the same gap, so does a treatment rule at one visit in `TMLE` (a cost covered in 0 of 95 draws), and a level at an earlier visit must be read too (0 of 91). [X386](https://github.com/esbraun/cleverly-beta-plans/blob/933699c65a17cb9054ff94151423a9930bf87dce/rows/X386/scope.md) opened for event curves.
 - 2026-12-30: the coordinator, not Eric, chose question 1 of the plan: this fix first, then [X387](../X387/scope.md) for a wider yes/no interval. Eric can change it until the build merges. The rule under review is unchanged.
-- 2026-12-30: the old few-cluster draws come out equal, and X337 changed the fits ([check](draws-check.md)). The replay of section 5 must compare two fits on one library. X337 left no record for `few-cluster-longitudinal-designs`.
-- 2026-12-30: [plan rev 5](plan.md) answers the review of rev 4 ([answers](rev5-answers.md)). The [independent review](independent-plan-review-rev5.md) closes both findings and the minors. It finds 2 majors in section 5: nine floors of one-visit fits are missing, and the replay is far too wide. With the fix the replay costs at most 160 CPU-hours.
 - 2026-12-30: section 5 has both fixes of the review of rev 5, the reviewer compared the text and lifted the review's hold. Only the merges of X345 and X353 hold the build.
 - 2026-12-30: the [gate list](replay-gates.md) of the replay is made and [checked](evidence-review/gates/README.md). 76 of 245 studies have reachable gates, 1,388 cells are closed, none could turn so far, 1,259 wait for fits after the merges (4 to 44 CPU-hours). The floor runs may be split into shards of whole keys. A cap of 800 CPU-hours is proposed, and 384 stays in force until the owner agrees.
 - 2026-12-30: Eric chose "Measure the main designs": after X380, X353 and X385 have merged, one campaign measures the few-cluster minimums again on that main, about 430 CPU-hours and 900 at most. For X385 this raises the floor cap from 384 to 800 CPU-hours, with 342 expected for the frozen queue. No run starts before the merges, and none holds one up. The twelve other designs of X54 stay unmeasured, and their 64 working-model minimums go to 40.
@@ -36,3 +34,4 @@ next: read the replays ([brief](replay/runner-brief.md), [contrast gates](contra
 - 2026-12-31: the first replay stopped `learned-rule-fold-covariance` at draw 350, which an [older check hides on both sides](evidence-review/withheld-draws/README.md). A [third run](replay/runner-brief.md#the-third-run) takes it, after the first run's queue ends.
 - 2026-12-31: the driver of the third run was read independently (1 major, 2 minors) and [repaired](evidence-review/withheld-draws/README.md). The reading also found a rounding fault in the package, fixed at `ea5f5ec6bfba`.
 - 2026-12-31: the [reading](scale-reading.md) of `ea5f5ec6`, which gives a constant arm main's rounding scale back: clear.
+- 2027-01-01: main with X352 is merged at `ed1d27b30308`. The rule would hide ratio intervals that X352 corrects and that cover .984 ([finding](evidence-review/x352-overlap/README.md)).
