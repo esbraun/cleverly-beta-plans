@@ -1,45 +1,61 @@
 PRIORITY: fix study
 
-Place: Google. Pending implementation, independent review and declaration.
-No launch from BASE. The registration owner ports probes/study.py and its imports into
-tests/studies/x399 at the reviewed commit. Use the pushed declaration SHA as D on
-x399-study, pinned in the run ticket before launch. Require clean HEAD = upstream = D,
-LF, declared provenance and no stream collision. Run guard and registration wrapper
-must be reviewed before this brief becomes executable. No historical rows needed.
+Place: Google. BLOCKED. B1 remains open. No launch, allocation, declaration
+or registered draw. study.py deliberately refuses run. The following budget
+and procedure document the frozen comparison only.
 
-One Spot VM, eight one-based shards, 0.615 CPU-hours total, about 19 compute minutes
-at two workers, allow 30 minutes through upload and one hour overhead, reserve two hours.
-Check private billing and capacity, preview from plans with
-`python tools/study_vm.py x399-a --hours 2`, then repeat with --launch when assigned.
-Wait for ready.txt and use IAP per guide/study-vm.md Operator steps. No credentials in VM.
-Keep private settings and snapshot locations out of reports.
+A future ticket needs owner resolution, a cleared rule after X424, reviewed
+code and registration, and a fresh budget if changed. Port probes/study.py
+to tests/studies/x399.py under the approved guard with smoke adapter excluded.
+Require exact pushed declaration SHA D on x399-study, clean LF checkout
+HEAD = upstream = D, no hold and stream audit. No historical inputs.
 
-In the lean checkout verify D, run
-`git sparse-checkout add 'tests/canonical/x399/**'` and
-`uv sync --python 3.13 --locked --extra dev --no-install-project`.
-Use the locked environment with the checkout root and src on PYTHONPATH.
-Set O to fresh external scratch. Use this driver contract after registration.
+One Spot VM, two workers, eight shards. Smoke projects 2.466 CPU-hours,
+74 compute minutes. Reserve three hours including setup and verification.
+Check fleet, ledger and cap. Preview on current plans main with
+`python tools/study_vm.py x399-c --hours 3`. Only after authorization and
+assignment repeat with --launch. Wait for ready.txt. Use IAP and private
+storage per guide/study-vm.md. Never publish settings, identifiers or logs.
 
-    export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-    export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+Use lean checkout at D plus `git sparse-checkout add 'tests/canonical/x399/**'`.
+Run `uv sync --python 3.13 --locked --extra dev --no-install-project`.
+Private ENVFILE activates locked environment, PYTHONPATH=src:., fresh
+external output O, LOG beside O, executable snapshot command SNAP and plans
+checkout PLANS. Set OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS,
+VECLIB_MAXIMUM_THREADS and NUMEXPR_NUM_THREADS to 1. Under supervisor PID,
+redirect both streams to LOG.
+
+    source "$ENVFILE"
+    set -e
     nproc --all
-    for s in {1..8}; do
-        if (( s % 2 )); then wait; fi
-        mkdir "$O/$s"
-        python -m tests.studies.x399.study run "$O/$s" "$s" >"$O.$s.log" 2>&1 &
+    for a in 1 3 5 7; do
+      b=$((a+1))
+      mkdir -p "$O/$a" "$O/$b"
+      python -m tests.studies.x399 run "$O/$a" "$a" & x=$!
+      python -m tests.studies.x399 run "$O/$b" "$b" & y=$!
+      wait "$x"
+      "$SNAP"
+      wait "$y"
+      "$SNAP"
     done
-    wait
+    touch "$O.done"
 
-Keep session active. Run the block under a supervisor with PID and external LOG.
-Use `python tools/wait_run.py --pid "$PID" --log "$LOG" --max-minutes 50 --checkpoint-every 30 --checkpoint-cmd "$SNAP"`
-from plans with timeout 3300000 ms until finished. SNAP follows guide/study-vm.md
-Operator steps, archiving only atomic CSVs under O to a unique create-only snapshot
-with SHA256 via attached identity every 30 minutes, after completion and before expiry.
-Operator downloads, verifies archive and contents, pushes checkpoints to x399-checkpoints.
-After preemption use fresh launch label, same platform and D, restore verified directories,
-skip mkdir and run only incomplete indices. Never repeat completed keys. Stop on exceptions.
-Expect 40 files per shard, 100 rows each. Registration owner runs in fresh scratch
-`python -m tests.studies.x399.study merge "$O"/{1..8}` and verifies 32000 unique rows,
-all checks and declared manifest. Preserve red results. Push declared artifacts to
-x399-results, report commit, delete VM and disposable disk on verification, clear snapshots
-after receipt. Apply plan section 5 before release. No old study keys.
+Stay active. Repeat with timeout 3300000 ms until done, or 9 minutes with
+timeout 600000 ms if refused.
+
+    source "$ENVFILE"
+    python "$PLANS/tools/wait_run.py" --pid "$PID" --log "$LOG" --done-file "$O.done" --max-minutes 50 --progress-cmd 'find "$O" -name "*.csv" | wc -l' --checkpoint-every 30 --checkpoint-cmd "$SNAP"
+
+SNAP archives completed CSVs with shard paths and SHA256 to unique create-only
+storage via attached identity. Snapshot before expiry. Verify downloads and
+push from second worktree to x399-study-ckpt with git add -f --sparse.
+After preemption verify deletion, use fresh label, same D and shards.
+Restore verified files into empty O, clear done marker and repeat. Existing
+blocks skip. Stop on errors. Require 75 files of 200 rows per shard.
+Registration owner merges once in fresh external scratch at D with
+`source "$ENVFILE" && python -m tests.studies.x399 merge "$O"`.
+Require 120000 unique rows. Preserve rows.parquet, states.csv, agreement.csv,
+verdicts.csv and manifest even on red. Apply §5. Never change draws or gates.
+Push declared results only to x399-results PR, use git data API on commit_refs.
+Delete VM and disk upon verified receipt. Clear O, done marker, logs, merge
+and snapshot scratch, private environment and storage after results commit.
