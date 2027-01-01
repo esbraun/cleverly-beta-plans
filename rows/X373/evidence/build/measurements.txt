@@ -1,0 +1,30 @@
+Initial timings
+bare fit/default ms, outer/nested us [150.5854085  145.40344767  41.3811      47.34672   ] [161.600998   153.06845367  56.887235    44.74367   ] lower -0.11820876483062577
+loaded fit/default ms, outer/nested us [84.57782783 84.00252583 32.250895   42.701875  ] [  94.049609    210.18521133 3000.72032      29.59477   ] lower 0.008408384952724364
+Final timings
+bare fit/default ms, outer/nested us [77.19399867 72.7463495  25.72472    33.00752   ] [129.4794405  126.29639533  49.20353     44.860605  ] lower 0.3931007397482585
+BLOCK
+loaded fit/default ms, outer/nested us [77.10603767 96.68651317 30.67816    39.330235  ] [  76.26269     153.11590617 2125.929915     30.369685  ] lower -0.15158570219530718
+available 5 MKL True
+libgomp openmp None None 1
+libscipy_openblas openblas pthreads 0.3.31.dev 1
+libgomp openmp None None 1
+libscipy_openblas openblas pthreads 0.3.34.106.0 1
+zero warm walks and covered helpers
+hidden_count failed as required
+first_use failed as required
+default_repaired failed as required
+writer failed as required
+atomic_selection failed as required
+local_roots failed as required
+readiness failed as required
+2.16.0+cpu
+0 [ 0.46498072  0.06260152 -0.0724449   0.97221848]
+1 [ 0.38720396  0.04793286 -0.05738137  0.84679047]
+2 [ 1.20306313  0.45895096 -0.53840117  3.42690527]
+3 [ 0.36063785  0.27026781 -0.9001535   1.68362964]
+4 [-0.26969343  0.21459937 -1.33225188  0.92516523]
+passed
+2.16.0+cpu 3.8.0 4 [1, 1, 1, 4]
+False {('predict', 1, (1, 1, 1, 1)), ('fit', 1, (1, 1, 1, 1))} 0.46498072434211557 (-0.07244490332564768, 0.9722184813963703) []
+True {('predict', 1, (1, 1, 1, 1)), ('fit', 1, (1, 1, 1, 1))} 0.46498072434211557 (-0.07244490332564768, 0.9722184813963703) []

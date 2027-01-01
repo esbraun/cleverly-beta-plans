@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Apply `threads_per_fit` to native libraries that load after the thread controller](scope.md)
-status: plan rev 2 cleared, free to build; statistical
-owner: local builds (plan)
-next: build from [the plan](plan.md), then the independent review of the finished change
+status: built, waiting for independent review; statistical
+owner: local builds (build)
+next: independent review of branch codex/x373 at 18d0c8cb, and the [timing](runner-brief-timing.md) and [memory](runner-brief-memory.md) checks on Google
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: build from [the plan](plan.md), then the independent review of the finishe
 - 2026-12-31: [independent review](independent-plan-review.md) of rev 1, with the real torch: amend. The challenge found that the built-in torch learner loses its limit, that a new thread's first torch call removes the limit, and that overlapping fits leave torch's default wrong. A tried rule closes all three.
 - 2027-01-01: [plan rev 2](plan.md) answers the review ([report](amendment-report.md)).
 - 2027-01-01: [second reading](independent-plan-review-2.md): rev 2 closes every finding on the real torch and MKL. One new major, a limit lost after a learner sets its own count, is repaired in rule 6. Cleared for the build.
+- 2027-01-01: [Built](build-report.md), branch codex/x373 at 18d0c8cb. One gate is open: the slowdown without torch must stay within 2%, and two runs on a shared machine gave lower ends of -11.8% and +39.3%. Three later runs on another machine gave -3.0% to -3.6%. A quiet machine decides, also with torch, which nobody has timed.

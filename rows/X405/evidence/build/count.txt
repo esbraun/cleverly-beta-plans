@@ -1,0 +1,7 @@
+253 613933 13
+learned-rule-fold-covariance 92 2000 1728000
+learned-rule-optimal-regret 38 2000 180000
+few-cluster-arm-means-cross-fitted-ltmle 540  
+refuter-calibration-longitudinal 47 2000 5350
+refuter-calibration-band 4 1000 500
+refuter-sampled 39 1000 61300

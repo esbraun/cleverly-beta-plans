@@ -1,0 +1,125 @@
+FFFFFFFFFFFFF....FF.F..FF...F                                            [100%]
+=================================== FAILURES ===================================
+E   RuntimeError: a non-finite estimate or standard error (rule L4): namespace(psi=0.5, inference='separated_score_plugin', folds=namespace(dropped=True, influence_variance=0.01))
+_learned_rule_fold_covariance_law.py:590: RuntimeError: a non-finite estimate or standard error (rule L4): namespace(psi=0.5, inference='separated_score_plugin', folds=namespace(dropped=True, influence_variance=0.01))
+E   AssertionError: assert True == False
+     +  where True = <function row_passes at 0x7f50e7ac3880>(*('term_necessity', 'no_effect__value__curve_alone'), property                            term_necessity\ncell                 no_effect__value__curve_alone\nrole            ...NaN\nse_ratio_ci_lower                              1.0\nse_ratio_ci_upper                              1.0\ndtype: object)
+     +    where <function row_passes at 0x7f50e7ac3880> = <module 'tests.studies.learned_rule_fold_covariance_properties' from 'learned_rule_fold_covariance_properties.py'>.row_passes
+     +  and   False = bool((29760 and False))
+test_learned_rule_optimal_regret_design.py:409: AssertionError: assert True == False
+E   assert 0.0025318196769255064 == -0.0046827414...2281 ± 1.0e-12
+      
+      comparison failed
+      Obtained: 0.0025318196769255064
+      Expected: -0.004682741444682281 ± 1.0e-12
+test_learned_rule_optimal_regret_design.py:406: assert 0.0025318196769255064 == -0.0046827414...2281 ± 1.0e-12
+E   AssertionError: assert True == False
+     +  where True = <function row_passes at 0x7f50e7ac3880>(*('settled_calibration', 'settled__value'), property             settled_calibration\ncell                      settled__value\nrole                            posi...                    NaN\nse_ratio_ci_lower                    1.0\nse_ratio_ci_upper                    1.0\ndtype: object)
+     +    where <function row_passes at 0x7f50e7ac3880> = <module 'tests.studies.learned_rule_fold_covariance_properties' from 'learned_rule_fold_covariance_properties.py'>.row_passes
+     +  and   False = bool((7920 and False))
+test_learned_rule_optimal_regret_design.py:409: AssertionError: assert True == False
+E   assert 0.0006111645333078952 == -0.0082666177...3904 ± 1.0e-12
+      
+      comparison failed
+      Obtained: 0.0006111645333078952
+      Expected: -0.008266617748083904 ± 1.0e-12
+test_learned_rule_optimal_regret_design.py:406: assert 0.0006111645333078952 == -0.0082666177...3904 ± 1.0e-12
+E   AssertionError: assert True == False
+     +  where True = <function row_passes at 0x7f50e7b94400>(*('regret_coverage',), property                 regret_coverage\ncell                 covariates_2__value\nrole                            posi...                    NaN\nse_ratio_ci_lower                    1.0\nse_ratio_ci_upper                    1.0\ndtype: object)
+     +    where <function row_passes at 0x7f50e7b94400> = <module 'tests.studies.learned_rule_optimal_regret_properties' from 'learned_rule_optimal_regret_properties.py'>.row_passes
+     +  and   False = bool((7920 and False))
+test_learned_rule_optimal_regret_design.py:409: AssertionError: assert True == False
+E   assert 0.0006111645333078952 == -0.0082666177...3904 ± 1.0e-12
+      
+      comparison failed
+      Obtained: 0.0006111645333078952
+      Expected: -0.008266617748083904 ± 1.0e-12
+test_learned_rule_optimal_regret_design.py:406: assert 0.0006111645333078952 == -0.0082666177...3904 ± 1.0e-12
+E   AssertionError: assert True == False
+     +  where True = <function row_passes at 0x7f50e7b94400>(*('allowance_necessity',), property                            allowance_necessity\ncell                 covariates_20__value__no_allowance\nrole  ...io_ci_lower                                   1.0\nse_ratio_ci_upper                                   1.0\ndtype: object)
+     +    where <function row_passes at 0x7f50e7b94400> = <module 'tests.studies.learned_rule_optimal_regret_properties' from 'learned_rule_optimal_regret_properties.py'>.row_passes
+     +  and   False = bool((7840 and False))
+test_learned_rule_optimal_regret_design.py:409: AssertionError: assert True == False
+E   assert 0.003379663291654733 == -0.01440887432528426 ± 1.0e-12
+      
+      comparison failed
+      Obtained: 0.003379663291654733
+      Expected: -0.01440887432528426 ± 1.0e-12
+test_learned_rule_optimal_regret_design.py:406: assert 0.003379663291654733 == -0.01440887432528426 ± 1.0e-12
+E   AssertionError: assert True == False
+     +  where True = <function row_passes at 0x7f50e7b94400>(*('allowance_necessity',), property                          allowance_necessity\ncell                 covariates_20__value__wrong_side\nrole      ..._ratio_ci_lower                                 1.0\nse_ratio_ci_upper                                 1.0\ndtype: object)
+     +    where <function row_passes at 0x7f50e7b94400> = <module 'tests.studies.learned_rule_optimal_regret_properties' from 'learned_rule_optimal_regret_properties.py'>.row_passes
+     +  and   False = bool((7840 and False))
+test_learned_rule_optimal_regret_design.py:409: AssertionError: assert True == False
+E   assert 0.003379663291654733 == -0.01440887432528426 ± 1.0e-12
+      
+      comparison failed
+      Obtained: 0.003379663291654733
+      Expected: -0.01440887432528426 ± 1.0e-12
+test_learned_rule_optimal_regret_design.py:406: assert 0.003379663291654733 == -0.01440887432528426 ± 1.0e-12
+E   AssertionError: assert True == not True
+     +  where True = <function row_passes at 0x7f50e7b94400>(*('allowance_necessity',), property                            allowance_necessity\ncell                 covariates_20__value__no_allowance\nrole  ...io_ci_lower                                   1.0\nse_ratio_ci_upper                                   1.0\ndtype: object)
+     +    where <function row_passes at 0x7f50e7b94400> = <module 'tests.studies.learned_rule_optimal_regret_properties' from 'learned_rule_optimal_regret_properties.py'>.row_passes
+test_learned_rule_optimal_regret_design.py:413: AssertionError: assert True == not True
+E   assert 0.0009456457745049551 == 6.75198094898...e-05 ± 1.0e-12
+      
+      comparison failed
+      Obtained: 0.0009456457745049551
+      Expected: 6.751980948982439e-05 ± 1.0e-12
+test_learned_rule_optimal_regret_design.py:406: assert 0.0009456457745049551 == 6.75198094898...e-05 ± 1.0e-12
+E   AssertionError: assert True == False
+     +  where True = <function row_passes at 0x7f50e7b94400>(*('allowance_necessity',), property                            allowance_necessity\ncell                 covariates_20__value__no_allowance\nrole  ...io_ci_lower                                   1.0\nse_ratio_ci_upper                                   1.0\ndtype: object)
+     +    where <function row_passes at 0x7f50e7b94400> = <module 'tests.studies.learned_rule_optimal_regret_properties' from 'learned_rule_optimal_regret_properties.py'>.row_passes
+     +  and   False = bool((0))
+test_learned_rule_optimal_regret_design.py:409: AssertionError: assert True == False
+E   assert 0.9193372670810946 == -1.0 ± 1.0e-12
+      
+      comparison failed
+      Obtained: 0.9193372670810946
+      Expected: -1.0 ± 1.0e-12
+test_learned_rule_optimal_regret_design.py:406: assert 0.9193372670810946 == -1.0 ± 1.0e-12
+E   assert -0.92 == -1.0 ± 1.0e-12
+      
+      comparison failed
+      Obtained: -0.92
+      Expected: -1.0 ± 1.0e-12
+test_learned_rule_optimal_regret_design.py:406: assert -0.92 == -1.0 ± 1.0e-12
+E   AssertionError: assert True == not True
+     +  where True = <function row_passes at 0x7f50e7b94400>(*('allowance_necessity',), property                            allowance_necessity\ncell                 covariates_20__value__no_allowance\nrole  ...io_ci_lower                                   1.0\nse_ratio_ci_upper                                   1.0\ndtype: object)
+     +    where <function row_passes at 0x7f50e7b94400> = <module 'tests.studies.learned_rule_optimal_regret_properties' from 'learned_rule_optimal_regret_properties.py'>.row_passes
+test_learned_rule_optimal_regret_design.py:413: AssertionError: assert True == not True
+E   assert 0.019114302448341225 == 0.00154458726...5333 ± 1.0e-12
+      
+      comparison failed
+      Obtained: 0.019114302448341225
+      Expected: 0.0015445872692745333 ± 1.0e-12
+test_learned_rule_optimal_regret_design.py:406: assert 0.019114302448341225 == 0.00154458726...5333 ± 1.0e-12
+E   assert 0.018420898287684784 == 0.00033558516...3846 ± 1.0e-12
+      
+      comparison failed
+      Obtained: 0.018420898287684784
+      Expected: 0.00033558516555853846 ± 1.0e-12
+test_learned_rule_optimal_regret_design.py:406: assert 0.018420898287684784 == 0.00033558516...3846 ± 1.0e-12
+================================ lean checkout =================================
+15315 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ============================
+FAILED tests/unit/test_learned_rule_fold_covariance_design.py::test_withheld_reader
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[curve-27400-30000-240-0-summary]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[curve-27400-30000-240-0-accounting]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[settled-7801-8000-80-0-summary]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[settled-7801-8000-80-0-accounting]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[band-7801-8000-80-0-summary]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[band-7801-8000-80-0-accounting]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[without-7268-8000-160-0-summary]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[without-7268-8000-160-0-accounting]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[wrong-7268-8000-160-0-summary]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[wrong-7268-8000-160-0-accounting]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[without-7281-7992-8-8-summary]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[without-7281-7992-8-8-accounting]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[without-0-7992-7992-8-summary]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[without-0-7992-7992-8-accounting]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[settled-0-8000-8000-0-accounting]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[without-7137-8000-160-0-summary]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[without-7137-8000-160-0-accounting]
+FAILED tests/unit/test_learned_rule_optimal_regret_design.py::test_withheld_endpoints[band-7647-8000-160-0-accounting]
+19 failed, 10 passed, 78 deselected in 1.35s
