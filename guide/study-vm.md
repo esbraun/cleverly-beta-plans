@@ -29,16 +29,20 @@ the brief to the coordinator for an equipped runner. Keep public CI offline.
   billed. Billing data lags, storage and transfers cost extra, and direct launches bypass the
   reservation. [Google spend caps](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
   do not cover these resources. **There is no guaranteed dollar ceiling.**
-- Use only [the launcher](../tools/study_vm.py). It estimates the Pacific
-  month's spend at USD 0.13 per VM-hour and refuses a wave that could pass the cap. Finished
+- Before the first timing reservation, **all operators** must update [the launcher](../tools/study_vm.py)
+  from plans main and retire every older copy, including those used for Spot waves. Older copies
+  price even existing timing reservations as Spot. Use only the current launcher. It estimates the Pacific
+  month's spend at USD 0.13 per Spot hour and USD 0.42 per timing hour. It refuses waves over the cap. Finished
   VMs count the hours they ran, from the cloud's own start and delete records. Running VMs and
-  the new wave count every hour requested, and so does a finished VM whose records are missing.
-  A VM that was never created counts zero. The estimate is not the bill, so check billing
+  the new wave count every hour requested, and so does a finished VM whose records are missing or ambiguous.
+  A confirmed failed insert with no conflicting history counts zero. The estimate is not the bill, so check billing
   privately when it nears the cap. One conditional write to a shared ledger records each wave
   before creation. After Eric's yes to a higher cap, the operator sets `cap_usd` in the private
   settings and removes it at the month's end. Preview each wave and allow for later ones. Avoid crossing the month boundary.
   If blocked or a launch partly fails, inspect existing VMs, disks and reservations privately.
   Never clear the lock, retry blindly or bypass the limit. Return unstarted work to the row.
+- A [timing run](#cost-policy) is the one exception to the next line: one on-demand VM, up to 24 hours,
+  estimated at USD 0.42 per VM-hour.
 - Each VM is a Spot `c3d-standard-8`: 8 vCPUs, 32 GiB RAM and a disposable 40 GB boot disk.
   The requested limit (1–12 hours) deletes the VM and disk. A Spot preemption or a budget stop
   can end it earlier. Use a unique, non-sensitive run label for each attempt and keep artifacts
@@ -49,7 +53,10 @@ the brief to the coordinator for an equipped runner. Keep public CI offline.
 The aim is the most study work per dollar while staying under the [monthly cap](#access-and-cost). Google is used
 only when [Where a study runs](studies.md#where-a-study-runs) sends a study here.
 
-- **Spot only.** Spot capacity costs about a third of on-demand. Never launch on-demand VMs.
+- **Spot only, except a timing run.** Spot capacity costs about a quarter of on-demand. A run whose result is the
+  CPU time itself, and which cannot be split or resumed on another machine, takes one on-demand VM:
+  `--timing` on the launcher. Preemption would lose it. The flag also gives the VM one thread per core, so the run
+  sees 4 CPUs on 4 whole cores. The row's plan says why it needs this. Nothing else uses `--timing`.
   Spot prices can change, so the operator re-prices the machine type from the billing catalog
   whenever the template changes and raises `RATE` in the launcher if one VM-hour costs more
   than USD 0.12 all in (machine, boot disk and external address).
@@ -70,8 +77,8 @@ only when [Where a study runs](studies.md#where-a-study-runs) sends a study here
   the hours it ran are charged. Snapshot at least every hour (every 30 minutes on runs longer than six hours).
   Resume the shard from its latest verified snapshot on a fresh attempt label with the same
   template. When the zone has no Spot capacity, retry another zone of the same region with
-  `--zone`. A started shard [keeps its index and split](studies.md#where-a-study-runs). After two
-  preemptions tell the row thread.
+  `--zone` and a fresh label after checking the fleet and ledger. A started shard
+  [keeps its index and split](studies.md#where-a-study-runs). After two preemptions tell the row thread.
 - **Nothing standing.** No static addresses, NAT, persistent disks or idle VMs. The artifact
   bucket deletes snapshots after 30 days, so download and push results promptly. Download only
   the declared results, to keep egress small.
