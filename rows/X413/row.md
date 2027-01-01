@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: first two parts built on codex/x413 (be5b4277), nothing new is shown yet; waits for X385; statistical
+status: parts 1 and 2 built on codex/x413 (be5b4277), part 2 reviewed and sent back once; waits for X385; statistical
 owner: cloud thread "Plan named cautions for results"
-next: review part 2 and answer the four questions of its [report](build-report-2.md); part 3 is being built
+next: repair part 2 by its [review](build-review-2.md) (1 blocker, 6 majors, 3 minors), then the study `caution_counts` on Google; part 3 is being built
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: review part 2 and answer the four questions of its [report](build-report-2
 - 2026-12-31: text comparison done, its points corrected. The screens ran again with each count exactly as the plan defines it. No conclusion moved. `heavy_tail` names no check command, after X412's rev 2.
 - 2026-12-31: X338 asked for two cautions on limits. A shown interval with a reach of 0.65 or more gets `limits_bind`, now said for longitudinal fits and coefficients. Few followers under a limit gets no caution of its own and is listed as a known limit.
 - 2027-01-01: [part 2](build-report-2.md) is built: readings are collected on every route, and 265 replayed cases do not change. The study of the counts is written, its design waits for review, and no registered key was drawn.
+- 2027-01-01: part 2 [reviewed](build-review-2.md): 1 blocker (`TMLE` reads the calibrated chances, so the overlap count is silent on the laws it is for), 6 majors, 3 minors. The four questions are answered there. The study's design is cleared with two changes, and runs after the repair.

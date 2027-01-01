@@ -1,0 +1,6 @@
+TMLE                   half    880.3 shift  0.465 limit  0.138 on the estimate []
+   plan's script on it 1275.1 1.478
+AdaptiveIPTW default   half   1032.7 shift  0.108 limit  0.000 on the estimate []
+AdaptiveIPTW one_step  half   1275.1 shift  1.852 limit  4.553 on the estimate ['limits_bind', 'poor_overlap']
+DRTMLE                 half   1275.1 shift  1.593 limit  3.596 on the estimate ['limits_bind', 'poor_overlap']
+LTMLE one visit        half   1275.1 shift  1.853 limit  4.581 on the estimate ['poor_overlap', 'limits_bind', 'limits_bind']
