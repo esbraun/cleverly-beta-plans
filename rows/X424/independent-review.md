@@ -4,7 +4,7 @@ Library: 12affa5e, repaired in `1896c2c5` on `claude/project-thread-xc31t1`. The
 
 ## Verified, no finding
 
-- **The rule.** [My own calculation](independent-plan-review/targeted.py) gives the library's PAF limits to 6e-14 on 140 fits in `extrap`, `few`, `ref_p2` and `refshift`: in sample, with 5 folds, and with a shrunk outcome model ([limits.py](evidence/review/limits.py)). In 25 of them the withdrawn formula gives other limits, so the check can tell the two apart.
+- **The rule.** [My own calculation](independent-plan-review/targeted.py) gives the library's PAF limits to 6e-14 on 170 fits in `extrap`, `few`, `ref_p2` and `refshift`: in sample, with 5 folds, and with a shrunk outcome model ([limits.py](evidence/review/limits.py)). In 25 of them the withdrawn formula gives other limits, so the check can tell the two apart.
 - **Averaged folds.** For fits that average the folds' own estimates I counted over all prefixes, with unequal weights ([folds.py](evidence/review/folds.py)). All 120 fits agree to 5e-14, and 37 of them have a positive addition.
 - **`observed_variance`** adds the same amount to both returns. That is right: without a tilt there is no separate exact part, and the largest of slope and change is paid once per arm.
 - **Mutations.** The builder's twelve fail again on the repaired code. Four more of mine fail too: no compensation in the sums, a direction kept though one fold rejects it, an untouched fold left out of the average, and the guard at zero.
