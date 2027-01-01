@@ -26,9 +26,9 @@ timezone data, Git write access, GNU tools and the private project mount. If mis
 Use a clean, dedicated plans checkout on reviewed main with both output paths in scope. Keep this operator shell open at its root.
 Stop on any failed command unless a recovery is specified. Never copy credentials to the VM.
 Confirm all operators have retired old launchers. Check the current Pacific month's **billed spend before launch**.
-At USD 40 reported spend a workflow stops every running VM and blocks launches. Allow for billing lag,
-other jobs, storage, transfers and this USD 10.08 reservation. Defer if at risk. Respect the shared USD 50 cap,
-any hold or lock and the three-VM fleet limit.
+At the reported spend named in [the VM guide](../../guide/study-vm.md#access-and-cost) a workflow stops every
+running VM and blocks launches, which would end this run. Allow for billing lag, other jobs, storage, transfers
+and this USD 10.08 reservation. Defer if at risk. Respect the guide's cap and fleet limit, and any hold or lock.
 
 ```bash
 umask 077
