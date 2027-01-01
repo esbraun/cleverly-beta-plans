@@ -1,0 +1,6 @@
+oracle 1 0 True 1.11e-15 1.11e-15
+base 1 16 True 0.2536 3.048e-12
+guard 1 17 True 0.2536 1.335e-12
+oracle 2 0 True 6.883e-15 6.883e-15
+base 2 21 True 0.3095 4.901e-13
+guard 2 21 True 0.3095 4.901e-13
