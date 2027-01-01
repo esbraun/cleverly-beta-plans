@@ -185,9 +185,20 @@ def main():
             raise SystemExit("Budget lock or control state unavailable. Do not launch")
 
     check()
-    template = cloud("compute", "instance-templates", "describe", cfg["template"], "--format=value(id)")
-    if template != cfg["template_id"]:
+    # A Spot template is also marked preemptible, and `instances create` cannot take that back, so on-demand
+    # machines need a template of their own.
+    key = "timing_template" if args.timing else "template"
+    if not cfg.get(key) or not cfg.get(key + "_id"):
+        raise SystemExit(f"No {key} in the private settings. See guide/study-vm.md")
+    template = json.loads(cloud("compute", "instance-templates", "describe", cfg[key],
+                                "--format=json(id,properties.scheduling)"))
+    if str(template["id"]) != cfg[key + "_id"]:
         raise SystemExit("Template changed. Recheck the cost and runtime limits")
+    # The id says which template this is, not what it costs: swapped settings would book the wrong price.
+    scheduling = template["properties"]["scheduling"]
+    kind = scheduling.get("provisioningModel"), bool(scheduling.get("preemptible"))
+    if kind != (("STANDARD", False) if args.timing else ("SPOT", True)):
+        raise SystemExit(f"The {key} in the private settings is the wrong kind of machine. Do not launch")
     generation = cloud("storage", "objects", "describe", ledger, "--format=value(generation)")
     if not generation.isdigit():
         raise SystemExit("Missing reservation generation")
@@ -212,7 +223,7 @@ def main():
         print("Hours reserved. Inspect the fleet before retrying any failed launch.", flush=True)
         check()
         cloud("compute", "instances", "create", *names, "--zone=" + zone,
-              "--source-instance-template=" + cfg["template"],
+              "--source-instance-template=" + cfg[key],
               f"--max-run-duration={args.hours}h", "--instance-termination-action=DELETE",
               *(["--provisioning-model=STANDARD", "--maintenance-policy=MIGRATE", "--threads-per-core=1"]
                 if args.timing else []),
