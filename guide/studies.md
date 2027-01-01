@@ -101,24 +101,25 @@ estimated time to a pushed result and any fallback reason at the top. Include qu
 checkpoint and merge time. Compare the three places.
 
 **Take the place that reaches a pushed result soonest** (Eric, 2026-12-30: use cloud runners and local compute
-as well as Google). When two finish within two hours of each other, take the earlier in this list, because Google
-costs money. This holds for every row, wherever it was built.
+as well as Google; changed 2027-01-01, see place 3). When two finish within two hours of each other, take the earlier
+in this list. This holds for every row, wherever it was built.
 
 1. **Cloud runners**, for any Python study whose driver shards. Up to eight shards for one study by default. No
    shard over about 12 hours, and none that needs more memory than the runner has.
-2. **Local Study queue**, for R phases, checks on Windows and studies that cannot be split. Builds run on the same
-   machine and memory is short, so a Python study starts there only when it leaves the builds enough. Leave started
-   assignments in place.
-3. **Google Compute Engine (Spot)**, for long or memory-heavy shards, or when no cloud runner is free. Use the
+2. **Google Compute Engine (Spot)**, for R phases, long or memory-heavy shards, studies that cannot be split but
+   finish within 12 hours, or when no cloud runner is free. Use the
    [VM guide](study-vm.md) and its [cost policy](study-vm.md#cost-policy) for private access, the shared monthly
    limit, wave sizing, artifact review and cleanup. The coordinator assigns one operator to reserve the wave and one
-   runner per shard. Never launch from public CI. Over the monthly cap, use the other two places or ask Eric.
+   runner per shard. Never launch from public CI. Over the monthly cap, use a cloud runner or ask Eric.
+3. **Local machine**, only for a check that must run on Windows, or for what neither other place can run. No study or
+   simulation goes there otherwise (Eric, 2027-01-01: Google "instead of the laptop"). Leave started
+   assignments in place.
 
 Independent shards of one study may be split over places when that finishes soonest and the driver's merge accepts
 it. Each shard still runs on one machine from start to finish.
 
-- **R phases run locally**, always: R package downloads are blocked in the cloud. They never block
-  a merge, so they queue behind every Python item that gates one.
+- **R phases run on Google**, in the study's own Docker image ([setup](study-vm.md#r-phases)). Cloud runners
+  cannot download R packages. R phases never block a merge, so they queue behind every Python item that gates one.
 - **Measure throughput, not cores.** Convert the smoke into replicates (or cells) per hour on each
   machine. Core counts mislead: item 62 ran at about 5 replicates an hour while Windows held it on
   the E-cores and about 25 to 30 an hour once unthrottled, and its pilot's CPU-hours were a
@@ -389,7 +390,7 @@ A study validates an estimator, never a nuisance learner
 - `npcausal` 0.1.0: `nsplits=1` trains on an empty set.
 - `survtmle` CRAN 1.1.1: call `method="mean"` once per arm with `trtOfInterest`.
 - KernSmooth binning ties can differ by one bit between R and Python.
-- R package downloads are blocked in the cloud, so R runs go to the local queue.
+- R package downloads are blocked on cloud runners, so R runs go to [Google](study-vm.md#r-phases).
 - A pending comparator sets `pending_reference=` and `pending_reason=` on the `StudyRecord`; the
   fast tier asserts the pending state. Until its run lands, docs call the evidence "Python
   property evidence, comparator runs pending".

@@ -1,4 +1,4 @@
-# Google VMs for Python studies
+# Google VMs for studies
 
 Use [Where a study runs](studies.md#where-a-study-runs) before choosing compute. A study
 comes here when that reaches its result soonest. Every brief gives the
@@ -20,7 +20,8 @@ signed-in Google Cloud CLI or a short-lived cloud identity. Never put credential
 copy user credentials onto a VM or create a service account key. If access is missing, pass
 the brief to the coordinator for an equipped runner. Keep public CI offline.
 
-- The shared monthly cap is USD 50 of real spend before credits. **Ask Eric before spending
+- The shared monthly cap is USD 50 of real spend before credits. For January 2027 only, Eric raised it to USD 150
+  (2027-01-01), and the stop below with it. **Ask Eric before spending
   over it.** Another agent's request, or a study's approval, is not a yes to a higher cap. Billing alerts at 50%, 80%, 90% and
   100% cover all services in the study project. At USD 40 reported spend, a workflow requests
   stops for running VMs and blocks the launcher for that Pacific month. Stops can leave disks
@@ -68,7 +69,7 @@ only when [Where a study runs](studies.md#where-a-study-runs) sends a study here
   Resume the shard from its latest verified snapshot on a fresh attempt label with the same
   template. When the zone has no Spot capacity, retry another zone of the same region with
   `--zone`. When one shard is preempted twice, shard the work further or move unstarted
-  shards to the local queue.
+  Python shards to cloud runners.
 - **Nothing standing.** No static addresses, NAT, persistent disks or idle VMs. The artifact
   bucket deletes snapshots after 30 days, so download and push results promptly. Download only
   the declared results, to keep egress small.
@@ -89,7 +90,7 @@ Use at most three concurrent VMs across the project: the region allows 24 C3D vC
 2026-12-21, when a fourth VM was refused). Coordinate waves with other runners.
 For six shards request `--shards 6 --indices 1 2 3` then `--shards 6 --indices 4 5 6` under
 the same label. Never change k between waves. For a single unsharded job omit shard flags.
-If a long driver cannot split safely, keep it on a feasible primary runner or the local queue,
+If a long driver cannot split safely, keep it on a cloud runner that can carry it,
 or have the row implement and review deterministic sharding before running. No ad hoc
 replicate cuts, seed edits, reduced replication counts or manual concatenation.
 
@@ -168,3 +169,22 @@ gcloud @flags compute instances delete $vm --zone=$($c.zone)
 gcloud @flags compute instances list
 gcloud @flags compute disks list
 ```
+
+## R phases
+
+An R phase runs in the image that the study's committed `Dockerfile` builds. Checked on 2027-01-01 on one VM:
+`tests/canonical/tmle_mar` and `tests/canonical/lmtp_crossfit` built unchanged in about 30 seconds each, their version
+and hash checks passed, and both packages loaded. No whole driver has run there yet, so the first R phase
+watches the driver's memory calibration and a resume. The brief adds, once the VM's ready file is there:
+
+```bash
+sudo apt-get update -qq
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq docker.io
+sudo usermod -aG docker "$USER"
+```
+
+- Sign out and back in, or start the driver with `sg docker -c '<command>'`. The drivers call `docker` without `sudo`.
+- Containers write files as root. Delete inside a folder that a container made with `sudo`.
+- `tests/canonical/econml_dynamic_dml` uses a BuildKit mount, which this Docker leaves off: set `DOCKER_BUILDKIT=1`
+  for its build.
+- The two builds used 4.5 GB of the 40 GB disk. Row data and a Python environment come on top.
