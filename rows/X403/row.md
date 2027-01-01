@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Report no interval for one split of a repeated fit](scope.md)
-status: plan rev 2 cleared by its independent review; ready to build; statistical
-owner: local builds (plan)
-next: build from [rev 2](plan.md), then the independent review of the finished change
+status: built, waiting for independent review; statistical
+owner: local builds (build)
+next: independent review of branch codex/x403 at 2a572f1a
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: build from [rev 2](plan.md), then the independent review of the finished c
 - 2026-12-31: kept by the owner's choice of [cautions](../../guide/cautions.md), and smaller: one split of a repeated fit shows no interval. No label work. X391, which its plan cites, merged into [X413](../X413/scope.md): its interval stays and carries a caution, so nothing is withheld there.
 - 2027-01-01: [Checked all five findings](independent-plan-review-check.md). Rev 2 includes structural splits, spread scales and the X413 handoff.
 - 2027-01-01: The [independent review](independent-plan-review.md) read the amendment and cleared rev 2, 0/0/0.
+- 2027-01-01: [Built](build-report.md), joined with main f53face3, branch codex/x403 at 2a572f1a. The last commit changes tests only: eight newer tests of main read interval fields from the public split records and now read the full ones.
