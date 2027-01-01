@@ -1,0 +1,4 @@
+..x.                                                                     [100%]
+=========================== short test summary info ============================
+XFAIL test_estimator_invariances.py::test_invariance[dose_response-Z] - X421 dose edges
+3 passed, 135 deselected, 1 xfailed in 7.96s
