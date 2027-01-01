@@ -1,0 +1,12 @@
+hazard_dose__V__kept silent 0.0 0.982 True
+hazard_dose__V__kept varies 0.0 0.0 True
+hazard_dose__V__kept classes 0.0 0.38082 True
+hazard_dose__V__kept bystander 0.0 0.0 True
+hazard_dose__V__kept coverage -0.00417 0.98863 True
+hazard_dose__V__today control -0.00833 0.88327 True
+hazard_causes__V_apart__kept silent 0.0 0.97267 True
+hazard_causes__V_apart__kept varies 0.0 0.0 True
+hazard_causes__V_apart__kept classes 0.0 0.46263 True
+hazard_causes__V_apart__kept bystander 0.0 0.0 True
+loss_nodes__d__kept loss 0.0 0.0035 True
+loss_nodes__V__kept loss 0.0 0.041 True

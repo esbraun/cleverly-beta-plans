@@ -1,0 +1,6 @@
+learned-rule-fold-covariance 11200 65 Counter({None: 11162, 'separated_score_plugin': 38})
+same name Counter({(True, 'separated_score_plugin'): 22})
+65 Counter({'True shown': 43, 'True hidden too: separated_score_plugin': 22})
+matches fold-off.out False
+same by draw True
+same by block True

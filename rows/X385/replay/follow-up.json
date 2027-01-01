@@ -1,6 +1,7 @@
 {
   "studies": [
-    "learned-rule-fold-covariance"
+    "learned-rule-fold-covariance",
+    "learned-rule-optimal-regret"
   ],
   "cpu_hours": 40
 }

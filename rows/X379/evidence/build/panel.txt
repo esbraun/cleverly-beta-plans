@@ -1,0 +1,58 @@
+Haswell
+[(None, 1), ('Haswell', 1), ('Haswell', 1)]
+tiny ('recovered', np.float64(2.220446049250313e-16))
+one ('complete or quasi-complete separation on positive-weight rows', 0)
+five ('recovered', np.float64(3.9898639947466563e-16))
+cut ('complete or quasi-complete separation on positive-weight rows', 0)
+quasi ('complete or quasi-complete separation on positive-weight rows', 0)
+narrow ('the fitted polynomial is unresolved at the rounding scale of the input predictions', 0)
+edge -13.75 0.1 ('recovered', np.float64(5.551115123125783e-16))
+edge -13.75 0.001 ('recovered', np.float64(3.3306690738754696e-16))
+edge 13.75 0.1 ('the fitted polynomial is unresolved at the rounding scale of the input predictions', 0)
+edge 13.75 0.001 ('the fitted polynomial is unresolved at the rounding scale of the input predictions', 0)
+edge 13 0.1 ('recovered', np.float64(3.3306690738754696e-16))
+edge 13 0.001 ('the fitted polynomial is unresolved at the rounding scale of the input predictions', 0)
+fold 0.001 ('recovered', np.float64(4.440892098500626e-16))
+fold 0.01 ('recovered', np.float64(3.3306690738754696e-16))
+origin d1 ('same', 0)
+0 0.1 200 0 0
+0 0.3 200 0 0
+0 1 200 0 0
+-4 0.1 102 98 6.661338147750939e-16
+-4 0.3 197 3 4.718447854656915e-16
+-4 1 200 0 0
+-7 0.1 0 200 1.1102230246251565e-15
+-7 0.3 179 21 8.881784197001252e-16
+-7 1 200 0 0
+-9 0.1 0 200 9.992007221626409e-16
+-9 0.3 154 46 6.661338147750939e-16
+-9 1 200 0 0
+Sandybridge
+[(None, 1), ('Sandybridge', 1), ('Sandybridge', 1)]
+tiny ('recovered', np.float64(2.220446049250313e-16))
+one ('complete or quasi-complete separation on positive-weight rows', 0)
+five ('recovered', np.float64(4.614364446098307e-16))
+cut ('complete or quasi-complete separation on positive-weight rows', 0)
+quasi ('complete or quasi-complete separation on positive-weight rows', 0)
+narrow ('the fitted polynomial is unresolved at the rounding scale of the input predictions', 0)
+edge -13.75 0.1 ('recovered', np.float64(1.5543122344752192e-15))
+edge -13.75 0.001 ('recovered', np.float64(3.3306690738754696e-16))
+edge 13.75 0.1 ('the fitted polynomial is unresolved at the rounding scale of the input predictions', 0)
+edge 13.75 0.001 ('the fitted polynomial is unresolved at the rounding scale of the input predictions', 0)
+edge 13 0.1 ('recovered', np.float64(3.3306690738754696e-16))
+edge 13 0.001 ('the fitted polynomial is unresolved at the rounding scale of the input predictions', 0)
+fold 0.001 ('recovered', np.float64(4.440892098500626e-16))
+fold 0.01 ('recovered', np.float64(2.3592239273284576e-16))
+origin d1 ('same', 0)
+0 0.1 200 0 0
+0 0.3 200 0 0
+0 1 200 0 0
+-4 0.1 83 117 8.881784197001252e-16
+-4 0.3 194 6 3.3306690738754696e-16
+-4 1 200 0 0
+-7 0.1 0 200 9.992007221626409e-16
+-7 0.3 164 36 6.661338147750939e-16
+-7 1 200 0 0
+-9 0.1 0 200 1.1102230246251565e-15
+-9 0.3 130 70 1.1102230246251565e-15
+-9 1 200 0 0

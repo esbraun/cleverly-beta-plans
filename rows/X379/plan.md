@@ -1,5 +1,5 @@
 # X379 — Recover finite polynomial propensity fits
-Rev 2, 2026-12-31. Ready to build. [Amendment checks](independent-plan-review-check.md).
+Rev 2, 2026-12-31. Cleared to build ([reading](independent-plan-review-repeat.md)). [Amendment checks](independent-plan-review-check.md).
 
 ## 0. Sources read
 
@@ -176,7 +176,7 @@ or distinguish a separated cut with score 5.55e−19 (`score.py`).
   ones. `inference/bootstrap.py:21,177-211` counts failed draws. Preserve both policies.
 
 **4. Stop.** No merge if a separated case is accepted, a raw success
-moves, a previously available ordinary result or supported interval disappears, a stack
+moves, a previously available ordinary result or interval disappears, a stack
 fails the independent curve check, or either kernel still misses a finite scope case.
 Return the paired witness for independent challenge. No tolerance tuning or label change
 to pass it. A second failed rule or need for new theory goes to the owner.
@@ -351,8 +351,8 @@ Update the module, fit and diagnostics docstrings and
 `docs/technical-reference/nuisance-learners.md:242-248,451` with the weighted retry,
 separation and conditional diagnostics. Explain cancellation in expanded coefficients,
 direct users to `predict` or `predict_proba` and document saved (m,s,b). Users choose
-and validate nuisances. Link that page's validation tools and explain the limits of
-estimator labels. Update `docs/technical-reference/collaborative-tmle.md:1066,1350-1369`
+and validate nuisances. Link that page's validation tools. Write no new sentence on a
+support label (`guide/cautions.md` §5). Update `docs/technical-reference/collaborative-tmle.md:1066,1350-1369`
 with the coordinate identity, failure cases and effects on retained candidates and draws.
 Under `docs/technical-reference/method-evidence/` update
 `outcome-adaptive-per-arm-c-tmle-parametric.md` and its `-crossfit.md` and

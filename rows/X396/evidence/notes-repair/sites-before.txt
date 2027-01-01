@@ -1,0 +1,37 @@
+_estimates.py
+480 note 'cluster_population'
+525 note 'regret_allowance'
+717 notes assignment
+751 notes.append(note('no_inference', ' '.join(sentences)))
+751 note 'no_inference'
+811 notes.append(note('experimental', ' '.join(sentences)))
+811 note 'experimental'
+814 notes.append(note('outcome_assumption', text))
+814 note 'outcome_assumption'
+817 notes.append(population)
+825 notes.append(note(code, f'{_names(ruled)}: {text}'))
+825 note code
+838 notes.append(note('spread_scale', ' '.join(sentences)))
+838 note 'spread_scale'
+845 notes.append(note('interval_scale', vocabulary.NOTE_TEXTS['interval_scale'].fo
+846 note 'interval_scale'
+852 notes.append(note('skew_widened', f'For {_names(static_rr)}, few rows of one a
+853 note 'skew_widened'
+876 notes.append(note('skew_widened', vocabulary.NOTE_TEXTS[text].format(names=_na
+877 note 'skew_widened'
+892 notes.append(note('curve_t', ' '.join(sentences)))
+892 note 'curve_t'
+897 notes.append(note('mover', vocabulary.NOTE_TEXTS['mover'].format(names=_names(
+897 note 'mover'
+907 notes.append(_regret_note(allowed))
+912 notes.append(note('regret_copied', vocabulary.NOTE_TEXTS['regret_copied'].form
+913 note 'regret_copied'
+920 notes.append(note('t_reference', replicate if replicate is not None else vocab
+921 note 't_reference'
+__init__.py
+233 Note code
+286 notes assignment
+297 notes assignment
+366 notes assignment
+371 _Parts(title=title, header=tuple(((str(label), str(value)) for label, value in
+loop codes ['policy_tie', 'one_sided_rule', 'one_treatment_rule']

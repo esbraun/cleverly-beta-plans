@@ -1,8 +1,0 @@
-empty8_declared  usable 200/200 true coverage 0.610 | extra worlds in 1.00 | coverage where none: nan (n=0) | median people, followers in the group: [97.0, 0.0]
-group4_65        usable 200/200 true coverage 0.385 | extra worlds in 1.00 | coverage where none: nan (n=0) | median people, followers in the group: [240.0, 2.0]
-group4_35        usable 200/200 true coverage 0.775 | extra worlds in 1.00 | coverage where none: nan (n=0) | median people, followers in the group: [241.0, 2.0]
-group2_declared  usable 200/200 true coverage 0.680 | extra worlds in 1.00 | coverage where none: nan (n=0) | median people, followers in the group: [84.0, 1.0]
-group0.4         usable 200/200 true coverage 0.760 | extra worlds in 1.00 | coverage where none: nan (n=0) | median people, followers in the group: [23.5, 0.0]
-group1_declared  usable 200/200 true coverage 0.830 | extra worlds in 0.99 | coverage where none: 1.000 (n=1) | median people, followers in the group: [40.0, 1.0]
-rare_events      usable 194/200 true coverage 0.979 | extra worlds in 1.00 | coverage where none: nan (n=0) | median people, followers in the group: [652.5, 33.0]
-ratio_near1      usable 192/200 true coverage 0.974 | extra worlds in 1.00 | coverage where none: nan (n=0) | median people, followers in the group: [248.0, 32.0]

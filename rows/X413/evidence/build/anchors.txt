@@ -1,0 +1,148 @@
+inference/influence.py 2385 -> 2442 class ParameterEstimate:
+inference/influence.py 3980-4131 -> 4243-4394 summary = replace(summary, diagnostic=True, withheld=True)
+inference/influence.py 526-545 -> 530-549 # outcome by chance. Always adding the bound inflated SEs even at ordinary risks.
+estimators/tmle.py 6215 -> 6219 note = (
+estimators/tmle.py 7411 -> 7418 conditions.append(
+estimators/tmle.py 7620 -> 7627 conditions.append(
+estimators/_arm_leverage.py 101 -> 101 UNCORRECTED_ARM_REASON = (
+estimators/_arm_leverage.py 932 -> 932 label="experimental",
+estimators/_arm_leverage.py 1272 -> 1272 kept = support.label == "experimental"
+estimators/_arm_leverage.py 1384 -> 1384 experimental_for(estimate.support._ordinary, rows)
+estimators/iptw.py 2306 -> 2372 support = experimental_for(out[name].support, reason)
+estimators/ctmle.py 1195 -> 1195 conditions.append(
+estimators/drtmle.py 2085 -> 2085 conditions.append(
+estimators/mediation.py 380-406 -> 380-406 if bound is not None and n is not None:
+estimators/mediation.py 700 -> 704 support = combine_support([*inputs, Support("experimental", reason, ("X5",))])
+estimators/dose_response.py 1470-1560 -> 1470-1560 declared, measured = distinct_texts(support_floor, DEFAULT_SUPPORT_FLOOR, spec="g")
+estimators/atmle_result.py 860 -> 860 "experimental",
+estimators/ep.py 985 -> 985 return "experimental", " ".join(reasons)
+estimators/base.py 441 -> 441 label="experimental",
+estimators/base.py 2466 -> 2470 experimental_for(
+longitudinal/estimator.py 3589 -> 3623 return Support(
+longitudinal/estimator.py 5550-5953 -> 5597-6000 #: so take the sparse-history label (:func:`sparse_history_labels`).
+longitudinal/estimator.py 5568 -> 5615 def sparse_history_labels(
+longitudinal/structural.py 1294 -> 1294 support=experimental_for(estimate.support, note),
+survival/result.py 209-608 -> 209-608 RATIO_REASON: Final[str] = (
+survival/longitudinal_result.py 113-384 -> 113-384 JUMP_BOUND_REASON: Final[str] = (
+inference/results.py 1068 -> 1076 support = experimental_for(support, own.note)
+inference/results.py 2415-2456 -> 2643-2684 if provisional.label == "supported":
+inference/results.py 2592 -> 2820 if record.label == "experimental":
+inference/results.py 2943-2959 -> 3171-3187 if experimental_reason is not None and support.label == "experimental":
+inference/multiplier.py 597 -> 597 prefix: support.label,
+effect_curves.py 1549 -> 1549 SCORE_REASONS: Final[Mapping[str, str]] = {
+effect_curves.py 2916-2927 -> 2924-2935 estimates[label] = replace(item, support=experimental_for(item.support, reason))
+targeting_curves.py 176 -> 176 REASONS: Final[Mapping[str, str]] = {
+targeting_curves.py 1920 -> 1920 self.columns["band_support"][index] = support.label
+methods.py 2830 -> 2830 _ATMLE_UNREAD_REASONS: dict[str, str] = {
+methods.py 3122 -> 3122 _DOSE_RESPONSE_UNREAD_REASONS: dict[str, str] = {
+methods.py 3278 -> 3278 _MEDIATION_UNREAD_REASONS: dict[str, str] = {
+study.py 8023 -> 8023 def available_methods(self) -> MethodAvailabilities:
+sensitivity/missingness.py 783 -> 789 try:
+sensitivity/omitted_variable.py 1866 -> 1866 try:
+inference/influence.py 3743 -> 4001 def _cache_token(self) -> dict[str, Any]:
+longitudinal/estimator.py 16728 -> 17370 def _exact_replay_equal(left: Any, right: Any) -> bool:
+_support.py 4870 -> 4870 reasons.append(LEARNED_RULE_REASON)
+_support.py 6639 -> 6639 
+estimators/tmle.py 6215 -> 6219 note = (
+inference/influence.py 526-545 -> 530-549 # outcome by chance. Always adding the bound inflated SEs even at ordinary risks.
+estimators/iptw.py 2306 -> 2372 support = experimental_for(out[name].support, reason)
+estimators/base.py 441 -> 441 label="experimental",
+estimators/ctmle.py 1195 -> 1195 conditions.append(
+_support.py 4214-4225 -> 4214-4225 POLICY_UNBOUNDED_REASON: Final[str] = (
+inference/results.py 2943 -> 3171 if experimental_reason is not None and support.label == "experimental":
+inference/results.py 2951 -> 3179 if interval == "percentile" and support.label == "supported" and not target_allowed:
+targeting_curves.py 176 -> 176 REASONS: Final[Mapping[str, str]] = {
+targeting_curves.py 176 -> 176 REASONS: Final[Mapping[str, str]] = {
+targeting_curves.py 176 -> 176 REASONS: Final[Mapping[str, str]] = {
+sensitivity/positivity.py 1844 -> 1844 if estimate.support.label == "experimental"
+survival/diagnostics.py 1805 -> 1805 if estimate.support.label == "experimental"
+validation/simulation.py 998 -> 998 support=estimate.support.label,
+validation/_interpretation.py 4762 -> 4762 if not self.supported and self.width is None:
+sensitivity/omitted_variable.py 1887 -> 1887 supported=getattr(support, "label", None) == "supported",
+estimators/_arm_leverage.py 1225-1231 -> 1225-1231 opening = "" if corrected else f"{UNCORRECTED_ARM_REASON} "
+estimators/_arm_leverage.py 101-114 -> 101-114 UNCORRECTED_ARM_REASON = (
+_design_width.py 1491 -> 1491 _WIDE_OPENING: Final[str] = "The outcome model fits"
+_design_width.py 1562 -> 1562 def states_unread_width(reason: str) -> bool:
+inference/influence.py 2914-2921 -> 3142-3149 reason = ""
+inference/influence.py 528-543 -> 532-547 _HIDDEN_REASON: Final = (
+targeting_curves.py 125-142 -> 125-142 #: A grid point whose top fraction holds fewer rows reports its point with no interva
+effect_curves.py 1555-1612 -> 1555-1612 "weights": (
+effect_curves.py 1733-1759 -> 1733-1759 # A replicate design's PSU groups are the data's clusters, and its interval is not th
+longitudinal/structural.py 1222-1232 -> 1222-1232 def _row_floor(data: LongitudinalData, cross_fitted: bool) -> float:
+estimators/dose_response.py 1271-1274 -> 1271-1274 def _few_rows(estimate: ParameterEstimate) -> bool:
+estimators/dose_response.py 2041-2055 -> 2041-2055 if shift > QUADRATURE_TOLERANCE:
+survival/result.py 209-261 -> 209-261 RATIO_REASON: Final[str] = (
+_support.py 4143-4153 -> 4143-4153 def _case_control_shortfall(self, estimand: str | None) -> str | None:
+_support.py 4935-4961 -> 4935-4961 if row is not None and row.derivative_target is not None:
+exposure_ranking.py 214-264 -> 214-264 if key.engine != "TMLE":
+_support.py 465-474 -> 465-474 BINARY_ASSUMPTION: Final = (
+_support.py 486-501 -> 486-501 RULE_SELECTION: Final = (
+inference/results.py 2412-2453 -> 2640-2681 withheld = drawn.withheld_reason
+mapping 8 | no matching row; row lacks the kind or family; unmeasured target, custom contrast or reference arm (`_support.py:4870`, `6639`) | nothing printed |
+mapping 9 | 20 withholding statuses | no interval, as today |
+mapping 10 | `few_cluster`, `few_cluster_estimand`, `unmeasured_estimand`; training clusters of a fold under 4 | `few_clusters` |
+mapping 11 | `concentrated_psu`; replicate design under 15 degrees of freedom | `few_clusters` |
+mapping 12 | adaptive learner under 40 clusters | nothing when cross-fitted, `same_rows` in sample |
+mapping 13 | `sparse_arm`, sparse history, few deciding rows, constant cells of 1% to 10% of the variance | `thin_data` |
+mapping 14 | Riesz fits without a count of effective rows | `thin_data`, with the text that no count exists |
+mapping 15 | `low_dose_support` | `thin_data` |
+mapping 16 | boundary-node supplement | `thin_data` |
+mapping 17 | outcome floor with few events | `thin_data` |
+mapping 18 | continuous survival at early or late times, sparse curve, jump bound | `thin_data`, counted at the time point; extrapolated jumps `not_solved` |
+mapping 19 | continuous longitudinal: followers | `thin_data` |
+mapping 20 | continuous longitudinal: share past the cap, weight floor, bounded visits | `limits_bind` |
+mapping 21 | score assessment: small top group, few deciding rows | `thin_data` |
+mapping 22 | score assessment: tied cut | a note with the fraction of the tied group that is used, so that the requested share is exact; a sentence where a block's edge is near the cut (below) |
+mapping 23 | `estimated_weight` | `fixed_weights` |
+mapping 24 | `working_model_projection` | `experimental` |
+mapping 25 | learned and optimal rules, longitudinal learned regimens | `experimental` |
+mapping 26 | missing covariance between folds of a learned rule | `experimental`, with a sentence that names the setting |
+mapping 27 | fixed value beside a learned rule | nothing printed |
+mapping 28 | cross-fitted bootstrap; in-sample bootstrap in continuous time | `experimental`, on the bootstrap column |
+mapping 29 | Benjamini-Hochberg p-values | `experimental`, on that column |
+mapping 30 | exposure ranking, max-T under 4,000 rows (family-wise error 0.08 at 2,000) | a note on the adjusted p-values with the measured rate |
+mapping 31 | in-sample learner outside the Donsker classes; design width | `same_rows` |
+mapping 32 | reduced regressions of DR-TMLE with over four coefficients in sample | `same_rows` |
+mapping 33 | mediation in sample | `same_rows` |
+mapping 34 | `g_bounds`, `nuisance_bound`, mediation bounds | `limits_bind`, by the bias they can leave and not by the setting |
+mapping 35 | score unsolved; separation; dropped collinear direction | `not_solved` |
+mapping 36 | quadrature shift of a continuous working model (`estimators/tmle.py:6215`) | `not_solved` |
+mapping 37 | undeclared outcome bounds | `heavy_tail` where a few rows hold the variance, and a sentence under the table for every such fit |
+mapping 38 | cluster population; tied policies; one-sided rule; rate condition | sentence among the assumptions |
+mapping 39 | row shortfalls (`T16`, two bands, `G39` at five visits) | evidence page |
+mapping 40 | policy map, density bins, shift grid, submodel, stopping or kernel option not studied | nothing printed |
+mapping 41 | bands: option, draws or family not studied | nothing printed |
+mapping 42 | dose response: in sample, weights, kernel, band not studied | nothing printed, or `same_rows` for a flexible learner |
+mapping 43 | estimate built outside a fit; E-values, contrasts, ratios, restricted means | the cautions of their inputs |
+mapping 49 | variance that no deciding row could show, added or only flagged, and its three forms for medians, dropped and derived contrasts | `inference/influence.py:526-545` | `few_events`, with the count of deciding rows of the rarer outcome |
+mapping 50 | contrast of policies in `AdaptiveIPTW` that share most rows | `estimators/iptw.py:2306` | `few_rows`, by the 24 deciding rows |
+mapping 51 | fold-evaluated or pooled side report of a fit | `estimators/base.py:441` | the cautions of its own estimate, no other text |
+mapping 52 | C-TMLE with a patience, folds or repeats that no study used | `estimators/ctmle.py:1195`, `estimators/_option_support.py` | nothing printed |
+mapping 53 | Riesz fits: form of the policy, bounded ratio, unbounded or unchecked bound | `_support.py:4214-4225` | `limits_bind` where a limit applies, else nothing printed |
+mapping 54 | sieve chosen by the user or by cross-validation, custom final learner | `_support.py` | the rate condition among the assumptions |
+mapping 55 | refits of a bootstrap that failed | `inference/results.py:2943` | `not_solved` on the bootstrap column, with the number of failed refits |
+mapping 56 | percentile interval outside the average effect | `inference/results.py:2951` | nothing printed |
+mapping 57 | score assessment: configuration, weights, clusters, missing outcomes, pairs of arms, folds | `targeting_curves.py:176` | nothing printed |
+mapping 58 | score assessment: cut at the edge of a tied block, where the limit is not normal | `targeting_curves.py:176` (`tied_edge`) | a sentence, by a new condition: a block at least one standard error wide with its edge within two standard errors of the cut. Today's reads the sample's edge and nearly never fires |
+mapping 59 | score assessment: tie rule for a continuous score with atoms | `targeting_curves.py:176` (`atoms`) | nothing printed: the independent review proved the missing step |
+mapping 60 | label in sweeps of the bounds and in simulated studies | `sensitivity/positivity.py:1844`, `survival/diagnostics.py:1805`, `validation/simulation.py:998` | columns with the names of the cautions |
+mapping 61 | tilt or omitted-confounder limits, licensed between studied values only for a `supported` estimate | `validation/_interpretation.py:4762`, `sensitivity/omitted_variable.py:1887` | unchanged. The record that decides stays until X414 |
+mapping 71 | arm leverage without a readable count | `estimators/_arm_leverage.py:1225-1231` | "not checked" for `few_rows` |
+mapping 72 | arm leverage not corrected; one row holds over half of an arm's variance | `estimators/_arm_leverage.py:101-114` | `few_rows`, with its count |
+mapping 73 | outcome model whose columns cannot be counted | `_design_width.py:1491`, `:1562` | in sample: `same_rows` without a count. Cross-fitted: nothing |
+mapping 74 | two policies that no row of the sample tells apart | `inference/influence.py:2914-2921` | `few_rows` with count 0. Today's sentence that the interval is no evidence of no effect is kept |
+mapping 75 | missing or incompatible records for hidden variance | the same | "not checked" for `few_events` |
+mapping 76 | variance for unseen outcomes added, or only flagged | `inference/influence.py:528-543` | `few_events`, and the sentence says which of the two |
+mapping 77 | score assessment: under 200 rows in the top group | `targeting_curves.py:125-142` | `few_rows`. Under 50 rows or 40 clusters no interval, as today, and its five local reasons for no interval stay |
+mapping 78 | score assessment: under 40 clusters, few deciding rows, silent outcome, constant cell, collinear direction dropped, narrowed limit | `effect_curves.py:1555-1612` | `few_clusters`, `few_rows`, `few_events`, `few_events`, `not_solved`, `limits_bind` |
+mapping 79 | score assessment: fewer than the 800 clusters of the study (`effect_curves.py:1733-1759`), weights, unequal cluster sizes, reference, missing outcomes, arms, folds, replicate design | the same | nothing printed |
+mapping 80 | structural nested models: floors of 0, 24 or 40 deciding rows. The 40 holds without clusters too | `longitudinal/structural.py:1222-1232` | `few_rows` at the same three floors. Clusters by `few_clusters` |
+mapping 81 | dose response: subset of the density, low design degrees of freedom | `estimators/dose_response.py:1271-1274`, `:2041-2055` | `few_rows` by window, `few_clusters` |
+mapping 82 | survival: ratio, number of causes, restricted sample | `survival/result.py:209-261` | nothing printed |
+mapping 83 | case-control designs, derivatives | `_support.py:4143-4153`, `:4935-4961` | nothing printed |
+mapping 84 | max-T: configuration and family size | `exposure_ranking.py:214-264` | the note on adjusted p-values |
+mapping 85 | binary outcome; declared bounds | `_support.py:465-474` | binary: nothing. Declared: the assumption that the bounds are true, among the assumptions |
+mapping 86 | a learned rule that gives everyone, or all but 5%, one treatment | `_support.py:486-501` | its sentence among the assumptions, beside the `experimental` of the learned rule |
+mapping 87 | bootstrap draws lost by a failed refit, by an incomplete input, or by a value that is not finite | `inference/results.py:2412-2453` | `not_solved` on the bootstrap column, with the three numbers apart. Under two draws no interval, as today |
+83bee4ba 28 shown ['estimated_weight_plugin', 'few_cluster_plugin', 'unmeasured_estimand_plugin', 'few_cluster_estimand_plugin', 'low_dose_support_plugin', 'sparse_arm_plugin', 'concentrated_psu_plugin', 'working_model_projection']
+HEAD 28 shown ['estimated_weight_plugin', 'few_cluster_plugin', 'unmeasured_estimand_plugin', 'few_cluster_estimand_plugin', 'low_dose_support_plugin', 'sparse_arm_plugin', 'concentrated_psu_plugin', 'working_model_projection']

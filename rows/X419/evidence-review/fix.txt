@@ -1,0 +1,5 @@
+att ['zero arm (1, None, None, 600)'] | general: 1
+atc ['zero arm (1, None, None, 600)'] | general: 1
+ate ['zero arm (1, None, None, 600)'] | general: 1
+logistic [] | general: 0
+stratum ['zero arm (1, None, 1, 20)'] | general: 0

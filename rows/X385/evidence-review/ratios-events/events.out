@@ -1,0 +1,15 @@
+fresh-swapped | 1 | all hits paid | 203 | 203 | 1.0
+fresh-swapped | 1 | no hit | 696 | 797 | 0.873
+fresh-swapped | 2 | all hits paid | 346 | 412 | 0.84
+fresh-swapped | 2 | no hit | 469 | 582 | 0.806
+fresh-swapped | 2 | no interval before | 0 | 6 | 0.0
+fresh-swapped | 3 | all hits paid | 621 | 630 | 0.986
+fresh-swapped | 3 | no hit | 338 | 359 | 0.942
+fresh-swapped | 3 | no interval before | 0 | 11 | 0.0
+fresh-unequal | 1 | all hits paid | 265 | 265 | 1.0
+fresh-unequal | 1 | no hit | 616 | 735 | 0.838
+fresh-unequal | 2 | all hits paid | 409 | 448 | 0.913
+fresh-unequal | 2 | no hit | 476 | 552 | 0.862
+fresh-unequal | 3 | all hits paid | 478 | 571 | 0.837
+fresh-unequal | 3 | no hit | 343 | 428 | 0.801
+fresh-unequal | 3 | no interval before | 0 | 1 | 0.0

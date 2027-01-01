@@ -1,0 +1,3 @@
+(library: 'Sequence[Any] | None' = None, *, task: 'Task | None' = None, meta_learner: 'MetaLearner' = 'auto', n_folds: 'int' = 10, clip: 'tuple[float, float] | None' = None, random_state: 'int | None' = None, n_jobs: 'int' = 1) -> 'None'
+0.15 max per arm [1. 0.]
+0.85 max per arm [0. 1.]

@@ -1,5 +1,5 @@
 # X413 · Replace the support label by named cautions
-Rev 3, 2026-12-31 UTC. Final form after both rounds of the independent review ([check](independent-plan-review-check.md)) · cleverly-tmle `83bee4ba` · code paths are in `src/cleverly/` unless rooted at `tests` or `docs`
+Rev 3, 2026-12-31 UTC, made exact on 2027-01-01 after the [review of part 2](build-review-2.md): which chances are read (2.1, 2a) and the study's laws and controls (5). No count or line moved. Final form after both rounds of the independent review ([check](independent-plan-review-check.md)) · cleverly-tmle `83bee4ba` · code paths are in `src/cleverly/` unless rooted at `tests` or `docs`
 
 ## 0. Sources
 
@@ -21,7 +21,7 @@ No outside theorem is used. The counts are plain descriptions of the data, check
 **Does not change.** Every estimate, standard error, interval, p-value, status, refusal and withheld interval. The registry of support rows, its floors, its classifier and the field `support` stay in the code until X414 deletes them, because many places decide more than text from them (section 3.5). They only stop being shown.
 
 **Out of scope, each with its place.**
-- X395's repair of the risk-ratio interval. It changes intervals, and this row must be bit-identical, so it cannot travel here. It is its own row again, [X395](../X395/scope.md) (section 8). Its cleared plan and audit stay valid.
+- X395's repair of the risk-ratio interval. It changes intervals, and this row must be bit-identical, so it cannot travel here. It is its own row again, [X395](https://github.com/esbraun/cleverly-beta-plans/blob/a54da9704047066a0aa41cfcfbafe6724fbf3b71/rows/X395/scope.md) (section 8). Its cleared plan and audit stay valid.
 - Deleting the registry (X414). `check_interval()` (X412). A repaired interval for thin folds (X406): a new row only if ordinary data gain from it.
 
 **Refusals.** None is added and none is removed.
@@ -40,14 +40,14 @@ For one mean let
 
 - `h` be the row's part of the target: 1 for a mean, g1/P(A=1) for a control of an ATT, the policy's chance of the level for a policy (a row then gives one cell per level);
 - `c` the weight that the fit applies to a follower: `h` over the limited chance, times the observation weight;
-- `g` the fitted chance to follow **before any limit**, times the chance to be observed.
+- `g` the fitted chance to follow **before any limit**, times the chance to be observed, both under the level that the target asks for and not under the one received. These are the chances that targeting read. The calibrated ones behind the standard error of `TMLE` never enter a count: calibration merges a group without followers into its neighbours.
 
 1. **Followers behind half of the weight.** Rank the rows by `c²g`, their expected squared weight, largest first. Take the leading rows until they hold half of `Σ c²g`, and add their g. Fires **under 12**.
 2. **The people behind one follower.** Rank the rows by `c`, the weight of a follower, largest first. Take the leading rows until `Σ g` is 1, so that one follower is expected among them in all. If all rows together expect less than one, take all. Their share of the target `Σh/n`, times the largest error of an unseen group, over the standard error of the estimate. Fires **over 1**. The largest error is 1 for a yes/no outcome, and 2 standard deviations of the outcome otherwise, or the declared range if that is smaller.
 
 **Ties.** Rows with the same key of the count at hand (`c²g` or `c`, equal to one part in 10⁹) enter together. The last block enters by the fraction that is needed, for g, for h and for the running sum alike. So the order of the data changes nothing. This closes the blocker of the second round with the fix that its reviewer tried: 11.304 followers in either order, where rev 2 gave 7.375 or 16.75.
 
-**Several visits.** Both counts run at each visit over the rows still on the plan, with `c` the weight so far. The smaller first count and the larger second one stand. In the second, g at visit t is multiplied by ρ_t, the chance to stay on the plan after it, because a follower who leaves later adds nothing. ρ is 1 at the last visit. Before that, `ρ_t = ρ_{t+1} · Σc′ / Σ(c′/g′)`, over the rows still on the plan at visit t+1, with c′ their weight before that visit and g′ their chance at it. The lines are the same.
+**Several visits.** Both counts run at each visit over the rows still on the plan, with `c` the weight so far. The smaller first count and the larger second one stand. In the second, g at visit t is multiplied by ρ_t, the chance to stay on the plan after it, because a follower who leaves later adds nothing. ρ is 1 at the last visit. Before that, `ρ_t = ρ_{t+1} · Σc′ / Σ(c′/g′)`, over the rows still on the plan at visit t+1, with c′ their weight before that visit and g′ their chance at it, for a policy the sum over the levels it can give. The lines are the same.
 
 **Contrasts.** Each mean is counted against its own standard error, from its own final curve. A contrast, native or derived, carries the cautions of the means it compares, as the rule says.
 
@@ -137,13 +137,15 @@ The lowest estimates that are silent in 50 draws or more read 0.903 (V8, a wrong
 | fits without a common treatment model for all arms (`estimators/_nuisance.py:237`), collaborative and weighted mechanisms | the chances that the estimate divides by |
 | variance refits by replicate, cluster jackknife, node or unseen history | counted after the last variance, since every shift is over the standard error |
 | folds | out-of-fold chances and predictions. Fold rule of 2.2 |
-| clusters | the cluster-robust standard error enters the second count. Where treatment is constant within clusters, a follower is a cluster, and g, h and c are taken once per cluster |
+| clusters | the cluster-robust standard error enters the second count. Where treatment is constant within clusters, a follower is a cluster, and g, h and c are taken once per cluster: sums of h and c, and the mean of g weighted by h |
 | observation, replicate and two-phase weights | in c and h |
 | refits of the bootstrap, retargets, sensitivity sweeps | cautions recomputed on a retarget; a refit for a variance or a bootstrap computes none |
 | `result.contrast()`, ratios, medians, bands, E-values | the union of the inputs |
 | saved results | none: no backward compatibility |
 | an empty arm, no variance, an unconverged fit | withheld or `not_solved` as today. The counts return "not checked" and never raise |
-| adaptive TMLE with external data, mediation | their own reasons in the mapping; the counts read the trial part or the exposure model |
+| adaptive TMLE with external data | its own reasons in the mapping. It has no arm means, so each arm of the trial is read against the standard error of the difference, with h = 1 on the trial rows. Target `pooled`: the second count is "not checked" |
+| mediation | its own reasons in the mapping. The counts read the exposure model, an incremental block with one cell per row and level, and the note says that the mediator ratio is not counted |
+| a pair with a constant level that X385 pays | `few_events` with count 0 and the arm, one text for differences and ratios |
 
 3. **Which input breaks the rule?** Law F16 (nothing can see it). Beyond it, the lowest coverage where silent on 1,000 silent draws or more is 0.925. On the other side, the counts mark sound fits: an ATT with fair overlap and 500 rows (94%), an ATE with a 5% outcome (95%), and most fits with fair overlap over three visits.
 4. **What ends the row?** If the study of section 5 fails for one kind of fit (one visit, several visits, clustered), `poor_overlap` is not printed there. The note under the table then says in one sentence that the library does not check for small groups that are almost never treated. Nothing else depends on this count: every other safeguard of today is printed under its new name either way. If the replay finds a changed number, the change that caused it is removed.
@@ -155,7 +157,7 @@ The lowest estimates that are silent in 50 draws or more read 0.903 (V8, a wrong
 New `_cautions.py`:
 
 - `Caution` (frozen dataclass): `name` (`thin_data`, `fit_setting`, `not_solved`, `experimental`), `code`, `count: float | None`, `line: float | None`, `where: str` (arm, level, visit, fold), `share: float | None`. `sentence()` returns the text; `advice()` one thing to do.
-- `CODES`: one mapping from code to name and text. The text gives the number, the usual direction and the step. For `poor_overlap`: "About 240 people (4%) were so unlikely to be treated that only one treated person is expected among them. If the effect differs there, this interval can miss. Compare with an estimate for the people who could get either treatment." It names a call only where the call runs: `interval_check_call(result, name)` of [X412](../X412/plan.md) gives the command, and `interval_check_refusal(result, name)`, which fits nothing, returns `None` where it runs. The command is printed for `few_rows`, `few_events`, `poor_overlap`, `same_rows`, `limits_bind` and `not_solved`. `heavy_tail`, `few_clusters` and `fixed_weights` point to `CoverageStudy`, because the first version of the check refuses such fits (outcomes that are not yes/no, clusters, strata, weights). `experimental` names no command.
+- `CODES`: one mapping from code to name and text. The text gives the number, the usual direction and the step. For `poor_overlap`: "About 240 people (4%) were so unlikely to be treated that only one treated person is expected among them. If the effect differs there, this interval can miss. Compare with an estimate for the people who could get either treatment." It names a call only where the call runs: `interval_check_call(result, name)` of [X412](../../archive/closed/2027-01-01-X412.md) gives the command, and `interval_check_refusal(result, name)`, which fits nothing, returns `None` where it runs. The command is printed for `few_rows`, `few_events`, `poor_overlap`, `same_rows`, `limits_bind` and `not_solved`. `heavy_tail`, `few_clusters` and `fixed_weights` point to `CoverageStudy`, because the first version of the check refuses such fits (outcomes that are not yes/no, clusters, strata, weights). `experimental` names no command.
 - `merge(cautions)`: one per code and place, keeping the record that is furthest past its line, by the ratio of count and line. For the second count of `poor_overlap` a larger number is worse, so the ratio is turned around. `Assumption` sentences live beside it: rate condition, cluster population, tied policies, one-sided rule, unseen extreme values.
 
 ### 3.2 The counts
@@ -228,13 +230,13 @@ Target: zero differences.
 
 One registered study, `caution_counts`, reporting policy "reporting" (it licenses no label). It confirms `poor_overlap` as the library computes it, before the caution is printed. The other counts keep today's lines or rest on evidence named in 2.2, so they need none.
 
-- **Laws, failing.** One visit: the seven of the closing read, the review's 6490, 6491, 6495 and 8641, F2, F11, X1, and X357's two with the population truth. Several visits: V5, Z1, Z5, N2 and the review's 9217. Clustered, 30 equal clusters: `k3_l3_none_end`.
+- **Laws, failing.** One visit: the seven of the closing read, the review's 6490, 6491 and 6495 (its 8641 is the same law as 6491), F2, F11, X1, and X357's two with the population truth, compared with level zero for everybody, cell means as learners. Several visits: V5, Z1, Z5, N2 and the review's 9217. Clustered, 30 equal clusters: `k3_l3_none_end`.
 - **Laws, sound.** One visit: S1, S2, S4, S10, S13, M1, M2, and the normal laws with 200 and 1,000 rows. Several visits: Z6, N5, N6, Y4. Clustered: `k1_l2_none_end`, `k2_l2_none_end`. F16 is run and reported as the known limit, outside every gate. New seeds.
 - **Estimates.** Every fit asks for both means and their difference. "Silent" means an interval is shown and `poor_overlap` did not fire. Tables show the two counts apart, the limit's bias, and all cautions together. Those tables decide nothing.
 - **Draws.** Each law runs until every estimate has 2,000 silent draws, and at most 10,000. A reading uses the first 2,000 silent ones.
 - **Protection.** The lower end of the one-sided exact 95% interval of coverage where silent is at least 0.87, which takes 1,766 of 2,000. A true 0.90 passes with probability 0.994, 0.88 with 0.36, 0.85 with 0.00001. With fewer than 2,000 silent draws the reading is called inconclusive, and the gate is silent misses at most 0.04 of all draws. That is enough here, because this caution is added and takes no safeguard away. A law with no shown interval, or a count that cannot be read, fails.
 - **Quiet.** Each sound law fires in at most 10% of draws, for each kind of fit.
-- **Controls.** For each kind of fit alone, the count switched off must fail protection (one visit: the first five laws of the closing read and 6491; several: V5 and N2; clustered: the mean of `never` in `k3_l3_none_end`), and the count always on must fail quiet. The field `cautions` of the estimate is read, not the helper's number. A control that does not fail stops the study, and nothing is read from it.
+- **Controls.** For each kind of fit alone, the count switched off must fail protection (one visit: the first five laws of the closing read and 6491; several: V5 and N2; clustered: the mean of `never` in `k3_l3_none_end`), and the count always on must fail quiet. The field `cautions` of the estimate is read, not the helper's number. Each law named here fails in at least one of its estimates. A control that does not fail stops the study, and nothing is read from it.
 - **Pass probability.** Coverage where silent is 0.925 or more in every rerun with over 1,000 silent draws, which passes with probability over 0.9999. The estimates with less evidence could be near 0.90, where one passes with 0.994. The sound laws fire in 0 to 1% of the screens, far under 10%. All together about 0.95.
 - **Red-cell reading, declared.** No line moves and nothing is rerun on new seeds. A failure is section 2a, point 4: the sentence in place of the caution for that kind of fit.
 - **Budget.** At the cap of 10,000 draws and at the speeds of the screens: one visit, 25 laws with F16 at 13 fits per core and second, 5.3 CPU-hours; several visits, 9 laws at 25, 1.0; clustered, 3 designs at 10, 0.9. Together about 7 CPU-hours, in the cloud. The run stops at 15. A law that has not reached its draws by then has no reading, and its kind of fit counts as failed. No comparator exists for these counts.
@@ -273,7 +275,7 @@ The build starts from a main that has X352, X385 and X392. It rechecks the ancho
 
 One pull request, five commits. It merges after X412, whose command some cautions name. Until then the texts of step 4 are written against X412's plan, and the commit that merges checks that each named call runs.
 
-**X395 is not lost.** Its plan rev 2 was cleared, and its audit moved 53 of 444,600 readings and no verdict. It is open again as its own row, S1, waiting for X352 only: its [plan](../X395/plan.md) is built as written, with `few_events` named beside its label. Neither row waits for the other. Whichever merges second takes the first as the base of its replay.
+**X395 is not lost.** Its plan rev 2 was cleared, and its audit moved 53 of 444,600 readings and no verdict. It went in as its own row, S1, with cleverly-tmle PR 1400 (`30b94302`): its [plan](https://github.com/esbraun/cleverly-beta-plans/blob/a54da9704047066a0aa41cfcfbafe6724fbf3b71/rows/X395/plan.md) is built as written, with `few_events` named beside its label. Neither row waits for the other. Whichever merges second takes the first as the base of its replay.
 
 **X414** then deletes the registry, the floors, the classifier, the field `support` and the tests that read it. First it gives every decision of 3.5 its own small input, and it keeps the longitudinal cluster floors, which `few_clusters` reads, until [X418](../X418/scope.md) clears them.
 

@@ -1,0 +1,30 @@
+Haswell bounded(False, 1) same
+Haswell bounded(True, 1) same
+Haswell bounded(True, 3) same
+Haswell sl0 risks 1 now 2 0.4525 0.46909831818747827
+Haswell sl1 risks 1 now 2 0.475 0.5682398424558227
+Haswell sl2 risks 1 now 2 0.4875 0.5074102107540722
+Haswell sl3 risks 1 now 2 0.5375 0.9379981172679539
+Haswell sl4 risks 1 now 2 0.515 0.39066700172604213
+Haswell sl5 risks 1 now 2 0.53 0.3155677246537354
+Haswell boot0 recovered
+Haswell boot1 recovered
+Haswell boot2 recovered
+Haswell boot3 same draws 6 now 10
+Haswell boot4 recovered
+Haswell boot5 recovered
+Sandybridge bounded(False, 1) same
+Sandybridge bounded(True, 1) same
+Sandybridge bounded(True, 3) same
+Sandybridge sl0 risks 1 now 2 0.4525 0.46909831818747827
+Sandybridge sl1 risks 2 now 2 0.5682398424561187 0.5682398424561187
+Sandybridge sl2 risks 1 now 2 0.4875 0.5074102107540723
+Sandybridge sl3 risks 1 now 2 0.5375 0.9379981172683765
+Sandybridge sl4 risks 1 now 2 0.515 0.39066700172604213
+Sandybridge sl5 risks 1 now 2 0.53 0.3155677246537354
+Sandybridge boot0 recovered
+Sandybridge boot1 same draws 4 now 10
+Sandybridge boot2 recovered
+Sandybridge boot3 recovered
+Sandybridge boot4 recovered
+Sandybridge boot5 recovered

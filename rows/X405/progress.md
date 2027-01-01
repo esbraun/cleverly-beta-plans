@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 1 reviewed, amendment needed.
+- State: plan rev 2 cleared, ready to build.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: review the additional four-cluster prerequisite and the reading of withheld intervals.
-- Next step: amend [plan.md](plan.md) for the major in [independent-plan-review.md](independent-plan-review.md). The reviewer then reads the amendment only.
+- Next step: build from [plan.md](plan.md) rev 2.
 
 ## Log
 

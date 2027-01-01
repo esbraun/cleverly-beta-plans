@@ -8,8 +8,8 @@ same plans PR.
 
 | date | decision |
 | --- | --- |
+| 2027-01-01 | Studies and simulations run on cloud runners or Google, not on the local machine, which keeps only Windows checks. Google stays within USD 50 a month of real spend (USD 150 in January 2027), with Eric asked before any spend over it ([placement](studies.md#where-a-study-runs), [VM guide](study-vm.md#access-and-cost)). |
 | 2026-12-31 | The support label goes. An estimate shows an interval, an interval with one of four named cautions, or no interval with the reason. "No study ran this combination" is never a reason. `experimental` means only an open gap in the theory. A study is needed for a new formula or default, not for a new combination of tested parts, and the user checks their own case ([rule](cautions.md); Eric, decision card). Its rows X412 to X414 have top priority. |
-| 2026-12-30 | A study runs where it reaches its result soonest: cloud runners, the local machine, or Google within USD 50 a month of real spend, with Eric asked before any spend over it ([placement](studies.md#where-a-study-runs), [VM guide](study-vm.md#access-and-cost)). |
 | 2026-12-30 | Work is always reviewed by another model family than the one that wrote it. One agent may write both plan and code ([early challenge](early-challenge.md)). |
 | 2026-12-28 | A statistical plan goes to its independent challenge from the first complete draft, for at most two rounds, with no review by its own row before that. Its code may be built by another agent than the plan's author ([early challenge](early-challenge.md); Eric, decision card). |
 | 2026-12-25 | Every new statistical plan gets an independent challenge before any library code. The finished change gets one independent review ([early challenge](early-challenge.md)). A five-row trial came first (Eric, decision card). |

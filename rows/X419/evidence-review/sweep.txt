@@ -1,0 +1,3 @@
+fit, 3 repeats: 3 {"['ATT'] zero group, repeat 1": 1, "['ATT'] zero group, repeat 2": 1, "['ATT'] zero group, repeat 3": 1}
+truncation_curve: 21 {"['ATT'] zero group": 21}
+sensitivity ops: ['benchmark', 'capabilities', 'capability', 'contour', 'elements', 'evalue', 'marginal_bounds', 'missingness', 'omitted_confounding', 'robustness_value', 'run_all', 'simulated_confounding', 'tipping_gamma']
