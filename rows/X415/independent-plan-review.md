@@ -74,3 +74,20 @@ It is now [X421](../X421/scope.md). *Fix here:* add the cell as a known failure 
 
 Amend once: the table, the new cells and their reasons, X421 and the minors. I read only the amendment. If building the added cells finds another mismatch, it gets
 its own row with severity and script, as the scope says.
+
+# Second reading: rev 2
+
+**Verdict: clear. Build it.** Read at plans main `a65a86bc2`, the amendment only. 0 blockers, 0 majors, 3 minors for the builder, none of which needs another revision.
+
+All seven findings are answered. `amend.py` reproduces the numbers I checked: +.000313 for IPTW, +9.56e-6 (.000134 SE) for DR-TMLE, -.0189 SE for direct Riesz, and 3e-16 with a fixed dictionary. My explanation of finding 6 was wrong and the plan's is right:
+the tilt direction depends on the origin. Following subjects by recorded folds is sound, because the test asserts the realized assignments and changes no generator.
+
+**Rows.** IPTW's origin is [X422](../X422/scope.md), S3. The DR-TMLE stop and the direct dictionary are one row, [X423](../X423/scope.md), S3. Use these numbers in the strict entries.
+
+**For the builder**
+
+1. X410's entry allows a mismatch on order 4 only. Which order hits the tie can depend on the last bit of a sum, so on another numpy the entry would fail for no reason. Allow any of the four orders, still with a smaller SE, nested limits and
+   at least one mismatch.
+2. The windows of the other strict entries are narrow, above all DR-TMLE's 8e-6 to 11e-6 and IPTW's 2e-6. Keep the sign and an upper bound, take as lower bound ten times the cell's allowance (for the
+   withheld IPTW points, 1e-5 absolute), and drop the rest. A repair still shows as a strict XPASS.
+3. If X421 merges before this module, leave its entry out and keep the cell as an ordinary one.
