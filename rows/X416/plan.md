@@ -1,151 +1,135 @@
 # X416 — One runner and one reader for validation studies
-Rev 1, 2027-01-01
-
-## 0. Evidence and decision
-
-Build after independent challenge. Base tmle 30b943026fc284e62460c41dbef16d36a088a5e0.
-Library paths below start in tests/studies/evidence unless qualified.
-
-- scope.md fixes the boundaries. inventory.md maps 30 module definitions, 24 paired with payload selectors, plus other checkpoint writers and readers.
-- x338-study-reading.md:28–30,46,65 and x338-audit-script-reading.md:13–20,49,69 motivate exact output identity, retained evidence, machine binding and immutable saves. The current X338 checks more than that review's version.
-- plans rows/X385/replay/replay.py:30–68,131–210,212–272 binds sources and keys, checks matching sides and publishes a completion record. Keep those ideas, leave injection, SQLite, Unix locks and assertions behind.
-- Plans 334bd59841c1 study-driver-sources/README.md:3–16,34–60, x313/f.sh:16–31 and x313/fdrive.ps1:54–64 concern VM orchestration. Borrow the interruption smoke and time reserve only. Some scripts are reconstructions.
-- CLAUDE.md:52–113, docs/development/method-benchmarking.md:75,133,481–534,613–627,680–719 and docs/development/testing-strategy.md:192–219,400–415,452–465 govern failures, evidence, resume, migration and CI.
-- Plans guide/studies.md:13–40,97–150,281–367, guide/early-challenge.md and guide/step-prompts.md §1 govern review, placement, sizing and registration.
+Rev 2, 2027-01-01. Await independent reading before build.
+Base ab7b9df6ae9d323ca24831803b1a2ad1e06a211b. Modules below live in tests/studies/evidence unless qualified. This revision supersedes conflicting prototype notes in tool.md and withheld.md.
 
 ## 1. Boundary
 
-Ship a tests-only Python API. New studies use one finite shard plan and strict reader. New pilots, replays and audits run through its runner, also for a single shard.
-Registered regeneration retains the existing driver, run key, worker retry, failure accounting, references, provenance and publication. New registered studies project their property selectors from Plan and validate before verdicts, as in §3.
-No existing study moves in this change. Migrate one at its next substantive study edit, with that row's declaration and identity test. No new estimator, option, support label, reference, plotted result, public API, migration of old scratch or change to old gates.
-No VM launcher, transfer service, append log, shared database, global CPU cap, adaptive scheduler, automatic stage choice or second fit engine. An extension is a new declared stage with the prior receipt digest as input.
+Tests only. New studies use Plan and the strict reader. New pilots, audits and replays use the shared runner even for one shard. Registered regeneration keeps its drivers, run guard, retries, witnesses, references and publication. Migrate old studies at their next substantive edit with identity tests. Only shared flag validation and the equivalent X405 extraction below touch existing readings.
 
-## 2. Reading coverage
+Preserve every estimand, law, size, seed, stream, fold, interval, gate, margin, comparison, failure budget and red policy. No new scientific claim, public API, registration, plot, simulation or rerun. Under guide/cautions.md keep current labels, floors, warnings and withholding until X413. A caution accompanies a shown interval. No new caution, reason code or label work. A task label below names a loop.
 
-No estimand, identification, influence curve, remainder, interval formula or scientific claim changes. No linear-remainder case applies.
-For N successful fits in the declared population let W be explicitly withheld, S=N−W shown, H observed hits. Failed fits remain separate.
-Delivered coverage is H/N. Shown coverage is H/S when S>0. The unknown all-fit coverage if every interval had been available is in [H/N,(H+W)/N].
-H/S lies in that range since H≤S. It cannot certify the hypothetical upper bound under selective withholding.
-Binomial endpoints at fixed denominator are monotone in hits. Use the declared confidence procedure on the following (hits, denominator) pairs, preserving strict vs inclusive thresholds.
+Keep the X338 immutable evidence and X385 key checks, and the earlier drivers' interruption smoke and time reserve. No VM orchestration, database, extra fitting engine, old scratch migration or adaptive extension. A new stage binds the previous receipt digest.
 
-| Declared rule | Lower leg | Upper leg |
+## 2. One reading for every binary gate
+
+N successful fits include W explicitly withheld and S=N−W shown. H counts shown events, k counts recorded losses, T=N+k requests. X405 calls N,k,T here M,L,N respectively. Require 0≤H≤S≤N and k≥0, all integers. A missing key or invalid observation is corruption, never a loss.
+
+Require success on observed fits AND every allowed completion, plus every original failure bound and correction. For j hits, v withheld and k−j−v shown misses, j,v≥0 and j+v≤k, substitute (T,W+v,S+k−v,H+j) for (N,W,S,H). Never write completions into data.
+
+| Leg | Observed | Adverse completion |
 |---|---|---|
-| forbidden | (H,N) | (H,N), refuse W>0 |
-| delivered_floor | (H,N) | none |
-| shown_upper | none | (H,S) |
-| split | (H,N) | (H,S) |
-| worst_upper | none | (H+W,N) |
-| worst_band | (H,N) | (H+W,N) |
-| shown_only | (H,S) | (H,S), restrict to declared legs and require a separately declared availability check |
-| report | publish both rates with N,S,W,H | no verdict |
+| delivered floor | H/N | H/T |
+| shown floor | H/S | H/(S+k) |
+| shown ceiling | H/S | (H+k)/(S+k) |
+| unconditional worst ceiling | (H+W)/N | (H+W+k)/T |
+| maximum withheld | W/N | (W+k)/T |
+| minimum shown share | S/N | S/T |
+| minimum withheld share | W/N | W/T |
 
-A two-sided gate needs both legs. Use split for delivered minimum plus shown ceiling. Use worst_upper or worst_band for a claim robust to arbitrary unseen outcomes. Never write imputed hits into saved rows.
-No shown observations fails every coverage gate. For reporting return undefined shown rate. No survivors stops. Apply the same pairs to every loss completion in the study's failure clauses. A binary loss completion with k losses and j hits uses N+k, W, H+j for j=0..k. Keep joint completions for paired, subgroup or nonmonotone gates.
-X405 independent-plan-review.md:14–51 and tests/studies/asymmetric_wald_properties.py:591–594 support split. At N=1000,W=10,H=915 the raw control <.92 passes on delivered alone but fails on shown. At H=910 shown passes and worst_upper fails. See withheld.md.
-A study declares a rule per gate even when it expects W=0. No inference from the observed gap or the word “control”.
+Each fraction specifies integer inputs to the existing raw or confidence test. Preserve confidence, tail, strictness and precision. At fixed trials more hits increase both exact ends weakly. Adding a success raises them weakly and adding a miss lowers them weakly by binomial tail ordering. Thus replacing each lost withholding by a shown miss minimizes shown lower and by a shown hit maximizes shown upper. Delivered minimum needs j=0, worst upper j+v=k. Maximum withheld needs v=k, minimum v=0. Use endpoints only for proven monotone marginal decisions. Preserve all required witnesses. Enumerate feasible joint assignments for coupled, paired, subgroup or nonmonotone decisions, respecting common draws and unknown subgroup membership.
 
-## 2a. Early challenge
+Declare population, indicator, status source, sentinel, legs, thresholds and rule per gate before drawing, even with expected W=0. No defaults. Apply equally to coverage, rejection and other events. Power uses delivered_floor. Size uses shown_upper for conditional size or worst_upper for unconditional protection. Availability gates count status directly using the last three rows. A ban (forbidden) fails for W+k>0, otherwise apply original legs.
 
-1. Can it work? Before this draft faults.py reproduced NaN and infinity as 1, a silent torn append and cross-run reuse. probes/check.py then recovered after a real kill. probes/compare.py retained all rows and verdict bytes on two complete saved inputs. No oracle study is needed.
-2. Folds, repeats, clusters, weights and contrasts remain study-owned. Covered as distinct request and output coordinates in test_plan. Refit sides and stored copies are covered by test_binding and test_restore. Empty plans and all-lost cells refused. Unconverged status requires an explicit adapter rule or refusal. No change to estimator behavior.
-3. Hard cases include 212,994 rows, 5,992 withheld, 58 failures each affecting seven outputs, reverse shard order and process death during gzip output. See probes/results.md. The archived numeric CSVs themselves differ slightly from direct local BASE recomputation. Decisions match all 45.
-4. Stop without shipping on one unexplained direct-vs-tool byte difference, undetected mutation, wrong reuse, uncertain failure mapping or partial publication. No tolerance or rerun to rescue it. An unresolved blocker after the second challenge round parks this tool for owner decision.
+Use delivered_floor, shown_upper or both (split). worst_band combines delivered_floor and worst_upper. shown_only uses specified shown legs plus a separate binding availability gate on the same population. Require an explicit positive minimum observed S for every shown leg, checked before completion. Preserve existing minima including one where only nonempty was required. S=0 fails event gates. With report publish N,W,S,H,k and delivered and shown rates, undefined shown at zero, no verdict. N=0 stops for a required cell.
 
-## 3. Code by file
+H/N ≤ H/S ≤ (H+W)/N because H≤S. Selective withholding can improve a conditional result. Claim only shown performance there. Report counts and both rates even on green. Never infer the rule from a gap, apply it to another indicator by association or treat withheld zero as shown.
 
-### New shards.py
+### X405 agreement and ownership
 
-Use frozen dataclasses with tuples. Keep separate logical request, fit checkpoint and output identities.
+X416 after X405 extracts one pure binary_pairs(N,W,H,k,j,v) in tests/studies/evidence/inference.py. Validate counts and return the table's integer pairs at the specified completion, including undefined shown when its denominator vanishes. Use k=j=v=0 for observed. Apply the original S check outside the helper before any completion. reading.py selects legs. In that extraction replace X405's local F and R pair arithmetic in summaries, row_passes inputs and property clause read and candidates with calls to this function. Keep X405 judges, all j with v=0, witness names, complete-case requirement, 1% bound, no-shown failure, original zero/absent-flag delegation and all unrelated clauses. No second implementation or new gate in X405.
 
-- Output(family, cell, replicate, arm) uses nonempty strings except arm may be empty. Encode distinct targets, terms or sides in these fields. A label is a loop, cell in Task is the fit set. Use a distinct family for each implementation when reading paired tables.
-- Task(label, cell, replicate, request, outputs, index). request is canonical JSON bytes of all key coordinates including phase, stream, seed recipe, options and side. outputs is the ordered tuple of expected Output values including derived children. index is 1-based.
-- Plan(run, commit, declaration, machines, tasks, rules). run is a fresh nonempty run ID, commit the full library SHA, machines an ordered tuple of assigned stable host IDs, tasks in unsplit order. rules maps each declared gate to §2 via sorted tuples. declaration is canonical JSON bytes containing study, implementation, mode, positive cap or null, versions, input and external source hashes, external commit if used, configuration, output schema, gate IDs, thresholds, status mapping and derived mapping.
-- Validate independent declaration of cell ranges against flattened outputs. Include start as well as count, noncontiguous sets as explicit IDs. Refuse duplicate outputs even across labels, duplicate checkpoint paths, inconsistent gate lists, missing rules, invalid indices, unassigned keys, empty shards, zero counts, bool or noninteger IDs, negative replicates, unsafe label components or implementation. Use POSIX relative labels, ASCII letters, digits, underscore and hyphen per component. Refuse case-fold collisions.
-- Embed decoded request and declaration objects in the hash input. Canonicalize once, reject repeated JSON names, non-string keys, NaN, infinity, sets, callables and repr fallback. Use UTF-8, sorted keys, compact separators, ensure_ascii=False, allow_nan=False. SHA-256 the versioned canonical plan including assignments, ordered tasks and rules. Stream hashing by task, never include local paths, PIDs, jobs, elapsed time or the current deadline.
-- Plan.keys(shard=None) returns tasks in plan order. Plan.checkpoints(shard=None) projects relative paths through replication.checkpoint_file at replication.py:302. shard is None or (index,total) with exact declared total. Provide contiguous(position,count,total) = 1 + position * total // count on 0-based positions. Other assignments are explicit data, including modulo, last-only labels and arm expansion.
-- New registered property modules implement shard_payloads via keys and shard_checkpoints via the same tasks' (label,cell,replicate) triples for tests/canonical/sharded_run.py:146–161. For None construct one partition retaining the identical unsplit order. Modules on tests/canonical/primary_shards.py:203 use paths. Do not move the primary phase or change either driver.
+For split, v>0 leaves delivered unchanged at fixed j. Its shown upper is bounded by all k hits, already tested at v=0. Thus X405's witness set gives exactly the same binding decisions. This reduction cannot cover availability. Size and availability illustrate the common contract without adding X405 gates. C uses two-sided 99% Clopper–Pearson.
 
-run(plan, index, root, *, machine, seconds, execute) returns "paused" or "complete". machine comes from the brief's stable machine ID checked against the local host identity by the entry point, never read from restored data. Pin each started shard to one host. Distinct shards can have different hosts.
-Verify actual clean HEAD and versions against plan on run, resume, restore and merge using tests/canonical/regenerate.py:392,410,449 locally imported at call time. Validate input hashes and external checkout too. Preserve existing declared-run guard at tests/canonical/sharded_run.py:189. Smoke has its own run and plan.
-Use the provisioned machine token from a host-local file outside snapshots, read by the entry point and compared with machines[index-1]. Keep host names and private settings out of published artifacts. Use a dedicated sibling lock directory per root and tests/canonical/regenerate.py:552 host_lock for run and restore. One local owner. Require stopped old workers before relaunch. Wrap lock acquisition errors alone as the ownership refusal. No shared writable roots.
-Initialize an absent root by staging identity then renaming a sibling directory. An existing root must have matching identity. Audit inventory and every existing final before new work. Never repair conflicting or corrupt finals. If sealed, verify and return, never repair. Allow missing finals only for an unsealed run.
-For each nonempty label in first-appearance order call execute(label, keys, root) once under replication.checkpoints(root) and recording(implementation). It calls fit_replicates or fit_properties on those exact Task keys with the study's draw, fit, validation, cells and seed adapters. No spilled samples, substitutes or alternate checkpoint roots. Preserve existing error classification.
-Specify the expected integer seed or null and ordered scenario names in each request. For a property task use the semicolon join of family/cell names including derived cells (replication.py:1189–1222). Require exactly one matching loop invocation per label. Check actual ordered tasks, implementation, label, root, scenarios and seed adapter results against declaration before dispatch. Pass immutable scope to workers, never rely on their inheriting contextvars.
-No loss may vanish. Preserve the failed outcome for merge even if the core raises. A systematic prefix or all-failed loop remains fatal. For auxiliary property loops leave witness unset, retain records and stop publication on any loss. Registered witness collection remains in the original driver.
+| Case | N,W,H,k | Both readings |
+|---|---|---|
+| Floor ≥.92 | 7992,8,7415,8 | low 7415/7992 .920025 → 7415/8000 .919058 fails |
+| Ceiling <.92 | 7992,8,7281,8 | high 7281/7984 .919932 → 7289/7992 .920013 fails |
+| Size ≤.08 | 2000,600,126,0 | high 126/2000 .078315 → 126/1400 .111483 fails |
+| Withheld ≤.02 | 980,20,–,20 | raw 20/980 → 40/1000 fails |
+| One lost | 99,0,90,1 | floor 90/100, shown ceiling 91/100, withheld max 1/100 |
+| One withheld | 100,1,90,0 | floor 90/100, shown ceiling 90/99, withheld 1/100 |
 
-### Narrow additions in replication.py
+## 3. Frozen declarations in shards.py
 
-- At 221,339,580–653 add private context manager scoped(scope) with token reset in finally and an optional field on _Plan, default None. Define the worker-side immutable binding here to avoid a circular import. Carry identity, expected loop and deadline. Keep the full task list in the parent only. Unscoped behavior and pickle format stay byte-identical.
-- At 390,452 share scoped encode/decode with shards.py through functions in replication.py. Gzip content is one canonical JSON header line then the original pickled outcome bytes. Header fields are version, run, commit, plan digest, machine, index, total, implementation, label, fit cell, replicate and SHA-256 of uncompressed payload. Validate exact fields, identity, gzip EOF and checksum before pickle.loads. Refuse unwrapped, truncated or swapped files. Trusted scratch only. Hashing detects accidental damage, it does not authenticate a pickle.
-- Before worker save write .started as today. Write unique temporary in destination directory, close gzip, flush and fsync underlying file, close, then publish under exclusive ownership with os.replace. Verify existing finals and reuse, never replace a survivor. Sync containing directory on POSIX. On Windows close all handles before replacement, surface sharing errors. Use the same publish primitive for identity, kill count and receipts. Clear only recognized task temporaries after owner exclusion, keep _count_kills and retry at 470–484,525–577. Never mistake a marker for a result.
-- At 486–501 add a scoped branch to submit consecutive waves of max(2,jobs) through the same Parallel pool, checking time.monotonic before each wave including isolated retries. Keep isolated retry a singleton. Preserve the single call's prefix and all-failed checks at 651–676. No slicing the fit loop into independent batches.
-- Set deadline on entry from finite nonnegative seconds. Drain any admitted wave, raise private Paused before another wave or label on expiry. Catch only at run boundary. Seal if all work and checks finished, otherwise leave no receipt. Zero seconds admits nothing new. This is an admission deadline. Budget for the last wave, validation, snapshot and shutdown. No assertion of a hard wall or cumulative CPU cap.
+- Output(family,cell,replicate,arm) names one result. Use nonempty strings except optional empty arm. Distinguish implementations, terms, sides and controls.
+- Task(label,cell,replicate,request,outputs,index) binds fit set, ordered direct and derived outputs and explicit shard. Request includes all coordinates, phase, stream, seed recipe, expected integer seed or null, options and ordered scenarios. Include fold, repeat, cluster, weight and contrast coordinates when relevant.
+- Plan(run,commit,declaration,total,tasks,rules,losses) uses a fresh run ID, full SHA, positive total, unsplit ordered tuples, sorted gate bindings and mandatory refuse or account. Declaration covers study, implementation, mode, positive cap or null, versions, input and source hashes, external revision, configuration, schema, status and derivation maps, failure policy, gate definitions and membership. Validate output multiset against independent ranges with starts and counts or explicit IDs.
+- Reject empty work or shards, duplicate outputs or checkpoint paths, inconsistent rules, invalid IDs, negative replicates and indices outside 1..total. Integer fields exclude bool. Use safe relative POSIX labels with ASCII alphanumerics, hyphen and underscore per component, one such component for implementation. Reject case-fold collisions.
+- Embed decoded canonical JSON request and declaration bytes. Reject duplicate names, non-string keys, nonfinite or unsupported values, no repr fallback. Stream SHA-256 over versioned plan including assignments and rules, sorted compact UTF-8 JSON, ensure_ascii=False and allow_nan=False. Exclude local paths, process IDs, jobs, clock and deadlines.
+- keys(shard=None) projects ordered tasks and checkpoints(shard=None) their replication.checkpoint_file paths. None retains unsplit order, otherwise require (index,total) with declared total. contiguous(position,count,total) = 1 + position * total // count for zero-based position. Encode other assignments explicitly. New registered shard_payloads and shard_checkpoints project these same keys and (label,cell,replicate) triples for tests/canonical/sharded_run.py, paths for primary_shards.py.
 
-### Publication, restore and merge in shards.py
+## 4. Ownership and recovery in shards.py
 
-- Identity includes version, run, commit, plan digest, machine, index and total. Final receipt adds ordered relative paths and SHA-256 of each file. Write it last only after exact census and full decode, including recorded failures. Ignore only recognized scratch markers and temporaries for declared tasks. Refuse stray paths, duplicates, symlinks, bad digests and unknown versions.
-- snapshot(plan,index,root,dest) copies a frozen list of verified immutable finals into a new sibling stage, never raw live temporaries. Read seal first, bind sealed state, identity, exact subset and file digests into manifest last. Rename to absent dest. A partial snapshot is resumable only. No incremental chain, concatenation or mutable progress counter. Snapshot after worker death only after normalizing markers via the core and include normalized retry counts for unfinished tasks under the lock. For live export include immutable outcomes and the atomic retry count per unfinished task, with each count file covered by the manifest. An in-flight attempt is not a known kill.
-- restore(plan,index,source,dest,*,machine) requires absent destination, manifest and expected host. Verify exact inventory, hashes and each header against fresh plan, then stage verified copies, recheck and rename. Never write to source, overlay, fill a manifest gap, discard a conflict or turn partial into complete. Keep the original seal when sealed.
-- merge(plan,roots) takes a sequence. Read identities without dict conversion of the sequence. Compare the multiset of (index,total) against 1..len(machines) and expected total, also for zero inputs. Then verify every identity, receipt, file set, digest and outcome. Map checksum or decode errors to Invalid checkpoint, absent receipt to Incomplete shard, and manifest differences to Checkpoint mismatch. Return ordered (Task,value,failure) triples by unsplit plan order, success XOR record. Read only, no fit, no fallback to another directory. Stream values after validation for large runs. No output publication until strict read finishes.
+Use identity (version, run, commit, plan digest, index, total). Exclude hosts and machine lists from plan, digest, identity, receipts and checkpoint headers. Check the provisioned machine type against the brief. Keep a private atomic attempts.json list per root with operation, actual host, type and UTC start per restore and run invocation. Extend verified history on replacement. Include this side file by hash in snapshots only. Never publish host data.
 
-### New reading.py
+On run, resume, restore and merge verify actual clean HEAD, versions, inputs and external checkout against declaration via call-time imports from tests/canonical/regenerate.py. Keep the sharded_run declared-run guard and separate smoke identity. One local writer with regenerate.host_lock in a dedicated sibling lock directory for run or restore. Translate only acquisition errors. No shared writable roots. Stop previous workers before takeover.
 
-- read(plan, rows, failures, *, identify, validate) returns Checked(rows, failures, counts) preserving raw values, types and order. For auxiliary merge keep rows grouped by originating Task until the direct-output check passes. Use read once on the complete expanded table, with the same validated failures. For saved input use the supplied frame and record table directly. identify(row) gives Output from raw typed fields. validate(row) checks study-specific target, phase, truth, status, arm, required terms and gate inputs and returns a tuple of (gate, withheld, hit) observations. Declare expected gate membership per output or a checked study predicate for subsets. For count rows such as X412 use one observation per data set and scenario, validate integer counts, 0 ≤ covered ≤ shown and failed + withheld + shown = requested in the adapter, then compute the declared flag. Do not invent per-fit rows. No gate can disappear silently.
-- For merged data check each task's direct outputs locally, then run study-owned deterministic derivations and check the full multiset. For committed data check the full multiset with independently declared ranges. Require unique column names and no missing identity fields. Check types before conversion, include null groups, no coercion, filtering, join or aggregation before census. Reject duplicates in JSON at decode.
-- Validate failure class, implementation, group_id, scenarios, replicate, attempt and seed against exactly one task (replication.py:363). Expand once to every expected output including derived controls. Compare successes plus expanded failures against declaration, reporting all missing, repeated including success/loss overlap, and foreign IDs with multiplicities. Reject a whole missing family, a zero-survivor cell and mismatched requested or failed stamps.
-- Auxiliary callers get a diagnostic failure list but no publishable verdict on a loss. Registered readers call schema.py:120 and failures.py:340,1105,1151 for primary rows or property_failures.py:235,270,3092 for properties, retaining existing corrections, witnesses and red-cell routing. Use the original recording witness path at replication.py:952–1026,1645–1664 for registered fits. Only stamp newly generated rows. Never restamp loaded files.
-- Require numeric finite 0/1 or actual boolean for every indicator. Reject strings and pandas missing values. For shown intervals require valid hit, finite truth, finite ordered endpoints when declared and equality to inclusive coverage on the declared scale. Require finite positive shown SE when applicable. For withheld require explicit known status, absent limits and absent hit or declared zero sentinel. Validate alternate reference intervals independently. Keep raw statuses, both limits and all components a verdict reads.
-- legs(rule,N,W,H) returns the §2 integer pairs or no-shown failure. Apply exact study interval/threshold functions to each pair, including matching property clauses (property_failures.py:1061). Caller must use Checked counts, never truthiness at properties.py:942. Do not change that legacy conversion globally. A report-only gate emits no boolean.
+Stage new roots with identity and history beside absent destination then rename. Before reuse audit exact inventory and decode all finals. Allow gaps only before sealing. Reject symlinks, stray paths, duplicate names and unknown versions. Allow only declared scratch markers, counts and own temporary files. Seal last by atomic receipt of identity and ordered relative final paths with file SHA-256 after full census including failures. Reverify sealed roots, never repair.
 
-### Refusals
+snapshot(plan,index,root,dest) reads seal first. Freeze verified immutable finals and atomic history, include retry counts for unfinished keys. For live export the owning driver holds the lock, freezes the list before copying and excludes in-flight markers. An in-flight attempt is not a known kill. After death normalize markers under lock first. Stage verified copies, bind identity, sealed state, exact subset and hashes in manifest last, rename to absent dest.
+restore(plan,index,source,dest) requires stopped workers and absent destination. Check manifest, exact inventory, hashes, headers and any seal against fresh plan. Stage copies, recheck, extend history and rename. Keep seal if present. Partial permits resume only. Never overlay, chain, edit source or replace surviving outcomes.
 
-ValueError with these sentences, interpolating paths relative to root. Sort all lists, including a count for repeated IDs. Existing core fatal exceptions propagate unchanged. IO errors stop without publication.
+merge(plan,roots) is read-only. Compare the sequence's (index,total) multiset with 1..total before conversion to a map, even for zero roots. Verify every identity, seal, inventory, digest and outcome before streaming (Task,value,failure) in unsplit order, success XOR record. No fit or fallback. Treat bad hashes or decode as Invalid checkpoint, absent seal as Incomplete shard and inventory differences as Checkpoint mismatch.
 
-- “Invalid plan at {field}.” “Missing withheld rule for {gate}.” “Shard {i}/{n} is already owned.”
-- “Checkpoint {path} differs in {field}: expected {want}, got {got}.” Use identity as path for root or checkout differences.
-- “Invalid checkpoint {path}.” “Incomplete shard {i}/{n}.” “Restore needs an absent destination.”
-- “Shard mismatch: missing {ids}, repeated {ids}, foreign {ids}.” Same sentence starting “Row mismatch” for outputs or “Checkpoint mismatch” for paths.
-- “Invalid coverage at {id}: {field}.” “Invalid row at {id}: {field}.” “Invalid failure at {id}.” “No surviving fit for {cell}.” “Recorded fit failures prevent publication: {ids}.”
+Only in scoped loops defer replication.fit_replicates' two stops to merge. Seal even a locally all-failed shard, recording failed positions by label and cell, verified against outcomes. Across all shards in original order raise SystematicFailure for the first 20 all failed in any fit cell within a label, then RuntimeError for an entire failed label, preserving first messages and core order within each label. Never use shard prefixes. Fatal errors still propagate immediately.
+For losses=refuse expose diagnostics and stop publication on any record. For account return rows and validated records for §2 and declared failure clauses. Require a predeclared loss treatment for every other statistic too. Reject incomplete accounting. Neither policy overrides the two stops, exhaustion, existing red decisions or a failed census.
 
-## 4. Tests and cost
+## 5. Scoped execution
 
-Add tests/unit/test_study_shards.py and test_study_reading.py to ONCE in tests/tiers.py:79 alongside replication at 387. Declaration, artifact and harness behavior on locked 3.13. Use full-ci for shared evidence. No network or study draw. Use standalone ungrouped tests, one numerical thread and pytest tmp_path. Targets below are budgets, not measured CI times.
+run(plan,index,root,*,seconds,execute) returns paused or complete. In label first-appearance order call execute(label,keys,root) once per nonempty shard label under replication.checkpoints(root), recording(implementation) without auxiliary witness and private scoped(scope) with finally reset. Require one fit_replicates or fit_properties call on precisely those tasks. Before dispatch match actual ordered keys, label, implementation, root, seed adapter and scenarios including semicolon-joined property/cell names with derived children. Keep study draw, fit, validation and failure classification. No substitute, spill or alternate root.
 
-| Test | Witness and deliberate mutation that must fail |
-|---|---|
-| test_plan | Counts 5 and 2 over 3 shards, two labels, paired outputs, fold/repeat/cluster/weight/contrast coordinates. Change one owner or drop a derived child. Check exact ordered projections, collisions, invalid cap and empty shard. |
-| test_binding | Two runs same paths. Vary each of run, real HEAD, declaration, input, seed, phase, machine, total and request independently. Remove one field comparison. Include same-name file transplant and conflicting source digest. |
-| test_shards | Reverse order, drop 2, repeat 1, append 3/2, wrong total, empty list, equal-count substitution and extra file. Convert sequence to set before counting. |
-| test_restore | Snapshot partial, changed member, missing middle, sealed gap, stale snapshot onto populated root, surviving final unchanged. Replace exact inventory by existence of first file. |
-| test_interruption | Kill child after temp flush before publish, resume, compare with clean and verify no surviving fit reran. Write directly to final as mutation. Also inject receipt replacement failure and concurrent owner. |
-| test_limit | Fake monotonic clock crosses limit during first wave, no second wave, resume. Remove pre-wave check. Compare failure prefix with uninterrupted core. |
-| test_failures | One FloatingPointError among four, invalid_result, fatal draw, TypeError, all failed, 20 failed prefix, worker retry. Delete one failure or retry it on resume. Check properties with two cells plus derived control and recording. |
-| test_rows | Omit whole family, shift IDs, foreign arm, duplicated key, null ID, fractional ID, overlap and invented failure. Replace multiset with length. Check full offending lists. |
-| test_hits | NaN, infinities, null, missing column, string zero, 2, inverted or one missing limit, wrong target or recomputed hit. Substitute bool(hit). |
-| test_withheld | §2 examples, W=0, S=0, missing rule, one lost, exact threshold. Substitute delivered denominator on upper leg. Compare every split to manual pairs, including the accounting clause. |
-| test_identity | Read tests/canonical/static_arm_rr_interval/rows.parquet by law × role (one shard) and thin_node_supplement/property-replicates.parquet with property-failures.csv by cell × contiguous third (three shards). Use one audit task per block as in probes/compare.py, reverse roots and compare exact manifest.csv_text at manifest.py:481 for rows, static_arm_rr_interval.py:176 score and thin_node_supplement.py:586 gate_table. Swap two rows. Check committed decision columns too. No fixture files copied into source. |
-| test_legacy | Unscoped checkpoint round trip plus scoped call followed by unscoped call after exception. Leak the scope token. Run existing tests/unit/test_replication.py too. |
+In replication.py extend _Plan with optional immutable worker binding, default None. Pass explicitly to workers, keep full list in parent. Preserve unscoped behavior and checkpoint bytes. Share scoped codec with shards.py. Gzip one canonical JSON header line then original pickled outcome. Header binds identity, implementation, label, fit cell, replicate and SHA-256 of uncompressed payload. Verify exact fields, gzip EOF and checksum before decoding. Trusted scratch only.
 
-Budget 30 s for synthetic checks, 90 s for both artifact checks combined on CI, under 700 MB per process by reading one study at a time and comparing CSV in ordered blocks. tests/ci-budget.json caps a unit at 1,500 s. No cap increase. Keep artifact fixtures in separate tests. Use full checkout on CI.
-BASE controls are in faults.py and faults.md. For already-correct guards the mutation removes protection. Do not expect BASE to fail those controls.
+Keep .started before work. Write unique same-directory temporary, close gzip, flush and fsync underlying file, close then os.replace under exclusive ownership. Sync directory on POSIX, surface Windows sharing failures. Verify and reuse existing finals, never overwrite. Same primitive for metadata and kill counts. Clean only known temporaries after exclusion. Keep _count_kills and singleton retry. A marker is never a result.
 
-## 5–6. Studies, plots and assessment
+Set deadline=time.monotonic()+seconds on entry, finite nonnegative seconds. For each scoped _pool call use one Parallel(n_jobs=max(2,jobs),return_as="generator",pre_dispatch="n_jobs",batch_size=1). Source checks monotonic time before every yield including isolated singleton retries. At expiry end the source normally. Count admissions before yielding. Consume ordered results against the task prefix without strict zip against the full sequence. Reject extra results and count mismatch after draining. Never split into waves.
 
-Zero study CPU-hours. All registered results unaffected because the new scope is opt-in, old selectors, readers and gates unchanged. No simulation, registration, power calculation, release-note claim, public operation, assessment, plot, capability kind or roadmap edit. No rerun reason. For later migrations apply docs/development/testing-strategy.md:452 and the study's own design review.
+Preserve _run kill detection, checkpoint reload and reduced concurrency on BrokenProcessPool. Run one ordered scoped task sequence per label without the local prefix split. Check time again before retry, pool and label. On a short prefix raise private Paused after draining, before indexing missing results. Catch only at run boundary. If all finals verify and census is complete seal even after expiry, otherwise return paused without receipt. Zero admits nothing. Reserve time for admitted tasks, checks, snapshot and shutdown. No hard wall or cumulative CPU guarantee.
 
-## 7. Documentation to insert
+## 6. Strict reading
 
-Plans guide/studies.md under “Design rules”:
+reading.read(plan,rows,failures,*,identify,validate) returns Checked(rows,failures,counts) preserving raw types and order. Require unique columns, typed nonmissing IDs via identify(row), no duplicate JSON names. Check each merged task's direct outputs locally before deterministic expansion, then the whole table once. For saved inputs start with untouched rows and records. Never filter, coerce, join or aggregate before census.
 
-> New studies declare one ordered shard plan and use the shared strict reader. Use the shared runner for pilots, replays and audits, including a single shard. Register every fit key and output, failed-fit rule and reading of withheld intervals per gate before drawing. Check the exact keys, a stopped and resumed shard and a bad merge in the design test. Brief the machine assignment, run ID, commits, declaration digest, time reserve, snapshot location and merge owner. Never combine checkpoint histories. Move an existing study when it is next changed.
+Validate failure class, implementation, group_id, scenarios, replicate, attempt and seed against one declared fit. Expand each loss once to all children. Block audits map source records against original fit keys separately from audit tasks. Compare successes plus expanded failures to expected multiset including absent families. Refuse overlap, wrong requested or failed stamps and exhausted cells. Only stamp new data. Keep schema.py, failures.py and property_failures.py checks, corrections, witnesses and routing for registered readers.
 
-docs/development/method-benchmarking.md under “Registration and acceptance”:
+validate(row) checks target, phase, truth, status, arm, terms and gate inputs. Return (gate,withheld,hit) tuples matching independently declared membership exactly, including subset predicates. Require explicit valid status. Shown events need valid bits, finite ordered applicable limits, finite truth, positive SE where required and agreement with the original comparison on its declared scale including existing tolerances. Withheld events require absent applicable limits and declared missing or zero sentinel only. Validate references separately. Preserve raw components. Count rows require integer 0≤covered≤shown and failed+withheld+shown=requested, one declared observation per data set and scenario. Never fabricate fits. Use Checked counts in verdicts and matching failure clauses.
 
-> Build both shard selectors from tests.studies.evidence.shards.Plan. Keep registered regeneration on its driver. For auxiliary runs use run, snapshot, restore and merge from that module. Resume under the same declaration, checkout and assigned host. A pause leaves only finished outcomes eligible for reuse. Only a complete set of sealed shards may be read. Use tests.studies.evidence.reading.read before summarizing saved rows. Reconcile every declared output with one success or one recorded loss. Reject invalid hits. Declare whether withholding is forbidden, reported, or judged by delivered, shown or worst-case coverage. A delivered floor counts withheld as misses. A shown ceiling uses its own denominator and interval. For a ceiling robust to arbitrary withholding test the all-covered completion too. Apply the same rule to failure accounting.
+In properties.py replace _flags truthiness with shared scalar validation before coercion. Accept Python and NumPy booleans and real integer or floating scalars exactly 0 or 1, return the same float array. Raise ValueError on everything else, including gaps, infinities, complex, text, pandas NA and 1−1e−12. Check both columns before any summary sum. Keep missing withheld bits out of this API, use validated counts for gates.
+In tests/unit/test_evidence_framework.py set rejected[5]=0.0 in test_a_cell_summary_is_the_summary_of_the_cells_records, keeping the estimate NaN. Add test_cell_summary_refuses_invalid_flags parameterized over covered and rejected and each invalid value. Assert ValueError through cell_summary and identical valid summaries.
 
-Add an area in tests/docs_map.py beside line 862 for the new evidence modules and their two tests pointing to method-benchmarking.md. No generated evidence pages change.
+Raise ValueError with stable messages. Use relative paths and sorted full lists with multiplicities. Preserve core fatal errors and stop on IO failure. No publication until all checks finish.
 
-## 8–9. Order and questions
+- Invalid plan at {field}. Missing withheld rule for {gate}. Shard {i}/{n} is already owned.
+- Checkpoint {path} differs in {field}: expected {want}, got {got}. Invalid checkpoint {path}. Incomplete shard {i}/{n}. Restore needs an absent destination.
+- Shard mismatch: missing {ids}, repeated {ids}, foreign {ids}. Substitute Row for outputs or Checkpoint for paths.
+- Invalid coverage at {id}: {field}. Invalid row at {id}: {field}. Invalid failure at {id}. No surviving fit for {cell}. Recorded fit failures prevent publication: {ids}.
 
-Independent challenge first. Then declaration and reader with failing controls, scoped core hook and runner, kill and restore tests, both identity tests, documentation and CI. Independent review of finished change before use. A rule change needs another challenge. No self-clearance.
-Use strict rejection for malformed hits because a blanket miss can help a control. Use soft admission limits because abrupt termination cannot promise completion of a running fit. Use existing local scratch trust only. No unresolved owner choice or Google dependency.
+## 7. Build controls after review
+
+Add tests/unit/test_study_shards.py and test_study_reading.py to ONCE in tests/tiers.py. Standalone tests on locked 3.13 with tmp_path, one numerical thread, no network or study draws. Start with failing controls from faults.md. For existing guards remove the guard as mutation.
+
+- test_plan projects 5 and 2 keys across three shards, two labels, paired and derived outputs and all request coordinates. Mutate owner, child, cap, path, index and empty shard.
+- test_binding changes run, real HEAD, inputs, declaration, total, seed, phase, request and policy independently. Transplant same-name checkpoint. test_shards reverses, drops, repeats, substitutes, adds 3/2, mixes totals and passes zero roots.
+- test_restore moves a partial shard to another host of the same type and merges with an unchanged shard, four keys total. Check history, corrupt member, missing middle, sealed gap, existing destination and wrong index.
+- test_interruption kills a child after temporary flush, resumes against clean results and counts reuse. Inject receipt failure and competing owner. test_limit uses fake time mid-source, zero, retries and resume. Assert ordered prefix, drain and exact admission count.
+- test_failures checks both policies, one FloatingPointError in four alone on its shard, invalid_result, fatal draw, TypeError, worker death, all failed and first 20 failed across shards. Compare unsplit, retain property records for two cells plus derived control, reject deleted or retried losses.
+- test_rows drops a family, shifts IDs, injects foreign arm, duplicates, nulls, fractions, invented failure, overlap and missing gate membership. Assert complete diagnostics.
+- test_hits exercises both boolean types, 1−1e−12, text, pandas NA, NaN, infinities, null, 2, missing column, wrong truth or hit, inverted or absent limit and separate hidden hit.
+- test_withheld covers every §2 example, both verdict paths, W=0, S=0, minimum two versus one shown miss in 1000, equality, forbidden loss, missing rule and joint completions. Compare all splits with independent beta quantiles including edges. Test X405 absent and zero flags and unchanged witnesses.
+- test_legacy checks unscoped bytes and scope reset after exceptions. Run test_replication.py too.
+
+Add a size boundary mutation. 130/2000 gives .080514 above .08. One missing rejection skipped by sum with denominator intact gives .079965 and passes. Refuse before aggregation. Explicit withholding gives 129/1999 with upper .080004526, still red even though four decimals show .0800. A recorded loss must also test 130/2000. Never compare rounded endpoints.
+
+Split test_identity by artifact. On one machine compare direct and tool routes byte for byte via manifest.csv_text in original order, no pinned hash or tolerance. Use probes/compare.py block audits with actual indices and reverse merge. X395 static_arm_rr_interval rows.parquet by law × role, one shard, 32000 rows and score. X353 thin_node_supplement property-replicates.parquet with property-failures.csv by cell × contiguous third, three shards, 212994 rows, 58 failures × seven outputs and gate_table. Compare all 45 committed keyed decisions separately. Archived float strings can differ. Swap two rows as negative control.
+
+## 8. Documentation and decision
+
+In guide/studies.md under Design rules require ordered declarations before drawing, strict reading, both selectors from Plan, auxiliary runner even for one shard, exact keys, interruption smoke and bad merge. Brief run ID, commits, digest, machine type, time reserve, snapshot location and merge owner. Migrate at next substantive edit.
+In docs/development/method-benchmarking.md under Registration and acceptance describe registered driver retention, run/snapshot/restore/merge, stopped-worker replacement on same type, sealed-only merge, loss policies, read before summary, strict indicators and §2 table with conditional versus unconditional claims. No generated page changes.
+
+guide/studies.md under Design rules must also require a separate would_cover field and reference limits for hidden-interval diagnostics, never the delivered hit. Preserve working_model_few_events today evidence this way in a future adapter. In snmm_few_rows separate attempt counts, former and kept readings. Never infer final withholding from an attempt count.
+In tests/docs_map.py add a study tools area alongside “registered studies and their status” for the new modules and tests linking method-benchmarking.md.
+
+Budget 30 seconds synthetic and 90 seconds artifact tests combined, one study at a time with ordered CSV blocks under 700 MB per process. Keep CI caps. Require full-ci on full checkout for shared validation. No study CPU or Google dependency.
+
+After independent reading build declaration and reader with X405 parity first, then scoped core and recovery, identities, docs and CI. Require independent review before use. Stop on any unexplained route difference, changed verdict, missed mutation, wrong reuse, ambiguous failure mapping or partial publication. No tolerance or rescue rerun. Rechallenge rule changes and park unresolved second-round blockers for owner decision.
