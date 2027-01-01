@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Give sharded studies one tested runner](scope.md)
-status: plan rev 1 reviewed, being amended
+status: plan rev 2 waits for its second review
 owner: local builds (plan)
-next: plan rev 2 after the [review](independent-plan-review.md), then its second reading
+next: independent reading of [the amendment](independent-plan-review-check.md)
 ---
 
 ## Log
@@ -12,3 +12,4 @@ next: plan rev 2 after the [review](independent-plan-review.md), then its second
 - 2027-01-01: claimed for the plan.
 - 2027-01-01: plan rev 1 and probes ready against tmle 30b94302. No plan commit requested. Waiting for independent challenge.
 - 2027-01-01: [independent review](independent-plan-review.md) of plan rev 1: amend, then implement. 1 blocker (a lost fit can make an availability gate pass), 5 majors, 5 minors. No registered result on main found affected by the reader that counts a gap as a hit.
+- 2027-01-01: [plan rev 2](plan.md) answers all findings of the review and reads withheld and lost draws as X405 does, by the same function.
