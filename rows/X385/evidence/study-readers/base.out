@@ -1,0 +1,15 @@
+learned-regimen-ltmle performance-tests de9ac2ae2fd64d78abde50a36ea6a5de1e2c57b5b9b0e17b40bb6f741d52f0ed base and change byte identical
+learned-regimen-ltmle properties 8c2198aedf5cafa59d49b4e17133fd32d7baf558ef028943bac6831f7e017254 base and change byte identical
+CPU seconds 11.25
+CPU seconds 11.34
+CPU seconds 11.44
+CPU seconds 11.5
+CPU seconds 11.62
+CPU seconds 11.75
+learned-rule-optimal-regret properties abeaaf0368ca9142a647ea017c0dfa64327e4f8afa38f35b0fd79ed25de736b5 base and change byte identical
+CPU seconds 12.31
+longitudinal-repeated-outcome properties 57d6900ebd5b13d04a22efb673f1c45ec9567bf790bb883a6ae1c15eadce0e62 base and change byte identical
+CPU seconds 47.58
+learned-rule-fold-covariance properties 0c53d2bdf752179dae1ab8a200e82e55ba54f7959980d26d4087a99c69ae440f base and change byte identical
+CPU seconds 265.84
+Byte mismatches []
