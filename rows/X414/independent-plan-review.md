@@ -7,7 +7,7 @@ The direction is right, and the library can lose more than the plan says. The re
 
 **The exported status.** X413 settles it ([answer 7](../X413/build-answers-3.md)): every shown interval exports `influence_curve`, and the bootstrap column of a clustered point fit gets one line for all kinds. The 117 point floors can then go here.
 
-**The 628 longitudinal floors. Keep their effect, drop the table.** 616 of the 628 effective floors are 40, which is the default. Only 12 are lower. So write the default and a mapping of 12, and delete the rest (finding 3). No fit changes. X418 then decides about 12 lines.
+**The 628 longitudinal floors. Do not keep them.** 616 of the 628 effective floors are 40, which is the default, and they mark intervals that cover. In 6,380 simulated fits of 8 panel designs, rows without another caution cover 0.941 from 20 clusters on, the line that point estimates use. [X418's review](../X418/independent-plan-review.md) asks for one line of 20 for every clustered fit, with one confirming study. This row then deletes the table (finding 3).
 
 ## What was checked
 
@@ -41,18 +41,7 @@ With this, item 4 is one sentence, and the line "if a remaining decision needs t
 
 **2. Major. The replay cannot see a lost or a new licence.** Over the 253 kinds no study row covers any of the 48 tilt targets or the 1,262 plain bound limits ([bits.txt](evidence/plan-review/bits.txt)). In 86 of the random fits only 18 of 540 bound readings are covered, and no tilt ([randoms.txt](evidence/plan-review/randoms.txt)). A build that loses every licence would pass with zero differences. Fix: add the grid of [tilt.py](evidence/plan-review/tilt.py) to the replay (two covariates, missing outcomes, n from 1,000) and require its counts of finding 1. As a control, drop the caution condition: the 18 and the 5 must come back.
 
-**3. Major. §2 item 7 keeps a table of 628 entries to say "40".** The entries below 40 are:
-
-| fit | floors |
-| --- | --- |
-| in sample, one visit, binary, uncensored, end of study | contrast 6, arm mean 12 |
-| cross-fitted, two visits, binary, censored, end of study | contrast 5, arm mean 5 |
-| in sample, one visit, continuous, uncensored, end of study | log working model 7, logit 7 |
-| in sample, two visits, continuous, censored, end of study | 8, 8 |
-| cross-fitted, one visit, continuous, uncensored, end of study | log 8, logit 7 |
-| cross-fitted, two visits, continuous, censored, end of study | log 15, logit 12 |
-
-Fix: a mapping of these 12 with the magnitude and follow-up bounds of their designs, and 40 for all else. `_longitudinal_floors.py`, `MODEL_FLOORS`, `MODEL_ENTRY_RAISES` and the unverified masks go. The historical panel floors move to the study, as §5 does for the point floors. A build-time comparison over every key proves equality once. It is no permanent test. The reasons attached to the 616 entries become one text.
+**3. Major. §2 item 7 keeps a table of 628 entries that says "40" 616 times.** The entries below 40 are 5, 5, 6, 7, 7, 7, 8, 8, 8, 12, 12 and 15. No estimate, interval, reference distribution or bootstrap limit depends on any of them ([floorless.txt](../X418/evidence/plan-review/floorless.txt)). Fix: delete `_longitudinal_floors.py`, `MODEL_FLOORS`, `MODEL_ENTRY_RAISES`, the masks and the lookup, and read X418's one line (20, or 30 or 40 if its study says so) in `_readings.py:229`. The historical panel floors move to the study, as §5 does for the point floors. The cut waits for that study, and everything else can go first. The replay lists the cluster caution of panel fits as an allowed change.
 
 **4. Major. A reader was missed: the marginal sensitivity bounds refuse by status.** `marginal_bound_refusal` (`sensitivity/marginal.py:534`) and `_withheld_status` (`:609`) refuse a fit for `few_cluster_plugin`, `few_cluster_estimand_plugin`, `unmeasured_estimand_plugin` or `sparse_arm_plugin`. All four have a shown interval. The plan's stop rule in item 6 would end the point cut here. The refusal has no ground in theory: the bounds use the t reference of the fit, and at Gamma 1 their interval is the interval of the estimate to within 0.014 per limit at 4 to 40 clusters ([marginal.txt](evidence/plan-review/marginal.txt)). Cautions never refuse. Fix: for these four statuses the bounds answer and carry the estimate's caution. A withheld interval and every other reason refuse as today, including estimated weights, replicate designs and the jackknife. List it as a visible change with a release note. Test a clustered fit at 10 and a fit with few rows: answered, with the caution. A constant arm: refused.
 

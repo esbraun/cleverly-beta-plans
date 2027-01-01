@@ -1,0 +1,61 @@
+shown rows 90921 fits 6380
+
+rule      unmarked                      marked for clusters alone
+today     1830 rows cover 0.950    41039 rows cover 0.944
+none     42869 rows cover 0.945        0 rows
+line 10  37285 rows cover 0.943     5584 rows cover 0.953
+line 15  30898 rows cover 0.942    11971 rows cover 0.950
+line 20  25855 rows cover 0.941    17014 rows cover 0.950
+line 30  14606 rows cover 0.939    28263 rows cover 0.948
+line 40      0 rows    42869 rows cover 0.945
+
+no other caution, by effective clusters
+0 to 9  4593 rows cover 0.956
+9 to 15  7378 rows cover 0.946
+15 to 20  5043 rows cover 0.950
+20 to 30 11249 rows cover 0.944
+30 to 39.5 14606 rows cover 0.939
+39.5 to 99     0 rows
+
+no other caution, 20 clusters or more, by kind and by family and design
+arm_mean_always_never  5021 rows cover 0.941 | under 20  3209 rows cover 0.941
+arm_mean_static  2273 rows cover 0.931 | under 20  1389 rows cover 0.933
+contrast_always_never  2349 rows cover 0.941 | under 20  1460 rows cover 0.960
+contrast_static  1920 rows cover 0.938 | under 20  1152 rows cover 0.957
+msm_identity   986 rows cover 0.968 | under 20   876 rows cover 0.966
+rule_contrast  4652 rows cover 0.940 | under 20  2875 rows cover 0.959
+rule_mean  5249 rows cover 0.939 | under 20  3297 rows cover 0.947
+stochastic_contrast  1521 rows cover 0.943 | under 20   973 rows cover 0.960
+stochastic_mean  1884 rows cover 0.947 | under 20  1783 rows cover 0.946
+(0, 'ltmle_cross_fitted')  1800 rows cover 0.949 | under 20  1800 rows cover 0.965
+(0, 'ltmle_in_sample')  1400 rows cover 0.946 | under 20   686 rows cover 0.965
+(10, 'ltmle_cross_fitted')   168 rows cover 0.935 | under 20    46 rows cover 0.957
+(11, 'ltmle_cross_fitted')    22 rows cover 0.955 | under 20    16 rows cover 0.938
+(12, 'ltmle_cross_fitted')  3827 rows cover 0.942 | under 20  3381 rows cover 0.941
+(12, 'ltmle_in_sample')  1808 rows cover 0.938 | under 20   865 rows cover 0.929
+(20, 'ltmle_cross_fitted')  6869 rows cover 0.940 | under 20  5487 rows cover 0.947
+(20, 'ltmle_in_sample')  3584 rows cover 0.940 | under 20  1696 rows cover 0.962
+(4, 'ltmle_cross_fitted')   986 rows cover 0.968 | under 20   876 rows cover 0.966
+(5, 'ltmle_cross_fitted')  2194 rows cover 0.936 | under 20  1537 rows cover 0.943
+(5, 'ltmle_in_sample')  1620 rows cover 0.930 | under 20   155 rows cover 0.929
+(8, 'ltmle_cross_fitted')  1404 rows cover 0.934 | under 20   469 rows cover 0.968
+(8, 'ltmle_in_sample')   173 rows cover 0.960 | under 20     0 rows
+('overlap counted', False)   986 rows cover 0.968 | under 20   876 rows cover 0.966
+('overlap counted', True) 24869 rows cover 0.940 | under 20 16138 rows cover 0.949
+
+worst targets, no other caution, 20 clusters or more, at least 60 rows
+targets 148 under .90: 4
+0.868 76 (8, 'ltmle_cross_fitted', 'ey_regimen[never]', 'arm_mean_always_never')
+0.882 127 (20, 'ltmle_cross_fitted', 'cif_regimen[always, death @ t=2]', 'arm_mean_always_never')
+0.891 92 (20, 'ltmle_cross_fitted', 'ate_regimen[rule vs never, relapse @ t=2]', 'rule_contrast')
+0.895 200 (5, 'ltmle_cross_fitted', 'ey_regimen[first]', 'arm_mean_static')
+0.901 131 (20, 'ltmle_cross_fitted', 'cif_regimen[rule, relapse @ t=2]', 'rule_mean')
+0.908 76 (8, 'ltmle_cross_fitted', 'ate_regimen[stochastic vs never]', 'stochastic_contrast')
+0.911 123 (20, 'ltmle_cross_fitted', 'cif_regimen[always, relapse @ t=2]', 'arm_mean_always_never')
+0.911 192 (5, 'ltmle_in_sample', 'ate_regimen[rule vs never]', 'rule_contrast')
+0.916 107 (20, 'ltmle_cross_fitted', 'cif_regimen[adverse, relapse @ t=2]', 'rule_mean')
+0.916 191 (5, 'ltmle_in_sample', 'ate_regimen[always vs never]', 'contrast_always_never')
+0.920 200 (20, 'ltmle_cross_fitted', 'cif_regimen[always, relapse @ t=1]', 'arm_mean_always_never')
+0.920 200 (20, 'ltmle_cross_fitted', 'cif_regimen[first, relapse @ t=1]', 'arm_mean_static')
+0.920 200 (20, 'ltmle_cross_fitted', 'cif_regimen[rule, relapse @ t=1]', 'rule_mean')
+0.920 163 (5, 'ltmle_in_sample', 'ate_regimen[first vs never]', 'contrast_static')

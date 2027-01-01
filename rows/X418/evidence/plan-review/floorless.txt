@@ -1,0 +1,5 @@
+design 0 clusters 20 ltmle_in_sample | numbers, intervals, other cautions and bootstrap limits equal: True | names that differ: 6 of 9 (('unmeasured_estimand_plugin', True, [40]), ('influence_curve', False, []))
+design 5 clusters 25 ltmle_cross_fitted | numbers, intervals, other cautions and bootstrap limits equal: True | names that differ: 8 of 11 (('unmeasured_estimand_plugin', True, [40]), ('influence_curve', False, []))
+design 8 clusters 12 ltmle_in_sample | numbers, intervals, other cautions and bootstrap limits equal: True | names that differ: 11 of 11 (('unmeasured_estimand_plugin', True, [40]), ('influence_curve', False, []))
+design 4 clusters 25 ltmle_in_sample | numbers, intervals, other cautions and bootstrap limits equal: True | names that differ: 5 of 5 (('unmeasured_estimand_plugin', True, [40]), ('influence_curve', False, []))
+design 10 clusters 30 ltmle_in_sample | numbers, intervals, other cautions and bootstrap limits equal: True | names that differ: 11 of 11 (('few_cluster_estimand_plugin', True, [40]), ('influence_curve', False, []))
