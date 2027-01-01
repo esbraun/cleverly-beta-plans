@@ -2,7 +2,7 @@
 
 Place: Google, one regular-price machine with nothing else running on it. A few minutes. Same job as [the memory check](runner-brief-memory.md), but run this first and alone.
 
-Checkouts: BASE is cleverly-tmle ab7b9df6ae9d323ca24831803b1a2ad1e06a211b, TMLE is branch codex/x373 at 18d0c8cb. Use one locked Python 3.13 development environment for both, without installing the project.
+Checkouts: BASE is cleverly-tmle ab7b9df6ae9d323ca24831803b1a2ad1e06a211b, TMLE is branch claude/project-thread-4wigqw at 300ffd98, which is the build at 18d0c8cb with the review's repair. The two do the same without torch, so a finished half without torch at 18d0c8cb stands. Use one locked Python 3.13 development environment for both, without installing the project.
 
 1. Without torch in the environment, run `python probes/wheel.py <base root> <tmle root>` from this row's folder, three times.
 2. Install the CPU wheel of torch (never the GPU one) at the version the lock names. Repeat step 1, three times.
