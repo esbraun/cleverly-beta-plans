@@ -1,0 +1,13 @@
+empty_shared ratio no 1 covered 1 1.0 lost before 0
+empty_shared ratio hit 4 covered 4 1.0 lost before 0
+shared_event ratio no 3 covered 3 1.0 lost before 0
+shared_event ratio hit 2 covered 2 1.0 lost before 0
+natural ratio no 2 covered 2 1.0 lost before 0
+natural ratio hit 3 covered 3 1.0 lost before 0
+shared_rare ratio no 5 covered 5 1.0 lost before 0
+two_ways ratio no 5 covered 5 1.0 lost before 0
+empty_side ratio no 5 covered 5 1.0 lost before 0
+early_event ratio no 5 covered 4 0.8 lost before 0
+two_parts ratio no 5 covered 5 1.0 lost before 0
+hidden_side ratio no 5 covered 5 1.0 lost before 0
+regimens ratio no 5 covered 5 1.0 lost before 0

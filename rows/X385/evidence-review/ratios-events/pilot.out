@@ -1,0 +1,88 @@
+fresh-swapped | 1 | all hits paid | 18 | 18 | 1.0
+fresh-swapped | 1 | no hit | 65 | 82 | 0.793
+fresh-swapped | 2 | all hits paid | 28 | 39 | 0.718
+fresh-swapped | 2 | no hit | 47 | 61 | 0.77
+fresh-swapped | 3 | all hits paid | 64 | 66 | 0.97
+fresh-swapped | 3 | no hit | 31 | 33 | 0.939
+fresh-swapped | 3 | no interval before | 0 | 1 | 0.0
+fresh-unequal | 1 | all hits paid | 24 | 24 | 1.0
+fresh-unequal | 1 | no hit | 65 | 76 | 0.855
+fresh-unequal | 2 | all hits paid | 32 | 35 | 0.914
+fresh-unequal | 2 | no hit | 59 | 65 | 0.908
+fresh-unequal | 3 | all hits paid | 56 | 63 | 0.889
+fresh-unequal | 3 | no hit | 31 | 37 | 0.838
+study-light | 1 | all hits paid | 7 | 7 | 1.0
+study-light | 1 | no hit | 87 | 92 | 0.946
+study-light | 1 | some hit not paid | 1 | 1 | 1.0
+study-light | 2 | all hits paid | 29 | 29 | 1.0
+study-light | 2 | no hit | 62 | 69 | 0.899
+study-light | 2 | no interval before | 0 | 1 | 0.0
+study-light | 2 | some hit not paid | 1 | 1 | 1.0
+study-light | 3 | all hits paid | 37 | 38 | 0.974
+study-light | 3 | no hit | 53 | 56 | 0.946
+study-light | 3 | no interval before | 0 | 1 | 0.0
+study-light | 3 | some hit not paid | 3 | 5 | 0.6
+study-rare | 1 | all hits paid | 9 | 9 | 1.0
+study-rare | 1 | failed | 0 | 1 | 0.0
+study-rare | 1 | no hit | 72 | 87 | 0.828
+study-rare | 1 | some hit not paid | 1 | 3 | 0.333
+study-rare | 2 | all hits paid | 28 | 28 | 1.0
+study-rare | 2 | failed | 0 | 1 | 0.0
+study-rare | 2 | no hit | 48 | 52 | 0.923
+study-rare | 2 | no interval before | 0 | 7 | 0.0
+study-rare | 2 | some hit not paid | 7 | 12 | 0.583
+study-rare | 3 | all hits paid | 23 | 23 | 1.0
+study-rare | 3 | failed | 0 | 1 | 0.0
+study-rare | 3 | no hit | 55 | 57 | 0.965
+study-rare | 3 | no interval before | 0 | 7 | 0.0
+study-rare | 3 | some hit not paid | 10 | 12 | 0.833
+study-rare_high | 1 | all hits paid | 3 | 3 | 1.0
+study-rare_high | 1 | no hit | 75 | 90 | 0.833
+study-rare_high | 1 | some hit not paid | 6 | 7 | 0.857
+study-rare_high | 2 | all hits paid | 23 | 23 | 1.0
+study-rare_high | 2 | no hit | 52 | 52 | 1.0
+study-rare_high | 2 | no interval before | 0 | 3 | 0.0
+study-rare_high | 2 | some hit not paid | 17 | 22 | 0.773
+study-rare_high | 3 | all hits paid | 27 | 27 | 1.0
+study-rare_high | 3 | no hit | 51 | 51 | 1.0
+study-rare_high | 3 | no interval before | 0 | 4 | 0.0
+study-rare_high | 3 | some hit not paid | 17 | 18 | 0.944
+study-rare_low | 1 | all hits paid | 78 | 78 | 1.0
+study-rare_low | 1 | failed | 0 | 1 | 0.0
+study-rare_low | 1 | no hit | 17 | 20 | 0.85
+study-rare_low | 1 | some hit not paid | 0 | 1 | 0.0
+study-rare_low | 2 | all hits paid | 80 | 80 | 1.0
+study-rare_low | 2 | failed | 0 | 1 | 0.0
+study-rare_low | 2 | no hit | 18 | 19 | 0.947
+study-rare_low | 3 | all hits paid | 77 | 77 | 1.0
+study-rare_low | 3 | failed | 0 | 1 | 0.0
+study-rare_low | 3 | no hit | 15 | 16 | 0.938
+study-rare_low | 3 | no interval before | 0 | 5 | 0.0
+study-rare_low | 3 | some hit not paid | 1 | 1 | 1.0
+study-rare_mid | 1 | all hits paid | 28 | 28 | 1.0
+study-rare_mid | 1 | no hit | 63 | 71 | 0.887
+study-rare_mid | 1 | some hit not paid | 0 | 1 | 0.0
+study-rare_mid | 2 | all hits paid | 43 | 43 | 1.0
+study-rare_mid | 2 | no hit | 42 | 47 | 0.894
+study-rare_mid | 2 | no interval before | 0 | 3 | 0.0
+study-rare_mid | 2 | some hit not paid | 1 | 7 | 0.143
+study-rare_mid | 3 | all hits paid | 36 | 36 | 1.0
+study-rare_mid | 3 | no hit | 46 | 49 | 0.939
+study-rare_mid | 3 | no interval before | 0 | 9 | 0.0
+study-rare_mid | 3 | some hit not paid | 3 | 6 | 0.5
+study-rare_zero | 1 | all hits paid | 100 | 100 | 1.0
+study-rare_zero | 2 | all hits paid | 100 | 100 | 1.0
+study-rare_zero | 3 | all hits paid | 100 | 100 | 1.0
+study-swapped | 1 | all hits paid | 19 | 19 | 1.0
+study-swapped | 1 | no hit | 69 | 81 | 0.852
+study-swapped | 2 | all hits paid | 34 | 41 | 0.829
+study-swapped | 2 | no hit | 49 | 59 | 0.831
+study-swapped | 3 | all hits paid | 56 | 58 | 0.966
+study-swapped | 3 | no hit | 37 | 41 | 0.902
+study-swapped | 3 | no interval before | 0 | 1 | 0.0
+study-unequal | 1 | all hits paid | 22 | 22 | 1.0
+study-unequal | 1 | no hit | 64 | 78 | 0.821
+study-unequal | 2 | all hits paid | 33 | 41 | 0.805
+study-unequal | 2 | no hit | 46 | 59 | 0.78
+study-unequal | 3 | all hits paid | 42 | 58 | 0.724
+study-unequal | 3 | no hit | 32 | 42 | 0.762

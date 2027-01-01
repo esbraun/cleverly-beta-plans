@@ -14,6 +14,8 @@ The [sampled-gate rule](../sampled-gates/README.md) leaves such a gate unresolve
 
 **Result.** No flag and no failure in the 200 draws ([script](more.py), [rows](more.jsonl)), so 0 of 600. With the worst 64 draws left out, both clauses hold. With 64 hits counted as misses, coverage is 6,804 of 7,200 (.945) and holds. The gate is closed.
 
+**Corrected 2027-01-01** after the [independent reading](../../second-run-reading.md). The extra sample was fixed after the first 0 of 400 was known, and the sampled-gate rule has no such step. So the gate is **unresolved**, priced at 107 CPU-hours, and the result above is a sensitivity reading. I do not ask for the full extension: 0 flags in 600 draws and a pass with the worst 64 give no sign of a turn, and the study's own line is not changed by this row.
+
 ## B. The gate that could turn: `few-cluster-floor-cross-fitted-ltmle`
 
 Cell `floor_equal40_j10` (10 clusters of 40), the mean of `treat then continue if l2 positive`. 11 of its 1,000 draws have a constant level.
@@ -26,15 +28,15 @@ Step 5 of the plan asks for a full run of such a gate. It is cheap, so all 1,000
 | the rule, hidden intervals count as misses, as the study's reader does | 923 of 1,000 | .8987 | **turns red** |
 | the rule, intervals that remain | 923 of 989 (.933) | .9102 | holds |
 
-Same draws are hidden in the build and in the replay. Estimates and standard errors are equal on both sides, so bias and SE over SD do not move. All other gates of the cell hold in both readings.
+Same draws are hidden in the build and in the replay. Estimates and standard errors are equal on both sides. Without the hidden draws the mean SE over SD is .9414 in place of .9379, and the bias and SE gates still pass. All other gates of the cell hold in both readings.
 
 **Ruling.** The gate turns in one reading, by about two draws, and the stop was right. It does not count against the rule:
 
 - The intervals that remain cover as before. Nothing says that the rule keeps the wrong ones.
-- At 10 clusters this mean shows no interval on main today. Its status is `unmeasured_estimand_plugin`, and the study reads the diagnostic limits. No user loses an interval here.
+- **Corrected 2027-01-01:** main shows this interval, as `experimental` (`unmeasured_estimand_plugin` supplies inference). The rule takes 11 of 1,000 from a user, and ten of them cover. An earlier version said that no user loses one.
 - No floor rests on this cell. The floor of the study is for "always" against "never", whose rows do not move.
 
-The committed run stays. Its line in `tests/canonical/recorded-before.md` must say that a run with this rule would read 923 of 1,000 for this mean, below the floor, with 11 intervals hidden, and .933 among those shown. It must not say that the verdict stands. The page of the study gets the same note.
+**The claim is dropped openly.** With the rule, the study no longer shows coverage of .90 for this mean at 10 clusters. The campaign for intervals with fewer than 40 clusters measures it again, after this row has merged. The committed run stays. Its line in `tests/canonical/recorded-before.md` must say that a run with this rule would read 923 of 1,000 for this mean, below the floor, with 11 intervals hidden, and .933 among those shown. It must not say that the verdict stands. The page of the study gets the same note.
 
 ## C. The rest
 
