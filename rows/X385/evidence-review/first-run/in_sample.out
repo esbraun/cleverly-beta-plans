@@ -1,0 +1,7 @@
+7200
+('non_exceptional__declared', False, 0) 336
+('non_exceptional__declared', False, 1) 6864
+('non_exceptional__fold_average', False, 0) 340
+('non_exceptional__fold_average', False, 1) 6860
+('non_exceptional__interpolating_control', False, 0) 38
+('non_exceptional__interpolating_control', True, 0) 7162
