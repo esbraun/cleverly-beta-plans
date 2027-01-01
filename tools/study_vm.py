@@ -190,9 +190,15 @@ def main():
     key = "timing_template" if args.timing else "template"
     if not cfg.get(key) or not cfg.get(key + "_id"):
         raise SystemExit(f"No {key} in the private settings. See guide/study-vm.md")
-    template = cloud("compute", "instance-templates", "describe", cfg[key], "--format=value(id)")
-    if template != cfg[key + "_id"]:
+    template = json.loads(cloud("compute", "instance-templates", "describe", cfg[key],
+                                "--format=json(id,properties.scheduling)"))
+    if str(template["id"]) != cfg[key + "_id"]:
         raise SystemExit("Template changed. Recheck the cost and runtime limits")
+    # The id says which template this is, not what it costs: swapped settings would book the wrong price.
+    scheduling = template["properties"]["scheduling"]
+    kind = scheduling.get("provisioningModel"), bool(scheduling.get("preemptible"))
+    if kind != (("STANDARD", False) if args.timing else ("SPOT", True)):
+        raise SystemExit(f"The {key} in the private settings is the wrong kind of machine. Do not launch")
     generation = cloud("storage", "objects", "describe", ledger, "--format=value(generation)")
     if not generation.isdigit():
         raise SystemExit("Missing reservation generation")
