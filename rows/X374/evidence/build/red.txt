@@ -1,0 +1,105 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+____________ test_keep_passing_projection[None-scaled_var-False-2] _____________
+tests/unit/test_projection_basis.py:1497: in test_keep_passing_projection
+    assert seen == expected == []
+E   AssertionError: assert [<class 'clev...enceWarning'>] == []
+E     
+E     Left contains one more item: <class 'cleverly.exceptions.ConvergenceWarning'>
+E     Use -v to get more diff
+______________ test_keep_passing_projection[2-scaled_var-True-4] _______________
+tests/unit/test_projection_basis.py:1497: in test_keep_passing_projection
+    assert seen == expected == []
+E   AssertionError: assert [<class 'clev...enceWarning'>] == []
+E     
+E     Left contains one more item: <class 'cleverly.exceptions.ConvergenceWarning'>
+E     Use -v to get more diff
+______________ test_keep_passing_projection[2-scaled_var-False-4] ______________
+tests/unit/test_projection_basis.py:1497: in test_keep_passing_projection
+    assert seen == expected == []
+E   AssertionError: assert [<class 'clev...enceWarning'>] == []
+E     
+E     Left contains one more item: <class 'cleverly.exceptions.ConvergenceWarning'>
+E     Use -v to get more diff
+______________ test_keep_passing_projection[2-relative-False-32] _______________
+tests/unit/test_projection_basis.py:1497: in test_keep_passing_projection
+    assert seen == expected == []
+E   AssertionError: assert [<class 'clev...enceWarning'>] == []
+E     
+E     Left contains one more item: <class 'cleverly.exceptions.ConvergenceWarning'>
+E     Use -v to get more diff
+______________________ test_distance_to_solved_projection ______________________
+tests/unit/test_projection_basis.py:1506: in test_distance_to_solved_projection
+    assert root.converged and first.rule_ratio > 1 >= best.rule_ratio
+E   assert (True and 1 >= 5.298390255278465)
+E    +  where True = Fluctuation(epsilon=array([0.08782418, 0.10416091, 2.32674887]), targeted=InitialFit(observed=array([0.31539098, 0.004...every_step=False, clip_start=True, events=18.0, moved=0.0, few_events=False), separation=None, variance_mechanism=None).converged
+E    +  and   5.298390255278465 = Fluctuation(epsilon=array([0.0060212 , 0.00719356, 2.32722042]), targeted=InitialFit(observed=array([0.31559854, 0.004...every_step=False, clip_start=True, events=18.0, moved=0.0, few_events=False), separation=None, variance_mechanism=None).rule_ratio
+________________ test_two_node_projection_keeps_passing_updates ________________
+tests/unit/test_projection_basis.py:1555: in test_two_node_projection_keeps_passing_updates
+    _same_estimates(run("last"), run("best"))
+                                 ^^^^^^^^^^^
+tests/unit/test_projection_basis.py:1544: in run
+    ).fit(
+src/cleverly/learners/_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10081: in fit
+    return state.estimator._fit_preflighted(state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10163: in _fit_preflighted
+    outcome = self._fit_draw(
+src/cleverly/longitudinal/_fit_cache.py:102: in run
+    return method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:12303: in _fit_draw
+    fits, msm_fits = self._recursion(
+src/cleverly/longitudinal/estimator.py:9541: in _recursion
+    return _run_recursion(data, plans, mechanism, **settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:4784: in _run_recursion
+    msm_fits = tuple(
+src/cleverly/longitudinal/estimator.py:4785: in <genexpr>
+    fit_regimens_msm(
+src/cleverly/longitudinal/msm.py:853: in fit_regimens_msm
+    steps, node_fits = backward_pass(in_sample, lambda k, time: None)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/msm.py:755: in backward_pass
+    fluctuation = solve_fluctuation(
+src/cleverly/fluctuation/iterative.py:741: in solve_fluctuation
+    return _solve_fluctuation_bounded(
+src/cleverly/fluctuation/iterative.py:1484: in _solve_fluctuation_bounded
+    _warn(
+src/cleverly/_warnings.py:157: in warn
+    warnings.warn(message, category, stacklevel=stacklevel + 1)
+E   cleverly.exceptions.ConvergenceWarning: targeting step did not meet the scaled_var stopping rule after 22 iteration(s) (largest score over its threshold, over every combination of the terms = 1.04): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports; step_bound=0.5 limits each iteration, so a larger max_iter or step_bound may help. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+____________________ test_passing_boundary_keeps_companion _____________________
+tests/unit/test_projection_basis.py:1590: in test_passing_boundary_keeps_companion
+    _same_walk(best, last)
+tests/unit/test_projection_basis.py:1476: in _same_walk
+    assert best.best_iterate == last.n_iter and last.best_iterate is None
+E   assert (31 == 32)
+E    +  where 31 = Fluctuation(epsilon=array([-0.04450509,  0.14935169,  1.21275648,  0.15363916,  0.17025904,\n        1.35411131]), targ...every_step=False, clip_start=True, events=11.0, moved=0.0, few_events=False), separation=None, variance_mechanism=None).best_iterate
+E    +  and   32 = Fluctuation(epsilon=array([-0.04450509,  0.14935169,  1.21275648,  0.15363916,  0.17025904,\n        1.35411131]), targ...every_step=False, clip_start=True, events=11.0, moved=0.0, few_events=False), separation=None, variance_mechanism=None).n_iter
+================================ lean checkout =================================
+15327 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ============================
+FAILED tests/unit/test_projection_basis.py::test_keep_passing_projection[None-scaled_var-False-2]
+FAILED tests/unit/test_projection_basis.py::test_keep_passing_projection[2-scaled_var-True-4]
+FAILED tests/unit/test_projection_basis.py::test_keep_passing_projection[2-scaled_var-False-4]
+FAILED tests/unit/test_projection_basis.py::test_keep_passing_projection[2-relative-False-32]
+FAILED tests/unit/test_projection_basis.py::test_distance_to_solved_projection
+FAILED tests/unit/test_projection_basis.py::test_two_node_projection_keeps_passing_updates
+FAILED tests/unit/test_projection_basis.py::test_passing_boundary_keeps_companion
+7 failed, 133 deselected in 2.46s

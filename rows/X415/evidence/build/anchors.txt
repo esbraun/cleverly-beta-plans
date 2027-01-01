@@ -1,0 +1,31 @@
+5353fb815eba5119c176802d91c8f1ca89f85549
+ab7b9df6ae9d323ca24831803b1a2ad1e06a211b
+ab7b9df6ae9d323ca24831803b1a2ad1e06a211b
+longitudinal/sequential:5510
+    per_row = np.count_nonzero(w > 0.0) / n
+msm:256
+    if np.all(np.isfinite(gram)) and np.all(diagonal > 0):
+estimators/reduced:676
+        terms, transform = orthonormal_terms(terms, data.weights)
+estimators/iptw:1614
+            return (regression / g)[:, None] * blocks
+estimators/iptw:1615
+
+estimators/targeting:207
+def _negligible_bar(n: int) -> float:
+estimators/targeting:2906
+    negligible = _negligible_bar(data.n)
+riesz/direct:273
+    dictionaries = []
+riesz/dictionary:213
+def _ecdf(knots: FloatArray, values: FloatArray) -> FloatArray:
+riesz/dictionary:556
+    knots = () if metadata_only else tuple(_sorted_column(h, mask, c) for c in positions)
+riesz/min_distance:128
+def penalty_level(n: int, p: int, c1: float, c2: float) -> float:
+riesz/min_distance:457
+def inner_assignment(units: IntArray, folds: int, rng: np.random.Generator) -> IntArray:
+inference/influence:3381
+    def _mover_interval(
+estimators/dose_response:2321
+                estimates[name] = make_estimate(
