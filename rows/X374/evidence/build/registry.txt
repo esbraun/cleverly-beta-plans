@@ -1,0 +1,4 @@
+253 registered records
+return y, fit, mean_submodel(a, propensity)
+iterate="best" if options["use_best"] else "last",
+Study counts and configuration audit from plan section 5 at identical BASE.

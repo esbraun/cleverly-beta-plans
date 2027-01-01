@@ -1,0 +1,10 @@
+PASS plain 10 changed 4
+PASS clusters 8 changed 4
+PASS weights 8 changed 0
+PASS missing 8 changed 8
+PASS repeats 16 changed 12
+max difference from global last 2.6115647311364398e-08
+bootstrap solves [(600, 205, 205, None, 205), (1200, 91, 91, None, 90), (600, 270, 270, None, 269), (1200, 80, 80, None, 80), (600, 215, 215, None, 215), (1200, 137, 137, None, 136), (600, 399, 400, 'max_iter_reached', 399), (1200, 94, 94, None, 93), (600, None, 205, None, None), (1200, None, 91, None, None), (600, None, 270, None, None), (1200, None, 80, None, None), (600, None, 215, None, None), (1200, None, 137, None, None), (600, None, 400, 'max_iter_reached', None), (1200, None, 94, None, None)]
+unsolved fallback 399 400 max_iter_reached
+local prefix oracle matched every draw
+PASS bootstrap 22 changed 7
