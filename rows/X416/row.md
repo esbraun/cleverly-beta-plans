@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Give sharded studies one tested runner](scope.md)
-status: built, waiting for independent review
+status: built and reviewed (0 blockers, 4 majors); waiting for one repair run
 owner: local builds (build)
-next: independent review of the finished change on branch codex/x416 at 69cd14d4
+next: repair the build by [its review](independent-review.md), then a reading of the repair only
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: independent review of the finished change on branch codex/x416 at 69cd14d4
 - 2027-01-01: [plan rev 2](plan.md) answers all findings of the review and reads withheld and lost draws as X405 does, by the same function.
 - 2027-01-01: Second reading of the plan: rev 2 is clear and free to build, with three notes. It need not wait for X405.
 - 2027-01-01: [Built](build-report.md) on main f53face3, branch codex/x416 at 69cd14d4. Its tests pass with the data of X395 and X353 present (125), so the row identities that the report leaves open hold. Its integer-pair helper doubles the one X405 adds: whichever merges second takes the other.
+- 2027-01-01: [Independent review of the build](independent-review.md): 0 blockers, 4 majors, 5 minors. A loss after an interruption makes the run unreadable, only the machine type that ran the fits can merge, five wrong versions of the code pass the tests, and the guide text is missing.
