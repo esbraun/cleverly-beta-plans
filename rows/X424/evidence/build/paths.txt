@@ -1,0 +1,109 @@
+few plain (-0.2546234372608922, 1.4703469952566577) 0.42392257865548105 ['OutcomeTailWarning', 'PositivityWarning']
+mapped 0.1780723891565031 0.7122895566260125
+ref_p2 plain (-0.9916078114041386, 0.2473708326221291) 0.24095882080407546 ['OutcomeTailWarning', 'PositivityWarning']
+complete fold (-0.0871188274978288, 0.2097353958249747) 0.07343290581350591 ['OutcomeTailWarning', 'PositivityWarning']
+few strata (-0.25437518412655513, 1.4360822618622149) 0.41560409457673586 ['OutcomeTailWarning', 'PositivityWarning']
+few stack (-0.16551514877921358, 1.40227316344038) 0.38694147917749927 ['OutcomeTailWarning', 'PositivityWarning']
+few repeat (-0.16605991924551267, 1.4049278989476797) 0.38769424149402 ['OutcomeTailWarning', 'PositivityWarning']
+few id (0.5546280530616061, 0.7140138355019976) 0.0405483121102008 ['OutcomeTailWarning', 'PositivityWarning']
+few reverse (-0.25462343726088743, 1.4703469952566532) 0.4239225786554789 ['OutcomeTailWarning', 'PositivityWarning']
+few weight (-0.27135611610962296, 1.4904202398679676) 0.4320322357799568 ['OutcomeTailWarning', 'PositivityWarning']
+few scaled (-0.27135611610962296, 1.4904202398679676) 0.4320322357799568 ['OutcomeTailWarning', 'PositivityWarning']
+extrap 0.27173387277176386 (-0.7972669479476578, 1.3034131153386777) supported influence_curve before added 0.03360482828602843 0.5251396731478968 ['PositivityWarning', 'OutcomeTailWarning']
+tmle False plain 2 saved influence_curve 2 retarget ok
+tmle False weight 2 saved sparse_arm_plugin 2 retarget ok
+tmle False cluster 2 saved influence_curve 2 retarget ok
+tmle False strata 2 saved influence_curve 2 retarget ok
+tmle False repeat 2 saved influence_curve 2 ok
+tmle True plain 2 saved influence_curve 2 retarget tilt ok
+tmle True weight 2 saved sparse_arm_plugin 2 retarget tilt ok
+tmle True cluster 2 saved influence_curve 2 retarget tilt ok
+tmle True strata 2 saved influence_curve 2 retarget tilt ok
+tmle True repeat 2 saved influence_curve 2 tilt ok
+ct False plain 2 saved working_mechanism_plugin 2 retarget ok
+ct False weight 2 saved working_mechanism_plugin 2 retarget ok
+ct False cluster 2 CapabilityError C-TMLE with strategy='greedy' has no clustered result. The search draws selection folds and, inside 
+ct False cluster 0 CapabilityError C-TMLE with strategy='greedy' has no clustered result. The search draws selection folds and, inside 
+ct False strata 2 saved working_mechanism_plugin 2 retarget ok
+ct False repeat 2 saved working_mechanism_plugin 2 ok
+ct True plain 2 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+ct True plain 0 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+ct True weight 2 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+ct True weight 0 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+ct True cluster 2 CapabilityError C-TMLE with strategy='greedy' has no clustered result. The search draws selection folds and, inside 
+ct True cluster 0 CapabilityError C-TMLE with strategy='greedy' has no clustered result. The search draws selection folds and, inside 
+ct True strata 2 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+ct True strata 0 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+ct True repeat 2 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+ct True repeat 0 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+oat False plain 2 saved generated_design_plugin 2 retarget ok
+oat False weight 2 saved generated_design_plugin 2 retarget ok
+oat False cluster 2 CapabilityError C-TMLE with strategy='oat' has no clustered result. No reviewed result covers clustered inference fo
+oat False cluster 0 CapabilityError C-TMLE with strategy='oat' has no clustered result. No reviewed result covers clustered inference fo
+oat False strata 2 saved generated_design_plugin 2 retarget ok
+oat False repeat 2 saved generated_design_plugin 2 ok
+oat True plain 2 saved generated_design_plugin 2 retarget tilt ok
+oat True weight 2 saved generated_design_plugin 2 retarget tilt ok
+oat True cluster 2 CapabilityError C-TMLE with strategy='oat' has no clustered result. No reviewed result covers clustered inference fo
+oat True cluster 0 CapabilityError C-TMLE with strategy='oat' has no clustered result. No reviewed result covers clustered inference fo
+oat True strata 2 saved generated_design_plugin 2 retarget tilt ok
+oat True repeat 2 saved generated_design_plugin 2 tilt ok
+dr False plain 2 saved influence_curve 2 retarget ok
+dr False weight 2 saved sparse_arm_plugin 2 retarget ok
+dr False cluster 2 saved influence_curve 2 retarget ok
+dr False strata 2 saved influence_curve 2 retarget ok
+dr False repeat 2 saved influence_curve 2 ok
+dr True plain 2 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+dr True plain 0 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+dr True weight 2 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+dr True weight 0 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+dr True cluster 2 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+dr True cluster 0 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+dr True strata 2 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+dr True strata 0 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+dr True repeat 2 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+dr True repeat 0 CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point 
+targeted False plain 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted False plain 0 saved estimated_mechanism_plugin 0 retarget ok
+targeted False weight 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted False weight 0 saved estimated_mechanism_plugin 0 retarget ok
+targeted False cluster 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted False cluster 0 saved estimated_mechanism_plugin 0 retarget ok
+targeted False strata 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted False strata 0 saved estimated_mechanism_plugin 0 retarget ok
+targeted False repeat 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted False repeat 0 saved estimated_mechanism_plugin 0 ok
+targeted False known 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted False known 0 saved influence_curve 0 retarget ok
+targeted True plain 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted True plain 0 saved estimated_mechanism_plugin 0 retarget CapabilityError missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no out
+targeted True weight 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted True weight 0 saved estimated_mechanism_plugin 0 retarget CapabilityError missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no out
+targeted True cluster 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted True cluster 0 saved estimated_mechanism_plugin 0 retarget CapabilityError missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no out
+targeted True strata 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted True strata 0 saved estimated_mechanism_plugin 0 retarget CapabilityError missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no out
+targeted True repeat 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+targeted True repeat 0 saved estimated_mechanism_plugin 0 CapabilityError missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no out
+one_step False plain 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step False plain 0 saved estimated_mechanism_plugin 0 retarget ok
+one_step False weight 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step False weight 0 saved estimated_mechanism_plugin 0 retarget ok
+one_step False cluster 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step False cluster 0 saved estimated_mechanism_plugin 0 retarget ok
+one_step False strata 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step False strata 0 saved estimated_mechanism_plugin 0 retarget ok
+one_step False repeat 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step False repeat 0 saved estimated_mechanism_plugin 0 ok
+one_step False known 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step False known 0 saved influence_curve 0 retarget ok
+one_step True plain 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step True plain 0 saved estimated_mechanism_plugin 0 retarget CapabilityError missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no out
+one_step True weight 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step True weight 0 saved estimated_mechanism_plugin 0 retarget CapabilityError missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no out
+one_step True cluster 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step True cluster 0 saved estimated_mechanism_plugin 0 retarget CapabilityError missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no out
+one_step True strata 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step True strata 0 saved estimated_mechanism_plugin 0 retarget CapabilityError missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no out
+one_step True repeat 2 MethodConfigurationError AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is k
+one_step True repeat 0 saved estimated_mechanism_plugin 0 CapabilityError missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no out

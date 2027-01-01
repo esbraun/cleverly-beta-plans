@@ -1,19 +1,19 @@
 PRIORITY: fix study
 
-Place: Google. Blocked until code and registration reviews. Port probes/study.py to
-tests/studies/x424.py under the declared run guard, with control patch verified against
+Place: Google. Blocked until code and registration reviews. The port of probes/study.py is in
+tests/studies/x424.py under the declared run guard. Smoke controls agree with prototypes on
 BASE. Pin the pushed x424-study declaration SHA D and locked environment in this ticket
 before assignment. Never run from BASE. Stop on hold, dirty tree, seed collision or
 HEAD differing from D or upstream. No historical inputs. One Spot VM, 8 logical shards,
-0.773 CPU-hours before overhead, allow 1, about 50 minutes to verified upload at
+0.903 CPU-hours before overhead, allow 1.2, about 50 minutes to verified upload at
 two workers plus setup allowance. Reserve two hours.
 Run ordinary, few, reference, few_slope, extrap, extrap_slope, fold5 and initial at n=2000,
 4000 draws each. Require >=3724 hits per production law, <3724 per control.
 Last two use five stacked folds on extrap. Expect .962 vs .840 overall.
 Initial substitutes rev 2 G and U via _ratio_inputs. Report empty groups
 separately, expected near .92 on fold5, descriptive. Stop on
-missing rows or red, retain evidence. Remove only the BASE smoke adapter when
-porting, preserve both control patches. Run design and smoke before registration.
+missing rows or red, retain evidence. The BASE adapter is absent. Keep
+both control patches. Run design and smoke before registration.
 
 From plans main check fleet and private monthly ledger. Preview
 `python tools/study_vm.py x424-c --hours 2`, repeat with --launch only when assigned
