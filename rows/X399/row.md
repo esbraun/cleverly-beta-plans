@@ -1,17 +1,18 @@
 ---
 priority: S3
 title: [Report the tilted bounds that are withheld with few responders](scope.md)
-status: stopped, B1 open, statistical
+status: waiting for independent review of plan rev 4, statistical
 owner: local builds (plan)
-next: owner decision on scope. No build or study. X424 first.
+next: clear B1 and the study design after X424 rev 3.
 ---
 
 ## Log
 
 - 2026-12-30: X399 opened from the closing read of X352's plan rev 10.
-- 2026-12-31: merged into [X352](../../archive/closed/2027-01-01-X352.md) by the owner's choice of [cautions](../../guide/cautions.md).
+- 2026-12-31: merged into [X352](https://github.com/esbraun/cleverly-beta-plans/blob/b380f195d0917cd15f389b2b14646808d84a9a40/rows/X352/row.md) by the owner's choice of [cautions](../../guide/cautions.md).
 - 2027-01-01: open again as its own row. X352 merged without this scope, which its build never held.
-- 2027-01-01: [plan rev 1](plan.md) written ([report](plan-report.md)). Study estimate superseded below.
-- 2027-01-01: [independent plan review](independent-plan-review.md): 1 blocker, 2 majors, 5 minors. Restored PAF intervals cover .451 at a law with few responders in the reference arm and a tested repair is given. X424 and X425 opened.
-- 2027-01-01: [challenge checked](independent-plan-review-check.md). Confirmed B1 ratio movement, M1 missing reference and restored gates, M2 multi design. Rev 2 handed over.
-- 2027-01-01: [Rev 3 stopped](plan.md). Tilted X424 rev 2 replacement again misses 212 of 386 restored reference PAF intervals. Hold for owner decision.
+- 2027-01-01: [plan rev 1](plan.md) written ([report](plan-report.md)). It needs a study of .6 CPU-hours before release, which starts after the review.
+- 2027-01-01: [independent plan review](independent-plan-review.md): 1 blocker, 2 majors, 5 minors. Restored PAF intervals cover .451 at a law with few responders in the reference arm; a tested repair is given. X424 and X425 opened.
+- 2027-01-01: Plan rev 3 stopped: with the rule of X424, tilted attributable fractions still miss, 174 of 386 restored intervals in the law ref_p2, 35 of 247 where the reference group has no responder. Rev 2's wider rule covered 386 of 386 with intervals about three times as long. Chosen for now: restore PAR only (385 of 387 restored, 1,998 of 2,000 overall) and keep the PAF withheld, as today.
+- 2027-01-01: [reading of rev 3](independent-plan-review-rev3.md): the misses come from removing the initial prediction in place of the targeted one. The corrected formula covers 77 of 77 restored PAF intervals in `ref_p2`.
+- 2027-01-01: [Rev 4](plan.md) replaces both targeted contributions. [Check](independent-plan-review-rev3-check.md) confirms the cause of B1. Both targets proposed, no build.
