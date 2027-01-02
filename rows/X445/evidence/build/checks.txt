@@ -1,0 +1,1 @@
+Ruff and formatting passed outside canonical. Mypy clean after narrowing the optional policy variable.
