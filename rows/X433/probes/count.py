@@ -1,25 +1,20 @@
-import csv
+import csv,re
 from collections import Counter
-from tests.studies.evidence.registry import registered
-from check import count
-
-count()
-hits=Counter()
-for study in registered():
-    path=study.artifact("summary.csv")
-    if not path.exists():
-        if any("paf" in e.lower() for e in study.estimands):
-            print("no summary",study.slug)
-        continue
-    for x in csv.DictReader(path.open()):
-        if "paf" in x.get("estimand","").lower() and ("cleverly" in x["implementation"] or x["implementation"] in ("drtmle","adaptive_iptw")):
-            hits[study.slug]+=1
-            print(study.slug,x["scenario"],x["estimand"],x.get("replicates"),x.get("coverage"))
-print(hits)
 from pathlib import Path
 import cleverly
-p=Path(cleverly.__file__).parents[2]/"tests/canonical"
+
+root=Path(cleverly.__file__).parents[2]/"tests/canonical"
+for p in sorted(root.glob("*/summary.csv")):
+    c=Counter()
+    for x in csv.DictReader(p.open()):
+        m=re.match(r"^(par|paf)\b",x.get("estimand","").lower())
+        if m and (x["implementation"].startswith("cleverly") or x["implementation"] in ("drtmle","adaptive_iptw")):
+            c[m[1]]+=1
+    if c:
+        print(p.parent.name,c)
 for slug in ("policy_ratio_interval","x424"):
-    for x in csv.DictReader((p/slug/"verdicts.csv").open()):
-        if x.get("read","paf").startswith("paf"):
-            print(slug,x.get("cell",x.get("law")),x.get("read","paf"),x.get("eligible",4000))
+    print(slug,Counter(x.get("read","paf")[:3] for x in csv.DictReader(
+        (root/slug/"verdicts.csv").open()) if x.get("read","paf").startswith(("par","paf"))))
+r=next(x for x in csv.reader((root/"x424/agreement.csv").open()) if x[:2]==["6","empty"])
+assert r[2:4]+r[5:7]==["1480","1333","0","147"]
+print(r)
