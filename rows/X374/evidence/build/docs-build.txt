@@ -1,4 +1,0 @@
-sphinx-base.log
-sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')
-sphinx.log
-sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')
