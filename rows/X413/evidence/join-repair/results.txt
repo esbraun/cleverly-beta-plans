@@ -1,0 +1,47 @@
+Commands and last lines
+Use the exclusions from run.sh for pytest. Batch names correspond to the report.
+Earlier red results are included. The regressions list reruns the failing cases after repair.
+python -m pytest -q --disable-warnings --tb=short -k "$skip" <selection>
+groups 79 passed, 37 deselected in 21.91s
+sum2 4032 passed in 147.44s (0:02:27)
+focus 48 failed, 1115 passed, 718 deselected, 100 warnings in 522.81s (0:08:42)
+extra1 1 failed, 2206 passed, 19 warnings in 988.11s (0:16:28)
+priority 3 failed, 185 passed, 5 warnings in 249.66s (0:04:09)
+extra3 2 failed, 135 passed, 17 warnings, 1 error in 110.36s (0:01:50)
+batchaa 4 failed, 1897 passed, 2 deselected, 61 warnings in 1416.95s (0:23:36)
+morechecks 1 failed, 4150 passed, 4 warnings in 235.97s (0:03:55)
+mainadaptive 2 passed, 1 warning in 4.71s
+mainthree 3 passed in 7.70s
+maincols 2 passed in 1.42s
+othermain 3 passed, 2 warnings in 61.21s (0:01:01)
+summarymain 1 passed in 140.20s (0:02:20)
+maintwo 2 passed in 12.09s
+mainthird 1 passed in 9.93s
+CLEVERLY_TEST_TIER=static python -m pytest -q --disable-warnings --tb=short -k "$skip" tests/unit
+2 failed, 12468 passed, 1 skipped in 434.19s (0:07:14)
+bash run.sh "$E" regressions
+63 passed, 4 warnings in 257.70s (0:04:17)
+python check.py sweep
+{"fits": 253, "refused": 21, "shown": 701, "readings": 922, "screens": 1380, "errors": 0}
+python check.py replay
+{"fits": 14, "refused": 1, "shown": 54, "readings": 0, "screens": 0, "errors": 0}
+cmp base.txt join.txt
+exit 0
+ruff check
+All checks passed!
+ruff format --check
+4162 files already formatted
+mypy
+Success: no issues found in 422 source files
+mypy src
+Success: no issues found in 416 source files
+git diff --check b43614473
+exit 0
+Checks requiring missing artifacts
+FAILED tests/unit/test_ltmle_bootstrap.py::TestTheReplicates::test_the_fit_matches_a_committed_canonical_row
+FAILED tests/unit/test_band_scale.py::test_every_committed_band_row_is_its_statistic_inside_its_critical_value
+ERROR tests/unit/test_few_cluster_moments.py::test_delta_ends_agree_with_the_committed_bootstrap
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+bash run.sh "$E" plots
+1034 passed, 76 warnings in 288.19s (0:04:48)
