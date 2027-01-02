@@ -28,3 +28,11 @@ Repeats multiply it, X426 would pay it for every ratio and X399 for every tilt. 
 
 1. After the study, `evidence.md` and `policy-ratio-interval.md` must say what it measured. Today they say, rightly, that coverage remains to be measured.
 2. The release note says limits "can now widen". Add that they can widen severalfold, and that a small group with both outcomes still gets no protection.
+
+## The repairs, 2027-01-02
+
+The reading of `1896c2c5` found two majors and one minor in my repair: a plain sum over folds can lose the answer when huge changes cancel, the arrays took too much memory with a million rows, and the study text named no source for its clearance. The builder repaired all three in `b4128695`.
+
+**Clear.** I compared the repaired code with my own versions again, with blocks of three cuts to force the carry between blocks. 3,000 random inputs agree to 3e-16, 75 fits to 4e-14, and the averaged folds to 5e-14. 164 tests near the change pass. 100,000 rows with nine events take 2.0 s in the variance step (the loop: 13.7).
+
+The study runs on `4a5594c1`: this repair with main merged in. The `static` tier passes there (12,513), and so do 309 tests near both changes.
