@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in ratios of two means with missing outcomes](scope.md)
-status: built, waiting for independent review; statistical
+status: built and reviewed, one repair before the study; statistical
 owner: local builds (build)
-next: independent review of branch codex/x426 at 6773ab0c; then its two runs on Google ([1](runner-brief-mar.md), [2](runner-brief-width.md))
+next: the repair of the [build review](independent-build-review.md) on codex/x426, then its reading, then the two runs on Google ([1](runner-brief-mar.md), [2](runner-brief-width.md))
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: independent review of branch codex/x426 at 6773ab0c; then its two runs on 
 - 2027-01-01: [Plan rev 2](plan.md) ([report](amendment-report.md)) has every finding in, and asks to decide the gate again. When the model for missing outcomes leaves out its interaction, the poor-overlap count fires in 0 of 100 thin fits: ate covers 10 with the gate and 85 without it. Widening everywhere costs ordinary fits about 8% at the median.
 - 2027-01-01: Rev 2 is cleared. The gate goes: intervals widen wherever the formula applies, because the count stays silent when the model for missing outcomes is wrong (11 of 110 covered on main, 93 with the rule, count fired in 0 of 80). Ranked S1, from S2.
 - 2027-01-02: [Built](build-report.md), branch codex/x426 at 6773ab0c, joined with cleverly-tmle PR 1414.
+- 2027-01-02: [independent build review](independent-build-review.md): 1 blocker with a tested repair, 4 minors. When nobody in a group responded, means and differences need the sampling noise on top of the move: on one law `ate` covers 265 of 300 as built and 286 repaired. Opened X434 and X435.
