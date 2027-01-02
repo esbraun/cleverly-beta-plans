@@ -3190,3 +3190,250 @@
 {"ev": "fit", "id": "b3:grid|core|lasso|classification|continuous|n1000|s0-0-0-106|pi0.5|L-|k1", "block": 3, "window": 22}
 {"ev": "fit", "id": "b3:grid|core|random_forest|classification|continuous|n1000|s0-0-0-355|pi0.5|L-|k1", "block": 3, "window": 22}
 {"ev": "fit", "id": "b3:grid|prev|random_forest|classification|continuous|n2000|s0-0-0-106|pi0.02|L-|k1", "block": 3, "window": 22}
+{"ev": "fit", "id": "b3:grid|90k|random_forest|regression|mixed|n90000|s285-0-0-70|pi-|L-|k1", "block": 3, "window": 22}
+{"ev": "fit", "id": "f22:grid|90k|hist_gradient_boosting|regression|coded|n90000|s0-12-0-0|pi-|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|90k|hist_gradient_boosting|regression|coded|n90000|s0-12-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|hist_gradient_boosting|classification|mixed|n1000|s6-0-0-6|pi0.05|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|hist_gradient_boosting|classification|mixed|n1000|s6-0-0-6|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f22:grid|prev|hist_gradient_boosting|classification|binary|n2000|s12-0-0-0|pi0.02|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|prev|hist_gradient_boosting|classification|binary|n2000|s12-0-0-0|pi0.02|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|hist_gradient_boosting|classification|binary|n2000|s355-0-0-0|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|hist_gradient_boosting|classification|binary|n2000|s355-0-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|prev|hist_gradient_boosting|classification|coded|n2000|s0-12-0-0|pi0.02|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|prev|hist_gradient_boosting|classification|coded|n2000|s0-12-0-0|pi0.02|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|hist_gradient_boosting|regression|binary|n500|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|hist_gradient_boosting|regression|binary|n500|s12-0-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f22:grid|mid|hist_gradient_boosting|regression|mid|n1000|s0-0-12-0|pi-|L64|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|mid|hist_gradient_boosting|regression|mid|n1000|s0-0-12-0|pi-|L64|k1"}
+{"ev": "fit", "id": "f22:grid|core|hist_gradient_boosting|classification|mixed|n2000|s6-0-0-6|pi0.05|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|hist_gradient_boosting|classification|mixed|n2000|s6-0-0-6|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|hist_gradient_boosting|regression|binary|n2000|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|hist_gradient_boosting|regression|binary|n2000|s12-0-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|hist_gradient_boosting|regression|continuous|n2000|s0-0-0-12|pi-|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|hist_gradient_boosting|regression|continuous|n2000|s0-0-0-12|pi-|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|mixed|n500|s85-0-0-21|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n500|s85-0-0-21|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|coded|n2000|s0-106-0-0|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|coded|n2000|s0-106-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|mixed|n1000|s85-0-0-21|pi0.05|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n1000|s85-0-0-21|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|binary|n5000|s106-0-0-0|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|binary|n5000|s106-0-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|mixed|n2000|s285-0-0-70|pi0.05|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n2000|s285-0-0-70|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|mixed|n1000|s285-0-0-70|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n1000|s285-0-0-70|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|mixed|n5000|s6-0-0-6|pi0.05|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n5000|s6-0-0-6|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|continuous|n1000|s0-0-0-106|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|continuous|n1000|s0-0-0-106|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|binary|n500|s12-0-0-0|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|binary|n500|s12-0-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|mixed|n2000|s85-0-0-21|pi0.05|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n2000|s85-0-0-21|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|regression|continuous|n500|s0-0-0-12|pi-|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|regression|continuous|n500|s0-0-0-12|pi-|L-|k1"}
+{"ev": "fit", "id": "f22:grid|prev|random_forest|classification|coded|n2000|s0-12-0-0|pi0.02|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|prev|random_forest|classification|coded|n2000|s0-12-0-0|pi0.02|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|mixed|n1000|s6-0-0-6|pi0.05|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n1000|s6-0-0-6|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|random_forest|classification|coded|n1000|s0-106-0-0|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|random_forest|classification|coded|n1000|s0-106-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|lasso|classification|mixed|n30000|s6-0-0-6|pi0.05|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|lasso|classification|mixed|n30000|s6-0-0-6|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|lasso|classification|mixed|n2000|s6-0-0-6|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|lasso|classification|mixed|n2000|s6-0-0-6|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|lasso|classification|binary|n500|s12-0-0-0|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|lasso|classification|binary|n500|s12-0-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|lasso|classification|mixed|n1000|s85-0-0-21|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|lasso|classification|mixed|n1000|s85-0-0-21|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|lasso|regression|continuous|n10000|s0-0-0-12|pi-|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|lasso|regression|continuous|n10000|s0-0-0-12|pi-|L-|k1"}
+{"ev": "fit", "id": "f22:grid|lrb|lasso|regression|mixed|n265|s85-0-0-21|pi-|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|lrb|lasso|regression|mixed|n265|s85-0-0-21|pi-|L-|k1"}
+{"ev": "fit", "id": "f22:grid|90k|lasso|regression|binary|n90000|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|90k|lasso|regression|binary|n90000|s12-0-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|lasso|regression|continuous|n5000|s0-0-0-12|pi-|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|lasso|regression|continuous|n5000|s0-0-0-12|pi-|L-|k1"}
+{"ev": "fit", "id": "f22:grid|interior|lasso|regression|q0.25|n10000|s266-0-0-89|pi-|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|interior|lasso|regression|q0.25|n10000|s266-0-0-89|pi-|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|lasso|classification|continuous|n2000|s0-0-0-106|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|lasso|classification|continuous|n2000|s0-0-0-106|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f22:grid|core|lasso|classification|coded|n10000|s0-12-0-0|pi0.5|L-|k1", "block": 3, "window": 22, "filler": true, "cell": "grid|core|lasso|classification|coded|n10000|s0-12-0-0|pi0.5|L-|k1"}
+{"ev": "window_close", "window": 22, "block": 3, "status": "pass", "set_flag": true}
+{"ev": "state_check", "estimable": 23, "excluded": [], "counted_excluded": [], "discarded": 0, "not_estimable": 0}
+{"ev": "window_open", "window": 23, "block": 3, "open_pass": true}
+{"ev": "fit", "id": "b3:grid|interior|random_forest|classification|thirds|n2000|s35-35-0-36|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|mixed|n2000|s6-0-0-6|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|binary|n10000|s355-0-0-0|pi0.05|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|triple|hist_gradient_boosting|classification|continuous|n1000|s0-0-0-12|pi0.5|L-|k1-2-4", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|threadcheck|hist_gradient_boosting|classification|sealed|n700|s8-8-0-8|pi0.3|L-|k2", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|hist_gradient_boosting|regression|sealed|n7000|s5-5-20-10|pi-|L128|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|mixed|n30000|s285-0-0-70|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|hist_gradient_boosting|classification|sealed|n70000|s0-12-0-12|pi0.2|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|random_forest|classification|q0.25|n10000|s266-0-0-89|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|triple|hist_gradient_boosting|classification|continuous|n1000|s0-0-0-106|pi0.5|L-|k1-2-4", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|hist_gradient_boosting|regression|sealed|n700|s8-8-0-8|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|random_forest|classification|sealed|n3500|s0-0-0-60|pi0.15|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|lasso|regression|sealed|n700|s8-8-0-8|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|lasso|classification|coded|n10000|s0-12-0-0|pi0.02|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|binary|n2000|s106-0-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|hist_gradient_boosting|regression|q0.25|n10000|s80-0-0-26|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|regression|binary|n5000|s106-0-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|regression|mixed|n500|s85-0-0-21|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|regression|binary|n500|s106-0-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|coded|n500|s0-355-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|mid|hist_gradient_boosting|regression|mid|n10000|s0-0-106-0|pi-|L64|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|triple|lasso|classification|mixed|n5000|s85-0-0-21|pi0.5|L-|k1-2-4", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|triple|hist_gradient_boosting|classification|binary|n30000|s12-0-0-0|pi0.5|L-|k1-2-4", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|coded|n2000|s0-355-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|triple|hist_gradient_boosting|regression|mixed|n30000|s6-0-0-6|pi-|L-|k1-2-4", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|continuous|n1000|s0-0-0-355|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|continuous|n30000|s0-0-0-355|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|mixed|n1000|s285-0-0-70|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|hist_gradient_boosting|classification|sealed|n45000|s30-10-0-20|pi0.1|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|random_forest|classification|binary|n2000|s106-0-0-0|pi0.05|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|continuous|n5000|s0-0-0-106|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|coded|n2000|s0-12-0-0|pi0.02|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|engine|random_forest|engine|ate_outcome|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|binary|n500|s355-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|continuous|n30000|s0-0-0-106|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|classification|coded|n500|s0-355-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|triple|hist_gradient_boosting|classification|mixed|n1000|s285-0-0-70|pi0.5|L-|k1-2-4", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|90k|random_forest|regression|coded|n90000|s0-106-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|engine|lasso|engine|ate_binary_outcome_20k|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|lcb|lasso|classification|mixed|n10000|s285-0-0-70|pi0.1331|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|mixed|n5000|s285-0-0-70|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|lasso|classification|thirds|n2000|s35-35-0-36|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|threadcheck|hist_gradient_boosting|engine|ate_outcome|k4", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|90k|hist_gradient_boosting|classification|binary|n90000|s355-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|mixed|n500|s85-0-0-21|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|classification|mixed|n30000|s85-0-0-21|pi0.05|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|continuous|n10000|s0-0-0-12|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|mixed|n5000|s6-0-0-6|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|classification|binary|n10000|s355-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|binary|n2000|s106-0-0-0|pi0.02|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|mixed|n30000|s285-0-0-70|pi0.05|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|random_forest|classification|coded|n30000|s0-12-0-0|pi0.05|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|binary|n1000|s355-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|random_forest|classification|sealed|n18000|s0-0-60-0|pi0.5|L64|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|binary|n10000|s12-0-0-0|pi0.05|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|coded|n500|s0-355-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|random_forest|classification|sealed|n45000|s30-10-0-20|pi0.1|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|90k|lasso|regression|mixed|n90000|s85-0-0-21|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|coded|n90000|s0-106-0-0|pi0.02|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|90k|random_forest|classification|mixed|n90000|s6-0-0-6|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|90k|hist_gradient_boosting|classification|coded|n90000|s0-106-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|continuous|n500|s0-0-0-12|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|continuous|n30000|s0-0-0-106|pi0.02|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|random_forest|classification|q0.5|n10000|s53-0-0-53|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|lrb|lasso|regression|mixed|n398|s85-0-0-21|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|mixed|n500|s6-0-0-6|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|coded|n10000|s0-355-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|triple|random_forest|classification|continuous|n5000|s0-0-0-106|pi0.5|L-|k1-2-4", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|coded|n10000|s0-355-0-0|pi0.05|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|random_forest|classification|thirds|n10000|s35-35-0-36|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|90k|hist_gradient_boosting|classification|mixed|n90000|s85-0-0-21|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|lasso|classification|sealed|n2500|s0-0-60-0|pi0.5|L128|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|binary|n500|s106-0-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|classification|mixed|n500|s85-0-0-21|pi0.05|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|engine|hist_gradient_boosting|engine|rare_survival_censoring|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|mid|random_forest|classification|mid|n10000|s0-0-106-0|pi0.5|L200|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|binary|n30000|s355-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|random_forest|classification|sealed|n70000|s0-12-0-12|pi0.2|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|random_forest|classification|q0.75|n2000|s26-0-0-80|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|continuous|n10000|s0-0-0-12|pi0.05|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|binary|n2000|s355-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|continuous|n30000|s0-0-0-12|pi0.02|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|90k|lasso|regression|binary|n90000|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|regression|continuous|n5000|s0-0-0-12|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|random_forest|classification|binary|n2000|s12-0-0-0|pi0.02|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|classification|continuous|n2000|s0-0-0-355|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|binary|n2000|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|lasso|regression|sealed|n18000|s0-0-60-0|pi-|L64|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|mixed|n2000|s6-0-0-6|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|random_forest|classification|continuous|n10000|s0-0-0-355|pi0.02|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|binary|n500|s106-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|binary|n10000|s106-0-0-0|pi0.02|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|random_forest|regression|sealed|n700|s8-8-0-8|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|binary|n1000|s106-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|binary|n30000|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|binary|n1000|s106-0-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|hist_gradient_boosting|classification|coded|n90000|s0-106-0-0|pi0.05|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|mixed|n2000|s285-0-0-70|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|triple|hist_gradient_boosting|regression|continuous|n30000|s0-0-0-106|pi-|L-|k1-2-4", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|engine|lasso|engine|rare_survival_censoring|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|coded|n1000|s0-106-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|mixed|n30000|s285-0-0-70|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|lasso|regression|sealed|n15000|s20-20-0-140|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|prev|random_forest|classification|binary|n30000|s106-0-0-0|pi0.02|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|lasso|classification|sealed|n70000|s0-12-0-12|pi0.2|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|bracket|lasso|classification|bracket|n2400|s110-0-0-30|pi0.0972|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|regression|mixed|n500|s6-0-0-6|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|continuous|n500|s0-0-0-12|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|lrb|lasso|regression|mixed|n146|s85-0-0-21|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|classification|continuous|n500|s0-0-0-355|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|mixed|n30000|s6-0-0-6|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|lasso|classification|q0.5|n2000|s177-0-0-178|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|hist_gradient_boosting|regression|sealed|n2500|s0-0-60-0|pi-|L128|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|regression|coded|n2000|s0-106-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|lasso|classification|q0.75|n10000|s89-0-0-266|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|mixed|n5000|s6-0-0-6|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|hist_gradient_boosting|regression|q0.25|n2000|s80-0-0-26|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|coded|n2000|s0-12-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|mid|hist_gradient_boosting|regression|mid|n30000|s0-0-106-0|pi-|L200|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|binary|n5000|s355-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|binary|n5000|s12-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|90k|hist_gradient_boosting|classification|binary|n90000|s12-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|regression|mixed|n1000|s85-0-0-21|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|90k|hist_gradient_boosting|regression|binary|n90000|s355-0-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|coded|n1000|s0-12-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|random_forest|classification|sealed|n15000|s20-20-0-140|pi0.25|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|sealed|random_forest|regression|sealed|n7000|s5-5-20-10|pi-|L128|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|hist_gradient_boosting|regression|q0.5|n2000|s177-0-0-178|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|binary|n30000|s12-0-0-0|pi0.5|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|regression|mixed|n5000|s6-0-0-6|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|core|lasso|regression|binary|n10000|s106-0-0-0|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:sealed|threadcheck|hist_gradient_boosting|regression|sealed|n15000|s20-20-0-140|pi-|L-|k2", "block": 3, "window": 23}
+{"ev": "fit", "id": "b3:grid|interior|random_forest|regression|thirds|n10000|s35-35-0-36|pi-|L-|k1", "block": 3, "window": 23}
+{"ev": "window_close", "window": 23, "block": 3, "status": "pass", "set_flag": true}
+{"ev": "state_check", "estimable": 24, "excluded": [], "counted_excluded": [], "discarded": 0, "not_estimable": 0}
+{"ev": "window_open", "window": 24, "block": 3, "open_pass": true}
+{"ev": "fit", "id": "b3:grid|lcb|lasso|classification|mixed|n5000|s85-0-0-21|pi0.053|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:sealed|sealed|random_forest|regression|sealed|n560|s0-71-0-284|pi-|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|triple|hist_gradient_boosting|classification|continuous|n90000|s0-0-0-106|pi0.5|L-|k1-2-4", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|binary|n2000|s106-0-0-0|pi0.5|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|lcb|lasso|classification|binary|n10000|s355-0-0-0|pi0.0666|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|coded|n1000|s0-106-0-0|pi-|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|coded|n5000|s0-12-0-0|pi-|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:sealed|sealed|lasso|regression|sealed|n3500|s200-40-0-10|pi-|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|continuous|n5000|s0-0-0-12|pi0.5|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:sealed|threadcheck|hist_gradient_boosting|classification|sealed|n700|s8-8-0-8|pi0.3|L-|k4", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|mid|hist_gradient_boosting|regression|mid|n30000|s0-0-106-0|pi-|L64|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|prev|random_forest|classification|binary|n2000|s106-0-0-0|pi0.02|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|classification|mixed|n30000|s6-0-0-6|pi0.5|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|mixed|n30000|s85-0-0-21|pi-|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|interior|random_forest|classification|thirds|n2000|s118-118-0-119|pi0.5|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|interior|random_forest|classification|q0.25|n2000|s266-0-0-89|pi0.5|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|random_forest|classification|mixed|n500|s85-0-0-21|pi0.5|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|random_forest|regression|coded|n2000|s0-12-0-0|pi-|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|continuous|n1000|s0-0-0-106|pi-|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|mixed|n2000|s85-0-0-21|pi0.5|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:sealed|sealed|random_forest|regression|sealed|n500|s0-50-0-200|pi-|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|hist_gradient_boosting|regression|mixed|n30000|s6-0-0-6|pi-|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|lcb|lasso|classification|binary|n5000|s106-0-0-0|pi0.053|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|interior|lasso|regression|q0.25|n2000|s80-0-0-26|pi-|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|prev|lasso|classification|continuous|n90000|s0-0-0-106|pi0.05|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|triple|lasso|regression|mixed|n5000|s85-0-0-21|pi-|L-|k1-2-4", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|prev|lasso|classification|continuous|n90000|s0-0-0-106|pi0.02|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|lcb|lasso|classification|binary|n10000|s355-0-0-0|pi0.1331|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "b3:grid|core|lasso|classification|coded|n1000|s0-106-0-0|pi0.5|L-|k1", "block": 3, "window": 24}
+{"ev": "fit", "id": "f24:grid|core|hist_gradient_boosting|classification|continuous|n1000|s0-0-0-12|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|hist_gradient_boosting|classification|continuous|n1000|s0-0-0-12|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|hist_gradient_boosting|classification|coded|n30000|s0-12-0-0|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|hist_gradient_boosting|classification|coded|n30000|s0-12-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|hist_gradient_boosting|regression|mixed|n1000|s6-0-0-6|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|hist_gradient_boosting|regression|mixed|n1000|s6-0-0-6|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|hist_gradient_boosting|classification|continuous|n5000|s0-0-0-12|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|hist_gradient_boosting|classification|continuous|n5000|s0-0-0-12|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|hist_gradient_boosting|regression|binary|n5000|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|hist_gradient_boosting|regression|binary|n5000|s12-0-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|mid|hist_gradient_boosting|regression|mid|n30000|s0-0-12-0|pi-|L64|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|mid|hist_gradient_boosting|regression|mid|n30000|s0-0-12-0|pi-|L64|k1"}
+{"ev": "fit", "id": "f24:grid|prev|hist_gradient_boosting|classification|binary|n30000|s12-0-0-0|pi0.05|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|prev|hist_gradient_boosting|classification|binary|n30000|s12-0-0-0|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f24:grid|prev|hist_gradient_boosting|classification|coded|n10000|s0-12-0-0|pi0.05|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|prev|hist_gradient_boosting|classification|coded|n10000|s0-12-0-0|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f24:grid|prev|hist_gradient_boosting|classification|coded|n10000|s0-106-0-0|pi0.05|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|prev|hist_gradient_boosting|classification|coded|n10000|s0-106-0-0|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|hist_gradient_boosting|classification|coded|n2000|s0-12-0-0|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|hist_gradient_boosting|classification|coded|n2000|s0-12-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|hist_gradient_boosting|classification|binary|n10000|s106-0-0-0|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|hist_gradient_boosting|classification|binary|n10000|s106-0-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|hist_gradient_boosting|regression|coded|n1000|s0-355-0-0|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|hist_gradient_boosting|regression|coded|n1000|s0-355-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|hist_gradient_boosting|classification|binary|n1000|s355-0-0-0|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|hist_gradient_boosting|classification|binary|n1000|s355-0-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|regression|binary|n2000|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|regression|binary|n2000|s12-0-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|regression|binary|n500|s106-0-0-0|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|regression|binary|n500|s106-0-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|classification|mixed|n500|s285-0-0-70|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n500|s285-0-0-70|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|classification|binary|n1000|s106-0-0-0|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|classification|binary|n1000|s106-0-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|classification|mixed|n2000|s285-0-0-70|pi0.05|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n2000|s285-0-0-70|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|classification|binary|n2000|s355-0-0-0|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|classification|binary|n2000|s355-0-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|classification|mixed|n1000|s85-0-0-21|pi0.05|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n1000|s85-0-0-21|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|regression|binary|n500|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|regression|binary|n500|s12-0-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|classification|mixed|n1000|s6-0-0-6|pi0.05|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n1000|s6-0-0-6|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|classification|continuous|n2000|s0-0-0-12|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|classification|continuous|n2000|s0-0-0-12|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|classification|binary|n5000|s12-0-0-0|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|classification|binary|n5000|s12-0-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|classification|binary|n5000|s106-0-0-0|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|classification|binary|n5000|s106-0-0-0|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|random_forest|classification|mixed|n2000|s6-0-0-6|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|random_forest|classification|mixed|n2000|s6-0-0-6|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|lasso|regression|binary|n5000|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|lasso|regression|binary|n5000|s12-0-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|lasso|regression|binary|n2000|s12-0-0-0|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|lasso|regression|binary|n2000|s12-0-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|lasso|classification|mixed|n30000|s6-0-0-6|pi0.05|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|lasso|classification|mixed|n30000|s6-0-0-6|pi0.05|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|lasso|classification|mixed|n1000|s6-0-0-6|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|lasso|classification|mixed|n1000|s6-0-0-6|pi0.5|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|lasso|regression|mixed|n10000|s6-0-0-6|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|lasso|regression|mixed|n10000|s6-0-0-6|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|lasso|regression|binary|n500|s355-0-0-0|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|lasso|regression|binary|n500|s355-0-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|lasso|regression|continuous|n1000|s0-0-0-12|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|lasso|regression|continuous|n1000|s0-0-0-12|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|lasso|regression|coded|n1000|s0-355-0-0|pi-|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|lasso|regression|coded|n1000|s0-355-0-0|pi-|L-|k1"}
+{"ev": "fit", "id": "f24:grid|core|lasso|classification|binary|n5000|s106-0-0-0|pi0.5|L-|k1", "block": 3, "window": 24, "filler": true, "cell": "grid|core|lasso|classification|binary|n5000|s106-0-0-0|pi0.5|L-|k1"}
+{"ev": "window_close", "window": 24, "block": 3, "status": "pass", "set_flag": true}
+{"ev": "state_check", "estimable": 25, "excluded": [], "counted_excluded": [], "discarded": 0, "not_estimable": 0}
+{"ev": "block_end", "block": 3}
+{"ev": "state_exclude", "windows": [], "reasons": {}}
+{"ev": "topup", "ids": []}
+{"ev": "block_end", "block": 4}
+{"ev": "state_final", "retained": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], "excluded": {}, "table_sha256": "0720a3e4413f271fb36628344f41ac2521e71c6c7fe4b4f043a1760c061447e4"}
+{"ev": "finish"}
