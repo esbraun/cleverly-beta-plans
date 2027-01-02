@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Cover the risk of one arm when nobody in a small high-risk group responds](scope.md)
-status: pull request 1427 in CI; statistical
+status: pull request 1427 open, waits for a patch; statistical
 owner: local builds (build)
-next: merge PR 1427 when its checks are green, then close
+next: the patch for contrasts built by hand, its reading, then merge PR 1427 when its checks are green, then close
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: merge PR 1427 when its checks are green, then close
 - 2027-01-02: [Independent review of build and study](independent-build-review.md): clear, no findings. The study was handed over on 9bad9410.
 - 2027-01-02: [Reading of the study](study-reading.md): all six decisions clear. The treated risk covers 94.0% to 96.9% in the five cells, and the old rule 89.4% in the first.
 - 2027-01-02: PR 1427 is open on main with PR 1424, with the corrections from the independent reading of the results pages.
+- 2027-01-02: The last independent reading found two faults that are on main already: `contrast()` loses the allowance for a difference without `gradient=`, and for `ey_obs - ey0` with clusters. PR 1427 takes the repair, with scaled differences and single levels (a working decision, open to the review). Other contrasts are [X445](../X445/scope.md).
