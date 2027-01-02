@@ -1,0 +1,6 @@
+j-cap 280 passed, 3542 deselected, 198 warnings in 613.82s (0:10:13)
+j-caution_sites 30 passed in 24.62s
+j-cautions 82 passed, 59 warnings in 38.40s
+j-refuter_draw_replay 33 passed, 1 warning in 12.94s
+j-replay_committed 52 passed, 1 warning in 60.93s (0:01:00)
+j-sweep_coverage 10 passed, 76 warnings in 102.76s (0:01:42)

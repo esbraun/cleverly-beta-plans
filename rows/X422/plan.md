@@ -1,13 +1,13 @@
 # X422 — Document the outcome origin in AdaptiveIPTW
-Rev 1, 2027-01-01
+Rev 2, 2027-01-01
 
 ## 0. Sources read
 
-Library f53face3e2e2b3bfe2810f4562e5e466f2764da6. Below, I means
+Library d03e08fc926fbccc60215741d5f009a46d741ba5. Below, I means
 src/cleverly/estimators/iptw.py, T means src/cleverly/estimators/tmle.py,
-A means docs/technical-reference/adaptive-iptw.md. Plans 525e00eea.
+A means docs/technical-reference/adaptive-iptw.md. Plans 5e6a6b5afc7f33dd0170eb52f72b71cf4a1a9e6c.
 Scope, evidence/shift.py, plan-report.md and decision.md give the original
-witness and retry. comparison.md fixes this turn's decision before the run.
+witness and retry. independent-plan-review.md supersedes the original decision. Only X415 merged since rev 1, adding the battery and guidance. The cited implementation and study anchors are unchanged.
 Use A:65–119,140–157,177–192,323–359 and docs/references.md:2896–2919
 only for the repository account. WP302, the journal text and the external
 implementation were unavailable. No firsthand attribution or parity claim.
@@ -82,9 +82,7 @@ used v=W1−W2/2 and a+0.8v+0.8+0.16v², since W1 and W2 have conditional
 means 0.8v and −0.4v and Var(W2|v)=0.8. With identical bounds and 20
 rounds the +7 gap fell from 0.01888 to below 1e-14, enough for 1e-7.
 That checked translation only. The earlier score miss at 20 was not a veto.
-The new screen uses 1000 for both, the earlier retry cap versus 25 rounds
-needed on the first ordinary counterexample. See §5 for why a larger cap
-cannot in general recover the certificate.
+See §5 for the reviewed comparison.
 
 2. Routes. All numerics untouched. References to tests below are under
 tests/unit/test_adaptive_iptw_*.py, with suffix and line. They describe
@@ -129,16 +127,13 @@ existing coverage, not a claim to have run the suite.
   1.91214 with 9 vs 6 final bound hits. The follow-up RMSE slightly
   favours centring overall. A large paired loss does not decide the row.
 
-4. Stop numeric work on a persistent new ordinary failure or a confirmed
-error crossing. The first happened. End with no change if independent
-replay disproves the stated origin dependence. Recheck the note if a future
-algorithm changes the direction or enforces the missing mass equation.
+4. Recheck the note if the public witness fails or the tilt changes.
 
 ## 3. Code
 
 No library code or public interface changes. Keep all solver defaults, stored
 curves, diagnostics and existing method selections. Do not implement the
-prototype. The only library edit is the paragraph in §7.
+prototype. Edit only the invariance battery and documentation, including the Next release note.
 
 ## 4. Tests
 
@@ -151,70 +146,24 @@ snapshot. Check the rendered section and link to it from X415's reason.
 
 ## 5. Studies and decision
 
-Run from the parent of both checkouts with the library and tests importable,
-one numerical thread. In the commands P denotes plans/rows/X422/probes.
-Use the locked environment. No registered keys or study regeneration.
+The independent comparison supersedes the earlier decision rule. With scaled
+directions and a cap of 200 rounds, 12 designs used 500 fresh pairs each
+(250 at n = 5,000). Neither method consistently wins on error. With weak
+overlap and estimated probabilities, centring increases bias. At n = 200
+RMSE falls from .413 to .395 while bias rises from .139 to .191. At
+n = 1,000 RMSE rises from .214 to .225 and bias from .044 to .070.
+Centring takes more rounds. With good overlap at n = 200, 31 versus 161
+declared and 13 versus 104 estimated fits passed 20 rounds out of 500.
+Coverage differed by at most .02 in these comparisons.
 
-    python $P/screen.py > first.csv
-    python $P/screen.py cn 200-2-d > more.csv
-    python $P/read.py first.csv more.csv
-    python $P/stall.py
-    python $P/public.py
-    python $P/routes.py
-    python $P/count.py
+The ordinary failures came from the inner absolute tolerance of 1e-12
+against a relative outer criterion. Scaling eliminated all four centred
+misses in 160 CN draws. Weak-overlap misses remained for both methods.
+X429 owns the solver. Joint calibration showed no consistent error gain
+either. Keep the shipped values and document the choice of origin.
+See independent-plan-review.md and independent-review/{pairs,inner_tolerance,joint}.py.
 
-See comparison.md. Study laws and truths come from tests/studies/
-canonical_adaptive_iptw.py:218–305,707–751. Use common initial fits and
-the same intercept and slope refit on each evolving g. This is a paired
-algorithm screen, not a reproduction of the registered fits. In particular
-the composite event uses one logistic fit and the ST marginal uses no
-blocks. Neither binary classifier behaviour nor all split configurations
-can be inferred from these linear fits.
-
-Below B is uncentred and C centred. Each pair is RMSE followed, for declared
-fits only, by absolute mean SE error in empirical SD units. D and E denote
-declared and estimated. First 32 pairs per row describe, never calibrate.
-
-    design       RMSE B/C          SE error B/C
-    PD D         .04375/.04395     .02240/.03594
-    WT D         .05017/.05021     .01656/.03974
-    CL D         .02254/.02253     .00725/.00447
-    ST D         .04321/.04327     .09940/.10044
-    P D          .04268/.04218     .05484/.02817
-    P E          .03968/.04015
-    VL0 E        .02621/.02619
-    VL1 E        .03017/.03025
-    M E          .03533/.03533
-    C l3 E       .04627/.04626
-    C l1 E       .06184/.06186
-    MA E         .05378/.05401
-    CN E         .03324/.03305
-    RM E         .04336/.04338
-    200 .5 D     .26129/.27101     .06768/.06336
-    200 .5 E     .23499/.23260
-    200 2 D      .40382/.37616     .00416/.04101
-    200 2 E      .49681/.49294
-    1000 .5 D    .11487/.11077     .05690/.09598
-    1000 .5 E    .11069/.11102
-    1000 2 D     .26249/.23082     .21837/.11609
-    1000 2 E     .29549/.30959
-    5000 2 D     .13297/.14444     .04315/.00982
-    5000 2 E     .10328/.10870
-    fresh 128 per affected design
-    CN E         .03339/.03343
-    200 2 D      .44880/.44402     .12073/.09492
-
-No error crossed the +10% RMSE or +0.10 SD additional SE error lines.
-No exceptions. Count all last iterates. Of 768 fits each, 62 B and 101 C
-went past 20. B missed once, C twice, both among the 767 B solves.
-B/C loop CPU was 16.12/21.13 seconds including 3.15/4.19 after round 20.
-On independent follow-up of the two affected designs B missed 0/128 CN
-and 1/128 weak, C missed 3/128 and 5/128, all eight new among 255 B solves.
-B/C CPU 9.37/12.79 seconds including 4.49/7.39 beyond 20. Do not pool
-these selected designs into a user prevalence. Full timed scripts including
-setup within Python cost 50.60 and 29.07 CPU seconds (0.0221 hours total).
-No Google run. The veto is a stationary failure under the unchanged solver,
-not elapsed time or a claim of worse RMSE.
+No new comparison or simulation. Counts below are historical.
 
 Committed rows at tests/studies/evidence/registry.py:1198–1201, counted
 from tests/canonical by probes/count.py. Columns are library summary,
@@ -242,30 +191,37 @@ class, method, engine, target, estimand, support value, KINDS or matrix entry.
 
 ## 7. Docs
 
-Only A, after line 98 before contrasts. Insert this text.
+Insert after A:98 before contrasts. Link here from docs/development/releases.md.
 
-> **Changing the zero of a continuous outcome.** Adding a constant to every
-> outcome leaves the causal ATE unchanged but can move the targeted estimate
-> and its interval. Even when the reduced prediction shifts by the same
-> constant, adding 7 changes the tilt direction from Q/g to Q/g + 7/g.
-> The fit solves one score and does not separately normalise each arm's
-> inverse weights. In one simulated sample of 600 people with declared
-> treatment probabilities and a true ATE of 1, the estimate went from
-> 1.1533 (95% interval 0.8333 to 1.4718) to 1.1434 (0.8170 to 1.4663).
-> Both fits converged. A fitted treatment mechanism can also give a different
-> point estimate. Choose and report the outcome origin before fitting and
-> use the same origin when comparing results.
+> **Changing the zero of a continuous outcome.** Adding a constant to every outcome
+> leaves the causal ATE unchanged but can move the targeted estimate and its interval.
+> Even if each arm's reduced prediction increases by 7 when you add 7, the tilt
+> direction changes from $Q_r/g$ to $Q_r/g + 7/g$. Solving that score does not
+> force each arm's inverse weights to sum to the same total.
+>
+> In one simulated sample of 600 people with declared treatment probabilities and a
+> true ATE of 1, adding 7 moved the estimate from 1.1533 (95% interval 0.8333 to
+> 1.4718) to 1.1434 (0.8170 to 1.4663). Both fits converged. In simulations with
+> declared probabilities, the change was typically about 0.05 standard errors and
+> reached about a third of a standard error in small samples. The estimate can also
+> move with fitted treatment probabilities.
+>
+> Choose and report the outcome origin before fitting and keep it fixed when
+> comparing results. If the ATE estimate must stay the same when you add a constant,
+> use `form="one_step"`. This works provided each arm's reduced regression shifts
+> its predictions by the same constant.
 
 No X422 entry in docs/roadmap.md at BASE. No roadmap edit.
 
 ## 8. Order and dependencies
 
-Independent challenge before implementation. Then replay, edit A, check docs
-and obtain independent review. Coordinate with X415 (plan.md:12–17,240–255).
-Replace its iptw Y known failure with an explicit reason for excluding the
-translation assertion, linking A#the-estimator and explaining the single Q/g score.
-Remove only Y from SWZUYA, leaving SWZUA. Retain 4Y as a separate passing
-scale control at tol=1e-12 and max_iter=1000. No XPASS or pinned drift.
+In tests/unit/test_estimator_invariances.py:77,307,358,1091 replace only
+the targeted iptw Y mark and its drift signature with a reason in OMISSIONS.
+Use SWZUA. Explain the single Q_r/g score and link A#the-estimator.
+Keep the targeted 4Y control at tol=1e-12 and max_iter=1000 and require
+the same battery's shift to pass for form="one_step". Switching that case
+to targeted must fail. Check the rendered note and run the battery,
+AdaptiveIPTW tests, static tier and docs checks. No new study.
 
 X385 (2f0ed822f) owns one-value checks. X396 (b825d47a0) is already in
 BASE, including I:2072 policy records. Its old plan is absent at this pin.
@@ -275,7 +231,4 @@ routing. Origin dependence alone triggers neither. No new label work.
 
 ## 9. Open questions
 
-Accept a changed solver to pursue centring? No in X422. More rounds do not
-move a stationary fit, and changing inner accuracy would be another repair.
-Call this inconsistency or failed coverage? No. Report finite-sample
-sensitivity and retain S3. No open implementation choice.
+None. Retain S3. The observation concerns finite samples.
