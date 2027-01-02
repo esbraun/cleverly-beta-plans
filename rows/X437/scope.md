@@ -4,7 +4,7 @@ Found on 2027-01-02 by the [review of X436's plan](../X436/independent-plan-revi
 
 **What happens.** With three or more arms, give weight 0 to every row of one arm, as trimming by weight can do. `TMLE` still reports that arm's mean and its contrasts, with the status `influence_curve` and a narrow interval. No row with weight has the arm, so the value is the outcome model's guess.
 
-**Witness** ([script](evidence/arm_without_weight.py)): 400 rows, arm 2 with a true mean of .95 and weight 0. Over five seeds `ey[2]` lies between .415 and .579 with intervals about .05 wide, in sample and with five folds. `CTMLE` does the same. `LTMLE` refuses with "no unit of positive weight followed regimen '2' through time 2". `AdaptiveIPTW` fails with a bare `ZeroDivisionError`, and a two-arm fit with "arm_fractions must lie in (0, 1)".
+**Witness** ([script](evidence/arm_without_weight.py)): 400 rows, arm 2 with a true mean of .95 and weight 0. Over five seeds `ey[2]` lies between .415 and .579 with intervals about .05 wide, in sample and with five folds. `CTMLE` gives the same number, with the status `working_mechanism_plugin`. `LTMLE` refuses with "no unit of positive weight followed regimen '2' through time 2". `AdaptiveIPTW` fails with a bare `ZeroDivisionError`, and a two-arm fit with "arm_fractions must lie in (0, 1)".
 
 **Severity.** S2: a number with a supported interval that never holds the truth, and no warning. The input is uncommon.
 
