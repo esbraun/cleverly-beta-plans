@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in ratios of two means with missing outcomes](scope.md)
-status: joined with main, study read, clear; statistical
+status: built and reviewed, study read, pull request 1424 open; statistical
 owner: local builds (build)
-next: pull request from codex/x426-join at 26331aca, after X399
+next: merge cleverly-tmle PR 1424 when its checks are green, then close with X435
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: pull request from codex/x426-join at 26331aca, after X399
 - 2027-01-02: The repaired study driver (5c391905) is clear: a draw without an interval keeps its row and counts against the gate. 1,088 smoke draws give the old fields byte for byte. Everything is drawn again.
 - 2027-01-02: [Study read](study-reading.md): every gate clears. The treated risk in `small12`, reported without a gate, covers 89.6%; the documentation says so, and [X441](../X441/scope.md) is opened for it.
 - 2027-01-02: [Joined](join-report.md) with main, X385 and X399. No limit moved on 640 smoke draws of its laws, and X435 and the study rows are in.
+- 2027-01-02: PR 1424 is open at 78013950 on main with X399 and X403, with the results pages corrected as the independent reading asked.

@@ -3,7 +3,7 @@ priority: S4
 title: [Move six tilt tests off a registered study key](scope.md)
 status: review clear, lands in the X426 pull request
 owner: none
-next: add c5e4a971 to X426's pull request once its study is read, then close
+next: merge cleverly-tmle PR 1424, which holds it, then close
 ---
 
 ## Log
