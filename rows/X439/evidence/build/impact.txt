@@ -1,0 +1,19 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/technical-reference/longitudinal-tmle.md` | routed: src/cleverly/longitudinal/estimator.py (longitudinal TMLE) | waived: LTMLE still requires declared mechanisms for odds tilts. | tests/unit/test_point_memory_guard.py |
+| `docs/technical-reference/parametric-gformula.md` | routed: src/cleverly/longitudinal/gformula.py (parametric g-formula) | ok |  |
+| `docs/user-guide/longitudinal-estimators.md` | routed: src/cleverly/longitudinal/estimator.py (longitudinal TMLE); src/cleverly/longitudinal/gformula.py (parametric g-formula) | ok |  |
+| `docs/user-guide/longitudinal-plans.md` | routed: src/cleverly/longitudinal/estimator.py (longitudinal TMLE) | waived: the declaration syntax and node types are unchanged. |  |
+| `docs/user-guide/longitudinal.md` | routed: src/cleverly/longitudinal/estimator.py (longitudinal TMLE) | waived: the panel layout and missing outcome rules are unchanged. |  |
+
+Also worth a look (never fails):
+- `docs/examples/model-based-over-time.ipynb`: src/cleverly/longitudinal/gformula.py (parametric g-formula)
+- `docs/examples/sequential-pricing.ipynb`: src/cleverly/longitudinal/estimator.py (longitudinal TMLE)
+- `docs/examples/two-decision-rules.ipynb`: src/cleverly/longitudinal/estimator.py (longitudinal TMLE)
+- `docs/examples/weekly-outcomes.ipynb`: src/cleverly/longitudinal/estimator.py (longitudinal TMLE)
+- `docs/technical-reference/method-evidence/learned-regimen-fold-covariance.md`: src/cleverly/longitudinal/estimator.py (longitudinal TMLE)
+
+
+PASS

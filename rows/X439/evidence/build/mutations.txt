@@ -1,0 +1,26 @@
+unity True caught Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 1440 / 1440 (100%)
+First 5 mismatches are at indices:
+ [0, 0]: 1.0 (ACTUAL), 0.5 (DESIRED)
+ 
+unity False caught Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 720 / 1440 (50%)
+First 5 mismatches are at indices:
+ [0, 1]: 0.75 (ACTUAL), 0.375 (DESIRED)
+
+swap True caught 
+swap False caught 
+time True caught Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 600 / 1440 (41.7%)
+First 5 mismatches are at indices:
+ [180, 0]: 0.19999999999999996 (ACTUAL
+time False caught Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 300 / 1440 (20.8%)
+First 5 mismatches are at indices:
+ [180, 1]: 0.37500000000000017 (ACTUAL
+restored True passed
+restored False passed

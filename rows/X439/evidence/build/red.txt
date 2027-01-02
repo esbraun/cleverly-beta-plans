@@ -1,0 +1,5 @@
+E   ValueError: node 1 of regimen 'q' is an odds tilt, whose density reads the fitted mechanism; attach it first with Plan.with_tilts
+E   ValueError: node 2 of regimen 'q' is an odds tilt, whose density reads the fitted mechanism; attach it first with Plan.with_tilts
+FAILED tests/unit/test_gformula_policy_tilt.py::test_policy_beside_tilt[True]
+FAILED tests/unit/test_gformula_policy_tilt.py::test_policy_beside_tilt[False]
+2 failed in 4.53s
