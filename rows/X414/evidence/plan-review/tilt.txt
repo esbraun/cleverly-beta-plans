@@ -1,0 +1,5 @@
+errors []
+tilt readings 576 row covers 247 licensed now 0 caution rule 229
+  moves Counter({(False, True, 'experimental', ()): 229})
+bound readings 576 row covers 53 licensed now 53 caution rule 48
+  moves Counter({(True, False, 'supported', ('poor_overlap',)): 2, (True, False, 'supported', ('poor_overlap', 'limits_bind')): 2, (True, False, 'supported', ('poor_overlap', 'poor_overlap')): 1})

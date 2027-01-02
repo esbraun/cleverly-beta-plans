@@ -1,0 +1,15 @@
+All checks passed!
+
+real	0m2.431s
+user	0m4.551s
+sys	0m0.279s
+3472 files already formatted
+
+real	0m1.936s
+user	0m3.731s
+sys	0m0.123s
+Success: no issues found in 418 source files
+
+real	2m0.058s
+user	1m58.589s
+sys	0m1.404s

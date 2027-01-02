@@ -1,0 +1,33 @@
+red5
+FAILED tests/unit/test_capability_row_sweep.py::test_shown_interval_has_reading[blip_projection]
+FAILED tests/unit/test_capability_row_sweep.py::test_shown_interval_has_reading[blip_projection_censored]
+FAILED tests/unit/test_capability_row_sweep.py::test_shown_interval_has_reading[dose_response]
+FAILED tests/unit/test_capability_row_sweep.py::test_shown_interval_has_reading[riesz:direct-ate]
+4 failed, 1 passed, 4070 deselected in 2.89s
+green5
+5 passed, 4070 deselected in 1.91s
+suite
+FAILED tests/unit/test_caution_sites.py::test_reason_destinations - assert no...
+FAILED tests/unit/test_cautions.py::test_hidden_variance_compatibility_and_median
+2 failed, 633 passed, 2 deselected, 562 warnings in 301.40s (0:05:01)
+static
+FAILED tests/unit/test_caution_sites.py::test_reason_destinations - assert no...
+FAILED tests/unit/test_documentation_links.py::test_every_named_test_exists
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+4 failed, 12447 passed, 1 skipped in 237.38s (0:03:57)
+basefail
+2 passed, 93 deselected in 1.46s
+recheck
+8 passed, 8867 deselected, 1 warning in 23.05s
+finalfast
+FAILED tests/unit/test_cautions.py::test_score_limit_readings[bounds1] - Asse...
+1 failed, 7 passed, 4190 deselected, 1 warning in 3.13s
+small
+3 passed, 4176 deselected in 1.79s
+lastlint
+4158 files already formatted
+mypy2
+Success: no issues found in 421 source files
+sphinx
+sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')

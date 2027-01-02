@@ -1,0 +1,51 @@
+three 8 passed, 76 deselected, 5 warnings in 8.72s
+four 2 passed, 84 deselected in 0.78s
+five 11 passed, 82 deselected, 35 warnings in 13.54s
+six 1 passed, 19 deselected in 6.47s
+static 2 failed, 12411 passed, 1 skipped in 308.26s (0:05:08)
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+ledger 2 passed, 86 deselected in 26.30s
+touched 222 passed, 102 warnings in 150.59s (0:02:30)
+weights 320 passed, 72 warnings in 59.65s
+levels 165 passed, 2 deselected, 372 warnings in 133.17s (0:02:13)
+scores 1 failed, 268 passed, 4 warnings in 106.10s (0:01:46)
+FAILED tests/unit/test_projection_deciding_outputs.py::test_an_unsolved_node_score_keeps_the_t_reference_of_each_estimate
+designs 2 failed, 146 passed, 1 skipped in 243.97s (0:04:03)
+FAILED tests/unit/test_replicate_weight_design.py::test_a_declared_run_refuses_until_the_pilot_is_read
+FAILED tests/unit/test_replicate_weight_ltmle_design.py::test_the_committed_pilot_recomputes_and_licenses_the_run
+rebuilt 167 passed, 1 warning in 276.35s (0:04:36)
+targeting 8 failed, 249 passed, 40 warnings in 136.61s (0:02:16)
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[single]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[stacked]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[fold]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[strata]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[fold_strata]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[missing]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[numeric]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[three]
+covariance 298 passed, 1 warning in 315.91s (0:05:15)
+repeated 265 passed, 41 warnings in 58.33s
+trial 5 passed, 280 deselected in 2.09s
+retention 115 passed, 5 warnings in 119.38s (0:01:59)
+part3-fold 1 failed, 8 passed, 52 deselected, 9 warnings in 3.32s
+FAILED tests/unit/test_projection_deciding_outputs.py::test_an_unsolved_node_score_keeps_the_t_reference_of_each_estimate
+repair-fold 9 failed, 52 deselected, 2 warnings in 5.89s
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[single]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[stacked]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[fold]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[strata]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[fold_strata]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[missing]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[numeric]
+FAILED tests/unit/test_fold_average_record.py::test_calibrated_residuals[three]
+FAILED tests/unit/test_projection_deciding_outputs.py::test_an_unsolved_node_score_keeps_the_t_reference_of_each_estimate
+pilots 3 passed, 72 deselected in 38.19s
+projection2 27 passed, 2 warnings in 4.94s
+targeting2 257 passed, 47 warnings in 133.94s (0:02:13)
+touched2 222 passed, 102 warnings in 172.49s (0:02:52)
+lint2 All checks passed!
+format2 4143 files already formatted
+mypy2 Success: no issues found in 419 source files
+final-compare 85 cases 6 refusals 0 changed {}
+static2 12415 passed, 1 skipped in 247.14s (0:04:07)

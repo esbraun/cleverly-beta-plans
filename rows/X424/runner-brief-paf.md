@@ -1,19 +1,19 @@
 PRIORITY: fix study
 
-Place: Google. Blocked until code and registration reviews. Port probes/study.py to
-tests/studies/x424.py under the declared run guard, with control patch verified against
-BASE. Pin the pushed x424-study declaration SHA D and locked environment in this ticket
-before assignment. Never run from BASE. Stop on hold, dirty tree, seed collision or
-HEAD differing from D or upstream. No historical inputs. One Spot VM, 8 logical shards,
-0.773 CPU-hours before overhead, allow 1, about 50 minutes to verified upload at
-two workers plus setup allowance. Reserve two hours.
+Place: Google. Code and study design are cleared (independent-review.md, 2027-01-02).
+Run D = 4a5594c1885f882a6dc4ad54f010a93c45fd0d3f, the head of cleverly-tmle branch
+claude/project-thread-xc31t1. Nobody pushes to that branch during the run. Use a worktree that
+tracks it. Stop on hold, dirty tree, seed collision or HEAD differing from D or upstream.
+No historical inputs. One Spot VM, 8 logical shards,
+0.57 CPU-hours by the smoke run of D. All eight shards at once (one thread each, every draw has
+its own seed), about 15 minutes to verified upload after setup. Reserve two hours.
 Run ordinary, few, reference, few_slope, extrap, extrap_slope, fold5 and initial at n=2000,
 4000 draws each. Require >=3724 hits per production law, <3724 per control.
 Last two use five stacked folds on extrap. Expect .962 vs .840 overall.
 Initial substitutes rev 2 G and U via _ratio_inputs. Report empty groups
 separately, expected near .92 on fold5, descriptive. Stop on
-missing rows or red, retain evidence. Remove only the BASE smoke adapter when
-porting, preserve both control patches. Run design and smoke before registration.
+missing rows or red, retain evidence. The BASE adapter is absent. Keep
+both control patches. Run `python -m tests.studies.x424 smoke` first. It includes the design check, there is no separate `design` mode.
 
 From plans main check fleet and private monthly ledger. Preview
 `python tools/study_vm.py x424-c --hours 2`, repeat with --launch only when assigned
@@ -30,15 +30,12 @@ Supervisor redirects to LOG. Check each shard on completion.
     source "$ENVFILE"
     set -e
     nproc --all
-    for s in 1 3 5 7; do
-      mkdir -p "$O/$s" "$O/$((s+1))"
-      python -m tests.studies.x424 run "$O/$s" "$s" & a=$!
-      python -m tests.studies.x424 run "$O/$((s+1))" "$((s+1))" & b=$!
-      wait "$a"
-      "$SNAP"
-      wait "$b"
-      "$SNAP"
+    for s in 1 2 3 4 5 6 7 8; do
+      mkdir -p "$O/$s"
+      python -m tests.studies.x424 run "$O/$s" "$s" &
     done
+    for p in $(jobs -p); do wait "$p"; done
+    "$SNAP"
     touch "$O.done"
 
     source "$ENVFILE"
@@ -54,8 +51,8 @@ at same D and repeat supervisor. Existing files skip. Expect 40 files of 100 row
 per shard. Registration owner merges on clean D with
 `source "$ENVFILE" && python -m tests.studies.x424 merge "$O"`.
 Keep all 32000 rows and failures. Publish rows.parquet, agreement.csv, verdicts.csv,
-manifest and all declared outputs to x424-results
-PR only, use git data API on commit_refs. Never change code or repeat for a better result.
+and manifest.json as `tests/canonical/x424/` on branch x424-results, based on D. Open no PR: the
+row's reviewer joins the branch to the row's own PR. Use the git data API if git refuses the push. Never change code or repeat for a better result.
 Apply plan §5. Delete VM and disk on verified receipt.
 
 Scratch: O, LOG, done marker, environment, snapshot staging and private cloud copies.

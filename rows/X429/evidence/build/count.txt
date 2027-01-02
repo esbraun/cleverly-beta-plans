@@ -1,0 +1,27 @@
+adaptive_iptw summary 3 0 0
+adaptive_iptw properties 123 10 7
+adaptive_iptw equivalence 0 0 0
+adaptive_iptw agreement 0 0 0
+adaptive_iptw_pairing summary 94 25 0
+adaptive_iptw_pairing properties 0 0 0
+adaptive_iptw_pairing equivalence 94 25 0
+adaptive_iptw_pairing agreement 94 25 0
+adaptive_iptw_regime_missing_crossfit summary 3 0 0
+adaptive_iptw_regime_missing_crossfit properties 6 0 1
+adaptive_iptw_regime_missing_crossfit equivalence 0 0 0
+adaptive_iptw_regime_missing_crossfit agreement 0 0 0
+adaptive_iptw_repeats summary 3 0 0
+adaptive_iptw_repeats properties 29 10 0
+adaptive_iptw_repeats equivalence 0 0 0
+adaptive_iptw_repeats agreement 0 0 0
+adaptive_iptw nonconverged_fits 1.0
+adaptive_iptw max_rounds 100.0
+adaptive_iptw failed_replicates 0.0
+gated 57 (9.780273720829663e-05, 'rm', 'ate_regime[s vs d]')
+failure bounds [('drtmle', '1', '10')]
+adaptive_iptw_regime_missing_crossfit nonconverged_fits 0.0
+adaptive_iptw_regime_missing_crossfit max_rounds 9.0
+adaptive_iptw_regime_missing_crossfit failed_replicates 0.0
+adaptive_iptw_repeats nonconverged_fits 0.0
+adaptive_iptw_repeats max_rounds 16.0
+adaptive_iptw_repeats failed_replicates 0.0

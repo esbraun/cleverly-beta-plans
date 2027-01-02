@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: parts 1 and 2 built, reviewed and repaired (codex/x413-repair, d78172a3); study cleared; part 3 being built; waits for X385; statistical
+status: counts built, reviewed and confirmed by their study; the switch and the docs are being built; waits for X385; statistical
 owner: cloud thread "Plan named cautions for results"
-next: `caution_counts` runs on Google by its [brief](runner-brief.md); part 3 (codex/x413-part3, 4faa773c) is being joined with the repair, takes the points of the [second reading](build-review-2b.md) and the [answers](build-answers-3.md), then its review
+next: review the switch (steps 4 and 5, codex/x413-switch on 38d874ad) against the [review of the join](build-review-3.md); then the [checks left for Google](runner-brief-remaining.md) once, on the final commit
 ---
 
 ## Log
@@ -22,3 +22,9 @@ next: `caution_counts` runs on Google by its [brief](runner-brief.md); part 3 (c
 - 2027-01-01: [second reading](build-review-2b.md) of the repair: all ten findings are repaired and the study is cleared at d78172a3. One new minor goes into part 3: the default `AdaptiveIPTW` counts its own targeting as the bias of a limit. Of part 2's findings, 1 blocker, 6 majors and 3 minors were confirmed, and it took one repair run.
 - 2027-01-01: part 3 is [built](build-report-3.md) (codex/x413-part3, 4faa773c): 830 replayed fits show no changed number. It is being joined with the repair, and its six questions are with the reviewer.
 - 2027-01-01: [part 3](build-report-3.md) is built at 4faa773c, with no changed number in 830 replayed fits. Its six questions are [answered](build-answers-3.md): one line of the mapping was wrong, and no interval changes.
+- 2027-01-01: `caution_counts` runs on Google since about 21:50Z. G1 and G2 take 0.229 CPU-seconds per draw, three times the plan's guess. Timed on development draws, all laws need about 6 CPU-hours, and about 10 if each ran to its cap ([cost](evidence/study-cost/cost.txt)). The limit of 15 stays, decided before any result was read.
+- 2027-01-01: the exported status is settled: every shown interval exports `influence_curve`, and what the eight old names said is in the cautions. A blip projection with few rows carries no caution yet. Both go into the join ([answers 7 and 8](build-answers-3.md)).
+- 2027-01-01: Part 3 is joined with the repaired parts 1 and 2 at 37bf3f39 ([report](build-report-4.md)). Three tests failed once at 67% of a run and could not be named, so the whole suite runs again on the last commit.
+- 2027-01-02: The joined build is at 08388378 with the head of cleverly-tmle PR 1392 and X427 ([report](build-report-5.md)). Eight of 653 replayed contrasts differ from its base, and all eight equal X385.
+- 2027-01-02: [Review of the join](build-review-3.md): the counts are right. Two faults repaired in c3d7e472: the caution on a score's slope changed with the unit of the score, and a yes/no dose curve got a false tail count. A user still reads the old label, because steps 4 and 5 are not built.
+- 2027-01-02: [Result of `caution_counts`](counts-result.md): `poor_overlap` passes for one visit, several visits and clusters. The open reading of X396 and X384 passes too. A crash of panel fits that mix an odds tilt and a policy is repaired in 38d874ad.

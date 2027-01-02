@@ -1,0 +1,3 @@
+original tests with records 86 new tests with records 5
+{'bound': 1120, 'fraction': 4770, 'rows': 88, 'numbers': 9944, 'exact': 1271, 'warning': 115}
+max absolute gap 0.0 max gap scaled by max(1,abs(original)) 0.0 

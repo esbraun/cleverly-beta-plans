@@ -1,0 +1,59 @@
+origin/codex/x385-ratios-pairs ce2f794c437d5161e86fa11613e6a4a1d5b3ec0d base f53face3e2e2b3bfe2810f4562e5e466f2764da6
+docs/technical-reference/adaptive-iptw.md
+docs/technical-reference/inference.md
+docs/technical-reference/point-treatment-tmle.md
+docs/technical-reference/policy-ratio-interval.md
+src/cleverly/estimators/iptw.py
+  build ['with_records'] both []
+  branch ['_assemble', '_targets', 'regime_records']
+src/cleverly/estimators/tmle.py
+  build ['_with_arm_components'] both ['_with_arm_components']
+  branch ['TMLE', '_arms_read_by_code', '_estimates_for', '_jackknife', '_replicate_refit', '_with_arm_components', 'embedded']
+src/cleverly/inference/_hidden.py
+  build ['_reach', 'observed_variance'] both []
+  branch ['PolicyRecord', '_groups', 'adaptive_variance', 'hidden_variance']
+src/cleverly/inference/influence.py
+  build ['ArmMean', '_PolicyInterval', 'natural_course_mean', 'pooled'] both []
+  branch ['ParameterEstimate', '__post_init__', '_apply_bound', '_default_std_error', '_difference_arms', '_plugin_std_error', 'bootstrap_diagnostic_reason', 'bootstrap_is_diagnostic', 'bootstrap_line', 'curve_std_error', 'interval_reference', 'median_estimates', 'restamp_parameter_statuses', 'to_dict', 'variance_source', 'with_components']
+src/cleverly/inference/results.py
+  build ['attributable'] both []
+  branch ['derived_bootstrap', 'estimate_covariance', 'inference_status', 'ratio_contrast', 'smooth_contrast', 'summary', 'transform_estimate']
+tests/canonical/recorded-before.md
+tests/docs_map.py
+  build [] both []
+  branch []
+tests/tiers.py
+  build [] both []
+  branch []
+tests/unit/test_policy_ratio_interval.py
+  build ['test_attributable_scale_and_direction', 'test_fold_attributable'] both []
+  branch []
+origin/codex/x413-repair d78172a3804af42e3e56025da46c99f4b563520c base 584db51158ca43ac5843ada03417cfbe4732752c
+docs/technical-reference/adaptive-iptw.md
+docs/technical-reference/inference.md
+docs/technical-reference/point-treatment-tmle.md
+src/cleverly/estimators/iptw.py
+  build ['with_records'] both ['with_records']
+  branch ['_assemble', '_leveraged', '_targets', 'with_records']
+src/cleverly/estimators/tmle.py
+  build ['_with_arm_components'] both ['_with_arm_components']
+  branch ['TMLE', '_arms_read_by_code', '_bootstrap_point_estimates', '_calibration_shifts', '_carry_cell_status', '_estimates_for', '_jackknife', '_replicate_refit', '_retarget_detailed', '_with_arm_components', '_with_floors', 'embedded', 'one', 'relabelled', 'score_verdict_support', 'tmle']
+src/cleverly/inference/_hidden.py
+  build ['_reach', 'observed_variance'] both []
+  branch ['hidden_variance']
+src/cleverly/inference/influence.py
+  build ['ArmMean', '_PolicyInterval', 'natural_course_mean', 'pooled'] both []
+  branch ['BootstrapSummary', 'ParameterEstimate', '__post_init__', '_cache_token', '_default_std_error', '_difference_arms', '_explain', '_plugin_std_error', 'apply_leverage', 'bootstrap_diagnostic_reason', 'bootstrap_is_diagnostic', 'bootstrap_line', 'curve_std_error', 'interval_reference', 'median_estimates', 'restamp_cluster_reference', 'stamp_inference', 'to_dict', 'variance_source', 'with_components']
+src/cleverly/inference/results.py
+  build ['attributable'] both []
+  branch ['_finalize_bootstrap', 'derived_bootstrap', 'estimate_covariance', 'inference_status', 'ratio_contrast', 'smooth_contrast', 'summary']
+tests/canonical/recorded-before.md
+tests/docs_map.py
+  build [] both []
+  branch []
+tests/tiers.py
+  build [] both []
+  branch []
+tests/unit/test_policy_ratio_interval.py
+  build ['test_attributable_scale_and_direction', 'test_fold_attributable'] both []
+  branch []

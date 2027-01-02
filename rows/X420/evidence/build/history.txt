@@ -1,0 +1,7 @@
+ce2f794c4 Keep a restored split's limit on the median, and say why the payment counts twice (X385)
+36abfc213 Price each constant treatment level in full for a difference or ratio (X385)
+68cb33549 Keep a level refusal through later transforms (X385)
+c285abc5d Refuse components at an end point whose pooled variance already holds the additions
+b825d47a0 Count the variance hidden in a difference of two policies (X396, X384)
+71983abf7 X395: widen the interval of a static arm risk ratio near one
+88afc1395 X385: keep a difference when only a constant level withholds a mean

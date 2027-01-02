@@ -1,0 +1,29 @@
+learners/density_ratio.py train = keep[eligible[keep]] classifier or retention
+FAILED tests/unit/test_policy_weight_range.py::test_excluded_doses_reach_no_decision_of_a_density_route[policy-classifier]
+FAILED tests/unit/test_policy_weight_range.py::test_excluded_doses_reach_no_decision_of_a_density_route[LTMLE-classifier]
+FAILED tests/unit/test_policy_weight_range.py::test_excluded_doses_reach_no_decision_of_a_density_route[SDR-classifier]
+FAILED tests/unit/test_policy_weight_range.py::test_excluded_doses_reach_no_decision_of_a_density_route[panel-classifier]
+FAILED tests/unit/test_policy_weight_range.py::test_step_range_and_retention_use_the_same_fold
+5 failed, 2 passed, 18 deselected in 0.94s
+learners/density_ratio.py _Fitted(model, fold, train, retained) retention
+FAILED tests/unit/test_policy_weight_range.py::test_step_range_and_retention_use_the_same_fold
+1 failed, 24 deselected in 0.37s
+learners/density_ratio.py active = np.tile(eligible[keep], len(stacked)) retention
+FAILED tests/unit/test_policy_weight_range.py::test_step_range_and_retention_use_the_same_fold
+1 failed, 24 deselected in 0.39s
+interventions/policy.py columns[-1][contributing], a[contributing] excursions
+FAILED tests/unit/test_policy_weight_range.py::test_excluded_extremes_do_not_hide_excursions
+1 failed, 24 deselected in 0.49s
+longitudinal/sequential.py if data.node_kind(time) != "categorical": mass and (5-True-True or 5-False-True)
+FAILED tests/unit/test_policy_weight_range.py::test_excluded_atom_has_no_mass[5-False-True]
+FAILED tests/unit/test_policy_weight_range.py::test_excluded_atom_has_no_mass[5-True-True]
+2 failed, 23 deselected in 0.40s
+estimators/_nuisance.py positive_rows(data.weights, rows_all), mass and 5-False-False
+FAILED tests/unit/test_policy_weight_range.py::test_excluded_atom_has_no_mass[5-False-False]
+1 failed, 24 deselected, 2 warnings in 0.51s
+interventions/policy.py check_declared_atoms(a, contributing preflight and False
+FAILED tests/unit/test_policy_weight_range.py::test_point_preflight_counts_only_contributing_atoms[False]
+1 failed, 26 deselected in 0.36s
+interventions/policy.py everyone = data.weights > 0 preflight and True
+FAILED tests/unit/test_policy_weight_range.py::test_point_preflight_counts_only_contributing_atoms[True]
+1 failed, 26 deselected in 0.34s

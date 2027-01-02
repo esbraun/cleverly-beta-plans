@@ -1,8 +1,0 @@
-coverage_upper return float(row["shown_ci_upper"]) -> return float(row["coverage_ci_upper"]) detected
-delivery_clause row["shown_ci_upper"] -> row["coverage_ci_upper"] detected
-delivery_clause s + k, confidence_level -> m + k, confidence_level detected
-delivery_clause m + k, confidence_level -> s + k, confidence_level detected
-delivery_clause if s: -> if s or k: detected
-describe group.get("withheld", 0) -> 0 detected
-summarize_properties columns = SUMMARY_COLUMNS -> rows=rows.loc[rows.withheld==0].assign(requested_replicates=1900)
-    columns = SUMMARY_COLUMNS detected

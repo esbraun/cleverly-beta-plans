@@ -1,0 +1,39 @@
+--- test_estimator_invariances.py
++++ battery/test_estimator_invariances.py
+@@ -356,8 +356,6 @@
+ }
+ ISSUES = {
+     ("iptw", "Y"): "X422 outcome origin",
+-    ("drtmle", "Z"): "X423 stopping",
+-    ("direct_ate", "Zdefault"): "X423 empirical dictionary",
+     ("dose_response", "Z"): "X421 dose edges",
+     (
+         "node",
+@@ -564,8 +562,7 @@
+         else:
+             del models["treatment_learner"]
+             if zero or ch == "S":
+-                # Match the effective penalty across 320 and 368 training rows.
+-                level = 0.75 * np.sqrt(368 / 320) if len(d) == 460 else 0.75
++                level = 0.75
+                 dictionary = Additive(*direct.COSINES.values()) if ch == "Z" else None
+                 models.update(representer=DirectRiesz(penalty=level, dictionary=dictionary))
+         return study.identify(c.ATE()).estimate(method="riesz_tmle", n_folds=5, **models)
+@@ -1117,17 +1114,6 @@
+                 assert abs(x.delta[0]) <= x.allowance[0]
+                 assert x.delta[1] < 0 and x.delta[2] > 0 and x.delta[3] < 0, bad
+                 assert abs(x.actual[1] - 0.03142739) <= 1e-6
+-    else:
+-        (x,) = checks
+-        assert x.key == "ate"
+-        se = x.allowance[0] * 1e6
+-        if name == "drtmle":
+-            assert 10 * x.allowance[0] < x.delta[0] < 11e-6, bad
+-            assert max(abs(x.delta[1:])) < 0.001 * se, bad
+-        else:
+-            assert name == "direct_ate"
+-            assert 10 * x.allowance[0] < -x.delta[0] < 0.021 * se, bad
+-            assert max(abs(x.delta[1:])) < 0.03 * se, bad
+     raise KnownGap(issue, bad)
+ 
+ 

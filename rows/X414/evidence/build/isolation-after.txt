@@ -1,0 +1,3 @@
+('tmle_in_sample', 'arm_mean') 15 15
+('tmle_in_sample', 'ate') 9 9
+('ltmle_cross_fitted', 'msm_log', 'k1_lc_none_end') 8 8

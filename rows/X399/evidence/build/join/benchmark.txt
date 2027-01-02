@@ -1,0 +1,22 @@
+3fc04a60bbcbe42a3de34842f7ff9ca7e4495550
+rows, events, missing 100000 9 9926
+peak before MiB 255.890625
+fit wall CPU peak MiB 3.6594876389999627 3.655188196 321.015625
+tilt wall CPU cumulative peak MiB 1.5739185769998585 1.572109640999999 329.53125
+total wall CPU 5.233406215999821 5.227297836999999
+points -8.898438191051703e-06 -0.08908646223854966
+ gamma estimand       psi  std_err  ci_lower  ci_upper  is_mar  gamma[0]  gamma[1]      interval_status
+   2.0      par -0.000015 0.000165 -0.000427  0.000347   False       2.0       2.0 targeted_descriptive
+   2.0      paf -0.090307 0.998218 -2.460175  2.074696   False       2.0       2.0 targeted_descriptive
+warnings ['OutcomeTailWarning']
+b4128695871e1eb5bab9aae2ef072053450eea54
+rows, events, missing 100000 9 9926
+peak before MiB 242.26171875
+fit wall CPU peak MiB 4.032604951999929 4.026098355 326.296875
+tilt wall CPU cumulative peak MiB 1.6419608070000322 1.6415971990000005 336.90625
+total wall CPU 5.674565758999961 5.667695554
+points -8.898438191051703e-06 -0.08908646223854966
+ gamma estimand       psi  std_err  ci_lower  ci_upper  is_mar  gamma[0]  gamma[1]      interval_status
+   2.0      par -0.000015 0.000165 -0.000427  0.000347   False       2.0       2.0 targeted_descriptive
+   2.0      paf -0.090307 0.998218 -2.460175  2.074696   False       2.0       2.0 targeted_descriptive
+warnings ['OutcomeTailWarning']

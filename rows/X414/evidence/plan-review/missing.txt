@@ -1,0 +1,4 @@
+BlipProjectionResult blip_projection blip_projection[A1:1.0:intercept] binomial sparse_arm_plugin [('few_rows', 'blip_projection[A1:1.0:intercept]', 23.58, 24.0)]
+BlipProjectionResult blip_projection blip_projection[A2:1.0:L2] binomial sparse_arm_plugin [('few_rows', 'blip_projection[A2:1.0:L2]', 8.94, 24.0)]
+BlipProjectionResult blip_projection_censored blip_projection[A1:1.0:intercept] binomial sparse_arm_plugin [('few_rows', 'blip_projection[A1:1.0:intercept]', 20.36, 24.0)]
+BlipProjectionResult blip_projection_censored blip_projection[A2:1.0:L2] binomial sparse_arm_plugin [('few_rows', 'blip_projection[A2:1.0:L2]', 9.59, 24.0)]

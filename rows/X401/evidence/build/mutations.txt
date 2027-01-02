@@ -1,0 +1,26 @@
+skip test_two_empty_plans 127 failed
+restored pass
+global test_selective 139 failed
+restored pass
+calendar test_calendar 181 failed
+restored pass
+last only test_cause_and_time 208 failed
+restored pass
+pool causes test_cause_and_time 203 failed
+restored pass
+zeros only test_cause_and_time 203 failed
+restored pass
+ignore weights test_positive_weight 164 failed
+restored pass
+rows for clusters test_cluster_units 221 failed
+restored pass
+raw column test_selective 139 failed
+restored pass
+discard small loadings test_recoding 255 failed
+restored pass
+first split test_split_union 294 failed
+restored pass
+omit contrast test_selective 147 failed
+restored pass
+forget replay test_readers 346 failed
+restored pass

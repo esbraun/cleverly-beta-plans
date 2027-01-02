@@ -1,0 +1,41 @@
+point raw fit [('ey_regime[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+point weights fit [('ey_regime[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+point missing fit [('ey_regime[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+point folds fit [('ey_regime[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+point cluster fit [('ey_regime[rule]', 'constant_arm_cell_plugin', False)] failed draws 0
+ replay constant_arm_cell_plugin False
+point repeats fit [('ey_regime[rule]', 'constant_arm_cell_plugin', False)] failed draws None
+ replay constant_arm_cell_plugin False
+ replay constant_arm_cell_plugin False
+point strata fit [('ey_regime[rule]', 'influence_curve', True), ('ey_regime[rule][V=0]', 'constant_arm_cell_plugin', False), ('ey_regime[rule][V=1]', 'constant_arm_cell_plugin', False)] failed draws 0
+ replay influence_curve True
+long raw fit [('ey_regimen[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+long weights fit [('ey_regimen[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+long missing fit [('ey_regimen[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+long folds fit [('ey_regimen[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+long cluster fit [('ey_regimen[rule]', 'constant_node_plugin', False)] failed draws 0
+ replay constant_node_plugin False
+long repeats fit [('ey_regimen[rule]', 'constant_node_plugin', False)] failed draws None
+ replay constant_node_plugin False
+ replay constant_node_plugin False
+two raw fit [('ey_regimen[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+two weights fit [('ey_regimen[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+two missing fit [('ey_regimen[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+two folds fit [('ey_regimen[rule]', 'influence_curve', True)] failed draws 0
+ replay influence_curve True
+two cluster fit [('ey_regimen[rule]', 'constant_node_plugin', False)] failed draws 0
+ replay constant_node_plugin False
+two repeats fit [('ey_regimen[rule]', 'constant_node_plugin', False)] failed draws None
+ replay constant_node_plugin False
+ replay constant_node_plugin False

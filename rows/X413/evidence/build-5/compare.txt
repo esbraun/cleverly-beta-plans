@@ -1,0 +1,17 @@
+sample-26 export/ate_regimen[rule vs never]
+sample-26 to_frame
+sample-137 export/ate_regimen[rule vs never]
+sample-137 to_frame
+sample-174 export/ate_regimen[rule vs never]
+sample-174 to_frame
+sample-211 export/ate_regimen[rule vs never]
+sample-211 to_frame
+sample-248 export/ate_regimen[rule vs never]
+sample-248 to_frame
+sample-285 export/ate_regimen[rule vs never]
+sample-285 to_frame
+sample-322 export/ate_regimen[rule vs never]
+sample-322 to_frame
+sample-359 export/ate_regimen[rule vs never]
+sample-359 to_frame
+653 cases, 21 refusals, merge differences Counter({'export/ate_regimen[rule vs never]': 8, 'to_frame': 8}) unexplained 0

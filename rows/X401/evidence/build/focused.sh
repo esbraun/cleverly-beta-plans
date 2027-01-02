@@ -1,0 +1,1 @@
+CLEVERLY_TEST_TIER=static python -m pytest -q tests/unit/test_{longitudinal_mixed_node_sites,small_sample_scale_sites,cluster_centring_sites,skew_interval_sites,documentation_links,documentation_prose}.py

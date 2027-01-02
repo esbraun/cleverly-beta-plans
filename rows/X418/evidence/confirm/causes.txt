@@ -1,0 +1,32 @@
+mismatch with report 0
+no other caution, eff <20 148291 0.9497
+no other caution, eff 20-30 298283 0.9492
+no other caution, eff 30-40 270151 0.9494
+no other caution, eff 40+ 131166 0.9412
+rel ltmle_in_sample 158270 0.9471
+rel ltmle_cross_fitted 386214 0.9503
+keep ltmle_in_sample 56838 0.9413
+keep ltmle_cross_fitted 98278 0.9429
+released worst [(0.892, 316, (8, 'ltmle_in_sample', 30, 'plain', 'ey_regimen[always]')), (0.922, 740, (5, 'ltmle_in_sample', 20, 'plain', 'ey_regimen[never]')), (0.926, 999, (20, 'ltmle_cross_fitted', 20, 'plain', 'cif_regimen[never, death @ t=1]')), (0.927, 997, (20, 'ltmle_in_sample', 20, 'plain', 'cif_regimen[always, death @ t=1]')), (0.927, 997, (20, 'ltmle_in_sample', 20, 'plain', 'cif_regimen[first, death @ t=1]')), (0.927, 997, (20, 'ltmle_in_sample', 20, 'plain', 'cif_regimen[rule, death @ t=1]')), (0.93, 542, (20, 'ltmle_cross_fitted', 30, 'plain', 'ate_regimen[rule vs never, death @ t=2]')), (0.931, 1265, (20, 'ltmle_cross_fitted', 30, 'plain', 'cif_regimen[rule, death @ t=2]'))] 424
+(0, 'in_sample') targets 6 req 12000 lost 0 withheld 0 shown 12000 cov 0.949 n>=20 10000 {'same_rows': 1.0} {}
+(4, 'in_sample') targets 45 req 90000 lost 0 withheld 1 shown 89999 cov 0.948 n>=20 74979 {'same_rows': 1.0, 'few_rows': 0.01} {'st:few_deciding_units_plugin': 1}
+(5, 'in_sample') targets 6 req 12000 lost 0 withheld 0 shown 12000 cov 0.943 n>=20 10000 {'same_rows': 1.0, 'poor_overlap': 0.0} {}
+(8, 'in_sample') targets 24 req 48000 lost 0 withheld 0 shown 48000 cov 0.936 n>=20 36975 {'same_rows': 1.0, 'poor_overlap': 0.41, 'limits_bind': 0.0, 'few_events': 0.0} {}
+(10, 'cross_fitted') targets 25 req 50000 lost 0 withheld 25773 shown 24227 cov 0.857 n>=20 18670 {'poor_overlap': 1.0, 'limits_bind': 0.69, 'few_rows': 0.27, 'few_events': 0.24} {'st:truncated_cumulative_plugin': 24413, 'st:constant_node_plugin': 1333, 'st:out_of_range_plugin': 27}
+(10, 'in_sample') targets 33 req 66000 lost 0 withheld 22470 shown 43530 cov 0.851 n>=20 35287 {'same_rows': 1.0, 'poor_overlap': 0.81, 'limits_bind': 0.54, 'few_rows': 0.19, 'few_events': 0.18} {'st:truncated_cumulative_plugin': 20674, 'st:constant_node_plugin': 1774, 'st:out_of_range_plugin': 22}
+(11, 'cross_fitted') targets 26 req 52000 lost 30 withheld 32236 shown 19734 cov 0.834 n>=20 14498 {'poor_overlap': 1.0, 'limits_bind': 0.69, 'few_events': 0.41, 'few_rows': 0.38} {'st:truncated_cumulative_plugin': 30762, 'st:constant_node_plugin': 1399, 'st:out_of_range_plugin': 75}
+(11, 'in_sample') targets 33 req 66000 lost 0 withheld 29388 shown 36612 cov 0.814 n>=20 29469 {'same_rows': 1.0, 'poor_overlap': 0.86, 'limits_bind': 0.57, 'few_events': 0.3, 'few_rows': 0.26} {'st:truncated_cumulative_plugin': 26735, 'st:constant_node_plugin': 2575, 'st:out_of_range_plugin': 76, 'st:no_cluster_variance_plugin': 2}
+(12, 'in_sample') targets 29 req 58000 lost 0 withheld 89 shown 57911 cov 0.953 n>=20 36007 {'same_rows': 1.0, 'few_events': 0.02, 'poor_overlap': 0.01} {'st:constant_node_plugin': 89}
+(20, 'in_sample') targets 76 req 152000 lost 0 withheld 2632 shown 149368 cov 0.948 n>=20 98457 {'same_rows': 1.0, 'few_events': 0.19, 'poor_overlap': 0.01} {'st:constant_node_plugin': 2632}
+without cause: 0 []
+shown<1000 among notjudged 62
+--sparse
+(5, 'in_sample', '') targets 4 withheld 0.0 shown 8000 cov shown 0.942 silent 297 misses 16 {'same_rows': 0.93, 'poor_overlap': 0.01}
+(8, 'cross_fitted', '') targets 6 withheld 0.0 shown 11998 cov shown 0.947 silent 454 misses 15 {'poor_overlap': 0.92, 'limits_bind': 0.0, 'few_events': 0.0}
+(8, 'in_sample', '') targets 3 withheld 0.0 shown 6000 cov shown 0.936 silent 172 misses 6 {'same_rows': 0.97, 'poor_overlap': 0.21}
+(10, 'cross_fitted', '') targets 2 withheld 0.0 shown 3994 cov shown 0.927 silent 74 misses 3 {'poor_overlap': 0.97, 'few_events': 0.21, 'few_rows': 0.12, 'limits_bind': 0.02}
+(11, 'cross_fitted', '') targets 5 withheld 0.12 shown 8762 cov shown 0.932 silent 384 misses 13 {'poor_overlap': 0.77, 'limits_bind': 0.26, 'few_events': 0.12, 'few_rows': 0.04}
+(12, 'cross_fitted', '2]') targets 7 withheld 0.0 shown 13962 cov shown 0.959 silent 564 misses 58 {'poor_overlap': 0.17, 'few_events': 0.14}
+(12, 'in_sample', '2]') targets 10 withheld 0.0 shown 19997 cov shown 0.953 silent 196 misses 17 {'same_rows': 0.99, 'poor_overlap': 0.0, 'few_events': 0.0}
+(20, 'cross_fitted', '2]') targets 17 withheld 0.05 shown 32156 cov shown 0.952 silent 827 misses 58 {'few_events': 0.74, 'poor_overlap': 0.07}
+(20, 'in_sample', '2]') targets 2 withheld 0.0 shown 4000 cov shown 0.947 silent 2 misses 0 {'same_rows': 1.0, 'few_events': 0.08, 'poor_overlap': 0.0}

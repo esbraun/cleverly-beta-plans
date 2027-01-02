@@ -1,78 +1,116 @@
+"""X387 conditional design. Only size and time before declaration."""
 import sys,json
-from pathlib import Path
 from time import process_time
-from check import *
-from sklearn.tree import DecisionTreeRegressor
+from pathlib import Path
 from scipy.stats import binom
+from limit import *
 
-sizes=[2800]*3+[4000]*4
-def one(j,i,smoke):
-    g=np.random.default_rng([387170012 if smoke else 387170013,j,i,1,7])
-    if j>=5:
+N=[32,2000,2000,4000,2000,2000,2000,1000,1000]
+def draw(j,i,smoke):
+    g=np.random.default_rng([38762012 if smoke else 38762013,j,i,1,9])
+    if j in (4,7):
+        while not (row:=two(g)): pass
+        return *row,.415
+    if j in (6,8):
         e=hard(g.integers(2),g.binomial(2376,.0175),g.binomial(24,.0175))
-        truth=54/2424
+        r=e._before_level._record
+        n=r.population.nodes[0]
+        # First retention is one and the rule starts at one.
+        return e,(n.taken==1)/n.bounded[:,1],54/2424
+    q=.5 if j in (0,3) else .02
+    kw={}
+    while True:
+        f=data(g,400,q,.4 if j==0 else .03,.2) if j in (0,3) else data(g)
+        t={0:.3,3:.115}.get(j,.3921)
+        if j==5:
+            f["H"]=1.
+            f.loc[:5,["W","A","H"]]=[.999,1,30.]
+            f.loc[:5,"Y"]=g.integers(2)
+            kw=dict(weights="H")
+            t=(994*t+90)/1174
+        if j==0:
+            if all(f.Y[(f.A==a)&((f.W>.5)==a)].nunique()==2 for a in (0,1)): break
+        elif flat(f,q): break
+    if j==1 or (j==0 and i%2):
+        if j==0:
+            f.W=.98+(f.W-.5)*.03
+        e=point(f).single().estimates["ey_regime[rule]"]
     else:
-        thin=j>=3
-        truth=.3921 if thin else .4
-        f=data(g) if thin else data(g,2000,.02,.4,.4)
-        while thin and not flat(f,.02): f=data(g)
-        if j in (0,3):
-            e=point(f).single().estimates["ey_regime[rule]"]
-        else:
-            tree=DecisionTreeRegressor(max_depth=1,min_samples_leaf=.2,random_state=387170011)
-            e=fit(f,k=5 if j in (2,4) else 1,learner=tree if j==2 else None).estimates["ey_regimen[rule]"]
-    old=e._before_level or e
-    if j>=3 and not e._level_hits: raise ValueError("missing hit")
-    if smoke and e._level_hits:
-        s=assess(e)
-        if s: e=s[1]
-    if not e.supplies_inference or not old.supplies_inference: raise ValueError("withheld")
-    a=old if j==6 else e
-    assert np.isfinite([a.psi,a.std_error,*a.ci]).all() and a.std_error>0
-    assert j<3 or e.std_error>old.std_error
-    return [j,i,a.psi,a.std_error,int(a.ci[0]<=truth<=a.ci[1]),float(np.ptp(a.ci)),int(old.ci[0]<=truth<=old.ci[1])]
+        e=fit(f,q,5 if j==2 else 1,**kw).estimates["ey_regimen[rule]"]
+    return e,1.,t
 
-def design():
-    for n in (2400,2800,4000):
-        s=(2*n)**-.5
-        z=norm.isf(.005)
-        se=norm.cdf(np.log(1.07)/s-z)-norm.cdf(np.log(.93)/s+z)
-        lo=binom.isf(.005,n,.92)+1
-        hi=binom.ppf(.005,n,.98)-1
-        print(n,lo,hi,se,binom.sf(lo-1,n,.95)-binom.sf(hi,n,.95),
-              binom.sf(lo-1,n,.95),binom.cdf(binom.ppf(.005,n,.92)-1,n,.63))
+def one(j,i,smoke):
+    e,r,t=draw(j,i,smoke)
+    if not j:
+        assert not e._level_hits and e.supplies_inference
+        return [j,i,e.inference,e.support.label,np.r_[e.psi,e.variance,e.std_error,
+                e.ci,e.pvalue,e.influence_curve].astype("<f8").tobytes().hex()]
+    assert len(e._level_hits)==1
+    a,_,omit,new,m,p,b,d=trial(e,r)
+    if not smoke:
+        assert e.supplies_inference
+        np.testing.assert_allclose([e.psi,e.std_error,*e.ci],[a.psi,new.std_error,*new.ci],
+                                   rtol=1e-10,atol=1e-13)
+        new=e
+    def read(x):
+        l,h=x.ci
+        assert 0<=l<=h<=1 and np.isfinite(x.std_error)
+        return [int(l<=t<=h),h-l]
+    assert new.ci[0]<=a.ci[0]<=a.ci[1]<=new.ci[1]
+    return [j,i,*read(new),*read(a),*read(omit),m,p,b,d,t,a.psi,a.std_error,new.std_error]
 
-def merge(path):
-    for j,n in enumerate(sizes):
-        a=np.array([json.loads((path/f"{j}-{i}.json").read_text()) for i in range(n)])
-        assert (a[:,0]==j).all() and np.array_equal(a[:,1],np.arange(n))
-        k=a[:,4].sum()
-        ok=binom.cdf(k,n,.92)<.005 if j==6 else binom.sf(k-1,n,.92)<.005
-        if j<3:
-            g=np.random.default_rng([387170013,j,1,2,7])
-            b=[a[g.integers(n,size=(100,n))] for _ in range(100)]
-            l,h=np.quantile(np.concatenate([v[:,:,3].mean(1)/v[:,:,2].std(1,ddof=1) for v in b]),[.005,.995])
-            print(l,h)
-            ok=ok and l>=.93 and h<=1.07 and binom.cdf(k,n,.98)<.005
-        print(j,k,a[:,5:].mean(0),ok)
-        if not ok: print("RED",j)
+def size():
+    fail=0.
+    for j,n in enumerate(N[1:7],1):
+        k=int(binom.isf(.005,n,.92))+1
+        loss=binom.cdf(k-1,n,.95)
+        if j==3: loss+=np.exp(-2*n*.06**2/2.5**2)
+        print(j,k,1-loss)
+        fail+=loss
+    miss=binom.cdf(7,N[7],.04)
+    hi=int(binom.ppf(.005,N[8],.92))-1
+    red=binom.sf(hi,N[8],.63)
+    print("controls",1-miss,hi,1-red,"joint",1-fail-miss-red)
+    assert 1-fail-miss-red>=.90
+
+def merge(o):
+    bad=[]
+    for j,n in enumerate(N):
+        a=[json.loads((o/f"{j}-{i}.json").read_text()) for i in range(n)]
+        assert [x[:2] for x in a]==[[j,i] for i in range(n)]
+        if j==0:
+            assert a==json.loads((o/"parent.json").read_text())
+            continue
+        x=np.array(a)
+        k=x[:,2].sum()
+        if j==7:
+            w=x[:,2]-x[:,6]
+            ok=(w>=0).all() and w.sum()>=8
+        elif j==8: ok=binom.cdf(x[:,4].sum(),n,.92)<.005
+        else: ok=binom.sf(k-1,n,.92)<.005
+        if j==3: ok=ok and x[:,3].mean()<=2.5*x[:,5].mean()
+        print(j,x[:,2:8].mean(0),ok)
+        if not ok: bad.append(j)
+    if bad: raise SystemExit(f"RED {bad}")
 
 if __name__=="__main__":
     mode=sys.argv[1]
-    if mode=="size": design()
+    if mode=="size": size()
     elif mode=="time":
-        for j in range(7):
+        for j in range(len(N)):
             start=process_time()
-            for i in range(8): one(j,i,True)
-            print(j,(process_time()-start)/8,flush=True)
+            rows=[one(j,i,True) for i in range(12)]
+            print(j,(process_time()-start)/12,flush=True)
+    elif mode=="parent":
+        print(json.dumps([one(0,i,False) for i in range(N[0])]))
     elif mode=="merge": merge(Path(sys.argv[2]))
     elif mode=="run":
-        path=Path(sys.argv[2])
-        shard=int(sys.argv[3])
-        assert 1<=shard<=8
-        for j,n in enumerate(sizes):
-            for i in range(shard-1,n,8):
-                dest=path/f"{j}-{i}.json"
+        o=Path(sys.argv[2])
+        s=int(sys.argv[3])
+        assert 1<=s<=8
+        for j,n in enumerate(N):
+            for i in range(s-1,n,8):
+                dest=o/f"{j}-{i}.json"
                 if not dest.exists():
                     tmp=dest.with_suffix(".tmp")
                     tmp.write_text(json.dumps(one(j,i,False))+"\n")

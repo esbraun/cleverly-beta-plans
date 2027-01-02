@@ -1,0 +1,142 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- tmle/.venv/bin/python
+rootdir: tmle
+configfile: pyproject.toml
+plugins: platformdirs-4.14.5, xdist-3.8.0
+collecting ... collected 7648 items
+
+tests/unit/test_capability_row_predicates.py::TestTheTiltRowsReadTheCallsPredicate::test_the_rule_table_is_ordered PASSED [  0%]
+tests/unit/test_capability_row_predicates.py::TestTheTruncationRowResolvesEachRequest::test_the_rule_table_is_ordered PASSED [  0%]
+tests/unit/test_capability_row_predicates.py::TestTheRefuteRowResolvesEachRequest::test_the_rule_table_is_ordered PASSED [  1%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw] PASSED [  1%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_known] PASSED [  1%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_regime] PASSED [  2%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_stochastic] PASSED [  2%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_natural_course] PASSED [  3%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_missing] PASSED [  3%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_missing_treatment] PASSED [  3%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_missing_treatment_crossfit] PASSED [  4%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_regime_missing] PASSED [  4%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_regime_missing_crossfit] PASSED [  4%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_regime_missing_treatment_crossfit] PASSED [  5%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_repeats_known] PASSED [  5%]
+tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[iptw_repeats] PASSED [  6%]
+tests/unit/test_causal_study.py::test_coincident_missingness_requires_recorded_nonrespondents PASSED [  6%]
+tests/unit/test_cluster_centring.py::TestTheMassOfEachEstimate::test_the_other_point_estimators_read_the_stratum[iptw] PASSED [  6%]
+tests/unit/test_cluster_centring.py::TestTheReadersAfterTheStamp::test_the_iptw_table_reads_what_the_report_reads[True] PASSED [  7%]
+tests/unit/test_cluster_centring.py::TestTheReadersAfterTheStamp::test_the_iptw_table_reads_what_the_report_reads[False] PASSED [  7%]
+tests/unit/test_cluster_population.py::test_a_withheld_interval_has_nothing_to_qualify PASSED [  8%]
+tests/unit/test_constant_arm_any_outcome.py::test_t10_declared_iptw[0.0] PASSED [  8%]
+tests/unit/test_constant_arm_any_outcome.py::test_t10_declared_iptw[5.0] PASSED [  8%]
+tests/unit/test_constant_arm_any_outcome.py::test_fit_scale_by_stratum PASSED [  9%]
+tests/unit/test_counterfactual_row_designs.py::test_fits_are_bitwise_the_materialized_fits[adaptive IPTW, missing outcomes] PASSED [  9%]
+tests/unit/test_covariate_balance_bands.py::test_fits_the_bands_do_not_cover_carry_the_reason PASSED [  9%]
+tests/unit/test_covariate_balance_bands.py::test_declared_rows_appear_on_an_uncovered_fit PASSED [ 10%]
+tests/unit/test_design_width.py::TestNotCounted::test_adaptive_iptw_has_no_width PASSED [ 10%]
+tests/unit/test_documentation_runtime.py::test_every_documented_example_is_registered PASSED [ 11%]
+tests/unit/test_documentation_runtime.py::test_every_python_example_uses_the_executable_house_fence PASSED [ 11%]
+tests/unit/test_documentation_runtime.py::test_every_nonsemantic_example_runs[docs/technical-reference/adaptive-iptw.md] PASSED [ 11%]
+tests/unit/test_dose_response_study.py::test_tmle_alone_fits_the_curve PASSED [ 12%]
+tests/unit/test_duck_typed_learners.py::test_adaptive_iptw_fits_with_duck_learners PASSED [ 12%]
+tests/unit/test_few_folds.py::test_a_point_engine_with_another_correction_runs_at_three_folds[AdaptiveIPTW] PASSED [ 12%]
+tests/unit/test_generated_observation.py::TestUnrecordedRows::test_an_unrecorded_outcome_inside_the_range_is_not_read[adaptive_iptw] PASSED [ 13%]
+tests/unit/test_interval_check.py::test_refusals PASSED                  [ 13%]
+tests/unit/test_interval_check.py::test_sweep[iptw] PASSED               [ 14%]
+tests/unit/test_interval_check.py::test_sweep[iptw_known] PASSED         [ 14%]
+tests/unit/test_interval_check.py::test_sweep[iptw_regime] PASSED        [ 14%]
+tests/unit/test_interval_check.py::test_sweep[iptw_stochastic] PASSED    [ 15%]
+tests/unit/test_interval_check.py::test_sweep[iptw_natural_course] PASSED [ 15%]
+tests/unit/test_interval_check.py::test_sweep[iptw_missing] PASSED       [ 16%]
+tests/unit/test_interval_check.py::test_sweep[iptw_missing_treatment] PASSED [ 16%]
+tests/unit/test_interval_check.py::test_sweep[iptw_missing_treatment_crossfit] PASSED [ 16%]
+tests/unit/test_interval_check.py::test_sweep[iptw_regime_missing] PASSED [ 17%]
+tests/unit/test_interval_check.py::test_sweep[iptw_regime_missing_crossfit] PASSED [ 17%]
+tests/unit/test_interval_check.py::test_sweep[iptw_regime_missing_treatment_crossfit] PASSED [ 17%]
+tests/unit/test_interval_check.py::test_sweep[iptw_repeats_known] PASSED [ 18%]
+tests/unit/test_interval_check.py::test_sweep[iptw_repeats] PASSED       [ 18%]
+tests/unit/test_keep_learners.py::test_every_keeping_estimator_is_covered_or_refused PASSED [ 19%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_at_max_iter] PASSED [ 19%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_binary_outcome] PASSED [ 19%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_cross_fit] PASSED [ 20%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_in_sample] PASSED [ 20%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_known_mechanism] PASSED [ 20%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_known_mechanism_repeats] PASSED [ 21%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_missing_outcome] PASSED [ 21%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_reduced_learner] PASSED [ 22%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_regime_missing_cross_fit] PASSED [ 22%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_repeats] PASSED [ 22%]
+tests/unit/test_keep_learners.py::test_every_nuisance_keeps_every_fold[adaptiveiptw:iptw_strata] PASSED [ 23%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_at_max_iter] PASSED [ 23%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_binary_outcome] PASSED [ 24%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_cross_fit] PASSED [ 24%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_in_sample] PASSED [ 24%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_known_mechanism] PASSED [ 25%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_known_mechanism_repeats] PASSED [ 25%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_missing_outcome] PASSED [ 25%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_reduced_learner] PASSED [ 26%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_regime_missing_cross_fit] PASSED [ 26%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_repeats] PASSED [ 27%]
+tests/unit/test_keep_learners.py::test_the_kept_and_not_kept_fits_are_every_fit_each_role_made[adaptiveiptw:iptw_strata] PASSED [ 27%]
+tests/unit/test_keep_learners.py::test_the_store_is_the_same_at_one_and_two_jobs[adaptiveiptw:iptw_cross_fit] PASSED [ 27%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_at_max_iter] PASSED [ 28%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_binary_outcome] PASSED [ 28%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_cross_fit] PASSED [ 29%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_in_sample] PASSED [ 29%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_known_mechanism] PASSED [ 29%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_known_mechanism_repeats] PASSED [ 30%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_missing_outcome] PASSED [ 30%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_reduced_learner] PASSED [ 30%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_regime_missing_cross_fit] PASSED [ 31%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_repeats] PASSED [ 31%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number[adaptiveiptw:iptw_strata] PASSED [ 32%]
+tests/unit/test_keep_learners.py::test_keeping_changes_no_reported_number_at_two_jobs[adaptiveiptw:iptw_cross_fit] PASSED [ 32%]
+tests/unit/test_keep_learners.py::test_a_fold_learner_never_saw_its_held_out_rows[adaptiveiptw:iptw_cross_fit] PASSED [ 32%]
+tests/unit/test_keep_learners.py::test_a_fold_learner_never_saw_its_held_out_rows[adaptiveiptw:iptw_regime_missing_cross_fit] PASSED [ 33%]
+tests/unit/test_known_mechanism_weights.py::test_w11_fixed_mechanism_constructions_refuse_a_sample_declaration PASSED [ 33%]
+tests/unit/test_known_score_att.py::TestRefusals::test_adaptive_iptw PASSED [ 33%]
+tests/unit/test_learner_assessment.py::test_non_tmle_fits_are_redirected PASSED [ 34%]
+tests/unit/test_marginal_sensitivity.py::test_an_adaptive_iptw_fit_is_redirected PASSED [ 34%]
+tests/unit/test_method_engine_options.py::TestRefusals::test_an_unguarded_point_method_refuses_the_budget_through_its_translation[AdaptiveIPTWMethod] PASSED [ 35%]
+tests/unit/test_method_engine_options.py::TestRefusals::test_adaptive_iptw_refuses_the_budget_at_construction PASSED [ 35%]
+tests/unit/test_method_engine_options.py::TestRefusals::test_an_unguarded_point_engine_refuses_the_budget[AdaptiveIPTW] PASSED [ 35%]
+tests/unit/test_observed_law_natural_course.py::test_adaptive_iptw_missing_outcome_natural_course_still_reports_its_folds PASSED [ 36%]
+tests/unit/test_parameter_owners.py::test_stratum_aliases[AdaptiveIPTW] PASSED [ 36%]
+tests/unit/test_planned_fits.py::test_the_preview_counts_the_fits_of_each_variant_route[iptw_at_max_iter] PASSED [ 37%]
+tests/unit/test_planned_fits.py::test_the_preview_counts_the_fits_of_each_variant_route[iptw_binary_outcome] PASSED [ 37%]
+tests/unit/test_planned_fits.py::test_the_preview_counts_the_fits_of_each_variant_route[iptw_cross_fit] PASSED [ 37%]
+tests/unit/test_planned_fits.py::test_the_preview_counts_the_fits_of_each_variant_route[iptw_in_sample] PASSED [ 38%]
+tests/unit/test_planned_fits.py::test_the_preview_counts_the_fits_of_each_variant_route[iptw_known_mechanism] PASSED [ 38%]
+tests/unit/test_planned_fits.py::test_the_preview_counts_the_fits_of_each_variant_route[iptw_known_mechanism_repeats] 
+
+=============================== warnings summary ===============================
+tests/unit/test_interval_check.py::test_refusals
+tests/unit/test_interval_check.py::test_refusals
+tests/unit/test_interval_check.py::test_refusals
+tests/unit/test_interval_check.py::test_refusals
+tests/unit/test_interval_check.py::test_refusals
+tests/unit/test_interval_check.py::test_refusals
+tests/unit/test_interval_check.py::test_refusals
+tests/unit/test_interval_check.py::test_refusals
+  tmle/src/cleverly/estimators/tmle.py:3252: OutcomeTailWarning: Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label.
+    return resolved._fit_prepared(prepared)
+
+tests/unit/test_interval_check.py::test_refusals
+  tmle/src/cleverly/estimators/tmle.py:3293: PositivityWarning: 100.0% of units have an estimated treatment probability outside the truncation bounds [0.05061, 0.9494] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_interval_check.py::test_refusals
+  tmle/src/cleverly/estimators/targeting.py:753: ConvergenceWarning: the targeting step has no finite solution: a combination of its columns separates the outcomes, so 1 fitted value(s) run to an end of the outcome range. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    return solve_fluctuation(
+
+tests/unit/test_interval_check.py::test_refusals
+  tmle/src/cleverly/estimators/tmle.py:3252: OutcomeTailWarning: No outcome bounds were declared. Rare costs or other extreme outcomes may be absent from this sample. The interval can miss the target even when observed skew is small. Check the outcome tails against independent evidence before relying on this interval.
+    return resolved._fit_prepared(prepared)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ lean checkout =================================
+15327 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+tmlesite-packages/numpy/_core/fromnumeric.py:67: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+================ 101 passed, 11 warnings in 1041.72s (0:17:21) =================
+exit 2

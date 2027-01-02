@@ -1,0 +1,8 @@
+63.68s call     tests/unit/test_longitudinal_memory_guard.py::test_the_prediction_bounds_the_traced_peak_and_a_dropped_term_breaks_it[separable]
+45.20s call     tests/unit/test_longitudinal_memory_guard.py::test_the_prediction_bounds_the_traced_peak_and_a_dropped_term_breaks_it[backward]
+25.42s call     tests/unit/test_longitudinal_memory_guard.py::test_the_prediction_holds_the_rows_that_show_a_working_model_its_outcome
+16.20s call     tests/unit/test_longitudinal_memory_guard.py::test_the_prediction_bounds_the_traced_peak_and_a_dropped_term_breaks_it[paths]
+13.15s call     tests/unit/test_longitudinal_memory_guard.py::test_the_prediction_bounds_the_traced_peak_and_a_dropped_term_breaks_it[policy_paths]
+11.39s call     tests/unit/test_longitudinal_memory_guard.py::test_the_prediction_bounds_the_traced_peak_and_a_dropped_term_breaks_it[one_node]
+SKIPPED [1] tests/unit/test_longitudinal_memory_guard_joint.py:35: could not import 'torch': No module named 'torch'
+359 passed, 1 skipped, 1 deselected in 329.78s (0:05:29)

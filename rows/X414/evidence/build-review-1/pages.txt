@@ -1,0 +1,65 @@
+pages 120 paragraphs 419 words 14790
+near duplicates on the same page 37 words 1215
+('adaptive-iptw.md', 'With an estimated mechanism, the study used at least 200 clusters. The largest cluster rea')
+('canonical-dr-tmle.md', 'With pooled reductions and a correct treatment model the SE ratio was 0.9730.')
+('clustered-unequal-cv-tmle.md', 'For DR-TMLE, the study used at least 200 clusters. The largest cluster reached 2.04 times ')
+('fold-evaluated-point-treatment-cv-tmle.md', 'In `continuous`, `cleverly-fold-evaluated-cvtmle` was checked for `atc`, `ate`, `att`, `ey')
+('hazard-time-varying.md', 'Two causes over four visits with dropout. The primary rows read coverage 0.938 to 0.953 ov')
+('learned-weighted-point-treatment-tmle.md', 'In `continuous_selected_weighted_nuisances`, `tmle-r-learned-weighted` was checked for `at')
+('long-horizon-categorical-longitudinal-tmle.md', 'For categorical at horizon 4 the study checked Wald intervals only from twice the target’s')
+('long-horizon-categorical-longitudinal-tmle.md', 'For categorical at horizon 5 the study checked Wald intervals only from twice the target’s')
+('long-horizon-longitudinal-tmle.md', 'For binary at horizon 4 the study checked Wald intervals only from twice the target’s tail')
+('long-horizon-longitudinal-tmle.md', 'For binary at horizon 5 the study checked Wald intervals only from twice the target’s tail')
+('longitudinal-modified-treatment-policies.md', 'The policies studied shift the dose by 0.5 under a cap at both decisions, keep the first d')
+('mtp-boundaries.md', 'Ate_regimen[p5 vs natural] and the p5_sdr calibration cell are below the tail-size rule at')
+('mtp-policy-variance.md', "Variance='policy_weighted' (mtp-policy-variance): conservative, SE ratio 1.113 to 1.120 (9")
+('mtp-pricing.md', 'For SDR, the price_down rows are gated at n = 5,600, twice their tail size. The 5,600-row ')
+('mtp-pricing.md', "For SDR, variance='policy_weighted' at three nodes has no gated check. The held-out learne")
+('mtp-pricing.md', 'The policy studied multiplies a price by 1.12 at every decision, inside its declared range')
+('option-stopping-ltmle.md', 'With the sample-size rule, on the one-step hazard walk the rule binds: the residual reache')
+('option-stopping-point.md', 'On the continuous law, on the Newton walk the rule leaves a residual of at most 0.0014 SE,')
+('option-stopping-point.md', 'On the one-step walk the rule binds: the residual reaches 0.01 SE on a share 0.999 of draw')
+('option-stopping-point.md', 'On the one-step walk the rule binds: the residual reaches 0.01 SE on a share 0.303 of draw')
+('option-stopping-point.md', 'On the one-step walk the rule binds: the residual reaches 0.01 SE on a share 0.751 of draw')
+('ordinary-missing-outcome-natural-course-tmle.md', 'Cells of mar-natural-course-tmle and mar-attributable-tmle used submodel_alpha=0.9995, the')
+('projection-evidence.md', 'The simultaneous band of effect_curve(grid=) was measured with Rademacher multipliers, 1,0')
+('projection-evidence.md', 'The simultaneous band of effect_curve(grid=) was measured with Rademacher multipliers, 1,0')
+('projection-evidence.md', 'The simultaneous band of effect_curve(grid=) was measured with Rademacher multipliers, 1,0')
+('repeated-outcome-sdr.md', 'Calibrated at five folds and n = 8,000, with cell-means regressions and with a shallow reg')
+('repeated-outcome-sdr.md', 'Calibrated at n = 32,000, at horizon 3, with q_bounds=(0, 1). The paired lmtp comparison u')
+('sequentially-doubly-robust-estimation.md', 'For the smaller clustered design, the study used at least 20 equal clusters with equal tot')
+('stacked-arm-indexed-missing-outcome-cvtmle.md', 'Cells of stacked-mar-arm-indexed-cvtmle used submodel_alpha=0.9995, the number of R tmle. ')
+('stacked-arm-indexed-missing-outcome-cvtmle.md', 'Cells of stacked-mar-arm-indexed-cvtmle and mar-attributable-tmle used submodel_alpha=0.99')
+('stratified-dr-tmle.md', 'With pooled reductions and a correct treatment model the SE ratio for V = 0 was 0.9630.')
+('stratified-dr-tmle.md', 'With pooled reductions and a correct treatment model the SE ratio for V = 1 was 0.9504.')
+('stratified-dr-tmle.md', 'With pooled reductions and a correct treatment model the SE ratio for V = 2 was 1.0977.')
+('stratified-incremental-msm.md', 'For the identity dose model, the interval is calibrated at n = 8,000: SE ratio 0.985 to 1.')
+('structural-nested-mean-repeated.md', 'Measured at two folds with 11 splits on i.i.d. Unweighted data with GLM nuisances on laws ')
+('survival-node-bounds.md', 'Calibrated in sample at n = 2,000 with valid bounds at 1.1 times the largest true hazard a')
+('weighted-point-treatment-tmle.md', 'In `binary_biased_sample`, `tmle-r-weighted` was checked for `ate`, `ey0`, `ey1`, `or`, `r')
+paragraphs with numbers that the registry lacks 34
+- adaptive-iptw.md With a known mechanism, the study used at least 200 clusters. The largest cluster reached 2.08 times the mean by size and 2.08 times the mean by weight.
+- adaptive-iptw.md With an estimated mechanism, the study used at least 200 clusters. The largest cluster reached 2.06 times the mean by size and 2.06 times the mean by weight.
+clustered-in-sample-tmle.md | . In-sample-design-width-clusters
+mtp-boundaries.md | Ate_regimen[p5 vs
+mtp-boundaries.md | Ate_regimen[p5 vs
+mtp-policy-variance.md | Variance='policy_weighted' (mtp-policy-variance):
+mtp-policy-variance.md | Variance='policy_weighted' (mtp-policy-variance):
+mtp-policy-variance.md | Variance='policy_weighted' (mtp-policy-variance):
+mtp-policy-variance.md | Variance='policy_weighted' (outcome-floor-targeting):
+mtp-policy-variance.md | Variance='policy_weighted' (mtp-policy-variance):
+outcome-floor-targeting.md | Variance='policy_weighted' (outcome-floor-targeting):
+projection-evidence.md | (outcome_by_arm=True. The pooled outcome regression has rows of its own, study projection-evidence)
+stratified-dr-tmle-foldwise.md | (stratified-drtmle-foldwise. X8-drtmle-one-sided-bias)
+stratified-dr-tmle.md | (log-bias slope -1.07, 99% interval -1.22 to -0.93. Stratified-drtmle-foldwise)
+stratified-dr-tmle.md | . Stratified-drtmle-foldwise
+stratified-point-treatment-tmle.md | . Band_reference='t' covers
+structural-nested-mean-repeated.md | i.i.d. Unweighted
+structural-nested-mean-repeated.md | i.i.d. Unweighted
+two-phase-tmle.md | (Hejazi et al. 2021's covariates, normal dose and logistic outcome. Cases oversampled, phase-two share 0.30, smallest sampling probability about 0.04)
+17
+PENDING adaptive-iptw.md The study's drtmle comparator runs are pending, so the evidence is Python property evidence only.
+PENDING eliminated-competing-events.md Every nuisance in the study is a saturated cell mean on a discrete law, n = 16,000, so a flexible learner, a continuous covariate and another n rest on the theory alone. One prevented cause and one remaining cause. No weights, clusters or comparator (R lmtp with a composite censoring column is the matching implementation, and its runs are pending).
+PENDING replicate-weight-ltmle.md One two-stage survey law with two binary treatment nodes, a binary time-varying covariate and a binary end-of-study outcome, 31 strata of two PSUs of 40 rows (n = 2,480, design df 31), no censoring, in sample, correctly specified logistic node regressions and mechanisms, the always-treat and never-treat means and their difference. Every gated cell passed over 5,600 draws: the SE ratio's 99% interv
+PENDING survival-node-bounds.md Calibrated in sample at n = 2,000 with valid bounds at 1.1 times the largest at-risk iterated mean, quasibinomial node regressions and logistic mechanisms. The study's survtmle comparator runs are pending, so the evidence is Python property evidence only.
+PENDING survival-node-bounds.md Calibrated in sample at n = 2,000 with valid bounds at 1.1 times the largest true hazard and one pooled logistic hazard. The study's survtmle comparator runs are pending, so the evidence is Python property evidence only.
