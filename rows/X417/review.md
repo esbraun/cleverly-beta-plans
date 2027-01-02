@@ -37,6 +37,8 @@ The 45 missed rows have a relative weight of at most 4.5e-9 in the coefficient. 
 
 ## A simple rule exists: raise the cutoff from 1e-9 to 1e-6
 
+**Withdrawn on 2027-01-02.** The [build](build-report.md) found a design where this hides a real reading. Build [rule.md](rule.md) instead.
+
 One constant in `_row_support`. The term for the condition number stays. 1e-6 lies above single-precision rounding, and a row below it has no practical weight.
 
 | check | 1e-9 | 1e-6 |

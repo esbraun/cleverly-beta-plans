@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Read the rows of a working-model coefficient the same way when a link is near rounding](scope.md)
-status: build stopped: the cutoff of 1e-6 hides a real reading; needs a new rule; statistical
+status: rule named after the build stopped, ready to build; statistical
 owner: local builds (plan)
-next: the independent review names a rule that serves both cases of [the build report](build-report.md)
+next: build [the rule with two cutoffs](rule.md) on the head of X385
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: the independent review names a rule that serves both cases of [the build r
 - 2027-01-01: [The plan](plan-report.md) stopped and recommends closing ([decision](decision.md)): the fault is real in one constructed design, 200 ordinary fits had none, and no simple rule meets the five conditions of the scope.
 - 2027-01-01: the [independent review](review.md) refutes the closing (1 major). Interaction columns stored in single precision switch the check off in an ordinary design. In 87 samples with a constant group 62 showed an interval and 31 of those covered. A cutoff of 1e-6 repairs it. Raised to S2.
 - 2027-01-01: [The build stopped](build-report.md), no library change. At 1e-6 a coefficient standardized to a population share of 1 in 2 million no longer reads its rare group, and shows an interval that it withholds at 1e-9. The single-precision failure at 1e-9 is real too. One constant cannot serve both.
+- 2027-01-02: [new rule](rule.md): parts are joined above 1e-6, rows are read above 1e-9 as today. A prototype serves both failures, and it can only withhold more than today.
