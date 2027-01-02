@@ -1,0 +1,129 @@
+ipsi 1.0 (None, 'influence_curve', None, None, None, None) Counter()
+ey_ipsi[odds x2] (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () b95611ff406b4f35907f6a58e2f16fe2cb9c0374ec97a095c8c50e39f97f2bf3 0e8f484b8e4a3204a851525ed84ba047f3649601e36e050e2009f69f538baab4
+[]
+ipsi 0.0001 (None, 'influence_curve', None, None, None, None) Counter()
+ey_ipsi[odds x2] (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 9d63c1ef52d2a6606eec203d09191728e012897ed3c0189eb2b188b94afb90d7 c4a1de90bbb711a24d5e593664619005ff6be90e5c91f27181c0d38c2c45a9a0
+[]
+ipsi 1000000.0 (None, 'influence_curve', None, None, None, None) Counter()
+ey_ipsi[odds x2] (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 449885ae021a1b49844b989e602969ef1bc66fcaa85ddaa143d479e8d474274e efafe10ec96b598d0bf79a586894fab2ab90b31a4a453eb0dc66401a97efff33
+[]
+dr 1.0 (None, 'influence_curve', None, None, None, None) Counter()
+ate (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 4ff41eee14a356260afd28b6832ae5cf6e942899077524efab9e8dccb5fd06f8 0fbd30f90f135e5b52f15e5028a59b8e010dd0898bce50dd9d9a19297dc28977
+[]
+dr 0.0001 (None, 'influence_curve', None, None, None, None) Counter()
+ate (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () c891b0eea3dcdeaa025f1c86363ceb99bdf1c0884d04fca000905b9f35f2dab7 88ca4b18e63edccd304b18604bfb65de7116fc8830eb28efc712d31c0e27270c
+[]
+dr 1000000.0 (None, 'influence_curve', None, None, None, None) Counter()
+ate (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () ea8b40313590d4d8e3e0ad6cc085510ecf75f33d11e9f65a695254b9c31f3928 4c8444b795dd074102da142fadce71b80039a416982a240cf765ad8dd87eee97
+[]
+projection 1.0 (None, 'reduced_regression_plugin', None, None, None, None) Counter()
+cate_projection[(intercept)] (None, None, False, 'reduced_regression_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 18ca81cf91ad73dafbf5e81240d72d8bced939603a2435e0930a3bd98b418cc6 8d7c338aeea8dfdfa98000fc2a61566a9233229c6a16acdc0c438106e1fce986
+cate_projection[W1] (None, None, False, 'reduced_regression_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 6dd961d0c307b0110f6605f5e882f18362f5064cdeb1aee560d934e3937b181c 0642099f11eac8293a0fba703daa6d0c2142860441bc944e31538c79b376004a
+[]
+projection 0.0001 (None, 'reduced_regression_plugin', None, None, None, None) Counter()
+cate_projection[(intercept)] (None, None, False, 'reduced_regression_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) b8824f94c1b59299f7cd81e2040d32bd397708fa1da3c803bfd7dfbd334f6012 cf870357470d910d86a66b6eb06aa9783c2c858ead217d7d83e47f01789acb80
+cate_projection[W1] (None, None, False, 'reduced_regression_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 13a737118b7532bd6663a425f0e9a54b5450a5e242d1c3367f9b6f61fde67edf 1b5d044f06192807f6d64658ab4601f533fd2200d4d13ac1150e124c12b82a84
+[]
+projection 1000000.0 (None, 'reduced_regression_plugin', None, None, None, None) Counter()
+cate_projection[(intercept)] (None, None, False, 'reduced_regression_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 02a42deb2d809cae124c1527ef97224558792bffad423a46a8c97d3512c1cd6d 8e5202eb7675556e46f28c9e933e9346eda4f5b8e1a20781c5f8f4ba4090eae1
+cate_projection[W1] (None, None, False, 'reduced_regression_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 4a33f540449e63c50b83efa495a868aa0f0f00168a32282475205c8485f504a8 e00474d5bab2aa45e32a2b46489d997b5051c3d4211e791c5779c4bed1924798
+[]
+missing 1.0 (None, 'sparse_arm_plugin', None, None, None, None) Counter()
+ate (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 31b6a48ed54795c8681d031b4558a1f628a82dc2d7d35a0d0ddf0698b3f04fba 39989ca03ca4eef566ac918397db61f12850452d8b9fdd6b0a2fd874c8c82345
+ey[0] (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () ce234c7f9dd4ffc9b1497d658ec46d0233fe78a1009f535803101269653f4c91 47f30a9bd4fb7d092b100cec78687f9b3b99a074d523878239122fda91b5dd37
+ey[1] (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 872b58b1c14979d7fe651b59ef492b0d5a6065ef98d4a1a018d4c13564e261eb 279c11ecfef2529698651e1439ed2aa12d387b90d7ffbef8e497058208a12d38
+[]
+missing 0.0001 (None, 'sparse_arm_plugin', None, None, None, None) Counter()
+ate (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 9aa33c40bb766c4054318d9bceaaf566502b38ea027d6754d3b2d526c439f8d1 e29f7e6123991ecb1c5b89c95640b23f2bf5178cd9b7731b02f1a3dbadb18e5b
+ey[0] (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () cd16796a07f4ce5adde65685b45b8982fc5f9716f87dd70e8f5ae31cad38d584 e19bcf4d22a703b67279bb3830249304b4db9517255fbbb30e5c3b8cc3c8ea5b
+ey[1] (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 1b3c5e4c7aa0f428f63e64c3a218f1219ad78777849de4c692415e316192912d e8f5a2dc41dc1524e1ed0219ee579917c8304476f6d81488c0731485c3023b2f
+[]
+missing 1000000.0 (None, 'sparse_arm_plugin', None, None, None, None) Counter()
+ate (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 477c02c563482f81b10cc6cb0d966257660563a7b24a2fee57911b13f08c5392 cfc5ad0fdf858677192ed44e950eeb683e94308758238b400711ea0989d42267
+ey[0] (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () e4b46837cf81b955c174db16cfc1d35cb2cbc9ab788e80a877ffe0337398bedd 4695d1b26395cc7a2bb8447bac4e24324bafcdc2d1fe91dcb73ab34f19068d2b
+ey[1] (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 8b4d8c8e36c10f34f471ef7041c0faf327f991521040b70af6795eb3b602257e 47773666a3a5fa65118d64fe02dff99faf338861848f047d5e6bf605330e9197
+[]
+ordinary 1.0 (None, 'influence_curve', None, None, None, None) Counter({('OutcomeTailWarning', 1): 1})
+ate (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 6ab2a9f1cff50f0f4b44dc7d4a5aef249c8c1cc79e3eb487ed8e270e35607ac8 02c3e0f9746bc0a2e4a6c50a1eb16159bc369359c88622dcf7d43937336fef71
+att (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () c160b6b1a2ec5bd71c71f0c23f444479c545ba5aa66822913dcfbf6eb37769b5 6d11fef30d1808a406d7a968da12730b4857cc11bc497e8c6b83bc9d636d5f64
+atc (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 68014e70744fc34ae61354e9c16b8e2f301f0b8b289ca9771dae422a31a73d46 f06a6c43ce1a1b361ad31c09ea3098280ce28ed590d0633b968ff789ff5f7f65
+ey1 (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () f4d8896d05116c0278207509b2bb0f4aa14600ead8ff0a178d43a8f876ab8963 3b7bb4256f4e08934e20299cdc0851c531e966162321098ae0ac6b85735024bd
+ey0 (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 90528eec58943a30ece39a8a91f2c37f4ea252af42b693dcee54589f82e39cef 5ada14b9a5c02a51b1de4256801465b7498de5724ef286abb024bd48d1af313e
+[('OutcomeTailWarning', 'No outcome bounds were declared. Rare costs or other extreme outcomes may be absent from this sample. The interval can miss the target even when observed skew is small. Check the outcome tails against independent evidence before relying on this interval.')]
+ordinary 0.0001 (None, 'influence_curve', None, None, None, None) Counter({('OutcomeTailWarning', 1): 1})
+ate (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 2e10451cb16efeeca690b819c6f22f065c5bae9772ad756bb86eeed4f9a44635 0124728b2d93160e78902d1f77192c4d04f4f3ec9e7ebac6508dfdf1fd861e75
+att (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () e2a45c696b5c6ea27ce7bddd04929a1ac111e4d942035ff0cf8d202648234f05 4fa5ddb5f5b7adc6d548382beaf23cef0adcba60427e7b2838e87b21189a4cd3
+atc (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 9762e0bee15f07df7073d1a6f568c442e4771d558c3d5842619a68399fdeae12 87c7c436ae125f8d13c0445cfcebe4034230cc5fa45b5c71a90c4e32c48a3d6b
+ey1 (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 7a0c5b7270139949f9b78b609750217bb4e4c190095ca8bc73c7a498d94ca9eb bece611c64f3aa77fe607a7ee09344f80fa2a3397ec194511d3c5aa6ecae8643
+ey0 (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 3d3b24ce66f0d2550d65a721917406192a502f20eea39ecf18f91ac25ecf2d75 9e4fc0e0c7d4046dd57bca36a0ebde1e01a7a5c0da79931a1642b2736372230e
+[('OutcomeTailWarning', 'No outcome bounds were declared. Rare costs or other extreme outcomes may be absent from this sample. The interval can miss the target even when observed skew is small. Check the outcome tails against independent evidence before relying on this interval.')]
+ordinary 1000000.0 (None, 'influence_curve', None, None, None, None) Counter({('OutcomeTailWarning', 1): 1})
+ate (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () a6f3659491f80952939d5620d75eb1ed134b4d150e0b4fcf88464e3342ac63bf bdb5c0ea6ef1c781f5f96e0ae07ac706772163a97fb5216bf8c3037d02c25351
+att (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 44a597fab118f09f8ea4aaff17d31b8e8ec6f9e67c6d0e3441e0b314beecab94 18863e3a2ba7aa5bbbb913314a62b372c128c3c9468e4373570da977eb850deb
+atc (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () e67bce2bd309267b861267b2b855fa95b7d1ef2c059929b5cec603d065efd3c9 4e95de25d393c2605d384607795f2af02859656991fbb40b517ae780ab4e42a2
+ey1 (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () a7ed1c927b0b8fe4ca4d4961c3177d897db94c07759efd275470c783dd73b10b ec02a599f8fe56864c2d4b900b5b0eb3ad8b7589eafacd2782c28a5e9449bd6d
+ey0 (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 79615938f5eb77a23ee1a87ebc3f10f4348bc577ebf64a368cfe8d95e8e62cdd 3284fea714e7ebb1e4857993c9f448329cc1541e257d7cdaebddfdf13c00ec96
+[('OutcomeTailWarning', 'No outcome bounds were declared. Rare costs or other extreme outcomes may be absent from this sample. The interval can miss the target even when observed skew is small. Check the outcome tails against independent evidence before relying on this interval.')]
+complete 1.0 (None, 'influence_curve', None, None, None, None) Counter()
+ey_obs (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () af51bab6174bca987434c9ef9b99b73a5a4e66c650a9514950e5e4d2dfd33b00 fcf7420f8c669ab315112b78c1e8b4fb0a5768885a561ac58606e5a99cda1538
+[]
+complete 0.0001 (None, 'influence_curve', None, None, None, None) Counter()
+ey_obs (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 5f291f8cccca7637e465f9de89351fb71f1acb263a9d9c694f3590fab30e1b73 711ee68198e74003ac8fc2a9b869f357f2cb91eb9920a9e10ce78d5283fe54a0
+[]
+complete 1000000.0 (None, 'influence_curve', None, None, None, None) Counter()
+ey_obs (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () df523dcd97db24e667964a1f6e4a015022af132af28a905c959e68a00af23966 931d9c919fe50c3cf5403a7e45b1699dae19cb18cdcd4e66d86a755aff78ed93
+[]
+one 1.0 (None, 'estimated_mechanism_plugin', None, None, None, None) Counter()
+ate (None, None, False, 'estimated_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 76cefeadf49014b6a0eec7f8337c4630b6014c306f60820f29f037e66f28e61b 4a8c3b49a5311986af68c7bd97c84d0a987e22e43f2eb695e380723214a2c34f
+ey1 (None, None, False, 'estimated_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 111c1717e3324b6f1800c76f3d456dcda43fc0fb1c029d9a415efb603c6eb8b1 8af37c45ac7e0a02b71145144e05f584d0554acbfabc6a0415856f1afe8a03fb
+ey0 (None, None, False, 'estimated_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 861b117ddff56365e86cf0d67e39a48134ed2525a0fc12dd7678c30fe803ee41 30a6d84305478e6f651d1c03448ebe30f662c70e7b88a86b4f9759c1aae228c7
+[]
+one 0.0001 (None, 'estimated_mechanism_plugin', None, None, None, None) Counter()
+ate (None, None, False, 'estimated_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 9764429066318bf4aa4618ca7f92a84927c2ebb9c80b60012d73cd8747b4e41f bb9145bebcb22a5ed6fe8376441e9f8da7fc81ce5e044484c34746626f9eeac4
+ey1 (None, None, False, 'estimated_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) ec1e00f0c0b0687da57add8096fc32bd37e82f9a9627cbffef907669b6a86a9c 5191e2dae29925c4f4a7b90a96b600ccff32fcbad67cd16bdbcd0d8253639a4d
+ey0 (None, None, False, 'estimated_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 7daa6e05dcce729a99d116fcb932402196e33b0ccfe6438f90012ed8ecfec037 888913d0fea19bad0f14de521f051e33eee86dd841218054f90084776bc143ac
+[]
+one 1000000.0 (None, 'estimated_mechanism_plugin', None, None, None, None) Counter()
+ate (None, None, False, 'estimated_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 26592ebf34deb32260e4bfdd10a63afd0fa0cc2bea268cc965d80942822ab87b 3397b7f38516366af5913e1fa6c761d5eb84fee5b82a6a277af305f89959c539
+ey1 (None, None, False, 'estimated_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 1d4b9334fc357a0a5da5c0fdd26a994322a3136f04b2f5008dd3dcfcef48031d b37250d2413713c175f7636b1726be2f5805e163906c564929881ca9a7c255d2
+ey0 (None, None, False, 'estimated_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 4330b5dc7e6243c6becb768ec23228ea83304e4082d66462c85f0dd504f1c4f4 108139c58983b3ef23b324a20795e10c0a5533787fe5e22f5522521f717e56e5
+[]
+one-known 1.0 (None, 'influence_curve', None, None, None, None) Counter()
+ate (None, None, True, 'influence_curve', 'identity', 'experimental') Counter() () e3893ab070f996590c3e17b4989685003a5be90947ba765983d19ec9cc9da914 ade5b700494766e739194ac2f4a9886d760866b9d2b0e2201907fab9494edef3
+ey1 (None, None, True, 'influence_curve', 'identity', 'experimental') Counter() () bc522729e63db4600937e8daf9f8ac3b6fd98fbc88951ce02a2bd31cda015b52 fdc033cb4ffe5af8711e2a4ab6c15826b9ad35376afdedbce2dd84a0afb944ca
+ey0 (None, None, True, 'influence_curve', 'identity', 'experimental') Counter() () e82fae08b475ac4cbab65a57f3a9f2cfffedd2de54fe15a93f1999a3204d4834 40baa57d6ddb87c6e9dd8d0db798e73fd23a9d3c5dcffc52a22d70f679dae738
+rr (None, None, True, 'influence_curve', 'log', 'experimental') Counter() () 9372635f2757b0ce6318a2e210bacc79f634e4df1adee823332109cf5e3c8829 f49d1d3998cb0e47e47aa9bb1c6b37cad9da59bf85b0acbb23bad0c144e7cc55
+or (None, None, True, 'influence_curve', 'log', 'experimental') Counter() () 8f69516fd2ecaf07250c4e50c8920ec017e61fcea49addc4255ad15026663f46 5619e64293ac61da9e85a05f8ffebc294bd12712b933214c5a2ccd21dc2671c7
+[]
+one-known 0.0001 (None, 'influence_curve', None, None, None, None) Counter()
+ate (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () b51b072515e54bb64805ce5a5ed5e3cec51869b6d7235e0cdda67f3e44940733 99a8be434d4415dfc5482ef0ac6451d02bf9b6f3b8184819b44d686b4ce655eb
+ey1 (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 3e5f6ace262824e9b2c39afbdd2c9336313b01687cf8179a1abd1a8256eb0c9c 64d464cc2ace8483be577c3dfe52dcc354adfda08203692d85047700b8965024
+ey0 (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 3c886900d984dd0fc5ccd08f82d3f31cba4c0bc2eb5390dc4fa0edb0376987e5 2e2b8ac7cd093b87cf2a2633ed70a3507e85a76c79a7c88d1ff228570d4bfbb3
+[]
+one-known 1000000.0 (None, 'influence_curve', None, None, None, None) Counter()
+ate (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 1c2d123b59f7ca196e75bbe551525691ded4ab750fecfa639e114101a0d6650e 3c9ee7dc9a4adeffba5c5c180c9dce6e499a03602f1b9746567f10fbaf48a0cd
+ey1 (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 21c2ef2d52b32c7f01429047011c93cbffffb30479028797d035c41cce5b9493 3e6b853869dcb639a733215817aca9a5f6cd593c17dfdabcbfdefada2b59b72f
+ey0 (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () f1d5370a429d090d3c4720046aa848d4bcc093db1459fc7e08ba8ae4517e5e89 aef74b65aa9f6626b5e3f8c6b6455b2857e8d7d8b96a694e3c8d9afec885bc54
+[]
+None 02aca0d2e3ff9db2a0ced69b8dd0387f441c3f097f2291e1816e62dd2282b168 70e3fab1c23aa346ab8bb13f5e3f78b5687a03ad3995965686703bd411dd374d 0.0
+None a5358cb03d2011150b2d34448d55e7b628f5abedab0062e23428858149750aad d3fcec781b37944c43de0607e5e9ea31c25efc94bc30aadea0fbd71c19f1e6b7 4.810966440042345e-16
+ctmle_ordered 1.0 (None, 'working_mechanism_plugin', None, None, None, None) Counter() Counter()
+ate (None, None, False, 'working_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 7e3b2cdbe45e6c3414aff723b41dd74327d3e991200b18bb04ce361de9acf42a
+ctmle_ordered 0.0001 (None, 'working_mechanism_plugin', None, None, None, None) Counter() Counter()
+ate (None, None, False, 'working_mechanism_plugin', 'skew_t', 'experimental') Counter() (<RefusalReason.INFERENCE_GAP: 'inference_gap'>, <RefusalReason.INFERENCE_GAP: 'inference_gap'>) 4d23522ca359eb688c9128f300238379f5188ab1795f398a2ba0fd67773af71c
+atmle 1.0 (None, 'working_model_projection', None, None, None, None) Counter() Counter()
+ate (None, None, True, 'working_model_projection', 'skew_t', 'experimental') Counter() () 1f1c530655bab090f3b2cb7821e574e81d916ee16e76c26653592853e6626cb3
+atmle 0.0001 (None, 'working_model_projection', None, None, None, None) Counter() Counter()
+ate (None, None, True, 'working_model_projection', 'skew_t', 'experimental') Counter() () 054d9a602114b8530601fc0ee46ae99a21387f77969ef180755a04dc310b5334
+ordinary 1.0 (None, 'influence_curve', None, None, None, None) Counter({('OutcomeTailWarning', 1): 1}) Counter({<class 'cleverly.exceptions.OutcomeTailWarning'>: 1})
+ate (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 6ab2a9f1cff50f0f4b44dc7d4a5aef249c8c1cc79e3eb487ed8e270e35607ac8
+att (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () c160b6b1a2ec5bd71c71f0c23f444479c545ba5aa66822913dcfbf6eb37769b5
+atc (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 68014e70744fc34ae61354e9c16b8e2f301f0b8b289ca9771dae422a31a73d46
+ey1 (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () f4d8896d05116c0278207509b2bb0f4aa14600ead8ff0a178d43a8f876ab8963
+ey0 (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 90528eec58943a30ece39a8a91f2c37f4ea252af42b693dcee54589f82e39cef
+ordinary 0.0001 (None, 'influence_curve', None, None, None, None) Counter({('OutcomeTailWarning', 1): 1}) Counter({<class 'cleverly.exceptions.OutcomeTailWarning'>: 1})
+ate (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 2e10451cb16efeeca690b819c6f22f065c5bae9772ad756bb86eeed4f9a44635
+att (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () e2a45c696b5c6ea27ce7bddd04929a1ac111e4d942035ff0cf8d202648234f05
+atc (None, None, True, 'influence_curve', 'skew_t', 'experimental') Counter() () 9762e0bee15f07df7073d1a6f568c442e4771d558c3d5842619a68399fdeae12
+ey1 (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 7a0c5b7270139949f9b78b609750217bb4e4c190095ca8bc73c7a498d94ca9eb
+ey0 (None, None, True, 'sparse_arm_plugin', 'skew_t', 'experimental') Counter() () 3d3b24ce66f0d2550d65a721917406192a502f20eea39ecf18f91ac25ecf2d75

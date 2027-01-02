@@ -1,0 +1,76 @@
+
+43 sentence(s) over 30 words.
+    43  longest  89w at line 757   docs/technical-reference/cv-tmle.md
+    line 757, 89w: On the informative size law of the few-cluster study, before the refusal, the fold-evaluat
+    line 109, 57w: Fold $v$'s stratum curve is $I(S=s)\,D_{s,v}/P_{n,v}(S=s)$, with the fold's own share $P_{
+    line 100, 55w: A fold-evaluated fit with therefore needs at least 2 clusters in every validation fold, an
+    line 1291, 55w: **The seed moves a two-fold estimate.** The variance between splits of one data set, over 
+    line 1015, 54w: A refutation refits, and a supplied plan labels rows by position. refits on the original l
+  Split one only where it carries more than one idea.
+docs/technical-reference/longitudinal-tmle.md:939  paragraph-length  8 sentences: The construction is a reduction to the end-o...
+docs/technical-reference/longitudinal-tmle.md:1189  paragraph-length  8 sentences: Where a node held one value, SE counts its s...
+docs/technical-reference/longitudinal-tmle.md:1862  paragraph-length  8 sentences: - The weights are fitted. A treatment model...
+docs/technical-reference/longitudinal-tmle.md:1883  paragraph-length  11 sentences: The registered study [ ](method-evidence/bo...
+docs/technical-reference/longitudinal-tmle.md:1907  paragraph-length  7 sentences: The supplement is a bound, so it costs width...
+docs/technical-reference/longitudinal-tmle.md:2245  paragraph-length  7 sentences: An excluded target keeps the plug-in and its...
+docs/technical-reference/longitudinal-tmle.md:2380  paragraph-length  9 sentences: and read a TMLE, SDR, IPSI or Riesz-TMLE fit...
+docs/technical-reference/longitudinal-tmle.md:2894  paragraph-length  7 sentences: To see the identity behind this approximatio...
+docs/technical-reference/longitudinal-tmle.md:2913  paragraph-length  7 sentences: The new interval contains the curve interval...
+
+377 sentence(s) over 30 words.
+   377  longest 128w at line 4857  docs/technical-reference/longitudinal-tmle.md
+    line 4857, 128w: The guard covers with every outcome form and every survival model (the iterated mean, and 
+    line 5224, 99w: A held-out run ( , 32 cells off that grid: other node, regimen, network, fold and worker c
+    line 5449, 98w: Because the largest reading without the band is 3.50, the refusal states: "At one worker i
+    line 5496, 92w: Over the 34 traced and 45 resident default-library cells the constants were fitted to (500
+    line 5068, 88w: The refit ( , whose last output line the points are) solves a linear program per family an
+  Split one only where it carries more than one idea.
+
+65 sentence(s) over 30 words.
+    65  longest  97w at line 677   docs/technical-reference/nuisance-learners.md
+    line 677, 97w: It is a condition of the estimator's theorem (the Donsker class of an in-sample fit, read 
+    line 434, 69w: Fits that only select run under an explicit not-kept frame: a learned rule's inner cross-f
+    line 776, 69w: The pricing rows , and and the hazard row fit a correctly specified density with finitely 
+    line 562, 68w: Before the first check, every refitting check is priced from the refit preview of the esti
+    line 511, 64w: X130 Part D reaches a mediation fit (static or incremental), a continuous-time survival fi
+  Split one only where it carries more than one idea.
+docs/technical-reference/point-treatment-tmle.md:1261  paragraph-length  7 sentences: The residual in standard errors is $\lvert P...
+docs/technical-reference/point-treatment-tmle.md:1459  paragraph-length  7 sentences: By the Cauchy-Schwarz inequality, $\lvert a^...
+docs/technical-reference/point-treatment-tmle.md:3173  paragraph-length  8 sentences: **The label.** Every fit of the optimal valu...
+
+296 sentence(s) over 30 words.
+   296  longest 168w at line 4166  docs/technical-reference/point-treatment-tmle.md
+    line 4166, 168w: With $D = 8nw$ the bytes of one design of $n$ rows and $w$ columns (the wider of the outco
+    line 4308, 93w: A fit under about 100 MiB whose band the fit skips, such as a clustered fit with a Student
+    line 4187, 73w: On the binned density's route it is the fold's hazard table on the grid the fit reads (the
+    line 913, 72w: **Evidence.** checks the curve as the Gateaux derivative on an exact law with mutation con
+    line 794, 71w: The sampling tilt fits $\operatorname{logit}\pi_\epsilon = \operatorname{logit}\pi + \epsi
+  Split one only where it carries more than one idea.
+
+20 sentence(s) over 30 words.
+    20  longest  62w at line 480   docs/user-guide/longitudinal-plans.md
+    line 480, 62w: The boundary study covers plans that run into a band that depends on the history, the tune
+    line 373, 53w: Against current prices it lowers renewal by about 4 percentage points, with a 95% confiden
+    line 698, 44w: The fit refuses a design function without that declaration, because a design computed from
+    line 3, 41w: This page covers the others: a rule that reads the history so far, a random draw from know
+    line 119, 41w: The fit refuses the default library, or any learner that picks among models by an internal
+  Split one only where it carries more than one idea.
+docs/user-guide/longitudinal.md:266  paragraph-length  7 sentences: Most registered evidence for and covers two...
+
+16 sentence(s) over 30 words.
+    16  longest  51w at line 285   docs/user-guide/longitudinal.md
+    line 285, 51w: Before it fits any model, , , , the drift-corrected survival fit or the collaborative surv
+    line 487, 46w: When a model fitted to the same data produced the weights, such as a nonresponse model, al
+    line 62, 45w: The parametric g-formula refuses a time-varying column of three or more levels from node 2
+    line 279, 42w: Every $L_t$ block accumulates into the history design, so a long panel adds columns at eac
+    line 455, 42w: Its justification holds only for models with a fixed set of coefficients, so it accepts on
+  Split one only where it carries more than one idea.
+
+13 sentence(s) over 30 words.
+    13  longest  61w at line 219   docs/user-guide/policies.md
+    line 219, 61w: In the example, a random quarter of rows get 0.5 more, held at their own dose where the ra
+    line 133, 45w: A cap can also come from the data. holds every dose whose shift would pass the 90th percen
+    line 320, 41w: A curve at one exact dose has no interval that narrows at the usual rate as the data grow,
+    line 363, 41w: Each row of is one dose and bandwidth. is the estimate, and and are the interval for that 
+    line 282, 39w: Divide the largest factor of a tilt by its smallest, counting 1 for a level the tilt leave
+  Split one only where it carries more than one idea.

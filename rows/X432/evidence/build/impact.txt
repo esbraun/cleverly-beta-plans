@@ -1,0 +1,31 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/technical-reference/cv-tmle.md` | routed: src/cleverly/estimators/_nuisance.py (cross-fitting) | ok |  |
+| `docs/technical-reference/longitudinal-tmle.md` | routed: src/cleverly/longitudinal/sequential.py (longitudinal TMLE) | ok | tests/unit/test_point_memory_guard.py |
+| `docs/technical-reference/nuisance-learners.md` | routed: src/cleverly/learners/density_ratio.py (nuisance learners) | ok |  |
+| `docs/technical-reference/point-treatment-tmle.md` | routed: src/cleverly/interventions/policy.py (modified treatment policies and density ratios); src/cleverly/learners/density_ratio.py (modified treatment policies and density ratios) | ok | tests/unit/test_point_memory_guard.py |
+| `docs/user-guide/estimands.md` | routed: src/cleverly/interventions/policy.py (interventions) | waived: The target populations and policy contrasts stay the same. |  |
+| `docs/user-guide/longitudinal-estimators.md` | routed: src/cleverly/longitudinal/sequential.py (longitudinal TMLE) | waived: The estimator choices and comparison are unchanged. The plans page describes the price range. |  |
+| `docs/user-guide/longitudinal-plans.md` | routed: src/cleverly/longitudinal/sequential.py (longitudinal TMLE) | ok |  |
+| `docs/user-guide/longitudinal.md` | routed: src/cleverly/longitudinal/sequential.py (longitudinal TMLE) | ok |  |
+| `docs/user-guide/methods-learners.md` | routed: src/cleverly/learners/density_ratio.py (nuisance learners) | waived: The learner choices and assessment swaps stay the same. The policy guide covers the training range. | tests/unit/test_documentation_capability_map.py, tests/unit/test_documentation_settings.py |
+| `docs/user-guide/policies.md` | routed: src/cleverly/interventions/policy.py (interventions); src/cleverly/interventions/policy.py (modified treatment policies and density ratios); src/cleverly/learners/density_ratio.py (modified treatment policies and density ratios) | ok |  |
+
+Also worth a look (never fails):
+- `docs/api/interventions.md`: src/cleverly/interventions/policy.py (interventions)
+- `docs/api/learners.md`: src/cleverly/learners/density_ratio.py (nuisance learners)
+- `docs/examples/cross-fitting.ipynb`: src/cleverly/estimators/_nuisance.py (cross-fitting)
+- `docs/examples/interventions.ipynb`: src/cleverly/interventions/policy.py (interventions)
+- `docs/examples/learner-choice.ipynb`: src/cleverly/learners/density_ratio.py (nuisance learners)
+- `docs/examples/schedules-and-intensity.ipynb`: src/cleverly/interventions/policy.py (modified treatment policies and density ratios); src/cleverly/learners/density_ratio.py (modified treatment policies and density ratios)
+- `docs/examples/sequential-pricing.ipynb`: src/cleverly/interventions/policy.py (modified treatment policies and density ratios); src/cleverly/learners/density_ratio.py (modified treatment policies and density ratios); src/cleverly/longitudinal/sequential.py (longitudinal TMLE)
+- `docs/examples/two-decision-rules.ipynb`: src/cleverly/longitudinal/sequential.py (longitudinal TMLE)
+- `docs/examples/weekly-outcomes.ipynb`: src/cleverly/longitudinal/sequential.py (longitudinal TMLE)
+- `docs/technical-reference/method-evidence/learned-regimen-fold-covariance.md`: src/cleverly/longitudinal/sequential.py (longitudinal TMLE)
+- `docs/user-guide/run-time-and-memory.md`: src/cleverly/learners/density_ratio.py (nuisance learners)
+- `docs/user-guide/settings.md`: src/cleverly/estimators/_nuisance.py (cross-fitting); src/cleverly/learners/density_ratio.py (nuisance learners)
+
+
+PASS
