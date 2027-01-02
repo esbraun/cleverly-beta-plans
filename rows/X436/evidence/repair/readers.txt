@@ -1,0 +1,13 @@
+src/cleverly/estimators/atmle_result.py 1202 ParameterEstimate
+src/cleverly/estimators/mediation.py 1436 make_estimate
+src/cleverly/estimators/mediation.py 1496 make_estimate
+src/cleverly/estimators/two_phase.py 1465 make_estimate
+src/cleverly/inference/cluster.py 636 influence_variance
+src/cleverly/inference/influence.py 994 influence_variance
+src/cleverly/inference/influence.py 5968 influence_variance
+src/cleverly/longitudinal/estimator.py 7379 influence_variance
+src/cleverly/plotting/_diagnostics.py 1855 influence_variance
+src/cleverly/survival/longitudinal_result.py 1112 make_estimate
+src/cleverly/survival/result.py 1138 make_estimate
+src/cleverly/survival/result.py 1370 make_estimate
+src/cleverly/survival/result.py 2115 make_estimate

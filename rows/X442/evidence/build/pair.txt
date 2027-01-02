@@ -1,0 +1,6 @@
+TMLE False {'cate_projection[(intercept)]': -1.491182933261336e-06, 'cate_projection[V]': 0.0012425466441028197}
+TMLE True {'cate_projection[(intercept)]': -1.4872494410783002e-06, 'cate_projection[V]': 0.0012377152358241169}
+CTMLE False {'cate_projection[(intercept)]': -1.5198423123156146e-06, 'cate_projection[V]': 0.0012344355060685407}
+CTMLE True {'cate_projection[(intercept)]': -1.5139298138401172e-06, 'cate_projection[V]': 0.0012302316596195316}
+DRTMLE False ValueError Sample weights must contain at least one non-zero number.
+DRTMLE True {'cate_projection[(intercept)]': -1.5180040103838894e-06, 'cate_projection[V]': 0.0012507314506476754}

@@ -1,0 +1,24 @@
+--- src/cleverly/inference/_hidden.py	2027-01-02 05:26:39.000000000 +0000
++++ src/cleverly/inference/_hidden.py	2027-01-02 08:35:26.179085925 +0000
+@@ -1180,7 +1180,7 @@
+             mass, node.raw[:, j], out=np.full_like(mass, np.inf), where=node.raw[:, j] > 0
+         )
+         ones = np.ones_like(u)
+-        best = 0.0
++        best = free = 0.0
+         for order, value in ((abs(L + V), None), (raw, None), (-U, 0), (U, 1)):
+             idx, end, v, q = _qualifying_cuts(
+                 order[rows], observed[rows], alpha, value, units=units[rows]
+@@ -1231,6 +1231,11 @@
+                                     after[valid] * (1 - after[valid])
+                                 )
+                         reach = _mar_nonratio_reach(responder, empty, d, z, baseline, moved)
++                        if kind == "level" and empty.any():
++                            from scipy.stats import ncx2
++                            m = moved[empty]; t = d[empty] / m
++                            rad = m * np.sqrt(ncx2.ppf(1 - alpha, 1, t * t))
++                            free = max(free, float(np.nanmax(rad**2 - (z * baseline) ** 2)))
+                 best = max(best, float(np.max(reach, initial=0.0)))
+-        total += max(0.0, best / z**2 - credit)
++        total += max(0.0, best / z**2 - credit, free / z**2)
+     return total

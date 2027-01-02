@@ -1,0 +1,23 @@
+stratum accepted ['ey_policy[both]', 'ey_policy[both][S=0]', 'ey_policy[both][S=1]']
+fold accepted ['ey_policy[both]']
+history accepted ['ey_policy[both]']
+subset DataError treatment 'A+B+D' requires a treatment combination that no eligible row of positive weight holds
+retarget accepted identical
+refutation sample DataError The sample lacks treatment combination (A=1, B=1) required by policy 'both'. Ask for a larger sample_limit.
+bootstrap False accepted 8 failed draws of 10
+one category weightless False DataError treatment 'A+B+D' requires a treatment combination that no eligible row of positive weight holds
+level outside labels False DataError policy 'both' maps 480 rows of component 'A' of treatment 'A+B+D' to values that are not levels of the component (first: 2). A categorical component maps levels to levels (Díaz et al. 2023, Assumption 1)
+bootstrap True accepted 8 failed draws of 10
+one category weightless True DataError node 'A+B+D' at time 1 of regimen 'p' requires a treatment combination that no eligible row of positive weight holds
+level outside labels True DataError policy 'both' maps 480 rows of component 'A' of node 'A+B+D' at time 1 of regimen 'p' to values that are not levels of the component (first: 2). A categorical component maps levels to levels (Díaz et al. 2023, Assumption 1)
+zero randomizer DataError randomizer probabilities must be positive; got [1.0, 0.0]
+nonfollower accepted ['ey_regimen[p]']
+follower DataError node 'A+B+D' at time 2 of regimen 'p' requires a treatment combination that no eligible row of positive weight holds
+learned point learn CapabilityError policy FittedPolicy('learned', target='fold_average') is declared on the vector treatment 'A+B+D' as a whole. A vector with a continuous component takes one policy per component. Declare JointPolicy(name, components={column: polic
+learned panel learn accepted ['ey_regimen[p, fold average]']
+learned point <lambda> CapabilityError policy FittedPolicy('learned', target='fold_average') is declared on the vector treatment 'A+B+D' as a whole. A vector with a continuous component takes one policy per component. Declare JointPolicy(name, components={column: polic
+learned panel <lambda> DataError node 'A+B+D' at time 2 of regimen 'p, fold average' requires a treatment combination that no eligible row of positive weight holds
+saved accepted identical
+missing outcomes and clusters accepted ['ey_policy[both]']
+one categorical component False DataError treatment 'A+D' requires a treatment combination that no eligible row of positive weight holds
+one categorical component True DataError node 'A+D' at time 1 of regimen 'p' requires a treatment combination that no eligible row of positive weight holds

@@ -1,0 +1,41 @@
+responders 0 value 0
+fit ey_regime[always equal limits True
+fit ey_regime[r] equal limits False
+fit ate_regime[r equal limits True
+fit diff equal limits True
+fit rr equal limits True
+fit odds equal limits True
+bootstrap and warnings equal
+responders 1 value 0
+fit ey_regime[always equal limits True
+fit ey_regime[r] equal limits both withheld
+fit ate_regime[r equal limits True
+fit diff equal limits True
+fit rr equal limits True
+fit odds equal limits True
+bootstrap and warnings equal
+responders 3 value 0
+fit ey_regime[always equal limits True
+fit ey_regime[r] equal limits both withheld
+fit ate_regime[r equal limits True
+fit diff equal limits True
+fit rr equal limits True
+fit odds equal limits True
+bootstrap and warnings equal
+responders 3 value 1
+fit ey_regime[always equal limits True
+fit ey_regime[r] equal limits both withheld
+fit ate_regime[r equal limits True
+fit diff equal limits True
+fit rr equal limits False
+fit odds equal limits True
+bootstrap and warnings equal
+responders 240 value 0
+fit ey_regime[always equal limits True
+fit ey_regime[r] equal limits both withheld
+fit ate_regime[r equal limits False
+fit diff equal limits False
+fit rr equal limits False
+fit odds equal limits False
+bootstrap and warnings equal
+matrix counts 224 420

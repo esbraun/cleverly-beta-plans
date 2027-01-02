@@ -36,3 +36,16 @@ Leave a covariance across two separate fits with different counts as it is. It h
 ## After the repair
 
 The reviewer reads the repair commit only. No study reruns: no registered design has a combination that its policy needs and its rows lack. Confirm that with the static audit.
+
+## Reading of the repair, `9f8da259`
+
+**Verdict: pass.** 0 blockers, 0 majors, 1 minor. Read after merging it into PR 1413's head `5f35fa4f`, which also holds X403's PR 1408. No conflict.
+
+- The major is repaired. The ten fits of the example are refused before any learner, for both ratios, with the combination absent or at weight 0. One row with weight is enough, and only what a policy asks for on eligible rows counts.
+- Two parts go further than the proposal, and both are right. The check runs in the preflight of a point fit. At a later visit only people who can still follow the plan ask for a combination, and a policy learned inside a fold asks on its own rows only.
+- The mass and the count are passed at every site of minors 1 and 2. The withheld SE of clusters agrees with the fit on the kept rows to 2e-7.
+- The two changed expectations in `test_calibration_slope_rule.py` are right. The slope's SE is now the one of the rows with weight, as it already was with clusters.
+
+**Minor.** The refusal says that a combination is missing but not which one, or which policy asks for it. The sampled refutation names both. Do the same here, for example "policy 'both' needs (A=1, B=1)". Take it along with X442, in the same pull request.
+
+1,529 tests of the changed modules and their neighbours pass with X436 and X442 joined, with the one expected failure of X410.
