@@ -1,0 +1,11 @@
+With each library root and its src on PYTHONPATH, run intervals.py with a scratch output name.
+The six routes use the build's precision.draw, with 12 ordinary and 100 thin fits per route.
+Adaptive checks reuse adaptive_check.check_fit and neighbors, including saved splits and retargets.
+Compare the two streams and the two stdout records with cmp.
+cmp base.bin tmle.bin: identical
+cmp base.out tmle.out: identical
+358527 base.bin
+358527 tmle.bin
+717054 total
+49a6465e50cf5a08d669497eb6c430a15de058c7b3feb01d1a57f5a7fd7ae34a  base.bin
+49a6465e50cf5a08d669497eb6c430a15de058c7b3feb01d1a57f5a7fd7ae34a  tmle.bin

@@ -1,0 +1,27 @@
+fits 244 refused 21 on support records 0 estimates 784
+label x any caution Counter({('experimental', True): 466, ('experimental', False): 249, ('supported', False): 50, ('supported', True): 19})
+status x any caution
+ (('sparse_arm_plugin', True), 164)
+ (('influence_curve', False), 242)
+ (('influence_curve', True), 268)
+ (('estimated_mechanism_plugin', False), 31)
+ (('generated_design_plugin', False), 4)
+ (('constant_arm_cell_plugin', True), 12)
+ (('no_cluster_variance_plugin', True), 2)
+ (('jackknife_refit_plugin', True), 1)
+ (('working_mechanism_plugin', True), 2)
+ (('few_cluster_estimand_plugin', True), 4)
+ (('working_model_projection', True), 1)
+ (('sparse_arm_plugin', False), 11)
+ (('estimated_mechanism_plugin', True), 8)
+ (('generated_design_plugin', True), 4)
+ (('working_mechanism_plugin', False), 6)
+ (('constant_node_plugin', True), 8)
+ (('unmeasured_estimand_plugin', True), 5)
+ (('low_dose_support_plugin', True), 4)
+ (('reduced_regression_plugin', True), 2)
+ (('trimmed_ratio_plugin', False), 4)
+ (('riesz_fixed_dictionary_plugin', False), 1)
+tilt targets 48 row covers 0 licensed now 0 with the caution rule 0
+bound limits 1262 row covers 0 now 0 caution rule 0 differ []
+errors Counter({'MethodConfigurationError': 21})

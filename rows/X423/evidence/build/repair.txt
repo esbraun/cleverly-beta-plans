@@ -1,0 +1,20 @@
+E   AssertionError: the mutation anchor occurs 2 times in _rule_state: 'submodel.group == "mean"'
+FAILED tests/unit/test_stopping_rule.py::TestMutationControls::test_the_score_column_on_an_arm_column_fails
+============ 1 failed, 474 passed, 77 warnings in 229.99s (0:03:49) ============
+Shared arm mutation on BASE and after consolidation
+1 passed in 0.99s
+1 passed in 0.62s
+Concurrent repeat started before the repair, reading edited source
+tests/unit/test_stopping_rule.py::TestMutationControls::test_rows_in_place_of_units_fail
+tests/unit/test_stopping_rule.py::TestMutationControls::test_dropping_the_span_from_the_contributions_fails
+tests/unit/test_stopping_rule.py::TestMutationControls::test_dropping_the_span_from_the_statistic_fails
+tests/unit/test_stopping_rule.py::TestMutationControls::test_the_uncapped_log_fails_at_30000_units
+tests/unit/test_stopping_rule.py::TestMutationControls::test_ddof_zero_fails
+5 passed in 1.48s
+tests/unit/test_stopping_rule.py::TestMutationControls::test_the_controls_pass_on_the_shipped_code PASSED [ 21%]
+tests/unit/test_stopping_rule.py::TestMutationControls::test_rows_in_place_of_units_fail PASSED [ 21%]
+tests/unit/test_stopping_rule.py::TestMutationControls::test_dropping_the_span_from_the_contributions_fails PASSED [ 22%]
+tests/unit/test_stopping_rule.py::TestMutationControls::test_dropping_the_span_from_the_statistic_fails PASSED [ 22%]
+tests/unit/test_stopping_rule.py::TestMutationControls::test_the_uncapped_log_fails_at_30000_units PASSED [ 22%]
+tests/unit/test_stopping_rule.py::TestMutationControls::test_the_score_column_on_an_arm_column_fails PASSED [ 22%]
+tests/unit/test_stopping_rule.py::TestMutationControls::test_ddof_zero_fails PASSED [ 22%]

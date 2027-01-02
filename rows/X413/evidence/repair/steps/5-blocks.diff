@@ -1,0 +1,146 @@
+diff --git a/src/cleverly/estimators/atmle_result.py b/src/cleverly/estimators/atmle_result.py
+index 6085ba88d..b311e752a 100644
+--- a/src/cleverly/estimators/atmle_result.py
++++ b/src/cleverly/estimators/atmle_result.py
+@@ -1219,15 +1219,27 @@ def fit_trial_effect(effect: IdentifiedEffect, method: AdaptiveTMLEMethod) -> Ad
+         support=_support(),
+         outcome_family=family,
+     )
+-    from .._cautions import Caution, overlap_cautions
++    from .._cautions import Caution, limit_caution, overlap_cautions
+     from ..inference._readings import annotate
+-    from ..inference.thin_data import half_weight_followers, rarer_events
++    from ..inference.thin_data import (
++        half_weight_followers,
++        rarer_events,
++        one_follower_shift,
++        limit_bias,
++        unseen_error,
++    )
+ 
+     items = []
+     if not fit.converged:
+         items.append(Caution("not_solved", "not_solved", fit.passes, None, "trial targeting"))
++    trial = checked.s == 1
++    observed = trial if checked.seen is None else trial & checked.seen
++    error = unseen_error(checked.y[observed], binary=family == "binomial")
++    notes = []
++    if estimand.population != "trial" or error is None:
++        notes.append("poor_overlap one-follower shift not checked for trial arm means.")
++        notes.append("limits_bind not checked for trial arms.")
+     for arm in (0, 1):
+-        trial = checked.s == 1
+         g = fit.treatment_probability[trial]
+         raw = g if arm else 1 - g
+         limited = np.clip(raw, *fit.probability_bounds)
+@@ -1236,8 +1248,23 @@ def fit_trial_effect(effect: IdentifiedEffect, method: AdaptiveTMLEMethod) -> Ad
+             raw = raw * response
+             limited = limited * np.clip(response, *fit.probability_bounds)
+         if limited.size and np.all(limited > 0):
++            where = f"trial arm {arm}"
++            share = shift = None
++            if estimand.population == "trial" and error is not None:
++                h = np.ones_like(raw)
++                se = estimate.plugin_std_error
++                share = one_follower_shift(1 / limited, raw, h, 1.0, len(h))
++                if share is not None and se > 0 and np.isfinite(se):
++                    shift = share * error / se
++                else:
++                    notes.append(f"poor_overlap one-follower shift not checked for {where}.")
++                # The trial retains outcome predictions at the received treatment only.
++                bias = limit_bias(h, raw, limited, None, error, se)
++                items.extend(limit_caution(where, bias))
++                if bias is None:
++                    notes.append(f"limits_bind not checked for {where}.")
+             items.extend(
+-                overlap_cautions(f"trial arm {arm}", half_weight_followers(1 / limited, raw), None)
++                overlap_cautions(where, half_weight_followers(1 / limited, raw), shift, share)
+             )
+         mask = trial & (checked.a == arm)
+         if checked.seen is not None:
+@@ -1246,9 +1273,7 @@ def fit_trial_effect(effect: IdentifiedEffect, method: AdaptiveTMLEMethod) -> Ad
+             count = rarer_events(checked.y[mask])
+             if count < 10:
+                 items.append(Caution("thin_data", "few_events", count, 10, f"trial arm {arm}"))
+-    estimate = annotate(
+-        estimate, items, ("poor_overlap one-follower shift not checked for trial arm means.",)
+-    )
++    estimate = annotate(estimate, items, notes)
+     levels = tuple(data.treatment_levels)
+     provenance = record(
+         data, fit.folds, random_state=seed, run_id=method.runtime.run_id, learners=(method,)
+diff --git a/src/cleverly/estimators/mediation.py b/src/cleverly/estimators/mediation.py
+index e4ef770a6..b1026cc59 100644
+--- a/src/cleverly/estimators/mediation.py
++++ b/src/cleverly/estimators/mediation.py
+@@ -1480,6 +1480,7 @@ class MediationTMLE:
+         self,
+         data: MediationData,
+         targeting: IncrementalTargeting,
++        nuisance: MediationNuisance,
+         support: Support,
+         low: float,
+         width: float,
+@@ -1487,6 +1488,30 @@ class MediationTMLE:
+         """The incremental blocks and, per intervention, their three effects."""
+         labels = [item.name for item in self.interventions]
+         names = incremental_block_names(labels)
++        from ..inference._hidden import Node, PolicyRecord, Population
++        from ..inference._readings import annotate, read_record
++        from ..inference.thin_data import unseen_error
++        from ..utils.bounds import expit
++        from ._mediation_targeting import _IncrementalState, _shifted, incremental_blocks
++
++        binary = data.family == "binomial"
++        observed = data.observed.astype(bool)
++        error = unseen_error(data.outcome[observed], binary=binary, span=width)
++        blocks = incremental_blocks(self._deltas(data))
++        state = targeting.state
++        population = None
++        if isinstance(state, _IncrementalState) and nuisance.oof.g is not None:
++            # The incremental loop tilts g. Its h and r floors never apply to g.
++            g1 = expit(state.g)
++            limited = np.column_stack((1 - g1, g1))
++            node = Node(data.treatment.astype(np.int64), limited, nuisance.oof.g, data.weights > 0)
++            population = Population(
++                np.arange(data.n),
++                data.weights,
++                np.where(observed, data.outcome, np.nan),
++                (1, None),
++                (node,),
++            )
+         estimates: dict[str, ParameterEstimate] = {}
+         cells = constant_outcome_cells(
+             data.outcome, data.treatment, data.observed.astype(bool), weights=data.weights
+@@ -1510,6 +1535,22 @@ class MediationTMLE:
+             )
+             if data.family == "binomial" and targeting._records:
+                 estimates[name] = replace(estimates[name], _record=targeting._records[k])
++            if population is None or error is None:
++                estimates[name] = annotate(
++                    estimates[name],
++                    notes=(f"poor_overlap and limits_bind not checked for {name}.",),
++                )
++            else:
++                shifted, _ = _shifted(g1, blocks[k][0])
++                chance = np.column_stack((1 - shifted, shifted))
++                record = PolicyRecord(population, (chance,), (nuisance.oof.b[:, :, 0],), ())
++                marks, notes = read_record(
++                    record, name, estimates[name].plugin_std_error, error, binary, None
++                )
++                notes.append(
++                    "Only the exposure model was checked for overlap and limits. The mediator ratio was not checked."
++                )
++                estimates[name] = annotate(estimates[name], marks, notes)
+         for j, label in enumerate(labels):
+             role = {
+                 "natural": names[0],
+@@ -1569,7 +1610,7 @@ class MediationTMLE:
+         )
+         if isinstance(targeting, IncrementalTargeting):
+             a, c = data.treatment_levels[1], data.treatment_levels[0]
+-            estimates = self._incremental_estimates(data, targeting, support, low, width)
++            estimates = self._incremental_estimates(data, targeting, nuisance, support, low, width)
+         else:
+             a, c = self.treated, self.control
+             estimates = self._static_estimates(data, targeting, support, effect_support, low, width)

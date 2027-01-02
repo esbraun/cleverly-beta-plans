@@ -1,7 +1,7 @@
 # X423: two more places count rows of weight 0
 
-Found on 2027-01-01 by the amendment of [X415's plan](../X415/plan.md), at cleverly-tmle `ab7b9df6`. Same kind of fault as [X421](../X421/scope.md) and X382. Replay:
-[amend.py](../X415/probes/amend.py), 60 added rows of weight 0.
+Found on 2027-01-01 by the amendment of X415's plan, at cleverly-tmle `ab7b9df6`. Same kind of fault as [X421](../X421/scope.md) and X382. Replay:
+[amend.py](probes/amend.py), 60 added rows of weight 0.
 
 | place | what reads the rows | effect |
 | --- | --- | --- |

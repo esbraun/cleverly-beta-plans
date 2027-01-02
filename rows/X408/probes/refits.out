@@ -1,4 +1,0 @@
-refit 1.000000 se 3.29e-10 influence_curve [experimental] ci (1.0, 1.0) off old new ++++ ---- -+++ constant_node_plugin 1.234
- table {'regimen': 'rule', 'time': 2, 'total': 0.9999999999999999, 'support': 'experimental', 'inference': 'constant_node_plugin', 'std_err': nan, 'plugin_std_err': 3.2927225399135965e-10, 'excess': 0.0} boot None
-jack 0.996795 se 3.21e-03 influence_curve [experimental] ci (0.990504, 1.003086) off old new ++++ ++++ ++++ influence_curve 3.156
- table {'regimen': 'rule', 'time': 2, 'total': 0.9967948729312976, 'support': 'experimental', 'std_err': 0.003209638665060584, 'excess': 0.0} boot None

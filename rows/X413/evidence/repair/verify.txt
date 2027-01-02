@@ -1,0 +1,9 @@
+63576 ../patch-8.diff
+1-chances.diff 061bf13a1a27df55890f3d40821701e2ee765714
+2-retention.diff 0152222ef615543c31ae995e25e6403c74a83359
+3-variance.diff a6446d229c26a2efde994e2ab11d93f86ef6c71a
+4-scores.diff 8960ef00f3850219ffb85b59133ea172e660e84d
+5-blocks.diff 603ca0a8ffc406ece5f074170af1861c30d09087
+6-controls.diff 9898c5d44282465a71f974b7eaf463a8a2ef1985
+7-tests.diff 287645aa42e52a122e45f33c106c00d531b57deb
+All seven steps reproduce HEAD

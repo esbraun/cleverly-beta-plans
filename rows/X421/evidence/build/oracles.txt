@@ -1,0 +1,17 @@
+0 point SE limits [1.43333615e-06 1.79879916e-06 8.13417849e-06] Kish 0.0002082831809389063
+1 point SE limits [1.06554047e-06 2.18890886e-06 5.62173448e-06] Kish 0.00013214851588827514
+2 point SE limits [1.87869974e-06 3.30098147e-06 9.31941910e-06] Kish 0.00012361210455935634
+3 point SE limits [7.95537426e-07 2.39633308e-06 5.04163821e-06] Kish 0.0001128903698948136
+4 point SE limits [1.36780682e-08 1.75079713e-08 5.13582313e-08] Kish 8.684367927003223e-07
+5 point SE limits [3.04274867e-07 5.44683920e-07 1.51215593e-06] Kish 1.9716055614793504e-05
+6 point SE limits [6.71912065e-06 5.38965932e-06 1.99862962e-05] Kish 0.00031253136070574783
+7 point SE limits [2.37566678e-06 4.81598978e-06 1.16195954e-05] Kish 0.0007027678117879077
+8 point SE limits [3.71672485e-06 3.99357766e-06 1.49203816e-05] Kish 0.0007909122619480513
+9 point SE limits [1.24750292e-06 6.19527634e-06 1.35817268e-05] Kish 0.0004787325626693928
+10 point SE limits [1.28842440e-05 9.79736814e-06 3.28049511e-05] Kish 0.0033758910246888263
+11 point SE limits [1.28448920e-06 2.46267019e-06 5.26701108e-06] Kish 0.00016780993533416222
+prepared, direct, reverse, scale False 1 [83, 202, 79]
+prepared, direct, reverse, scale True 1 [83, 202, 79]
+prepared, direct, reverse, scale False 8 [83, 202, 79]
+constant DataError dose_response[h=6,a=20]: the fluctuation did not solve its score on this sample (score 7.72e-11); the score weights w(A)/g(A | W) are too uneven for the Newton steps, so widen the 
+empty stratum DataError baseline strata [(1,)] have zero observation-weight mass in the target population

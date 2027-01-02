@@ -1,6 +1,6 @@
 # X421: rows of weight 0 move the bin edges of a treatment density
 
-Found on 2027-01-01 by the [review of X415's plan](../X415/independent-plan-review.md), at cleverly-tmle `ab7b9df6`.
+Found on 2027-01-01 by the review of X415's plan, at cleverly-tmle `ab7b9df6`.
 
 **What is wrong.** `bin_edges` (`src/cleverly/learners/density.py:510`) places equal-mass edges at the unweighted quantiles of the doses. Rows of weight 0 count
 in those quantiles, and in the row counts that merge thin tail bins. `DoseResponseTMLE` passes all rows (`estimators/dose_response.py:1914`). So a fit with rows of weight 0 differs from the

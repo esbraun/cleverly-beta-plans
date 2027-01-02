@@ -1,0 +1,21 @@
+FAILED tests/unit/test_policy_ratio_interval.py::test_attributable_scale_and_direction
+FAILED tests/unit/test_policy_ratio_interval.py::test_fold_attributable[False]
+FAILED tests/unit/test_policy_ratio_interval.py::test_fold_attributable[True]
+FAILED tests/unit/test_policy_ratio_interval.py::test_sparse_fraction[extrap5--0.6756756756756757]
+FAILED tests/unit/test_policy_ratio_interval.py::test_sparse_fraction[empty--0.6756756756756757]
+FAILED tests/unit/test_policy_ratio_interval.py::test_sparse_fraction[few-0.25373134328358204]
+FAILED tests/unit/test_policy_ratio_interval.py::test_sparse_fraction[reference-0.03141361256544506]
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_opposing_folds
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_readers[empty]
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_readers[reference]
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_readers[few]
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_readers[shrink]
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_weighted_credit[0.05]
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_weighted_credit[0.1]
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_poles - Attrib...
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_moves[-2.0] - ...
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_moves[0.0] - A...
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_moves[2.0] - A...
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_cancellation
+FAILED tests/unit/test_policy_ratio_interval.py::test_fraction_unequal_folds
+20 failed, 1 passed, 76 deselected, 18 warnings in 3.23s

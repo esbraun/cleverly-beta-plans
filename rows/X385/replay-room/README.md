@@ -12,3 +12,14 @@ The second run keeps the driver commit `d04f6e10`, its ledger, its stamps and al
 **Why the limit.** The runner measured about 7.5 CPU-hours for a block priced at 5.8. The raise rests on this price. No result had been read.
 
 **Independent reading of the first script.** No blocker and no major. The ledger can't pass the limit, and a killed process is charged with its whole reservation, so it can only charge too much. Start `extend` only when every shard process has ended, or the last seconds of the limit can trip the shared stop.
+
+## First run, 2027-01-01
+
+The last study of the first run, `longitudinal-repeated-crossfit`, slowed to about 69 CPU-seconds a draw, and the machine restarted once. The projection is 156.5 of 160 CPU-hours before the last two steps. The cap goes to 180. No result of these draws was read for it.
+
+| script | change | sha256 |
+| --- | --- | --- |
+| [replay_room1_cap180.py](replay_room1_cap180.py) | the start script of the first run with a cap of 180. `extend.py` writes the cap out twice, so the script loads it with the new number. The pinned files stay as they are | `4fc58eaec7095ed3714c972fdaf50a9c0354a7439a90c6b33520046128a8c229` |
+| [replay_extend1_cap180.py](replay_extend1_cap180.py) | the parallel start of `extend`, which imports the script above | `02eb224ba1424a972287295395c00bc575a6443b3e8614d33844c7a6f3cd4399` |
+
+Checked on the pinned driver with a scaled ledger: at 159 hours `extend` sees 21 left, a draw is reserved past 159, and at 180 it stops.

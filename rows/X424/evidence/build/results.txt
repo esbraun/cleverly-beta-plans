@@ -1,0 +1,16 @@
+red 20 failed, 1 passed, 76 deselected, 18 warnings in 3.23s
+green2 21 passed, 76 deselected, 27 warnings in 4.24s
+extra2 31 passed, 79 deselected, 43 warnings in 5.85s
+oracle 2 passed, 110 deselected, 4 warnings in 1.17s
+core3 157 passed, 84 warnings in 70.10s (0:01:10)
+design 1 passed in 1.16s
+static 2 failed, 10380 passed, 1 skipped in 220.09s (0:03:40)
+SKIPPED [1] tests/unit/test_lean_checkout.py:74: a lean checkout cannot measure the files it leaves out
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+near 453 passed, 23 deselected, 107 warnings in 187.78s (0:03:07)
+focus 287 passed, 23 deselected, 11 warnings in 114.75s (0:01:54)
+last 53 passed, 31 warnings in 14.69s
+mypy Success: no issues found in 418 source files
+impact2 PASS
+recheck identical

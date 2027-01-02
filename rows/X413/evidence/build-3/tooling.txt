@@ -1,0 +1,16 @@
+From tmle, PYTHONDONTWRITEBYTECODE=1, one numerical thread. All caches and basetemps under tmp.
+python -m ruff check --no-cache --extend-exclude tests/canonical .
+All checks passed!
+python -m ruff format --check --no-cache --extend-exclude tests/canonical .
+3469 files already formatted
+python bounded_mypy.py --cache-dir ../tmp/mypythin <batch of type-inputs.txt>
+1..80 Success: no issues found in 80 source files
+81..160 Success: no issues found in 80 source files
+161..240 Success: no issues found in 80 source files
+241..320 Success: no issues found in 80 source files
+321..400 Success: no issues found in 80 source files
+401..419 Success: no issues found in 19 source files
+After the identity repair, both continuous-time result files
+Success: no issues found in 2 source files
+git diff --check -- src tests/unit tests/caution_homes.py tests/studies/cautions_replay.py
+No output

@@ -1,0 +1,2 @@
+merge keeps 0.5 of .02 and .5 over a line of .01
+{'on': np.float64(517.6), 'off': np.float64(497.9)}

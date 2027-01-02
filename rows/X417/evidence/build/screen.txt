@@ -1,0 +1,22 @@
+12 orders per weight scheme, unit and geometric 1e-4 to 1e4
+center[320, 160] {'blocks (1, 2)': 24}
+year[320, 160] {'blocks (1, 1)': 24}
+log2[320, 160] {'blocks (1, 2)': 24}
+log4[320, 160] {'blocks (1, 2)': 24}
+dummies[320, 160] {'blocks (2, 2)': 24}
+copies0.0001[320, 160] {'blocks (1, 1)': 24}
+copies1e-06[320, 160] {'blocks (1, 1)': 24}
+center[474, 6] {'blocks (1, 2)': 24}
+year[474, 6] {'blocks (1, 1)': 24}
+log2[474, 6] {'blocks (1, 2)': 24}
+log4[474, 6] {'blocks (1, 1)': 24, 'lost entries': 16236}
+dummies[474, 6] {'blocks (2, 2)': 24}
+copies0.0001[474, 6] {'blocks (1, 1)': 24}
+copies1e-06[474, 6] {'blocks (1, 1)': 24}
+center[460, 12, 5, 3] {'blocks (1, 4)': 24, 'lost entries': 24}
+year[460, 12, 5, 3] {'blocks (1, 1)': 24, 'lost entries': 2952}
+log2[460, 12, 5, 3] {'blocks (1, 4)': 24, 'lost entries': 360}
+log4[460, 12, 5, 3] {'blocks (1, 2)': 24, 'lost entries': 23520}
+dummies[460, 12, 5, 3] {'blocks (4, 4)': 24}
+copies0.0001[460, 12, 5, 3] {'blocks (1, 1)': 24, 'lost entries': 48}
+copies1e-06[460, 12, 5, 3] {'blocks (1, 1)': 24}

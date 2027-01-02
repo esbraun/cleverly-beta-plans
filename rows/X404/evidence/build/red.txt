@@ -1,0 +1,48 @@
+E   AssertionError: assert 'identity' == 'mover'
+E     
+E     - mover
+E     + identity
+E   AssertionError: assert 'identity' == 'mover'
+E     
+E     - mover
+E     + identity
+E   AssertionError: assert 'identity' == 'skew_t'
+E     
+E     - skew_t
+E     + identity
+E   AssertionError: assert 'identity' == 'skew_t'
+E     
+E     - skew_t
+E     + identity
+E   AssertionError: assert 'identity' == 'skew_t'
+E     
+E     - skew_t
+E     + identity
+E   AssertionError: assert 'identity' == 'mover'
+E     
+E     - mover
+E     + identity
+E   AssertionError: assert 'identity' == 'mover'
+E     
+E     - mover
+E     + identity
+E   AssertionError: assert 'identity' == 'mover'
+E     
+E     - mover
+E     + identity
+E   ValueError: components must be two bounded means whose difference is the end point; the end point reads the 'identity' interval with them
+E   AssertionError: assert 'identity' == 'skew_t'
+E     
+E     - skew_t
+E     + identity
+FAILED tests/unit/test_restricted_mean_estimand.py::test_spacing_exact_randomized_halves
+FAILED tests/unit/test_restricted_mean_estimand.py::test_spacing_at_correlation_cutoff[0.29]
+FAILED tests/unit/test_restricted_mean_estimand.py::test_spacing_at_correlation_cutoff[0.3]
+FAILED tests/unit/test_restricted_mean_estimand.py::test_spacing_at_correlation_cutoff[0.31]
+FAILED tests/unit/test_restricted_mean_estimand.py::test_spacing_copy_reads_the_new_variance
+FAILED tests/unit/test_restricted_mean_estimand.py::test_spacing_stored_computed_and_replayed[1]
+FAILED tests/unit/test_restricted_mean_estimand.py::test_spacing_stored_computed_and_replayed[3]
+FAILED tests/unit/test_interval_reference.py::test_spacing_moved_endpoint[False]
+FAILED tests/unit/test_interval_reference.py::test_spacing_moved_endpoint[True]
+FAILED tests/unit/test_interval_reference.py::test_spacing_shared_rows_add_hidden_variance_once
+10 failed, 120 deselected in 9.61s

@@ -1,0 +1,12 @@
+adaptive_limits_exclude_targeting 1
+E   AssertionError: assert 0.007181555644666625 == 0
+E    +  where 0.007181555644666625 = _Reading(where='arm 1', followers=2.7306904070729567, share=0.010911833235596895, error=1.0, bias=0.007181555644666625, bias_place='arm 1', check_overlap=True, shift=0.010911833235596895).bias
+FAILED tests/unit/test_cautions.py::test_adaptive_limits_exclude_targeting[form0]
+continuous_incremental_counts 1
+E   ValueError: not enough values to unpack (expected 1, got 0)
+E   ValueError: not enough values to unpack (expected 1, got 0)
+FAILED tests/unit/test_cautions.py::test_continuous_incremental_counts[False]
+FAILED tests/unit/test_cautions.py::test_continuous_incremental_counts[True]
+replay_checks_fit_scope 1
+E   ValueError: X316 replay: width overlay
+FAILED tests/unit/test_g14_width.py::test_replay_checks_fit_scope - ValueErro...
