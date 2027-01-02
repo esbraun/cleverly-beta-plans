@@ -1,0 +1,4 @@
+  File "src/cleverly/sensitivity/_objects.py", line 503
+    >>>>>>> 283c6af01b0fb3f4743d9e4a44bac4f3d74c4980
+              ^
+SyntaxError: invalid decimal literal

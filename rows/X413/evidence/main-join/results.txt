@@ -1,0 +1,32 @@
+red.log
+1 failed in 0.87s
+main-red.log
+1 passed in 2.02s
+green.log
+7 passed, 5 warnings in 2.91s
+options.log
+252 passed, 67 warnings in 76.37s (0:01:16)
+paths.log
+17 passed, 5 warnings in 21.20s
+focused.log
+85 passed, 16 warnings in 212.64s (0:03:32)
+near.log
+======= 1 failed, 60 passed, 1 skipped, 12 warnings in 164.70s (0:02:44) =======
+main-bad.log
+1 passed in 1.27s
+base-bad.log
+1 failed in 1.50s
+repaired.log
+2 passed in 1.59s
+static.log
+2 failed, 12507 passed, 1 skipped in 317.46s (0:05:17)
+lint
+All checks passed!
+format
+4177 files already formatted
+types
+Success: no issues found in 416 source files
+impact.log
+FAIL
+waived.log
+PASS

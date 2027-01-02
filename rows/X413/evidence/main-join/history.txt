@@ -1,0 +1,8 @@
+283c6af01 Leave rows of weight 0 out of every tuning decision, and solve adaptive IPTW in small units (X421, X422, X423, X429, X432, X437)
+1ba357ec7 Give tilted attributable risks and fractions their intervals back (X399)
+23fa09e1d Show one split of a repeated fit as a point without an interval (X403)
+ab77b50bc Separate the parts of a working model with their own cutoff (X417)
+07e3ea451 Fit a g-formula plan that mixes a policy with an odds tilt (X439)
+902f7b9cf Withhold the interval of a mean that rests on a constant treatment level (X385)
+4dd12b7ab0e590a8f0244b06074ebf76ea4ecd36 fc18e7656ebdcea1def1eab3deadf937119ce38a f3fd40373181f1d6531d635d541ef83eadbfbd79
+f3fd40373181f1d6531d635d541ef83eadbfbd79 3fa15b109ebedc8abbb96d7df040579b9e73f0f7 a6093fe6aa2a738eec5562c0849d13c56a345511 283c6af01b0fb3f4743d9e4a44bac4f3d74c4980
