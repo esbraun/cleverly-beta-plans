@@ -1,4 +1,0 @@
--    structural blip coefficients when the blip is linear. Each node's own fit
--    is result.node_fit(t).
-+    structural blip coefficients when the blip is linear. result.node_fit(t)
-+    gives diagnostics only at two to four folds and the fit otherwise.

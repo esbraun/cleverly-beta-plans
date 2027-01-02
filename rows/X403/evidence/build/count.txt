@@ -1,2 +1,0 @@
-modules 11 44 15
-Counter({'rows': 771700, 'ast_rows': 291658, 'affected_rows': 30219, 'regex_rows': 29425, 'absent': 913, 'manifests': 253, 'ast': 119, 'affected': 56, 'regex': 51, 'single': 9, 'hits': 0})
