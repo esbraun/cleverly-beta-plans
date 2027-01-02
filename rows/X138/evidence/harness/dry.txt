@@ -3,7 +3,7 @@ grid triples tests threaded records panel hours 409 12 [25, 17, 19] 6 1444 120 9
 hull random_forest classification: outside ['11003x96 pi 0.04', '27001x120 pi 0.05']; engine outside ['rare_survival_hazard', 'rare_survival_censoring', 'ipsi_treatment_last', 'ipsi_treatment_first', 'longitudinal_censoring', 'ate_binary_outcome_20k', 'ipsi_outcome_last']
 hull random_forest regression: outside none; engine outside ['ate_outcome']
 hull lasso regression: outside none; engine outside ['ate_outcome']
-6ff7c8284af9845ed15b1661a6b1b4f05eeeceb1da90dd0e6149adf719b4c749 8201470aee9cedd27559d83c48ebe3c862ed09e3e07d00a332266886b0ffdf36
+6ff7c8284af9845ed15b1661a6b1b4f05eeeceb1da90dd0e6149adf719b4c749 661eb856a0e276582cb84d0a1f12188a5631c0ffabcc5d6403866aab9fe3c54a
 queue: light 375 (triples 12), sealed-file 67, heavy grid 46 (trim 0), heavy sealed-file 8; fits per block [457, 458, 457]; estimated h per block [2.66, 2.7, 2.64]
 RESTART 1: clock 1.00 h, gap 0.0 min, same boot
 V1 at block 2 end: PASS (strata [24, 24], rms [1.4383915900402422e-16, 3.2995102891978083e-10])
@@ -24,7 +24,7 @@ literal rejected p03d-frozen.json does not match its own sha256
 repeat disclosure rejected FileExistsError
 failed fit unpriced
 grid triples tests threaded records panel hours 409 12 [25, 17, 19] 6 1444 120 9.537493112370349
-TOPUP CUT at clock 10.00 h
+TOPUP CUT at clock 20.00 h
 cut and restart after cut clear the remaining top-up
 STATE estimable 14, excluded [5, 8, 9, 10, 11, 12, 13, 14] (counted [5, 8, 9, 10, 11, 12, 13, 14]), discarded 0, not estimable 0
 slow windows rejected 8 of 14 estimable or discarded windows excluded with certain

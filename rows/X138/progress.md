@@ -131,3 +131,4 @@ One dated entry per step, newest last.
 - 2026-12-27: repeat review of the brief: no blocker, 3 majors (script policy, saved settings overwritten, a branch check that always fails) and 3 minors, all fixed as the reviewer proposed. The laptop is in use, so the run is on hold.
 - 2027-01-01: moved from the laptop to Google on Eric's word; plan rev 7.3, new brief, launcher flag `--timing`; the laptop and old cloud briefs and queue/87 deleted.
 - 2027-01-01: independent review of the Google run: 6 majors, 3 minors; repaired, read and merged.
+- 2027-01-02: cleverly-tmle #1429 opened (prices for boosting and logistic lasso). Programs for the second run reviewed and repaired (`review-harness.md`); cost forms wait on tmle branch `codex/x138-forms` for the PR that adds new prices.

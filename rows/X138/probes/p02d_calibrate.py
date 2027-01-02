@@ -87,7 +87,7 @@ REAL_CONFIG = {
     "discard_frac": 0.25,
     "discard_from": 8,
     "projection_h": 18.0,
-    "hard_h": 10.0,
+    "hard_h": 20.0,
     "restart_gap_s": 2 * 3600,
     "max_restarts": 2,
     "short_fit_s": 0.5,
@@ -1431,11 +1431,15 @@ class Run:
                 st["block_end"].add(ev["block"])
             elif e == "projection":
                 st["projection"] = ev
+                if ev.get("over_limit"):
+                    st["stopped"] = "projection exceeded limit"
             elif e == "trim":
                 st["trimmed"].update(ev["cells"])
                 blocks[3] = [it for it in blocks[3] if it["cell"] not in ev["cells"]]
             elif e == "v1_block2":
                 st["v1_block2"] = ev
+                if ev["evaluable"] and not ev["pass"]:
+                    st["stopped"] = "V1 failed at block 2"
             elif e == "state_exclude":
                 st["excluded"] = ev["windows"]
             elif e == "topup":
@@ -2132,6 +2136,7 @@ class Run:
             {
                 "ev": "projection",
                 "hours": round(proj, 3),
+                "over_limit": not trims and proj > self.cfg["projection_h"],
                 "topup_reserve_h": self.cfg["topup_reserve_h"],
             }
         )

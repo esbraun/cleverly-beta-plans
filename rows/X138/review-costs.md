@@ -1,4 +1,4 @@
-VERDICT: one repair open, 0 blockers, 2 majors (1 fixed), 1 minor (fixed)
+VERDICT: clear, 0 blockers, 2 majors (fixed), 2 minors (fixed)
 
 Independent review of the library change with the three priced pairs: `codex/x138-costs` b5160acf on main 283c6af0.
 The work continues on `claude/project-thread-90gych`, head `f0ab4206`.
@@ -17,7 +17,7 @@ The work continues on `claude/project-thread-90gych`, head `f0ab4206`.
    over the two-thread price, while the text called it a lower bound. In the calibration, boosting at four threads used 1.15 to 2.1 times the
    one-thread CPU at 30,000 rows and 1.2 times at 90,000. The lasso used 1.02 to 1.22 times, not 4. By default boosting uses every core, so this was
    the usual case. Both times now stay at the last thread count that passed, and a note says that the CPU figure can be too low there.
-2. **Major, open: a fit with priced learners plans first, and the plan calls the user's own functions again.** 22 tests show it: memory guards (18),
+2. **Major, fixed in a87c14f0: a fit with priced learners plans first, and the plan calls the user's own functions again.** 22 tests show it: memory guards (18),
    deferred MSM arrays (3) and structural repeats (1). On main the empty table hid it.
    - A function of the user's (a coding, an MSM weight, a policy) must run exactly as often in a fit as it does without the planning step. A second call can be
      slow, and a function that holds its own state would change the fit's numbers. Reuse the plan's result in the fit, or plan
@@ -29,3 +29,8 @@ The work continues on `claude/project-thread-90gych`, head `f0ab4206`.
    that it covers the priced fits alone.
 
 The commit 3b3fa9ad and the test change after it need an independent reading before the merge.
+4. **Minor, fixed in dd5d8352: one CatBoost, LightGBM or XGBoost learner in any slot switched the check off.** That first fix went by the package name and
+   could run a user's objective or generator (`reading-last-commits.md`). Since 279d5b56 only the packages' own classes pass, and only when all they store is plain.
+
+Second reading, head 45fd03fd (main merged in): finding 2 is met by skipping the plan where it would run the user's code. The 22 tests pass with the prices in place,
+and so do the cost tests and the static tier.
