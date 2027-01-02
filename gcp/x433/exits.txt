@@ -1,0 +1,14 @@
+smoke start 2027-01-02T05:52:33Z
+smoke exit 0 2027-01-02T05:56:52Z
+shards start 2027-01-02T05:56:53Z
+shard 2 exit 0 files 42 2027-01-02T06:03:22Z
+shard 1 exit 0 files 42 2027-01-02T06:03:25Z
+shard 4 exit 0 files 42 2027-01-02T06:10:04Z
+shard 3 exit 0 files 42 2027-01-02T06:10:08Z
+shard 5 exit 0 files 42 2027-01-02T06:16:43Z
+shard 6 exit 0 files 42 2027-01-02T06:16:55Z
+shard 8 exit 0 files 42 2027-01-02T06:23:29Z
+shard 7 exit 0 files 42 2027-01-02T06:23:37Z
+shards end 2027-01-02T06:23:39Z
+files 336 2027-01-02T06:23:39Z
+merge exit 0 2027-01-02T06:23:41Z

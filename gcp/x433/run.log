@@ -1,0 +1,1042 @@
+== shard 1
+0-0.csv
+0-8.csv
+0-16.csv
+0-24.csv
+0-32.csv
+0-40.csv
+1-0.csv
+1-8.csv
+1-16.csv
+1-24.csv
+1-32.csv
+1-40.csv
+2-0.csv
+2-8.csv
+2-16.csv
+2-24.csv
+2-32.csv
+2-40.csv
+3-0.csv
+3-8.csv
+3-16.csv
+3-24.csv
+3-32.csv
+3-40.csv
+4-0.csv
+4-8.csv
+4-16.csv
+4-24.csv
+4-32.csv
+4-40.csv
+5-0.csv
+5-8.csv
+5-16.csv
+5-24.csv
+5-32.csv
+5-40.csv
+6-0.csv
+6-8.csv
+6-16.csv
+6-24.csv
+6-32.csv
+6-40.csv
+== shard 2
+0-1.csv
+0-9.csv
+0-17.csv
+0-25.csv
+0-33.csv
+0-41.csv
+1-1.csv
+1-9.csv
+1-17.csv
+1-25.csv
+1-33.csv
+1-41.csv
+2-1.csv
+2-9.csv
+2-17.csv
+2-25.csv
+2-33.csv
+2-41.csv
+3-1.csv
+3-9.csv
+3-17.csv
+3-25.csv
+3-33.csv
+3-41.csv
+4-1.csv
+4-9.csv
+4-17.csv
+4-25.csv
+4-33.csv
+4-41.csv
+5-1.csv
+5-9.csv
+5-17.csv
+5-25.csv
+5-33.csv
+5-41.csv
+6-1.csv
+6-9.csv
+6-17.csv
+6-25.csv
+6-33.csv
+6-41.csv
+== shard 3
+0-2.csv
+0-10.csv
+0-18.csv
+0-26.csv
+0-34.csv
+0-42.csv
+1-2.csv
+1-10.csv
+1-18.csv
+1-26.csv
+1-34.csv
+1-42.csv
+2-2.csv
+2-10.csv
+2-18.csv
+2-26.csv
+2-34.csv
+2-42.csv
+3-2.csv
+3-10.csv
+3-18.csv
+3-26.csv
+3-34.csv
+3-42.csv
+4-2.csv
+4-10.csv
+4-18.csv
+4-26.csv
+4-34.csv
+4-42.csv
+5-2.csv
+5-10.csv
+5-18.csv
+5-26.csv
+5-34.csv
+5-42.csv
+6-2.csv
+6-10.csv
+6-18.csv
+6-26.csv
+6-34.csv
+6-42.csv
+== shard 4
+0-3.csv
+0-11.csv
+0-19.csv
+0-27.csv
+0-35.csv
+0-43.csv
+1-3.csv
+1-11.csv
+1-19.csv
+1-27.csv
+1-35.csv
+1-43.csv
+2-3.csv
+2-11.csv
+2-19.csv
+2-27.csv
+2-35.csv
+2-43.csv
+3-3.csv
+3-11.csv
+3-19.csv
+3-27.csv
+3-35.csv
+3-43.csv
+4-3.csv
+4-11.csv
+4-19.csv
+4-27.csv
+4-35.csv
+4-43.csv
+5-3.csv
+5-11.csv
+5-19.csv
+5-27.csv
+5-35.csv
+5-43.csv
+6-3.csv
+6-11.csv
+6-19.csv
+6-27.csv
+6-35.csv
+6-43.csv
+== shard 5
+0-4.csv
+0-12.csv
+0-20.csv
+0-28.csv
+0-36.csv
+0-44.csv
+1-4.csv
+1-12.csv
+1-20.csv
+1-28.csv
+1-36.csv
+1-44.csv
+2-4.csv
+2-12.csv
+2-20.csv
+2-28.csv
+2-36.csv
+2-44.csv
+3-4.csv
+3-12.csv
+3-20.csv
+3-28.csv
+3-36.csv
+3-44.csv
+4-4.csv
+4-12.csv
+4-20.csv
+4-28.csv
+4-36.csv
+4-44.csv
+5-4.csv
+5-12.csv
+5-20.csv
+5-28.csv
+5-36.csv
+5-44.csv
+6-4.csv
+6-12.csv
+6-20.csv
+6-28.csv
+6-36.csv
+6-44.csv
+== shard 6
+0-5.csv
+0-13.csv
+0-21.csv
+0-29.csv
+0-37.csv
+0-45.csv
+1-5.csv
+1-13.csv
+1-21.csv
+1-29.csv
+1-37.csv
+1-45.csv
+2-5.csv
+2-13.csv
+2-21.csv
+2-29.csv
+2-37.csv
+2-45.csv
+3-5.csv
+3-13.csv
+3-21.csv
+3-29.csv
+3-37.csv
+3-45.csv
+4-5.csv
+4-13.csv
+4-21.csv
+4-29.csv
+4-37.csv
+4-45.csv
+5-5.csv
+5-13.csv
+5-21.csv
+5-29.csv
+5-37.csv
+5-45.csv
+6-5.csv
+6-13.csv
+6-21.csv
+6-29.csv
+6-37.csv
+6-45.csv
+== shard 7
+0-6.csv
+0-14.csv
+0-22.csv
+0-30.csv
+0-38.csv
+0-46.csv
+1-6.csv
+1-14.csv
+1-22.csv
+1-30.csv
+1-38.csv
+1-46.csv
+2-6.csv
+2-14.csv
+2-22.csv
+2-30.csv
+2-38.csv
+2-46.csv
+3-6.csv
+3-14.csv
+3-22.csv
+3-30.csv
+3-38.csv
+3-46.csv
+4-6.csv
+4-14.csv
+4-22.csv
+4-30.csv
+4-38.csv
+4-46.csv
+5-6.csv
+5-14.csv
+5-22.csv
+5-30.csv
+5-38.csv
+5-46.csv
+6-6.csv
+6-14.csv
+6-22.csv
+6-30.csv
+6-38.csv
+6-46.csv
+== shard 8
+0-7.csv
+0-15.csv
+0-23.csv
+0-31.csv
+0-39.csv
+0-47.csv
+1-7.csv
+1-15.csv
+1-23.csv
+1-31.csv
+1-39.csv
+1-47.csv
+2-7.csv
+2-15.csv
+2-23.csv
+2-31.csv
+2-39.csv
+2-47.csv
+3-7.csv
+3-15.csv
+3-23.csv
+3-31.csv
+3-39.csv
+3-47.csv
+4-7.csv
+4-15.csv
+4-23.csv
+4-31.csv
+4-39.csv
+4-47.csv
+5-7.csv
+5-15.csv
+5-23.csv
+5-31.csv
+5-39.csv
+5-47.csv
+6-7.csv
+6-15.csv
+6-23.csv
+6-31.csv
+6-39.csv
+6-47.csv
+== merge, standard output
+1765.3797703008518 0.9942022937189395 0.9999999989610335 0.9956058191529042
+3775.7593574430402 0.9999997305558056 0.9999999989610335 0.9954246779897942
+4465.0 0.9678385859299472
+    j  key  group     n  hits  ...      mean    median        p95  gate    ok
+0   0  paf    all  4800  4769  ...  7.016322  7.798889  12.382682  True  True
+2   0  paf  empty  1819  1819  ...  2.723394  2.727823   3.162533  True  True
+8   0  par    all  4800  4793  ...  0.479726  0.496941   0.536634  True  True
+10  0  par  empty  1819  1819  ...  0.505504  0.506141   0.538665  True  True
+16  1  paf    all  4800  4766  ...  6.534970  7.734254  10.680856  True  True
+18  1  paf  empty  1712  1712  ...  2.717756  2.702974   3.123877  True  True
+24  1  par    all  4800  4773  ...  0.469515  0.486113   0.528504  True  True
+26  1  par  empty  1712  1712  ...  0.504355  0.504179   0.537765  True  True
+32  2  paf    all  4800  4605  ...  0.543041  0.522315   0.732403  True  True
+34  2  paf  empty  3835  3671  ...  0.516778  0.509901   0.638476  True  True
+40  2  par    all  4800  4664  ...  0.030455  0.028283   0.049475  True  True
+42  2  par  empty  3835  3713  ...  0.027547  0.027433   0.034221  True  True
+48  3  paf    all  4800  4531  ...  0.476295  0.470619   0.605274  True  True
+50  3  paf  empty  3782  3569  ...  0.496867  0.490442   0.612941  True  True
+56  3  par    all  4800  4571  ...  0.026732  0.026574   0.034191  True  True
+58  3  par  empty  3782  3616  ...  0.028071  0.027852   0.034720  True  True
+66  4  paf  empty  1759  1608  ...  2.313086  2.307040   2.629898  True  True
+90  5  par  empty  3739  3133  ...  0.020653  0.020516   0.023089  True  True
+
+[18 rows x 15 columns]
+== merge, standard error
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
+<redacted-vm-home>/c/tests/studies/x433.py:271: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  frame = pd.read_csv(
