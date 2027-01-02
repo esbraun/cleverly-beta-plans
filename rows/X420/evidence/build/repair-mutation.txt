@@ -1,2 +1,0 @@
-Without the pooling guard the mixed adaptive case failed as expected
-Restored mixed adaptive case passed
