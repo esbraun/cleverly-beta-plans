@@ -1,8 +1,0 @@
-1 ate_regimen[mix vs fixed @ t=1] (-0.15000000000000008, 'influence_curve', 'experimental', (-0.2004643777758868, -0.10290476649663687), 'constant_node_plugin', 1.0) -0.01627357626959914 157.12404121794373
-1 rmst_regimen[mix vs fixed @ t=2] (0.15000000000000008, 'influence_curve', 'experimental', (0.10290476649663687, 0.2004643777758868), 'constant_node_plugin', 1.0) 0.01627357626959914 157.12404121794373
-1 rmtl_regimen[mix vs fixed @ t=2] (-0.15000000000000008, 'influence_curve', 'experimental', (-0.2004643777758868, -0.10290476649663687), 'constant_node_plugin', 1.0) -0.01627357626959914 157.12404121794373
-fresh (-0.15000000000000008, 'influence_curve', 'experimental', (-0.2004643777758868, -0.10290476649663687), 'constant_node_plugin', 1.0)
-1e-150 ate_regimen[mix vs fixed @ t=1] (-0.15000000000000008, 'influence_curve', 'experimental', (-0.2004643777758868, -0.10290476649663687), 'constant_node_plugin', 1.0) -0.01627357626959914 157.12404121794373
-1e-150 rmst_regimen[mix vs fixed @ t=2] (1.5000000000000008e-151, 'influence_curve', 'experimental', (1.0290476649663687e-151, 2.004643777758868e-151), 'constant_node_plugin', 1e-150) 0.016273576269599136 157.12404121794378
-1e-150 rmtl_regimen[mix vs fixed @ t=2] (-1.5000000000000008e-151, 'influence_curve', 'experimental', (-2.004643777758868e-151, -1.0290476649663687e-151), 'constant_node_plugin', 1e-150) -0.016273576269599136 157.12404121794378
-fresh (-0.15000000000000008, 'influence_curve', 'experimental', (-0.2004643777758868, -0.10290476649663687), 'constant_node_plugin', 1.0)

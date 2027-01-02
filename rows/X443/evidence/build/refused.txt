@@ -1,1 +1,0 @@
-repeats MethodConfigurationError n_bootstrap is not combined with repeats above 1. No registered study measures a bootstrap of the median over fold draws, and each replicate would refit R complete draws. Fit with repeats=1 for the bootstrap, or with n_bootstrap=0 for the s
