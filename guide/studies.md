@@ -343,6 +343,27 @@ either way, the result stands.
 
 ## Design rules
 
+- Before drawing for a new study, freeze the ordered fit keys, outputs, shard assignments,
+  gates and loss policies in `tests.studies.evidence.shards.Plan`. Derive both selectors
+  from `Plan.keys` and `Plan.checkpoints`. Use the shared runner even for a one-shard pilot,
+  audit or replay. Keep the registered driver and its guards. Test exact key coverage,
+  interruption and resume in a smoke run, and refusal of a bad merge. Migrate existing
+  studies at their next substantive edit and compare rows and decisions byte for byte.
+- Give the run brief a fresh run ID, commits, plan digest, allowed machine types, time
+  reserve, snapshot location and merge owner. Each shard keeps its first machine type
+  through resume and restore. Different shards may use different allowed types. Reserve
+  time to drain work, check, export and shut down. Run for part of the available time,
+  snapshot after the writer stops, then run again. Stop old workers before restoring
+  to an absent directory. Merge only complete sets of sealed shards. The merge owner
+  may use another machine type with the declared versions.
+- Use `reading.read` on untouched rows and failures before summarizing. Check every
+  declared output exactly once, including children of losses. Merge checks attempts
+  against kill counts. Read positive integer attempts and enforce any exact attempt
+  in the request. Validate status and indicators before coercion. Keep reference limits
+  and a separate `would_cover` for hidden intervals, never counting that diagnostic
+  as a delivered hit. Preserve the `working_model_few_events` today evidence this way.
+  For `snmm_few_rows`, keep attempt counts, former readings and kept readings separate.
+  Never infer final withholding from an attempt count.
 - Studies use distinct named seed streams. Check and control cases get their own cells with
   distinct seeds, or the method cannot get a validation-grid row.
 - `SeedSequence` pads its entropy with zeros, so `[a, b]` seeds exactly as `[a, b, 0, 0]`. A

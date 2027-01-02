@@ -9,3 +9,10 @@ Found on 2027-01-02 by the readings of cleverly-tmle PR 1392 ([X385](../X385/sco
 **Severity.** S3: an interval is withheld without need. No wrong interval is shown.
 
 **The work.** Match the pair in the order of its sign, in the one function that restores a stored pair. Turn that test line into an equality: the reversed interval, with its ends swapped. Check both orders at several spacings, the adaptive IPTW contrast with reversed weights, bands, the bootstrap, and a saved and loaded result. Everything else stays bit for bit.
+
+**Also here**, found by the last reading of PR 1392. None shows a wrong interval.
+
+- `contrast` with slopes other than (1, -1), such as (2, -2) on a hazard pair, gives the symmetric interval where `linear_functional` gives the skewed one. The SE is the same and the lower limits are 3% apart. Older than X385. Settle which one holds and give both calls the same.
+- `contrast` with such slopes withholds a restored pair.
+- A stored pair with a valid interval but no record of a constant level still blocks a restored one.
+- Stored pairs that disagree can withhold one order and show the other.
