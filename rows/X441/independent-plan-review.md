@@ -47,8 +47,8 @@ That leaves five gated cells of 16,000 (`small12`, `small8`, grouped `small12`, 
 ## Minors
 
 1. **Name the source.** This radius is the bias-aware critical value of Armstrong and Kolesár (Econometrica 2018, "Optimal inference in a
-   class of regression models", `cv_α(t)`). Cite it in `inference.md`. Use `scipy.stats.ncx2.ppf` as the independent check in the tests instead of a second bisection. Keep the
-   bisection in the library: the quantile loses accuracy at large `D/S'`.
+   class of regression models", `cv_α(t)`). Cite it in `inference.md`. Use `scipy.stats.ncx2.ppf` as the independent check in the tests instead of a second bisection. It agrees with the
+   normal tails to 4e-12 for `D/S'` up to 1e5 and gives nan at 1e8, so the library keeps the bisection.
 2. **Several levels.** A regime that mixes levels adds one allowance per level as squares. If nobody responds in two levels at once, the
    shifts add and not their squares. That is so today as well. State it as a limit.
 3. **Other outputs.** In the clustered and `small8` draws the natural ratio covers 92.1% to 92.3% and the RR 92.5% to 94%. The study records them: put them in the report
