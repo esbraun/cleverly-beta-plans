@@ -1,0 +1,16 @@
+(3390724, 8)
+paired 1695361 0 missing dfF
+equal guards,df changes,widened hits 1175 170893 1878
+audit total [(1695361, 3629, 3491, 574978, 4625)]
+equal below J 0
+example [('ltmle_cross_fitted_estimated-k1_l2_censored_end-ate_regimen[stochastic vs always]__unequal40__j4', 85, 1.4803625377643503, 'no_cluster_variance'), ('ltmle_cross_fitted_known-k1_l2_censored_end-ate_regimen[stochastic vs always]__unequal40__j4', 85, 1.4803625377643503, 'no_cluster_variance')]
+decided 23758 deferred 7608 audit unmatched 957
+unmatched examples ['ltmle_cross_fitted_estimated-k1_l3_censored_end-ate_regimen[stochastic vs always]__equal40_step__j10', 'ltmle_cross_fitted_estimated-k1_l3_censored_end-ate_regimen[stochastic vs always]__equal40_step__j11']
+Counter({('pairs', False): 15684, ('guard_cells', False): 14708, 'joint pass': 14183, ('screen', 'no adverse G1 signal'): 14106, ('df_candidates', True): 11693, ('turn', 'pass protected'): 7457, ('pairs', True): 6123, ('turn', 'G1 protected; ratios exposed'): 5970, ('L2', False): 4969, ('missing audit', 'deferred'): 4847, ('df_candidates', False): 3991, ('L3', False): 3105, ('L3', True): 2227, ('turn', 'possible'): 2046, ('screen', 'not a pass'): 1365, ('guard_cells', True): 976, ('L2', True): 215, ('screen', 'inspect'): 213, ('turn', 'widen only'): 211, ('flagged jointly passing', True): 187, ('flagged final', False): 140, ('flagged final', True): 73, ('flagged jointly passing', False): 26})
+inspect ltmle_cross_fitted_estimated-k2_l2_censored_competing-ate_regimen[stochastic vs always, death @ t=2]__unequal40__j6 (100, 6, 6, 34, 0, 3.2215736275481475, 3.1147582916095686) (0.93325, 8000)
+inspect ltmle_cross_fitted_estimated-k2_l2_censored_competing-ate_regimen[stochastic vs never, death @ t=2]__equal40__j5 (99, 6, 6, 4, 0, 5.0, 3.2413563829787235) (0.92275, 8000)
+inspect ltmle_cross_fitted_estimated-k2_l2_censored_competing-ate_regimen[stochastic vs never, death @ t=2]__unequal40__j6 (100, 10, 10, 24, 0, 3.0857044911183666, 3.0946764301243563) (0.924375, 8000)
+inspect ltmle_cross_fitted_estimated-k2_l2_censored_competing-ate_regimen[stochastic vs never, relapse @ t=2]__equal40__j5 (99, 6, 6, 4, 0, 5.0, 3.2413563829787235) (0.91925, 8000)
+inspect ltmle_cross_fitted_estimated-k2_l2_censored_competing-ate_regimen[stochastic vs never, relapse @ t=2]__unequal40__j6 (100, 10, 10, 27, 0, 3.034079630742658, 3.0989147418611234) (0.922875, 8000)
+timing full CPU hours 2053.681438319947
+ledger bytes 438713 cpu 16.255675042
