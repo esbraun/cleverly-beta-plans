@@ -1,0 +1,36 @@
+git clone --filter=blob:none --no-checkout (both repositories), sparse checkout and comparison worktree
+e98d92e12d9b859125d25f525bddb231b47c154a
+026104105a5a9bba19f0892ed3260b5ff2ddcfa8
+uv sync --project tmle --python 3.13 --locked --extra dev --no-install-project
+Both imports resolved to their own src/cleverly/__init__.py
+python edit.py
+Before 419 14790. After 315 11991
+python verify.py
+Verified the three distinct Wald cells
+bash static.sh
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 10409 passed, 3 skipped in 263.53s (0:04:23)
+bash base.sh
+2 failed in 32.90s
+bash checks.sh
+8901 passed, 743 deselected in 100.23s (0:01:40)
+ruff format --check .
+4158 files already formatted
+ruff check .
+All checks passed!
+python docs.py e98d92e12d9b859125d25f525bddb231b47c154a
+  Split one only where it carries more than one idea.
+python impact.py --base e98d92e12d9b859125d25f525bddb231b47c154a --worktree --body-file draft.md
+PASS
+python offline.py
+sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')
+git diff --check e98d92e12d9b859125d25f525bddb231b47c154a -- docs
+Exit 0
+git commit
+088eb985720a4443b951b53c50b85d65e2ffb2f3 Correct the scope of the study evidence
+git diff --binary e98d92e12d9b859125d25f525bddb231b47c154a | cmp - patch-final.diff
+Exit 0
+pytest -q tests/unit/test_docs*.py tests/unit/test_documentation*.py tests/unit/test_method_evidence_pages.py
+Interrupted at 98% during the documented-size tutorials for the CPU budget.
+9466 passed, 24 deselected, 123 warnings in 597.71s (0:09:57)

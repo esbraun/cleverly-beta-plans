@@ -1,9 +1,9 @@
 ---
 priority: S1.3
 title: [Remove the support registry, its floors and their tests](scope.md)
-status: step 2 of the build cleared, step 1 being repaired; the rest waits for X413; statistical
+status: step 1 repaired, waiting for independent review; the rest waits for X413; statistical
 owner: local builds (build)
-next: repair the evidence pages of step 1; step 3 on after X413 merges
+next: review the repaired evidence pages, codex/x414 at fd6fbc4f; step 3 on after X413 merges
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: repair the evidence pages of step 1; step 3 on after X413 merges
 - 2027-01-02: Steps 1 and 2 (evidence pages, historical floors with X54) were built early on 08388378. Step 3 on waits until X413 has changed what users read.
 - 2027-01-02: [Review of steps 1 and 2](build-review-1.md): the historical floors are right. The evidence pages carry three stale sentences about comparators and need one repair.
 - 2027-01-02: the repair of step 1 does not need X413 and is taken now.
+- 2027-01-02: Step 1 repaired: all 419 paragraphs read against their page, 14,790 words down to 11,991. 25 entries hold a number that could not be confirmed.
