@@ -102,3 +102,11 @@ Close the mapping and callable cases with §7. Identity copies lose bounds and
 records. Local agreement cannot prove identity, even with a gradient. Reusing
 parent inference or vetoing every near match would each misclassify valid calls.
 Prefer the narrow arithmetic repair. No new provenance protocol.
+
+## Build revision at 2552e5e6c
+The three adopted review findings supersede §§2, 4 and 7. After computing
+the row mask in _carrying_curve, scale the local curve of a level pair with
+components and 0 < _unit < 1 by np.ldexp(curve, -math.frexp(self._unit)[1]).
+Require variance >= np.finfo(float).tiny as the sole range guard. Test both
+removal of scaling and removal of this guard. Compare ordinary results exactly.
+Keep only the contrast advice in §7. No study, label or caution change.

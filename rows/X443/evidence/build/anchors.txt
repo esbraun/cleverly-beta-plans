@@ -1,0 +1,32 @@
+2552e5e6c41b06dd810a35ddacf531b16e57d3c0
+54a913d42 Refuse a second transform and a transform of a pooled median (X420)
+
+src/cleverly/inference/influence.py
+src/cleverly/inference/results.py
+tests/unit/test_level_bound.py
+5fe253de5 Tilted attributable fractions: interval for policies that leave arms unassigned (X399)
+
+src/cleverly/inference/influence.py
+src/cleverly/inference/results.py
+987159406 Show each split of a repeated fit as a plain record (X403)
+
+src/cleverly/inference/results.py
+3220:    def _resolve_level(self) -> None:
+3389:    def _apply_bound(self, bound: float) -> None:
+3412:    def _carrying_curve(self) -> tuple[FloatArray, BoolArray, bool] | None:
+3426:        rows = carrying_rows(curve)
+3438:    def _small_sample_df(self) -> float | None:
+3446:    def _acceleration(self) -> float | None:
+1381:    if level_pair:
+1532:    def level_difference(result: ParameterEstimate) -> ParameterEstimate:
+1582:        if level_pair:
+1860:                    estimate, _unit=unit, _adaptive_pair=(left._adaptive, right._adaptive)
+575:def spaced():
+620:def test_spacing_of_a_stored_pair(spaced, d):
+636:def test_spacing_of_a_stored_pair_ignores_what_else_is_stored(spaced):
+659:def test_a_stored_pair_refused_for_its_own_reason_withholds(spaced, change):
+708:def test_stored_pairs_that_disagree_withhold_in_either_order():
+762:def test_spacing_of_a_stored_pair_in_the_bootstrap(spaced):
+2234:def test_hazard_paid_paths(tmp_path):
+2327:def test_hazard_pair_refusal(fn, gradient, unused):
+2353:def test_hazard_other_contrasts():
