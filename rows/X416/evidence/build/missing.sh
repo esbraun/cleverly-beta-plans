@@ -1,1 +1,0 @@
-git -C tmle ls-files -t -- 'tests/canonical/*/*.parquet' 'tests/canonical/*/*.jsonl' 'tests/canonical/*/*.gz' 'tests/canonical/*/*replicates*.csv' 'tests/canonical/*/settle.csv' | awk '/^S /{split($2,a,"/");print a[3]}' | sort -u
