@@ -4,7 +4,7 @@
 
 ## The rule
 
-- **Only the risk of one arm moves.** 2,496 estimates of 432 fits, under the head before the change (fee6d1a3) and under
+- **Only the risk of one arm moves.** 2,496 estimates of 312 fits, under the head before the change (fee6d1a3) and under
   this one ([parity3.py](evidence/build-review/parity3.py)): four laws of 1,000 rows, each in sample, in clusters of
   four, with weights (some zero), with five stacked folds and with repeated splits. 180 readings of `ey0` and `ey1`
   change. No `ey_obs`, `ate`, `rr`, `or`, `par` or `paf` does, to the last bit. No point, status or label changes, and
