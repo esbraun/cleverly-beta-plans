@@ -2,6 +2,10 @@
 
 ## Current state
 
+- **Now (2027-01-02):** attempt 4 is complete and the sealed gate has been opened, once. Three of six pairs are priced;
+  both forests and lasso regression ship unpriced ([result](calibration-result.md)). Two pieces are free to start: the
+  library change (`brief-costs.md`), and an amended plan for the three that missed, with new sealed designs.
+  The lines below describe the state before the run.
 - **Now (2027-01-01):** #1098 is on cleverly-tmle main with `COSTS` empty. Eric moved studies from the
   laptop to Google and approved the usage. The plan is rev 7.3: attempt 4 runs on one on-demand Google VM with
   whole cores (`plan-a1-rev7.md` section 12, brief `brief-calibrate-google.md`, launcher flag `--timing`),
