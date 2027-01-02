@@ -1,0 +1,2 @@
+git -C tmle log --oneline 283c6af01..HEAD -- src/cleverly/longitudinal src/cleverly/inference/cluster.py
+rg -n 'def (_follow_arms|_effective|_cluster_reference|assignment_matrix|is_held_node|node_present|followed_through|is_mtp|is_tilt|arms_vary_by_cluster|effective_clusters)\(|arms_of\[name\] =|for arm in _follow_arms|policy=plan.policy' tmle/src/cleverly/{longitudinal/{estimator,data,regimen,gformula},inference/cluster}.py

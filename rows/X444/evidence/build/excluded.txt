@@ -1,0 +1,5 @@
+tests/unit/test_canonical_line_endings.py
+tests/unit/test_canonical_runner_parity.py
+tests/unit/test_harness_failures.py
+tests/unit/test_lean_checkout.py
+tests/unit/test_study_seed_roots.py

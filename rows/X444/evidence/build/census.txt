@@ -1,0 +1,3 @@
+Counter({('D,F', False): 9884, ('D,S,F', False): 5800, ('D', False): 4969, ('D,S', False): 3105})
+decided J range 4 39
+deferred 7608 at or above 40 0
