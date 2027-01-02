@@ -87,7 +87,7 @@ REAL_CONFIG = {
     "discard_frac": 0.25,
     "discard_from": 8,
     "projection_h": 18.0,
-    "hard_h": 10.0,
+    "hard_h": 20.0,
     "restart_gap_s": 2 * 3600,
     "max_restarts": 2,
     "short_fit_s": 0.5,

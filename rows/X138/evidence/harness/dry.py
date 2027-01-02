@@ -197,7 +197,7 @@ f.multi_start = old
 cfg = h.run_config(q)
 passing = {w for w, s in h.SM.window_status(progress).items() if s == "pass"}
 r = Sim(out, {})
-r.clock0 = 36001
+r.clock0 = h.REAL_CONFIG["hard_h"] * 3600 + 1
 r.in_topup = True
 r.ledger = lambda ev: events.append(ev)
 events = []

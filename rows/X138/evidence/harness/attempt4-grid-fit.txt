@@ -1,0 +1,31 @@
+random_forest
+  classification
+  168
+  2
+  Forest(0.2043199,6.029132e-05,0.5530845,(3.943513e-07, 2.706744e-06, 8.369998e-06, 4.159645e-06),'log',(1.5, 1.14071, 1.0, 1.5),u=0.3024193)
+  0.040770065280262224
+    RF4|all: 20/20 converged; in-sample 0.086; LOCO 0.095; LTRO 0.131; score 0.131; free 12; cond 3.33e+01; at bound ['eb', 'ed']; pinned none
+MemberCost(cpu=Forest(0.2043199,6.029132e-05,0.5530845,(3.943513e-07, 2.706744e-06, 8.369998e-06, 4.159645e-06),'log',(1.5, 1.14071, 1.0, 1.5),u=0.3024193), h=0.04077007, wall_floor={2: (0.3544834, 0.0), 4: (0.3209205, 0.0)})
+worst grid 1.3018727831678643
+spent designs 22 [(1.442, 'engine|rare_survival_hazard'), (1.177, 'classification|sealed|n18000|s0-0-60-0|pi0.5|L64'), (0.859, 'engine|ipsi_treatment_first')]
+random_forest
+  regression
+  99
+  22
+  Forest(0.1715414,4.248354e-18,0.9857714,(1.354548e-06, 4.285007e-06, 8.873521e-06, 3.707927e-06),'log',(1.036328, 1.063595, 1.0, 1.5),u=0.0)
+  0.0
+    RF4|all: 20/20 converged; in-sample 0.105; LOCO 0.115; LTRO 0.158; score 0.158; free 10; cond 2.57e+01; at bound ['f1', 'ed']; pinned none
+MemberCost(cpu=Forest(0.1715414,4.248354e-18,0.9857714,(1.354548e-06, 4.285007e-06, 8.873521e-06, 3.707927e-06),'log',(1.036328, 1.063595, 1.0, 1.5),u=0.0), wall_floor={2: (0.8747409, 0.0), 4: (0.4703204, 0.0)})
+worst grid 1.3918540999500155
+spent designs 18 [(0.844, 'regression|sealed|n22000|s100-100-10-40|pi-|L200'), (0.861, 'regression|sealed|n70000|s120-30-10-20|pi-|L100'), (0.889, 'regression|sealed|n3500|s200-40-0-10|pi-|L-')]
+lasso
+  regression
+  112
+  1
+  LassoLinear(f0=0.02707402, a=9.219191e-07, b=4.536095e-08, g=1.045575e-10, d=2.119877e-07, e=5.087409e-07, kappa_min=1.25)
+  0.0
+    LB|all: 20/20 converged; in-sample 0.112; LOCO 0.121; LTRO 0.355; score 0.355; free 6; cond 5.83e+00; at bound none; pinned none
+   kappa extension: 4 cells in [1.25, 2), worst 1.149 -> adopted
+MemberCost(cpu=LassoLinear(f0=0.02707402, a=9.219191e-07, b=4.536095e-08, g=1.045575e-10, d=2.119877e-07, e=5.087409e-07, kappa_min=1.25), cpu_offset={2: 0.1196378, 4: 0.4566524}, wall_offset={2: 0.006096933, 4: 0.06232282})
+worst grid 1.9678788494077748
+spent designs 18 [(1.187, 'regression|sealed|n15000|s20-4-0-0|pi-|L-'), (0.848, 'regression|sealed|n45000|s30-10-0-20|pi-|L-'), (1.175, 'regression|sealed|n18000|s0-0-60-0|pi-|L64')]

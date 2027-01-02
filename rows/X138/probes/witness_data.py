@@ -93,7 +93,7 @@ def _survival(intercept: float, seed: int) -> tuple[pd.DataFrame, Any]:
 
 
 WITNESSES: dict[str, dict[str, Any]] = {
-    "ipsi": {"data": _ipsi, "route": "rows/X157/probes/ipsi_route.py:build", "options": {},
+    "ipsi": {"data": _ipsi, "route": "external-review/library-audit-2026-12-06/evidence/X137/x157-evidence/ipsi_route.py:build", "options": {},
              "threads_per_fit": None, "n_jobs": 1},
     "ate": {"data": _ate, "route": "point_tmle", "options": {"q_bounds": "law"},
             "threads_per_fit": 1, "n_jobs": 4},
