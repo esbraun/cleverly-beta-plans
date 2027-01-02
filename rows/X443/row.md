@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Keep a withheld mean difference withheld through derived estimates](scope.md)
-status: built, waiting for independent review; statistical
+status: in review, cleverly-tmle PR 1428; statistical
 owner: local builds (build)
-next: independent review of f96c9af7, then the pull request after X413
+next: merge PR 1428 when its CI is green, then close
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: independent review of f96c9af7, then the pull request after X413
 - 2027-01-02: Independent review of plan rev 1: clear to build, three minors. The repair divides by a power of two, one guard is enough, and one docs sentence goes.
 - 2027-01-02: Build started, with the three minors of the review.
 - 2027-01-02: [Built](build-report.md) on main 2552e5e6: nine lines of code. 906 records equal main byte for byte, and 2,196 near tests pass.
+- 2027-01-02: the independent [build review](build-review.md) is clear, 0/0/0. Joined with main and opened as cleverly-tmle PR 1428. X413 joins main after it or before it, whichever lands first.
