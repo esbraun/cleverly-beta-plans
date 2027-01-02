@@ -1,209 +1,280 @@
-# X418 Keep the longitudinal cluster cautions
-Rev 1, 2027-01-01
+# X418 One cluster line for panel fits
+Rev 2, 2027-01-02
 
-Close at S4. This is a decision record for review. No build or study launch.
+Ready for independent challenge. Hold the study for review. The proposed line
+is 20. Section 5 decides whether panels need 30 or 40 instead.
 
-## 0. Sources read
+## 0. Evidence
 
-Library anchors relative to src/cleverly at 4faa773c80325bf8725ae1c7e796cf79ff622021.
-CLAUDE.md and docs/architecture-invariants.md:33-51,421-434 separate validation
-from theory and protect cluster centring. X413 plan:83,98,280 and independent-plan-review-2.md:56-64
-explain why the earlier paired runs cannot retire a floor. The rev3 paired2.py
-excludes stochastic plans. X414 plan at bba0bdbc:34,57,72-73 preserves the live map.
-Read guide/cautions.md sections 1-5, science, early-challenge and studies rules.
-No new inference claim or external theorem. X396 plan and row absent at the plans pin.
+Library paths start at src/cleverly. BASE 4faa773c8 supplies the historical
+tables. Read the count code at X413 repair d78172a38. Review e8f692003,
+rows/X418/evidence/plan-review/{screen2.py,lines.py,lines.txt,floorless.py,floorless.txt}
+and the independent review give the larger check. X413 plan:97-98,237,
+build-answers-3.md answer 7 and guide/cautions.md sections 2,4 govern display
+and evidence. X414 independent review finding 3 assigns the deletion.
 
-## 1. Scope and user impact
+## 1. What changes
 
-BASE show.py, three binary decisions, 12 equal clusters, never mean 0.256044,
-95% interval [-0.076892,0.588980], experimental, no warning. The stored reason
-compares 12 with 40. Display is off. X413 owns replacing labels and printing.
-No refusal, change to values, widths, withholding or settings. No label work.
+Replace 628 lookup entries, 616 currently 40, by one panel threshold.
+At 25 effective clusters a plan with floor 40 loses its cluster caution at
+the proposed line. A mean at 15 with floor 12 gains one. A shown bootstrap
+range can become an interval or the reverse, with identical limits.
+No option, label work, new refusal or change to inference availability.
+S4. Point fits already use 20. Keep that safeguard even though the panels
+alone do not distinguish 20 from none. Point coverage reached .880 at 10
+(X413 evidence/groups/out-clusters.txt:39).
 
-Ordinary subset chosen for simple binary panels, one visit without censoring and
-two with censoring, both fold schemes and both size laws. First 96 screen fits,
-960 shown rows. 72 fits have a cluster mark, 60 have a sole one somewhere,
-54 change at 20. These are balanced design frequencies, not usage estimates.
+## 2. Exact rule
 
-## 2. Rule and theory
+Use the existing design reader on the reporting estimate. For clustered
+inputs take effective_clusters, falling back to float(n_clusters) only when
+absent. Compare the raw number K strictly below L. Emit one thin_data record
+with code few_clusters, count K, line L and place estimate.name. L is 20 for
+point fits and the single selected constant for every longitudinal call,
+including unmeasured designs and projections. No design lookup or rounding.
+Keep the separate design_df < 15 record at "design degrees of freedom"
+on point designs and longitudinal replicate designs. Never compare ordinary
+cluster reference df to 15. Neither record suppresses the other.
 
-1. Compare coverage without poor_overlap by effective count first. Hits/shown in
-the smoke, pooling correlated outputs descriptively. Below 20 versus at least 20
+Preserve per-estimate weights, positive masses, follow arms and centring.
+Do not substitute K_df, nominal size when K exists, follower count or fold count.
+Unclustered fits get no cluster count mark. Keep all other reasons and
+unavailable-reading notes. Derived results and repeated splits inherit the union
+by existing merge rules even if the final object has no K. Skip variance refits.
 
-| kind | low | high |
-|---|---:|---:|
-| always/never mean |209/238|464/498|
-| other static mean |106/119|242/267|
-| rule mean |237/262|502/535|
-| stochastic mean |156/172|290/309|
-| always versus never |105/111|224/242|
-| other static contrast |89/93|201/214|
-| rule contrast |211/223|451/484|
-| stochastic contrast |97/102|239/255|
-| identity projection, unchecked |82/90|136/150|
+Use the point bootstrap convention. For clustered resampling set below_floor
+from raw K < 10, cluster_floor 10 if below and None otherwise. For a derived
+bootstrap OR the input flags and its own comparison if available. Keep every
+independent diagnostic, withholding, boundary and hidden-variance condition.
+Below 10 describe a range. Otherwise describe an interval if eligible, with
+all inherited cautions including few_clusters below L. Retain cross-fit gaps.
+Never recompute a draw, quantile, acceleration or standard error for display.
 
-By half count below 12 and shift above one SE respectively, same columns
-
-| crossings | low | high |
-|---|---:|---:|
-| neither |1210/1320|2613/2804|
-| shift only |4/5|12/15|
-| half only |421/438|100/102|
-| both |194/259|144/179|
-| unavailable |82/90|136/150|
-
-Few clusters with many followers can miss. Many clusters with few followers
-can also miss. Counts overlap, different designs populate the bins, and
-neither independence nor a within-design effect is established.
-
-2. One line or none? Among 5362 shown rows, keep every other caution fixed.
-Today's 4053 marks leave 49 misses in 955 silent rows. At 20, remove 1983
-and add 42, leaving 139/2116. Capping instead leaves 143/2139. Removing
-all leaves 190/2823. Silence increases, but so does the number of unmarked
-misses. No evidence justifies the trade across every family.
-
-3. Remove zero entries. Keep the X413 merged rule unchanged for each estimate.
-On the clustered longitudinal design path use the estimate's effective count
-(nominal only if absent), strict less than its shipped floor or 40 if absent.
-Keep replicate df below 15 independent. No rounding, no substitution of a
-follower count, no suppression when another reason fires. Preserve unmeasured
-defaults, magnitude checks, inheritance and all existing bypasses. A diagnostic
-never clears a key. No estimator, identification, influence curve or remainder
-changes. No new estimated index, linear remainder or interval claim.
+No change to estimands, identification, influence curves, remainders or
+learner assumptions. No new index or linear remainder. This tests a measured
+caution. It makes no new guarantee for an interval.
 
 ## 2a. Early challenge
 
-1. Before designing a change, hold intervals and all other cautions fixed.
-An oracle deletes only sole marks on hits. Among ordinary fits 411 sole marks
-include 19 misses. At unchanged silent misses the oracle releases 392 hits.
-The cap releases 250 hits and eight misses. Its released coverage 250/258
-clears .90 pooled, so selective relief is possible in principle. Across the
-whole smoke it releases 1090 hits and 94 misses. A warning cannot repair coverage.
+1. Rev 1 compared counts with different denominators. Hold all noncluster
+marks fixed and compare truth inclusion among shown silent rows. The target
+is protection, not zero misses. At nominal .95 one expects 47.75 and 105.8
+misses on 955 and 2116 rows. We observed 49 and 139. A truth-only marker
+selects outcomes and cannot validate a rule. An ideal calibrated interval
+with the same silence patterns would cover .95 in both groups under conditional
+calibration. Newly silent rows actually cover 1090/1184, above .90 pooled.
 
-2. attack.py on the repair branch covers reversed order (0.533685 both),
-bounds (.48,1) adding limits_bind, independent rows (no cluster mark),
-variance refit (no readings), same-version serialization, derived difference
-0.038335 inheriting the mark, constant response 1 without interval and empty
-treatment level refused. Five folds in screen.py. Leave failed solves, trimming,
-bootstrap, bands, policy covariance, continuous shifts, learned rules, surveys,
-ratios, jackknife and replicate refits untouched. No evidence transfer to them.
+Repeat probes/screen.py 0 0 1 3 at the repair and pipe to probes/compare.py.
+Hits/shown after other cautions, old versus 20. A dash means no denominator.
 
-3. Hardest witnesses on d78172a38
-- Competing risk, design 20, equal 20, in sample, draw 1, never relapse at visit
-  one. Truth .300416, estimate .208054, followers 117.928, shift .1543 SE,
-  effective 20. Miss with only few_clusters. A strict 20 line loses it.
-- Design 4, five folds, unequal 20, draw 1. Projection terms s, r and q
-  miss at effective 17.0925 with only few_clusters and neither overlap count.
-  Removing every floor treats unavailable information as reassuring.
-- Zero one cluster's mass in attack.py. Effective 20 becomes 19, value
-  .538572 even scaling weights by 1000. Two splits on the original sample
-  each have 20, yet their report has no aggregate count and retains the mark.
-  Recomputing from nominal size or the aggregate alone loses information.
+| effective K | in sample old | at 20 | five folds old | at 20 |
+|---|---:|---:|---:|---:|
+| below 9 | - | - | 2/5 | - |
+| [9,15) | - | - | - | - |
+| [15,20) | 8/9 | - | 9/9 | - |
+| [20,30) | 9/9 | 106/117 | 8/9 | 315/338 |
+| [30,39.5) | 18/18 | 245/269 | 18/18 | 477/514 |
+| 39.5 up | 295/309 | 295/309 | 539/569 | 539/569 |
+| all | 330/345 | 646/695 | 576/610 | 1331/1421 |
 
-4. End without change when no matched evidence distinguishes safe silence from
-missing readings and pooled results would be the only justification. Met here.
+| family | old | at 20 |
+|---|---:|---:|
+| always/never means |203/216|382/410|
+| other static means |84/88|174/191|
+| rule means |174/182|397/423|
+| stochastic means |53/56|130/140|
+| always vs never |103/105|188/200|
+| other static contrasts |66/68|157/166|
+| rule contrasts |151/158|366/389|
+| stochastic contrasts |50/52|118/122|
+| identity projection |22/30|65/75|
 
-## 3. Code boundaries
+Without a line 2633/2823 cover. The larger review uses fresh keys, J of
+8,12,20,30,39 instead of 8,20,39,60, 40 draws instead of three. It reports
+.950 on 1830 silent rows vs .941 on 25855. Neither comparison proves
+equivalence. Rows share fits. No clear replicated weak family.
 
-No edits. _longitudinal_floors.py:58,233-282,351 and _inference_status.py:446-486,821-875,1088-1112
-compose historical, raised, unverified and inherited entries. longitudinal/estimator.py:6976,7222,7375-7410,8698
-stamps direct and projected results. The policy branch returns separately.
-inference/_readings.py:178-199 makes the comparison. inference/results.py:358-397
-handles derived status separately. Do not change cluster reference or df.
-On d78172a38 inference/_readings.py:106-117,178-200,225-234,286-305 collapses
-cluster-assigned mass, stores separate readings and refreshes parents.
-longitudinal/estimator.py:6339-6352,7367-7406,7582-7600,8683,18331-18408
-supplies counts and dependencies. inference/influence.py:3110-3117 retains df.
-Recheck after X385 positive-weight and constant-node guards (plan:31-36,125,
-branch b3db01331) and X396 hidden variance and repeats (b825d47a0,
-inference/influence.py:3044,4394). Neither branch was combined here.
+2. Direct and projected levels, contrasts, folds, splits, saved results,
+zero weights and refits get section 4 tests. Empty arms keep their refusal,
+constant outcomes and unconverged solves retain their numerical decisions.
+No transfer of a coverage claim to continuous shifts or learned rules.
+
+3. Hard inputs. In-sample competing risks release 140/162 hits, overall
+98/108 to 238/270, against .940 on 3584 in the review at K >= 20.
+Identity releases 43/45 yet totals 65/75 because retained rows include
+22/30 from the same small sample. The censored three-level
+three-visit five-fold design releases 1/2, only 11/13 overall at 20.
+Keep all three in the study. Individual misses cannot decide the line.
+
+4. Stop for numerical drift, broken controls or no safe line. No table
+returns as a fallback. Resolve any defect before applying section 5.
+
+## 3. Implementation in X414
+
+At inference/_readings.py:213-234 replace only the floor expression at 229.
+Keep inference/cluster.py:2065-2100 and longitudinal/estimator.py:6339-6352,
+7367-7406 computing and stamping K. Replace _with_floors by count stamping
+without floor metadata at callers :7214,8683. Preserve the separate policy
+route :7582-7600 and its reference choice. Preserve parent readings at
+:18331-18408 and inference/_readings.py:286-305. Keep replicate df handling
+in inference/influence.py:3110-3117. Use the bootstrap rule at
+inference/results.py:2887-2918,3166-3176,3198-3202,3246-3249.
+Do not change inferential family minima, cluster dominance, reference df,
+centring, status precedence for withholding or any separate resampling guard.
 
 ## 4. Tests
 
-No changed mathematical term. Preserve truth from tests/studies/few_cluster_longitudinal_designs.py:489-509
-and few_cluster_longitudinal_msm.py:164-201. The three nonzero witnesses above
-distinguish deletion, nominal substitution and treating missing counts as passes.
-Use stored parents with their own SE. A cumulative bias record has no overlap pair.
+Add test_panel_cluster_line_preserves_numbers to the X414 paired replay.
+Freeze merged X413 as reference and run identical inputs, folds, seeds and
+30 cluster resamples on both revisions. Include the five cases in floorless.py
+and both sides of 10 and L. Compare by key, exact with coincident NaNs, psi,
+curve, variance, SE, p, reference law and df, shown flags, withholding reasons,
+both CI ends, bootstrap draws, failures, SE, both limits and one-sided limits.
+Require actual finite limits in positive cases. Change one endpoint by one
+ulp and require the comparison to fail. Only the specified marks, related
+text and range metadata may differ after normalizing retired internal names.
+The review's five equal comparisons are preliminary evidence.
 
-## 5. Studies and failure ledger
+Test raw 19, nextafter(20,0), 20, 21 and the selected L similarly. Use
+25 clusters, five of size 100 and twenty of size 10, unit weights, no arm
+restriction. K=700^2/52000=9.423. Require the mark. Test df 14 and 15
+independently and both causes together. Pin bootstrap 9.999 and 10.
+Use probes/attack.py witnesses for reversed rows, a zero-mass cluster
+(20 to 19), weight scaling, binding limits, empty and constant cells,
+refit silence and same-version round trip. Check median and contrast
+propagation with only one marked parent. An unavailable overlap reading
+still prints "not checked" above L. Mutate to rounded K, nominal K,
+inclusive comparison and dropped split record. Each must fail its test.
 
-probes/inventory.py reads 759 committed tables, 426388 data lines from 253
-registrations. No named caution/count columns sought were present. Zero numerical
-or verdict moves by construction, zero X418 reruns or Recorded before entries
-(docs/development/method-benchmarking.md:680-705). Keep the existing MSM obligation
-in tests/canonical/reruns-pending.md:30. Never overwrite package_floor for a
-display experiment (tests/studies/evidence/red_cells.py:314-336). 209 recorded
-floors exceed 20. Of 628, 482 differ from the live value, 458 are unverified,
-616 live at 40. Other live values are 5 twice, 6 once, 7 and 8 three each,
-12 twice and 15 once. The lean checkout omits 15326 canonical files including
-both studies' audit, look, lost and moment data. No draw-level recount from them.
+## 5. One confirming study
 
-Exhaustive index by physical line of tests/canonical/few_cluster_longitudinal_SUFFIX/point-floors.csv.
-Read family, design, kind, floor and reds on that line. Red means owned rows
-including open partners, not independent confirmed coverage failures.
-Raised is the original route. Replay is additional evidence. Pending is the
-unverified mask. Categories overlap. Every other line retains its record too.
-Keep properties.csv, property-not-decided.csv, property-unreadable.csv and both
-method-evidence pages visible (tests/studies/few_cluster_longitudinal_record.py:6-17,572-607).
+Commit and review the declaration before drawing. No existing committed
+summary pairs both overlap counts with silent coverage. Use the merged
+X413 readers before X414 deletes metadata. No learner gate. No external
+comparator. Use exact law truths from tests/studies/few_cluster_longitudinal_designs.py:489-509
+and few_cluster_longitudinal_msm.py:164-201. The fitted algorithm stays fixed.
+
+probes/confirm.py uses clustered_panel_laws.py:119-142,298-339, indices
+0,5,8,10,11,12,20 for all direct levels and reported reference differences
+including stochastic plans. Indices 10 and 11 already have three visits
+and three levels, without and with censoring. Include survival and competing
+risks at every reported horizon and cause. Index 4 fits each projection
+link separately. Estimated mechanisms, automatic bounds, in sample and five
+folds, J=20,30,40, size 40 or independent uniform integers 10 through 70.
+1000 draws per cell, 120 cells, 120000 fits. Fresh fixed streams by mode,
+cell and replicate. No retry after a refused fit. Retain losses, withholding,
+K, separate follower and standardized shift readings per parent, other marks
+and unchecked notes. Unavailable is distinct from zero.
+
+For each design, family, link, nominal J and exact target name pool only
+the two size laws. Each of 804 targets has 2000 requests. Replay L=20,30,40
+on the same rows. Silent means finite shown interval with no other caution
+and K >= L. Keep df marks. A missing overlap note does not become a caution.
+Report lost, withheld, shown, hits, silent, silent misses and verdict for
+each line. A missing effective count on a shown row, broken accounting or
+unexpected error stops the study. No shown interval fails that target.
+
+For n silent and m silent misses, n >= 1000 requires the one-sided exact
+95% lower coverage limit at least .87, beta quantile .05 with shapes n-m
+and m+1, zero for no hits. Below 1000 require m <= 80 (.04 of requests).
+This second gate bounds joint loss only. Call conditional coverage inconclusive.
+At 999,1000,2000 the last passing m is 80,112,234. Preserve this discontinuity.
+
+probes/gate.py size checks both sides of each boundary and rejects 150 misses
+in 999 or 1000, nominal substitution, dropped df and hidden overlap marks.
+These fixed controls have deterministic power one against their mutations.
+At true .85 the conditional gate rejects with probability .999708 at 1000
+and .999988 at 2000. At .90 it passes with .904592 and .994130 respectively.
+
+Sizing assumes independent draws, each size law at least .95 conditionally
+covered when silent per candidate and at least .01 chance of showing.
+Conditional on the silent indicators, misses are dominated by Binomial(n,.05).
+The maximum failure chance through 999 is .000019791 at 999 and from
+1000 to 2000 at most 2.66e-15 by enumeration. Add .99^2000 for no show.
+Union bound over all three readings and 804 targets gives at least .95226
+joint pass probability, without independence across targets. This is a
+design calculation, not a forecast. At .94 the short branch can fail with
+probability .00428 per target. Ten smoke targets had no show in six draws.
+Check availability in review. No SE calibration claim.
+
+Select the smallest candidate passing every target. Thus failure at 20
+with a clean 30 selects 30, failure at both requires a clean 40. Evaluate
+each candidate on actual K even for unequal clusters at higher nominal J.
+If all fail, stop and refer the failed targets to the owner. Do not build
+a table. Diagnose every red before acting, including earlier lines that
+lost. A defect needs a fix and fresh declaration. Publish all failures,
+retain prior evidence and require review before shipping. No extra looks,
+relabeling or selective reruns. Do not narrate undercoverage from a pilot.
+
+Timed smoke on repair source, three disjoint draws per cell, 360 fits in
+100.126 CPU seconds excluding imports. Seconds per fit .301 plain, .227
+identity, .222 log, .226 logit. At 20 the three projection groups cover
+72/75, 70/71, 71/75. In-sample competing risks release 196/216 here.
+One Google study, 9.27 CPU-hours projected plus startup. See runner brief.
+
+### Preserve the evidence
+
+Rev 1 probes/inventory.py at BASE found 253 registered studies, 759 tables,
+426388 data lines, no paired caution columns. No numerical change or reason
+for an X418 rerun under docs/development/method-benchmarking.md:680-705.
+The MSM obligation at tests/canonical/reruns-pending.md:30 stays separate.
+The lean checkout omitted 15326 canonical files, including audit, look,
+lost and moment data. Cannot reconstruct old silent coverage.
+
+All keys with owned reds and all additional raises, indexed by physical
+line in tests/canonical/few_cluster_longitudinal_SUFFIX/point-floors.csv.
+Keep all 50541 owned rows including undecided partners, plus properties.csv,
+property-not-decided.csv and property-unreadable.csv beside each table.
+A red need not mean poor coverage of shown intervals.
 
     few_cluster_longitudinal_designs
     red 384 2-225 256-262 267-268 272-277 280-285 291-292 296 298-301 304-310 312-318 320-326 328-334 336-342 344-350 352 354-360 362-368 370-376 378-384 386-392 394-399 402-449
     raised 320 32-39 48-54 56-62 72-77 80-94 96-112 114-118 120-127 130-144 146-162 165-168 170-225 256-262 272-277 280-285 296 298-301 304-310 312-318 320-326 328-334 336-342 344-350 354-360 362-368 370-376 378-384 386-392 394-399 402-449
-    pending 360 2-39 41 43-177 191 207 209 211 215 223 225-231 234-401 431 433 439 447 449
-    below40 4 40 42 232-233
     replay 3 217 417 441
     few_cluster_longitudinal_msm
     red 180 2-181
     raised 139 4 7 15 17-19 21-28 32-52 56-91 94 105 107-109 113-118 122-142 146-181
-    pending 98 2-14 17-34 41-43 50-53 59 61-64 71-73 92-104 107-124 128-129 131-133 140-143 149-154 158-163
-    below40 8 15-16 54-55 105-106 144-145
     replay 65 2-16 20-25 29-31 38-40 47-49 53-55 59-61 68-70 98-104 106 110-112 119-121 128-130 137-139 143-145 150-151 160
-
-Keep the earlier binary arm failure at 11 and its inherited protection
-(_inference_status.py:459-466). docs/technical-reference/method-evidence/few-cluster-longitudinal-designs.md:201-215,357-362
-gives 39 equal clusters, 3000 draws, stochastic means at three visits with three levels each.
-Censored in sample, plain in sample and plain cross-fitted lose .231, .063,
-.104 respectively, all-draw coverage .710, .879, .851. Withholding alone
-decides 28 of 81 original 40s. The sibling few-cluster-longitudinal-msm.md:3-10
-records 65 later raises. Preserve the 50541 owned rows across both studies.
-
-Smoke on repair source over BASE, estimated mechanisms, public whole fits,
-no dropped-plan retry. tests/studies/clustered_panel_laws.py:119-142,298-339
-defines indices 0,5,8,10,11,12,20,4, 40 per cluster or uniform 10 to 70.
-J=8,20,39,60, in sample or five folds, three fresh draws per cell. Design 4
-uses an identity projection. One refused fit (10, unequal 8, five folds, draw 0)
-cost 11 rows. Of 5941 returned, 579 lacked usable intervals. No calibration
-claim from three draws. Timing 108.07 CPU seconds for 384 fits excluding imports.
-
-No new threshold, gated study, comparator or calibration power claim. Conditional
-Google diagnostic only if reopened for silent misses, runner-brief-coverage.md.
-Same grid plus 30 and 40 clusters and log and logit projections, 3000 fresh
-draws per cell, 56.3 CPU-hours extrapolated. Compare each named target within
-family, size law and count band, tabulate both flags, missing, lost and withheld.
-Report all-draw hits over requests separately. A cell below .90 shown coverage
-without other marks in the band losing protection triggers diagnosis, never
-deletion. Insufficient, unchecked or discordant cells keep protection. Even
-unanimous reassuring results only justify proposing a registered threshold
-study for those exact keys after review. No result removes a floor here.
-Diagnose every red before any rerun. No extra looks, pooled rescue or weakened law.
 
 ## 6. Plots and assessment
 
-All unchanged. No result, method, engine, option, target, support key, matrix
-entry or capability added. No plot or assessment input changes.
+No new class, method, engine, target, option, support key or plot matrix
+entry. Preserve numerical inputs to all plots and assessments. Check every
+summary, export, assessment and plot annotation uses the same caution and
+bootstrap description. Preserve saved results as saved. No migration.
 
-## 7. Docs
+## 7. Documentation
 
-Keep both evidence pages and failure links. No roadmap entry at BASE.
-Suggested X413 reading note only if needed. A cluster caution can reflect
-limited evidence for this design even when many people follow the plan.
+Update docs/user-guide/reading-output.md, docs/user-guide/inference.md and
+docs/technical-reference/{inference,longitudinal-tmle}.md with the selected
+line, raw count, separate df check and range rule. Show the count, explain
+that intervals can be too narrow and suggest CoverageStudy. Keep the two
+few-cluster-longitudinal-{designs,msm}.md evidence pages as history.
+Designs:201-215,357-362 records .231, .063 and .104 newly withheld at 39
+and 28 of 81 floors set by withholding alone. MSM:3-10 records 65 raises.
+Link the new study and every failed target from the evidence index. Explicitly
+limit validation to simulated routes. No X418 roadmap entry at BASE.
 
-## 8. Order
+## 8. Order and owners
 
-Close without code. Preserve X413 and X414 boundaries. Any reopening waits for
-the merge, refreshed counts and independent challenge before implementation.
+X413 merges first, retaining every floor and its panel bootstrap convention.
+Recheck X385 positive-mass and X396 repeated-variance joins before freezing
+the study revision. Challenge this amendment and review the declaration and
+runner brief before launch. Keep the result and independent reading together.
+
+X414 finding 3 supersedes its plan:34. Other cleanup can proceed. Only after
+an accepted result implement section 3 and delete _longitudinal_floors.py,
+FLOORS, MODEL_FLOORS, raises, masks, magnitude tables and all lookup-only
+code (_inference_status.py:446-486,821-875,1025-1112, longitudinal/estimator.py:6976,7076,7143,8581).
+Remove retired fields, accessors and exports. Keep live counting and guards.
+Move the frozen pre-cut map and historical reasons into study-only evidence.
+Redirect tests/studies/evidence/red_cells.py:314-336 and historical record
+tests there. Check equality on all 628 keys before deleting runtime tables.
+The paired replay allows only section 4 differences. Review the build again.
 
 ## 9. Questions
 
-Is reduced warning volume enough? No. Are all 628 demonstrated failures? No.
-Should missing overlap counts clear a floor? No. Retain S4.
+Why a common line? The simpler warning has similar measured coverage and
+the same interpretation as point fits. Do missing overlap counts certify
+adequacy? No. Should untested panels get special thresholds? No. Use the
+same caution convention without claiming validation beyond the tested laws.

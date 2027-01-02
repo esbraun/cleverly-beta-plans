@@ -1,9 +1,12 @@
 # X423 — Zero observation weights in DR-TMLE and Riesz TMLE
-Rev 1, 2027-01-01
+Rev 2, 2027-01-01
 
 ## 0. Sources read
 
-Library f53face3e2e2b3bfe2810f4562e5e466f2764da6. Code anchors start at src/cleverly.
+Library 7d97554d4cc1d2748c5d7be7a75b3e758620530b. Updated after independent review.
+Merged X372 changed hazard working-model checks and X379 the parametric learner. Neither edited the planned functions.
+Unmerged X421 adds positive_rows and shifts targeting below build_submodel by five lines, TMLE._stop_context to 11881 and node_stop_context to 5254. No study registry change.
+Battery at d03e08fc926fbccc60215741d5f009a46d741ba5 in scratch only. Code anchors start at src/cleverly.
 CLAUDE.md, docs/architecture-invariants.md:33,887,1099 and data/weighting.py:138-153 give the independent checks, nested stages and tilt.
 docs/technical-reference/dr-tmle/theorem.md:24-83,144,582-606 and targeting.md:192-205 give the corrections, conditions and exits.
 docs/technical-reference/riesz-tmle.md:5-11 gives the moment identity. Use the algebra below, with no new literature claim.
@@ -15,7 +18,7 @@ X415 tests/unit/test_estimator_invariances.py at 448c5bcc1 gives the matched com
 
 S3. Keep the estimate and existing inference wherever the corrected fit supports them. No new option, status, caution, learner or label work. The empty-training error text is in §4.
 Correct DR stopping and bounded tilt selection, direct representer training, and Riesz checks. Keep outer splitting, schema, user functions, variance and storage alignment.
-No promise across different splits, weight-sensitive learner regularization or different bootstrap samples. Leave AdaptiveIPTW and X429 alone.
+No promise across different splits, weight-sensitive learner regularization or different bootstrap samples. Leave AdaptiveIPTW and X429 alone. AdaptiveIPTW carries no second array, so clipping only a zero-weight row cannot change a contributing prediction.
 
 ## 2. Rule and theory
 
@@ -30,7 +33,7 @@ For the stall comparison only multiply both joint likelihoods by k/n before appl
 For bounded mechanism solves reached from DR, take the bounded branch iff a positive observation's plain tilt is strictly outside the bounds.
 On the plain branch keep every carried prediction plain. On the bounded branch keep the existing full-array truncation and carry.
 Use positive observations for the pinned fraction, retaining the existing scoring mask. Never use an arm-multiplied loss weight to infer eligibility.
-For declared DR stops take the current n-row score contributions on positive rows times k/n, then the existing unit aggregation and thresholds.
+For declared TMLE stops, including DR, collaborative and longitudinal solves, take the current n-row score contributions on positive rows times k/n, then the existing unit aggregation and thresholds.
 Count a cluster once iff it has a positive row. Do this for joint ratios too. Keep the original score, span and whitening.
 For the unit-weight arm exception test the positive weights times k/n with the existing tolerance. If it applies, center the arm prediction over those k rows and add its span-scaled deviation after rescaling the score part. Keep all other columns score-only.
 Retain the existing scaled_var minimum of two units. Never use the positive unit count in reported variance.
@@ -88,12 +91,13 @@ Other routes and untested guards are build gates in §4. The prototype tests the
 
 ## 3. Code
 
-- estimators/tmle.py:11692-11754 dispatches estimators/targeting.py:2217,2814,2906,3224. Scale stall at :2838. Preserve :3188 and :3758.
+- estimators/tmle.py:11701-11763 dispatches estimators/targeting.py:2222,2819,2911,3229. Scale stall at :2843. Preserve :3188 and :3758.
 - Add private optional observation mask to fluctuation/mechanism.py:644,814 and pass through :851. None keeps old behavior including estimators/iptw.py:1668.
-  Pass from estimators/targeting.py:1956,1959,2039,3392,3395,3468 using observation weights before arm restriction. Apply at mechanism.py:732,792.
-- Override estimators/tmle.py:11872 in estimators/drtmle.py:627 to attach the optional positive mask only on ruled DR fits with zeros.
+  Pass from estimators/targeting.py:1961,1964,2044,3397,3400,3473 using observation weights before arm restriction. Apply at mechanism.py:732,792.
+- Attach positive_rows(data.weights) in estimators/tmle.py:11891. DR and collaborative inherit this.
+  Add the same mask in longitudinal/sequential.py:5274 (retain at :5098), msm.py:790 (tile like subject), estimator.py:4953.
   Extend fluctuation/_score.py:633,655 to carry and subset it. Share the rescaled unit calculation at :741,822. Handle arm centering at fluctuation/iterative.py:892-902.
-  Keep _basis.py:182-202,238-258 on full score arrays until aggregation. Restrict pinned diagnostics at iterative.py:839,1072,1463,1558 to observed positive rows for these engines via a private mask. Leave other methods unchanged.
+  Keep _basis.py:182-202,238-258 on full score arrays until aggregation. Restrict pinned diagnostics at iterative.py:839,1072,1463,1558 where positive rows are available locally. Do not thread extra arguments solely for failure diagnostics.
 - Add optional positive mask to riesz/direct.py:226 from riesz/engine.py:354,428,619. Align :298 and direct.py:265-283,663-674,732.
   Use identical ordered T for lazy support :443-465 and solver source. Keep digest protection and full evaluation :470. dictionary.py:145,213,550-579 consumes the corrected masks.
 - riesz/longitudinal.py:426,481 pass E to :260,296, preserving structural at_risk for :486. At :1030 restrict the existing pooled support description to positives, retaining per-node E for actual fitting.
@@ -107,9 +111,9 @@ Other routes and untested guards are build gates in §4. The prototype tests the
 
 ## 4. Tests
 
-Remove only X415:359-360 and the corresponding signature branch :1120-1130. Keep both cells including Zdefault. Remove :568 penalty compensation for both dictionaries, use .75 on both sides.
+In a scratch copy remove only X415:359-360 and the corresponding signature branch :1120-1130. Keep both cells including Zdefault. Remove :568 penalty compensation for both dictionaries, use .75 on both sides.
 Run pytest -q tests/unit/test_estimator_invariances.py (about 90 seconds). Preserve :1001 tolerance.
-Add the following to test_reduction_alternation, test_drtmle_missing, test_stopping_rule, test_riesz_direct, test_riesz_longitudinal and test_riesz_persistence in tests/unit.
+Reproduce the three longitudinal errors on BASE and test all three, plus ordinary one-step TMLE under both declared rules. Add the following to test_reduction_alternation, test_drtmle_missing, test_stopping_rule, test_riesz_direct, test_riesz_longitudinal and test_riesz_persistence in tests/unit.
 - Compare positive fits to BASE bytewise including curves, ordered warnings and statuses. Run §2a, assert discrete decisions exactly. For matched clustered points require absolute gap <=1e-8 on these fixtures.
   Recompute intervals from mapped full arrays with existing design rules. Test folds, repeats, bootstrap refits, cached retarget, saved reload and aligned contrasts. Never demand deletion equality across redrawn folds.
 - Flip each absolute test separately with relative .5 and absolute 4e-6 at 240 versus 300. Exercise both orders, projection, strata, MAR, multiple arms, cap and closing.
@@ -154,4 +158,4 @@ X413 be5b42774 receives corrected convergence for not_solved and effective rows 
 ## 9. Open questions
 
 Change outer folds or use weighted ranks? No. Both change the comparison beyond zero exclusion.
-Extend shared solver changes to other estimators? No. Keep optional internal context local to these engines. Return any ordinary loss of inference for owner decision.
+Use the shared declared stopping context on all listed routes. Return any ordinary loss of inference for owner decision.

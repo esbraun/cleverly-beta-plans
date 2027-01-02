@@ -1,0 +1,8 @@
+Fxx                                                                      [100%]
+=================================== FAILURES ===================================
+_______________________ test_invariance[dose_response-Z] _______________________
+[XPASS(strict)] X421 dose edges
+=========================== short test summary info ============================
+XFAIL test_estimator_invariances.py::test_invariance[drtmle-Z] - X423 stopping
+XFAIL test_estimator_invariances.py::test_invariance[direct_ate-Zdefault] - X423 empirical dictionary
+1 failed, 2 xfailed in 10.87s
