@@ -1,0 +1,3 @@
+FAILED tests/unit/test_capability_row_sweep.py::test_shown_interval_has_reading[blip_projection]
+FAILED tests/unit/test_capability_row_sweep.py::test_shown_interval_has_reading[blip_projection_censored]
+2 failed, 4073 deselected in 1.66s
