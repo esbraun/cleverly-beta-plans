@@ -1,8 +1,11 @@
+added [557, 643, 169, 11003, 60001] intersection with grid []
+added [557, 643, 169, 11003, 60001] intersection with spent []
+added [557, 643, 169, 11003, 60001] intersection with prior tests []
 [146, 166, 199, 265, 398, 488, 500, 555, 560, 666, 700, 888, 1000, 1331, 1400, 2000, 2500, 3318, 3500, 4500, 5000, 7000, 7163, 8499, 8695, 9000, 10000, 15000, 18000, 22000, 30000, 45000, 70000, 90000] set()
-distinct n old,new, common 34 26 set()
+distinct n old,new, common 34 31 set()
 engine n {'ate_binary_outcome_20k': 17101, 'ipsi_outcome_last': 7901, 'ipsi_treatment_first': 8501, 'ipsi_treatment_last': 8001, 'longitudinal_censoring': 8002, 'rare_survival_censoring': 6501, 'rare_survival_hazard': 3001, 'ate_outcome': 3901}
-('random_forest', 'classification') grid ordinary, triples, records, h, added, heavy added, h 168 4 510 1.8537820612491667 8 0 0.06480673198977074
-extra estimates [ 0.968  0.968  1.588  1.588 12.734 12.734 23.393 23.393]
+('random_forest', 'classification') grid ordinary, triples, records, h, added, heavy added, h 168 4 510 1.8537820612491667 9 1 0.0823445326720543
+extra estimates [ 0.968  0.968  1.588  1.588 12.734 12.734 23.393 23.393 63.086]
 2301 0 0 48 0 33 0.5 level/row 1.6305 in
 2301 0 0 48 0 128 0.5 level/row 1.6305 in
 2301 0 0 48 0 255 0.5 level/row 1.6305 in
@@ -18,9 +21,11 @@ extra estimates [ 0.968  0.968  1.588  1.588 12.734 12.734 23.393 23.393]
 27001 40 40 16 24 64 0.05 rare mix 27.3568 OUT
 42001 0 10 0 32 0 0.35 long dense 50.8115 in
 751 8 8 0 8 0 0.3 small floor 0.3828 in
+60001 0 0 24 0 96 0.5 long mid 40.4207 in
 12101 0 0 0 180 0 0.025 rare dense 51.6509 in
-('random_forest', 'regression') grid ordinary, triples, records, h, added, heavy added, h 99 4 279 4.1305693139180555 8 2 0.18544365307083252
-extra estimates [  2.919   2.919   9.173   9.173  47.381  47.381 154.879 154.879]
+11003 0 0 96 0 96 0.04 rare mid 11.5833 OUT
+('random_forest', 'regression') grid ordinary, triples, records, h, added, heavy added, h 99 4 279 4.1305693139180555 9 3 0.25239912020077016
+extra estimates [  2.919   2.919   9.173   9.173  47.381  47.381 154.879 154.879 240.99 ]
 2301 0 0 48 0 33 0.5 level/row 7.4549 in
 2301 0 0 48 0 128 0.5 level/row 7.4549 in
 2301 0 0 48 0 255 0.5 level/row 7.4549 in
@@ -36,6 +41,7 @@ extra estimates [  2.919   2.919   9.173   9.173  47.381  47.381 154.879 154.879
 27001 40 40 16 24 64 0.05 rare mix 201.9769 in
 42001 0 10 0 32 0 0.35 long dense 221.543 in
 751 8 8 0 8 0 0.3 small floor 0.7267 in
+60001 0 0 24 0 96 0.5 long mid 153.5704 in
 ('lasso', 'regression') grid ordinary, triples, records, h, added, heavy added, h 112 4 372 0.06811277586 12 0 0.005563563752745554
 extra estimates [0.276 0.382 0.489 0.186 0.247 0.308 0.323 0.45  0.576 0.216 0.288 0.359]
 501 0 64 0 256 0 0.5 coded dense edge 0.269 in
@@ -53,7 +59,10 @@ extra estimates [0.276 0.382 0.489 0.186 0.247 0.308 0.323 0.45  0.576 0.216 0.2
 751 8 8 0 8 0 0.5 small floor 0.0288 in
 15301 16 20 12 112 200 0.5 wide 0.1991 in
 42001 0 10 0 32 0 0.5 long 0.1542 in
-gated [23, 16, 16] hours grid, tests 6.308278099840571 1.4300764400062895
+557 285 0 0 70 0 0.5 mixed edge 0.5255 in
+643 285 0 0 70 0 0.5 mixed shoulder 0.3316 in
+169 85 0 21 0 0 0.5 mixed narrow 0.0682 in
+gated [25, 17, 19] hours grid, tests 6.392771367652792 1.6029096391283904
 state panel hist_gradient_boosting 0 20 10.943528413 0.5879193620000001
 state panel hist_gradient_boosting 1 20 11.137488658 0.596556066
 state panel lasso 0 20 10.283848996 0.524043664
@@ -61,59 +70,90 @@ state panel lasso 1 20 10.273689983 0.523045156
 state panel random_forest 0 20 13.42004983 0.858749579
 state panel random_forest 1 20 12.625119991 0.7610369889999999
 ('random_forest', 'classification') triplicate cells, pooled log sd 157 0.008918016678686191
+sd factor pass 0.008918016678686191 1.45 0.9999996120739061
+sd factor pass 0.008918016678686191 1.55 3.444220044967087e-185
+sd factor pass 0.008918016678686191 1.7 0.0
 sd err, pass + and - 0.008918016678686191 0 1.0 1.0
 sd err, pass + and - 0.008918016678686191 0.1 1.0 1.0
 sd err, pass + and - 0.008918016678686191 0.2 1.0 1.0
 sd err, pass + and - 0.008918016678686191 0.3 1.0 1.0
+sd factor pass 0.05 1.45 0.0148449768818427
+sd factor pass 0.05 1.55 2.0255786695614433e-20
+sd factor pass 0.05 1.7 2.171261131342198e-99
 sd err, pass + and - 0.05 0 1.0 1.0
 sd err, pass + and - 0.05 0.1 1.0 1.0
-sd err, pass + and - 0.05 0.2 1.0 0.99999878
-sd err, pass + and - 0.05 0.3 0.9996948 0.17778384
+sd err, pass + and - 0.05 0.2 1.0 0.99999867
+sd err, pass + and - 0.05 0.3 0.99966826 0.15299088
+sd factor pass 0.1 1.45 0.00010962172453561351
+sd factor pass 0.1 1.55 2.1674639012876665e-13
+sd factor pass 0.1 1.7 1.8600466302026643e-38
 sd err, pass + and - 0.1 0 0.99999991 0.99999991
-sd err, pass + and - 0.1 0.1 0.99993611 0.99987525
-sd err, pass + and - 0.1 0.2 0.98880623 0.92431229
-sd err, pass + and - 0.1 0.3 0.68139851 0.00228547
+sd err, pass + and - 0.1 0.1 0.99993056 0.9998644
+sd err, pass + and - 0.1 0.2 0.98783881 0.91800796
+sd err, pass + and - 0.1 0.3 0.65904387 0.00134686
 ('random_forest', 'regression') triplicate cells, pooled log sd 76 0.00453773364158199
+sd factor pass 0.00453773364158199 1.45 1.0
+sd factor pass 0.00453773364158199 1.55 0.0
+sd factor pass 0.00453773364158199 1.7 0.0
 sd err, pass + and - 0.00453773364158199 0 1.0 1.0
 sd err, pass + and - 0.00453773364158199 0.1 1.0 1.0
 sd err, pass + and - 0.00453773364158199 0.2 1.0 1.0
 sd err, pass + and - 0.00453773364158199 0.3 1.0 1.0
+sd factor pass 0.05 1.45 0.05710499231319945
+sd factor pass 0.05 1.55 4.0593210253211694e-14
+sd factor pass 0.05 1.7 8.108942099098301e-68
 sd err, pass + and - 0.05 0 1.0 1.0
 sd err, pass + and - 0.05 0.1 1.0 1.0
-sd err, pass + and - 0.05 0.2 1.0 0.99999915
-sd err, pass + and - 0.05 0.3 0.99978768 0.30073636
+sd err, pass + and - 0.05 0.2 1.0 0.9999991
+sd err, pass + and - 0.05 0.3 0.99977441 0.27897967
+sd factor pass 0.1 1.45 0.002028288407003103
+sd factor pass 0.1 1.55 2.4459483033845212e-09
+sd factor pass 0.1 1.7 2.2043279413091228e-26
 sd err, pass + and - 0.1 0 0.99999994 0.99999994
-sd err, pass + and - 0.1 0.1 0.99995556 0.99991321
-sd err, pass + and - 0.1 0.2 0.9921997 0.94672038
-sd err, pass + and - 0.1 0.3 0.76578202 0.01454675
+sd err, pass + and - 0.1 0.1 0.99995278 0.99990779
+sd err, pass + and - 0.1 0.2 0.99171421 0.94348627
+sd err, pass + and - 0.1 0.3 0.75311577 0.01116706
 ('lasso', 'regression') triplicate cells, pooled log sd 116 0.03923125574438024
+sd factor pass 0.03923125574438024 1.45 0.1406839819850963
+sd factor pass 0.03923125574438024 1.55 2.8011298881856864e-19
+sd factor pass 0.03923125574438024 1.7 2.6206820782275052e-111
 sd err, pass + and - 0.03923125574438024 0 1.0 1.0
 sd err, pass + and - 0.03923125574438024 0.1 1.0 1.0
 sd err, pass + and - 0.03923125574438024 0.2 1.0 1.0
-sd err, pass + and - 0.03923125574438024 0.3 0.99999916 0.59636714
+sd err, pass + and - 0.03923125574438024 0.3 0.999999 0.54128068
+sd factor pass 0.05 1.45 0.040775607435476396
+sd factor pass 0.05 1.55 1.0788903966596862e-15
+sd factor pass 0.05 1.7 1.0372923238233475e-75
 sd err, pass + and - 0.05 0 1.0 1.0
 sd err, pass + and - 0.05 0.1 1.0 1.0
-sd err, pass + and - 0.05 0.2 1.0 0.99999915
-sd err, pass + and - 0.05 0.3 0.99978768 0.30073636
-sd err, pass + and - 0.1 0 0.99999994 0.99999994
-sd err, pass + and - 0.1 0.1 0.99995556 0.99991321
-sd err, pass + and - 0.1 0.2 0.9921997 0.94672038
-sd err, pass + and - 0.1 0.3 0.76578202 0.01454675
+sd err, pass + and - 0.05 0.2 1.0 0.99999899
+sd err, pass + and - 0.05 0.3 0.99974787 0.24007437
+sd factor pass 0.1 1.45 0.0009779607811957096
+sd factor pass 0.1 1.55 2.373140349782361e-10
+sd factor pass 0.1 1.7 2.112701361569203e-29
+sd err, pass + and - 0.1 0 0.99999993 0.99999993
+sd err, pass + and - 0.1 0.1 0.99994722 0.99989694
+sd err, pass + and - 0.1 0.2 0.99074394 0.93705115
+sd err, pass + and - 0.1 0.3 0.7284083 0.00658089
 panel seconds/window 68.683725871
-windows, hours, cores*h, USD 16 9.22139332149575 36.885573285983 3.3473657757029573
-windows, hours, cores*h, USD 19 9.311963093054915 37.24785237221966 3.3802426027789343
-windows, hours, cores*h, USD 22 9.402532864614082 37.61013145845633 3.4131194298549117
-family lower bound both readings sd .10 at truth 0.9999995840480915
+windows, hours, cores*h, USD list and realized 16 9.478719788430071 37.914879153720285 3.4407752832001157 3.8067147744699086
+windows, hours, cores*h, USD list and realized 18 9.539099636136182 38.15639854454473 3.462693167917434 3.8309637092916398
+windows, hours, cores*h, USD list and realized 19 9.569289559989238 38.277158239956954 3.4736521102760936 3.843088176702506
+windows, hours, cores*h, USD list and realized 22 9.659859331548406 38.63943732619362 3.506528937352071 3.879461578935103
+family lower bound both readings sd .10 at truth 0.9999995386715197
 single bad cell 1.70, power sd .10 0.9690414256378328
 two marginal readings, union lower bounds at sd .10
-23 0.1 [0.999872, 0.99975]
-23 0.2 [0.977492, 0.842858]
-23 0.3 [0.239147, 0]
-16 0.1 [0.999911, 0.999826]
-16 0.2 [0.984342, 0.890684]
-16 0.3 [0.470711, 0]
+25 0.1 [0.999861, 0.999729]
+25 0.2 [0.975534, 0.829194]
+25 0.3 [0.172986, 0]
+17 0.1 [0.999906, 0.999816]
+17 0.2 [0.983363, 0.883852]
+17 0.3 [0.43763, 0]
+19 0.1 [0.999894, 0.999794]
+19 0.2 [0.981406, 0.870187]
+19 0.3 [0.371469, 0]
 old grid nonfiller actual wall h 9.909494985991111
 old window count 25
 window ceiling by block without overrun, balanced 18
-ordinary grid, triples, test, thread, planned records 407 12 55 6 1424
+ordinary grid, triples, test, thread, planned records 409 12 61 6 1444
 ten hour allowance at listed price 3.63 at attempt4 realized rate 4.016064257028113

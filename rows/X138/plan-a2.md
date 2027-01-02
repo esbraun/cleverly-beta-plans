@@ -1,19 +1,17 @@
 # X138 A2 — pricing the two forests and linear lasso
-Rev 1, 2027-01-02
+Rev 2, 2027-01-02
 
 ## 0. Sources and precedence
-
 Read calibration-result.md:3–56 first. This amends plan-a1-rev7.md §§2–4,11–12 over plan-a1-rev6.md §§2–5.
 Everything else stands, including 1.5× on BOTH raw and adjusted times, SPREAD 3, windows, exclusions,
 restarts, top-up, V1, thread forms, freeze before disclosure and no tuning on test results.
-Library anchors are at 283c6af01b0fb3f4743d9e4a44bac4f3d74c4980. Probe anchors are at plans 24f75d7c8.
+Library anchors are at b5160acfce6da77cc678ab6ff617a22d1eb77024. Probe anchors are at plans 24f75d7c8.
 Evidence names below are in evidence/plan-a2. Only the attempt 4 grid and development extract supplied timings.
 
 ## 1. Scope
 
 Keep both boosting prices including k=2 and logistic lasso at v≥4 with no threaded price exactly frozen.
-BASE has empty tables (learners/_cost.py:618–625). Their separate integration remains subject to
-build-costs-report.md:3–9. A2 neither refits them nor establishes transfer across the thread change.
+BASE already ships these prices and partial-cost wording (learners/_cost.py:620–683,816–837).
 Only three new single-thread prices can qualify. A miss leaves that pair unpriced with the clause
 “the estimate missed a test design by more than 1.5 times”. Keep the existing no-model reason for fit failure.
 No new options, learner changes, inference changes or caution work.
@@ -21,7 +19,7 @@ No new options, learner changes, inference changes or caution work.
 ## 2. CPU seconds per training fit
 
 Let n count rows, (b,c,m,d) the full design's binary, coded, 33–255 and dense counts, p their sum,
-L=log2(max(n,20)/10). Keep column_class (learners/_cost.py:74–99). For the three pairs return
+L=log2(max(n,20)/10). Keep column_class (learners/_cost.py:76–101). For the three pairs return
 NotPriced("no training rows or columns") before arithmetic if n≤0 or p≤0. Keep the 90,000 cap.
 
 **Forest.** learners/library.py:72–76,103–108 fixes 300 trees and ten observations per leaf.
@@ -53,8 +51,8 @@ per column, outside the priced range”. Fit exactly
 
 A,B,G,J,E correspond to LR2 coefficients a,b,g,d,e. Lowercase b counts binary columns.
 Five-fold standardized fitting and Gram work motivate the inherited terms (learners/library.py:80–99,
-linear_model/_base.py:902–904, linear_model/_coordinate_descent.py:827). Binary share is a bounded
-proxy for slow sweeps, with no conditioning guarantee. The old near-edge grid is dominated by dummy-rich
+linear_model/_base.py:902–904, linear_model/_coordinate_descent.py:827). The term represents collinearity in one-hot blocks.
+Binary share is its proxy, with no conditioning guarantee. The old near-edge grid is dominated by dummy-rich
 designs. LR2 gives 1.640× at 560×355, the new term 1.039× raw. Test this interaction directly.
 
 **Fit.** Replace rule S and the κ ladder for these pairs with one form each, all eligible non-triple
@@ -92,11 +90,11 @@ No fallback to 2. No estimand, influence curve or remainder changes. The linear-
 - probes/p02c_calibrate.py:95–142,306–349,406–525,599–645. Copy to p02d_calibrate.py.
   Separate the three fitted pairs from all three state members. Use §5 lists and costs, no older timing inputs.
   At :181–186,279–297,489,554–584,823,1344,1677,1720,1880 replace stream prefix x138-p02c by x138-p02d,
-  retaining key parts and seed algorithm. Keep original sentinel data seeds. Use family mid for pure mid additions, edge for other grid additions and sealed for tests. Freeze ordered keys and digests.
+  retaining key parts and seed algorithm. Keep original sentinel data seeds. Use family mid for pure mid additions, edge for other grid additions and sealed for synthetic tests except mixed below. Freeze ordered keys and digests.
   Sort each input list by cell key before allocation. For the fit use candidate names RF4 and LB, tag all,
   coefficient order f0,f1,ab,ac,am,ad and f0,A,B,G,J,E, exponent order β,eb,ec,ed then u,h if applicable.
 - Same file :668–740. Separate m,d in forest hulls, pool for lasso. Use nominal shapes and π,
-  all non-triple grid points as before. Only classifier 27001 is outside among synthetic tests (design.txt).
+  all non-triple grid points as before. Only classifier 11003 and 27001 are outside among synthetic tests (design.txt).
   Report engine exceptions before launch. Stop on a changed synthetic list or loss of any added grid cell.
 - Same file :1525–1544,1664–1683. Replace random padding by §5 fixed state panels, including top-up.
   Keep p02c_state.py:64–73,164–222,262–306,368 unchanged. Require evaluable V1 in both directions at freeze.
@@ -106,17 +104,12 @@ No fallback to 2. No estimand, influence curve or remainder changes. The linear-
   Keep :1074–1155,1245–1274 round trips and thread fits. At :1306–1399,1453–1525,1646–1782
   require the new queue and exact expected keys. Reject missing, duplicate or foreign measurements.
   Count only retained original or replacement slots, never both. Freeze literals, table, hashes and mutants first.
-- learners/_cost.py:193–237,306–353,479–484,586–613,618–679. Store forest four-tuples in b,c,m,d order,
+- learners/_cost.py:195–239,308–355,481–486,588–615,620–736. Store forest four-tuples in b,c,m,d order,
   mid exponent 1, log form, u on Forest. Apply forest q^h once in MemberCost.one. Preserve all other multipliers.
   Use all 15 nonempty corners when β<1, skipping zero width. Maximize CPU, break ties by wall then shape.
   For one varying count x the variable part is (s+x)^(β−1)(A+Bx+Cx^1.5), C≥0.
   Its derivative has sign of (β−1)A+Bs+βBx+C sqrt(x)(1.5s+(β+.5)x), increasing,
   so endpoints suffice. Lasso penalty increases with every count in range. Check widest refusal first.
-- _planned_fits.py:561–566, learners/_cost.py:747–770,864–899,966–1008 and validation/_learner_cost.py:384–404.
-  Whenever any candidate is unpriced, describe priced work alone as a subtotal covering only priced fits, a lower bound on estimated
-  full work, name omissions, give no total wall range. Keep numeric subtotal fields and existing warning
-  trigger (_cost_check.py:41,378–395). Remove the assertion that boosting dominates. Keep cheaper choices in the warning.
-
 ## 4. Tests
 
 Extend tests/unit/test_cost_forms.py:103–119,141,171–174,224 and tests/unit/test_planned_fits_cost.py:245–252.
@@ -138,8 +131,9 @@ direct study consumers found. Zero verdicts expected to move, zero reruns, zero 
 grid records. Preserve their block multiplicities, 42 heavy once. Use wall_s times reps per record
 then median by cell and thread, summing thread medians for triples. Add these synthetic crosses
 - Both forests, pure mid, n in {1800,21000}, p in {24,80}, K in {48,192}, balanced classification.
+  Add one pure mid 90000×24 grid cell, K=64, per forest task (π=.5 for classification).
 - Lasso, p in {324,352}, n=ceil(tp) for t in {1.5625,1.8}, b in {0,p/2,p}, remainder dense.
-Use design.py estimates for new cells, two heavy additions at 21000×80 regression. No trims.
+Use design.py estimates for new cells, four heavy additions (21000×80 regression and both 90000×24). No trims.
 New test and grid addition estimates use max(.5,prediction)+.05 s, also for k=4 as a conservative proxy.
 Engine estimates substitute the corresponding spent raw time. Keep the original triple grouping.
 Use the inherited synthetic law (:211–277). For new mid blocks set the first K entries per column
@@ -158,12 +152,17 @@ rows distinguish saturation from depth. Also run the following, ignoring π for 
 |27001|40/40/16/24|64|.05|rare mixture|
 |42001|0/10/0/32|–|.35|long dense slope|
 |751|8/8/0/8|–|.30|fixed overhead|
+|60001|0/0/24/0|96|.50|long mid slope, both tasks|
+|11003|0/0/96/0|96|.04|rare mid without dense interaction, classification only|
 |12101|0/0/0/180|–|.025|rare width, classification only|
 
 Lasso takes 751,15301,42001 above and p=320,344,353 at n=ceil(tp)+1 for t=1.5625,1.6,
 c=floor(p/5), remainder dense. These bracket the old miss across widths. At 501×320 also test
 all binary, half binary/rest dense, all dense and all mid K=72 to isolate the premium and ties.
 At 641 and 801×320 use 64 coded/rest dense to test decay and the old κ=2 boundary.
+Add linear lasso tests using family mixed (:247–267,279–289), drop-first one-hot blocks, no K override.
+Use width 355 at n=557,643 (285 binary, 70 dense) and 106 at n=169 (85 binary, 21 mid).
+These test one-hot collinearity near the limit, its decay and narrow designs. Use 643 to keep 641 distinct.
 At 751 and 15301 add k=4 CPU and wall checks for every pair. Only passing k=4 on a passing pair ships.
 Do not ship k=2 factors for these pairs. Keep interpolation and extrapolation reporting.
 
@@ -171,7 +170,7 @@ Regenerate the eight engine captures (:1867–1935) with fresh seeds and distinc
 Take the first rows in capture order, stopping if short. Binary ATE 17101 tests ordinary dense work,
 continuous ATE 3901 tests both regressors. IPSI first/last treatment 8501/8001 test width,
 last outcome 7901 tests history. Longitudinal censoring 8002 tests imbalance, survival censoring/hazard
-6501/3001 test changing risk sets. Keep every applicable pair. design.py verifies the 26 test row
+6501/3001 test changing risk sets. Keep every applicable pair. design.py verifies the 31 test row
 counts are disjoint from all 34 old counts and grid additions, including old threaded aliases.
 Repeat on actual captures before timing. No claim about unrecorded work elsewhere.
 
@@ -184,23 +183,29 @@ Use the same data across windows, distinct filler ids, order by new filler strea
 with window as part. Include all 120 even if an ordinary cell ran. State only, no contribution to prices.
 This connects both halves even on short tails. Validate both halves and all three members on dry records.
 
-407 grid cells plus 12 triples, 55 single-thread tests and six thread checks give 1,424 records before
-fillers. Estimate 6.31+1.43 h, about 18 half-hour windows allowing for block ends, 69 s panels and
-about 40 s boundary sets per window, one hour burn-in. Allow 10 VM-hours, 40 core-hours, about USD 4
+409 grid cells plus 12 triples, 61 single-thread tests and six thread checks give 1,444 records before
+fillers. Estimate 6.39+1.60 h, about 18 half-hour windows allowing for block ends, 69 s panels and
+about 40 s boundary sets per window, one hour burn-in. Project 9.54 h, USD 3.83. Allow 10 VM-hours, 40 core-hours, about USD 4
 at attempt 4's USD 6/14.94 h. Retain 18/20 h projection/stop and 24 h reservation, 96 core-hours.
 
 **Gate sensitivity.** Conditional on valid state, three independent log-normal readings per design,
 identical raw and adjusted readings and a common prediction/truth factor r, let H(x)=3Φ(x/σ)²−2Φ(x/σ)³.
 Pass probability is [H(ln(1.5r))−H(ln(r/1.5))]^N for independent designs.
 Pooled repeat log SDs .0089/.0045/.0392 give essentially 100% at ±10%, ±20%, +30% and also −30%
-except lasso −30% at 59.64%. Stress σ=.10 gives these percentages, high/low.
+except lasso −30% at 54.13%. The only promise is “within a factor of 1.5 on the tested designs”.
+Keep three repeats. Percentages below give high/low for additive percentage errors at σ=.10.
+Factor rows give observed SD / σ=.10 for r or 1/r (equal by symmetry).
 
-| tests | 10% | 20% | 30% |
+| error | classification forest (25) | regression forest (17) | linear lasso (19) |
 |---|---|---|---|
-|23 classifier|99.994/99.988|98.88/92.43|68.14/0.23|
-|16 each regressor|99.996/99.991|99.22/94.67|76.58/1.45|
+|10%|99.993/99.986|99.995/99.991|99.995/99.990|
+|20%|98.78/91.80|99.17/94.35|99.07/93.71|
+|30%|65.90/0.13|75.31/1.12|72.84/0.66|
+|1.45×|≈100/0.011|≈100/0.203|14.07/0.098|
+|1.55×|<0.001/<0.001|<0.001/<0.001|<0.001/<0.001|
+|1.70×|<0.001/<0.001|<0.001/<0.001|<0.001/<0.001|
 
-At truth the union bound over both readings of 55 designs exceeds .9999995 at σ=.10.
+At truth the union bound over both readings of 61 designs exceeds .9999995 at σ=.10.
 One 1.70× error is detected with probability .969. No unconditional guarantee for drift, correlated
 spells, two retained readings or errors varying by design. Thread tests gate only thread prices.
 
@@ -213,9 +218,10 @@ paths independent of price (git log 5e56e586a, 3b1640ed6, b825d47a0 respectively
 
 ## 7. Docs
 
-Update docs/user-guide/run-time-and-memory.md:92, longitudinal-estimators.md:37 and
-docs/examples/learner-choice.ipynb:372. Give scopes, machine, omissions, cheaper options and validation
-responsibility. Keep X138 open for later work. No closure of X163-F10 from calibration alone.
+Change only pair coverage and calibration provenance in learners/_cost.py:5–30,
+docs/technical-reference/nuisance-learners.md:232–241, docs/user-guide/run-time-and-memory.md:92,
+longitudinal-estimators.md:37, methods-learners.md:745 and docs/examples/learner-choice.ipynb:430.
+Say “within a factor of 1.5 on the tested designs”. Keep X138 open and X163-F10 separate.
 
 ## 8. Order and runner brief amendments
 
@@ -227,11 +233,16 @@ responsibility. Keep X138 open for later work. No closure of X163-F10 from calib
 3. At :134–182,198–322 and probes/p02c_vm_checkpoint.sh:19–25 switch all logs, snapshots and archive
    names to p02d attempt 1. Preserve restart, private opaque transfer, hourly verification and end CPU check.
    The run owner checks completeness, records the frozen digest before opening once, then publishes verdicts.
-4. Merge passing prices only after independent review and the separate frozen-price integration check.
+4. Merge passing prices only after independent review.
    Preserve distinct session provenance. Run whole-fit witnesses separately on Google.
 
 ## 9. Open questions
 
 Does mid work plateau? Only candidate boundaries per node can saturate. Keep the scan term.
-Is binary share causal? Unknown. Let equal-width cases veto the price. Keep the wide rare anchors
+Binary share proxies one-hot collinearity. Let equal-width cases veto the price. Keep the wide rare anchors
 and their independent challenge. Do not infer cross-session accuracy from one machine.
+
+## Changed since revision 1
+- §§2,3,5,9 explain the proxy and add three mixed lasso tests. §5 adds long mid cells for both forests.
+- §§3,5 add rare mid classification and its hull exception. §§5,7 limit the promise and extend the table.
+- §§0,1,3,7,8 use b5160acf and drop completed work. §5 and design.py recheck overlap, counts and costs.
