@@ -1,0 +1,3 @@
+Counter({'limit': 402, 'disposition': 42, 'scope': 8, 'shortfall': 5, 'flag': 4, 'decision': 3, 'choice': 3}) 425 114
+RedRow(key=RedKey(slug='adaptive-tmle-selective', kind='truth', key='cleverly-adaptive-tmle-selective/s6_cv/psi'), role='cleverly-adaptive-tmle-selective', fails_by='its truth gate', measured='bias 0.0216 to 0.0366, coverage 0.9437, SE ratio 0.9521')
+253 496468 121 moved 0 1072 + 1 44.39137476
