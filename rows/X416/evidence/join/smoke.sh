@@ -1,0 +1,1 @@
+pytest -q tests/unit/test_property_runner_smoke.py::test_property_worker\[learned-rule-fold-covariance\] tests/unit/test_property_runner_smoke.py::test_property_worker\[learned-rule-optimal-regret\] tests/unit/test_property_runner_smoke.py::test_property_worker\[few-cluster-arm-means-cross-fitted-ltmle\]

@@ -1,0 +1,24 @@
+[touched]
+SKIPPED [1] tests/unit/_torch_support.py:25: could not import 'torch': No module named 'torch'
+570 passed, 1 skipped, 70 warnings in 522.75s (0:08:42)
+[smoke]
+3 passed in 48.65s
+[static]
+E               FileNotFoundError: [Errno 2] No such file or directory: 'tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+E               FileNotFoundError: [Errno 2] No such file or directory: 'tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+SKIPPED [1] tests/unit/test_lean_checkout.py:74: a lean checkout cannot measure the files it leaves out
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 12424 passed, 1 skipped in 123.31s (0:02:03)
+[baseline]
+E               FileNotFoundError: [Errno 2] No such file or directory: 'tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+E               FileNotFoundError: [Errno 2] No such file or directory: 'tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed in 21.78s
+[lint]
+All checks passed!
+[format]
+4151 files already formatted
+[mypy]
+Success: no issues found in 418 source files
