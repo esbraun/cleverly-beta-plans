@@ -1,0 +1,123 @@
+sum 198696 estimates 111 differences from report 7
+G1              ey1                            n  10000 hidden     0 fires 0.944 covers all 0.367 | silent   562 0.888 misses/draws 0.0063 | no caution at all     0 0.000 | off FAILS
+G1              ey0                            n  10000 hidden     0 fires 0.000 covers all 0.953 | silent  2000 0.962 misses/draws 0.0077 | no caution at all 10000 0.953 | off passes
+G1              ate                            n  10000 hidden     0 fires 0.944 covers all 0.523 | silent   562 0.895 misses/draws 0.0059 | no caution at all     0 0.000 | off FAILS
+G2              ey1                            n  10000 hidden     0 fires 0.965 covers all 0.751 | silent   350 0.957 misses/draws 0.0015 | no caution at all     0 0.000 | off FAILS
+G2              ey0                            n  10000 hidden     0 fires 0.000 covers all 0.953 | silent  2000 0.956 misses/draws 0.0088 | no caution at all 10000 0.953 | off passes
+G2              ate                            n  10000 hidden     0 fires 0.965 covers all 0.830 | silent   350 0.951 misses/draws 0.0017 | no caution at all     0 0.000 | off FAILS
+G3              ey1                            n  10000 hidden     0 fires 1.000 covers all 0.616 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off FAILS
+G3              ey0                            n  10000 hidden     0 fires 0.000 covers all 0.950 | silent  2000 0.941 misses/draws 0.0118 | no caution at all 10000 0.950 | off passes
+G3              ate                            n  10000 hidden     0 fires 1.000 covers all 0.666 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off FAILS
+G4              ey1                            n  10000 hidden     0 fires 0.946 covers all 0.705 | silent   536 1.000 misses/draws 0.0000 | no caution at all     0 0.000 | off FAILS
+G4              ey0                            n  10000 hidden     0 fires 0.000 covers all 0.949 | silent  2000 0.949 misses/draws 0.0103 | no caution at all 10000 0.949 | off passes
+G4              ate                            n  10000 hidden     0 fires 0.946 covers all 0.775 | silent   536 1.000 misses/draws 0.0000 | no caution at all     0 0.000 | off FAILS
+G5              ey1                            n  10000 hidden     0 fires 0.971 covers all 0.763 | silent   287 0.990 misses/draws 0.0003 | no caution at all   268 0.993 | off FAILS
+G5              ey0                            n  10000 hidden     0 fires 0.000 covers all 0.949 | silent  2000 0.956 misses/draws 0.0088 | no caution at all 10000 0.949 | off passes
+G5              ate                            n  10000 hidden     0 fires 0.971 covers all 0.833 | silent   287 0.986 misses/draws 0.0004 | no caution at all   268 0.989 | off FAILS
+G6              ey1                            n  10000 hidden     0 fires 0.914 covers all 0.829 | silent   860 0.995 misses/draws 0.0004 | no caution at all     1 1.000 | off FAILS
+G6              ey0                            n  10000 hidden     0 fires 0.000 covers all 0.954 | silent  2000 0.952 misses/draws 0.0097 | no caution at all 10000 0.954 | off passes
+G6              ate                            n  10000 hidden     0 fires 0.914 covers all 0.887 | silent   860 0.995 misses/draws 0.0004 | no caution at all     1 1.000 | off passes
+G7              ey1                            n   3934 hidden     0 fires 0.492 covers all 0.857 | silent  2000 0.997 misses/draws 0.0015 | no caution at all     0 0.000 | off FAILS
+G7              ey0                            n   3934 hidden     0 fires 0.000 covers all 0.946 | silent  2000 0.949 misses/draws 0.0259 | no caution at all  3934 0.946 | off passes
+G7              ate                            n   3934 hidden     0 fires 0.492 covers all 0.909 | silent  2000 0.997 misses/draws 0.0018 | no caution at all     0 0.000 | off passes
+R6490           ey1                            n   2645 hidden     0 fires 0.244 covers all 0.759 | silent  2000 0.971 misses/draws 0.0219 | no caution at all     0 0.000 | off FAILS
+R6490           ey0                            n   2645 hidden     0 fires 0.000 covers all 0.949 | silent  2000 0.949 misses/draws 0.0386 | no caution at all  2645 0.949 | off passes
+R6490           ate                            n   2645 hidden     0 fires 0.244 covers all 0.803 | silent  2000 0.971 misses/draws 0.0219 | no caution at all     0 0.000 | off FAILS
+R6491           ey1                            n   2894 hidden     0 fires 0.309 covers all 0.770 | silent  2000 0.977 misses/draws 0.0162 | no caution at all     0 0.000 | off FAILS
+R6491           ey0                            n   2894 hidden     0 fires 0.000 covers all 0.953 | silent  2000 0.951 misses/draws 0.0339 | no caution at all  2894 0.953 | off passes
+R6491           ate                            n   2894 hidden     0 fires 0.309 covers all 0.839 | silent  2000 0.974 misses/draws 0.0183 | no caution at all     0 0.000 | off FAILS
+R6495           ey1                            n   2338 hidden     0 fires 0.145 covers all 0.842 | silent  2000 0.979 misses/draws 0.0180 | no caution at all     0 0.000 | off FAILS
+R6495           ey0                            n   2338 hidden     0 fires 0.000 covers all 0.950 | silent  2000 0.949 misses/draws 0.0436 | no caution at all  2338 0.950 | off passes
+R6495           ate                            n   2338 hidden     0 fires 0.145 covers all 0.856 | silent  2000 0.978 misses/draws 0.0188 | no caution at all     0 0.000 | off FAILS
+F2              ey1                            n  10000 hidden     0 fires 0.000 covers all 0.952 | silent  2000 0.950 misses/draws 0.0101 | no caution at all 10000 0.952 | off passes
+F2              ey0                            n  10000 hidden     0 fires 0.821 covers all 0.904 | silent  1786 0.978 misses/draws 0.0039 | no caution at all     0 0.000 | off passes
+F2              ate                            n  10000 hidden     0 fires 0.821 covers all 0.937 | silent  1786 0.975 misses/draws 0.0044 | no caution at all     0 0.000 | off passes
+F11             ey1                            n   6433 hidden     0 fires 0.689 covers all 0.675 | silent  2000 0.999 misses/draws 0.0005 | no caution at all     1 1.000 | off FAILS
+F11             ey0                            n   6433 hidden     0 fires 0.000 covers all 0.956 | silent  2000 0.958 misses/draws 0.0131 | no caution at all  6433 0.956 | off passes
+F11             ate                            n   6433 hidden     0 fires 0.689 covers all 0.764 | silent  2000 0.996 misses/draws 0.0014 | no caution at all     1 1.000 | off FAILS
+X1              ey1                            n  10000 hidden     0 fires 1.000 covers all 0.882 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off passes
+X1              ey0                            n  10000 hidden     0 fires 0.000 covers all 0.953 | silent  2000 0.955 misses/draws 0.0091 | no caution at all 10000 0.953 | off passes
+X1              ate                            n  10000 hidden     0 fires 1.000 covers all 0.911 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off passes
+level           ey_regimen[level]              n  10000 hidden   933 fires 0.904 covers all 0.906 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off passes
+level           ey_regimen[never]              n  10000 hidden     0 fires 0.000 covers all 0.950 | silent  2000 0.956 misses/draws 0.0088 | no caution at all  9974 0.950 | off passes
+level           ate_regimen[level vs never]    n  10000 hidden     0 fires 0.997 covers all 0.991 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off passes
+rule            ey_regimen[rule]               n  10000 hidden  4899 fires 0.510 covers all 0.847 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off FAILS
+rule            ey_regimen[never]              n  10000 hidden     0 fires 0.000 covers all 0.949 | silent  2000 0.942 misses/draws 0.0116 | no caution at all 10000 0.949 | off passes
+rule            ate_regimen[rule vs never]     n  10000 hidden     0 fires 1.000 covers all 0.998 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off passes
+S1              ey1                            n   2000 hidden     0 fires 0.000 covers all 0.957 | silent  2000 0.957 misses/draws 0.0430 | no caution at all     0 0.000 | off passes
+S1              ey0                            n   2000 hidden     0 fires 0.000 covers all 0.956 | silent  2000 0.956 misses/draws 0.0440 | no caution at all     0 0.000 | off passes
+S1              ate                            n   2000 hidden     0 fires 0.000 covers all 0.958 | silent  2000 0.958 misses/draws 0.0425 | no caution at all     0 0.000 | off passes
+S2              ey1                            n   2000 hidden     0 fires 0.000 covers all 0.952 | silent  2000 0.952 misses/draws 0.0485 | no caution at all  2000 0.952 | off passes
+S2              ey0                            n   2000 hidden     0 fires 0.000 covers all 0.960 | silent  2000 0.960 misses/draws 0.0405 | no caution at all  1990 0.964 | off passes
+S2              ate                            n   2000 hidden     0 fires 0.000 covers all 0.958 | silent  2000 0.958 misses/draws 0.0425 | no caution at all  1990 0.960 | off passes
+S4              ey1                            n   2000 hidden     0 fires 0.000 covers all 0.956 | silent  2000 0.956 misses/draws 0.0440 | no caution at all  1994 0.956 | off passes
+S4              ey0                            n   2000 hidden     0 fires 0.000 covers all 0.954 | silent  2000 0.954 misses/draws 0.0460 | no caution at all  1996 0.954 | off passes
+S4              ate                            n   2000 hidden     0 fires 0.000 covers all 0.953 | silent  2000 0.953 misses/draws 0.0475 | no caution at all  1990 0.953 | off passes
+S10             ey1                            n   2009 hidden     0 fires 0.002 covers all 0.962 | silent  2000 0.962 misses/draws 0.0383 | no caution at all  1873 0.961 | off passes
+S10             ey0                            n   2009 hidden     0 fires 0.002 covers all 0.952 | silent  2000 0.952 misses/draws 0.0478 | no caution at all  1876 0.950 | off passes
+S10             ate                            n   2009 hidden     0 fires 0.004 covers all 0.959 | silent  2000 0.960 misses/draws 0.0403 | no caution at all  1753 0.956 | off passes
+S13             ey1                            n   2000 hidden     0 fires 0.000 covers all 0.960 | silent  2000 0.960 misses/draws 0.0405 | no caution at all  1890 0.959 | off passes
+S13             ey0                            n   2000 hidden     0 fires 0.000 covers all 0.947 | silent  2000 0.947 misses/draws 0.0535 | no caution at all  1898 0.945 | off passes
+S13             ate                            n   2000 hidden     0 fires 0.000 covers all 0.952 | silent  2000 0.952 misses/draws 0.0485 | no caution at all  1795 0.950 | off passes
+M1              ey1                            n   2000 hidden     0 fires 0.000 covers all 0.958 | silent  2000 0.958 misses/draws 0.0425 | no caution at all  1782 0.957 | off passes
+M1              ey0                            n   2000 hidden     0 fires 0.000 covers all 0.967 | silent  2000 0.967 misses/draws 0.0335 | no caution at all  1811 0.965 | off passes
+M1              ate                            n   2000 hidden     0 fires 0.000 covers all 0.958 | silent  2000 0.958 misses/draws 0.0420 | no caution at all  1633 0.958 | off passes
+M2              ey1                            n   2000 hidden     0 fires 0.000 covers all 0.951 | silent  2000 0.951 misses/draws 0.0495 | no caution at all   627 0.951 | off passes
+M2              ey0                            n   2000 hidden     0 fires 0.000 covers all 0.951 | silent  2000 0.951 misses/draws 0.0490 | no caution at all   626 0.962 | off passes
+M2              ate                            n   2000 hidden     0 fires 0.000 covers all 0.952 | silent  2000 0.952 misses/draws 0.0480 | no caution at all   241 0.963 | off passes
+normal200       ey1                            n   2019 hidden     0 fires 0.004 covers all 0.949 | silent  2000 0.950 misses/draws 0.0500 | no caution at all     0 0.000 | off passes
+normal200       ey0                            n   2019 hidden     0 fires 0.005 covers all 0.963 | silent  2000 0.963 misses/draws 0.0371 | no caution at all     0 0.000 | off passes
+normal200       ate                            n   2019 hidden     0 fires 0.009 covers all 0.960 | silent  2000 0.960 misses/draws 0.0396 | no caution at all     0 0.000 | off passes
+normal1000      ey1                            n   2000 hidden     0 fires 0.000 covers all 0.949 | silent  2000 0.949 misses/draws 0.0510 | no caution at all  1995 0.949 | off passes
+normal1000      ey0                            n   2000 hidden     0 fires 0.000 covers all 0.952 | silent  2000 0.952 misses/draws 0.0485 | no caution at all  1997 0.951 | off passes
+normal1000      ate                            n   2000 hidden     0 fires 0.000 covers all 0.951 | silent  2000 0.951 misses/draws 0.0490 | no caution at all  1992 0.951 | off passes
+F16             ey1                            n   2000 hidden     0 fires 0.000 covers all 0.009 | silent  2000 0.009 misses/draws 0.9910 | no caution at all  2000 0.009 | off FAILS
+F16             ey0                            n   2000 hidden     0 fires 0.000 covers all 0.955 | silent  2000 0.955 misses/draws 0.0450 | no caution at all  2000 0.955 | off passes
+F16             ate                            n   2000 hidden     0 fires 0.000 covers all 0.070 | silent  2000 0.070 misses/draws 0.9295 | no caution at all  2000 0.070 | off FAILS
+V5              ey_regimen[always]             n  10000 hidden     7 fires 0.990 covers all 0.781 | silent    91 0.989 misses/draws 0.0001 | no caution at all    91 0.989 | off FAILS
+V5              ey_regimen[never]              n  10000 hidden     0 fires 0.000 covers all 0.953 | silent  2000 0.952 misses/draws 0.0097 | no caution at all 10000 0.953 | off passes
+V5              ate_regimen[always vs never]   n  10000 hidden     7 fires 0.990 covers all 0.836 | silent    91 0.989 misses/draws 0.0001 | no caution at all    91 0.989 | off FAILS
+Z1              ey_regimen[always]             n  10000 hidden     0 fires 0.850 covers all 0.850 | silent  1498 0.973 misses/draws 0.0041 | no caution at all  1498 0.973 | off FAILS
+Z1              ey_regimen[never]              n  10000 hidden     0 fires 0.000 covers all 0.947 | silent  2000 0.944 misses/draws 0.0113 | no caution at all 10000 0.947 | off passes
+Z1              ate_regimen[always vs never]   n  10000 hidden     0 fires 0.850 covers all 0.904 | silent  1498 0.967 misses/draws 0.0050 | no caution at all  1498 0.967 | off passes
+Z5              ey_regimen[always]             n   5688 hidden     0 fires 0.648 covers all 0.894 | silent  2000 0.967 misses/draws 0.0118 | no caution at all  1928 0.973 | off passes
+Z5              ey_regimen[never]              n   5688 hidden     0 fires 0.000 covers all 0.941 | silent  2000 0.944 misses/draws 0.0199 | no caution at all  5688 0.941 | off passes
+Z5              ate_regimen[always vs never]   n   5688 hidden     0 fires 0.648 covers all 0.924 | silent  2000 0.955 misses/draws 0.0160 | no caution at all  1928 0.957 | off passes
+N2              ey_regimen[always]             n  10000 hidden     0 fires 0.961 covers all 0.845 | silent   387 0.979 misses/draws 0.0008 | no caution at all   387 0.979 | off FAILS
+N2              ey_regimen[never]              n  10000 hidden     0 fires 0.000 covers all 0.950 | silent  2000 0.947 misses/draws 0.0106 | no caution at all  8320 0.964 | off passes
+N2              ate_regimen[always vs never]   n  10000 hidden     0 fires 0.961 covers all 0.888 | silent   387 0.959 misses/draws 0.0016 | no caution at all   314 0.962 | off passes
+Z6              ey_regimen[always]             n   2000 hidden     0 fires 0.000 covers all 0.951 | silent  2000 0.951 misses/draws 0.0490 | no caution at all  2000 0.951 | off passes
+Z6              ey_regimen[never]              n   2000 hidden     0 fires 0.000 covers all 0.945 | silent  2000 0.945 misses/draws 0.0555 | no caution at all  2000 0.945 | off passes
+Z6              ate_regimen[always vs never]   n   2000 hidden     0 fires 0.000 covers all 0.947 | silent  2000 0.947 misses/draws 0.0535 | no caution at all  2000 0.947 | off passes
+N5              ey_regimen[always]             n   2021 hidden     0 fires 0.006 covers all 0.937 | silent  2000 0.938 misses/draws 0.0619 | no caution at all  1662 0.939 | off passes
+N5              ey_regimen[never]              n   2021 hidden     0 fires 0.005 covers all 0.943 | silent  2000 0.945 misses/draws 0.0549 | no caution at all  1523 0.965 | off passes
+N5              ate_regimen[always vs never]   n   2021 hidden     0 fires 0.010 covers all 0.945 | silent  2000 0.945 misses/draws 0.0549 | no caution at all  1230 0.954 | off passes
+N6              ey_regimen[always]             n   2005 hidden     0 fires 0.000 covers all 0.955 | silent  2000 0.955 misses/draws 0.0449 | no caution at all  2005 0.955 | off passes
+N6              ey_regimen[never]              n   2005 hidden     0 fires 0.002 covers all 0.954 | silent  2000 0.954 misses/draws 0.0459 | no caution at all  1997 0.955 | off passes
+N6              ate_regimen[always vs never]   n   2005 hidden     0 fires 0.002 covers all 0.951 | silent  2000 0.951 misses/draws 0.0494 | no caution at all  1997 0.951 | off passes
+Y4              ey_regimen[always]             n   2002 hidden     0 fires 0.001 covers all 0.947 | silent  2000 0.947 misses/draws 0.0529 | no caution at all  2000 0.947 | off passes
+Y4              ey_regimen[never]              n   2002 hidden     0 fires 0.000 covers all 0.943 | silent  2000 0.943 misses/draws 0.0569 | no caution at all  1328 0.954 | off passes
+Y4              ate_regimen[always vs never]   n   2002 hidden     0 fires 0.001 covers all 0.951 | silent  2000 0.951 misses/draws 0.0490 | no caution at all  1326 0.960 | off passes
+R9217           ey_regimen[always]             n   2708 hidden     0 fires 0.261 covers all 0.882 | silent  2000 0.973 misses/draws 0.0199 | no caution at all     1 0.000 | off FAILS
+R9217           ey_regimen[never]              n   2708 hidden     0 fires 0.000 covers all 0.946 | silent  2000 0.949 misses/draws 0.0377 | no caution at all  1440 0.945 | off passes
+R9217           ate_regimen[always vs never]   n   2708 hidden     0 fires 0.261 covers all 0.906 | silent  2000 0.965 misses/draws 0.0262 | no caution at all     0 0.000 | off passes
+k3_l3_none_end  ey_regimen[always]             n  10000 hidden   422 fires 0.958 covers all 0.843 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off FAILS
+k3_l3_none_end  ey_regimen[never]              n  10000 hidden  4551 fires 0.545 covers all 0.735 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off FAILS
+k3_l3_none_end  ate_regimen[always vs never]   n  10000 hidden  5609 fires 0.439 covers all 0.795 | silent     0 0.000 misses/draws 0.0000 | no caution at all     0 0.000 | off FAILS
+k1_l2_none_end  ey_regimen[always]             n   2000 hidden     0 fires 0.000 covers all 0.950 | silent  2000 0.950 misses/draws 0.0505 | no caution at all  2000 0.950 | off passes
+k1_l2_none_end  ey_regimen[never]              n   2000 hidden     0 fires 0.000 covers all 0.945 | silent  2000 0.945 misses/draws 0.0555 | no caution at all  2000 0.945 | off passes
+k1_l2_none_end  ate_regimen[always vs never]   n   2000 hidden     0 fires 0.000 covers all 0.945 | silent  2000 0.945 misses/draws 0.0555 | no caution at all  2000 0.945 | off passes
+k2_l2_none_end  ey_regimen[always]             n   2000 hidden     0 fires 0.000 covers all 0.948 | silent  2000 0.948 misses/draws 0.0520 | no caution at all     0 0.000 | off passes
+k2_l2_none_end  ey_regimen[never]              n   2000 hidden     0 fires 0.000 covers all 0.939 | silent  2000 0.939 misses/draws 0.0610 | no caution at all     0 0.000 | off passes
+k2_l2_none_end  ate_regimen[always vs never]   n   2000 hidden     0 fires 0.000 covers all 0.942 | silent  2000 0.942 misses/draws 0.0585 | no caution at all     0 0.000 | off passes
+failed []
+DIFF level ey_regimen[level] (9041, 0, 0, 9974, 0) (9041, 0, 0, 9041, 0)
+DIFF rule ey_regimen[rule] (5101, 0, 0, 10000, 0) (5101, 0, 0, 5101, 0)
+DIFF V5 ey_regimen[always] (9993, 91, 90, 9909, 0) (9993, 91, 90, 9902, 0)
+DIFF V5 ate_regimen[always vs never] (9993, 91, 90, 9909, 0) (9993, 91, 90, 9902, 0)
+DIFF k3_l3_none_end ey_regimen[always] (9578, 0, 0, 10000, 0) (9578, 0, 0, 9578, 0)
+DIFF k3_l3_none_end ey_regimen[never] (5449, 0, 0, 10000, 0) (5449, 0, 0, 5449, 0)
+DIFF k3_l3_none_end ate_regimen[always vs never] (4391, 0, 0, 10000, 0) (4391, 0, 0, 4391, 0)
+CLEAN lowest [(0.9392298435619735, 1662, 'N5', 'ey_regimen[always]'), (0.9409282700421941, 5688, 'Z5', 'ey_regimen[never]'), (0.9445, 2000, 'Z6', 'ey_regimen[never]'), (0.9445, 2000, 'k1_l2_none_end', 'ate_regimen[always vs never]'), (0.9445, 2000, 'k1_l2_none_end', 'ey_regimen[never]')] 64 pooled 214055 224759
+SILENT lowest full [(0.9375, 2000, 'N5', 'ey_regimen[always]'), (0.939, 2000, 'k2_l2_none_end', 'ey_regimen[never]'), (0.941, 2000, 'G3', 'ey0'), (0.9415, 2000, 'k2_l2_none_end', 'ate_regimen[always vs never]'), (0.942, 2000, 'rule', 'ey_regimen[never]')] 79
+quiet max [(0.005937654626422563, 'N5', 'ey_regimen[always]'), (0.009410599306587419, 'normal200', 'ate'), (0.010390895596239486, 'N5', 'ate_regimen[always vs never]')]

@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: counts joined and reviewed (c3d7e472); the switch and the docs, steps 4 and 5 of the plan, are to be built; waits for X385; statistical
+status: counts built, reviewed and confirmed by their study; the switch and the docs are being built; waits for X385; statistical
 owner: cloud thread "Plan named cautions for results"
-next: build steps 4 and 5 on c3d7e472 by the list in the [review of the join](build-review-3.md); `caution_counts` runs on Google by its [brief](runner-brief.md); the [checks left for Google](runner-brief-remaining.md) run once, after the switch
+next: review the switch (steps 4 and 5, codex/x413-switch on 38d874ad) against the [review of the join](build-review-3.md); then the [checks left for Google](runner-brief-remaining.md) once, on the final commit
 ---
 
 ## Log
@@ -27,3 +27,4 @@ next: build steps 4 and 5 on c3d7e472 by the list in the [review of the join](bu
 - 2027-01-01: Part 3 is joined with the repaired parts 1 and 2 at 37bf3f39 ([report](build-report-4.md)). Three tests failed once at 67% of a run and could not be named, so the whole suite runs again on the last commit.
 - 2027-01-02: The joined build is at 08388378 with the head of cleverly-tmle PR 1392 and X427 ([report](build-report-5.md)). Eight of 653 replayed contrasts differ from its base, and all eight equal X385.
 - 2027-01-02: [Review of the join](build-review-3.md): the counts are right. Two faults repaired in c3d7e472: the caution on a score's slope changed with the unit of the score, and a yes/no dose curve got a false tail count. A user still reads the old label, because steps 4 and 5 are not built.
+- 2027-01-02: [Result of `caution_counts`](counts-result.md): `poor_overlap` passes for one visit, several visits and clusters. The open reading of X396 and X384 passes too. A crash of panel fits that mix an odds tilt and a policy is repaired in 38d874ad.
