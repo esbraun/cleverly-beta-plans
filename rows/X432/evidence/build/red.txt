@@ -1,0 +1,501 @@
+F..FFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+_ test_excluded_doses_reach_no_decision_of_a_density_route[policy-classifier] __
+../red.py:129: in test_excluded_doses_reach_no_decision_of_a_density_route
+    assert abs(actual.psi - expected.psi) < 1e-4 * expected.std_error
+E   assert 0.0005979842081580422 < (0.0001 * 0.025922591939137016)
+E    +  where 0.0005979842081580422 = abs((0.49984529647723003 - 0.499247312269072))
+E    +    where 0.49984529647723003 = ParameterEstimate(ey_policy[+0.2]=0.500, 95% CI [0.449, 0.550], experimental, n=440).psi
+E    +    and   0.499247312269072 = ParameterEstimate(ey_policy[+0.2]=0.499, 95% CI [0.449, 0.550], experimental, n=400).psi
+E    +  and   0.025922591939137016 = ParameterEstimate(ey_policy[+0.2]=0.499, 95% CI [0.449, 0.550], experimental, n=400).std_error
+__ test_excluded_doses_reach_no_decision_of_a_density_route[LTMLE-classifier] __
+../red.py:129: in test_excluded_doses_reach_no_decision_of_a_density_route
+    assert abs(actual.psi - expected.psi) < 1e-4 * expected.std_error
+E   assert 0.00017437449118751225 < (0.0001 * 0.026393581856121225)
+E    +  where 0.00017437449118751225 = abs((0.5098268125674583 - 0.5100011870586458))
+E    +    where 0.5098268125674583 = ParameterEstimate(ey_regimen[up]=0.510, 95% CI [0.458, 0.561], experimental, n=440).psi
+E    +    and   0.5100011870586458 = ParameterEstimate(ey_regimen[up]=0.510, 95% CI [0.458, 0.561], experimental, n=400).psi
+E    +  and   0.026393581856121225 = ParameterEstimate(ey_regimen[up]=0.510, 95% CI [0.458, 0.561], experimental, n=400).std_error
+___ test_excluded_doses_reach_no_decision_of_a_density_route[SDR-classifier] ___
+../red.py:129: in test_excluded_doses_reach_no_decision_of_a_density_route
+    assert abs(actual.psi - expected.psi) < 1e-4 * expected.std_error
+E   assert 0.00017285188964233367 < (0.0001 * 0.02639462868232935)
+E    +  where 0.00017285188964233367 = abs((0.5098390102840636 - 0.510011862173706))
+E    +    where 0.5098390102840636 = ParameterEstimate(ey_regimen[up]=0.510, 95% CI [0.458, 0.561], experimental, n=440).psi
+E    +    and   0.510011862173706 = ParameterEstimate(ey_regimen[up]=0.510, 95% CI [0.458, 0.561], experimental, n=400).psi
+E    +  and   0.02639462868232935 = ParameterEstimate(ey_regimen[up]=0.510, 95% CI [0.458, 0.561], experimental, n=400).std_error
+__ test_excluded_doses_reach_no_decision_of_a_density_route[panel-classifier] __
+../red.py:129: in test_excluded_doses_reach_no_decision_of_a_density_route
+    assert abs(actual.psi - expected.psi) < 1e-4 * expected.std_error
+E   assert 0.0006578133225887406 < (0.0001 * 0.02637979769777967)
+E    +  where 0.0006578133225887406 = abs((0.5097790131887989 - 0.5104368265113877))
+E    +    where 0.5097790131887989 = ParameterEstimate(ey_regimen[up]=0.510, 95% CI [0.458, 0.561], experimental, n=440).psi
+E    +    and   0.5104368265113877 = ParameterEstimate(ey_regimen[up]=0.510, 95% CI [0.459, 0.562], experimental, n=400).psi
+E    +  and   0.02637979769777967 = ParameterEstimate(ey_regimen[up]=0.510, 95% CI [0.459, 0.562], experimental, n=400).std_error
+________________ test_excluded_extremes_do_not_hide_excursions _________________
+../red.py:149: in test_excluded_extremes_do_not_hide_excursions
+    assert alone and alone == padded
+E   assert ({"policy '+0.2' has cap=None, and 0.2% of rows are assigned a dose above the largest one observed (5.99). The outcome ...e. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this."} and {"policy '+0....ablish this."} == {"policy '+0....ablish this."}
+E     
+E     Extra items in the left set:
+E     "policy '+0.2' has cap=None, and 0.2% of rows are assigned a dose above the largest one observed (5.99). The outcome r...re. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this."
+E     Extra items in the right set:
+E     "policy '+0.2' has cap=None, and 0.2% of rows are assigned a dose above the largest one observed (14). The outcome reg...re. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this."
+E     Use -v to get more diff)
+________________ test_excluded_atom_has_no_mass[1-False-False] _________________
+../red.py:186: in test_excluded_atom_has_no_mass
+    TMLE(policies=[policy], cross_fit=folds > 1, n_folds=max(5, folds), **options).fit(
+src/cleverly/learners/_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3255: in fit
+    return resolved._fit_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3289: in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3296: in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:5455: in _fit_single
+    nuisance, draw_extra = self._nuisances(
+src/cleverly/estimators/tmle.py:9730: in _nuisances
+    self._fit_nuisances(
+src/cleverly/estimators/tmle.py:9296: in _fit_nuisances
+    estimates = fit_nuisances(
+src/cleverly/estimators/_nuisance.py:3362: in fit_nuisances
+    policy_set = PolicySet.evaluate_by_classifier(
+src/cleverly/interventions/policy.py:4807: in evaluate_by_classifier
+    evaluated = classifier_ratio(
+src/cleverly/learners/density_ratio.py:259: in classifier_ratio
+    fitted = fit_on(everyone, 0)
+             ^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:237: in fit_on
+    model = fit_learner(
+src/cleverly/learners/_fitting.py:829: in fit_learner
+    model.fit(owned(x), y, **params)
+tests/dose_declarations.py:36: in fit
+    raise AssertionError("a learner was fitted before the refusal")
+E   AssertionError: a learner was fitted before the refusal
+_________________ test_excluded_atom_has_no_mass[1-False-True] _________________
+../red.py:175: in test_excluded_atom_has_no_mass
+    LTMLE({"up": policy}, n_folds=folds, pseudo_learner=NeverFit(), **options).fit(
+src/cleverly/learners/_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10083: in fit
+    return state.estimator._fit_preflighted(state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10165: in _fit_preflighted
+    outcome = self._fit_draw(
+src/cleverly/longitudinal/_fit_cache.py:102: in run
+    return method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:12230: in _fit_draw
+    mechanism = self._fit_mechanism(
+src/cleverly/longitudinal/estimator.py:9578: in _fit_mechanism
+    return fit_mechanism(
+src/cleverly/longitudinal/sequential.py:2055: in fit_mechanism
+    density = _continuous_node_ratios(
+src/cleverly/longitudinal/sequential.py:3389: in _continuous_node_ratios
+    numerator = _classifier_numerator(
+src/cleverly/longitudinal/sequential.py:3516: in _classifier_numerator
+    (numerator,) = classifier_ratio(
+src/cleverly/learners/density_ratio.py:259: in classifier_ratio
+    fitted = fit_on(everyone, 0)
+             ^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:237: in fit_on
+    model = fit_learner(
+src/cleverly/learners/_fitting.py:829: in fit_learner
+    model.fit(owned(x), y, **params)
+tests/dose_declarations.py:36: in fit
+    raise AssertionError("a learner was fitted before the refusal")
+E   AssertionError: a learner was fitted before the refusal
+_________________ test_excluded_atom_has_no_mass[1-True-False] _________________
+../red.py:186: in test_excluded_atom_has_no_mass
+    TMLE(policies=[policy], cross_fit=folds > 1, n_folds=max(5, folds), **options).fit(
+src/cleverly/learners/_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3255: in fit
+    return resolved._fit_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3289: in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3296: in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:5455: in _fit_single
+    nuisance, draw_extra = self._nuisances(
+src/cleverly/estimators/tmle.py:9730: in _nuisances
+    self._fit_nuisances(
+src/cleverly/estimators/tmle.py:9296: in _fit_nuisances
+    estimates = fit_nuisances(
+src/cleverly/estimators/_nuisance.py:3362: in fit_nuisances
+    policy_set = PolicySet.evaluate_by_classifier(
+src/cleverly/interventions/policy.py:4710: in evaluate_by_classifier
+    return cls._evaluate_vector(
+src/cleverly/interventions/policy.py:4910: in _evaluate_vector
+    evaluated = classifier_ratio(
+src/cleverly/learners/density_ratio.py:259: in classifier_ratio
+    fitted = fit_on(everyone, 0)
+             ^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:237: in fit_on
+    model = fit_learner(
+src/cleverly/learners/_fitting.py:829: in fit_learner
+    model.fit(owned(x), y, **params)
+tests/dose_declarations.py:36: in fit
+    raise AssertionError("a learner was fitted before the refusal")
+E   AssertionError: a learner was fitted before the refusal
+_________________ test_excluded_atom_has_no_mass[1-True-True] __________________
+../red.py:175: in test_excluded_atom_has_no_mass
+    LTMLE({"up": policy}, n_folds=folds, pseudo_learner=NeverFit(), **options).fit(
+src/cleverly/learners/_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10083: in fit
+    return state.estimator._fit_preflighted(state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10165: in _fit_preflighted
+    outcome = self._fit_draw(
+src/cleverly/longitudinal/_fit_cache.py:102: in run
+    return method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:12230: in _fit_draw
+    mechanism = self._fit_mechanism(
+src/cleverly/longitudinal/estimator.py:9578: in _fit_mechanism
+    return fit_mechanism(
+src/cleverly/longitudinal/sequential.py:2055: in fit_mechanism
+    density = _continuous_node_ratios(
+src/cleverly/longitudinal/sequential.py:3263: in _continuous_node_ratios
+    _mixed_node_ratios(
+src/cleverly/longitudinal/sequential.py:3624: in _mixed_node_ratios
+    (numerator,) = classifier_ratio(
+src/cleverly/learners/density_ratio.py:259: in classifier_ratio
+    fitted = fit_on(everyone, 0)
+             ^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:237: in fit_on
+    model = fit_learner(
+src/cleverly/learners/_fitting.py:829: in fit_learner
+    model.fit(owned(x), y, **params)
+tests/dose_declarations.py:36: in fit
+    raise AssertionError("a learner was fitted before the refusal")
+E   AssertionError: a learner was fitted before the refusal
+________________ test_excluded_atom_has_no_mass[5-False-False] _________________
+../red.py:186: in test_excluded_atom_has_no_mass
+    TMLE(policies=[policy], cross_fit=folds > 1, n_folds=max(5, folds), **options).fit(
+src/cleverly/learners/_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3255: in fit
+    return resolved._fit_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3289: in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3296: in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:5455: in _fit_single
+    nuisance, draw_extra = self._nuisances(
+src/cleverly/estimators/tmle.py:9730: in _nuisances
+    self._fit_nuisances(
+src/cleverly/estimators/tmle.py:9296: in _fit_nuisances
+    estimates = fit_nuisances(
+src/cleverly/estimators/_nuisance.py:3362: in fit_nuisances
+    policy_set = PolicySet.evaluate_by_classifier(
+src/cleverly/interventions/policy.py:4807: in evaluate_by_classifier
+    evaluated = classifier_ratio(
+src/cleverly/learners/density_ratio.py:270: in classifier_ratio
+    for test, parts in map_parallel(
+src/cleverly/utils/parallel.py:195: in map_parallel
+    run_recorded(func, *item) if isinstance(item, tuple) else run_recorded(func, item)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:245: in run_recorded
+    value = func(*args)
+            ^^^^^^^^^^^
+src/cleverly/utils/parallel.py:140: in _with_routing
+    return func(*args)
+           ^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:267: in run_fold
+    fitted = fit_on(train, fold, stacked)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:237: in fit_on
+    model = fit_learner(
+src/cleverly/learners/_fitting.py:829: in fit_learner
+    model.fit(owned(x), y, **params)
+tests/dose_declarations.py:36: in fit
+    raise AssertionError("a learner was fitted before the refusal")
+E   AssertionError: a learner was fitted before the refusal
+_________________ test_excluded_atom_has_no_mass[5-False-True] _________________
+../red.py:175: in test_excluded_atom_has_no_mass
+    LTMLE({"up": policy}, n_folds=folds, pseudo_learner=NeverFit(), **options).fit(
+src/cleverly/learners/_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10083: in fit
+    return state.estimator._fit_preflighted(state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10165: in _fit_preflighted
+    outcome = self._fit_draw(
+src/cleverly/longitudinal/_fit_cache.py:102: in run
+    return method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:12230: in _fit_draw
+    mechanism = self._fit_mechanism(
+src/cleverly/longitudinal/estimator.py:9578: in _fit_mechanism
+    return fit_mechanism(
+src/cleverly/longitudinal/sequential.py:2055: in fit_mechanism
+    density = _continuous_node_ratios(
+src/cleverly/longitudinal/sequential.py:3389: in _continuous_node_ratios
+    numerator = _classifier_numerator(
+src/cleverly/longitudinal/sequential.py:3516: in _classifier_numerator
+    (numerator,) = classifier_ratio(
+src/cleverly/learners/density_ratio.py:270: in classifier_ratio
+    for test, parts in map_parallel(
+src/cleverly/utils/parallel.py:195: in map_parallel
+    run_recorded(func, *item) if isinstance(item, tuple) else run_recorded(func, item)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:245: in run_recorded
+    value = func(*args)
+            ^^^^^^^^^^^
+src/cleverly/utils/parallel.py:140: in _with_routing
+    return func(*args)
+           ^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:267: in run_fold
+    fitted = fit_on(train, fold, stacked)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:237: in fit_on
+    model = fit_learner(
+src/cleverly/learners/_fitting.py:829: in fit_learner
+    model.fit(owned(x), y, **params)
+tests/dose_declarations.py:36: in fit
+    raise AssertionError("a learner was fitted before the refusal")
+E   AssertionError: a learner was fitted before the refusal
+_________________ test_excluded_atom_has_no_mass[5-True-False] _________________
+../red.py:186: in test_excluded_atom_has_no_mass
+    TMLE(policies=[policy], cross_fit=folds > 1, n_folds=max(5, folds), **options).fit(
+src/cleverly/learners/_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3255: in fit
+    return resolved._fit_prepared(prepared)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3289: in _fit_prepared
+    results = self._fit_prepared_levels(prepared, levels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:3296: in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/estimators/tmle.py:5455: in _fit_single
+    nuisance, draw_extra = self._nuisances(
+src/cleverly/estimators/tmle.py:9730: in _nuisances
+    self._fit_nuisances(
+src/cleverly/estimators/tmle.py:9296: in _fit_nuisances
+    estimates = fit_nuisances(
+src/cleverly/estimators/_nuisance.py:3362: in fit_nuisances
+    policy_set = PolicySet.evaluate_by_classifier(
+src/cleverly/interventions/policy.py:4710: in evaluate_by_classifier
+    return cls._evaluate_vector(
+src/cleverly/interventions/policy.py:4910: in _evaluate_vector
+    evaluated = classifier_ratio(
+src/cleverly/learners/density_ratio.py:270: in classifier_ratio
+    for test, parts in map_parallel(
+src/cleverly/utils/parallel.py:195: in map_parallel
+    run_recorded(func, *item) if isinstance(item, tuple) else run_recorded(func, item)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:245: in run_recorded
+    value = func(*args)
+            ^^^^^^^^^^^
+src/cleverly/utils/parallel.py:140: in _with_routing
+    return func(*args)
+           ^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:267: in run_fold
+    fitted = fit_on(train, fold, stacked)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:237: in fit_on
+    model = fit_learner(
+src/cleverly/learners/_fitting.py:829: in fit_learner
+    model.fit(owned(x), y, **params)
+tests/dose_declarations.py:36: in fit
+    raise AssertionError("a learner was fitted before the refusal")
+E   AssertionError: a learner was fitted before the refusal
+_________________ test_excluded_atom_has_no_mass[5-True-True] __________________
+../red.py:175: in test_excluded_atom_has_no_mass
+    LTMLE({"up": policy}, n_folds=folds, pseudo_learner=NeverFit(), **options).fit(
+src/cleverly/learners/_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_threads.py:469: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10083: in fit
+    return state.estimator._fit_preflighted(state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10165: in _fit_preflighted
+    outcome = self._fit_draw(
+src/cleverly/longitudinal/_fit_cache.py:102: in run
+    return method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:12230: in _fit_draw
+    mechanism = self._fit_mechanism(
+src/cleverly/longitudinal/estimator.py:9578: in _fit_mechanism
+    return fit_mechanism(
+src/cleverly/longitudinal/sequential.py:2055: in fit_mechanism
+    density = _continuous_node_ratios(
+src/cleverly/longitudinal/sequential.py:3263: in _continuous_node_ratios
+    _mixed_node_ratios(
+src/cleverly/longitudinal/sequential.py:3624: in _mixed_node_ratios
+    (numerator,) = classifier_ratio(
+src/cleverly/learners/density_ratio.py:270: in classifier_ratio
+    for test, parts in map_parallel(
+src/cleverly/utils/parallel.py:195: in map_parallel
+    run_recorded(func, *item) if isinstance(item, tuple) else run_recorded(func, item)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:245: in run_recorded
+    value = func(*args)
+            ^^^^^^^^^^^
+src/cleverly/utils/parallel.py:140: in _with_routing
+    return func(*args)
+           ^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:267: in run_fold
+    fitted = fit_on(train, fold, stacked)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/density_ratio.py:237: in fit_on
+    model = fit_learner(
+src/cleverly/learners/_fitting.py:829: in fit_learner
+    model.fit(owned(x), y, **params)
+tests/dose_declarations.py:36: in fit
+    raise AssertionError("a learner was fitted before the refusal")
+E   AssertionError: a learner was fitted before the refusal
+=============================== warnings summary ===============================
+red.py::test_excluded_atom_has_no_mass[1-False-False]
+red.py::test_excluded_atom_has_no_mass[5-False-False]
+  base/src/cleverly/estimators/tmle.py:9296: PositivityWarning: policy 'x1.1' assigns 0.2% of rows a dose below the smallest one observed (-0.431). An upper cap cannot prevent lower-support excursions. The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    estimates = fit_nuisances(
+
+red.py::test_excluded_atom_has_no_mass[1-False-False]
+red.py::test_excluded_atom_has_no_mass[5-False-False]
+  base/src/cleverly/estimators/tmle.py:9296: PositivityWarning: policy 'x1.1' has cap=None, and 0.2% of rows are assigned a dose above the largest one observed (5.99). The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    estimates = fit_nuisances(
+
+red.py::test_excluded_atom_has_no_mass[1-True-False]
+red.py::test_excluded_atom_has_no_mass[5-True-False]
+  base/src/cleverly/estimators/tmle.py:9296: PositivityWarning: policy 'up' assigns 0.5% of rows a 'A' dose below the smallest one observed in the categorical cell the policy sends them to. The outcome regression is extrapolating there. Identification requires the doses a policy assigns in a cell to lie inside the conditional support of the dose in that cell.
+    estimates = fit_nuisances(
+
+red.py::test_excluded_atom_has_no_mass[1-True-False]
+red.py::test_excluded_atom_has_no_mass[5-True-False]
+  base/src/cleverly/estimators/tmle.py:9296: PositivityWarning: policy 'up' assigns 0.7% of rows a 'A' dose above the largest one observed in the categorical cell the policy sends them to. The outcome regression is extrapolating there. Identification requires the doses a policy assigns in a cell to lie inside the conditional support of the dose in that cell.
+    estimates = fit_nuisances(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../red.py::test_excluded_doses_reach_no_decision_of_a_density_route[policy-classifier]
+FAILED ../red.py::test_excluded_doses_reach_no_decision_of_a_density_route[LTMLE-classifier]
+FAILED ../red.py::test_excluded_doses_reach_no_decision_of_a_density_route[SDR-classifier]
+FAILED ../red.py::test_excluded_doses_reach_no_decision_of_a_density_route[panel-classifier]
+FAILED ../red.py::test_excluded_extremes_do_not_hide_excursions - assert ({"p...
+FAILED ../red.py::test_excluded_atom_has_no_mass[1-False-False] - AssertionEr...
+FAILED ../red.py::test_excluded_atom_has_no_mass[1-False-True] - AssertionErr...
+FAILED ../red.py::test_excluded_atom_has_no_mass[1-True-False] - AssertionErr...
+FAILED ../red.py::test_excluded_atom_has_no_mass[1-True-True] - AssertionErro...
+FAILED ../red.py::test_excluded_atom_has_no_mass[5-False-False] - AssertionEr...
+FAILED ../red.py::test_excluded_atom_has_no_mass[5-False-True] - AssertionErr...
+FAILED ../red.py::test_excluded_atom_has_no_mass[5-True-False] - AssertionErr...
+FAILED ../red.py::test_excluded_atom_has_no_mass[5-True-True] - AssertionErro...
+13 failed, 2 passed, 9 deselected, 8 warnings in 10.60s
