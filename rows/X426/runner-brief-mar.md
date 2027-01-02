@@ -5,9 +5,9 @@ Bind SHA to the reviewed pushed codex/x426-mar declaration before dispatch.
 One public clone per VM, worktree at SHA, git sparse-checkout add tests/canonical/mar_hidden
 (cone, include source, tools and tests/studies). Check git rev-parse HEAD equals
 upstream and SHA, LF, empty git status -s, locked uv sync --python 3.13 --locked
---extra dev. No other study data. Smoke all 13 groups before dispatch.
+--extra dev. No other study data. Smoke all 14 groups before dispatch.
 
-Preview python tools/study_vm.py x426-mar --shards 8 --indices 1 2 3 --hours 2
+Preview python tools/study_vm.py x426-mar --shards 8 --indices 1 2 3 --hours 6
 then append --launch. Repeat for 4 5 6 then 7 8 within quota. Record zone, wait
 for each ready.txt, SSH via IAP. Source private env each shell block defining s
 (assigned 1..8), O (empty external shard directory), bucket, locked Python on
@@ -25,6 +25,16 @@ pushes git add -f --sparse from second tree to codex/x426-mar-ckpt. Delete VM
 after verification. Resume only after deletion, fresh label, clean SHA, restore
 verified CSV to O, same command skips complete blocks. No duplicate jobs.
 Row merges python -m tests.studies.mar_hidden merge "$ROOT" over eight directories,
-2080 CSV, 1248000 rows. Send one result or failure. Preserve red runs. Only declared
+2240 CSV, 1344000 rows. Send one result or failure. Preserve red runs. Only declared
 outputs to codex/x426-mar-results and results PR. No edits or retries for color.
 Clean snapshots and scratch after receipt.
+
+Smoke took 41.22 CPU seconds for 84 paired draws. Allow about 30.54 CPU hours
+before merge, 3.82 per shard plus overhead. Run tests.studies.mar_hidden smoke
+and tests/unit/test_mar_hidden_design.py on the reviewed declaration first.
+Follow tests/studies/mar_hidden.md. The merge checks 14,886 ordinary hits,
+14,809 thin hits and strictly fewer in the specified omission controls.
+Failure holds the stress claim. Preserve red output and investigate before any
+fresh declaration. Groups 9 through 13 report only. Include coverage by observed
+focal outcomes in group 13, paired width in group 9, and width with the RR
+slope floor in group 11. Caution subsets are unavailable before X413.
