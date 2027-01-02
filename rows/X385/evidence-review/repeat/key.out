@@ -1,5 +1,0 @@
-672 161 0 []
-100 100.0 100.0 0.0
-Index(['id', 'W1', 'W2', 'A1', 'Y1', 'L2', 'A2', 'Y2'], dtype='str')
-12 [('np', np.float64(100.0), np.float64(88.0)), ('nq', np.float64(100.0), np.float64(88.0)), ('hits__t_reference', np.float64(92.0), np.float64(82.0)), ('hits__iid_t_control', np.float64(69.0), np.float64(62.0)), ('scmin', np.float64(0.04236147861751539), np.float64(0.04236147861751539)), ('scmax', np.float64(0.15779052736961627), np.float64(0.15779052736961627)), ('sitmax', np.float64(0.05413620315173251), np.float64(0.05413620315173251))]
-1.1102230246251565e-16

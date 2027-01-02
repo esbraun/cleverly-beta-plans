@@ -1,5 +1,0 @@
-classified ('ey_learned_rule[learned rule]', 'constant_arm_cell_plugin')
-ey_learned_rule[learned rule] RuntimeError a non-finite estimate or standard error (rule L4): ParameterEstimate(ey_learned_rule[learned rule]=0.550 (no interval), experimental, one-sided rule)
-/tmp/w/lib/tests/studies/_learned_rule_fold_covariance_law.py 590
-constant_arm_cell_plugin 0.5495392114430909 0.016451953514776768 False
-flags ['(0.0, 0.0)']

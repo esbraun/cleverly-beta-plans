@@ -7,7 +7,7 @@ E = longitudinal/estimator.py, S = longitudinal/sequential.py,
 T = estimators/tmle.py, I = inference/influence.py, H = inference/_hidden.py,
 R = inference/results.py. Anchors below identify the equations and readers. CLAUDE.md:32,
 docs/architecture-invariants.md:33 and docs/roadmap.md:229 require independent checks. No
-external theorem needed. At plans 8a9c84e84 use scope.md, X385/plan.md:357-408 and its rev2
+external theorem needed. At plans 8a9c84e84 use scope.md, the X385 plan (lines 357-408) and its rev2
 price.py and binary.py for designs, X413/mapping.md:50,77 for reporting. X396/plan.md is
 absent after closure. Its pair code is in BASE (b825d47a0, H:720). Follow guide/science,
 early-challenge, cautions and studies. At plans 8b3e6ca0d read independent-plan-review.md and

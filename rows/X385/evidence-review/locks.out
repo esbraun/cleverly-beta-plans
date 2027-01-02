@@ -1,4 +1,0 @@
-designs {(1000, 'pass'): 60922, (2000, 'pass'): 15549, (3000, 'fail'): 7090, (3000, 'open'): 613, (3000, 'pass'): 3269, (5000, 'fail'): 602, (5000, 'open'): 84, (5000, 'pass'): 2043, (8000, 'fail'): 5007, (8000, 'pass'): 16309}
-ltmle_cross_fitted_estimated-k1_l2_censored_end-ate_regimen[adverse vs always]__equal40__j10__t_reference
-msm {(1000, 'pass'): 15463, (2000, 'pass'): 3764, (3000, 'fail'): 4098, (3000, 'pass'): 1314, (5000, 'fail'): 185, (5000, 'pass'): 571, (8000, 'fail'): 950, (8000, 'pass'): 6040}
-ltmle_cross_fitted_estimated_identity-k1_l2_censored_end-msm_regimen[1]__equal40__j10__t_reference

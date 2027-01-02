@@ -1,7 +1,0 @@
-coding | draws flat | shown covered (flat) | exact catches | float catches | varying: exact float | blocks exact float
-line 0/1 | closing check blocks 21 | 21 | 21 0 | 21 | 21 | 0 0 | {2} {2}
-line minus .3 | closing check blocks 21 | 21 | 21 0 | 0 | 21 | 0 0 | {1} {2}
-line minus mean | closing check blocks 21 | 21 | 21 0 | 3 | 21 | 0 0 | {1, 2} {2}
-line standardised | closing check blocks 21 | 21 | 21 0 | 3 | 21 | 0 0 | {1, 2} {2}
-line codes 1,2 | closing check blocks 21 | 21 | 21 0 | 21 | 21 | 0 0 | {2} {2}
-line times .1 | closing check blocks 21 | 21 | 21 0 | 0 | 21 | 0 0 | {1} {2}

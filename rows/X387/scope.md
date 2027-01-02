@@ -1,8 +1,8 @@
 # X387: a wider interval in place of none for a yes/no outcome
 
-Opened on 2026-12-30 from question 1 of the [X385 plan](../X385/plan.md). The coordinator chose this order, the fix first and this row after it. It is not Eric's decision, and Eric can change it until the build of X385 merges.
+Opened on 2026-12-30 from question 1 of the [X385 plan](https://github.com/esbraun/cleverly-beta-plans/blob/8b4b913bf86e798d9122b8eaa03c108be2819f0e/rows/X385/plan.md). The coordinator chose this order, the fix first and this row after it. It is not Eric's decision, and Eric can change it until the build of X385 merges.
 
-**What is lost.** X385 withholds the interval of every mean that reads a treatment level with one outcome value. For a yes/no outcome most of those intervals cover. The interval that users see today, on draws with such a level ([results](../X385/probes/rev2/results.md); corrected on 2026-12-30, the first figures used 1.96 standard errors):
+**What is lost.** X385 withholds the interval of every mean that reads a treatment level with one outcome value. For a yes/no outcome most of those intervals cover. The interval that users see today, on draws with such a level ([results](https://github.com/esbraun/cleverly-beta-plans/blob/8b4b913bf86e798d9122b8eaa03c108be2819f0e/rows/X385/probes/rev2/results.md); corrected on 2026-12-30, the first figures used 1.96 standard errors):
 
 | law | draws with such a level | mean covers | contrast covers |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Today's interval cannot simply come back because of the last line.
 
 **The idea.** Add the largest variance that the level can hide. The risks that a level without an event leaves possible satisfy $\prod(1-p_i)\ge\alpha/2$. The largest $\sum c_i^2p_i(1-p_i)$ over them has a closed form for any risks and weights. With equal weights and six units or more it is the shipped $\hat h_U(1-\hat h_U)$.
 
-**First numbers** for the wider interval, on saturated means only ([widen.py](../X385/probes/rev1/widen.py)):
+**First numbers** for the wider interval, on saturated means only ([widen.py](https://github.com/esbraun/cleverly-beta-plans/blob/8b4b913bf86e798d9122b8eaa03c108be2819f0e/rows/X385/probes/rev1/widen.py)):
 
 | law | today | with the bound | its standard error |
 | --- | --- | --- | --- |

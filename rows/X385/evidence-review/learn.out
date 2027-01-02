@@ -1,4 +1,0 @@
-False TMLE [('ey_learned_rule[learned rule]', 'influence_curve'), ('ey_learned_rule[learned rule][S=1]', 'influence_curve'), ('ey_learned_rule[learned rule][S=0]', 'influence_curve')]
-False AdaptiveIPTW AdaptiveIPTW estimates arm means, the means of known regimes, the natural-course mean, and the targets built from them. For learned_rule=, use TMLE, w
-True TMLE a learned rule with missing outcomes (delta=) is refused. Van der Laan and Luedtke (2015) treat complete outcomes, and no audited result covers a cros
-True AdaptiveIPTW AdaptiveIPTW estimates arm means, the means of known regimes, the natural-course mean, and the targets built from them. For learned_rule=, use TMLE, w

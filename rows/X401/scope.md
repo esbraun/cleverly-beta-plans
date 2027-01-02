@@ -21,7 +21,7 @@ rows of weight 0 that hide the visit it reports instead, in 14 of 200 ordinary s
 
 All read `experimental`. No design was found that fails or reads `supported`; look for one first.
 
-**The work, after X385 merges.** [X385](../X385/plan.md) section 2.2 withholds a coefficient that reads a constant level at the horizon among its own rows, so
+**The work, after X385 merges.** [X385](https://github.com/esbraun/cleverly-beta-plans/blob/8b4b913bf86e798d9122b8eaa03c108be2819f0e/rows/X385/plan.md) section 2.2 withholds a coefficient that reads a constant level at the horizon among its own rows, so
 it may close the `SDR` and `IPSI` half. Check a whole visit without an event, with a yes/no event curve: its sentence on whole nodes could be read as leaving that case out.
 Then, for what is left:
 

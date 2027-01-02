@@ -1,9 +1,0 @@
-read of std_error, withheld by the rule -> ('m', 'constant_node_plugin')
-read of ci -> ('m', 'constant_node_plugin')
-read of pvalue -> ('m', 'constant_node_plugin')
-guard, withheld -> ('m', 'constant_node_plugin')
-guard, interval shown -> None
-guard, estimate not finite -> None
-read of std_error, other status -> None
-other message -> None
-guard raised in the library -> None

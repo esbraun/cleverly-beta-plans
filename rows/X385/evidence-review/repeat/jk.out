@@ -1,6 +1,0 @@
-1.0 0 concentrated_psu_plugin True () 0.032839 True
-1.0 1 replicate_refit_plugin False (0,) 0.034318 True
-1.0 2 concentrated_psu_plugin True () 0.032839 True
-0.0 0 concentrated_psu_plugin True () 0.032337 True
-0.0 1 constant_node_plugin False () 0.033713 False
-0.0 2 constant_node_plugin False () 0.033713 False

@@ -1,8 +1,0 @@
-screen 275 () [('ey_regimen[rule]', True), ('ate_regimen[rule vs never]', True)]
-{}
-retained 0
-ey_regimen[rule] 40 0.5647598 True few_cluster_estimand_plugin
-msm_regimen[r] 6 0.5647598 True influence_curve
-last cumulative [230 427 640]
-designs 31466 0
-msm 58833 0
