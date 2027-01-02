@@ -1,0 +1,116 @@
+intercept twice tail size 94226
+duration twice tail size 50908
+S1 binary_k3 ey_regimen[never]
+S1 binary_k3 ey_regimen[always]__bca
+S1 binary_k3 ey_regimen[respond]
+S1 binary_k3 ey_regimen[switch]
+S1 binary_k3 ate_regimen[always vs never]
+S1 binary_k3 ate_regimen[respond vs never]
+S1 binary_k3 ate_regimen[switch vs never]
+S1 binary_k4 ey_regimen[never]__bca
+S1 binary_k4 ey_regimen[always]__bca
+S1 binary_k4 ey_regimen[respond]
+S1 binary_k4 ey_regimen[switch]
+S1 binary_k4 ate_regimen[always vs never]
+S1 binary_k4 ate_regimen[respond vs never]
+S1 binary_k4 ate_regimen[switch vs never]
+S1 binary_k5 ey_regimen[never]__bca
+S1 binary_k5 ey_regimen[always]__bca
+S1 binary_k5 ey_regimen[respond]
+S1 binary_k5 ey_regimen[switch]
+S1 binary_k5 ey_regimen[coin]
+S1 binary_k5 ey_regimen[coinlast]
+S1 binary_k5 ate_regimen[always vs never]
+S1 binary_k5 ate_regimen[respond vs never]__bca
+S1 binary_k5 ate_regimen[switch vs never]
+S1 binary_k5 ate_regimen[coin vs never]__bca
+S1 binary_k5 ate_regimen[coinlast vs never]__bca
+S1 binary_k5 ate_regimen[coin vs coinlast]
+S2 categorical_k3 ey_regimen[low]
+S2 categorical_k3 ey_regimen[high]__bca
+S2 categorical_k3 ey_regimen[respond]
+S2 categorical_k3 ey_regimen[switch]
+S2 categorical_k3 ey_regimen[mix]
+S2 categorical_k3 ey_regimen[mixlast]
+S2 categorical_k3 ate_regimen[high vs low]__bca
+S2 categorical_k3 ate_regimen[respond vs low]
+S2 categorical_k3 ate_regimen[switch vs low]
+S2 categorical_k3 ate_regimen[mix vs low]
+S2 categorical_k3 ate_regimen[mixlast vs low]
+S2 categorical_k3 ate_regimen[mix vs mixlast]
+S2 categorical_k4 ey_regimen[low]
+S2 categorical_k4 ey_regimen[respond]
+S2 categorical_k4 ey_regimen[switch]__bca
+S2 categorical_k4 ey_regimen[mix]
+S2 categorical_k4 ey_regimen[mixlast]
+S2 categorical_k4 ate_regimen[respond vs low]
+S2 categorical_k4 ate_regimen[switch vs low]__bca
+S2 categorical_k4 ate_regimen[mix vs low]
+S2 categorical_k4 ate_regimen[mixlast vs low]
+S2 categorical_k4 ate_regimen[mix vs mixlast]
+S2 categorical_k4_high ey_regimen[high]__bca
+S2 categorical_k4_static ate_regimen[high vs low]__bca
+S2 categorical_k5 ey_regimen[low]
+S2 categorical_k5 ey_regimen[respond]__bca
+S2 categorical_k5_mix ey_regimen[mix]__bca
+S2 categorical_k5 ey_regimen[mixlast]__bca
+S2 categorical_k5 ate_regimen[respond vs low]
+S2 categorical_k5 ate_regimen[mix vs low]
+S2 categorical_k5 ate_regimen[mixlast vs low]
+S2 categorical_k5 ate_regimen[mix vs mixlast]__bca
+S2 categorical_k5_high ey_regimen[high]__bca
+S2 categorical_k5_static ey_regimen[switch]__bca
+S2 categorical_k5_static ate_regimen[high vs low]__bca
+S2 categorical_k5_switch ate_regimen[switch vs low]__bca
+S2 categorical_k5_crossfit ey_regimen[low]
+S2 categorical_k5_crossfit ate_regimen[respond vs low]
+S2 categorical_k5_crossfit ate_regimen[mix vs low]
+S2 categorical_k5_crossfit ate_regimen[mixlast vs low]
+S3 sdr_binary_k3 ey_regimen[never]
+S3 sdr_binary_k3 ey_regimen[always]__bca
+S3 sdr_binary_k3 ey_regimen[respond]
+S3 sdr_binary_k3 ey_regimen[switch]
+S3 sdr_binary_k3 ey_regimen[coin]
+S3 sdr_binary_k3 ate_regimen[always vs never]
+S3 sdr_binary_k3 ate_regimen[respond vs never]
+S3 sdr_binary_k3 ate_regimen[switch vs never]
+S3 sdr_binary_k3 ate_regimen[coin vs never]
+S3 sdr_binary_k4 ey_regimen[never]__bca
+S3 sdr_binary_k4 ey_regimen[always]__bca
+S3 sdr_binary_k4 ey_regimen[respond]
+S3 sdr_binary_k4 ey_regimen[switch]
+S3 sdr_binary_k4 ey_regimen[coin]
+S3 sdr_binary_k4 ate_regimen[always vs never]
+S3 sdr_binary_k4 ate_regimen[respond vs never]
+S3 sdr_binary_k4 ate_regimen[switch vs never]
+S3 sdr_binary_k4 ate_regimen[coin vs never]
+S3 sdr_binary_k5 ey_regimen[never]__bca
+S3 sdr_binary_k5 ey_regimen[always]__bca
+S3 sdr_binary_k5 ey_regimen[respond]
+S3 sdr_binary_k5 ey_regimen[switch]
+S3 sdr_binary_k5 ey_regimen[coin]
+S3 sdr_binary_k5 ate_regimen[always vs never]
+S3 sdr_binary_k5 ate_regimen[respond vs never]__bca
+S3 sdr_binary_k5 ate_regimen[switch vs never]
+S3 sdr_binary_k5 ate_regimen[coin vs never]__bca
+S3 sdr_policy_k5 ey_regimen[low]
+S3 sdr_categorical_k5 ey_regimen[respond]__bca
+S3 sdr_categorical_k5_mix ey_regimen[mix]__bca
+S3 sdr_categorical_k5 ey_regimen[mixlast]__bca
+S3 sdr_categorical_k5 ate_regimen[respond vs low]
+S3 sdr_policy_k5 ate_regimen[mix vs low]
+S3 sdr_categorical_k5 ate_regimen[mixlast vs low]
+S3 sdr_categorical_k5 ate_regimen[mix vs mixlast]__bca
+S3 sdr_categorical_k5_crossfit ey_regimen[low]
+S3 sdr_categorical_k5_crossfit ate_regimen[respond vs low]
+S3 sdr_categorical_k5_crossfit ate_regimen[mix vs low]
+S3 sdr_categorical_k5_crossfit ate_regimen[mixlast vs low]
+S3 sdr_categorical_k5_high ey_regimen[high]__bca
+S3 sdr_categorical_k5_static ey_regimen[switch]__bca
+S3 sdr_categorical_k5_static ate_regimen[high vs low]__bca
+S3 sdr_categorical_k5_switch ate_regimen[switch vs low]__bca
+S3 sdr_policy_k5_taper ey_regimen[taper]__bca
+S3 sdr_policy_k5 ate_regimen[taper vs low]__bca
+S3 sdr_policy_k5_mix ate_regimen[taper vs mix]__bca
+S1 binary_k5_msm msm_regimen[(intercept)]
+S1 binary_k5_msm msm_regimen[duration]
