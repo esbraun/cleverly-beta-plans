@@ -1,0 +1,21 @@
+one 7 passed, 4186 deselected, 3 warnings in 8.43s
+nearest 5 failed, 82 passed in 72.21s (0:01:12)
+retry 5 passed, 38 deselected in 4.47s
+target 1 failed, 154 passed, 9 warnings in 15.13s
+surfaces 4 failed, 83 passed, 6 warnings in 83.48s (0:01:23)
+sixtry 72 passed, 100 deselected in 38.55s
+static 2 failed, 12452 passed, 1 skipped in 332.80s (0:05:32)
+more 15 failed, 615 passed, 11 warnings in 268.45s (0:04:28)
+basefails 15 passed, 9 warnings in 5.69s
+rerun 20 passed, 6 warnings in 9.14s
+seven 3 failed, 112 passed, 72 warnings in 346.69s (0:05:46)
+plot7 1 failed, 138 passed, 513 deselected in 23.67s
+otherbase 11 passed, 5 warnings in 9.78s
+othersagain 50 passed, 3 warnings in 23.39s
+legacy 20 passed, 570 deselected in 22.98s
+bootlast 20 passed in 64.70s (0:01:04)
+endcases 48 passed, 4408 deselected in 40.23s
+checkruff All checks passed!
+checkfmt 2816 files already formatted
+shiptypes Success: no issues found in 421 source files
+exactcheck 5 passed in 4.20s

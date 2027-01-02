@@ -1,0 +1,25 @@
+tests/unit/test_fold_average_record.py::test_longitudinal_parts[True-1-False]
+base7
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_longitudinal_parts[True-1-False] _____________________
+tests/unit/test_fold_average_record.py:270: in test_longitudinal_parts
+    assert e._added == pytest.approx(3.526520e-6, rel=1e-6)
+E   assert 4.2672610749374e-06 == 3.52652e-06 ± 3.5e-12
+E     
+E     comparison failed
+E     Obtained: 4.2672610749374e-06
+E     Expected: 3.52652e-06 ± 3.5e-12
+1 failed, 2 warnings in 1.16s
+head7
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_longitudinal_parts[True-1-False] _____________________
+tests/unit/test_fold_average_record.py:270: in test_longitudinal_parts
+    assert e._added == pytest.approx(3.526520e-6, rel=1e-6)
+E   assert 4.2672610749374e-06 == 3.52652e-06 ± 3.5e-12
+E     
+E     comparison failed
+E     Obtained: 4.2672610749374e-06
+E     Expected: 3.52652e-06 ± 3.5e-12
+1 failed, 2 warnings in 1.06s

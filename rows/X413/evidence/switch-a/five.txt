@@ -1,0 +1,53 @@
+FF..FFF                                                                  [100%]
+=================================== FAILURES ===================================
+_ TestTheArmMeansReadTheirOwnFloor.test_a_bootstrap_summary_names_the_arm_mean_floor _
+tests/unit/test_cluster_status.py:837: in test_a_bootstrap_summary_names_the_arm_mean_floor
+    assert self.bootstrap_floors(result) == {
+E   AssertionError: assert {'ate': (Fals...(False, None)} == {'ate': (Fals...': (True, 12)}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'att': (False, None)} != {'att': (True, 40)}
+E     {'ey0': (False, None)} != {'ey0': (True, 12)}
+E     {'ey1': (False, None)} != {'ey1': (True, 12)}
+E     Use -v to get more diff
+_ TestTheArmMeansReadTheirOwnFloor.test_a_bootstrap_that_reads_the_default_floor_fails _
+tests/unit/test_cluster_status.py:858: in test_a_bootstrap_that_reads_the_default_floor_fails
+    assert self.bootstrap_floors(result)["ey1"] == (True, DEFAULT_POINT_INTERVAL_CLUSTERS)
+E   assert (False, None) == (True, 10)
+E     
+E     At index 0 diff: False != True
+E     Use -v to get more diff
+__ TestTheMutationsFailTheWitness.test_a_threshold_of_zero_fails_the_witness ___
+tests/unit/test_longitudinal_cluster_status.py:885: in test_a_threshold_of_zero_fails_the_witness
+    with pytest.raises(AssertionError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE AssertionError
+_ TestAnEstimatedWeightDRTMLEShowsALabelledInterval.test_the_score_verdict_does_not_claim_an_interval _
+tests/unit/test_estimated_weight_status.py:112: in test_the_score_verdict_does_not_claim_an_interval
+    assert "dr_curve" not in summary.note_codes
+E   AssertionError: assert 'dr_curve' not in ('dr_curve', 'correction_rows')
+E    +  where ('dr_curve', 'correction_rows') =                       Check of the estimating equations\n==============================================================...ror, and an identity row checks that the value\n    the correction step solved equals the value the standard error uses..note_codes
+____________________ test_note_numbers_come_from_constants _____________________
+tests/unit/test_summary_contract.py:647: in test_note_numbers_come_from_constants
+    assert not re.search(r"\d", literal), (code, literal)
+E   AssertionError: ('dose_few_rows', 'Fewer than 60 effective rows contribute to the dose window for . More observations near the dose can help.')
+E   assert not <re.Match object; span=(11, 12), match='6'>
+E    +  where <re.Match object; span=(11, 12), match='6'> = <function search at address>('\\d', 'Fewer than 60 effective rows contribute to the dose window for . More observations near the dose can help.')
+E    +    where <function search at address> = re.search
+=============================== warnings summary ===============================
+tests/unit/test_cluster_status.py::TestTheArmMeansReadTheirOwnFloor::test_a_bootstrap_summary_names_the_arm_mean_floor
+tests/unit/test_cluster_status.py::TestTheArmMeansReadTheirOwnFloor::test_a_bootstrap_that_reads_the_default_floor_fails
+  base/src/cleverly/estimators/tmle.py:3302: OutcomeTailWarning: No outcome bounds were declared. Rare costs or other extreme outcomes may be absent from this sample. The interval can miss the target even when observed skew is small. Check the outcome tails against independent evidence before relying on this interval.
+    return resolved._fit_prepared(prepared)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ lean checkout =================================
+15327 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ============================
+FAILED tests/unit/test_cluster_status.py::TestTheArmMeansReadTheirOwnFloor::test_a_bootstrap_summary_names_the_arm_mean_floor
+FAILED tests/unit/test_cluster_status.py::TestTheArmMeansReadTheirOwnFloor::test_a_bootstrap_that_reads_the_default_floor_fails
+FAILED tests/unit/test_longitudinal_cluster_status.py::TestTheMutationsFailTheWitness::test_a_threshold_of_zero_fails_the_witness
+FAILED tests/unit/test_estimated_weight_status.py::TestAnEstimatedWeightDRTMLEShowsALabelledInterval::test_the_score_verdict_does_not_claim_an_interval
+FAILED tests/unit/test_summary_contract.py::test_note_numbers_come_from_constants
+5 failed, 2 passed, 4186 deselected, 2 warnings in 7.80s

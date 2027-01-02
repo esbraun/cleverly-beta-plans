@@ -1,0 +1,25 @@
+v3red 11 failed, 108 deselected in 2.36s
+v3c 18 passed, 101 deselected in 1.90s
+v3near2 14 failed, 175 passed in 70.31s (0:01:10)
+v3redo 3 failed, 130 passed, 30 warnings in 73.23s (0:01:13)
+r4 2 failed, 1 passed, 103 deselected in 14.00s
+g4 10 passed, 413 deselected, 1 warning in 32.78s
+r5 1 failed, 119 deselected, 1 warning in 3.55s
+g5 3 passed, 4226 deselected, 1 warning in 4.78s
+r6 6 failed, 6 passed, 518 deselected in 14.67s
+g6 14 passed, 518 deselected in 14.43s
+head7 1 failed, 2 warnings in 1.06s
+base7 1 failed, 2 warnings in 1.16s
+r8 1 failed, 120 deselected in 1.47s
+g8 6 passed, 313 deselected in 4.55s
+r9 1 failed, 4 passed, 59 deselected, 5 warnings in 2.73s
+g9 21 passed, 43 deselected, 12 warnings in 7.47s
+revised 4 failed, 72 passed, 9 warnings in 68.86s (0:01:08)
+retryv3 7 failed, 36 passed, 423 deselected, 1 warning in 29.98s
+baseband 7 passed, 7 warnings in 3.87s
+bfinal 35 passed, 4138 deselected in 10.81s
+actual 1 failed, 121 deselected, 1 warning in 6.11s
+actual2 1 passed, 121 deselected, 1 warning in 5.80s
+guardsv3 23 passed, 4705 deselected in 16.28s
+typesv3 Success: no issues found in 421 source files
+lintv3 2816 files already formatted

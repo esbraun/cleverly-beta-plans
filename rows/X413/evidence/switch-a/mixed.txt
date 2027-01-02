@@ -1,0 +1,48 @@
+IPSI ValueError node 1 of regimen 'q' is an odds tilt, whose density reads the fitted mechanism; attach it first with Plan.with_tilts
+estimator.py 12768 report
+estimator.py 7155 _estimates
+estimator.py 18485 _level_findings
+_omission.py 195 clipped_mass
+regimen.py 1082 cumulative_numerator
+_fit_cache.py 187 cached
+regimen.py 1082 <lambda>
+regimen.py 1116 _numerator
+regimen.py 1033 intervention_density
+regimen.py 1183 _node_numerator
+GFormula ValueError node 1 of regimen 'q' is an odds tilt, whose density reads the fitted mechanism; attach it first with Plan.with_tilts
+estimator.py 4692 _run_recursion
+estimator.py 5326 _run_gformula
+gformula.py 2874 run_gformula
+gformula.py 2647 _regimen_fit
+regimen.py 1082 cumulative_numerator
+_fit_cache.py 187 cached
+regimen.py 1082 <lambda>
+regimen.py 1116 _numerator
+regimen.py 1033 intervention_density
+regimen.py 1183 _node_numerator
+IPSI ValueError node 2 of regimen 'q' is an odds tilt, whose density reads the fitted mechanism; attach it first with Plan.with_tilts
+estimator.py 12768 report
+estimator.py 7155 _estimates
+estimator.py 18485 _level_findings
+_omission.py 195 clipped_mass
+regimen.py 1082 cumulative_numerator
+_fit_cache.py 187 cached
+regimen.py 1082 <lambda>
+regimen.py 1116 _numerator
+regimen.py 1033 intervention_density
+regimen.py 1183 _node_numerator
+GFormula ValueError node 2 of regimen 'q' is an odds tilt, whose density reads the fitted mechanism; attach it first with Plan.with_tilts
+estimator.py 4692 _run_recursion
+estimator.py 5326 _run_gformula
+gformula.py 2874 run_gformula
+gformula.py 2647 _regimen_fit
+regimen.py 1082 cumulative_numerator
+_fit_cache.py 187 cached
+regimen.py 1082 <lambda>
+regimen.py 1116 _numerator
+regimen.py 1033 intervention_density
+regimen.py 1183 _node_numerator
+unavailable mass 2 [1]
+IPSI with precondition ['ey_regimen[q]']
+unavailable mass 2 [2]
+IPSI with precondition ['ey_regimen[q]']
