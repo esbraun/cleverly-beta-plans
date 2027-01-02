@@ -19,3 +19,4 @@ next: after X413 merges, step 3 on, with the four wordings of the reading of ste
 - 2027-01-02: the repair of step 1 does not need X413 and is taken now.
 - 2027-01-02: Step 1 repaired: all 419 paragraphs read against their page, 14,790 words down to 11,991. 25 entries hold a number that could not be confirmed.
 - 2027-01-02: [Reading of the repaired evidence pages](reading-repair-1.md): cleared. All 25 open numbers stand in the studies, and the committed table decides against the plan's one interval. Four wordings go in with step 3.
+- 2027-01-02: from X413: the advice about too many columns reads `support.reason`, and `tests/canonical/level_means/study.py` in cleverly-tmle reads `support.label`. Both need another source before `support` goes.

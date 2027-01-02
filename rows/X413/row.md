@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: join read and clear, old tests repaired, last reading and the full suite running; statistical
+status: joined with PRs 1422 to 1424, study committed, waits for one notebook and the last half of the suite; statistical
 owner: local builds (build)
-next: read 35cd5d74..082ae397, results of the 28 notebooks and the whole suite on Google, then one join with main and the pull request
+next: short independent reading of the last join, then open the pull request, merge after cleverly-tmle PR 1423
 ---
 
 ## Log
@@ -13,8 +13,6 @@ next: read 35cd5d74..082ae397, results of the 28 notebooks and the whole suite o
 - 2026-12-31: plan rev 1 written.
 - 2026-12-31: first round of the independent review: 5 blockers and 18 majors, all confirmed ([check](independent-plan-review-check.md)). Rev 2: the count sees groups of mixed risk; a difference carries the marks of its means; the bias of limits no longer cancels; the split of arms over folds is checked again; the cluster floors go only after paired evidence; a study that cannot pass on an always-on mark; the field `support` stays until X414 so that no reading changes; a replay and tests that name the reason.
 - 2026-12-31: second round of the review: 1 blocker, 6 majors, all confirmed (order of the rows changed a mark; a large thin group was never marked; a table outside its tolerance; evidence for another mark; higher cluster floors not cleared; a wrong clustered mark could pass; silent samples near a tied edge). The finer count is dropped. Rev 3 takes the two plain counts of the owner's rule, keeps every longitudinal cluster floor (X418) and adds nothing to `experimental`.
-- 2026-12-31: text comparison done, its points corrected. The screens ran again with each count exactly as the plan defines it. No conclusion moved. `heavy_tail` names no check command, after X412's rev 2.
-- 2026-12-31: X338 asked for two cautions on limits. A shown interval with a reach of 0.65 or more gets `limits_bind`, now said for longitudinal fits and coefficients. Few followers under a limit gets no caution of its own and is listed as a known limit.
 - 2027-01-01: [part 2](build-report-2.md) is built: readings are collected on every route, and 265 replayed cases do not change. The study of the counts is written, its design waits for review, and no registered key was drawn.
 - 2027-01-01: part 2 [reviewed](build-review-2.md): 1 blocker (`TMLE` reads the calibrated chances, so the overlap count is silent on the laws it is for), 6 majors, 3 minors. The four questions are answered there. The study's design is cleared with two changes, and runs after the repair.
 - 2027-01-01: left by X396 and X384, now closed: their screen has 4,000 fits at four thin laws (i = 0 to 999) whose coverage without a caution was never read, because no frozen count existed. They cover .966 to .975 over all fits. The draws are in `git show 1f657493ecfa308da78c513fe89e5940a8a5b6b6:rows/X396/evidence/screen/draws.tar.gz`, and `tests/studies/policy_difference_interval.py` in cleverly-tmle fits them again. Declared gate: coverage of the silent fits at .90 or more, on at least 200 of them. Read it once the counts are final.
@@ -36,3 +34,5 @@ next: read 35cd5d74..082ae397, results of the 28 notebooks and the whole suite o
 - 2027-01-02: Repair at b85c8522 read and clear. The [join with main](main-join-report.md) equals main in every number over 16 fits. 25 tests outside the near ones still hold old texts.
 - 2027-01-02: [Third repair and join with main](main-join-review.md) read, both clear. All 813 numbers equal main. Two notes now say what they mean: a share instead of a head count, and recorded outcomes instead of treatment.
 - 2027-01-02: The join at 35cd5d74 is read and clear. The 25 old tests are [repaired](main-join-repair-report.md) at 082ae397. No finding was lost.
+- 2027-01-02: Joined with cleverly-tmle PRs 1422, 1423 and 1424 (f32ca9d0). All 813 numbers equal PR 1423's head. An allowance for missing outcomes alone gives no caution, tested with a mutation. A mean that X387 restores carries `few_events`; a coefficient that X401 withholds carries none. None of the six notebooks that the joined repairs could move did.
+- 2027-01-02: `caution_counts` is committed with its evidence page, and a test recomputes every gate. The [first 100 samples per law](evidence/counts/replay100.txt) on the final code: the caution fires on the same intervals in all 11,100 readings. In the law `rule` 52 samples now show an interval that was withheld. All 52 cover and carry a caution.
