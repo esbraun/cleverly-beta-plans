@@ -53,14 +53,15 @@ def example(seed=74360501):
         def guard(data,idx):
             x=np.asarray(data.treatment_components)[:,:2]
             keep=np.asarray(data.weights)>0
-            if set(map(tuple,x[keep]))-set(map(tuple,x[idx][keep[idx]])):
-                raise DataError("Sample lost a treatment combination")
+            lost=set(map(tuple,x[keep]))-set(map(tuple,x[idx][keep[idx]]))
+            if lost & {(1,1)}:
+                raise DataError("Sample lost (1, 1). Ask for a larger sample.")
             return check_sample(data,idx)
         for call,module in [(planned_refits,'_planned_refits'),(refute,'refute')]:
             with patch('cleverly.validation.'+module+'.check_sample',guard):
                 try: call(z,**kw)
                 except DataError as exc:
-                    assert str(exc)=="Sample lost a treatment combination"
+                    assert str(exc)=="Sample lost (1, 1). Ask for a larger sample."
                     print(module,exc)
                 else: raise AssertionError(module)
         break
