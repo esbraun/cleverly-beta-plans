@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Keep rows of weight 0 out of the last longitudinal counts and ratios](scope.md)
-status: repaired, waiting for its last reading; statistical
+status: repair reviewed and right, 1 minor left; statistical
 owner: local builds (build)
-next: independent reading of the repair, branch codex/x436 at 9f8da259; merges after PR 1413
+next: name the combination in the refusal, on codex/x442; one pull request with X442 after PR 1413
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: independent reading of the repair, branch codex/x436 at 9f8da259; merges a
 - 2027-01-02: [Plan rev 2](plan.md) and [build](build-report.md). Open: whether a clustered fit with positive weights only should use the same centring mass in its withheld SE.
 - 2027-01-02: [review of plan rev 2 and the build](independent-build-review.md): 0 blockers, 1 major, 3 minors. A joint policy that needs a treatment combination no row holds gets a narrow, supported interval on main, so the row is S2 now and its check refuses that too.
 - 2027-01-02: [Repaired](build-report.md): a treatment combination that no eligible row with weight holds is refused, whether rows of weight 0 hold it or nobody does.
+- 2027-01-02: [the repair was read](independent-build-review.md): pass, 1 minor. Goes into one pull request with [X442](../X442/row.md).
