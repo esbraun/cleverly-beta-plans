@@ -1,0 +1,47 @@
+no shift
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________ test_tiny_spacing_preserves_the_level_interval[1e-90] _____________
+tests/unit/test_level_bound.py:649: in test_tiny_spacing_preserves_the_level_interval
+    check(result["rmst_regimen[mix vs fixed @ t=2]"], -1, d)
+tests/unit/test_level_bound.py:632: in check
+    np.testing.assert_allclose(
+E   AssertionError: 
+E   Not equal to tolerance rtol=2e-12, atol=1e-14
+E   
+E   inf location mismatch:
+E    ACTUAL: array([-1.500000e-01,  2.384355e-02,  5.964224e-05, -1.627358e-02,
+E                    inf, -2.001016e-01, -1.032675e-01])
+E    DESIRED: array([-1.500000e-01,  2.384355e-02,  5.964224e-05, -1.627358e-02,
+E           1.571240e+02, -2.004644e-01, -1.029048e-01])
+____________ test_tiny_spacing_preserves_the_level_interval[1e-150] ____________
+tests/unit/test_level_bound.py:649: in test_tiny_spacing_preserves_the_level_interval
+    check(result["rmst_regimen[mix vs fixed @ t=2]"], -1, d)
+tests/unit/test_level_bound.py:631: in check
+    assert pair._restored and pair._added > 0
+E   assert (False)
+E    +  where False = ParameterEstimate(rmst_regimen[mix vs fixed @ t=2]=0.000000 (no interval), experimental, n=480)._restored
+================================ lean checkout =================================
+15329 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ============================
+FAILED tests/unit/test_level_bound.py::test_tiny_spacing_preserves_the_level_interval[1e-90]
+FAILED tests/unit/test_level_bound.py::test_tiny_spacing_preserves_the_level_interval[1e-150]
+2 failed, 80 deselected, 6 warnings in 2.35s
+no guard
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_subnormal_level_variance_stays_withheld _________________
+tests/unit/test_level_bound.py:666: in test_subnormal_level_variance_stays_withheld
+    assert not pair.supplies_inference
+E   assert not True
+E    +  where True = ParameterEstimate(rmst_regimen[mix vs fixed @ t=2]=0.000000, experimental).supplies_inference
+================================ lean checkout =================================
+15329 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ============================
+FAILED tests/unit/test_level_bound.py::test_subnormal_level_variance_stays_withheld
+1 failed, 81 deselected, 4 warnings in 1.86s
+restored
+...                                                                      [100%]
+================================ lean checkout =================================
+15329 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+3 passed, 79 deselected, 8 warnings in 2.51s
