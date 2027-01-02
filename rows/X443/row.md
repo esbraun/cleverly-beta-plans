@@ -14,3 +14,4 @@ next: merge PR 1428 when its CI is green, then close
 - 2027-01-02: Build started, with the three minors of the review.
 - 2027-01-02: [Built](build-report.md) on main 2552e5e6: nine lines of code. 906 records equal main byte for byte, and 2,196 near tests pass.
 - 2027-01-02: the independent [build review](build-review.md) is clear, 0/0/0. Joined with main and opened as cleverly-tmle PR 1428. X413 joins main after it or before it, whichever lands first.
+- 2027-01-02: merged as cleverly-tmle PR 1428 (e3a1cd70) with every CI job green. X413 joins the two documentation paragraphs.
