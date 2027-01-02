@@ -1,0 +1,8 @@
+square before grouping failed as required
+separate credit failed as required
+absolute slopes failed as required
+omit empty failed as required
+no free failed as required
+swap slopes failed as required
+drop carry failed as required
+restored pass

@@ -1,0 +1,63 @@
+docs/development/releases.md:128  paragraph-length  9 sentences: For clustered data, [intervals of binary att...
+
+2 sentence(s) over 30 words.
+     2  longest  36w at line 88    docs/development/releases.md
+    line 88, 36w: In the first study's setting, with about two treated responders in the group, 95% interval
+    line 116, 34w: In one setting coverage of such samples rose from 84% to 96% for the risk and from 87% to 
+  Split one only where it carries more than one idea.
+docs/technical-reference/evidence.md:83  paragraph-length  7 sentences: For [binary risks with missing outcomes](inf...
+
+35 sentence(s) over 30 words.
+    35  longest  56w at line 247   docs/technical-reference/evidence.md
+    line 247, 56w: Its controls are an IID variance that ignores the design, Fay and JKn variances with the w
+    line 594, 56w: Support rows to cite , and for a cross-fitted point fit with the direct representer on the
+    line 616, 56w: The options , and have no registered study. has the registered study patience on the cross
+    line 789, 56w: The finite law of states each functional longhand: for the interventional blocks with a co
+    line 429, 51w: Its acceptance chain starts at the bivariate remainder representation of Benkeser, Carone,
+  Split one only where it carries more than one idea.
+docs/technical-reference/inference.md:382  paragraph-length  15 sentences: For group $g$ take the largest reach $R_g$....
+docs/technical-reference/inference.md:432  paragraph-length  9 sentences: Multiply the absolute difference by the obse...
+docs/technical-reference/inference.md:447  paragraph-length  7 sentences: The large-sample argument requires uniformly...
+docs/technical-reference/inference.md:603  paragraph-length  7 sentences: For a mean over splits, check $(\operatornam...
+docs/technical-reference/inference.md:723  paragraph-length  9 sentences: The allowance for a level uses the absolute...
+docs/technical-reference/inference.md:824  paragraph-length  7 sentences: The rule applied to all but five intervals o...
+docs/technical-reference/inference.md:880  paragraph-length  8 sentences: On both asymmetric intervals the test invert...
+docs/technical-reference/inference.md:1009  paragraph-length  7 sentences: On a point-treatment TMLE-family fit the con...
+docs/technical-reference/inference.md:1348  paragraph-length  11 sentences: - For a single draw with curve-based covari...
+docs/technical-reference/inference.md:3472  paragraph-length  7 sentences: , or on a study, replaces the cluster
+
+257 sentence(s) over 30 words.
+   257  longest  80w at line 1132  docs/technical-reference/inference.md
+    line 1132, 80w: A contrast combines its arms by their residual shares: $m = 1 + \sum_a s_a (m_a - 1)$ with
+    line 1202, 74w: **Gated:** calibration and coverage on supported fits, pooled coverage in the bands just a
+    line 2321, 65w: The share is that of the arm whose rows carry the weight: for the ATT of $a$ against $r$ i
+    line 2950, 64w: Several choices are conventions with no theorem behind them: comparing $\lfloor K+0.5\rflo
+    line 1114, 63w: For an arm with clever covariate $h_i$ (such as $1/\hat g_a(W_i)$) and observation weights
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  55w at line 36    docs/technical-reference/method-evidence/validation-grid.md
+    line 36, 55w: requires one row per registered validation study and one study per row, requires every lin
+    line 29, 40w: *Accuracy vs known truth* tests each implementation against the law on its own, which is w
+    line 301, 31w: The section "Comparators that are declared and have not run" of how to read these studies 
+  Split one only where it carries more than one idea.
+docs/user-guide/inference.md:103  paragraph-length  7 sentences: Separate fitted lines for two groups are che...
+
+33 sentence(s) over 30 words.
+    33  longest  65w at line 273   docs/user-guide/inference.md
+    line 273, 65w: The summary has three numbers to read. is the share of intervals that held the truth, whic
+    line 932, 55w: :::{dropdown} Details: which bootstrap fits a study covers For the discrete-time fits of t
+    line 578, 52w: By default, the band of a probability of a yes/no outcome is built on the log-odds scale, 
+    line 498, 48w: When the model of who receives each treatment (the propensity model) puts a treatment grou
+    line 410, 46w: When the clusters differ in size or weight, these rules read the effective number of clust
+  Split one only where it carries more than one idea.
+docs/user-guide/results-assessment.md:98  unlinked-claim  After loading a result, still tells you whether the range...
+
+13 sentence(s) over 30 words.
+    13  longest 110w at line 146   docs/user-guide/results-assessment.md
+    line 146, 110w: A few objects cannot be copied and stay shared, so do not change them after a fit: a funct
+    line 30, 50w: The overlap plot (how the predicted chances of treatment compare between the groups), the 
+    line 174, 39w: It saves an importable function or class by reference, and a lambda, a closure, or an obje
+    line 236, 39w: It also moves when the weights, the cluster labels, the strata or another declared design 
+    line 280, 38w: A cap trades memory for the time to recompute, and writes only the answers that survive it
+  Split one only where it carries more than one idea.

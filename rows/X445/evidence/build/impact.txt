@@ -1,0 +1,19 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/development/pull-requests.md` | routed: tests/tiers.py (CI) | waived: One declaration test joins the existing once tier. CI profiles, commands and review requirements are unchanged. |  |
+| `docs/development/testing-strategy.md` | routed: tests/tiers.py (CI) | waived: The new test follows the existing declaration rule and stays under the per-test budget. No tier definition, budget or scheduling rule changed. |  |
+| `docs/technical-reference/inference.md` | routed: src/cleverly/inference/_hidden.py (inference statuses and intervals); src/cleverly/inference/influence.py (inference statuses and intervals); src/cleverly/inference/results.py (inference statuses and intervals); tests/studies/mar_linear.md (inference statuses and intervals); tests/studies/mar_linear.py (inference statuses and intervals) | ok | tests/unit/test_inference_status_registry.py, tests/unit/test_riesz_assessment.py, tests/unit/test_riesz_direct.py, tests/unit/test_riesz_exact.py, tests/unit/test_riesz_longitudinal.py, tests/unit/test_riesz_mar.py, tests/unit/test_riesz_nested.py, tests/unit/test_riesz_parity.py, tests/unit/test_riesz_persistence.py, tests/unit/test_riesz_refusals.py, tests/unit/test_riesz_streamed.py, tests/unit/test_riesz_support.py, tests/unit/test_riesz_targeting.py |
+| `docs/user-guide/results-assessment.md` | routed: src/cleverly/estimators/base.py (result objects, saving and provenance); src/cleverly/inference/results.py (result objects, saving and provenance) | ok |  |
+
+Also worth a look (never fails):
+- `docs/api/results-assessment.md`: src/cleverly/estimators/base.py (result objects, saving and provenance); src/cleverly/inference/results.py (result objects, saving and provenance)
+- `docs/technical-reference/method-evidence/correlated-contrast-interval.md`: src/cleverly/estimators/base.py (result objects, saving and provenance); src/cleverly/inference/_hidden.py (inference statuses and intervals); src/cleverly/inference/influence.py (inference statuses and intervals); src/cleverly/inference/results.py (result objects, saving and provenance); src/cleverly/inference/results.py (inference statuses and intervals); tests/studies/mar_linear.md (inference statuses and intervals); tests/studies/mar_linear.py (inference statuses and intervals)
+- `docs/technical-reference/policy-ratio-interval.md`: src/cleverly/inference/_hidden.py (inference statuses and intervals); src/cleverly/inference/influence.py (inference statuses and intervals); src/cleverly/inference/results.py (inference statuses and intervals); tests/studies/mar_linear.md (inference statuses and intervals); tests/studies/mar_linear.py (inference statuses and intervals)
+- `docs/technical-reference/scope-and-refusals.md`: src/cleverly/inference/_hidden.py (inference statuses and intervals); src/cleverly/inference/influence.py (inference statuses and intervals); src/cleverly/inference/results.py (inference statuses and intervals); tests/studies/mar_linear.md (inference statuses and intervals); tests/studies/mar_linear.py (inference statuses and intervals)
+- `docs/user-guide/inference.md`: src/cleverly/inference/_hidden.py (inference statuses and intervals); src/cleverly/inference/influence.py (inference statuses and intervals); src/cleverly/inference/results.py (inference statuses and intervals); tests/studies/mar_linear.md (inference statuses and intervals); tests/studies/mar_linear.py (inference statuses and intervals)
+- `docs/user-guide/reading-output.md`: src/cleverly/estimators/base.py (result objects, saving and provenance); src/cleverly/inference/results.py (result objects, saving and provenance)
+
+
+PASS

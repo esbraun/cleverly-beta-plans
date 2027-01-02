@@ -1,0 +1,19 @@
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit0-weights0]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit0-weights1]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit0-weights2]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_supplied_gradient_is_exact[missing_fit0]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit1-weights0]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit1-weights1]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit1-weights2]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_supplied_gradient_is_exact[missing_fit1]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit2-weights0]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit2-weights1]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit2-weights2]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_supplied_gradient_is_exact[missing_fit2]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit3-weights0]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit3-weights1]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_contrast[missing_fit3-weights2]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_supplied_gradient_is_exact[missing_fit3]
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_failed_probe
+FAILED tests/unit/test_policy_ratio_interval.py::test_missing_combined_cv - a...
+18 failed, 239 deselected, 11 warnings in 12.34s

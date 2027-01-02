@@ -1,0 +1,26 @@
+constant DataError
+unseen DataError
+cvpar CapabilityError
+bootstrap retarget 0 0 [0.5, 0.5] 0.007848149918403937 0.007848149918403937 True True
+bootstrap retarget 0 0 [1, 0.1] 0.013411643891531027 0.013411643891531027 True True
+bootstrap retarget 0 0 [1, -1, 0.4] 0.017531251746037698 0.017531251746037698 True True
+bootstrap retarget 1 1 [0.5, 0.5] 0.007977426976352368 0.007977426976352368 True True
+bootstrap retarget 1 1 [1, 0.1] 0.01335320388391948 0.01335320388391948 True True
+bootstrap retarget 1 1 [1, -1, 0.4] 0.017269343886477984 0.017269343886477984 True True
+TMLE 0.00784814991909884 3.220606867110939e-05
+DRTMLE 0.007955204303801028 3.272886445807389e-05
+strata 1 ['ey1', 'ey1[S=0]', 'ey1[S=1]', 'ey0', 'ey0[S=0]', 'ey0[S=1]']
+0 influence_curve 3.229939919016767e-05 None
+0 influence_curve 3.229939919016767e-05 None
+1 influence_curve 3.246821384081421e-05 None
+1 influence_curve 3.246821384081421e-05 None
+strata 2 ['ey1', 'ey1[S=0]', 'ey1[S=1]', 'ey0', 'ey0[S=0]', 'ey0[S=1]']
+0 influence_curve 0.0 True
+0 influence_curve 0.0 True
+1 influence_curve 0.0 True
+1 influence_curve 0.0 True
+strata 3 ['ey1', 'ey1[S=0]', 'ey1[S=1]', 'ey0', 'ey0[S=0]', 'ey0[S=1]']
+0 influence_curve 0.0 True
+0 influence_curve 0.0 True
+1 influence_curve 0.0 True
+1 influence_curve 0.0 True

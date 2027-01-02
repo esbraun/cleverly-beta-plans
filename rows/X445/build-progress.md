@@ -1,0 +1,12 @@
+Sat Jan  2 17:17:55 UTC 2027 Start. First clone interrupted during wait. Retry in replacement shell.
+Sat Jan  2 17:23:03 UTC 2027 step 0 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 Rev 2 at BASE. Only X441 a659480b6 and 63631ab31 changed inference. X413 trial joins support and split propagation. Next red tests.
+Sat Jan  2 17:23:56 UTC 2027 step 1 3970 bytes 575fa6ae215f00170851be6a5f6fae03614e5f9591bc6f3c997a1bf1ad858cdf 18 red on BASE. 253 registrations, 4260 summaries, 421129 properties, 11 callers unchanged. Next implement.
+Sat Jan  2 17:26:11 UTC 2027 step 2 26636 bytes 1ad51dc6770135828a0334fa09fd08b1439d2b3a7d1b974af1f41a0b5a7b1d00 Gradient replay, interval dispatch and nonlinear note implemented. 104 focused checks passed before final guard edits. Next independent enumeration and mutations.
+Sat Jan  2 17:28:56 UTC 2027 step 3 34782 bytes 0a87300675dcdfee2b746bf13ffb1d2e0bab2b44498afba834ee6ad1d58e8819 109 focused passes. Seven mutations failed and restored pass. Next compare unchanged routes.
+Sat Jan  2 17:30:34 UTC 2027 step 4 34782 bytes 0a87300675dcdfee2b746bf13ffb1d2e0bab2b44498afba834ee6ad1d58e8819 177 estimate records and warning sequence match BASE byte for byte. Next option and replay checks.
+Sat Jan  2 17:32:36 UTC 2027 step 5 36226 bytes ea6ec3fd3679d8c6073f5cae7308f15880c5ed5d212bda88e76b6dc805dece16 40 matched fits, including 24 PAR. Replays and strata passed. Next study declaration and smoke.
+Sat Jan  2 17:35:12 UTC 2027 step 6 59810 bytes 0a01f80fb2c4f9ff5fdeaff80c87f2fd6ed851af01024322e169b426416dabd6 Study declared. Five smoke frames only, three design tests passed. Google pending review and timing. Next docs.
+Sat Jan  2 17:38:11 UTC 2027 step 7 76669 bytes a3351d9f5d162c02b6b3f86ba4fe7d8a4e3a629dc02a21a3a618250b53952bf6 Impact passed with two CI waivers. Docs, release note, tiers updated. Sphinx blocked by missing myst_nb. Next static, types and route tests.
+Sat Jan  2 17:44:42 UTC 2027 Step 8 underway. Ruff lint and format pass. Static, mypy and route logs open. Compare any failures at BASE.
+Sat Jan  2 18:00:30 UTC 2027 step 8 76695 bytes 86fff2d5216c05e0bde6f490ff33ace3fef2a7a1a41655c07f044d434ff42c28 Mypy 418 clean. Static 1143 passed and two BASE data failures. Route run stopped at 552 passes for CPU. Next report and Google checks.
+Sat Jan  2 18:02:08 UTC 2027 Report and evidence ready. Next independent review, Google holds and full docs environment.
