@@ -1,0 +1,18 @@
+point repeat ok
+point strata ok
+point clusters ok
+point missing ok
+point bootstrap ok
+point repeat clusters strata missing ok
+panel {} saved
+replay 3
+panel {'engine': <class 'cleverly.longitudinal.estimator.SDR'>} saved
+replay 3
+panel {'known': True} saved
+replay 3
+panel {'mixed': True} saved
+replay 1
+panel {'cluster': True, 'mixed': True, 'q': 0.85} saved
+replay 1
+replicate linearized influence_curve
+replicate refit influence_curve
