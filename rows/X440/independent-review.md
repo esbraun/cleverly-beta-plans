@@ -20,7 +20,7 @@ The test panel, 720 rows ([bound.py](review/bound.py)). `q` doubles the odds at 
 
 - The first interval reads -0.79 to 0.56 for a difference of -0.11. With the densities it is -0.13 to -0.08.
 - On the third contrast the support reason says that no row tells the two plans apart. That is false ([labels.py](review/labels.py)).
-- A clustered fit counts the "followers" of a tilt, who do not exist, and names tilted plans in its cluster note.
+- The cluster count is right as it is on main, and the repair keeps it. An earlier version of this review said otherwise. At a tilted visit everyone matches the observed arm, so the count holds the clusters that follow the fixed visits. In a design with 24 clusters, 8 of them on the fixed first arm, the count of plan (1, tilt) must stay 8.
 - `LTMLE` and `IPSI` attach the densities before inference and have none of this.
 
 The new test `test_overlap_preserves_contrast_bound` asserts the fault.
