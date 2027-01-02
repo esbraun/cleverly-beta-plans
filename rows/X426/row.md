@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in ratios of two means with missing outcomes](scope.md)
-status: built and repaired, waiting for the last reading; statistical
+status: built and reviewed, clear; its study runs on Google; statistical
 owner: local builds (build)
-next: last reading of branch codex/x426 at b97d6ed5, then its two runs on Google ([1](runner-brief-mar.md), [2](runner-brief-width.md)); merges after X399
+next: read the [study](runner-brief-mar.md), then the pull request, after X399
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: last reading of branch codex/x426 at b97d6ed5, then its two runs on Google
 - 2027-01-02: [Built](build-report.md), branch codex/x426 at 6773ab0c, joined with cleverly-tmle PR 1414.
 - 2027-01-02: [independent build review](independent-build-review.md): 1 blocker with a tested repair, 4 minors. When nobody in a group responded, means and differences need the sampling noise on top of the move: on one law `ate` covers 265 of 300 as built and 286 repaired. Opened X434 and X435.
 - 2027-01-02: [Repaired](build-report-2.md) at b97d6ed5 and joined with X399. An empty group now pays the noise of its sample on top of the move, and the study has cells 14 and 15.
+- 2027-01-02: [reading of the repair](independent-repair-review.md): clear. Study handed over on b97d6ed5.
