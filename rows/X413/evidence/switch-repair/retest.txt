@@ -1,0 +1,26 @@
+31 passed, 16 warnings in 20.55s
+tests/unit/test_caution_display.py::test_sweep_caution_block[replicate_survival_brr]
+tests/unit/test_caution_display.py::test_sweep_caution_block[cate_projection]
+tests/unit/test_caution_display.py::test_sweep_caution_block[log_crr_projection]
+tests/unit/test_caution_display.py::test_sweep_caution_block[separable]
+tests/unit/test_caution_display.py::test_sweep_caution_block[curve_projection]
+tests/unit/test_caution_display.py::test_sweep_caution_block[curve_projection_crr]
+tests/unit/test_caution_display.py::test_sweep_caution_block[curve_projection_repeated]
+tests/unit/test_caution_display.py::test_sweep_caution_block[curve_without_fit]
+tests/unit/test_caution_display.py::test_sweep_caution_block[dose_response]
+tests/unit/test_caution_display.py::test_sweep_caution_block[dose_response_study]
+tests/unit/test_cautions.py::test_longitudinal_policy_half[6]
+tests/unit/test_cautions.py::test_longitudinal_rule_half
+tests/unit/test_cautions.py::test_observed_arm_counts_across_designs[multi]
+tests/unit/test_cautions.py::test_quadrature_on_a_fit
+tests/unit/test_cautions.py::test_analytic_riesz_clipped_mass
+tests/unit/test_cautions.py::test_fitted_counts_follow_targeting[long]
+tests/unit/test_cautions.py::test_retention_under_requested_arm
+tests/unit/test_cautions.py::test_mapping_history
+tests/unit/test_cautions.py::test_score_limit_readings[bounds0]
+tests/unit/test_cautions.py::test_score_limit_readings[bounds1]
+tests/unit/test_cautions.py::test_window_and_curve_df
+tests/unit/test_cautions.py::test_two_places_share_one_line_and_keep_both_readings[pandas]
+tests/unit/test_cautions.py::test_two_places_share_one_line_and_keep_both_readings[polars]
+tests/unit/test_cautions.py::test_two_places_share_one_line_and_keep_both_readings[pyarrow]
+tests/unit/test_cautions.py::test_dose_note_uses_the_default_count_line

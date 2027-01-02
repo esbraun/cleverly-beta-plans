@@ -1,0 +1,10 @@
+test_named_levels arm_name(data.arm_label(code)) => arm_name(code) RED
+test_named_levels restored GREEN
+test_equal_forest_rows ca.lines(items) => ca.lines(dict(items)) RED
+test_equal_forest_rows restored GREEN
+test_truncation_direction "non_events": value.non_events => "non_events": False RED
+test_truncation_direction restored GREEN
+test_sweep_caution_block if getattr(value, "supplies_inference", True): => if True: RED
+test_sweep_caution_block restored GREEN
+test_groups_preserve_measurements min(rows, key= => max(rows, key= RED
+test_groups_preserve_measurements restored GREEN
