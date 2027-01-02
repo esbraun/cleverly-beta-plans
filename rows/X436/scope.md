@@ -1,6 +1,6 @@
 # X436: rows of weight 0 still change a longitudinal fit and its checks in five places
 
-Found on 2027-01-02 by a reading of [X432](../X432/scope.md)'s ratio trim repair. Same rule as X421, X422, X423 and X432: nothing that a fit tunes, counts or refuses may read a row of weight 0. Line numbers are those of cleverly-tmle branch codex/x432 at `54e84aa8` plus that repair. The examples were run once and not repeated.
+Found on 2027-01-02 by a reading of X432's ratio trim repair. Same rule as X421, X422, X423 and X432: nothing that a fit tunes, counts or refuses may read a row of weight 0. Line numbers are those of cleverly-tmle branch codex/x432 at `54e84aa8` plus that repair. The examples were run once and not repeated.
 
 1. **Ratios beside 1** (`longitudinal/sequential.py:3679-3694`, `longitudinal/estimator.py:6284`). A plan that equals the observed law of a mixed column gets ratios one rounding step above or below 1. Extra rows change which of them count as trimmed: in the example 2.1% trimmed and the interval withheld, or none and the interval shown. Likely repair: keep the ratio exactly 1 there.
 2. **The finite-sample factor of the SE** (`inference/cluster.py:478-495`, `inference/influence.py:1411-1416`, `longitudinal/estimator.py:7063-7069`) counts rows and clusters of weight 0. In the example the SE moves from .05884 to .05880, and with clusters from .05365 to .05352.

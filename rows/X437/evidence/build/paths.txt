@@ -1,8 +1,0 @@
-Summary transcribed from the first shell. 21 first-fit cases in compare.cases.
-20 arm refusals. Regimes on levels 0 and 1 returned three estimates.
-20 saved fits checked after loads. Refit and retarget refused on loss of requested arm.
-Regimes refit 3 estimates, retarget returned 2 objects.
-18 truncation replays. Analytic Riesz and direct Riesz each refused the sweep.
-Failed bootstrap draws out of 20, BASE 0, build 6
-Subset sizes out of 5, BASE 5, build 4
-JK1 replicate_refit_plugin on both

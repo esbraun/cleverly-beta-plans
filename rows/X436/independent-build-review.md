@@ -15,7 +15,7 @@ The fault is older than this build and is on main. Two binary components and a d
 | `classifier` | .999, 1.000, 1.000, .977, .315 | [.996, 1.000], [0, 1], [.985, 1.000], [.975, .979], [.308, .322] | supported |
 | `density` | .577 to .727 | about .01 wide | experimental |
 
-No row has the combination, so the number is the outcome model's guess. Only one of the ten intervals holds the truth apart from [0, 1]. This is the fault of [X437](../X437/scope.md) for a joint treatment, so this row is now S2.
+No row has the combination, so the number is the outcome model's guess. Only one of the ten intervals holds the truth apart from [0, 1]. This is the fault of X437 for a joint treatment, so this row is now S2.
 
 Repair: refuse every combination that a policy assigns with positive probability on a row with weight, and that no eligible row with weight holds. That is two lines of `check_excluded_cells` ([proposal](independent-build-review/proposal.patch)). With it, 1,139 tests on joint policies, mixed nodes and components pass. Add to the build:
 

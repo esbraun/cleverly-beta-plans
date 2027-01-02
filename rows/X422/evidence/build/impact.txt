@@ -1,6 +1,0 @@
-## Docs impact
-
-No mapped code changed, and no removed or added public name needs a page.
-
-PASS
-exit 0

@@ -1,4 +1,0 @@
-plot 2
-sensitivity 4.6756097595826756
-simulated True
-refute CapabilityError plasmode has no generated law for a fit with weights: rows drawn from the unweighted empirical law that keep their weights describe a mixed law. X82 in docs/roadmap.md tracks this. The stability tests

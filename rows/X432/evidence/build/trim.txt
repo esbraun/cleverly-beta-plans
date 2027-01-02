@@ -1,6 +1,0 @@
-L plain False replay [0.0, -0.002819593058989156]
-L plain True replay [0.0, -0.0017250389850246295]
-L largest fitted difference 0.0
-S plain False replay [0.0, -0.002697552211730514]
-S plain True replay [0.0, -0.0016299288150498636]
-S largest fitted difference 0.0

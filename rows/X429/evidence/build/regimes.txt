@@ -1,8 +1,0 @@
-natural 1 estimated_mechanism_plugin tolerance {'ey_obs': 1.6836272551784648}
-natural 0.0001 estimated_mechanism_plugin tolerance {'ey_obs': 1.6836272551784648}
-regimes 1 estimated_mechanism_plugin tolerance {'ey_regime[never]': 1.834939520838275, 'ey_regime[rule]': 2.511897532199567, 'ey_regime[tilt]': 2.5504907200053104, 'ate_regime[rule vs never]': 0.6769580113612919, 'ate_regime[tilt vs never]': 0.7155511991670354}
-regimes 0.0001 estimated_mechanism_plugin tolerance {'ey_regime[never]': 1.8349395208382753, 'ey_regime[rule]': 2.511897532199567, 'ey_regime[tilt]': 2.5504907200053104, 'ate_regime[rule vs never]': 0.6769580113612916, 'ate_regime[tilt vs never]': 0.7155511991670351}
-missing 1 estimated_mechanism_plugin tolerance {'ey_regime[never]': 1.2158294516677994, 'ey_regime[rule]': 1.84706005738003, 'ey_regime[tilt]': 1.615294656911756, 'ate_regime[rule vs never]': 0.6312306057122306, 'ate_regime[tilt vs never]': 0.3994652052439567}
-missing 0.0001 estimated_mechanism_plugin tolerance {'ey_regime[never]': 1.2158294516677999, 'ey_regime[rule]': 1.8470600573800307, 'ey_regime[tilt]': 1.615294656911756, 'ate_regime[rule vs never]': 0.6312306057122307, 'ate_regime[tilt vs never]': 0.3994652052439561}
-composite 1 estimated_mechanism_plugin tolerance {'ey_regime[never]': 0.5729265910028205, 'ey_regime[rule]': 0.806913232325822, 'ey_regime[tilt]': 0.6019846334560655, 'ate_regime[rule vs never]': 0.2339866413230015, 'ate_regime[tilt vs never]': 0.029058042453244948}
-composite 0.0001 estimated_mechanism_plugin tolerance {'ey_regime[never]': 0.5729265910028205, 'ey_regime[rule]': 0.8069132323258219, 'ey_regime[tilt]': 0.6019846334560655, 'ate_regime[rule vs never]': 0.23398664132300145, 'ate_regime[tilt vs never]': 0.029058042453244986}
