@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in the clustered PAR and PAF](scope.md)
-status: repair and join reviewed, clear; statistical
+status: clear, study waits for its run; statistical
 owner: local builds (build)
-next: study on Google once the change to its [design](independent-join-review.md) is read
+next: [study](runner-brief-x428.md) on Google from codex/x428 at 38ab556d
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: study on Google once the change to its [design](independent-join-review.md
 - 2027-01-02: [independent build review](independent-build-review.md): 1 major with a tested repair, 2 minors. When nobody in a group responds, the PAR needs the sampling noise on top of the move, as the PAF has: on one law it covers 268 of 300 as built and 288 repaired.
 - 2027-01-02: [Repaired](repair-report.md) and [joined](join-report.md) with X426 at 5e7669c0. The PAR of an empty group pays the noise of its sample too; cells 15 and 16 are in.
 - 2027-01-02: [Reading of the repair and the join](independent-join-review.md): clear. Before the study, cell 15 goes to 12,000 fits and the control in cell 13 reads only fits without a responder.
+- 2027-01-02: Design and driver are read and clear at 38ab556d: 35 verdict rows, and a draw without an interval counts against its gate. The brief has the final counts.
