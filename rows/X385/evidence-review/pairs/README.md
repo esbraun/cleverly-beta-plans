@@ -1,6 +1,6 @@
 # The pair rule at 36abfc21: review and registered readings
 
-Independent review, 2027-01-01. **Clear, with one minor for the build.** The rule is sound, and every gate of both registered studies holds. It is too wide where the plans part at an earlier visit, which X430 (row X430, closed) takes up.
+Independent review, 2027-01-01. **Clear, with one minor for the build.** The rule is sound, and every gate of both registered studies holds. It is too wide where the plans part at an earlier visit, which row X430 took up (closed for its small gain).
 
 ## Review
 
