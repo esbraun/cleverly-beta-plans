@@ -1,0 +1,9 @@
+0 par The check does not yet draw which values are missing or the intermediate. X82 in docs/roadmap.md tracks this. Write a si
+0 paf The check does not yet draw which values are missing or the intermediate. X82 in docs/roadmap.md tracks this. Write a si
+3 par The check does not yet draw which values are missing or the intermediate. X82 in docs/roadmap.md tracks this. Write a si
+3 paf The check does not yet draw which values are missing or the intermediate. X82 in docs/roadmap.md tracks this. Write a si
+fold CapabilityError NaturalCourseMean, PAR and PAF with missing outcomes currently support ordinary TMLE and, for point estimates, the per-arm outcome-adaptive CTMLE under their audited implementation
+repeat [('par', 'influence_curve', 'experimental'), ('paf', 'influence_curve', 'experimental')]
+constant DataError the binary outcome 'Y' is 1 on every row the outcome regression is fitted on, so there is no outcome regression to learn: a classifier needs both outcome values. Collect observatio
+par The check covers means and comparisons of treatment groups at one visit. This analysis involves the population attributable risk. 
+paf The check covers means and comparisons of treatment groups at one visit. This analysis involves the population attributable fracti

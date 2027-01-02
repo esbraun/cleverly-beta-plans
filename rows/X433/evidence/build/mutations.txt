@@ -1,0 +1,24 @@
+J noisy RED
+K noisy RED
+F noisy RED
+D noisy RED
+swap noisy RED
+sign signed RED
+fold signed RED
+mask enum RED
+zero test_zero_mass_follower RED
+agree enum RED
+omit witness RED
+covariance noisy RED
+PAF sign noisy RED
+pole test_spacing RED
+response enum RED
+local n witness RED
+tilt n shifted RED
+restored GREEN
+y - outcome atoms RED
+outcome - h atoms RED
+delta - mechanism atoms RED
+natural sign noisy RED
+PAF fold test_trailing_mask RED
+restored signs GREEN
