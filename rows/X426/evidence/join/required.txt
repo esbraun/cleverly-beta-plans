@@ -1,0 +1,17 @@
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'loadings'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'tmle/tests/canonical/x399/rows.parquet'
+E   AssertionError: assert False
+FAILED tests/unit/test_policy_ratio_interval.py::test_mar_node_credit - Attri...
+FAILED tests/unit/test_x399_design.py::test_committed_results - FileNotFoundE...
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestGammaZeroIsTheFit::test_the_curve_is_continuous_at_zero[in sample]
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestTheReadingNamesEveryComposition::test_off_zero_every_target_keeps_the_fits_interval_scale[in sample]
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestGammaZeroIsTheFit::test_the_curve_is_continuous_at_zero[stacked CV-TMLE]
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestTheReadingNamesEveryComposition::test_off_zero_every_target_keeps_the_fits_interval_scale[stacked CV-TMLE]
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestGammaZeroIsTheFit::test_the_curve_is_continuous_at_zero[repeats]
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestTheReadingNamesEveryComposition::test_off_zero_every_target_keeps_the_fits_interval_scale[repeats]
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestGammaZeroIsTheFit::test_the_curve_is_continuous_at_zero[fold-evaluated]
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestTheReadingNamesEveryComposition::test_off_zero_every_target_keeps_the_fits_interval_scale[fold-evaluated]
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestGammaZeroIsTheFit::test_the_curve_is_continuous_at_zero[natural course]
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestGammaZeroIsTheFit::test_off_zero_every_target_carries_an_interval_unless_withheld[natural course]
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestTheReadingNamesEveryComposition::test_off_zero_every_target_keeps_the_fits_interval_scale[natural course]
+13 failed, 587 passed, 2 deselected, 657 warnings in 115.31s (0:01:55)

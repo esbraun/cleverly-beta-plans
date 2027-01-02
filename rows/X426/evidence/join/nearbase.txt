@@ -1,0 +1,9 @@
+E   FileNotFoundError: base/tests/canonical/hazard_time_varying_multinode/property-replicates.parquet
+E   FileNotFoundError: base/tests/canonical/hazard_time_varying_multinode/property-replicates.parquet
+E   FileNotFoundError: base/tests/canonical/hazard_time_varying_multinode/property-replicates.parquet
+E   FileNotFoundError: base/tests/canonical/hazard_time_varying_multinode/property-replicates.parquet
+FAILED tests/unit/test_x334_design.py::test_ladder_survivors_and_adverse_fills[spread-empirical_sd-multinode_contrast]
+FAILED tests/unit/test_x334_design.py::test_ladder_survivors_and_adverse_fills[spread-empirical_sd-multinode_policy]
+FAILED tests/unit/test_x334_design.py::test_ladder_survivors_and_adverse_fills[reported-reported_se-multinode_contrast]
+FAILED tests/unit/test_x334_design.py::test_ladder_survivors_and_adverse_fills[reported-reported_se-multinode_policy]
+4 failed in 1.38s
