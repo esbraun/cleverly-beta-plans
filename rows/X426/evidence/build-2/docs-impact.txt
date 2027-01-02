@@ -1,0 +1,12 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/technical-reference/inference.md` | routed: src/cleverly/inference/_hidden.py (inference statuses and intervals); tests/studies/mar_hidden.md (inference statuses and intervals); tests/studies/mar_hidden.py (inference statuses and intervals) | ok | tests/unit/test_inference_status_registry.py, tests/unit/test_riesz_assessment.py, tests/unit/test_riesz_direct.py, tests/unit/test_riesz_exact.py, tests/unit/test_riesz_longitudinal.py, tests/unit/test_riesz_mar.py, tests/unit/test_riesz_nested.py, tests/unit/test_riesz_parity.py, tests/unit/test_riesz_persistence.py, tests/unit/test_riesz_refusals.py, tests/unit/test_riesz_streamed.py, tests/unit/test_riesz_support.py, tests/unit/test_riesz_targeting.py |
+
+Also worth a look (never fails):
+- `docs/technical-reference/policy-ratio-interval.md`: src/cleverly/inference/_hidden.py (inference statuses and intervals); tests/studies/mar_hidden.md (inference statuses and intervals); tests/studies/mar_hidden.py (inference statuses and intervals)
+- `docs/user-guide/inference.md`: src/cleverly/inference/_hidden.py (inference statuses and intervals); tests/studies/mar_hidden.md (inference statuses and intervals); tests/studies/mar_hidden.py (inference statuses and intervals)
+
+
+PASS
