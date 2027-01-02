@@ -45,16 +45,21 @@ Registration owner checks 42 files per shard then on clean D runs
     python -m tests.studies.x433 merge "$O"
 
 Require 336 blocks, 67200 readings and all 18 gates. Save failures, stop
-on red. Register only declared outputs. Delete VM and disk on receipt,
+on red. Every row ends with the column reason, empty for a shown interval.
+A draw without an interval is no error and does not stop the run. It keeps
+both rows and the reason, and counts against the gate: a miss in a
+production cell, a hit in a control. Denominators do not change. Report
+the column missing of summary.csv. Start in an empty O: blocks of an
+earlier driver have one column less. Register only declared outputs. Delete VM and disk on receipt,
 scratch and cloud copies after verified commit.
 
 ## Decision and handoff
 
 Independent review of build and declaration precedes assignment. The
-smoke uses 433970124 alone and never authorizes registration. At its
-tilted empty PAF rate 302/323 the gate fails with probability .178.
-Keep 4,800 per cell. Flag this risk for review. At .95 the probability
-is below .000001. Preflight used 554.3 CPU seconds for 2,800 fits,
+smoke uses 433970124 alone and never authorizes registration. The
+tilted empty PAF covered 302/323 there. A further 2,948 smoke fits of cell
+2, drawn before registration, covered .959, pooled .956, against a line of
+.931. Keep 4,800 per cell. Preflight used 554.3 CPU seconds for 2,800 fits,
 projecting 1.85 CPU hours before overhead.
 
 Require all 16 production lower bounds to reach .92 overall and with
