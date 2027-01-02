@@ -1,0 +1,15 @@
+ src/cleverly/assessment.py            |  10 ++
+ src/cleverly/estimators/_oat_stack.py |  59 ++++++++++-
+ src/cleverly/inference/influence.py   |  26 +++--
+ src/cleverly/learners/parametric.py   | 186 ++++++++++++++++++++++++++++++++--
+ src/cleverly/longitudinal/_summary.py |   3 +
+ src/cleverly/longitudinal/hazard.py   | 131 +++++++++++++++++-------
+ 6 files changed, 360 insertions(+), 55 deletions(-)
+573:def bootstrap_is_diagnostic(estimate: ParameterEstimate) -> bool:
+744:    def to_dict(self) -> dict[str, Any]:
+2873:    _level_hits: tuple[str, ...] = field(default=(), repr=False, kw_only=True)
+4293:    def spread_columns(self, *, pvalue: bool = True) -> dict[str, float]:
+4521:    def to_dict(self) -> dict[str, Any]:
+5603:def interval_reference(
+6473:def with_precedent_status(
+6670:def median_estimates(
