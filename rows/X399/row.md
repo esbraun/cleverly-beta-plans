@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Report the tilted bounds that are withheld with few responders](scope.md)
-status: built, waiting for independent review; statistical
+status: built and reviewed, clear; its study runs on Google; statistical
 owner: local builds (build)
-next: independent review of branch codex/x399 at 77aa2aa2; then its [study](runner-brief-tilt.md) on Google
+next: read the [study](runner-brief-tilt.md), then the pull request, before X426
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: independent review of branch codex/x399 at 77aa2aa2; then its [study](runn
 - 2027-01-01: [Plan rev 4](plan.md) gives back both the PAR and the PAF with the rule of X424 rev 3: in ref_p2 the PAF covers 299 of 300 (main 273) and all 58 intervals given back.
 - 2027-01-01: Plan rev 4 and its study design are cleared, 0 blockers, 0 majors, 3 minors.
 - 2027-01-02: [Built](build-report.md), branch codex/x399 at 77aa2aa2, joined with cleverly-tmle PR 1414.
+- 2027-01-02: [independent build review](independent-build-review.md): clear, no findings. 480 pairs of limits agree with an independent calculation. The study was handed over on 77aa2aa2.
