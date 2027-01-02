@@ -1,6 +1,0 @@
-weighted 5 1 PASS
-weighted cluster 5 1 PASS
-weighted strata 15 1 PASS
-weighted cluster missing 5 1 PASS
-weighted cluster repeat 5 3 PASS
-weighted strata repeat 15 3 PASS

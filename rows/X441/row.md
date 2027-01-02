@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Cover the risk of one arm when nobody in a small high-risk group responds](scope.md)
-status: built, study read, clear; statistical
+status: pull request 1427 in CI; statistical
 owner: local builds (build)
-next: pull request after cleverly-tmle PR 1424, with the results pages
+next: merge PR 1427 when its checks are green, then close
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: pull request after cleverly-tmle PR 1424, with the results pages
 - 2027-01-02: [Build report](build-report.md): on main with X426, X428 and X433. 636 nearest tests pass. The study has 88,000 fits, about 11 CPU-hours.
 - 2027-01-02: [Independent review of build and study](independent-build-review.md): clear, no findings. The study was handed over on 9bad9410.
 - 2027-01-02: [Reading of the study](study-reading.md): all six decisions clear. The treated risk covers 94.0% to 96.9% in the five cells, and the old rule 89.4% in the first.
+- 2027-01-02: PR 1427 is open on main with PR 1424, with the corrections from the independent reading of the results pages.

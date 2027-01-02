@@ -1,8 +1,0 @@
-**Not clear to merge.** No blocker. Two major findings and one minor.
-
-- **(a) Clear.** `evidence.md:116–135`, `policy-ratio-interval.md:130–131`, `releases.md:65–66` match the 67,200 readings and study reading, including rounding. All 18 gates, exact 99% limits, tails, widths and counts agree. No Monte Carlo error is quoted.
-- **(b) Minor — `releases.md:58–66`.** Both changes are preserved, but unchanged points are stated twice. Delete “Point estimates stay the same.” The width ratio is 0.490442/0.411987 = 1.1904, correctly rounded to 1.2.
-- **(c) Major — `test_x433_design.py:211–212`.** A stored `ok=False` instead of `True` passes after refreshing the checksum. Replace both lines with `pd.testing.assert_frame_equal(found.astype({"ok":"boolean"}), committed.astype({"ok":"boolean"}), check_dtype=False, rtol=1e-12, atol=1e-14)`.
-- **(c) Major — `test_x433_design.py:182–209`.** Empty artifact inventory, impossible `e=1,m=0`, and paired hook counts 4 versus 3 pass. Add `assert set(record["artifacts"]) == {"rows.parquet","summary.csv"}`, `assert rows.e.between(0, rows.m).all()` and `assert rows.groupby(["j","i"]).hook.nunique().eq(1).all()`.
-- **(c) Scope.** Changed manifest counts, gate flags, stored hits, indices and row truths fail. Module truth .0925→.1, size 2,000→1,000 and threshold .92→.921 pass this test alone. Lean checkout honestly skips.
-- **(d) Major — `evidence.md:118`.** The focal group is half the stated prevalence. Replace with “In `small12` and `small8`, 1.2% and 0.8% have W=1. The treated subgroup with W=1 comprises 0.6% and 0.4%, respectively, with observed-outcome risk .9.” No failed production gate or unsupported learner claim found.

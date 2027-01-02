@@ -1,5 +1,0 @@
-mainbench wall (6.96854, 5.19611, 5.13085) CPU (6.94477, 5.17982, 5.12097) RSS (325.32, 326.711, 325.465)
-median seconds 5.19611 median CPU 5.17982 peak MiB 326.711
-tmle wall (14.72661, 10.72842, 10.25138) CPU (14.68512, 10.70142, 10.23253) RSS (349.984, 350.766, 350.465)
-median seconds 10.72842 median CPU 10.70142 peak MiB 350.766
-point estimates identical 8

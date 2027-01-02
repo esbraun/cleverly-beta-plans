@@ -1,4 +1,0 @@
-(-1.0, 2.0) None
-no crossing of -0.9 in [-1, 2]
-(-8.0, 8.0) None
-no crossing of -0.9 in [-8, 8]; this reads the confidence limits at gamma -8 to 8, which are descriptive because the study does not cover all of them: it covers no gamma outside -1 to 2

@@ -1,8 +1,0 @@
-_replace_levels subtotal[j] caught
-_full_levels m = sum(abs(e[rows]/0.2) for k,_,e,_ in _groups(one,zero,alpha,slopes) if k==1) caught
-_replace_levels bound + subtotal[j] caught
-_apply_bound False caught
-_full_levels scored = (h != 0) | (~p.nodes[-1].active & (p.outcome == 1)) caught
-_pay_ratio {"rule", "share"}, {"static", "share"} caught
-_adaptive_levels (one.chances[col] - zero.chances[col]) / one.effective[col] caught
-adaptive_variance 0.0 caught

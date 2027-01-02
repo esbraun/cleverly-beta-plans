@@ -1,5 +1,0 @@
-The three mutation outputs compared byte for byte with their original runs.
-All three cmp commands exited 0.
-The repeated 20-fit matrix on the final merge matched tmle.jsonl byte for byte.
-SHA-256 272a6f515f7b6dd67426171d2c8526b6b5341534c99c82db54f8d82059e3f0db
-Final docs impact PASS.

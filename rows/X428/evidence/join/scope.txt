@@ -1,3 +1,0 @@
-static_hits 15
-selected 19
-deferred 591

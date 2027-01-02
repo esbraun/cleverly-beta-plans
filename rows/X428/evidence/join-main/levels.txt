@@ -1,4 +1,0 @@
-omit level counts 0.0 red
-0.0 restored green
-omit level counts 1e-07 red
-1e-07 restored green
