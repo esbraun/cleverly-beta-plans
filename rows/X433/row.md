@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Reserve sampling noise for groups without responders in the PAR and PAF of independent rows](scope.md)
-status: built and reviewed, clear; its study is with the Google launcher; statistical
+status: built and reviewed, study read, clear; statistical
 owner: local builds (build)
-next: [study](runner-brief-x433.md) on Google from codex/x433 at a0147fe7
+next: results pages from the [reading](study-reading.md), then the pull request, after X428
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: [study](runner-brief-x433.md) on Google from codex/x433 at a0147fe7
 - 2027-01-02: [Reading of plan rev 2](independent-plan-review-rev2.md): clear. The build can start.
 - 2027-01-02: [Built](build-report.md) on 5e7669c0. Open: the empty PAF gate of cell 2 fails by chance 17.8% of the time at the smoke rate (302 of 323), and the driver stops on a fit without an interval.
 - 2027-01-02: [Build reviewed](independent-build-review.md): clear, no change to the library. Cell 2 keeps 4,800 fits, because 2,948 more smoke fits cover .959 on the empty ones. The driver now keeps a draw without an interval and counts it against its gate (a0147fe7).
+- 2027-01-02: [Study read](study-reading.md): all 18 gates clear, no interval missing.
