@@ -1,7 +1,7 @@
 ---
 priority: S2
 title: [Give sharded studies one tested runner](scope.md)
-status: join cleared; PR 1415 open, merges when its full run is green
+status: merged, PR 1415
 owner: local builds (build)
 next: merge PR 1415, then close the row
 ---
@@ -19,3 +19,4 @@ next: merge PR 1415, then close the row
 - 2027-01-01: All nine findings of the review are repaired on codex/x416 at 2ec9914f. The text for guide/studies.md waits on plans branch codex/x416-repair-report (5959fc9c) and lands when the change merges.
 - 2027-01-01: [Second reading](independent-review.md): the repair at 2ec9914f is clear. The pull request waits for X405 and the join of the two pair helpers.
 - 2027-01-02: The join with X405 at 016fb3ab is clear. Opened cleverly-tmle PR 1415 with full-ci.
+- 2027-01-02: cleverly-tmle PR 1415 merged as e42b1656 with its full CI run green on 016fb3ab in one pass. Findings, blocker/major/minor: plan 1/5/5, build 0/4/5, repair 0/0/0, join 0/0/0; one repair run. The text for guide/studies.md lands with this closing.
