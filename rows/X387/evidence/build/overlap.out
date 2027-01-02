@@ -1,0 +1,26 @@
+src/cleverly/_summary/_estimates.py ('plain_status_reason', 192)
+src/cleverly/estimators/_arm_leverage.py ('with_arm_leverage', 1058)
+src/cleverly/estimators/serialize.py ('_read', 195)
+src/cleverly/estimators/tmle.py ('TMLE._estimates_for', 12163) ('TMLE.retarget', 10010) ('_carry_cell_status', 13982) ('_score_equations', 1528)
+src/cleverly/inference/_hidden.py ('_level_shift', 874) ('_mean_shift', 888)
+src/cleverly/inference/influence.py ('ParameterEstimate.__post_init__', 3067) ('ParameterEstimate._as_input', 3261) ('ParameterEstimate._resolve_mean', 3272) ('ParameterEstimate._restore_mean', 3247) ('_refutation_input', 4893) ('bootstrap_diagnostic_reason', 603) ('bootstrap_line', 633) ('stamp_inference', 1470)
+src/cleverly/inference/results.py ('attach_bootstrap', 3209) ('estimate_covariance', 846) ('ratio_contrast', 2500) ('reported_status', 321) ('smooth_contrast', 1221) ('transform_estimate', 1813)
+src/cleverly/longitudinal/estimator.py ('_estimates', 6912) ('_warn_parameter_statuses', 8234)
+src/cleverly/longitudinal/sequential.py ('boundary_loadings', 5503)
+src/cleverly/sensitivity/missingness.py ('_plugin_spread', 996) ('missingness_tilt', 500) ('tipping_gamma', 1908) ('tipping_interval_refusal', 1402)
+src/cleverly/sensitivity/omitted_variable.py ('_bound_draws', 1484) ('omitted_variable_bounds', 3653) ('robustness_value', 5054)
+src/cleverly/validation/_refute_checkpoint.py ('_estimates_key', 487)
+src/cleverly/validation/refute.py ('_empirical_draw', 3998) ('_generated_outcome_test', 4689) ('_longitudinal_plasmode_target', 2792) ('_refute_fit', 7101) ('_sampled_refute', 6968)
+tests/unit/test_constant_level.py ('test_level_pair_transform', 2317) ('test_rule', 47)
+tests/unit/test_level_bound.py ('test_level_pair_ratio', 105)
+origin/codex/x413-part3 37bf3f39495111f39481dcde69477b9e26373ddd ed1d27b3030825a8d7ecffc60b52ed516fdbde81
+src/cleverly/estimators/_arm_leverage.py ['with_arm_leverage']
+src/cleverly/estimators/tmle.py ['TMLE._estimates_for']
+src/cleverly/inference/influence.py ['ParameterEstimate.__post_init__', 'stamp_inference']
+src/cleverly/inference/results.py ['attach_bootstrap', 'ratio_contrast', 'smooth_contrast']
+src/cleverly/longitudinal/estimator.py ['_estimates']
+origin/codex/x424 12affa5ef444330766e6a333f53e53814e1f8664 3fc04a60bbcbe42a3de34842f7ff9ca7e4495550
+src/cleverly/estimators/tmle.py []
+src/cleverly/inference/_hidden.py []
+src/cleverly/inference/influence.py []
+src/cleverly/inference/results.py []
