@@ -49,5 +49,8 @@ Full output: `probes/p03c-results.txt` and `.json`.
 
 1. Library change with the three priced pairs: `brief-costs.md`.
 2. An amended plan for the three that missed, with new sealed designs: a separate mid-column term for the
-   forest, and a declared range or form for the linear lasso. Attempt 4's grid and its opened sealed file may both be
-   used to develop it. Only sealed designs that nobody has measured can test it. Attempt 4 cost about USD 6.
+   forest, and a declared range or form for the linear lasso. It may be developed on attempt 4's `grid.jsonl` and
+   on `probes/attempt4-development-designs.jsonl`: the former test designs of these three pairs, one line each with
+   the measured CPU seconds and the old prediction. Read these in place of `sealed.jsonl` and `p03c-results.*`.
+   They are spent: they can never test the new model, and no new test design may repeat one. Only designs that nobody
+   has measured can test it. The three pairs that passed stay frozen. Attempt 4 cost about USD 6.
