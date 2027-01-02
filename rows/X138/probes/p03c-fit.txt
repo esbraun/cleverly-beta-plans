@@ -1,0 +1,163 @@
+plan-a1-rev7.md rev 7.1; records rows/X138/probes/p02c-records; windows 25, pass 25, retained 25; finished True, stopped False
+state: pass windows 25, candidates 25, retained 25, excluded none, disconnected none; repeat records 2830; table sha256 0720a3e4413f271fb36628344f41ac2521e71c6c7fe4b4f043a1760c061447e4
+  window 0: hist_g 0.994 (m, n 20), random 0.995 (m, n 20), lasso 0.998 (m, n 20); median 0.995 retained
+  window 1: hist_g 1.000 (m, n 33), random 1.000 (m, n 28), lasso 1.000 (m, n 39); median 1.000 retained
+  window 2: hist_g 0.998 (m, n 60), random 0.998 (m, n 28), lasso 1.000 (m, n 43); median 0.998 retained
+  window 3: hist_g 1.001 (m, n 56), random 1.000 (m, n 37), lasso 1.006 (m, n 47); median 1.001 retained
+  window 4: hist_g 1.001 (m, n 25), random 0.999 (m, n 28), lasso 1.001 (m, n 25); median 1.001 retained
+  window 5: hist_g 0.998 (m, n 40), random 1.001 (m, n 33), lasso 1.009 (m, n 32); median 1.001 retained
+  window 6: hist_g 1.000 (m, n 54), random 0.999 (m, n 38), lasso 0.998 (m, n 53); median 0.999 retained
+  window 7: hist_g 1.002 (m, n 68), random 1.000 (m, n 37), lasso 0.999 (m, n 63); median 1.000 retained
+  window 8: hist_g 1.000 (m, n 36), random 1.000 (m, n 21), lasso 0.998 (m, n 20); median 1.000 retained
+  window 9: hist_g 1.000 (m, n 20), random 0.999 (m, n 20), lasso 1.003 (m, n 20); median 1.000 retained
+  window 10: hist_g 1.000 (m, n 42), random 1.000 (m, n 20), lasso 0.998 (m, n 41); median 1.000 retained
+  window 11: hist_g 1.000 (m, n 43), random 1.001 (m, n 24), lasso 1.005 (m, n 44); median 1.001 retained
+  window 12: hist_g 1.010 (m, n 51), random 1.001 (m, n 51), lasso 1.002 (m, n 62); median 1.002 retained
+  window 13: hist_g 1.000 (m, n 45), random 1.000 (m, n 33), lasso 1.003 (m, n 28); median 1.000 retained
+  window 14: hist_g 1.000 (m, n 72), random 1.004 (m, n 32), lasso 1.003 (m, n 48); median 1.003 retained
+  window 15: hist_g 0.999 (m, n 55), random 0.997 (m, n 45), lasso 0.997 (m, n 57); median 0.997 retained
+  window 16: hist_g 1.000 (m, n 51), random 0.997 (m, n 27), lasso 0.995 (m, n 43); median 0.997 retained
+  window 17: hist_g 1.002 (m, n 61), random 1.002 (m, n 39), lasso 1.000 (m, n 77); median 1.002 retained
+  window 18: hist_g 1.003 (m, n 34), random 1.000 (m, n 24), lasso 1.000 (m, n 24); median 1.000 retained
+  window 19: hist_g 1.000 (m, n 37), random 1.001 (m, n 37), lasso 0.994 (m, n 40); median 1.000 retained
+  window 20: hist_g 0.998 (m, n 31), random 0.999 (m, n 20), lasso 0.989 (m, n 20); median 0.998 retained
+  window 21: hist_g 1.001 (m, n 78), random 1.006 (m, n 40), lasso 1.007 (m, n 63); median 1.006 retained
+  window 22: hist_g 0.997 (m, n 20), random 0.998 (m, n 20), lasso 1.004 (m, n 20); median 0.998 retained
+  window 23: hist_g 1.003 (m, n 42), random 1.000 (m, n 33), lasso 1.000 (m, n 32); median 1.000 retained
+  window 24: hist_g 1.002 (m, n 20), random 1.002 (m, n 20), lasso 1.003 (m, n 20); median 1.002 retained
+  V1 direction 0: 29 strata, rms 0.0020948320249758543, max |median| 0.0056921726121333255
+  V1 direction 1: 34 strata, rms 0.0026641127783848945, max |median| 0.009911497654651324
+  V1 PASS; inverted-table mutation PASSES (rms [0.004589954133541076, 0.004219620230120731])
+  slope hist_gradient_boosting class 0: n 468, b 0.944, reach 0.010, stat 0.0006 tested
+  slope hist_gradient_boosting class 1: n 455, b 0.928, reach 0.010, stat 0.0007 tested
+  slope hist_gradient_boosting class 2: n 171, b 0.459, reach 0.010, stat 0.0054 tested
+  slope lasso class 0: n 529, b 0.946, reach 0.011, stat 0.0006 tested
+  slope lasso class 1: n 260, b 0.836, reach 0.011, stat 0.0018 tested
+  slope lasso class 2: n 192, b 0.607, reach 0.011, stat 0.0044 tested
+  slope random_forest class 0: n 220, b 0.958, reach 0.006, stat 0.0003 tested
+  slope random_forest class 1: n 319, b 0.465, reach 0.006, stat 0.0032 tested
+  slope random_forest class 2: n 216, b 0.468, reach 0.006, stat 0.0031 tested
+  slope diagnostic (reported, gates nothing) PASS (9 groups tested); unadjusted-class mutations: class 0 passes, class 1 passes, class 2 passes
+  no unadjusted-class mutation failed: the run's state spread was too small for the slope check to have power; a slope of 1.25 inside the band costs at most about 0.024 in log (about 2.4%), under a tenth of log 1.5
+grid: 3334 records (142 filler), 3192 measurement fits from retained windows, 1092 cells (adjusted by S); dropped cells none
+== hist_gradient_boosting classification
+ 178 one-thread cells, 31 complete triples
+ form on 112 nominal-0.5 cells
+  H3|pi0.5: 20/20 converged; in-sample 0.081; LOCO 0.090; LTRO 0.127; score 0.127; free 8; cond 2.99e+00; at bound none; pinned none
+  H4|pi0.5: 20/20 converged; in-sample 0.061; LOCO 0.073; LTRO 0.123; score 0.123; free 10; cond 3.07e+00; at bound none; pinned none
+  rule S form: H3 0.127, H4 0.123 -> H3
+ prevalence on 178 cells
+  H3|all: 20/20 converged; in-sample 0.078; LOCO 0.083; LTRO 0.129; score 0.129; free 8; cond 3.15e+00; at bound none; pinned none
+  H3+P1|all: 20/20 converged; in-sample 0.077; LOCO 0.082; LTRO 0.125; score 0.125; free 9; cond 3.50e+00; at bound none; pinned none
+  rule S P0/P1: H3 0.129, H3+P1 0.125 -> H3
+  mid columns at 1 triple row count(s): u_m, t_m are not identified; D_k prices mid as coded
+  Dtied k=2 cpu: 31 triples, RMSE 0.033, cond 2.52e+00, at bound none
+  Dtied k=2 wall: 31 triples, RMSE 0.321, cond 1.00e+00, at bound ['g0', 'u_b', 't_b', 'u_c', 't_c', 't_d']
+  Dtied k=4 cpu: 31 triples, RMSE 0.048, cond 2.59e+00, at bound ['t_d']
+  Dtied k=4 wall: 31 triples, RMSE 0.582, cond 1.00e+00, at bound ['g0', 'u_b', 't_b', 'u_c', 't_c', 't_d']
+ round trip (reference): one-thread max rel 1.5937854347392033e-07, threads max rel 9.94295401568479e-08 -> PASS
+ round trip (tmle): one-thread max rel 1.5937854347392033e-07, threads max rel 9.94295401568479e-08 -> PASS
+== random_forest classification
+ 168 one-thread cells, 4 complete triples
+ form on 102 nominal-0.5 cells
+  R1-beta-0.5|pi0.5: 20/20 converged; in-sample 0.090; LOCO 0.094; LTRO 0.091; score 0.094; free 8; cond 2.02e+01; at bound none; pinned none
+  R1-beta-free|pi0.5: 20/20 converged; in-sample 0.080; LOCO 0.084; LTRO 0.060; score 0.084; free 9; cond 2.83e+01; at bound none; pinned none
+  R2-beta-0.5|pi0.5: 20/20 converged; in-sample 0.089; LOCO 0.093; LTRO 0.107; score 0.107; free 8; cond 3.41e+01; at bound ['e_q']; pinned none
+  R2-beta-free|pi0.5: 20/20 converged; in-sample 0.083; LOCO 0.086; LTRO 0.099; score 0.099; free 9; cond 3.97e+01; at bound ['e_q']; pinned none
+  rule S form: R1-beta-0.5 0.094, R1-beta-free 0.084, R2-beta-0.5 0.107 (exponent at bound), R2-beta-free 0.099 (exponent at bound) -> R1-beta-free
+ prevalence on 168 cells
+  R1-beta-free|all: 20/20 converged; in-sample 0.137; LOCO 0.142; LTRO 0.162; score 0.162; free 9; cond 2.66e+01; at bound ['e_q']; pinned none
+  R1-beta-free+P1|all: 20/20 converged; in-sample 0.137; LOCO 0.142; LTRO 0.162; score 0.162; free 10; cond 2.66e+01; at bound ['e_q', 'h']; pinned none
+  rule S P0/P1: R1-beta-free 0.162 (exponent at bound), R1-beta-free+P1 0.162 (exponent at bound) -> R1-beta-free
+  triples at 1 width(s): w1 is not identified; floor is w0
+  floorflat k=2 wall: 4 triples, RMSE 0.017, cond 1.00e+00, at bound none
+  floorflat k=4 wall: 4 triples, RMSE 0.088, cond 1.00e+00, at bound none
+ round trip (reference): one-thread max rel 3.4118168806829274e-06, threads max rel 1.370966582481259e-07 -> PASS
+ round trip (tmle): one-thread max rel 3.4118168806829274e-06, threads max rel 1.370966582481259e-07 -> PASS
+== lasso classification
+ 192 one-thread cells, 4 complete triples
+ v0 2: 147 cells, worst LC1 ratio 3.420 -> no
+ v0 3: 133 cells, worst LC1 ratio 2.428 -> no
+ v0 4: 120 cells, worst LC1 ratio 1.417 -> qualifies
+ ceiling: c_max 8.824752504334182e-09 (54 fits), u_max None (0 fits), 0 fits without n_iter; max fit/ceiling None; grid check FAIL: no bound stated
+  LC1|v>=4: 20/20 converged; in-sample 0.103; LOCO 0.105; LTRO 0.155; score 0.155; free 3; cond 2.37e+00; at bound none; pinned none
+  LC5|v>=4: 20/20 converged; in-sample 0.372; LOCO 0.375; LTRO 0.335; score 0.375; free 2; cond 1.00e+00; at bound ['ch']; pinned none
+  rule S LC1/LC5: LC1 0.155, LC5 0.375 -> LC1
+  k=4 factors (rows, cpu, wall): (1000, 1.026, 0.428), (5000, 1.020, 0.422), (30000, 1.221, 0.472)
+ round trip (reference): one-thread max rel 4.828291277902963e-08, threads max rel 0.0 -> PASS
+ round trip (tmle): one-thread max rel 4.828291277902963e-08, threads max rel 0.0 -> PASS
+== hist_gradient_boosting regression
+ 112 one-thread cells, 30 complete triples
+  H3|all: 20/20 converged; in-sample 0.084; LOCO 0.093; LTRO 0.126; score 0.126; free 8; cond 3.01e+00; at bound none; pinned none
+  H4|all: 20/20 converged; in-sample 0.065; LOCO 0.078; LTRO 0.122; score 0.122; free 10; cond 3.09e+00; at bound none; pinned none
+  rule S form: H3 0.126, H4 0.122 -> H3
+  mid columns at 1 triple row count(s): u_m, t_m are not identified; D_k prices mid as coded
+  Dtied k=2 cpu: 30 triples, RMSE 0.031, cond 2.48e+00, at bound none
+  Dtied k=2 wall: 30 triples, RMSE 0.313, cond 1.00e+00, at bound ['g0', 'u_b', 't_b', 'u_c', 't_c', 't_d']
+  Dtied k=4 cpu: 30 triples, RMSE 0.047, cond 2.53e+00, at bound ['t_d']
+  Dtied k=4 wall: 30 triples, RMSE 0.560, cond 1.00e+00, at bound ['g0', 'u_b', 't_b', 'u_c', 't_c', 't_d']
+ round trip (reference): one-thread max rel 1.353631036149494e-07, threads max rel 1.14445904086935e-07 -> PASS
+ round trip (tmle): one-thread max rel 1.353631036149494e-07, threads max rel 1.14445904086935e-07 -> PASS
+== random_forest regression
+ 99 one-thread cells, 4 complete triples
+  R1-beta-1|all: 20/20 converged; in-sample 0.118; LOCO 0.128; LTRO 0.210; score 0.210; free 8; cond 1.61e+01; at bound none; pinned none
+  R1-beta-free|all: 20/20 converged; in-sample 0.118; LOCO 0.128; LTRO 0.213; score 0.213; free 9; cond 1.98e+01; at bound ['f1']; pinned none
+  R2-beta-1|all: 20/20 converged; in-sample 0.112; LOCO 0.119; LTRO 0.163; score 0.163; free 8; cond 1.97e+01; at bound ['f1', 'e_q']; pinned none
+  R2-beta-free|all: 20/20 converged; in-sample 0.111; LOCO 0.119; LTRO 0.163; score 0.163; free 9; cond 2.58e+01; at bound ['f1', 'e_q']; pinned none
+  rule S form: R1-beta-1 0.210, R1-beta-free 0.213, R2-beta-1 0.163 (exponent at bound), R2-beta-free 0.163 (exponent at bound) -> R1-beta-1
+  triples at 1 width(s): w1 is not identified; floor is w0
+  floorflat k=2 wall: 4 triples, RMSE 0.009, cond 1.00e+00, at bound none
+  floorflat k=4 wall: 4 triples, RMSE 0.010, cond 1.00e+00, at bound none
+ round trip (reference): one-thread max rel 5.172476465586939e-06, threads max rel 4.440892098500626e-16 -> PASS
+ round trip (tmle): one-thread max rel 5.172476465586939e-06, threads max rel 4.440892098500626e-16 -> PASS
+== lasso regression
+ 112 one-thread cells, 4 complete triples
+  LR1|kappa>=1.25: 20/20 converged; in-sample 0.220; LOCO 0.233; LTRO 0.408; score 0.408; free 5; cond 5.46e+00; at bound none; pinned none
+  LR2|kappa>=1.25: 20/20 converged; in-sample 0.115; LOCO 0.125; LTRO 0.356; score 0.356; free 6; cond 5.88e+00; at bound none; pinned none
+  rule S kappa>=1.25: LR1 0.408, LR2 0.356 -> LR2
+ kappa extension: 4 cells in [1.25, 2), worst 1.117 -> adopted
+ kappa 1.1 cells, LR2 (kappa>=1.25 fit) predicted/measured: 1.618, 1.549, 1.712, 1.492, 0.954, 1.928
+  offset k=2 cpu: 4 triples, RMSE 0.284, cond 1.00e+00, at bound none
+  offset k=2 wall: 4 triples, RMSE 0.244, cond 1.00e+00, at bound none
+  offset k=4 cpu: 4 triples, RMSE 0.487, cond 1.00e+00, at bound none
+  offset k=4 wall: 4 triples, RMSE 0.379, cond 1.00e+00, at bound none
+ round trip (reference): one-thread max rel 1.3253899233678368e-07, threads max rel 1.518881262985161e-07 -> PASS
+ round trip (tmle): one-thread max rel 1.3253899233678368e-07, threads max rel 1.518881262985161e-07 -> PASS
+witness (a) hist_gradient_boosting|classification [a_dense = 0]: 3500x60 pi 0.15 r 0.292 COUNTS -> counts
+witness (a) hist_gradient_boosting|regression [a_dense = 0]: 3500x60 r 0.299 COUNTS -> counts
+witness (b) hist_gradient_boosting|classification [swap dense and binary counts]: 3500x250 pi 0.08 r 5.255 COUNTS -> counts
+witness (b) hist_gradient_boosting|regression [swap dense and binary counts]: 3500x250 r 5.047 COUNTS -> counts
+witness (b) random_forest|classification [swap dense and binary counts]: 3500x250 pi 0.08 r 4.394 COUNTS -> counts
+witness (b) random_forest|regression [swap dense and binary counts]: 3500x250 r 3.820 COUNTS -> counts
+witness (b) lasso|classification [swap dense and binary counts]: 3500x250 pi 0.08 r 1.000 -> cannot fail here
+witness (b) lasso|regression [swap dense and binary counts]: 3500x250 r 1.000 -> cannot fail here
+witness (c) hist_gradient_boosting|classification: not applicable (component absent)
+witness (c) random_forest|classification: not applicable (component absent)
+witness (e-dense) hist_gradient_boosting|classification [mid priced as dense]: 7000x40 pi 0.5 r 2.117, 18000x60 pi 0.5 r 5.880 COUNTS, 2500x60 pi 0.5 r 8.349 COUNTS -> counts
+witness (e-dense) hist_gradient_boosting|regression [mid priced as dense]: 7000x40 r 2.100, 2500x60 r 8.208 COUNTS, 18000x60 r 5.633 COUNTS -> counts
+witness (e-coded) hist_gradient_boosting|classification [mid priced as coded]: 7000x40 pi 0.5 r 1.000, 18000x60 pi 0.5 r 1.000, 2500x60 pi 0.5 r 1.000 -> cannot fail here
+witness (e-coded) hist_gradient_boosting|regression [mid priced as coded]: 7000x40 r 1.000, 2500x60 r 1.000, 18000x60 r 1.000 -> cannot fail here
+witness (e-coded) random_forest|classification [mid priced as coded]: 2500x60 pi 0.5 r 0.392 COUNTS, 7000x40 pi 0.5 r 0.583, 18000x60 pi 0.5 r 0.262 COUNTS -> counts
+witness (e-coded) random_forest|regression [mid priced as coded]: 7000x40 r 0.662, 2500x60 r 0.498, 18000x60 r 0.400 COUNTS -> counts
+witness (f) hist_gradient_boosting|classification [D_k = 0 (k = 4, CPU)]: 700x24 pi 0.3 r 0.310 COUNTS -> counts
+witness (f) hist_gradient_boosting|regression [D_k = 0 (k = 4, CPU)]: 700x24 r 0.307 COUNTS -> counts
+witness (g) lasso|regression [o_k = 0 (k = 4, CPU)]: 700x24 r 0.059 COUNTS -> counts
+witness (h) lasso|regression [kappa term removed (LR1)]: 500x250 r 0.329 COUNTS, 560x355 r 0.127 COUNTS -> counts
+witness (d) lasso|classification: refusal witness, evaluated under --final
+hull hist_gradient_boosting|classification: outside ['70000x24 pi 0.2', '70000x180 pi 0.06', '5000x40 pi 0.025']; engine outside ['rare_survival_hazard', 'longitudinal_censoring', 'rare_survival_censoring'] (extrapolation; still gated)
+hull random_forest|classification: outside ['70000x24 pi 0.2']; engine outside ['rare_survival_censoring', 'rare_survival_hazard'] (extrapolation; still gated)
+hull lasso|classification: outside ['70000x24 pi 0.2']; engine outside ['rare_survival_hazard', 'rare_survival_censoring'] (extrapolation; still gated)
+hull hist_gradient_boosting|regression: outside none; engine outside none (extrapolation; still gated)
+hull random_forest|regression: outside none; engine outside none (extrapolation; still gated)
+hull lasso|regression: outside none; engine outside none (extrapolation; still gated)
+
+COSTS: dict[tuple[str, str], MemberCost] = {
+    ("hist_gradient_boosting", "classification"): MemberCost(cpu=Boosting(f0=0.09688543, f1=4.238306e-06, a=(0.0009196025, 0.001650424, 0.001650424, 0.03193083), b=(1.176312e-06, 6.2481e-07, 6.2481e-07, 3.221855e-06)), cpu_delta={2: Delta(g0=0.138746, u=(0.0001369446, 0.0001326676, 0.0001326676, 0.02426568), t=(7.986434e-08, 3.995257e-08, 3.995257e-08, 6.125487e-08)), 4: Delta(g0=0.3864836, u=(0.0003240318, 0.0003104635, 0.0003104635, 0.06302251), t=(1.643028e-07, 8.543783e-08, 8.543783e-08, 4.248354e-18))}, wall_delta={2: Delta(g0=4.248354e-18, u=(4.248354e-18, 4.248354e-18, 4.248354e-18, 0.005169071), t=(4.248354e-18, 4.248354e-18, 4.248354e-18, 4.248354e-18)), 4: Delta(g0=4.248354e-18, u=(4.248354e-18, 4.248354e-18, 4.248354e-18, 0.01504172), t=(4.248354e-18, 4.248354e-18, 4.248354e-18, 4.248354e-18))}),
+    ("random_forest", "classification"): MemberCost(cpu=Forest(f0=0.2012522, f1=6.823711e-05, beta=0.5917331, a=(1.126172e-06, 5.656031e-06, 7.368433e-06), r='power', e=(1.223088, 1.17458, 1.3)), wall_floor={2: (0.3544834, 0.0), 4: (0.3209205, 0.0)}),
+    ("lasso", "classification"): MemberCost(cpu=LassoLogistic(f0=0.05947593, f1=8.421326e-06, c=2.842969e-06, ch=0.0, v0=4.0, ceiling=None), cpu_factor={4: ((1000, 1.025751), (5000, 1.019506), (30000, 1.220538),)}, wall_factor={4: ((1000, 0.4276938), (5000, 0.4218214), (30000, 0.4715103),)}),
+    ("hist_gradient_boosting", "regression"): MemberCost(cpu=Boosting(f0=0.09697937, f1=3.673683e-06, a=(0.000814043, 0.001577646, 0.001577646, 0.03154356), b=(1.302007e-06, 6.899201e-07, 6.899201e-07, 3.327173e-06)), cpu_delta={2: Delta(g0=0.1396921, u=(5.977545e-05, 0.0001343452, 0.0001343452, 0.02462613), t=(1.059828e-07, 3.883874e-08, 3.883874e-08, 6.276597e-08)), 4: Delta(g0=0.3897343, u=(0.0002787643, 0.0004195599, 0.0004195599, 0.0635464), t=(2.038167e-07, 8.047782e-08, 8.047782e-08, 4.248354e-18))}, wall_delta={2: Delta(g0=4.248354e-18, u=(4.248354e-18, 4.248354e-18, 4.248354e-18, 0.005468449), t=(4.248354e-18, 4.248354e-18, 4.248354e-18, 4.248354e-18)), 4: Delta(g0=4.248354e-18, u=(4.248354e-18, 4.248354e-18, 4.248354e-18, 0.01536221), t=(4.248469e-18, 4.248354e-18, 4.248354e-18, 4.248354e-18))}),
+    ("random_forest", "regression"): MemberCost(cpu=Forest(f0=0.1771853, f1=9.796859e-08, beta=1.0, a=(3.094619e-06, 9.110193e-06, 8.282114e-06), r='power', e=(1.158286, 1.173717, 1.277246)), wall_floor={2: (0.8747409, 0.0), 4: (0.4703204, 0.0)}),
+    ("lasso", "regression"): MemberCost(cpu=LassoLinear(f0=0.02724762, a=9.137193e-07, b=4.549821e-08, g=1.078774e-10, d=1.495874e-07, e=9.03181e-07, kappa_min=1.25), cpu_offset={2: 0.1196378, 4: 0.4566525}, wall_offset={2: 0.006096932, 4: 0.06232282}),
+}
+
+frozen sha256 13eb712f8ca084bdb047545756a0bacb88c537aa9e439090cce6c463ac754a81
