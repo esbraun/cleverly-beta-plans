@@ -1,0 +1,48 @@
+START collaborative-tmle
+RAN collaborative-tmle 4.21
+tmle ate [('poor_overlap', 'arm 0', 1.0471577528050866), ('few_rows', 'ate arm', 46.00477489393855)]
+derivative ate [('poor_overlap', 'arm 0', 1.1602426036305695), ('few_rows', 'ate arm', 36.382674420060084)]
+PASS collaborative-tmle
+END collaborative-tmle 4.27
+START conditional-effects
+RAN conditional-effects 19.0
+learned ey_learned_rule[learned rule] [('experimental', 'learned rule', None)]
+learned ate_learned_rule[learned rule vs no coupon] [('experimental', 'learned rule', None)]
+PASS conditional-effects
+END conditional-effects 19.01
+START dose-response
+RAN dose-response 11.53
+result dose_response[h=2.5,a=30] [('few_rows', 'dose_response[h=2.5,a=30]', 34.207805477175896)]
+result dose_response[h=5,a=30] [('few_rows', 'dose_response[h=5,a=30]', 27.84905067816143)]
+PASS dose-response
+END dose-response 11.56
+START population-impact
+RAN population-impact 5.22
+direct_fit ate [('few_rows', 'rows in an arm at the intermediate level, weighted by w / (g P(Z = z))', 11.595956078562416)]
+no_visit_fit ate [('few_rows', 'rows in an arm at the intermediate level, weighted by w / (g P(Z = z))', 47.927734843141394)]
+fit ate [('few_rows', 'rows in an arm at the intermediate level, weighted by w / (g P(Z = z))', 11.595956078562416)]
+PASS population-impact
+END population-impact 5.39
+START subgroup-effects
+RAN subgroup-effects 7.2
+PASS subgroup-effects
+END subgroup-effects 7.94
+START treatment-rules
+RAN treatment-rules 21.56
+learned ey_learned_rule[learned rule] [('experimental', 'learned rule', None)]
+compared ey_learned_rule[learned rule] [('experimental', 'learned rule', None)]
+compared ate_learned_rule[learned rule vs offer to none] [('experimental', 'learned rule', None)]
+compared ate_learned_rule[learned rule vs random offer] [('experimental', 'learned rule', None)]
+compared ate_learned_rule[learned rule vs current practice] [('experimental', 'learned rule', None)]
+best_fit ey_optimal_rule[learned rule] [('experimental', 'learned rule', None)]
+fit ey_learned_rule[learned rule] [('experimental', 'learned rule', None)]
+by_group ey_learned_rule[learned rule] [('experimental', 'learned rule', None)]
+by_group ey_learned_rule[learned rule][lives_alone=0.0] [('experimental', 'learned rule', None)]
+by_group ey_learned_rule[learned rule][lives_alone=1.0] [('experimental', 'learned rule', None)]
+PASS treatment-rules
+END treatment-rules 21.89
+START two-decision-rules
+RAN two-decision-rules 4.88
+learned ey_regimen[learned regimen] [('experimental', 'ey_regimen[learned regimen]', None)]
+PASS two-decision-rules
+END two-decision-rules 7.09

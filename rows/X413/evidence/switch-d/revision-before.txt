@@ -1,0 +1,26 @@
+docs/references.md 2652 review old display wording
+docs/roadmap.md 843 review old display wording
+docs/roadmap.md 961 review old display wording
+docs/roadmap.md 970 review old display wording
+docs/roadmap.md 1092 review old display wording
+docs/technical-reference/conditional-effects.md 875 review old display wording
+docs/technical-reference/continuous-time-survival.md 1266 review old display wording
+docs/technical-reference/cv-tmle.md 860 review old display wording
+docs/technical-reference/evidence.md 78 review old display wording
+docs/technical-reference/evidence.md 715 review old display wording
+docs/technical-reference/hard-stop-review.md 124 review old display wording
+docs/technical-reference/index.md 56 review old display wording
+docs/technical-reference/index.md 64 review old display wording
+docs/technical-reference/longitudinal-tmle.md 2963 review old display wording
+docs/technical-reference/point-treatment-tmle.md 2563 review old display wording
+docs/technical-reference/point-treatment-tmle.md 3523 review old display wording
+docs/technical-reference/scope-and-refusals.md 134 review old display wording
+docs/technical-reference/scope-and-refusals.md 433 review old display wording
+docs/technical-reference/validation-methods.md 2216 review old display wording
+Missing description estimate name followed by a colon
+Missing description fixed order
+Missing description `bootstrap_`
+Missing description `band_`
+Missing description `simultaneous_`
+Missing description `adjusted_`
+46 pages and rules, 25 findings

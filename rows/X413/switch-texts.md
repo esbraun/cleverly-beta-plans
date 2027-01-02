@@ -1,6 +1,6 @@
 # X413 switch texts
 
-Rev 2, 2027-01-02. Changed: the sentences for users (no codes, no "measured", every number with its unit), and the export (`cautions` holds the codes, `caution_counts` the records). The rest stands. Where this page is silent, `plan.md` 3.1 to 3.4 holds.
+Rev 3, 2027-01-02. Changed against rev 2: one line per sentence with all its estimates, what would be enough, a true sentence for the first overlap count, `fixed_weights`, the advice of `few_rows` by place, the two texts for adjusted p-values, `limits_bind`, and prose example 2. Tables, dagger, export fields and “no codes in print” stand as in rev 2. Where this page is silent, `plan.md` 3.1 to 3.4 holds.
 
 ## Estimate tables
 
@@ -17,7 +17,8 @@ After
 ate     1.62         0.11   [1.40, 1.83]†   <0.0001   151.2
 
 † Read the caution for this interval.
-ate: about 152 effective rows decide this estimate. Its interval can be too narrow. Compare with an estimate that more rows decide.
+ate: about 152 effective rows decide this estimate (this note appears below L). Its interval can be too narrow. Compare with an estimate that more rows decide.
+(L stands here for the line in the record of this caution; the program prints the number.)
 Assumptions: No outcome bounds were declared. Unseen extreme values can make the interval miss.
 
 Before, without a caution
@@ -34,21 +35,23 @@ Assumptions: No outcome bounds were declared. Unseen extreme values can make the
 
 ## Lines below the table
 
-Use `† Read the caution for this interval.` only for marked intervals. Keep `*` for withheld inference. Under the table stands one line per caution and estimate. It starts with the name of the estimate and a colon, and then reads as plain sentences. The codes and the four names stay out of the text; they are in the export. Several places of one caution stand in one line, for example “ate: arm 0 has 9 events and arm 1 has 12 events.”
+Use `† Read the caution for this interval.` only for marked intervals. Keep `*` for withheld inference. Under the table stands one line per sentence, with all the estimates it concerns, and not one line per estimate: “ate, ey0, ey1: about 10 effective clusters decide these estimates. …” Where only the number differs between estimates, print the worst one: “ey1 and 7 more: as few as 9 effective rows decide them. …” Name at most three estimates, then “and 7 more”. After the names comes a colon, and then plain sentences. The export keeps each estimate's own number.
+
+Where more would be better (`few_rows`, `few_events`, `few_clusters`) say what would be enough: “about 10 effective clusters decide this estimate (this note appears below 20).” The number comes from the line of the record, never from a constant written into the text. Leave the bracket out where the record does not count rows, events or clusters, as in the two fold readings with the lines 0.65 and 0.8649. The codes and the four names stay out of the text; they are in the export. Several places of one caution stand in one line, for example “ate: arm 0 has 9 events and arm 1 has 12 events.”
 
 Every printed number has its unit and its subject. Counts of people, rows, events and clusters are rounded to whole numbers in print and exact in the export. Without a number for a required comparison write what could not be checked, for example “ate: the number of effective clusters could not be checked.” A missing check alone gets no dagger. Write “the limits over follow-up”, never an inner name.
 
 | code | sentence after the name of the estimate |
 | --- | --- |
-| few_rows | about 152 effective rows decide this estimate. Its interval can be too narrow. Compare with an estimate that more rows decide. |
-| few_events | arm 1 has 9 events (or “9 non-events”, whichever is rarer). With so few, the interval can be too narrow. Check the counts of events and non-events. |
-| poor_overlap, first count | arm 0: about 6 followers carry half of the weight. The interval can miss. Compare with an estimate for the people who could get either treatment. |
+| few_rows | about 152 effective rows decide this estimate (this note appears below L). Its interval can be too narrow. Then the advice by place. An arm or a level: “Merge rare levels or choose a population with more of them, if that answers your question.” A dose window: “Try a wider window.” Followers of a plan: “Compare with a plan that more people follow.” Any other place: “Compare with an estimate that more rows decide.” |
+| few_events | arm 1 has 9 events (this note appears below 10) (or “9 non-events”, whichever is rarer). With so few, the interval can be too narrow. Check the counts of events and non-events. |
+| poor_overlap, first count | arm 0: about half of the uncertainty of this estimate comes from people so unlikely to get arm 0 that only about 6 of them are expected to get it. The interval can miss. Compare with an estimate for the people who could get either treatment. |
 | poor_overlap, second count | About 240 people (4%) were so unlikely to be treated that only one treated person is expected among them. If the effect differs there, this interval can miss. Compare with an estimate for the people who could get either treatment. |
-| few_clusters | about 10 effective clusters decide this estimate. With so few, the interval can be too narrow. Use `CoverageStudy` to examine the cluster design. |
+| few_clusters | about 10 effective clusters decide this estimate (this note appears below 20). With so few, the interval can be too narrow. Use `CoverageStudy` to examine the cluster design. |
 | heavy_tail | a few observations carry most of the variance. The interval can be too narrow. Use `CoverageStudy` to examine rare large outcomes. (Print a number only as a plain share, such as “3 observations carry half of the variance”, and only where the count is that. Otherwise the number stays in the export.) |
 | same_rows | the models were fitted and evaluated on the same rows. The interval can be too narrow. Try cross-fitting. |
-| limits_bind | the limits on the treatment chances can shift this estimate by about 1.1 standard errors. Compare estimates across limits. (Name what is limited: treatment chances, weights, or the limits over follow-up.) |
-| fixed_weights | the interval treats the estimated weights as known and can be too narrow. Use `CoverageStudy` to examine the effect of estimating weights. |
+| limits_bind | the limits on the treatment chances could shift this estimate by up to about 1.1 standard errors. Compare estimates across limits. (Name what is limited: treatment chances, weights, or the limits over follow-up.) |
+| fixed_weights | the interval treats the estimated weights as known, so it can be too narrow or too wide. Use `CoverageStudy` to examine the effect of estimating weights. |
 | not_solved | the targeting step did not finish. The interval can miss. Check this step before you use the interval. (Name the step. Give a number only with what it is: “the remaining score is 0.02 standard errors”.) |
 | experimental | the theory does not establish the error rate of this interval. Treat its uncertainty as exploratory. (Name what it is about: the adjusted p-values, the value of a learned rule. Only for the theory list of `guide/cautions.md`.) |
 
@@ -61,7 +64,7 @@ Use one “Assumptions: ” note with distinct applicable sentences, including a
 - DR-TMLE when a mechanism is estimated — The interval needs both the outcome model and the treatment, missingness or censoring model to be close to right.
 - Fully known mechanisms — With all mechanisms known, the outcome model can be wrong.
 - Continuous outcomes without bounds — No outcome bounds were declared. Unseen extreme values can make the interval miss.
-- Benjamini-Hochberg: mark the adjusted p-value with † and use the sentence for `experimental`. For Max-T below 4,000 rows use “Max-T family-wise error was 0.08 at 2,000 rows.”
+- Adjusted p-values get † on the p-value. Benjamini-Hochberg: “The theory does not establish the false discovery rate of these adjusted p-values. Treat them as exploratory.” Max-T below 4,000 rows: “In a study with 2,000 rows, these adjusted p-values gave a family-wise error of 0.08 in place of 0.05.”
 
 ## Fields and other displays
 
@@ -75,7 +78,7 @@ Use one “Assumptions: ” note with distinct applicable sentences, including a
 ## Five examples for prose
 
 1. TMLE estimates the average treatment effect for a binary treatment.
-2. Ten effective clusters contribute to this interval. Too few independent groups can make it too narrow.
+2. Ten effective clusters decide this interval. With fewer than 20, it can be too narrow.
 3. Few rows in this dose window determine the estimate. Compare it with a wider window.
 4. The study measured coverage for this design. Check how closely your sample matches it.
 5. The interval for the value of a learned treatment rule is experimental. Treat its uncertainty as exploratory.

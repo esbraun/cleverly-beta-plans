@@ -1,0 +1,14 @@
+binary result.check_interval("ate") IntervalCheck
+binary result.check_interval("att") IntervalCheck
+binary result.check_interval("atc") IntervalCheck
+binary result.check_interval("ey1") IntervalCheck
+binary result.check_interval("ey0") IntervalCheck
+binary result.check_interval("rr") IntervalCheck
+binary result.check_interval("or") IntervalCheck
+constant_arm_cell result.check_interval("ey0") IntervalCheck
+drtmle result.check_interval() IntervalCheck
+drtmle_companion result.check_interval() IntervalCheck
+per_arm+constant_arm result.check_interval("ey0") IntervalCheck
+drtmle+constant_pair result.check_interval() IntervalCheck
+rr result.check_interval() IntervalCheck
+or result.check_interval() IntervalCheck
