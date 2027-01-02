@@ -1,9 +1,9 @@
 ---
 priority: S4
 title: [Refuse a second transform, and keep the split record when a pooled median is transformed](scope.md)
-status: built and reviewed, cleverly-tmle PR 1421, waits for CI; statistical
+status: joined with main; pull request in CI; statistical
 owner: local builds (build)
-next: merge PR 1421 when CI is green, then close
+next: merge PR 1421 when every job is green
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: merge PR 1421 when CI is green, then close
 - 2027-01-02: [The two refusals](build-report.md) are built, branch codex/x420 at 54a913d4. No public route hands a pooled median to the function, so it refuses instead of carrying the markers.
 - 2027-01-02: the build is [reviewed](evidence-review/README.md): 0 blockers, 0 majors, 1 minor that needs no change.
 - 2027-01-02: Joined with main after PR 1392 and opened as PR 1421. The one conflict takes main's rule for private fields in the signature.
+- 2027-01-02: Joined with main 23fa09e1. One test now reads a split's interval from `_repeats`. No other code changed.
