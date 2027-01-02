@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Withhold the interval of a working-model coefficient that reads a visit without an event](scope.md)
-status: built and reviewed, 0 blockers, 0 majors; the reviewer's commit waits for independent review; statistical
+status: built, reviewed and repaired; statistical
 owner: local builds (build)
-next: reading of b403ec48 (one commit on 457edcfb), then the pull request once PR 1392 is merged, joined with X417 if that merges first
+next: pull request from claude/project-thread-0cqvqd (910388d7) once PR 1392 is merged, joined with X417 if that merges first
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: reading of b403ec48 (one commit on 457edcfb), then the pull request once P
 - 2027-01-01: [independent plan review](independent-plan-review.md): 0 blockers, 0 majors, 5 minors. The rule stays: withhold every coefficient that reads the visit. A narrower rule, sized against the reported variance, passed every law with correct models, but with a wrong treatment model 40 intervals were shown without a caution and 31 covered. The price is larger than the plan says: with five visits the rule reaches 23% of ordinary panels.
 - 2027-01-02: [Built](build-report.md), branch codex/x401 at 457edcfb. 49 paired fits: no estimate changed, 28 newly withheld.
 - 2027-01-02: [independent review](independent-review.md) of 457edcfb: 0 blockers, 0 majors, 2 minors, repaired at b403ec48: a note that was false at an early visit, and no test of the second withholding under replicate weights. The 3,000-panel check ran in the review (105 exposed, none shown), so its Google run is dropped.
+- 2027-01-02: independent reading of b403ec48: 1 major and 2 minors, in wording and one test, repaired at 910388d7. The IPSI note named everyone at risk where it meant people still following the plan. No status or number changes.
