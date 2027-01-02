@@ -1,0 +1,123 @@
+src/cleverly/survival/result.py:1525:            # inputs, a transformed one on the transformed scale as ``transform_estimate`` does.
+src/cleverly/estimators/base.py:98:    median_derived,
+src/cleverly/estimators/base.py:1350:            median = median_derived(
+src/cleverly/estimators/base.py:1548:            median = median_derived(
+src/cleverly/inference/results.py:134:    "median_derived",
+src/cleverly/inference/results.py:145:    "transform_estimate",
+src/cleverly/inference/results.py:1809:def transform_estimate(
+src/cleverly/inference/results.py:1848:            f"{estimate.name} carries its variance by cluster, so transform_estimate needs the "
+src/cleverly/inference/results.py:1966:    and :func:`median_derived` can combine them. Each draw keeps its own hidden-variance
+src/cleverly/inference/results.py:2002:def median_derived(
+src/cleverly/inference/results.py:2061:        raise TypeError("median_derived takes exactly one of function= and indexed=")
+src/cleverly/inference/results.py:2081:                mapped.append(transform_estimate(result, transform, cluster=cluster))
+src/cleverly/longitudinal/structural.py:142:    median_derived,
+src/cleverly/longitudinal/structural.py:5093:            derived = median_derived(
+src/cleverly/longitudinal/estimator.py:328:    median_derived,
+src/cleverly/longitudinal/estimator.py:3070:                median_derived(
+src/cleverly/longitudinal/estimator.py:3263:                median_derived(self._draw_estimates(), per_draw, cluster=self.data.cluster),
+src/cleverly/longitudinal/estimator.py:3710:            return median_derived(
+src/cleverly/_design_width.py:231:    def ratio(self) -> float:
+src/cleverly/longitudinal/_node_widths.py:435:        def ratio(count: int, units: float, unit: str, limit: float, plan: str | None) -> NodeRatio:
+src/cleverly/longitudinal/blip.py:2923:    def contrast(
+src/cleverly/longitudinal/blip.py:2957:        return smooth_contrast(
+src/cleverly/inference/influence.py:4042:                    ends = sorted(float(self.transform.inverse(end)) for end in (-np.inf, np.inf))
+src/cleverly/inference/influence.py:4083:                (float(self.transform.inverse(low)), float(self.transform.inverse(high)))
+src/cleverly/inference/influence.py:4128:                mapped = float(self.transform.forward(null))
+src/cleverly/inference/influence.py:4139:            mapped = float(self.transform.forward(null))
+src/cleverly/inference/influence.py:4368:            return float(self.transform.forward(self.psi))
+src/cleverly/inference/influence.py:5603:def interval_reference(
+src/cleverly/inference/influence.py:5697:    >>> read = interval_reference(estimate)
+src/cleverly/inference/influence.py:5702:    >>> moved = interval_reference(estimate, psi=2.0, std_error=0.5)
+src/cleverly/inference/influence.py:6670:def median_estimates(
+src/cleverly/longitudinal/sequential.py:3405:    def ratio(source: Plan) -> FloatArray:
+src/cleverly/inference/results.py:1218:def smooth_contrast(
+src/cleverly/inference/results.py:1496:            candidate = smooth_contrast(
+src/cleverly/inference/results.py:1566:                candidate = smooth_contrast(
+src/cleverly/inference/results.py:1822:    exception under a transform, just as in ``smooth_contrast(..., transform=T)``.
+src/cleverly/inference/results.py:2098:    median = median_estimates(stamped)[name]
+src/cleverly/inference/results.py:2317:def repeat_spread(
+src/cleverly/inference/results.py:2451:        mapped = float(estimate.transform.forward(estimate.psi))
+src/cleverly/inference/results.py:2477:        mapped = float(estimate.transform.forward(estimate.psi))
+src/cleverly/inference/results.py:2495:def ratio_contrast(
+src/cleverly/inference/results.py:2722:            candidate = ratio_contrast(
+src/cleverly/inference/results.py:3149:    return smooth_contrast(
+src/cleverly/longitudinal/structural.py:2398:        estimates = median_estimates(with_precedent_status([part.estimates for part in parts]))
+src/cleverly/longitudinal/structural.py:4886:    def repeat_spread(self) -> RepeatSpread:
+src/cleverly/longitudinal/structural.py:5033:    def contrast(
+src/cleverly/longitudinal/structural.py:5077:            return smooth_contrast(
+src/cleverly/interventions/joint_density.py:691:    def ratio(self, cell_probabilities: FloatArray | None = None) -> FloatArray:
+src/cleverly/longitudinal/estimator.py:2841:    def repeat_spread(self) -> dict[str, float]:
+src/cleverly/longitudinal/estimator.py:2995:    def contrast(
+src/cleverly/longitudinal/estimator.py:3056:                return smooth_contrast(
+src/cleverly/longitudinal/estimator.py:3079:        derived = smooth_contrast(
+src/cleverly/longitudinal/estimator.py:3122:    def ratio(
+src/cleverly/longitudinal/estimator.py:3249:                return ratio_contrast(
+src/cleverly/longitudinal/estimator.py:3266:        derived = ratio_contrast(
+src/cleverly/longitudinal/estimator.py:10630:            else median_estimates(with_precedent_status([r.estimates for r in repeats]))
+src/cleverly/longitudinal/estimator.py:17400:        median_estimates(with_precedent_status([replay.estimates for replay in replays])),
+src/cleverly/interventions/policy.py:1904:    def ratio(
+src/cleverly/interventions/policy.py:1933:    def ratio(self, values: FloatArray, frame: FrameSource, density: DensityAt) -> FloatArray:
+src/cleverly/interventions/policy.py:1998:    def ratio(self, values: FloatArray, frame: FrameSource, density: DensityAt) -> FloatArray:
+src/cleverly/interventions/policy.py:2055:    def ratio(self, values: FloatArray, frame: FrameSource, density: DensityAt) -> FloatArray:
+src/cleverly/interventions/policy.py:2151:    def ratio(self, values: FloatArray, frame: FrameSource, density: DensityAt) -> FloatArray:
+src/cleverly/plotting/_core.py:1804:def estimate_interval(estimate: Any, name: str | None = None) -> Interval:
+src/cleverly/plotting/_curves.py:1604:        intervals = [_core.estimate_interval(e) for _, e in points]
+src/cleverly/plotting/_curves.py:1747:        read = [_core.estimate_interval(e) for e in estimates]
+src/cleverly/plotting/_diagnostics.py:1263:    shown = _core.estimate_interval(estimate, label)
+src/cleverly/plotting/_diagnostics.py:2165:    found.extend(_core.estimate_interval(estimate, label).notes)
+src/cleverly/plotting/_forest.py:63:        _core.estimate_interval(estimate, label),
+src/cleverly/estimators/atmle_result.py:498:    def contrast(
+src/cleverly/estimators/atmle_result.py:529:        derived = smooth_contrast(
+src/cleverly/estimators/atmle_result.py:544:    def ratio(self, numerator: str, denominator: str, **kwargs: Any) -> ParameterEstimate:
+src/cleverly/estimators/ep.py:227:    def contrast(self) -> FloatArray:
+src/cleverly/estimators/mediation.py:578:    def contrast(
+src/cleverly/estimators/mediation.py:609:        derived = smooth_contrast(
+src/cleverly/estimators/mediation.py:626:    def ratio(
+src/cleverly/estimators/mediation.py:673:        derived = ratio_contrast(
+src/cleverly/estimators/mediation.py:1462:                estimates[effect] = ratio_contrast(
+src/cleverly/estimators/mediation.py:1466:                estimates[effect] = smooth_contrast(
+src/cleverly/estimators/mediation.py:1523:                estimates[effect] = smooth_contrast(
+src/cleverly/estimators/tmle.py:7057:            median_estimates([detail.pooled for detail in present])
+src/cleverly/estimators/tmle.py:7098:            return median_estimates(per_repeat)
+src/cleverly/estimators/base.py:966:    def repeat_spread(self) -> RepeatSpread:
+src/cleverly/estimators/base.py:1258:    def contrast(
+src/cleverly/estimators/base.py:1336:                draw = smooth_contrast(
+src/cleverly/estimators/base.py:1359:        derived = smooth_contrast(
+src/cleverly/estimators/base.py:1434:    def ratio(
+src/cleverly/estimators/base.py:1525:                corrected = ratio_contrast(
+src/cleverly/estimators/base.py:1557:        derived = ratio_contrast(
+src/cleverly/estimators/base.py:1737:        combined = median_estimates(draws)
+src/cleverly/sensitivity/_derived.py:73:            median_estimates(reports),
+src/cleverly/sensitivity/_limits.py:29:def bound_limits(estimate: ParameterEstimate, **options: Any) -> IntervalReference:
+src/cleverly/sensitivity/_limits.py:51:    read = interval_reference(estimate, **options)
+src/cleverly/sensitivity/_limits.py:55:        read = interval_reference(replace(estimate, bounds=None), **options)
+src/cleverly/sensitivity/_limits.py:171:        read = bound_limits(estimate, level=level, sided="one", std_error=std_error, margin=extra)
+src/cleverly/sensitivity/missingness.py:984:    combined = median_estimates(per_repeat)
+src/cleverly/sensitivity/balance_time.py:378:    def average(
+src/cleverly/sensitivity/marginal.py:1123:    def ratio(self) -> bool:
+src/cleverly/sensitivity/marginal.py:1646:    read = bound_limits(estimate, level=level, psi=end, std_error=std_error, influence_curve=curve)
+src/cleverly/validation/interval_check.py:67:    def average(values: np.ndarray) -> np.ndarray:
+src/cleverly/validation/_weight_families.py:350:    def ratio(
+src/cleverly/validation/_point_generated.py:426:    def ratio(self) -> bool:
+src/cleverly/validation/_point_generated.py:521:        def average(values: np.ndarray) -> float:
+src/cleverly/validation/score.py:285:    def ratio(self) -> float:
+src/cleverly/sensitivity/omitted_variable.py:4090:        read = bound_limits(
+src/cleverly/study.py:402:    def contrast(self, function: Any, names: Sequence[str], **kwargs: Any) -> Any:
+src/cleverly/study.py:421:    def ratio(self, numerator: str, denominator: str, **kwargs: Any) -> Any:
+src/cleverly/survival/longitudinal_result.py:610:    def contrast(
+src/cleverly/survival/longitudinal_result.py:699:    def ratio(
+src/cleverly/survival/result.py:1506:            return smooth_contrast(
+src/cleverly/survival/result.py:1609:            return ratio_contrast(
+src/cleverly/survival/result.py:1937:    def contrast(
+src/cleverly/survival/result.py:1990:    def ratio(
+src/cleverly/sensitivity/positivity.py:1782:        estimates = median_estimates([draw[0] for draw in retargeted])
+src/cleverly/inference/_projection_leverage.py:482:    def loads(self, coefficients: FloatArray) -> BoolArray:
+src/cleverly/estimators/serialize.py:289:def load(path: str | Path) -> Any:
+src/cleverly/estimators/serialize.py:322:def dumps(result: Any) -> bytes:
+src/cleverly/estimators/serialize.py:347:def loads(blob: bytes) -> Any:
+src/cleverly/sensitivity/missingness.py:500:def missingness_tilt(
+src/cleverly/estimators/tmle.py:10007:    def retarget(
+src/cleverly/validation/_refute_checkpoint.py:214:    def load(
+src/cleverly/validation/_refute_checkpoint.py:739:    def load(self, name: str, replicate: int, seed: int) -> Any:
+src/cleverly/validation/simulation.py:187:    def load(self, replicate: int) -> ReplicationOutcome | None:
+src/cleverly/validation/simulation.py:274:    def load(self, replicate: int) -> ReplicationOutcome | None:
