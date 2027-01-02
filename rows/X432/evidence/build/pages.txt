@@ -1,8 +1,0 @@
-docs/development/releases.md
-docs/technical-reference/cv-tmle.md
-docs/technical-reference/longitudinal-tmle.md
-docs/technical-reference/nuisance-learners.md
-docs/technical-reference/point-treatment-tmle.md
-docs/user-guide/longitudinal-plans.md
-docs/user-guide/longitudinal.md
-docs/user-guide/policies.md

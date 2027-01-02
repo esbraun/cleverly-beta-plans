@@ -1,5 +1,0 @@
-tests/unit/test_cluster_centring_sites.py
-tests/unit/test_documentation_settings.py
-tests/unit/test_keep_learners_sites.py
-tests/unit/test_learned_rule_fold_covariance_sites.py
-tests/unit/test_longitudinal_mixed_node_sites.py

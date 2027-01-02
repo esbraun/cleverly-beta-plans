@@ -10,7 +10,7 @@ next: name the combination in the refusal, on codex/x442; one pull request with 
 
 - 2027-01-02: X436 opened from a reading of X432's repair.
 - 2027-01-02: [Plan rev 1](plan.md) ([report](plan-report.md)): a row of weight 0 takes part in no decision of a fit. A sampled refutation that lost a treatment combination which a policy needs is refused.
-- 2027-01-02: [independent review](independent-plan-review.md): 0 blockers, 2 majors, 2 minors. Both decisions stand. The build should be much smaller: the count of rows with weight is enough for the SE, and splits, families and level names stay as they are. A treatment arm held only by rows of weight 0 gets an estimate with a supported interval today; that is [X437](../X437/scope.md).
+- 2027-01-02: [independent review](independent-plan-review.md): 0 blockers, 2 majors, 2 minors. Both decisions stand. The build should be much smaller: the count of rows with weight is enough for the SE, and splits, families and level names stay as they are. A treatment arm held only by rows of weight 0 gets an estimate with a supported interval today; that is X437.
 - 2027-01-02: claimed for the amendment and the build.
 - 2027-01-02: [Plan rev 2](plan.md) and [build](build-report.md). Open: whether a clustered fit with positive weights only should use the same centring mass in its withheld SE.
 - 2027-01-02: [review of plan rev 2 and the build](independent-build-review.md): 0 blockers, 1 major, 3 minors. A joint policy that needs a treatment combination no row holds gets a narrow, supported interval on main, so the row is S2 now and its check refuses that too.

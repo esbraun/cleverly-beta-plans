@@ -1,3 +1,0 @@
-bits 10 identical
-phase 4 identical
-rev2 8 identical
