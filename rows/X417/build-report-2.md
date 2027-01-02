@@ -2,7 +2,7 @@
 
 **Open verification on Google.** No gate change identified. The committed tables do not settle every interval in projection-thin-cells, replicate-thin-projections and working-model-few-events. See runner-brief-rounding.md and evidence/build-2/unresolved.txt. No registered key was drawn.
 
-**Owner decision.** Take the rounding scale once over the finite scored rows a coefficient reads in a cell and use it in every part. This supersedes the instruction in rule.md to leave the estimator unchanged. The prototype gets the graph split right but recomputes scale in each smaller part. That reopened the 1e-15 example. The shared scale keeps it withheld.
+**Decision for the project (choice A).** Take the rounding scale once over the finite scored rows a coefficient reads in a cell and use it in every part. This supersedes the instruction in rule.md to leave the estimator unchanged. The prototype gets the graph split right but recomputes scale in each smaller part. That reopened the 1e-15 example. The shared scale keeps it withheld.
 
 ## Why a withheld level stays withheld
 
