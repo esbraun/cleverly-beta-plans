@@ -1,0 +1,9 @@
+tests 362 different 0 max abs 0.0 max scaled 0.0
+routes 868 different 13 max abs 2.7755575615628914e-17 max scaled 2.6044549952686595e-17
+combined 512 different 50 max abs 5.551115123125783e-17 max scaled 5.2077794473586865e-17
+cde 30 different 0 max abs 0.0 max scaled 0.0
+edges 1473546 different 8 max abs 2.7755575615628914e-17 max scaled 2.576754120430661e-17
+smoke 504 CPU seconds 50.516972300999996
+smoke 504 CPU seconds 41.247857213
+max scaled 7.220829848939934e-17 labels identical
+Parity digests both matched all 15 cases.

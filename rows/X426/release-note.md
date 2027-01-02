@@ -1,0 +1,1 @@
+- With binary outcomes and `delta=`, TMLE can report wider intervals for fixed treatment means, differences and ratios when a group has few observed outcomes. The point estimates stay the same. A wrong response model can still conceal poor coverage.

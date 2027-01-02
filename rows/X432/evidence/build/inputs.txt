@@ -1,0 +1,50 @@
+discrete_law_longitudinal.py 412 msm_coefficients weights=weights
+working_model_few_events_law.py 405 dict weights 'weight'
+projection_thin_cells_law.py 342 MSM weights=lambda label, horizon, history: np.ones(len(history))
+projection_thin_cells_law.py 317 dict weights 'weight'
+snmm_near_floor.py 477 dict weights 'weight'
+known_sample_weights_law.py 818 fit weights='wt'
+known_sample_weights_law.py 489 fit weights='wt'
+_learner_assessment_dose_cells.py 151 balance_test weights=result.data.weights
+_mediation_static_law.py 958 replace weights=weights * len(weights) / weights.sum()
+hazard_mtp_law.py 455 from_time_to_event weights=weights
+hazard_mtp_law.py 446 from_frame weights=weights
+canonical_hazard_time_varying.py 561 fit_recorded weights=weights
+canonical_hazard_time_varying.py 583 fit weights=weights
+canonical_hazard_time_varying.py 545 columns weights=weights
+canonical_hazard_time_varying_multinode.py 443 untargeted_fit weights='wt'
+canonical_hazard_time_varying_multinode.py 421 fit_recorded weights=weights
+canonical_hazard_time_varying_multinode.py 435 fit weights=weights
+canonical_hazard_time_varying_multinode.py 442 fit weights='wt'
+canonical_hazard_time_varying_multinode.py 405 columns weights=weights
+longitudinal_mtp_properties.py 361 MSM weights=lambda label, horizon, w: np.full(len(w), PROJECTION_WEIGHT[label])
+mtp_tuning_extensions_properties.py 159 cap_derivative weights=data.weights
+mtp_tuning_extensions_properties.py 174 atom_cap_derivative weights=data.weights
+longitudinal_sdr_properties.py 613 fit weights='obs_weight'
+canonical_longitudinal_msm.py 158 MSM weights=weight
+crossfit_longitudinal_msm_properties.py 284 MSM weights=declared.weights
+stochastic_categorical_ltmle_properties.py 356 MSM weights=lambda label, horizon, w: np.full(len(w), PROJECTION_WEIGHT[label])
+weighted_longitudinal_properties_common.py 234 fit weights='obs_weight' if use_weights else None
+conftest.py 642 replace weights=np.ones_like(data.weights)
+conftest.py 648 replace weights=np.ones_like(saved.weights)
+point_survival_common.py 147 from_frame weights=weights
+point_survival_common.py 129 from_time_to_event weights=weights
+canonical_sequential_baselines.py 321 fit weights=weights
+sequential_baselines_properties.py 429 fit weights='w'
+canonical_structural_nested_mean.py 404 fit weights='w' if chosen.weighted else None
+structural_nested_mean_properties.py 285 fit weights='p'
+discrete_law_hazard_time_varying.py 264 dict weights 'wt'
+discrete_law_hazard_time_varying.py 606 dict weights 'wt'
+_learned_rule_stacked_law.py 228 dict weights 'w'
+_learned_rule_compositions_law.py 144 dict weights 'w'
+_learned_rule_strata_law.py 370 dict weights strata.WEIGHT
+_fold_evaluated_strata_law.py 461 dict weights WEIGHT
+_atmle_laws.py 1010 WorkingUnit weights=np.full(n, 1.0 / n)
+canonical_learned_weighted_tmle.py 161 fit weights='obs_weight'
+canonical_point_msm.py 140 MSM weights=weight
+canonical_weighted_ltmle.py 74 dict weights 'fixed_inverse_selection_probability'
+canonical_weighted_ltmle_crossfit.py 93 dict weights 'fixed_inverse_selection_probability'
+canonical_weighted_tmle.py 188 fit weights='obs_weight' if use_weights else None
+weighted_longitudinal_common.py 107 fit weights=WEIGHT_COLUMN
+_two_phase_tmle_law.py 443 dict phase_two 'C'
+_two_phase_tmle_law.py 459 dict weights 'w'

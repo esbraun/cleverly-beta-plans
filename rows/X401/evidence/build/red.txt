@@ -1,0 +1,60 @@
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+_____________________________ test_two_empty_plans _____________________________
+tests/unit/test_msm_event_visits.py:102: in test_two_empty_plans
+    assert not a.supplies_inference and not b.supplies_inference
+E   assert (not True)
+E    +  where True = ParameterEstimate(msm_regimen[a]=-0.005, 95% CI [-0.037, 0.027], experimental, n=2400).supplies_inference
+_________________________ test_selective[identity-SDR] _________________________
+tests/unit/test_msm_event_visits.py:115: in test_selective
+    assert not a.supplies_inference
+E   assert not True
+E    +  where True = ParameterEstimate(msm_regimen[a]=-0.193, 95% CI [-0.264, -0.121], experimental, n=600).supplies_inference
+________________________ test_selective[identity-IPSI] _________________________
+tests/unit/test_msm_event_visits.py:115: in test_selective
+    assert not a.supplies_inference
+E   assert not True
+E    +  where True = ParameterEstimate(msm_regimen[a]=-0.192, 95% CI [-0.265, -0.120], experimental, n=600).supplies_inference
+___________________________ test_selective[log-SDR] ____________________________
+tests/unit/test_msm_event_visits.py:115: in test_selective
+    assert not a.supplies_inference
+E   assert not True
+E    +  where True = ParameterEstimate(msm_regimen[a]=-0.68, 95% CI [-0.95, -0.41], experimental, n=600).supplies_inference
+___________________________ test_selective[log-IPSI] ___________________________
+tests/unit/test_msm_event_visits.py:115: in test_selective
+    assert not a.supplies_inference
+E   assert not True
+E    +  where True = ParameterEstimate(msm_regimen[a]=-0.68, 95% CI [-0.95, -0.41], experimental, n=600).supplies_inference
+__________________________ test_selective[logit-SDR] ___________________________
+tests/unit/test_msm_event_visits.py:115: in test_selective
+    assert not a.supplies_inference
+E   assert not True
+E    +  where True = ParameterEstimate(msm_regimen[a]=-0.95, 95% CI [-1.32, -0.59], experimental, n=600).supplies_inference
+__________________________ test_selective[logit-IPSI] __________________________
+tests/unit/test_msm_event_visits.py:115: in test_selective
+    assert not a.supplies_inference
+E   assert not True
+E    +  where True = ParameterEstimate(msm_regimen[a]=-0.95, 95% CI [-1.32, -0.58], experimental, n=600).supplies_inference
+_____________________________ test_positive_weight _____________________________
+tests/unit/test_msm_event_visits.py:139: in test_positive_weight
+    assert not fit(x, SDR).estimates[A].supplies_inference
+E   assert not True
+E    +  where True = ParameterEstimate(msm_regimen[a]=-0.099, 95% CI [-0.177, -0.022], experimental, n=600).supplies_inference
+________________________________ test_repeated _________________________________
+tests/unit/test_msm_event_visits.py:146: in test_repeated
+    assert not r.estimates[A].supplies_inference
+E   assert not True
+E    +  where True = ParameterEstimate(msm_regimen[a]=-0.192, 95% CI [-0.264, -0.120], experimental, n=600).supplies_inference
+================================ lean checkout =================================
+15327 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ============================
+FAILED tests/unit/test_msm_event_visits.py::test_two_empty_plans - assert (no...
+FAILED tests/unit/test_msm_event_visits.py::test_selective[identity-SDR] - as...
+FAILED tests/unit/test_msm_event_visits.py::test_selective[identity-IPSI] - a...
+FAILED tests/unit/test_msm_event_visits.py::test_selective[log-SDR] - assert ...
+FAILED tests/unit/test_msm_event_visits.py::test_selective[log-IPSI] - assert...
+FAILED tests/unit/test_msm_event_visits.py::test_selective[logit-SDR] - asser...
+FAILED tests/unit/test_msm_event_visits.py::test_selective[logit-IPSI] - asse...
+FAILED tests/unit/test_msm_event_visits.py::test_positive_weight - assert not...
+FAILED tests/unit/test_msm_event_visits.py::test_repeated - assert not True
+9 failed in 1.72s

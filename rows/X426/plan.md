@@ -1,7 +1,7 @@
 # X426 — Missing outcomes in point means, differences and ratios
-Rev 2, 2027-01-01
+Rev 3, 2027-01-01
 ## 0. Sources read
-Library f53face3e2e2b3bfe2810f4562e5e466f2764da6. Code below relative to src/cleverly.
+Build b4128695871e1eb5bab9aae2ef072053450eea54 after 12affa5ef444330766e6a333f53e53814e1f8664. Original anchors at f53face3e. Code below relative to src/cleverly.
 CLAUDE.md, docs/architecture-invariants.md and docs/development/{contributing,
 testing-strategy,method-benchmarking}.md govern implementation and evidence.
 Use six-point scope and plans 8a9c84e84 guide/{science,early-challenge,
@@ -37,10 +37,11 @@ contract. Include either orientation against natural course for log ratios.
 Exclude standalone natural course, adaptive or estimated policies, shifted doses,
 nonzero tilts, continuous responses, multiple nodes, smooth custom transforms,
 non-substitution estimates and complete data. No new option or refusal.
-User impact: n=400 ordinary (5% subgroup), 26/150 unpaid RR slopes,
-median log width 2.240→2.410 in rev 1. Rev 2 widens 3 of those 26,
-median 2.240. Copied few (500 independent groups, four identical rows
-each) RR 73→100/100, log width 1.814→5.289.
+S1. Review median width ratios (ey1, ate, rr) were 1.15, 1.10, 1.03
+at n=2000 with 2% events and good overlap, all 1 at 500 with 10%,
+and 1.26, 1.21, 1.14 at 1000 with 10% and poor overlap. With a wrong
+response model ATE coverage can stay below .90 without caution (few 93,
+ref_p2 88 of 110). Nothing in the fit reveals the failure.
 ## 2. Theory and implementation rule
 For consistency, conditional exchangeability for intervention, MAR given W,A,
 and positive treatment and observation probabilities g_a,p_a on support,
@@ -119,9 +120,9 @@ reaches before credit. Maximize against zero over directions and cuts by
 level. _mar_bound returns sum of positive parts of each level maximum
 divided by z² minus sum_units (sum_followers in unit
 [L residual_x + V residual_y])², within level. Combine before squaring.
-Apply only if §8 switch passes. Store the raw firing bit as _mar_fired.
+Apply everywhere eligible.
 Test z=2,D=.3,s=.1,s'=.2 gives .45 empty vs .21 nonempty. Mutate
-gradient, cross term, credit and threshold equality independently.
+gradient, cross term, credit and pole equality independently.
 Use X428 grouping. Preserve old
 bound separately. Set _added=max(old_added,_mar_bound-node_variance,0)
 with absent node zero. No second credit or extra parent variance. Apply only
@@ -139,7 +140,7 @@ Since m q <= -log(alpha/2), replacing v costs O_p(log n/n), also on empty
 cuts by mass alone. Removing Q* instead adds o_p(1/sqrt n). Bounded gradients
 give D=o_p(n^-1/2). With Gram norm O_p(1/n) and smooth gradients,
 s'²−s²=o_p(1/n), s'=O_p(n^-1/2). Thus even the empty cross term
-2Dz s' is o_p(1/n). Max, positive-part credit and gating preserve this order.
+2Dz s' is o_p(1/n). Max, positive-part credit preserve this order.
 No general finite-sample coverage, independence after selection, or calibration
 claim for rare-response sequences. This is an interval safeguard.
 ## 2a. Early challenge
@@ -158,8 +159,9 @@ claim for rare-response sequences. This is an interval safeguard.
    RR lower .684645 misses .193548. No universal protection under MAR.
 4. Stop for failed parity, missing required surfaces or a failed gated study.
    Saturated small12 ey1 130/150 hits, all four silent covered.
-   Escalate silent misses now as S1 pending owner decision, no label patch.
+   Escalate silent misses now as S1 with the reviewed warning, no label patch.
 ## 3. Code at BASE
+Use X424 at b41286958. Take the six arrays from _risk_moves in _CUT_BLOCK slices, keeping carry across slices. Compensate the signed sums over folds with _running_totals. Run links, gradients and guards over the block. Keep the four returns of _qualifying_cuts and add optional units for distinct counts. Use _cluster_credit for grouped sums. Keep _risk_moves and _moved_means unchanged. X413 must read _pre_mar_std_error() before pooling. At exactly zero tilt retain the fitted split addition. Limits may jump for nonzero tilt.
 - targets/base.py:631-660,715-769 and inference/influence.py:6625-6698,
   7247-7306 supply substitution inputs. Retain immutable per-policy targeted
   matrices, natural observed vector and reported block means in X424 records.
@@ -224,33 +226,33 @@ probes/count.py reads 253 registrations. Candidate summary/property rows:
   levels.py missing_2k zero SE shifts/150, projected .984228 vs 1.07.
   Recheck and record stands in tests/canonical/recorded-before.md and StudyRecord.document.
 New mar_hidden gated stress coverage only, no SE calibration claim. See
-probes/study.py and runner-brief-mar.md. One n=2000. Binary W and independent
+probes/study.py at 899587f5, tests/studies/mar_hidden.py and runner-brief-mar.md. One n=2000. Binary W and independent
 A with probabilities .25,.4, Q rows (.05,.05),(.05,.22), response .9 except
 treated W=1 .65 ordinary, .01 few. extrap .5,.5, Q (.01,.30),(.05,.01),
 exception .002. ref_p2 ordinary assignment, Q (.05,.22),(.10,.10), exception
 untreated W=1 .007. Expected focal counts 130,2,1,2.1. Add grouped extrap.
 Saturated logistic Q,p and logistic g, no splitting. Truth by summation.
 Compare RR, natural ratio, OR, both means, ATE. Separate disabled-addition
-controls at declared build retaining old safeguards (BASE f53face3e reference):
+controls at declared build retaining old safeguards (BASE b41286958 reference):
 few RR/OR/ey1/ATE catch omission, both extrap natural cells catch insufficient
 slope or cluster bypass. Also gate all six outputs on five stacked folds
-extrap (j=8). Report copied few (j=12), and separate count-gated RR with
-slope retained alongside new reach on extrap (j=11, width control).
+extrap (j=8). Report copied few (j=12), and everywhere with the RR slope floor (j=11).
+Report few with main effects only for response by observed focal outcomes
+(j=13). No coverage criterion for this learner check.
 j=9,10 use independent standard normals W,V,T. Logits for treatment,
 response and outcome respectively are −.3+bW−.3T, c+dV−.3A and
 −3.2+.6W+.4V+.5A. Good (b,c,d)=(.4,1.6,.3), poor (.9,.9,.8).
 Logistic main effects, truths by 40 vs 60 node Gaussian quadrature.
-Report both. Require nonempty silent sets per good output and exact BASE
-limits on every silent fit. Pair each fit with X426 disabled on same build.
+Report both. Report good-law widths. Pair each fit with X426 disabled on same build.
 Require off parity with pinned main on fixtures. Report width in working
-units (log for ratios), paired relative width, coverage and silent subsets.
+units (log for ratios), paired relative width, coverage and available caution subsets.
 Fixed distinct keys, 16000 draws/group, 8 shards. Require lower exact
 two-sided 99% coverage limit ≥.925 ordinary (14886 hits), ≥.92 thin
 (14809), omission controls below thin. At .95,.94,.84 respectively
 each pass probability and family lower bound exceed .99999999999,
-assuming deterministic parity and available silent examples. At .92 thin
+under the stated alternatives. At .92 thin
 passes only ~.005. No gate on reporting widths.
-Publish widths, bias, SE ratios, statuses and silent coverage too. Fail on
+Publish widths, bias, SE ratios, statuses and coverage by available caution too. Fail on
 missing rows. Diagnose red first, confirm shortfall on ≥3000 independent
 draws before narration. Fix defects under fresh declaration. No gate tuning
 or conservative exception. Only defect-free finite-sample calibration misses
@@ -267,33 +269,17 @@ Document poles (§2) and wide limits. “A group with both outcomes among
 a few responders receives no extra allowance from that cut and can still miss.”
 Remove X426 from docs/roadmap.md if added by delivery.
 ## 8. Order
-Use X428 §3 _qualifying_cuts(...,units=ids) returning idx,end,v,q,m and
-_cluster_credit on normalized residual amounts. IDs are rw.groups, else
-cluster, else rows. In Move pass fold,u,H,J (received indicator for natural),
-two targeted surfaces, two ones, zero tilt and actual means. Use X424
-_risk_moves via X428's Move adapter and _moved_means before link-specific
-guards (ignore O positivity for identity). Assert surface identity to 1e-12.
-Compare singleton parity, signed folds, zero mass, ties and guard at merge.
+Use X424 plain _risk_moves and _moved_means with received indicators,
+targeted surfaces, ones and zero tilt. Extend cuts for distinct units,
+share grouped credit with X428. Check surface identity to 1e-12.
 X413 part3 4faa773c inference/_readings.py:216-274 fold_average and
 refresh_inputs, _cautions.py:140 _Reading.evaluate and inference/influence.py:3075
 _annotate_interval must use pre-addition divisors for poor_overlap also after
 rebuild. Verify against joined branches. Require build and design review.
 Coordinate X399 tilt boundary, X385 b3db01331/91b14ccb7 restoration and
 X396 b825d47a0 split transport (plan absent at pin, read at 173132a90).
-X413 repair d78172a3 estimators/tmle.py:14353-14525 _point_findings
-must supply each mean's raw targeting record even if unreported. Keep
-inference/_readings.py:119-211 read_record and :251-308 remeasure/finish.
-Factor _cautions.py:194-199 comparisons into one reusable count result:
-followers<12 OR shift/pre-X426 SE>1, strict, ignore missing tests. Include
-old allowances and final design corrections. Freeze before changing any SE.
-Pass to overlap_cautions and independently to inference/_hidden.py
-_mar_mode() returning "count". Its sole eligibility switch selects any fired
-own or inherited parent count (absent counts false), all eligible for "all",
-none for "off". "floor" is study-only count plus max with squared slope
-for RR. Never branch on text, labels, display or other caution codes.
-Retain raw counts through folds, refits, later ratios, repeats and restores.
-No propagation from a widened parent to a silent contrast. Assert byte-equal
-silent limits, SE and tests. Recompute from the frozen baseline on restamp.
+Keep the pre-addition standard error available for X413 poor_overlap.
+_mar_mode returns "all" in production and "off" only for study controls.
+No count, flag propagation or silent parity requirement.
 ## 9. Open questions
-Keep count per decision pending owner review of §2a. Mixed cuts stay excluded.
-Review amendment once, then build on shared helpers. No stress claim before Google.
+Mixed cuts stay excluded. No stress claim before Google.
