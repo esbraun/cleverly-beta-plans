@@ -1,6 +1,6 @@
 # X404: independent review of the build
 
-**Verdict: merge once CI is green.** cleverly-tmle `codex/x404` at 7a7d062f, on main 3fc04a60. PR 1410.
+**Verdict: merge.** cleverly-tmle `codex/x404` at 7a7d062f, on main 3fc04a60. Merged as PR 1416 (8c0a110b), which replaced PR 1410 after a conflict in the release notes with a newer main.
 Blockers 0, majors 0, minors 0. No hold, no study.
 
 ## The join with X396
@@ -30,4 +30,4 @@ Before, it listed them the other way round. The interval is the same.
 All three are those of the second review. The builder also passes the sign of the weight, which settles the order of two nearly equal risks. That is better than my patch,
 which tried both orders.
 
-Not run here: the full suite and the docs build. Both run in CI with `full-ci`, because study summaries call `interval_reference`.
+Not run here: the full suite and the docs build. Both passed in CI with `full-ci`, which was due because study summaries call `interval_reference`.
