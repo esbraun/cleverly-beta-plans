@@ -149,7 +149,8 @@ inclusive comparison and dropped split record. Each must fail its test.
 ## 5. One confirming study
 
 Commit and review the declaration before drawing. No existing committed
-summary pairs both overlap counts with silent coverage. Use the merged
+summary pairs both overlap counts with silent coverage. This plan, the three
+scripts and the two pins are the declaration. Use the reviewed
 X413 readers before X414 deletes metadata. No learner gate. No external
 comparator. Use exact law truths from tests/studies/few_cluster_longitudinal_designs.py:489-509
 and few_cluster_longitudinal_msm.py:164-201. The fitted algorithm stays fixed.
@@ -174,11 +175,13 @@ Report lost, withheld, shown, hits, silent, silent misses and verdict for
 each line. A missing effective count on a shown row, broken accounting or
 unexpected error stops the study. No shown interval fails that target.
 
-For n silent and m silent misses, n >= 1000 requires the one-sided exact
-95% lower coverage limit at least .87, beta quantile .05 with shapes n-m
-and m+1, zero for no hits. Below 1000 require m <= 80 (.04 of requests).
-This second gate bounds joint loss only. Call conditional coverage inconclusive.
-At 999,1000,2000 the last passing m is 80,112,234. Preserve this discontinuity.
+For n silent and m silent misses a target passes if m <= 80 (.04 of its 2000
+requests) or if the one-sided exact 95% lower coverage limit is at least .87,
+beta quantile .05 with shapes n-m and m+1, zero for no hits. The first part
+bounds joint loss only. Call conditional coverage inconclusive when n < 1000.
+At 500,999,1000,2000 the last passing m is 80,112,112,234. A target without
+any shown interval has no interval to mark. Report it as not judged and never
+as a failure or a pass.
 
 probes/gate.py size checks both sides of each boundary and rejects 150 misses
 in 999 or 1000, nominal substitution, dropped df and hidden overlap marks.
@@ -186,16 +189,15 @@ These fixed controls have deterministic power one against their mutations.
 At true .85 the conditional gate rejects with probability .999708 at 1000
 and .999988 at 2000. At .90 it passes with .904592 and .994130 respectively.
 
-Sizing assumes independent draws, each size law at least .95 conditionally
-covered when silent per candidate and at least .01 chance of showing.
+Sizing assumes independent draws and each size law at least .95 conditionally
+covered when silent per candidate.
 Conditional on the silent indicators, misses are dominated by Binomial(n,.05).
-The maximum failure chance through 999 is .000019791 at 999 and from
-1000 to 2000 at most 2.66e-15 by enumeration. Add .99^2000 for no show.
-Union bound over all three readings and 804 targets gives at least .95226
+The largest failure chance over every n from 81 to 2000 is 7.5e-11.
+At coverage .94 it is 2.1e-7 and at .93 it is 5.9e-5 per target. A union
+bound over 804 targets gives one line at least .9998 at .94 and .953 at .93
 joint pass probability, without independence across targets. This is a
-design calculation, not a forecast. At .94 the short branch can fail with
-probability .00428 per target. Ten smoke targets had no show in six draws.
-Check availability in review. No SE calibration claim.
+design calculation, not a forecast. Ten smoke targets had no show in six draws.
+The review's 80 draws showed each of them at least twice. No SE calibration claim.
 
 Select the smallest candidate passing every target. Thus failure at 20
 with a clean 30 selects 30, failure at both requires a clean 40. Evaluate

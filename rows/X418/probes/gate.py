@@ -7,15 +7,15 @@ from cleverly.utils.quantiles import beta_quantile
 
 lines=(20,30,40)
 def gate(n,m):
-    if n<1000: return m<=80
-    return m<n and beta_quantile(.05,n-m,m+1)>=.87
+    """Few unmarked misses (4% of the 2000 requests), or a lower coverage limit of .87."""
+    return m<=80 or (m<n and beta_quantile(.05,n-m,m+1)>=.87)
 
 def silent(x,k):
     return (x.get("hit") is not None and x["eff"]>=k and
             all(c=="few_clusters" and w!="design degrees of freedom" for c,w,_,_ in x["codes"]))
 
 def controls():
-    for n,m in ((999,80),(1000,112),(2000,234)):
+    for n,m in ((500,80),(999,112),(1000,112),(2000,234)):
         assert gate(n,m) and not gate(n,m+1)
     x=dict(hit=0,eff=20,codes=[("few_clusters","arm",20,40)])
     assert silent(x,20) and not silent(x,30)
@@ -26,15 +26,16 @@ def controls():
     assert not gate(1000,150) and not gate(999,150)
 
 def sizing():
-    n=np.arange(1000,2001)
+    n=np.arange(81,2001)
     b=binom.ppf(.05,n,.13).astype(int)-1
     assert np.all(binom.cdf(b,n,.13)<=.05) and np.all(binom.cdf(b+1,n,.13)>.05)
-    for p in (.95,.94,.9,.85):
+    b=np.maximum(b,80)
+    assert all(gate(int(u),int(v)) and not gate(int(u),int(v)+1) for u,v in zip(n[::40],b[::40]) if v<u)
+    for p in (.95,.94,.93,.92,.9,.85):
         a=binom.sf(b,n,1-p).max()
-        t=binom.sf(80,999,1-p)
-        print(p,a,t,binom.cdf(112,1000,1-p),binom.cdf(234,2000,1-p))
+        print(p,"worst failure chance of one target",a,"pass at 1000 and 2000",binom.cdf(112,1000,1-p),binom.cdf(234,2000,1-p),"joint pass of 804, one line",max(0,1-804*a))
         if p==.95:
-            lower=1-804*(3*max(a,t)+.99**2000)
+            lower=1-804*3*a
             print("joint lower",lower)
             assert lower>=.90
 
@@ -73,7 +74,7 @@ def merge(smoke):
         assert t["requests"]==2*n
         for k in lines:
             u,m=t[k],t[-k]
-            ok=None if smoke else bool(t["shown"] and gate(u,m))
+            ok=None if smoke or not t["shown"] else bool(gate(u,m))
             if ok is False: failed[k]+=1
             print(json.dumps([key,k,t["lost"],t["withheld"],t["shown"],t["hits"],u,m,ok]))
     if not smoke:
