@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in the clustered PAR and PAF](scope.md)
-status: joined with X426, study read; statistical
+status: join read and clear, results pages in correction; statistical
 owner: local builds (build)
-next: read the [join](join-main-report.md) at d820b84b, results pages, then the pull request after PR 1424
+next: correct the [results pages](results-pages-reading.md), then the pull request after PR 1424
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: read the [join](join-main-report.md) at d820b84b, results pages, then the 
 - 2027-01-02: Design and driver are read and clear at 38ab556d: 35 verdict rows, and a draw without an interval counts against its gate. The brief has the final counts.
 - 2027-01-02: [Study read](study-reading.md): all 31 deciding checks clear, no interval missing. Coverage stays low (68%) when a small group shows both outcomes and its rows share treatment and response; the documentation must say so.
 - 2027-01-02: [Joined](join-main-report.md) with X426 and main: 18,080 smoke limits equal before and after over 33 cells, and all 35 verdicts come out again.
+- 2027-01-02: The join at d820b84b is read and clear. Every published number agrees with the 152,000 rows. The [reading](results-pages-reading.md) asks for a stronger scoring test and fuller wording.

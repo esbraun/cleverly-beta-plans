@@ -22,7 +22,7 @@ PAR 86.2% in `small12`, PAF 73.9% in the extrapolation law when nobody responds.
 
 - Cell 4 (shared treatment, covariate and response, own outcomes): over all 4,000 fits PAR
   covers 91.4% (99% interval 90.2 to 92.5) and PAF 91.5% (90.3 to 92.6). When the small group
-  shows both outcomes it covers 67.7% and 68.1% of 1,061; otherwise 2,939 of 2,939.
+  shows both outcomes it covers 67.7% and 68.0% of 1,061; otherwise 2,939 of 2,939.
   Its control, cell 10: 21.5% and 28.4% over all, 71.0% and 70.2% of 1,112 with both outcomes.
 - The gap with both outcomes is there in other laws: PAF 89.8% of 1,146 in cell 1 and 4 of 24 in
   cell 6, PAR 17 of 24 in cell 6. The change does not touch those fits.
