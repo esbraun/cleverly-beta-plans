@@ -123,3 +123,75 @@ exceeded the approximate local allowance. No study was run.
 
 Final focused rerun of the cluster call inventory and positive observations module gave
 13 passed, 2 warnings in 10.34s. The inventory alone on BASE gave 1 passed in 8.75s.
+
+## Addition
+
+The seven-file patch matches the accepted SHA-256. BASE is cfe250ab2956f4543ea64f3a42f9936f85c38519.
+The guard check in `estimators/drtmle.py:1314` runs across all repeats before learning.
+Counts below are learner starts before refusal. Weight means giving the arm positive weight.
+Plain means either TMLE or DR-TMLE with `guard=()`.
+
+| Request | BASE | Rebuild | Verified remedies |
+| --- | --- | --- | --- |
+| ey0 declared / estimated | 5 / 6 | 0 | Weight, plain |
+| One stratum | 9 | 0 | Weight |
+| Missing declared / estimated | 9 / 7 | 0 | Weight, plain |
+| B versus A with C weightless | 13 | 0 | Weight, delete C, plain |
+| Fold declared / estimated | 21 / 26 | 0 | Weight, plain |
+| Fold within stratum | 41 | 0 | Weight, plain |
+| Bootstrap unused / needed | 5 / 0 | 0 / original refusal | As ey0 / weight |
+| Fixed stochastic | CapabilityError at 0 | Unchanged | TMLE |
+
+The late ValueErrors and the flexible missing-outcome ZeroDivisionError now identify the
+arm and location. Deletion breaks binary requests or requires redrawing the fixed split.
+Complete-data custom regressors may predict empty cells. Unknown ones can still fail late.
+The fallback and empty guard are unchanged. The new refusal has a docs and release entry.
+
+`interventions/policy.py:5721` lists up to three missing combinations with component
+levels and the first requesting policy, then counts the rest. `longitudinal/regimen.py:1339`
+adds time and regimen. Eligibility and DataError are unchanged.
+
+Local BASE psi and plugin SE with no extra rows were 0.5439761775478742 and 0.013544741220313163.
+With 80 extra rows they were 0.5439762814906819 and 0.013544743714833761.
+The original 480 rows shared one fold. Both density designs used the same 5016 positive rows.
+Mean-one normalization scales weights to 480 or 560. Outcome and pseudo regressions see the
+extra rows at zero weight. Both score and scale divide by n, which cancels in relative stopping.
+The common factor cancels in unpenalized fitting up to rounding. The density designs had
+ranks 21/22 and 24/25. Cholesky fell back to L-BFGS, which hit 99 iterations or stopped
+at 94 on function reduction with gradients above 1e-11. Maximum coefficient differences
+in fit order were 1.39e-17, 1.26e-5, 5.55e-17, 8.84e-8, 1.39e-16 and 1.07e-7.
+Raw ratios moved by 7.94e-5. Positive-only 85th percentiles were 1.3964973365 and 1.3964973421.
+Trimmed cumulative ratios moved by 1.62e-5 and the time-2 target by 1.10e-7. Each target took
+one iteration. Test-only Newton-CG in `test_positive_observations.py:109` kept the objective
+and tolerance. Windows was unavailable.
+
+Six guard tests and three label tests failed on BASE. Bypassing preflight broke six and
+removing policy names broke two. Both mutations were reversed. All nine earlier digests
+matched including labels, statuses, warnings, fit calls and saved retargets.
+All 56 successful matrix cases matched, including four extra custom regressions.
+Relative differences for psi and SE fell below 2e-13 on Linux with native BLAS and SciPy Haswell.
+Ruff passed, format verified 3488 files and mypy passed on 412 source files.
+Static ran 31 modules. 1094 passed and two ledger tests lacked longitudinal-rows.csv.gz.
+Ten broad scans were excluded. No registered draw or study ran.
+Scoped docs impact passed with waivers for unchanged pages. No full docs build ran.
+During setup two anonymous clone attempts used the wrong plans repository name and
+failed because Git could not prompt for a username. The requested clone then succeeded.
+Nearby tests passed 312 with 14 study-related deselections. The patch applies cleanly to BASE.
+
+## Join with main
+
+Branch head d8e3f25c0b holds main 23fa09e1. Three repairs followed the join's test run (306 test files: 23,292 passed):
+
+- `validation/_sampled_refute.py` read `result.repeats`, which shows a point and spread only since X403. With two or
+  more splits at a mixed longitudinal node it raised an `AttributeError`. It reads `_repeats` now, with a test that
+  failed before (`test_sampled_cells_every_split`).
+- **DR-TMLE with a missing treatment and its default target list refused ATT and ATC** instead of leaving them out.
+  The fault came with this build, which took the filter out of `_check_drtmle`, and the build's own tests missed it:
+  `test_composite_missing_data.py::test_dr_tmle_default_targets_drop_the_unidentified_ones` passes on main and failed here.
+  The filter is back (`estimators/drtmle.py:2192`).
+- Two tests held the old finite-sample count, which counted rows of weight zero. `test_structural_leverage.py` now asks for
+  the same variance with and without such rows. `test_positive_weight_nodes.py` reads 0.031658 where main gives
+  0.031651: 466 of its 600 rows have a positive weight.
+
+All other failures of that run come from study files that the checkout leaves out. Static tier: 12,458 passed, with the
+15 failures this machine shows on main too.
