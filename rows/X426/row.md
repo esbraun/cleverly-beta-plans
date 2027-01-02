@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in ratios of two means with missing outcomes](scope.md)
-status: plan rev 2 cleared with three edits, builds after X424; statistical
+status: built, waiting for independent review; statistical
 owner: local builds (build)
-next: build [rev 2](plan.md) after X424, with the three edits of its second reading
+next: independent review of branch codex/x426 at 6773ab0c; then its two runs on Google ([1](runner-brief-mar.md), [2](runner-brief-width.md))
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: build [rev 2](plan.md) after X424, with the three edits of its second read
 - 2027-01-01: [independent plan review](independent-plan-review.md): 0 blockers, 3 majors, 4 minors. The slope floor makes ratios far too wide, ordinary fits with continuous covariates are widened, and the study needs cross-fitting and a line at .92. Priority stays S2.
 - 2027-01-01: [Plan rev 2](plan.md) ([report](amendment-report.md)) has every finding in, and asks to decide the gate again. When the model for missing outcomes leaves out its interaction, the poor-overlap count fires in 0 of 100 thin fits: ate covers 10 with the gate and 85 without it. Widening everywhere costs ordinary fits about 8% at the median.
 - 2027-01-01: Rev 2 is cleared. The gate goes: intervals widen wherever the formula applies, because the count stays silent when the model for missing outcomes is wrong (11 of 110 covered on main, 93 with the rule, count fired in 0 of 80). Ranked S1, from S2.
+- 2027-01-02: [Built](build-report.md), branch codex/x426 at 6773ab0c, joined with cleverly-tmle PR 1414.
