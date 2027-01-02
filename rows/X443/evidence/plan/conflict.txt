@@ -1,0 +1,22 @@
+grid 1 (-0.15000000000000008, 'constant_node_plugin', 'experimental', '-', None, 1.0)
+grid 1e-150 (-1.5000000000000008e-151, 'constant_node_plugin', 'experimental', '-', None, 1e-150)
+grid 1 (-0.15000000000000008, 'influence_curve', 'experimental', (-0.2004643777758868, -0.10290476649663687), 'constant_node_plugin', 1.0)
+grid 1e-150 (-1.5000000000000008e-151, 'constant_node_plugin', 'experimental', '-', 'constant_node_plugin', 1e-150)
+1 (-0.01166659942037282, 'influence_curve', 'experimental', (-0.0168222042468752, -0.006955569150245346), 'constant_node_plugin', 1.0) (-0.01166659942037282, 'constant_node_plugin', 'experimental', '-', None, 1.0) False
+1e-09 constant_node_plugin False 0
+1.1e-09 constant_node_plugin False 0
+1.5e-09 constant_node_plugin False 0
+2e-09 constant_node_plugin False 0
+1e-08 constant_node_plugin False 0
+2 (-0.011651407729241198, 'influence_curve', 'experimental', (-0.01792158471049443, -0.005447172227802701), None, 1.0) (-0.011651407729241198, 'influence_curve', 'experimental', (-0.017921044425354693, -0.005446803279718027), None, 1.0) False
+1e-09 influence_curve True 0
+1.1e-09 influence_curve False 0
+1.5e-09 influence_curve False 0
+2e-09 influence_curve False 0
+1e-08 influence_curve False 0
+3 (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0) (-0.02367682532168179, 'constant_node_plugin', 'experimental', '-', None, 1.0) False
+1e-09 influence_curve True 2
+1.1e-09 constant_node_plugin False 0
+1.5e-09 constant_node_plugin False 0
+2e-09 constant_node_plugin False 0
+1e-08 constant_node_plugin False 0
