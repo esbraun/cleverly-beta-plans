@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Report the tilted bounds that are withheld with few responders](scope.md)
-status: built and reviewed, clear; its study runs on Google; statistical
+status: built and reviewed, study read, pull request 1417 open; statistical
 owner: local builds (build)
-next: read the [study](runner-brief-tilt.md), then the pull request, before X426
+next: merge cleverly-tmle PR 1417 when its checks are green, then close
 ---
 
 ## Log
@@ -19,3 +19,5 @@ next: read the [study](runner-brief-tilt.md), then the pull request, before X426
 - 2027-01-01: Plan rev 4 and its study design are cleared, 0 blockers, 0 majors, 3 minors.
 - 2027-01-02: [Built](build-report.md), branch codex/x399 at 77aa2aa2, joined with cleverly-tmle PR 1414.
 - 2027-01-02: [independent build review](independent-build-review.md): clear, no findings. 480 pairs of limits agree with an independent calculation. The study was handed over on 77aa2aa2.
+- 2027-01-02: [reading of the study](study-reading.md): every check clear.
+- 2027-01-02: The study clears every check. PR 1417 is open, with X424's release note.

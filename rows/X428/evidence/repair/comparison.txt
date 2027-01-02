@@ -1,0 +1,2 @@
+independent 2 0.0
+grouped 20 4.0245584642661925e-15

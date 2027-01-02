@@ -1,0 +1,11 @@
+All checks passed!
+3231 files already formatted
+src/cleverly/inference/_hidden.py:989: error: Argument 5 to "_ratio_reach" has incompatible type "**dict[str, Callable[[ndarray[tuple[Any, ...], dtype[float64]], ndarray[tuple[Any, ...], dtype[float64]]], ndarray[tuple[Any, ...], dtype[float64]]]]"; expected "tuple[ndarray[tuple[Any, ...], dtype[signedinteger[_64Bit]]], ndarray[tuple[Any, ...], dtype[signedinteger[_64Bit]]], ndarray[tuple[Any, ...], dtype[float64]], ndarray[tuple[Any, ...], dtype[float64]]]"  [arg-type]
+src/cleverly/inference/_hidden.py:989: error: Argument 5 to "_ratio_reach" has incompatible type "**dict[str, Callable[[ndarray[tuple[Any, ...], dtype[float64]], ndarray[tuple[Any, ...], dtype[float64]]], ndarray[tuple[Any, ...], dtype[float64]]]]"; expected "ndarray[tuple[Any, ...], dtype[signedinteger[_64Bit]]]"  [arg-type]
+src/cleverly/inference/_hidden.py:989: error: Argument 5 to "_ratio_reach" has incompatible type "**dict[str, Callable[[ndarray[tuple[Any, ...], dtype[float64]], ndarray[tuple[Any, ...], dtype[float64]]], ndarray[tuple[Any, ...], dtype[float64]]]]"; expected "ndarray[tuple[Any, ...], dtype[float64]]"  [arg-type]
+src/cleverly/inference/_hidden.py:989: error: Argument 5 to "_ratio_reach" has incompatible type "**dict[str, Callable[[ndarray[tuple[Any, ...], dtype[float64]], ndarray[tuple[Any, ...], dtype[float64]]], ndarray[tuple[Any, ...], dtype[float64]]]]"; expected "float"  [arg-type]
+Found 4 errors in 1 file (checked 418 source files)
+
+real	2m34.049s
+user	2m36.833s
+sys	0m2.742s

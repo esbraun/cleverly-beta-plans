@@ -2,7 +2,7 @@
 
 2027-01-01, plan at 05638906, library at `ab7b9df6`.
 
-**Verdict: clear, the plan and the study design. 0 blockers, 0 majors, 3 minors.** The build waits for X424. PAR and PAF both come back with one rule, the one of X424 rev 3 at its tilt. The fitted parts come from each solve's own targeted risk and response chance, as in my [targeted.py](../X424/independent-plan-review/targeted.py), and Codex matched its PAF bounds to that script on my draws. There the PAF of `ref_p2` goes from 280 to 330 of 330, and its restored intervals from 27 to 77 of 77.
+**Verdict: clear, the plan and the study design. 0 blockers, 0 majors, 3 minors.** The build waits for X424. PAR and PAF both come back with one rule, the one of X424 rev 3 at its tilt. The fitted parts come from each solve's own targeted risk and response chance, as in my [targeted.py](https://github.com/esbraun/cleverly-beta-plans/blob/92424c8d4b9485fd06262dce9357f92331706a6f/rows/X424/independent-plan-review/targeted.py), and Codex matched its PAF bounds to that script on my draws. There the PAF of `ref_p2` goes from 280 to 330 of 330, and its restored intervals from 27 to 77 of 77.
 
 **Ordinary fits** ([ordinary_tilt.py](independent-plan-review/ordinary_tilt.py)), which the plan does not try with more than one covariate. Three continuous covariates, PAF:
 

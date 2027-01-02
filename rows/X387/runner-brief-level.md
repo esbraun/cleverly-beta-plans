@@ -2,12 +2,19 @@
 PRIORITY: fix study
 Place: Google. Design review is clear. Wait for independent build review,
 a pushed declaration and release authorization. Do not run the study on the parent.
-Before release fill HEAD_PIN and BRANCH from the reviewed pushed declaration,
-and RUN from the assigned private snapshot prefix. No placeholders at launch.
+Before release fill RUN from the assigned private snapshot prefix. No placeholders at launch.
 
+HEAD_PIN=5a5e1d2122bdcfb9a37b8c12446b9defa7f61392
+BRANCH=claude/project-thread-98a72d
 BASE_PIN=3433b5da7c470b6b4ce4ec959a94ca4052edcc85
 PARENT is a clean detached worktree there, sharing the locked interpreter.
 Use absolute paths for both worktrees and scratch variables.
+Second run. The first stopped at cell 1, index 1331, on a withheld interval. The
+study now counts such a sample in cell 1 as a miss. Draw everything again from the same seeds into
+a fresh O. Do not copy old rows into it. Before the merge compare with the 14198 JSON
+files of the first run, commit 2d7adb3e on BRANCH-ckpt, tests/canonical/level_means/ckpt.
+Every one must be byte-identical. Stop if one differs or is absent. Push the new
+checkpoints to BRANCH-ckpt2 and leave BRANCH-ckpt as it is.
 Cells 1-6 gate conditional coverage, 3 also gates width. Controls 7-8
 read paired omission and old coverage. Cell 0 must match parent bytes.
 Expected .229 CPU-hours plus startup. Stop if any gate fails.

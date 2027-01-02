@@ -1,11 +1,17 @@
 ---
-priority: S3
-title: [Reserve sampling noise for groups without outcomes in the unclustered PAF](scope.md)
-status: free; statistical, waits for X428
-owner: none
-next: after X428 merges, plan ([scope](scope.md))
+priority: S2
+title: [Reserve sampling noise for groups without responders in the PAR and PAF of independent rows](scope.md)
+status: built and reviewed, clear; its study is with the Google launcher; statistical
+owner: local builds (build)
+next: [study](runner-brief-x433.md) on Google from codex/x433 at a0147fe7
 ---
 
 ## Log
 
 - 2027-01-02: X433 opened from the review of X424's study.
+- 2027-01-02: [Plan rev 1](plan.md) ([report](plan-report.md)): the rule that X426 uses for an empty group, carried to the unclustered PAF. Open: whether X424's study must run again, where the plan predicts that one control fails.
+- 2027-01-02: [Independent review of plan rev 1](independent-plan-review.md): 2 majors, 2 minors. The PAR has the same gap (262 of 300 on one law, still called supported), so it comes in and the row goes to S2. X424's study does not rerun.
+- 2027-01-02: [Plan rev 2](plan.md) ([report](plan-report.md)) takes all four findings: the PAR is in, and X424's study does not run again. One new study of 33,600 fits, 1.7 CPU-hours.
+- 2027-01-02: [Reading of plan rev 2](independent-plan-review-rev2.md): clear. The build can start.
+- 2027-01-02: [Built](build-report.md) on 5e7669c0. Open: the empty PAF gate of cell 2 fails by chance 17.8% of the time at the smoke rate (302 of 323), and the driver stops on a fit without an interval.
+- 2027-01-02: [Build reviewed](independent-build-review.md): clear, no change to the library. Cell 2 keeps 4,800 fits, because 2,948 more smoke fits cover .959 on the empty ones. The driver now keeps a draw without an interval and counts it against its gate (a0147fe7).

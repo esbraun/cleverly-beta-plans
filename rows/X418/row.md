@@ -1,9 +1,9 @@
 ---
 priority: S4
 title: [Clear the higher cluster floors of longitudinal fits](scope.md)
-status: study handed to Google on 2027-01-02; statistical
+status: study done and read, the line is 20 effective clusters; built in X414's last pull request; statistical
 owner: local builds (plan)
-next: read the result of the study against [plan](plan.md) section 5, the lists of targets not judged and sparse first
+next: X414's last pull request puts in the one line of 20 with the tests of plan section 4, after X413 merges ([result](result.md))
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: read the result of the study against [plan](plan.md) section 5, the lists 
 - 2027-01-02: [second reading](reading-rev2.md): cleared. The gate lost a step at 1,000 draws, a target without any interval is not judged, and competing risks cover 0.931 or more in 1,212 fresh samples.
 - 2027-01-02: the changes of the second reading were read independently and repaired: the gate allows fewer misses for small counts, and targets not judged or sparse are counted and read.
 - 2027-01-02: the study has its pins: cleverly-tmle c3d7e472 and plans b4db0c09.
+- 2027-01-02: [Result](result.md): none of 804 targets failed at 20, 30 or 40, so the line is 20. 303 targets always carried another caution. 202 of them pass a second reading without `same_rows`, and 101 at three visits and three levels stay unstudied.

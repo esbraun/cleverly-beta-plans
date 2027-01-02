@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in the clustered PAR and PAF](scope.md)
-status: plan rev 2 cleared, builds after X424 and X426; statistical
+status: built and reviewed, clear; its study is with the Google launcher; statistical
 owner: local builds (build)
-next: build [rev 2](plan.md) after X424 and X426, with the three points of its second reading in the study declaration
+next: [study](runner-brief-x428.md) on Google from codex/x428 at 38ab556d
 ---
 
 ## Log
@@ -12,3 +12,8 @@ next: build [rev 2](plan.md) after X424 and X426, with the three points of its s
 - 2027-01-01: [Plan rev 1](plan.md) ([report](plan-report.md)): count the responding clusters, use the targeted predictions of X424 rev 3, and credit by cluster. Covers 97 to 100 of 100 in its screens (main 28 to 56). Withholding first was tried and dropped: it also hid ordinary fits.
 - 2027-01-01: [independent plan review](independent-plan-review.md): 0 blockers, 1 major, 4 minors. The rule is right, but the PAF covers .920 in `extrap` with 5 folds, under the line of its own study. A tested change covers .995.
 - 2027-01-01: [Plan rev 2](plan.md) ([report](amendment-report.md)) is cleared, 0 blockers, 0 majors, 2 minors. In the study, the cell with mixed responders gates only the fits that the rule changes, and reports the whole.
+- 2027-01-02: [Built](build-report.md), branch codex/x428 at 325a6ae3. A tilt of zero had lost part of the PAR variance for clustered fits; the build repairs that too.
+- 2027-01-02: [independent build review](independent-build-review.md): 1 major with a tested repair, 2 minors. When nobody in a group responds, the PAR needs the sampling noise on top of the move, as the PAF has: on one law it covers 268 of 300 as built and 288 repaired.
+- 2027-01-02: [Repaired](repair-report.md) and [joined](join-report.md) with X426 at 5e7669c0. The PAR of an empty group pays the noise of its sample too; cells 15 and 16 are in.
+- 2027-01-02: [Reading of the repair and the join](independent-join-review.md): clear. Before the study, cell 15 goes to 12,000 fits and the control in cell 13 reads only fits without a responder.
+- 2027-01-02: Design and driver are read and clear at 38ab556d: 35 verdict rows, and a draw without an interval counts against its gate. The brief has the final counts.

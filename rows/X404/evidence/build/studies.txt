@@ -1,2 +1,0 @@
-253 Counter({'properties.csv': 421129, 'summary.csv': 4260, 'performance-tests.csv': 4260, 'equivalence.csv': 999}) Counter({('continuous_survival_functionals', 'summary.csv'): 9, ('continuous_survival_functionals', 'performance-tests.csv'): 9, ('full_refit_bootstrap', 'properties.csv'): 5, ('continuous_survival_functionals', 'properties.csv'): 3, ('point_survival', 'properties.csv'): 3})
-grid candidates {'full_refit_bootstrap': 5, 'point_survival': 5} moved 0

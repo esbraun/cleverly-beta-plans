@@ -10,9 +10,9 @@ Draw 5 shows it. B is .279. The rows outside the group contribute about .055 by 
 
 ## The corrected formula
 
-The rule is in [X424's reading](../X424/independent-plan-review-rev2-withdrawn.md): take the fitted part from the targeted surface of each mean, B over the cut when the arm is the reference, and O over the rows of the cut that received the arm. With a tilt, the fitted risk and the replacement both go through M(x) = P x + (1 − P) expit(logit x + t), with the risk *and* the response chance of that mean's own solve. The slope, the endpoint reach and the credit stay.
+The rule is in [X424's reading](https://github.com/esbraun/cleverly-beta-plans/blob/92424c8d4b9485fd06262dce9357f92331706a6f/rows/X424/independent-plan-review-rev2-withdrawn.md): take the fitted part from the targeted surface of each mean, B over the cut when the arm is the reference, and O over the rows of the cut that received the arm. With a tilt, the fitted risk and the replacement both go through M(x) = P x + (1 − P) expit(logit x + t), with the risk *and* the response chance of that mean's own solve. The slope, the endpoint reach and the credit stay.
 
-[targeted.py](../X424/independent-plan-review/targeted.py), one set of draws per line. "Restored" are the fits that main withholds.
+[targeted.py](https://github.com/esbraun/cleverly-beta-plans/blob/92424c8d4b9485fd06262dce9357f92331706a6f/rows/X424/independent-plan-review/targeted.py), one set of draws per line. "Restored" are the fits that main withholds.
 
 | law, tilt | fits | restored | restored PAF covers, rev 3 | corrected | all PAF, rev 3 | corrected |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

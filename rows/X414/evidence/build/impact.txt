@@ -1,0 +1,12 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/technical-reference/index.md` | routed: src/cleverly/_reruns_pending.py (support labels) | ok | tests/unit/test_method_evidence.py, tests/unit/test_reruns_pending.py |
+
+Also worth a look (never fails):
+- `docs/technical-reference/scope-and-refusals.md`: src/cleverly/_reruns_pending.py (support labels)
+- `docs/user-guide/reading-output.md`: src/cleverly/_reruns_pending.py (support labels)
+
+
+PASS

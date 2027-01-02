@@ -1,0 +1,34 @@
+99358f3ed 6773ab0c4 77aa2aa29
+5fe253de5 b41286958
+src/cleverly/inference/_hidden.py:89:class PolicyRecord:
+src/cleverly/inference/_hidden.py:190:def fold_record(parts: list[PolicyRecord | None]) -> PolicyRecord | None:
+src/cleverly/inference/_hidden.py:292:def _risk_moves(
+src/cleverly/inference/_hidden.py:347:def _moved_means(
+src/cleverly/inference/_hidden.py:411:def _qualifying_cuts(
+src/cleverly/inference/_hidden.py:782:            return observed_variance(one, zero, alpha, slopes)
+src/cleverly/inference/_hidden.py:784:            return observed_variance(zero, one, alpha, (slopes[1], slopes[0]))
+src/cleverly/inference/_hidden.py:816:def observed_variance(
+src/cleverly/inference/_hidden.py:940:def _cluster_credit(amount: FloatArray, units: IntArray) -> float:
+src/cleverly/inference/_hidden.py:952:def _mar_mode() -> str:
+src/cleverly/inference/_hidden.py:957:def _mar_floor(kind: str) -> bool:
+src/cleverly/inference/_hidden.py:962:def _mar_reach(
+src/cleverly/inference/_hidden.py:976:def _mar_link(kind: str, x: FloatArray, y: FloatArray) -> tuple[FloatArray, FloatArray, FloatArray]:
+src/cleverly/inference/_hidden.py:993:def _mar_pool(x: FloatArray, pooled: bool) -> FloatArray:
+src/cleverly/inference/_hidden.py:997:def _mar_average(x: FloatArray) -> FloatArray:
+src/cleverly/inference/_hidden.py:1005:def _mar_gram(
+src/cleverly/inference/_hidden.py:1019:def _mar_guard(
+src/cleverly/inference/_hidden.py:1088:def _mar_bound(
+src/cleverly/inference/influence.py:2404:class _PolicyInterval:
+src/cleverly/inference/influence.py:2432:        bound = observed_variance(
+src/cleverly/inference/influence.py:3100:    def _apply_bound(self, bound: float) -> None:
+src/cleverly/inference/influence.py:3432:    def _mover_interval(
+src/cleverly/inference/influence.py:6620:class ArmMean(NamedTuple):
+src/cleverly/inference/results.py:1179:    bound = observed_variance(
+src/cleverly/inference/results.py:1639:                mar = _Mar.make(
+src/cleverly/inference/results.py:2629:    mar = _Mar.make(
+src/cleverly/estimators/tmle.py:13460:def _mar_surfaces(
+src/cleverly/estimators/tmle.py:13532:            mar = _Mar.make(records.get(code), records.get(context.reference), stem, estimate.alpha)
+src/cleverly/estimators/tmle.py:13556:            mar = _Mar.make(
+src/cleverly/estimators/tmle.py:13594:                mar = _Mar.make(
+src/cleverly/estimators/tmle.py:14087:            _mar=_Mar.folds([part._mar for part in parts], alpha, cluster is None),
+src/cleverly/sensitivity/_tilt_targeting.py:577:def targeted_tilt_estimates(

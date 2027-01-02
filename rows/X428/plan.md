@@ -199,7 +199,8 @@ Each entry is n:BASE→full. Mixed means both outcomes anywhere, including withi
 
 Fresh mixed law (300): BASE 89, both rules 279 PAF hits. None 184/184, equal 35/35, both
 outcomes 60/81. All 21 misses survive. At .930 the study pass probability is only .4175.
-Keep the gate. Require another independent reading before declaration.
+The independent second reading changed the denominator before declaration.
+Gate empty or agreeing focal groups only in cells 4 and 10. Report both outcomes and the whole.
 Reference IDs none 14:3/3→14/14, equal 58:53/51→58/58, mixed 28:28/28. Median sparse PAR df 18 for
 twenty, 38.78 JK1. With 20 identical-outcome clusters at ordinary response only 21/40 had usable
 positive variance, 19/17→21/21. Do not generalize. Screen via width rescaling, no build claim.
@@ -254,10 +255,13 @@ Use amend.py ordinary 200_5_1, 200 clusters of ten, main effects, in sample. Ind
 cluster X,e and row W,V. Logits g=−.3+.9X−.3V, p=.9+.8W−.3A, Q=k+.6X+.4W+.5A+.6e.
 48-point Gaussian quadrature integrates over e,W and V given X then X. k=−3.32273423135
 sets B=.05, O=.06455823869. Report fraction widened, median and p95 by target.
-4000 per cell, 15 cells. Both targets >=3724 hits (99% exact lower >=.92) in cells 0–6
-including extrap, <3724 in 7–12 and PAF <3724 in 13. At .95 pass .999999932, at .90
-control rejection .999999999996, M1 at .92 rejection .995097. Joint >=.995096 under those
-assumptions only. Mixed screen challenges .95. No learner certification. All finite, complete.
+4000 per cell, 15 cells. Both targets >=3724 hits (99% exact lower >=.92) in cells 0–3, 5 and 6,
+<3724 in 7–9, 11 and 12 and PAF <3724 in 13. In cells 4 and 10 use fits with zero
+focal responding clusters or at most one distinct focal outcome. On that realised denominator
+require 99% exact lower >=.92 for each target in 4 and <.92 in 10. Report coverage and exact
+intervals for all 4,000 and both outcomes on the evidence page. See rev 2 review and the
+declaration for the post-screen choice (PAF 1,549/1,660 combined, 259/349 both in review). At .95 pass .999999932, at .90
+control rejection .999999999996, M1 at .92 rejection .995097. Conditional joint >=.99506 at 2,974 selected per mixed cell under those assumptions only. Mixed screen challenges .95. No learner certification. All finite, complete.
 Report lengths, tails, silent and response groups. Investigate every red, confirm misses on
 >=3000 disjoint draws. No rescue or margin changes. Fix and redeclare. Red blocks release.
 BASE 60 fits 8.273 CPU-s projects 2.30 CPU-h, reserve 4, retime after build. Google brief alongside.

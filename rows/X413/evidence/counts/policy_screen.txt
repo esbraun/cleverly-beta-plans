@@ -1,0 +1,6 @@
+(0, 'ate_regime[d vs never]') fits 1000 hidden 0 covers 0.968 | without a caution 947 0.973 | cautions {'few_events': 53}
+(0, 'ate_regime[s vs never]') fits 1000 hidden 0 covers 0.971 | without a caution 916 0.977 | cautions {'few_events': 84}
+(1, 'ate_regime[d vs never]') fits 1000 hidden 0 covers 0.968 | without a caution 1000 0.968 | cautions {}
+(1, 'ate_regime[s vs never]') fits 1000 hidden 0 covers 0.966 | without a caution 1000 0.966 | cautions {}
+(2, 'ate_regime[rule vs always 1]') fits 1000 hidden 0 covers 0.97 | without a caution 998 0.971 | cautions {'few_events': 2}
+(3, 'ate_regimen[one vs zero]') fits 1000 hidden 0 covers 0.967 | without a caution 903 0.97 | cautions {'few_events': 97}

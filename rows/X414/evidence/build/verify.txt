@@ -1,0 +1,1 @@
+Counter({'placed': 402, 'combined': 17, 'display': 6}) 138 disposition keys

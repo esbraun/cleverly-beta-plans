@@ -1,6 +1,0 @@
-ab7b9df6 to c56e63164, restricted to the three source files
-Only interval_reference moved (9a72b6c88, c285abc5d, merge c56e63164, PR 1401).
-Pooled check 5330, contrast reset 5357. No other merged row on these functions.
-influence.py 3028 3046 3247 3275 3392 3503 5056 5113
-results.py 1199 1304 1441 1572 2868 2880
-estimator.py 1496 3531 3641 3694 3712 12863 12927
