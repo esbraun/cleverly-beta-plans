@@ -1,0 +1,26 @@
+engine slots with unpriced pair 9
+engine|ate_binary_outcome_20k random_forest 26.9286 1.0973
+engine|ipsi_outcome_last random_forest 9.8342 0.9494
+engine|ipsi_treatment_first random_forest 8.3029 0.8798
+engine|ipsi_treatment_last random_forest 10.2549 0.9421
+engine|longitudinal_censoring random_forest 13.1682 0.7296
+engine|rare_survival_censoring random_forest 3.8741 0.9063
+engine|rare_survival_hazard random_forest 1.1037 1.3493
+engine|ate_outcome random_forest 24.4598 0.9511
+engine|ate_outcome lasso 0.0448 1.0339
+binary ATE share using calibration-result rounded seconds 0.7556179775280898
+repeat structure Counter({('hist_gradient_boosting', 3): 351, ('lasso', 3): 312, ('random_forest', 3): 233, ('random_forest', 1): 42})
+grid|lrb|lasso|regression|mixed|n398|s85-0-0-21|pi-|L-|k1 0.050821299
+grid|lrb|lasso|regression|mixed|n488|s285-0-0-70|pi-|L-|k1 0.625679121
+grid|lrb|lasso|regression|mixed|n555|s285-0-0-70|pi-|L-|k1 0.465520428
+grid|lrb|lasso|regression|mixed|n888|s285-0-0-70|pi-|L-|k1 0.232466162
+grid|mid|random_forest|regression|mid|n10000|s0-0-106-0|pi-|L200|k1 96.162155392
+grid|lrb|lasso|regression|mixed|n666|s285-0-0-70|pi-|L-|k1 0.30244237799999996
+grid|lrb|lasso|regression|mixed|n199|s85-0-0-21|pi-|L-|k1 0.0548657463
+grid|lrb|lasso|regression|mixed|n146|s85-0-0-21|pi-|L-|k1 0.1366240475
+grid|mid|random_forest|classification|mid|n10000|s0-0-106-0|pi0.5|L200|k1 13.275081021
+grid|mid|random_forest|classification|mid|n10000|s0-0-106-0|pi0.5|L64|k1 10.527736767
+grid|lrb|lasso|regression|mixed|n265|s85-0-0-21|pi-|L-|k1 0.0513188385
+grid|lrb|lasso|regression|mixed|n1331|s285-0-0-70|pi-|L-|k1 0.176970599
+grid|lrb|lasso|regression|mixed|n166|s85-0-0-21|pi-|L-|k1 0.07216750842857143
+grid|mid|random_forest|regression|mid|n10000|s0-0-106-0|pi-|L64|k1 80.470157012

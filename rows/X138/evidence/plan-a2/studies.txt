@@ -1,0 +1,3 @@
+registered 253 summary rows 4260 absent [] price fields []
+study source paths 718
+direct pricing references in current study tree []
