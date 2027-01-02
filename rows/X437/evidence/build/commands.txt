@@ -1,0 +1,7 @@
+Original run, selected last lines
+pytest new module 22 passed, 11 warnings in 1.72s
+docscheck.py PASS
+ruff check src scripts tests/unit docs All checks passed!
+ruff format --check src scripts tests/unit docs 2342 files already formatted
+mypy Success: no issues found in 418 source files (intermediate revision)
+CLEVERLY_TEST_TIER=static pytest -q -n 0 tests/unit last observed 86%, interrupted
