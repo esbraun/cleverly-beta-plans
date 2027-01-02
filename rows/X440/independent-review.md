@@ -28,3 +28,7 @@ The new test `test_overlap_preserves_contrast_bound` asserts the fault.
 **Repair.** Drop the boundary. Test that a tilt-only contrast holds the tilted densities and gets no added variance, and that two different tilts are told apart. Say in the docs and the release note that these contrasts get much narrower intervals. Estimates and the intervals of the plans' own means stay equal on the panel without clusters. The registered g-formula study reads the tilt's mean only and no contrast with it, so no registered cell should move. The builder confirms that.
 
 The scope asked for unchanged intervals. That was an error of the scope, not of the build. The row is S2: an ordinary contrast shows an interval more than ten times too wide and a false reason.
+
+## Reading of the repair, f488cb54
+
+Clear. `bound.py` now gives 0.0125, 0.0276 and 0.0061 for the three contrasts without any patch. Two tilts are told apart. A contrast built by hand and a saved result agree. Plan (1, tilt) keeps 8 clusters. Feeding the variance record the old view, or the cluster count the new one, fails one test each.
