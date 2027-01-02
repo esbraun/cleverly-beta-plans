@@ -1,0 +1,5 @@
+SKIPPED [1] tests/unit/test_lean_checkout.py:74: a lean checkout cannot measure the files it leaves out
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 12439 passed, 1 skipped in 275.81s (0:04:35)
+BASE and repair both lack continuous_time_longitudinal/longitudinal-rows.csv.gz

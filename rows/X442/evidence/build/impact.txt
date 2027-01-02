@@ -1,0 +1,20 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/technical-reference/dr-tmle/index.md` | routed: src/cleverly/estimators/drtmle.py (DR-TMLE) | ok |  |
+| `docs/technical-reference/dr-tmle/supported-estimands.md` | routed: src/cleverly/estimators/drtmle.py (DR-TMLE) | ok |  |
+| `docs/technical-reference/point-treatment-tmle.md` | routed: src/cleverly/estimators/tmle.py (point-treatment TMLE) | ok | tests/unit/test_point_memory_guard.py |
+
+Also worth a look (never fails):
+- `docs/examples/point-treatment-tmle.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/examples/randomized-pilot.ipynb`: src/cleverly/estimators/drtmle.py (DR-TMLE)
+- `docs/examples/sampling-weights.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/examples/survey-nonresponse.ipynb`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+- `docs/technical-reference/dr-tmle/diagnostics.md`: src/cleverly/estimators/drtmle.py (DR-TMLE)
+- `docs/technical-reference/dr-tmle/nuisance-conditions.md`: src/cleverly/estimators/drtmle.py (DR-TMLE)
+- `docs/technical-reference/dr-tmle/targeting.md`: src/cleverly/estimators/drtmle.py (DR-TMLE)
+- `docs/user-guide/estimands.md`: src/cleverly/estimators/tmle.py (point-treatment TMLE)
+
+
+PASS
