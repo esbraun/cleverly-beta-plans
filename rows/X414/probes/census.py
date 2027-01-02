@@ -46,3 +46,15 @@ for folder in ("src","tests"):
             direct[area]+=1
             print("direct",str(p),*sites)
 print("imports",direct)
+
+status = re.compile(
+    r"few_cluster(?:_estimand)?_plugin|unmeasured_estimand_plugin|sparse_arm_plugin|"
+    r"FEW_CLUSTER\w*STATUS|UNMEASURED_ESTIMAND_STATUS|SPARSE_ARM_STATUS|"
+    r"\b\w*STATUSES\b|influence_curve[\"']|\b(?:is_labelled|supplies_inference|"
+    r"status_record|precedent_status|spread_name|refuse_inference|inference_status|"
+    r"below_floor|cluster_floor)\b|\.inference\b|\bstatus\s*(?:!=|==|in |not in )"
+)
+for p in sorted(Path("src/cleverly").rglob("*.py")):
+    for i,line in enumerate(p.read_text().splitlines(),1):
+        if status.search(line):
+            print("status",p,i,line.strip())
