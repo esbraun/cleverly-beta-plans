@@ -1,3 +1,0 @@
-E   FileNotFoundError: [Errno 2] No such file or directory: 'tests/canonical/policy_ratio_interval/rows.parquet'
-FAILED tests/unit/test_policy_ratio_interval_design.py::test_committed_verdicts
-1 failed, 396 passed, 74 warnings in 115.62s (0:01:55)

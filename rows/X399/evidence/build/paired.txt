@@ -1,9 +1,0 @@
-ordinary 0 hidden of 20
-few 2 hidden of 20
-ref_p2 6 hidden of 20
-slope 6 hidden of 20
-rev3 2 hidden of 20
-multi_tree 0 hidden of 20
-multi_logit 2 hidden of 20
-extrap 8 hidden of 20
-extrap_slope 6 hidden of 20

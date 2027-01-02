@@ -1,2 +1,0 @@
-189 passed, 115 warnings in 58.72s
-witness tests 86
