@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Warn when a fitted arm probability is zero throughout a cell](scope.md)
-status: build reviewed and clear, cleverly-tmle PR 1409 waits for CI; statistical
+status: merged, cleverly-tmle PR 1409
 owner: local builds (build)
-next: merge PR 1409 once CI is green, then close the row
+next: none
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: merge PR 1409 once CI is green, then close the row
 - 2027-01-01: second reading: rev 2 clear, 0 blockers, 0 majors, 1 minor on the length of the message, left to the build.
 - 2027-01-01: [Built](build-report.md) on main 99dbbbdf, branch codex/x419 at 8b61b727.
 - 2027-01-01: [independent review of the build](independent-review.md): 0 blockers, 0 majors, 0 minors. PR 1409 opened.
+- 2027-01-02: merged as cleverly-tmle PR 1409 (efea28c3). CI green in one pass.
