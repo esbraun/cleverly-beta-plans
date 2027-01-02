@@ -1,0 +1,10 @@
+mean only red
+mean only restored green
+difference only red
+difference only restored green
+keep original gradient red
+keep original gradient restored green
+larger raw move red
+larger raw move restored green
+subtract noise red
+subtract noise restored green
