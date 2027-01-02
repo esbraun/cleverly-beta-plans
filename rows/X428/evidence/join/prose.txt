@@ -1,0 +1,27 @@
+docs/technical-reference/inference.md:323  paragraph-length  15 sentences: For group $g$ take the largest reach $R_g$....
+docs/technical-reference/inference.md:373  paragraph-length  9 sentences: Multiply the absolute difference by the obse...
+docs/technical-reference/inference.md:388  paragraph-length  7 sentences: The large-sample argument requires uniformly...
+docs/technical-reference/inference.md:486  paragraph-length  7 sentences: For a mean over splits, check $(\operatornam...
+docs/technical-reference/inference.md:614  paragraph-length  7 sentences: The rule applied to all but five intervals o...
+docs/technical-reference/inference.md:670  paragraph-length  8 sentences: On both asymmetric intervals the test invert...
+docs/technical-reference/inference.md:2501  paragraph-length  9 sentences: A contrast inherits the status of its inputs...
+docs/technical-reference/inference.md:3073  paragraph-length  7 sentences: An entry is keyed on the fit family, the pan...
+docs/technical-reference/inference.md:3238  paragraph-length  7 sentences: , or on a study, replaces the cluster
+
+251 sentence(s) over 30 words.
+   251  longest  80w at line 909   docs/technical-reference/inference.md
+    line 909, 80w: A contrast combines its arms by their residual shares: $m = 1 + \sum_a s_a (m_a - 1)$ with
+    line 979, 74w: **Gated:** calibration and coverage on supported fits, pooled coverage in the bands just a
+    line 2095, 65w: The share is that of the arm whose rows carry the weight: for the ATT of $a$ against $r$ i
+    line 2721, 64w: Several choices are conventions with no theorem behind them: comparing $\lfloor K+0.5\rflo
+    line 891, 63w: For an arm with clever covariate $h_i$ (such as $1/\hat g_a(W_i)$) and observation weights
+  Split one only where it carries more than one idea.
+
+31 sentence(s) over 30 words.
+    31  longest  56w at line 176   docs/technical-reference/evidence.md
+    line 176, 56w: Its controls are an IID variance that ignores the design, Fay and JKn variances with the w
+    line 523, 56w: Support rows to cite , and for a cross-fitted point fit with the direct representer on the
+    line 545, 56w: The options , and have no registered study. has the registered study patience on the cross
+    line 718, 56w: The finite law of states each functional longhand: for the interventional blocks with a co
+    line 358, 51w: Its acceptance chain starts at the bivariate remainder representation of Benkeser, Carone,
+  Split one only where it carries more than one idea.
