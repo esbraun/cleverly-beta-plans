@@ -1,0 +1,3 @@
+set -eu
+rg -l '(_missing_contrast|_is_linear|_attributable_difference|_mar_bound|_Mar\b|_nonlinear_mar|_linear_bound|smooth_contrast|transform_estimate|median_derived|_PolicyInterval|\.contrast\(|\.retarget\(|\.ratio\(|_hidden\b|estimate_covariance|_inherited_flag|_added\b|_split_added|_DROPPED_REASON|_mar\b|\.fit\(.*delta=|reviewed functions|REVIEWED_FUNCTIONS)' tests/unit -g 'test*.py' | sort > "$1/candidates.txt"
+rg -l '(_missing_contrast|_attributable_difference|_mar_bound|_mar_nonratio_reach|_linear_bound|_PolicyInterval|_inherited_flag|_DROPPED_REASON|_mar\b)' tests/unit -g 'test*.py' | sort
