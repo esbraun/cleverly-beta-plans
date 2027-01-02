@@ -1,0 +1,825 @@
+## 1 ordinary
+† Read the caution for this interval.
+    ate, ey1, ey0: the smaller arm has as few as 152 effective rows (this note
+    appears below 160). Their intervals can be too narrow. More rows in the
+    smaller arm would help.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 2 replicate_ltmle_refit
+† Read the caution for this interval.
+    ey_regimen[always], ey_regimen[never], ate_regimen[never vs always]: about
+    32 effective clusters decide these estimates (this note appears below 40).
+    With so few, the intervals can be too narrow. Use CoverageStudy to examine
+    the cluster design.
+    never: about half of the uncertainty of these estimates comes from people
+    so unlikely to follow never up to visit 2 that only about 11 of them are
+    expected to follow it. The interval can miss. Compare with an estimate for
+    the people who could get either treatment.
+## 1 replicate_drtmle_known
+Assumptions: With all mechanisms known, the outcome model can be wrong.
+## 1 binary
+† Read the caution for this interval.
+    ate, att, atc and 4 more: the smaller arm has as few as 111 effective rows
+    (this note appears below 160). Their intervals can be too narrow. More
+    rows in the smaller arm would help.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+    To test an interval on data like yours, run result.check_interval("ate").
+## 24 shift
+Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 5 learned_rule
+† Read the caution for this interval.
+    ey_learned_rule[learned rule]: the theory does not establish the error
+    rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+## 1 projection+strata+log_ratio
+† Read the caution for this interval.
+    log_crr_projection[(intercept)][V=0.0] and 5 more: the smaller arm, on the
+    rows of V=0.0 has as few as 59 effective rows (this note appears below
+    160). Their intervals can be too narrow. More rows in the smaller arm
+    would help.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 projection+intermediate+log_ratio
+† Read the caution for this interval.
+    log_crr_projection[(intercept)], log_crr_projection[W1]: the smaller arm
+    at that intermediate level has about 51 effective rows (this note appears
+    below 160). Their intervals can be too narrow. More rows in the smaller
+    arm would help.
+    log_crr_projection[W1]: about 17 effective rows decide this estimate (this
+    note appears below 40). Its interval can be too narrow. Compare with an
+    estimate that more rows decide.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 projection+drtmle_known
+Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment. With all mechanisms known, the outcome model can
+    be wrong.
+## 7 optimal_rule+weights
+† Read the caution for this interval.
+    ey_optimal_rule[learned rule]: the theory does not establish the error
+    rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+## 1 optimal_rule+ep_sieve
+† Read the caution for this interval.
+    ey_optimal_rule[learned rule]: the theory does not establish the error
+    rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+## 1 clustered+adaptive_nuisance
+† Read the caution for this interval.
+    ate, ey1, ey0: the models were fitted and evaluated on the same rows. The
+    interval can be too narrow. Try cross-fitting.
+    ate, ey1, ey0: the smaller arm has as few as 17 effective rows (this note
+    appears below 160). Their intervals can be too narrow. More rows in the
+    smaller arm would help.
+    ate, ey0: about half of the uncertainty of these estimates comes from
+    people so unlikely to get arm 0 that only about 6 of them are expected to
+    get it. The interval can miss. Compare with an estimate for the people who
+    could get either treatment.
+## 1 drtmle+composite
+† Read the caution for this interval.
+    ate, ey1, ey0: the smaller arm has as few as 44 effective rows (this note
+    appears below 160). Their intervals can be too narrow. More rows in the
+    smaller arm would help.
+    ate, ey0: About 13 people (3.1%) were so unlikely to get arm 0 that only
+    one person is expected to get it among them. If the effect differs there,
+    this interval can miss. Compare with an estimate for the people who could
+    get either treatment.
+    Assumptions: The interval needs both the outcome model and the treatment,
+    missingness or censoring model to be close to right.
+## 1 drtmle+missing_treatment+id
+† Read the caution for this interval.
+    ate, ey0: About 13 people (3.3%) were so unlikely to get arm 0 that only
+    one person is expected to get it among them. If the effect differs there,
+    this interval can miss. Compare with an estimate for the people who could
+    get either treatment.
+    ate, ey1, ey0: the smaller arm among rows with a recorded treatment has
+    about 33 effective rows (this note appears below 160). Their intervals can
+    be too narrow. More rows in the smaller arm would help.
+    Assumptions: The interval needs both the outcome model and the treatment,
+    missingness or censoring model to be close to right.
+## 1 incremental+missing
+† Read the caution for this interval.
+    ey_ipsi[odds x2]: the smaller arm has about 44 effective rows (this note
+    appears below 160). Its interval can be too narrow. More rows in the
+    smaller arm would help.
+## 1 par+missing
+† Read the caution for this interval.
+    par: some groups had no variation in the outcome. The interval can be too
+    narrow. Check the counts of events and non-events.
+    par, paf: the smaller arm has about 43 effective rows (this note appears
+    below 160). Their intervals can be too narrow. More rows in the smaller
+    arm would help.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment. The effect of the limits could not be checked. The
+    interval assumes learner fits that converge fast enough (the rate
+    condition); check them with result.assess(). par: Variance for unseen
+    outcomes was added.
+## 3 drtmle_companion
+† Read the caution for this interval.
+    ate: the smaller arm has about 13 effective rows (this note appears below
+    20). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+    Assumptions: The interval needs both the outcome model and the treatment,
+    missingness or censoring model to be close to right.
+    To test an interval on data like yours, run result.check_interval().
+## 1 per_arm+constant_arm
+† Read the caution for this interval.
+    ey0: the smaller arm has about 111 effective rows (this note appears below
+    160). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+    To test an interval on data like yours, run result.check_interval("ey0").
+## 8 ltmle
+† Read the caution for this interval.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+## 1 ltmle_boundary_node
+† Read the caution for this interval.
+    ate_regimen[a1 vs a0 @ t=2] and 2 more: some groups had no variation in
+    the outcome. The interval can be too narrow. Check the counts of events
+    and non-events.
+    ate_regimen[a1 vs a0 @ t=2]: plan a1 has 0 events (this note appears below
+    10). With so few, the interval can be too narrow. Check the counts of
+    events and non-events.
+## 7 ltmle_policy_weighted
+Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess(). Overlap and the
+    effect of the limits could not be checked for this kind of treatment. The
+    effect of the limits could not be checked.
+## 1 study_continuous_survival_settings
+† Read the caution for this interval.
+    risk_regimen[c @ t=0.2], risk_regimen[c @ t=1], risk_regimen[t @ t=0.2]
+    and 5 more: only 10% of the observed events happened by this time. In the
+    study, intervals this early could be too narrow (this note appears below
+    40%).
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 study_continuous_survival_settings
+The BCa bootstrap intervals read the 20 of 20 refits on resampled units
+    that fit, and the simultaneous band over the risks (result.bootstrap_band)
+    reads the same refits.
+    The cautions above apply to the bootstrap too.
+    bootstrap band and 8 more: the theory does not establish the error rate of
+    this interval for the continuous-time bootstrap. Treat its uncertainty as
+    exploratory. result.to_frame() lists them in the bootstrap_ci_lower and
+    bootstrap_ci_upper columns, and result.bootstrap_failures says why any
+    refit failed.
+## 1 ltmle_hazard_mtp
+† Read the caution for this interval.
+    Assumptions: The effect of the limits could not be checked.
+## 3 att
+Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 survival_drtmle
+Assumptions: The interval needs both the outcome model and the treatment,
+    missingness or censoring model to be close to right.
+## 1 rr_tilt
+† Read the caution for this interval.
+    ey_rr_tilt[natural course] and 2 more: the smaller arm has about 118
+    effective rows (this note appears below 160). Their intervals can be too
+    narrow. More rows in the smaller arm would help.
+## 1 learned_rule_natural_course
+† Read the caution for this interval.
+    ey_learned_rule[learned rule] and 1 more: the theory does not establish
+    the error rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+## 1 floor_mixed_tmle
+† Read the caution for this interval.
+    ate, ey1, ey0: about 9 effective clusters decide these estimates (this
+    note appears below 20). With so few, the intervals can be too narrow. Use
+    CoverageStudy to examine the cluster design.
+    ate, ey1, ey0: a few observations carry most of the variance. The interval
+    can be too narrow. Use CoverageStudy to examine rare large outcomes.
+    ate, ey1, ey0: the smaller arm has as few as 79 effective rows (this note
+    appears below 160). Their intervals can be too narrow. More rows in the
+    smaller arm would help.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 atmle
+† Read the caution for this interval.
+    ate: the theory does not establish the error rate of this interval for the
+    working-model projection. Treat its uncertainty as exploratory.
+## 1 repeated
+† Read the caution for this interval.
+    always: plan always has as few as 7 events (this note appears below 10).
+    With so few, the intervals can be too narrow. Check the counts of events
+    and non-events.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+## 1 eliminated
+† Read the caution for this interval.
+    never: plan never has 3 events (this note appears below 10). With so few,
+    the intervals can be too narrow. Check the counts of events and
+    non-events.
+    never: about half of the uncertainty of these estimates comes from people
+    so unlikely to follow never up to visit 2 that only about 7 of them are
+    expected to follow it. The interval can miss. Compare with an estimate for
+    the people who could get either treatment.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+## 2 continuous_survival
+† Read the caution for this interval.
+    cif_regimen[0, 1 @ t=0.5] and 15 more: only 17% of the observed events
+    happened by this time. In the study, intervals this early could be too
+    narrow (this note appears below 40%).
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 4 mtp/atoms/density
+† Read the caution for this interval.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 2 ltmle_tuned_atoms
+Assumptions: The effect of the limits could not be checked. Overlap and
+    the effect of the limits could not be checked for this kind of treatment.
+## 1 blip_projection
+† Read the caution for this interval.
+    blip_projection[A1:1.0:intercept], blip_projection[A2:1.0:L2]: as few as 9
+    effective rows decide these estimates (this note appears below 24). Their
+    intervals can be too narrow. Compare with an estimate that more rows
+    decide.
+## 3 exposure_ranking
+† Read the caution for this interval.
+    X1: about half of the uncertainty of this estimate comes from people so
+    unlikely to get arm 1 that only about 9 of them are expected to get it.
+    The interval can miss. Compare with an estimate for the people who could
+    get either treatment.
+    X1, X2: the smaller arm has as few as 28 effective rows (this note appears
+    below 160). Their intervals can be too narrow. More rows in the smaller
+    arm would help.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+## 5 exposure_ranking
+The cautions above apply to the adjusted p-values too.
+    Assumptions: In a study with 2,000 rows, these adjusted p-values gave a
+    family-wise error of 0.08 in place of 0.05.
+## 7 riesz:direct-rr
+Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment. the number of effective rows could not be checked
+    for the smaller arm.
+## 1 riesz:analytic-clustered-regimen
+† Read the caution for this interval.
+    ate_regimen[d vs s]: the followers of the plan have about 14 effective
+    rows (this note appears below 20). Its interval can be too narrow. Compare
+    with a plan that more people follow.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 replicate_jkn_missing
+† Read the caution for this interval.
+    ate, att, atc and 1 more: a few observations carry most of the variance.
+    The interval can be too narrow. Use CoverageStudy to examine rare large
+    outcomes.
+    ate, att, atc and 2 more: the smaller arm has as few as 34 effective rows
+    (this note appears below 160). Their intervals can be too narrow. More
+    rows in the smaller arm would help.
+    ate, ey0: About 14 people (3.5%) were so unlikely to get arm 0 that only
+    one person is expected to get it among them. If the effect differs there,
+    this interval can miss. Compare with an estimate for the people who could
+    get either treatment.
+    att: about half of the uncertainty of this estimate comes from people so
+    unlikely to get arm 0, for the people of arm 1 that only about 5 of them
+    are expected to get it. The interval can miss. Compare with an estimate
+    for the people who could get either treatment.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 tmle_two_phase
+† Read the caution for this interval.
+    ate, att, atc and 4 more: the smaller arm has as few as 47 effective rows
+    (this note appears below 160). Their intervals can be too narrow. More
+    rows in the smaller arm would help.
+    atc: about half of the uncertainty of this estimate comes from people so
+    unlikely to get arm 1, for the people of arm 0 that only about 11 of them
+    are expected to get it. The interval can miss. Compare with an estimate
+    for the people who could get either treatment.
+## 1 constant_arm_cell
+† Read the caution for this interval.
+    ey0: the smaller arm has about 111 effective rows (this note appears below
+    160). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+    To test an interval on data like yours, run result.check_interval("ey0").
+## 1 cde
+† Read the caution for this interval.
+    ate, att, atc and 2 more: the smaller arm at that intermediate level has
+    about 51 effective rows (this note appears below 160). Their intervals can
+    be too narrow. More rows in the smaller arm would help.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 3 learned_rule_ep_sieve
+† Read the caution for this interval.
+    ey_learned_rule[learned rule]: the theory does not establish the error
+    rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+## 1 learned_rule+level
+† Read the caution for this interval.
+    ey_learned_rule[learned rule]: the theory does not establish the error
+    rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+    ey_learned_rule[learned rule]: about half of the uncertainty of this
+    estimate comes from people so unlikely to follow the learned rule that
+    fewer than 1 of them are expected to follow it. The interval can miss.
+    Compare with an estimate for the people who could get either treatment.
+## 2 learned_rule+strata
+† Read the caution for this interval.
+    ey_learned_rule[learned rule] and 2 more: the theory does not establish
+    the error rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+## 3 optimal_rule+strata
+† Read the caution for this interval.
+    ey_optimal_rule[learned rule] and 2 more: the theory does not establish
+    the error rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+## 1 weighted
+† Read the caution for this interval.
+    ate, ey1, ey0: the smaller arm has as few as 117 effective rows (this note
+    appears below 160). Their intervals can be too narrow. More rows in the
+    smaller arm would help.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 missing_treatment
+† Read the caution for this interval.
+    ate, ey1, ey0: the smaller arm among rows with a recorded treatment has
+    about 98 effective rows (this note appears below 160). Their intervals can
+    be too narrow. More rows in the smaller arm would help.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 regime+missing
+† Read the caution for this interval.
+    ey_regime[never], ey_regime[rule], ey_regime[tilt] and 2 more: the smaller
+    arm has about 116 effective rows (this note appears below 160). Their
+    intervals can be too narrow. More rows in the smaller arm would help.
+## 1 joint+missing
+† Read the caution for this interval.
+    ey0, par, paf: the smaller arm has about 43 effective rows (this note
+    appears below 160). Their intervals can be too narrow. More rows in the
+    smaller arm would help.
+    par: some groups had no variation in the outcome. The interval can be too
+    narrow. Check the counts of events and non-events.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess(). par: Variance for
+    unseen outcomes was added.
+## 1 ltmle_boundary_node_iterated
+† Read the caution for this interval.
+    ate_regimen[a1 vs a0 @ t=2]: some groups had no variation in the outcome.
+    The interval can be too narrow. Check the counts of events and non-events.
+    ate_regimen[a1 vs a0 @ t=2]: plan a1 has 0 events (this note appears below
+    10). With so few, the interval can be too narrow. Check the counts of
+    events and non-events.
+    a1: About 21 people (3.5%) were so unlikely to follow a1 up to visit 2
+    that only one person is expected to follow it among them. If the effect
+    differs there, this interval can miss. Compare with an estimate for the
+    people who could get either treatment.
+## 1 study_ltmle_policy_weighted
+Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess(). The effect of the
+    limits could not be checked. Overlap and the effect of the limits could
+    not be checked for this kind of treatment.
+## 1 learned_rule_known
+† Read the caution for this interval.
+    ey_learned_rule[learned rule], ate_learned_rule[learned rule vs always 1]:
+    the theory does not establish the error rate of this interval for the
+    value of a learned rule. Treat its uncertainty as exploratory.
+## 1 optimal_rule_contrast_study
+† Read the caution for this interval.
+    ey_optimal_rule[learned rule], ate_optimal_rule[learned rule vs always 0]:
+    the theory does not establish the error rate of this interval for the
+    value of a learned rule. Treat its uncertainty as exploratory.
+## 1 floor_mixed_ltmle
+† Read the caution for this interval.
+    ey_regimen[always], ey_regimen[never]: about 6 effective clusters decide
+    these estimates (this note appears below 12). With so few, the intervals
+    can be too narrow. Use CoverageStudy to examine the cluster design.
+## 1 separable
+† Read the caution for this interval.
+    a0, a1: plan a0 has as few as 2 events (this note appears below 10). With
+    so few, the intervals can be too narrow. Check the counts of events and
+    non-events.
+    cif_regimen[a0, death @ t=3] and 9 more: the followers of the plan have as
+    few as 6 effective rows (this note appears below 20). Their intervals can
+    be too narrow. Compare with a plan that more people follow.
+    a0, a1, sep: about half of the uncertainty of these estimates comes from
+    people so unlikely to follow a0 up to visit 3 that fewer than 1 of them
+    are expected to follow it. The interval can miss. Compare with an estimate
+    for the people who could get either treatment.
+    ate_regimen[sep vs a0, death @ t=1]: no rows distinguish the policies
+    (this note appears below 24). Its interval can be too narrow. Compare with
+    an estimate that more rows decide.
+    ate_regimen[sep vs a0, relapse @ t=2]: some groups had no variation in the
+    outcome. The interval can be too narrow. Check the counts of events and
+    non-events.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess(). The effect of the
+    limits could not be checked. ate_regimen[sep vs a0, death @ t=1]: No row
+    of this sample tells the two policies apart. The interval and its p-value
+    give no evidence of no effect. ate_regimen[sep vs a0, relapse @ t=2]:
+    Variance for unseen outcomes was added.
+## 1 continuous_survival+restricted
+† Read the caution for this interval.
+    cif_regimen[0, 1 @ t=0.5] and 15 more: only 17% of the observed events
+    happened by this time. In the study, intervals this early could be too
+    narrow (this note appears below 40%).
+    rmtl_regimen[0, 1 @ t=1], rmtl_regimen[0, 2 @ t=1], rmtl_regimen[1, 1 @
+    t=1] and 6 more: only 37% of the observed events happened by this time. In
+    the study, intervals this early could be too narrow (this note appears
+    below 67%).
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 continuous_survival+bootstrap
+† Read the caution for this interval.
+    cif_regimen[0, 1 @ t=1], cif_regimen[0, 2 @ t=1], cif_regimen[1, 1 @ t=1]
+    and 5 more: only 37% of the observed events happened by this time. In the
+    study, intervals this early could be too narrow (this note appears below
+    40%).
+    cif_regimen[1, 1 @ t=1.5] and 5 more: few rows carry the variance, so the
+    variance itself could be off by about 32% (this note appears above 25%).
+    Their intervals can be too narrow. Compare with a plan that more people
+    follow.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 continuous_survival+bootstrap
+The percentile bootstrap intervals read the 20 of 20 refits on resampled
+    units that fit, and the simultaneous band over the risks
+    (result.bootstrap_band) reads the same refits.
+    The cautions above apply to the bootstrap too.
+    bootstrap band and 16 more: the theory does not establish the error rate
+    of this interval for the continuous-time bootstrap. Treat its uncertainty
+    as exploratory. result.to_frame() lists them in the bootstrap_ci_lower and
+    bootstrap_ci_upper columns, and result.bootstrap_failures says why any
+    refit failed.
+## 1 blip_projection_censored
+† Read the caution for this interval.
+    blip_projection[A1:1.0:intercept], blip_projection[A2:1.0:L2]: as few as
+    10 effective rows decide these estimates (this note appears below 24).
+    Their intervals can be too narrow. Compare with an estimate that more rows
+    decide.
+## 1 exposure_ranking_drtmle
+† Read the caution for this interval.
+    X1: about half of the uncertainty of this estimate comes from people so
+    unlikely to get arm 1 that only about 9 of them are expected to get it.
+    The interval can miss. Compare with an estimate for the people who could
+    get either treatment.
+    X1: the smaller arm has about 17 effective rows (this note appears below
+    20). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+    Assumptions: The interval needs both the outcome model and the treatment,
+    missingness or censoring model to be close to right.
+## 4 riesz:analytic-ate
+Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+## 2 replicate_brr
+† Read the caution for this interval.
+    ate: the smaller arm has about 134 effective rows (this note appears below
+    160). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 replicate_brr_repeats
+† Read the caution for this interval.
+    att: about half of the uncertainty of this estimate comes from people so
+    unlikely to get arm 0, for the people of arm 1 that only about 10 of them
+    are expected to get it. The interval can miss. Compare with an estimate
+    for the people who could get either treatment.
+    att: the smaller arm has about 19 effective rows (this note appears below
+    24). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+## 1 replicate_ipsi_brr
+† Read the caution for this interval.
+    ey_regimen[natural course] and 2 more: about 32 effective clusters decide
+    these estimates (this note appears below 40). With so few, the intervals
+    can be too narrow. Use CoverageStudy to examine the cluster design.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 tmle_case_control
+† Read the caution for this interval.
+    ate, att, ey0 and 2 more: the smaller arm has as few as 79 effective rows
+    (this note appears below 160). Their intervals can be too narrow. More
+    rows in the smaller arm would help.
+## 1 multi_arm
+† Read the caution for this interval.
+    ate[low vs high], ate[medium vs high], ey[high] and 2 more: the smaller
+    arm has as few as 9 effective rows (this note appears below 160). Their
+    intervals can be too narrow. More rows in the smaller arm would help.
+    ate[low vs high], ate[medium vs high], ey[high]: About 33 people (5.4%)
+    were so unlikely to get arm high that only one person is expected to get
+    it among them. If the effect differs there, this interval can miss.
+    Compare with an estimate for the people who could get either treatment.
+    ate[medium vs high], ey[medium]: about half of the uncertainty of these
+    estimates comes from people so unlikely to get arm medium that only about
+    7 of them are expected to get it. The interval can miss. Compare with an
+    estimate for the people who could get either treatment.
+## 2 msm
+Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment. The interval assumes learner fits that converge
+    fast enough (the rate condition); check them with result.assess().
+## 1 projection+missing_treatment
+† Read the caution for this interval.
+    cate_projection[(intercept)], cate_projection[W1]: the smaller arm among
+    rows with a recorded treatment has about 91 effective rows (this note
+    appears below 160). Their intervals can be too narrow. More rows in the
+    smaller arm would help.
+    cate_projection[W1]: about 26 effective rows decide this estimate (this
+    note appears below 40). Its interval can be too narrow. Compare with an
+    estimate that more rows decide.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 optimal_rule_level_study
+† Read the caution for this interval.
+    ey_optimal_rule[learned rule]: the theory does not establish the error
+    rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+    ey_optimal_rule[learned rule]: about half of the uncertainty of this
+    estimate comes from people so unlikely to follow the learned rule that
+    fewer than 1 of them are expected to follow it. The interval can miss.
+    Compare with an estimate for the people who could get either treatment.
+## 1 stratified
+† Read the caution for this interval.
+    ate, ate[V='high'], ate[V='low'] and 10 more: the smaller arm has as few
+    as 71 effective rows (this note appears below 160). Their intervals can be
+    too narrow. More rows in the smaller arm would help.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 drtmle+missing
+† Read the caution for this interval.
+    ate, ey[0], ey[1]: the smaller arm has as few as 44 effective rows (this
+    note appears below 160). Their intervals can be too narrow. More rows in
+    the smaller arm would help.
+    ate, ey[0]: About 13 people (3.1%) were so unlikely to get arm 0 that only
+    one person is expected to get it among them. If the effect differs there,
+    this interval can miss. Compare with an estimate for the people who could
+    get either treatment.
+    Assumptions: The interval needs both the outcome model and the treatment,
+    missingness or censoring model to be close to right.
+## 1 tmle+missing_treatment+weights
+† Read the caution for this interval.
+    ate, ey0: About 17 people (4.3%) were so unlikely to get arm 0 that only
+    one person is expected to get it among them. If the effect differs there,
+    this interval can miss. Compare with an estimate for the people who could
+    get either treatment.
+    ate, ey1, ey0: the smaller arm among rows with a recorded treatment has
+    about 33 effective rows (this note appears below 160). Their intervals can
+    be too narrow. More rows in the smaller arm would help.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 msm+missing
+† Read the caution for this interval.
+    msm[(intercept)], msm[a]: the smaller arm has about 44 effective rows
+    (this note appears below 160). Their intervals can be too narrow. More
+    rows in the smaller arm would help.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 ltmle_jackknife
+† Read the caution for this interval.
+    ey_regimen[always], ey_regimen[never], ate_regimen[never vs always]: about
+    20 effective clusters decide these estimates (this note appears below 40).
+    With so few, the intervals can be too narrow. Use CoverageStudy to examine
+    the cluster design.
+## 2 ltmle_bca
+The cautions above apply to the bootstrap too.
+## 1 study_ltmle_jackknife
+† Read the caution for this interval.
+    ey_regimen[always], ey_regimen[never]: about 20 effective clusters decide
+    these estimates (this note appears below 40). With so few, the intervals
+    can be too narrow. Use CoverageStudy to examine the cluster design.
+## 1 rr
+† Read the caution for this interval.
+    rr: the smaller arm has about 111 effective rows (this note appears below
+    160). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+    To test an interval on data like yours, run result.check_interval().
+## 1 ctmle_derivative
+† Read the caution for this interval.
+    ate: about half of the uncertainty of this estimate comes from people so
+    unlikely to get arm 0 that only about 4 of them are expected to get it.
+    The interval can miss. Compare with an estimate for the people who could
+    get either treatment.
+    ate: the smaller arm has about 9 effective rows (this note appears below
+    160). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+## 1 optimal_rule_natural_course_study
+† Read the caution for this interval.
+    ey_optimal_rule[learned rule] and 1 more: the theory does not establish
+    the error rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+## 1 four_arm
+† Read the caution for this interval.
+    ate[1.0 vs 0.0], ate[2.0 vs 0.0], ate[3.0 vs 0.0] and 4 more: the smaller
+    arm has as few as 95 effective rows (this note appears below 160). Their
+    intervals can be too narrow. More rows in the smaller arm would help.
+## 1 longitudinal_msm
+† Read the caution for this interval.
+    msm_regimen[(intercept)]: about 27 effective rows decide this estimate
+    (this note appears below 40). Its interval can be too narrow. Compare with
+    a plan that more people follow.
+## 1 categorical_mtp
+† Read the caution for this interval.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess(). The effect of the
+    limits could not be checked.
+## 1 learned_regimen
+† Read the caution for this interval.
+    ey_regimen[learned regimen]: the theory does not establish the error rate
+    of this interval for plan learned regimen. Treat its uncertainty as
+    exploratory.
+## 1 study_continuous_survival_restricted
+† Read the caution for this interval.
+    cif_regimen[a0, 1 @ t=0.5] and 15 more: only 17% of the observed events
+    happened by this time. In the study, intervals this early could be too
+    narrow (this note appears below 40%).
+    rmtl_regimen[a0, 1 @ t=1] and 8 more: only 37% of the observed events
+    happened by this time. In the study, intervals this early could be too
+    narrow (this note appears below 67%).
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 continuous_longitudinal
+† Read the caution for this interval.
+    cif_regimen[never, 1 @ t=8] and 11 more: never has about 29 effective rows
+    (this note appears below 49). Their intervals can be too narrow. Compare
+    with a plan that more people follow.
+    cif_regimen[never, 2 @ t=8] and 13 more: few rows carry the variance, so
+    the variance itself could be off by about 41% (this note appears above
+    22%). Their intervals can be too narrow. Compare with a plan that more
+    people follow.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 2 dose_response
+† Read the caution for this interval.
+    dose_response[h=0.75,a=1], dose_response[h=0.75,a=4]: fewer than 1
+    effective rows decide these estimates (this note appears below 60). Their
+    intervals can be too narrow. Try a wider window.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 2 dose_response
+The bands target 95% joint coverage across 3 rows. Use them when you read
+    several rows together. The cautions above apply to the band too.
+## 1 mediation_three_arm
+† Read the caution for this interval.
+    iie: some groups had no variation in the outcome. The interval can be too
+    narrow. Check the counts of events and non-events.
+    Assumptions: iie: Variance for unseen outcomes was added.
+## 1 exposure_ranking_ctmle
+† Read the caution for this interval.
+    X1: about half of the uncertainty of this estimate comes from people so
+    unlikely to get arm 1 that only about 10 of them are expected to get it.
+    The interval can miss. Compare with an estimate for the people who could
+    get either treatment.
+    X1, X2: the smaller arm has as few as 34 effective rows (this note appears
+    below 160). Their intervals can be too narrow. More rows in the smaller
+    arm would help.
+## 1 replicate_survival_brr
+† Read the caution for this interval.
+    ate_regimen[a1 vs a0 @ t=1] and 3 more: about 32 effective clusters decide
+    these estimates (this note appears below 40). With so few, the intervals
+    can be too narrow. Use CoverageStudy to examine the cluster design.
+    a1, a0: About 33 people (5.5%) were so unlikely to follow a1 up to visit 2
+    that only one person is expected to follow it among them. If the effect
+    differs there, this interval can miss. Compare with an estimate for the
+    people who could get either treatment.
+    a0, a1: about half of the uncertainty of these estimates comes from people
+    so unlikely to follow a1 up to visit 4 that only about 6 of them are
+    expected to follow it. The interval can miss. Compare with an estimate for
+    the people who could get either treatment.
+## 1 missing
+† Read the caution for this interval.
+    ate, att, atc and 2 more: the smaller arm has as few as 41 effective rows
+    (this note appears below 160). Their intervals can be too narrow. More
+    rows in the smaller arm would help.
+    ate, ey0: About 13 people (3.1%) were so unlikely to get arm 0 that only
+    one person is expected to get it among them. If the effect differs there,
+    this interval can miss. Compare with an estimate for the people who could
+    get either treatment.
+    att: about half of the uncertainty of this estimate comes from people so
+    unlikely to get arm 0, for the people of arm 1 that only about 6 of them
+    are expected to get it. The interval can miss. Compare with an estimate
+    for the people who could get either treatment.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 projection+strata
+† Read the caution for this interval.
+    cate_projection[(intercept)][V=0.0] and 5 more: the smaller arm, on the
+    rows of V=0.0 has as few as 59 effective rows (this note appears below
+    160). Their intervals can be too narrow. More rows in the smaller arm
+    would help.
+    cate_projection[W1][V=0.0]: cate_projection[W1] has about 25 effective
+    rows (this note appears below 40). Its interval can be too narrow. Compare
+    with an estimate that more rows decide.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 projection+intermediate
+† Read the caution for this interval.
+    cate_projection[(intercept)], cate_projection[W1]: the smaller arm at that
+    intermediate level has about 51 effective rows (this note appears below
+    160). Their intervals can be too narrow. More rows in the smaller arm
+    would help.
+    cate_projection[W1]: about 18 effective rows decide this estimate (this
+    note appears below 40). Its interval can be too narrow. Compare with an
+    estimate that more rows decide.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 optimal_rule+in_sample
+† Read the caution for this interval.
+    ey_optimal_rule[learned rule]: the theory does not establish the error
+    rate of this interval for the value of a learned rule. Treat its
+    uncertainty as exploratory.
+    ey_optimal_rule[learned rule]: the smaller arm has about 75 effective rows
+    (this note appears below 160). Its interval can be too narrow. More rows
+    in the smaller arm would help.
+## 1 clustered
+† Read the caution for this interval.
+    ate, att, atc and 2 more: the smaller arm has as few as 113 effective rows
+    (this note appears below 160). Their intervals can be too narrow. More
+    rows in the smaller arm would help.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 drtmle+missing+multi_arm
+† Read the caution for this interval.
+    ate[low vs high], ate[medium vs high], ey[high] and 2 more: the targeting
+    step did not finish. The interval can miss. Check this step before you use
+    the interval.
+    ate[low vs high], ate[medium vs high], ey[high] and 2 more: the smaller
+    arm has as few as 72 effective rows (this note appears below 160). Their
+    intervals can be too narrow. More rows in the smaller arm would help.
+    Assumptions: The interval needs both the outcome model and the treatment,
+    missingness or censoring model to be close to right.
+## 1 drtmle+missing_treatment+multi_arm
+† Read the caution for this interval.
+    ate[low vs high], ate[medium vs high], ey[high] and 2 more: the targeting
+    step did not finish. The interval can miss. Check this step before you use
+    the interval.
+    ate[low vs high], ate[medium vs high], ey[high] and 2 more: the smaller
+    arm among rows with a recorded treatment has about 60 effective rows (this
+    note appears below 160). Their intervals can be too narrow. More rows in
+    the smaller arm would help.
+    Assumptions: The interval needs both the outcome model and the treatment,
+    missingness or censoring model to be close to right.
+## 1 rr+missing
+† Read the caution for this interval.
+    rr: the smaller arm has about 43 effective rows (this note appears below
+    160). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+## 1 ltmle_jackknife_cross_fitted
+† Read the caution for this interval.
+    never: about half of the uncertainty of these estimates comes from people
+    so unlikely to follow never up to visit 2 that only about 12 of them are
+    expected to follow it. The interval can miss. Compare with an estimate for
+    the people who could get either treatment.
+## 1 or
+† Read the caution for this interval.
+    or: the smaller arm has about 111 effective rows (this note appears below
+    160). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+    To test an interval on data like yours, run result.check_interval().
+## 1 ctmle_oat_stack
+† Read the caution for this interval.
+    ate: the smaller arm has about 147 effective rows (this note appears below
+    160). Its interval can be too narrow. More rows in the smaller arm would
+    help.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+## 1 few_clusters
+† Read the caution for this interval.
+    ate, att, atc and 2 more: a few observations carry most of the variance.
+    The interval can be too narrow. Use CoverageStudy to examine rare large
+    outcomes.
+    ate, att, atc and 2 more: the smaller arm has as few as 10 effective rows
+    (this note appears below 160). Their intervals can be too narrow. More
+    rows in the smaller arm would help.
+    ate, att, atc and 1 more: about half of the uncertainty of these estimates
+    comes from people so unlikely to get arm 0, for the people of arm 1 that
+    only about 2 of them are expected to get it. The interval can miss.
+    Compare with an estimate for the people who could get either treatment.
+    Assumptions: No outcome bounds were declared. Unseen extreme values can
+    make the interval miss.
+## 1 competing
+† Read the caution for this interval.
+    always, never: plan always has as few as 3 events (this note appears below
+    10). With so few, the intervals can be too narrow. Check the counts of
+    events and non-events.
+    always: About 10 people (2.5%) were so unlikely to follow always up to
+    visit 2 that only one person is expected to follow it among them. If the
+    effect differs there, this interval can miss. Compare with an estimate for
+    the people who could get either treatment.
+    never: about half of the uncertainty of these estimates comes from people
+    so unlikely to follow never up to visit 2 that only about 8 of them are
+    expected to follow it. The interval can miss. Compare with an estimate for
+    the people who could get either treatment.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+## 1 shift+tuned+strata
+† Read the caution for this interval.
+    ey_policy[tuned, stratum caps] and 8 more: the targeting step did not
+    finish. The interval can miss. Check this step before you use the
+    interval.
+    Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment.
+## 1 ltmle_tuned_repeats
+Assumptions: Overlap and the effect of the limits could not be checked for
+    this kind of treatment. The effect of the limits could not be checked.

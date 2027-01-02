@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: the switch is reviewed and repaired, waiting for its second reading; statistical
+status: the switch is read twice, one fault and ten outdated tests left; then the join with main; statistical
 owner: local builds (build)
-next: second reading of the repair, branch codex/x413-switch at 5e56e586; then the join with main, the 28 notebooks and the whole suite
+next: finish the two points of [the second reading](switch-review-2.md), join with main, rerun the notebooks and the full suite, then the pull request
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: second reading of the repair, branch codex/x413-switch at 5e56e586; then t
 - 2027-01-02: the switch (b37aa71d) is [reviewed](switch-review.md). All 813 compared numbers are equal. Four blockers: groups named by an inner number, four places that lose a finding, three untrue texts and one caution without ground, and far too long notes for curves.
 - 2027-01-02: [Repaired](switch-repair-report.md) at 5e56e586 after the [review](switch-review.md): the cautions use the names of the user, none is lost in the four places found, and the longest block went from 142 to 23 lines. All 813 compared numbers are equal.
 - 2027-01-02: from X403 (cleverly-tmle PR 1408, 23fa09e1): a fit of two or more splits shows `result.repeats[r]` as a point and a spread. Code and tests that need a split's interval, curve, variance or label read `_repeats`, and `_node_fits` for blip nodes; git shows no conflict for a missed reader. Left to this row: `tests/studies/curve_levels_replay.py:368` omits the fit scope from the label it expects, so X316's replay stops on main. No number depends on it.
+- 2027-01-02: [Second reading of the switch](switch-review-2.md): all 813 numbers equal, the four blockers repaired. A † without a note and ten outdated tests are left.
