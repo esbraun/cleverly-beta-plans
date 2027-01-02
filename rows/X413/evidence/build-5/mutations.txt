@@ -1,0 +1,12 @@
+s/w \* h,/w * 1,/
+E   assert [3.23, 3.26] == [1.06, 1.29]
+FAILED tests/unit/test_cautions.py::test_score_limit_readings[bounds1] - asse...
+1 failed, 1 passed, 95 deselected in 1.35s
+s/g\[:, col\], gb/gb[:, col], gb/
+E   assert [0.0, 0.0] == [1.06, 1.29]
+FAILED tests/unit/test_cautions.py::test_score_limit_readings[bounds1] - asse...
+1 failed, 1 passed, 95 deselected in 0.60s
+s/back = np.linalg.inv(loading.jacobian)/back = axes[index].back @ np.linalg.inv(loading.jacobian)/
+E   assert [1.0, 1.08] == [0.17, 0.18]
+FAILED tests/unit/test_cautions.py::test_score_limit_readings[bounds1] - asse...
+1 failed, 1 passed, 95 deselected in 0.64s

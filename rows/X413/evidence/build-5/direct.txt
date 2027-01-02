@@ -1,0 +1,9 @@
+riesz:direct-ate 1
+riesz:direct-rr 1
+riesz:direct-or 1
+riesz:direct-mar 1
+riesz:direct-mtp 1
+riesz:direct-saturated 1
+riesz:direct-fixed-dictionary 1
+riesz:direct-appendix-tuning 1
+riesz:direct-repeats 1
