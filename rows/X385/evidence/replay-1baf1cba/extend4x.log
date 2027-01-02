@@ -1,0 +1,401 @@
+base/src/cleverly/__init__.py
+3 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+1 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+0 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+3 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+1 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+2 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+3 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+0 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+1 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+0 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+3 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+1 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+0 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+2 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+2 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+2 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+0 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+0 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+2 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+0 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+0 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+3 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+3 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+1 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+3 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+1 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+3 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+2 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+2 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+1 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+1 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+2 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+1 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+2 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+2 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+2 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+0 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+3 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+2 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+0 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+2 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+1 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+3 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+1 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+3 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 1309
+1 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 1309
+0 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 1380
+2 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 1380
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 2209
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 2280
+3 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 4109
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 2209
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 2280
+0 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 4180
+1 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 4109
+2 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 4180
+3 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 6509
+1 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 6509
+0 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 6580
+2 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 6580
+3 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 8909
+1 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 8909
+0 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 8980
+2 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 8980
+3 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 12409
+1 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 12409
+0 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 12480
+2 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 12480
+3 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 16009
+0 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 16080
+1 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 16009
+2 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 16080
+3 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 19609
+1 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 19609
+0 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 19680
+2 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 19680
+3 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 23209
+1 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 23209
+0 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 23280
+2 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 23280
+3 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 26809
+1 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 26809
+0 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 26880
+2 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 26880
+0 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 28580
+3 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 28509
+2 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 28580
+1 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 28509
+base/src/cleverly/__init__.py
+3 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+0 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+2 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+1 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+3 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+3 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+0 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+1 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+2 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+1 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+3 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+0 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+2 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+3 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+1 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+0 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+1 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+0 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+3 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+3 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+0 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+2 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+1 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+0 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+1 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+3 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+0 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+1 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+3 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+0 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+2 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+3 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+3 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+2 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+2 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+2 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+1 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+3 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+1 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+0 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+2 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+1 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 0
+3 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+0 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+2 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 0
+3 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 0
+2 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 0
+0 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 0
+1 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 0
+1 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 0
+2 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 0
+3 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 0
+1 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 0
+0 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 0
+2 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 0
+3 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 0
+1 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 0
+3 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 0
+2 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 0
+1 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 0
+0 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 0
+2 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 0
+2 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 0
+3 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 0
+0 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 0
+1 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 0
+0 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 0
+2 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 0
+1 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 0
+3 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 0
+1 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 0
+0 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 0
+2 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 0
+3 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 0
+0 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 0
+0 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 0
+2 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 0
+3 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 0
+2 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 0
+3 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 0
+base/src/cleverly/__init__.py
+0 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+2 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+1 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+3 ["sequential-baselines", true, "g_ice", "ey_regimen[treat_all]"] draws so far 0
+0 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["learned-rule-intermediate", true, "cde_z1", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+0 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+3 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+2 ["canonical-stratified-incremental-msm", true, "stratified_incremental", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+0 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+1 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+3 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+2 ["incremental-interventions", true, "binary_incremental_odds", "ate_ipsi[odds x0.5 vs natural course]"] draws so far 0
+0 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+1 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+3 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+2 ["canonical-stratified-incremental-msm", false, "interval_calibration", "v0_ate_x05__correctly_specified"] draws so far 0
+1 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["learned-rule-strata", true, "binary_steep_weighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["learned-rule-strata", true, "unweighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+0 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+1 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+1 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+0 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+3 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+3 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+1 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+2 ["learned-rule-strata", true, "weighted", "ey_learned_rule[learned rule]"] draws so far 0
+1 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+2 ["learned-rule-arms", false, "interval_calibration", "three_arms__declared"] draws so far 0
+1 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+3 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+1 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+3 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+2 ["learned-rule-contrast", false, "conservative_coverage", "misspecified_limit_fold_evaluated_contrast_0__declared"] draws so far 0
+3 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+2 ["categorical-incremental", false, "interval_calibration", "point_contrast_t_a__correctly_specified"] draws so far 0
+3 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+2 ["longitudinal-incremental", false, "simultaneous_coverage", "nine_tilts__simultaneous_band"] draws so far 0
+2 ["incremental-interventions", false, "interval_calibration", "contrast__correctly_specified"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S1_value_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S2_value_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S4_all_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S5_z0_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S6_natural_lower__declared"] draws so far 0
+1 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+0 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+0 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+1 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S7_optimal_lower__declared"] draws so far 0
+3 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+0 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 0
+3 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+1 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 0
+0 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 0
+3 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 0
+2 ["learned-rule-optimal-compositions", true, "weighted", "ey_optimal_rule[learned rule]"] draws so far 0
+0 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 0
+3 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 0
+0 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 0
+1 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 0
+2 ["learned-rule-in-sample", false, "interval_calibration", "misspecified_limit__declared"] draws so far 0
+3 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 0
+1 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 0
+2 ["learned-rule-in-sample", false, "interval_calibration", "non_exceptional__declared"] draws so far 0
+0 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 0
+3 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 0
+2 ["learned-rule-ovb-limits", false, "interval_calibration", "S3_value_lower__declared"] draws so far 0
+3 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 0
+2 ["in-sample-design-width", false, "names_width", "learned_rule"] draws so far 0
+1 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 0
+0 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 0
+2 ["learned-rule-optimal-compositions", false, "interval_calibration", "contrast_1__declared"] draws so far 0
+1 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 0
+0 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 0
+2 ["learned-rule-optimal-compositions", false, "interval_calibration", "weighted__declared"] draws so far 0
+1 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 0
+3 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 0
+2 ["learned-rule-in-sample", true, "misspecified_limit", "ey_learned_rule[learned rule]"] draws so far 0
+0 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 0
+1 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 0
+3 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 0
+2 ["learned-rule-strata", false, "interval_calibration", "binary_steep_all__declared"] draws so far 0
+0 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 0
+1 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 0
+3 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 0
+2 ["learned-rule-strata", false, "interval_calibration", "binary_steep_weighted_all__declared"] draws so far 0
+0 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 0
+0 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 0
+1 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 0
+3 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 0
+2 ["learned-rule-strata", false, "interval_calibration", "unweighted_all__declared"] draws so far 0
+3 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 0
+1 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 0
+2 ["learned-rule-strata", false, "interval_calibration", "weighted_all__declared"] draws so far 0
+1 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 0
+2 ["learned-rule-learners", false, "interval_calibration", "blip__declared"] draws so far 0
+0 ["longitudinal-repeated-crossfit", false, "simultaneous_coverage", "i_ipsi__simultaneous_band"] draws so far 2
+3 ["longitudinal-repeated-crossfit", false, "simultaneous_coverage", "i_ipsi__simultaneous_band"] draws so far 5
+1 ["longitudinal-repeated-crossfit", false, "simultaneous_coverage", "i_ipsi__simultaneous_band"] draws so far 5
+2 ["longitudinal-repeated-crossfit", false, "simultaneous_coverage", "i_ipsi__simultaneous_band"] draws so far 13
+codes [0, 0, 0, 0] saved 174200
+STOPS 8
+{"study": "few-cluster-arm-means-cross-fitted-ltmle", "stage": "few-cluster-arm-means-cross-fitted-ltmle-0 pair", "error": "('[\"few-cluster-arm-means-cross-fitted-ltmle\", true, 94, [[\"arm_means_equal40_j10\", \"ey_regimen[treat then continue if l2 positive]\"]]]', 'AssertionError Class A rows differ')"}
+{"study": "few-cluster-cross-fitted-ltmle", "stage": "few-cluster-cross-fitted-ltmle-400 pair", "error": "('[\"few-cluster-cross-fitted-ltmle\", true, 667, [[\"few_equal_j20\", \"ey_regimen[treat then continue if l2 positive]\"]]]', 'AssertionError Class A rows differ')"}
+{"study": "few-cluster-floor-cross-fitted-ltmle", "stage": "few-cluster-floor-cross-fitted-ltmle-0 pair", "error": "('[\"few-cluster-floor-cross-fitted-ltmle\", true, 14, [[\"floor_equal40_j10\", \"ey_regimen[treat then continue if l2 positive]\"]]]', 'AssertionError Class A rows differ')"}
+{"study": "learned-rule-ep", "stage": "review", "error": "moved to the second run by the reviewer for its price"}
+{"study": "learned-rule-ep-declared", "stage": "review", "error": "moved to the second run by the reviewer for its price"}
+{"study": "learned-rule-fold-covariance", "stage": "learned-rule-fold-covariance-0 screen", "error": "('[\"learned-rule-fold-covariance\", true, 350, [[\"exceptional\", \"ey_learned_rule[learned rule]\"]]]', 'RuntimeError a non-finite estimate or standard error (rule L4): ParameterEstimate(ey_learned_rule[learned rule]=0.564 (no interval), experimental, one-sided rule)')"}
+{"study": "learned-rule-optimal-regret", "stage": "learned-rule-optimal-regret-0 screen", "error": "('[\"learned-rule-optimal-regret\", false, 195, [[\"regret_limits\", \"small_constant_effect__all\"], [\"regret_limits\", \"small_constant_effect__none\"], [\"regret_limits\", \"small_constant_effect__value\"]]]', 'RuntimeError a non-finite estimate or standard error (rule L4): ParameterEstimate(ey_optimal_rule[learned rule]=0.582 (no interval), experimental, one-sided rule)')"}
+{"study": "thin-node-supplement", "stage": "reduce", "error": "RuntimeError(\"known gates need review [('thin-node-supplement', 'thin_node_supplement', 'light__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'light__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_low__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_low__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_zero__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_zero__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__one_cut'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__share_cuts')]\")"}

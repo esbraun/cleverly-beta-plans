@@ -1,0 +1,114 @@
+base/src/cleverly/__init__.py
+COMPLETE canonical-stratified-incremental-msm-0 1200 1
+COMPLETE longitudinal-repeated-crossfit-0 2800 0
+COMPLETE learned-rule-cvtmle-0 3200 1
+COMPLETE learned-rule-cvtmle-boundary-0 800 1
+COMPLETE learned-regimen-fold-covariance-0 10800 82
+COMPLETE learned-rule-compositions-0 3200 1
+COMPLETE learned-rule-split-mean-0 1600 0
+COMPLETE learned-rule-learners-0 2400 0
+COMPLETE learned-rule-strata-0 4400 114
+COMPLETE learned-rule-stacked-0 2400 0
+COMPLETE learned-rule-in-sample-0 2400 400
+COMPLETE learned-rule-contrast-0 1600 0
+COMPLETE learned-rule-arms-0 1600 0
+COMPLETE learned-rule-optimal-value-0 2000 16
+COMPLETE learned-rule-intermediate-0 1600 0
+COMPLETE learned-rule-optimal-compositions-0 4400 19
+COMPLETE learned-rule-contrast-comparators-0 1600 0
+COMPLETE learned-regimen-ltmle-0 2400 1
+COMPLETE learned-regimen-ltmle-three-node-0 2400 0
+COMPLETE learned-regimen-ltmle-three-node-adaptive-0 800 0
+COMPLETE projection-thin-cells-0 3600 153
+COMPLETE replicate-thin-projections-0 400 0
+COMPLETE working-model-few-events-0 7200 0
+COMPLETE hazard-msm-0 6400 0
+COMPLETE hazard-multinode-0 1200 0
+COMPLETE incremental-interventions-0 5200 0
+COMPLETE stochastic-categorical-ltmle-0 400 0
+COMPLETE longitudinal-mtp-0 800 0
+COMPLETE longitudinal-sdr-0 1200 0
+COMPLETE longitudinal-sdr-400 400 2
+COMPLETE longitudinal-sdr-800 200 0
+COMPLETE longitudinal-incremental-0 6400 0
+COMPLETE longitudinal-incremental-dropout-0 3600 0
+COMPLETE categorical-incremental-0 6400 0
+COMPLETE longitudinal-msm-0 5200 0
+COMPLETE cross-fitted-longitudinal-msm-0 6400 0
+COMPLETE canonical-ltmle-survival-0 800 2
+COMPLETE canonical-ltmle-survival-400 800 3
+COMPLETE canonical-ltmle-survival-800 400 0
+COMPLETE canonical-ltmle-survival-1200 400 0
+COMPLETE canonical-ltmle-survival-crossfit-0 800 2
+COMPLETE canonical-ltmle-survival-crossfit-400 800 3
+COMPLETE canonical-ltmle-survival-crossfit-800 400 0
+COMPLETE canonical-ltmle-survival-crossfit-1200 400 0
+COMPLETE canonical-ltmle-competing-0 800 2
+COMPLETE canonical-ltmle-competing-400 800 5
+COMPLETE canonical-ltmle-competing-800 800 4
+COMPLETE canonical-ltmle-competing-1200 800 4
+COMPLETE canonical-ltmle-competing-crossfit-0 400 1
+COMPLETE canonical-ltmle-competing-crossfit-400 400 0
+COMPLETE canonical-ltmle-competing-crossfit-800 400 1
+COMPLETE canonical-ltmle-competing-crossfit-1200 400 0
+COMPLETE longitudinal-repeated-outcome-0 2800 78
+COMPLETE longitudinal-repeated-outcome-400 2800 78
+COMPLETE longitudinal-repeated-outcome-800 2800 82
+COMPLETE longitudinal-repeated-outcome-1200 2200 58
+COMPLETE longitudinal-repeated-outcome-1600 1200 19
+COMPLETE longitudinal-repeated-outcome-2000 400 0
+COMPLETE longitudinal-repeated-ipsi-0 4400 0
+COMPLETE longitudinal-repeated-sdr-0 2400 79
+COMPLETE longitudinal-repeated-sdr-400 2400 70
+COMPLETE longitudinal-repeated-sdr-800 1400 50
+COMPLETE longitudinal-repeated-sdr-1200 400 18
+COMPLETE longitudinal-repeated-sdr-1600 400 18
+COMPLETE long-horizon-ltmle-0 800 0
+COMPLETE thin-node-supplement-0 4000 3033
+COMPLETE thin-node-supplement-400 4000 3099
+COMPLETE thin-node-supplement-800 3600 2871
+COMPLETE thin-node-supplement-1200 3200 2641
+COMPLETE thin-node-supplement-1600 3200 2658
+COMPLETE thin-node-supplement-2000 3200 2676
+COMPLETE thin-node-supplement-2400 800 622
+COMPLETE thin-node-supplement-2800 800 618
+COMPLETE thin-node-supplement-3200 800 623
+COMPLETE thin-node-supplement-3600 800 623
+COMPLETE thin-node-supplement-4000 400 318
+COMPLETE thin-node-supplement-4400 400 324
+COMPLETE thin-node-supplement-4800 400 317
+COMPLETE thin-node-supplement-5200 400 294
+COMPLETE thin-node-supplement-5600 400 321
+COMPLETE point-treatment-survival-policies-0 400 0
+COMPLETE point-treatment-survival-policies-400 400 0
+COMPLETE point-treatment-survival-policies-800 400 1
+COMPLETE point-treatment-survival-policies-1200 400 0
+COMPLETE riesz-regimen-0 400 1
+COMPLETE riesz-regimen-400 400 1
+COMPLETE riesz-regimen-800 400 0
+COMPLETE riesz-regimen-1200 400 1
+COMPLETE riesz-regimen-1600 400 1
+COMPLETE riesz-regimen-2000 400 1
+COMPLETE riesz-regimen-2400 400 2
+COMPLETE riesz-regimen-2800 400 4
+COMPLETE in-sample-design-width-0 400 0
+COMPLETE sequential-baselines-0 5200 0
+COMPLETE learned-rule-ovb-limits-0 7200 5
+COMPLETE default-simultaneous-bands-0 1600 0
+COMPLETE default-simultaneous-bands-400 800 0
+COMPLETE default-simultaneous-bands-800 800 1
+COMPLETE default-simultaneous-bands-1200 800 1
+COMPLETE default-simultaneous-bands-1600 800 1
+COMPLETE default-simultaneous-bands-2000 800 0
+STUDY STOP {"study": "thin-node-supplement", "stage": "reduce", "error": "RuntimeError(\"known gates need review [('thin-node-supplement', 'thin_node_supplement', 'light__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'light__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_low__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_low__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_zero__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_zero__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__one_cut'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__share_cuts')]\")"}
+base/src/cleverly/__init__.py
+STOPS 8
+{"study": "few-cluster-arm-means-cross-fitted-ltmle", "stage": "few-cluster-arm-means-cross-fitted-ltmle-0 pair", "error": "('[\"few-cluster-arm-means-cross-fitted-ltmle\", true, 94, [[\"arm_means_equal40_j10\", \"ey_regimen[treat then continue if l2 positive]\"]]]', 'AssertionError Class A rows differ')"}
+{"study": "few-cluster-cross-fitted-ltmle", "stage": "few-cluster-cross-fitted-ltmle-400 pair", "error": "('[\"few-cluster-cross-fitted-ltmle\", true, 667, [[\"few_equal_j20\", \"ey_regimen[treat then continue if l2 positive]\"]]]', 'AssertionError Class A rows differ')"}
+{"study": "few-cluster-floor-cross-fitted-ltmle", "stage": "few-cluster-floor-cross-fitted-ltmle-0 pair", "error": "('[\"few-cluster-floor-cross-fitted-ltmle\", true, 14, [[\"floor_equal40_j10\", \"ey_regimen[treat then continue if l2 positive]\"]]]', 'AssertionError Class A rows differ')"}
+{"study": "learned-rule-ep", "stage": "review", "error": "moved to the second run by the reviewer for its price"}
+{"study": "learned-rule-ep-declared", "stage": "review", "error": "moved to the second run by the reviewer for its price"}
+{"study": "learned-rule-fold-covariance", "stage": "learned-rule-fold-covariance-0 screen", "error": "('[\"learned-rule-fold-covariance\", true, 350, [[\"exceptional\", \"ey_learned_rule[learned rule]\"]]]', 'RuntimeError a non-finite estimate or standard error (rule L4): ParameterEstimate(ey_learned_rule[learned rule]=0.564 (no interval), experimental, one-sided rule)')"}
+{"study": "learned-rule-optimal-regret", "stage": "learned-rule-optimal-regret-0 screen", "error": "('[\"learned-rule-optimal-regret\", false, 195, [[\"regret_limits\", \"small_constant_effect__all\"], [\"regret_limits\", \"small_constant_effect__none\"], [\"regret_limits\", \"small_constant_effect__value\"]]]', 'RuntimeError a non-finite estimate or standard error (rule L4): ParameterEstimate(ey_optimal_rule[learned rule]=0.582 (no interval), experimental, one-sided rule)')"}
+{"study": "thin-node-supplement", "stage": "reduce", "error": "RuntimeError(\"known gates need review [('thin-node-supplement', 'thin_node_supplement', 'light__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'light__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_mid__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_high__t3__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'rare_low__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_low__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_zero__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'rare_zero__t3__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'unequal__t1__one_cut'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__rule'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__binomial'), ('thin-node-supplement', 'thin_node_supplement', 'swapped__t1__share_cuts')]\")"}
+exit 0
