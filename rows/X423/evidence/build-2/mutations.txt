@@ -1,0 +1,18 @@
+_rule_state thresholds / factor detected test_zero_mass_when_each_fold_is_targeted {'weighted': False}
+restored, passed
+FreeBasis.direction step / np.sqrt(score_factor) detected test_joint_walk_with_zero_weight_rows {'algorithm': 'one_step', 'cap': 2}
+restored, passed
+_solve_one_step_free basis.direction(state, score_factor) detected test_joint_walk_with_zero_weight_rows {'algorithm': 'one_step', 'cap': 100}
+restored, passed
+_solve_fluctuation_bounded basis.direction(state, score_factor) detected test_joint_walk_with_zero_weight_rows {'algorithm': 'iterative', 'cap': 100}
+restored, passed
+_rule_state _unit_weights(inputs.weights, stop) detected test_hazard_walk_with_zero_weight_rows {'model': False, 'cap': 100}
+restored, passed
+_TermRule.judge _unit_weights(weights, self._stop) detected test_hazard_walk_with_zero_weight_rows {'model': True, 'cap': 100}
+restored, passed
+walk_curve curves[..., stop.positive] * stop.share detected test_hazard_walk_with_zero_weight_rows {'model': False, 'cap': 2}
+restored, passed
+walk_curve curves[..., stop.positive] * stop.share detected test_hazard_walk_with_zero_weight_rows {'model': True, 'cap': 2}
+restored, passed
+_TermRule.__init__ flat @ flat.T / count detected test_hazard_walk_with_zero_weight_rows {'model': True, 'cap': 2}
+restored, passed
