@@ -52,3 +52,12 @@ nobody tests, so the money goes into findings 1 to 3. The docs must say "within 
 
 I did not time on the calibration machine, run the engine captures or check every cited scikit-learn line. Weighted fits are outside
 the plan's claim.
+
+## Second reading, rev 2
+
+VERDICT: clear. 0 blockers, 0 majors, 0 minors open. Read at plans 0c834336, changed parts only.
+
+All six findings are met. The one-hot tests (557, 643 and 169 rows), the long mid cell and test (90,000 and 60,001 rows) and the rare mid
+test (11,003 rows) are in the lists. The new row counts clash with nothing. The gate now has 25, 17 and 19 designs, 61 in all, and its
+promise reads "within a factor of 1.5 on the tested designs". The projection is 9.54 hours and about USD 3.83.
+One note for the builder: take the library pin and the line anchors from the merged cost change, not from b5160acf.
