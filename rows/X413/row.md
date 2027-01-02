@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: joined with PRs 1422 to 1424, study committed, waits for one notebook and the last half of the suite; statistical
+status: pull request 1431 in CI; statistical
 owner: local builds (build)
-next: short independent reading of the last join, then open the pull request, merge after cleverly-tmle PR 1423
+next: merge cleverly-tmle PR 1431 on green, after PRs 1423, 1425 and 1430, then close
 ---
 
 ## Log
@@ -36,3 +36,4 @@ next: short independent reading of the last join, then open the pull request, me
 - 2027-01-02: The join at 35cd5d74 is read and clear. The 25 old tests are [repaired](main-join-repair-report.md) at 082ae397. No finding was lost.
 - 2027-01-02: Joined with cleverly-tmle PRs 1422, 1423 and 1424 (f32ca9d0). All 813 numbers equal PR 1423's head. An allowance for missing outcomes alone gives no caution, tested with a mutation. A mean that X387 restores carries `few_events`; a coefficient that X401 withholds carries none. None of the six notebooks that the joined repairs could move did.
 - 2027-01-02: `caution_counts` is committed with its evidence page, and a test recomputes every gate. The [first 100 samples per law](evidence/counts/replay100.txt) on the final code: the caution fires on the same intervals in all 11,100 readings. In the law `rule` 52 samples now show an interval that was withheld. All 52 cover and carry a caution.
+- 2027-01-02: [Last readings](last-join-reading.md): eleven faults in the cautions, none in a number, all repaired and read. PR 1431 is open at f861bb2e.
