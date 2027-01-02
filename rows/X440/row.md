@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Let the overlap report read a g-formula plan that tilts and has no policy](scope.md)
-status: reviewed, 1 major, back for repair; statistical
+status: repaired, joined with main 283c6af0, waiting for independent review; statistical
 owner: local builds (build)
-next: drop the inference boundary as the review says, then a reading of the repair and the pull request
+next: read the repair at f488cb54, then the pull request
 ---
 
 ## Log
@@ -11,3 +11,4 @@ next: drop the inference boundary as the review says, then a reading of the repa
 - 2027-01-02: X440 opened.
 - 2027-01-02: [Built](build-report.md): the overlap report reads plans that only tilt the odds. Intervals, labels and warnings stay as they were, guarded by a mutation.
 - 2027-01-02: [independent review](independent-review.md) of 06d13280: the report is right, 1 major. The build kept an older wrong interval: a contrast with a tilted plan has a standard error up to 27 times too large, because the tilt is read as everyone's own treatment. Ranked S2, from S3.
+- 2027-01-02: [Repaired](build-report.md#after-the-review): the tilted densities enter the variance record, the cluster counts stay as on main. In 3,000 samples at 720 and at 2,880 rows the tilt contrasts cover 94.6 to 95.2%, like the untilted ones of the same samples.

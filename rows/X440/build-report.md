@@ -162,3 +162,34 @@ when merging. None changes _run_gformula in this comparison.
 - No full suite, external inventory build, complete memory grid or study
   rerun. The matrix exercises one subset refuter and representative
   combinations. The continuous-time boundary was checked in source.
+
+## After the review
+
+The review found that the contrast of two plans compared the observed arm where a plan draws by a tilt. That
+inflated the variance of `other vs q`, and two different tilts could read as the same plan. Repaired on
+the build branch, which also holds main 283c6af0.
+
+- The densities of a tilted visit now go into the variance record (`record_fits` in `longitudinal/estimator.py`). Cluster
+  counts, degrees of freedom, status and support keep main's view of the plan: 24 clusters with eight on the fixed arm
+  count 8 with 6 degrees of freedom, for the level and for both contrasts
+  (`test_fixed_arm_before_tilt_counts_its_clusters`, which fails on the first version of this repair).
+- On the review's law the standard errors fall from 0.342 and 0.553 to 0.0129 and 0.0278. Points and curves do not move.
+  22 fits with 39 estimates agree with main and with the earlier head on every route this row calls unchanged.
+- **Coverage.** A first run covered 371 of 400. The larger run had its rule fixed beforehand: 3,000 samples each at 720 and
+  2,880 rows, seed 681925147, independent rows. It passed.
+
+| n | contrast | coverage % [exact 99%] | below / above truth | mean SE / SD |
+| ---: | --- | --- | ---: | ---: |
+| 720 | other − q | 95.20 [94.10, 96.15] | 64 / 80 | 0.983 ± 0.013 |
+| 720 | always − q | 94.90 [93.78, 95.88] | 85 / 68 | 0.975 ± 0.013 |
+| 720 | other − always, no tilt | 95.30 [94.21, 96.24] | 76 / 65 | 0.987 ± 0.013 |
+| 2,880 | other − q | 94.83 [93.70, 95.82] | 63 / 92 | 1.011 ± 0.013 |
+| 2,880 | always − q | 94.63 [93.48, 95.64] | 89 / 72 | 0.984 ± 0.013 |
+| 2,880 | other − always, no tilt | 95.00 [93.88, 95.97] | 74 / 76 | 0.988 ± 0.013 |
+
+- The term for the fitted treatment probabilities is in the curve at both visits. Its derivative was checked against
+  central differences over all 16 histories of one sample: the largest discrepancy is 6.4e-12.
+- Tests after the join: 3,256 passed in 41 files that name the estimator, the hidden variance or the cluster count. Three
+  memory-guard cases stopped for lack of free memory and pass when run alone. Static tier: 12,464 passed, with the 15 failures
+  this checkout shows on main too.
+- Plans that mix a fixed visit with a tilt in `LTMLE` and `IPSI`, or with a known policy, count all clusters. That is row X444.
