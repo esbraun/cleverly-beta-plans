@@ -1,0 +1,326 @@
+plan-a1-rev7.md rev 7.1 --final; frozen sha256 13eb712f8ca084bdb047545756a0bacb88c537aa9e439090cce6c463ac754a81; sealed sha256 ef902f3b11fa48716589a7f256d886bb96d311140cc8c67b8f95be5a83f61209; 160 sealed cells from retained windows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]; state table 0720a3e4413f271fb36628344f41ac2521e71c6c7fe4b4f043a1760c061447e4; gate: adjusted and raw medians must both fall inside 1.5x (R10-m6)
+  sealed cell sealed|bracket|lasso|classification|bracket|n2400|s110-0-0-30|pi0.0972|L-|k1 k 1 (classification|bracket|n2400|s110-0-0-30|pi0.0972|L-): windows [3, 14, 23], raw cpu [1.4059, 1.4123, 1.4141], adjusted [1.3977, 1.4078, 1.4138]; median adjusted 1.4078, raw 1.4123
+  sealed cell sealed|bracket|lasso|classification|bracket|n2400|s110-0-0-30|pi0.1458|L-|k1 k 1 (classification|bracket|n2400|s110-0-0-30|pi0.1458|L-): windows [4, 14, 16], raw cpu [1.0677, 1.0678, 1.0639], adjusted [1.0665, 1.0644, 1.0689]; median adjusted 1.0665, raw 1.0677
+  sealed cell sealed|bracket|lasso|classification|bracket|n2400|s110-0-0-30|pi0.175|L-|k1 k 1 (classification|bracket|n2400|s110-0-0-30|pi0.175|L-): windows [6, 10, 21], raw cpu [1.0695, 1.0738, 1.1491], adjusted [1.0721, 1.0757, 1.1407]; median adjusted 1.0757, raw 1.0738
+  sealed cell sealed|bracket|lasso|classification|bracket|n2400|s110-0-0-30|pi0.2625|L-|k1 k 1 (classification|bracket|n2400|s110-0-0-30|pi0.2625|L-): windows [3, 10, 16], raw cpu [1.0254, 1.0319, 1.0272], adjusted [1.0194, 1.0338, 1.032]; median adjusted 1.0320, raw 1.0272
+  sealed cell sealed|bracket|lasso|classification|bracket|n3600|s110-0-0-30|pi0.1296|L-|k1 k 1 (classification|bracket|n3600|s110-0-0-30|pi0.1296|L-): windows [6, 15, 17], raw cpu [1.6387, 1.6248, 1.627], adjusted [1.6428, 1.6301, 1.627]; median adjusted 1.6301, raw 1.6270
+  sealed cell sealed|bracket|lasso|classification|bracket|n3600|s110-0-0-30|pi0.1944|L-|k1 k 1 (classification|bracket|n3600|s110-0-0-30|pi0.1944|L-): windows [7, 13, 16], raw cpu [1.5367, 1.5468, 1.5439], adjusted [1.539, 1.5423, 1.551]; median adjusted 1.5423, raw 1.5439
+  sealed cell sealed|bracket|lasso|classification|bracket|n3600|s110-0-0-30|pi0.2333|L-|k1 k 1 (classification|bracket|n3600|s110-0-0-30|pi0.2333|L-): windows [6, 12, 21], raw cpu [1.6288, 1.6874, 1.627], adjusted [1.6328, 1.6846, 1.6151]; median adjusted 1.6328, raw 1.6288
+  sealed cell sealed|bracket|lasso|classification|bracket|n3600|s110-0-0-30|pi0.35|L-|k1 k 1 (classification|bracket|n3600|s110-0-0-30|pi0.35|L-): windows [4, 12, 17], raw cpu [1.6139, 1.671, 1.5683], adjusted [1.612, 1.6682, 1.5683]; median adjusted 1.6120, raw 1.6139
+  sealed cell sealed|bracket|lasso|classification|bracket|n6500|s110-0-0-30|pi0.1795|L-|k1 k 1 (classification|bracket|n6500|s110-0-0-30|pi0.1795|L-): windows [6, 10, 16], raw cpu [2.6365, 2.6518, 2.629], adjusted [2.643, 2.6566, 2.6412]; median adjusted 2.6430, raw 2.6365
+  sealed cell sealed|bracket|lasso|classification|bracket|n6500|s110-0-0-30|pi0.3231|L-|k1 k 1 (classification|bracket|n6500|s110-0-0-30|pi0.3231|L-): windows [1, 11, 18], raw cpu [2.7305, 2.7194, 2.715], adjusted [2.7313, 2.7048, 2.7157]; median adjusted 2.7157, raw 2.7194
+  sealed cell sealed|engine|hist_gradient_boosting|engine|ate_binary_outcome_20k|k1 k 1 (engine|ate_binary_outcome_20k): windows [3, 12, 17], raw cpu [5.5269, 5.6185, 5.5415], adjusted [5.5198, 5.5631, 5.5325]; median adjusted 5.5325, raw 5.5415
+  sealed cell sealed|engine|hist_gradient_boosting|engine|ate_outcome|k1 k 1 (engine|ate_outcome): windows [4, 14, 16], raw cpu [2.9419, 2.8943, 2.9046], adjusted [2.9385, 2.8938, 2.9055]; median adjusted 2.9055, raw 2.9046
+  sealed cell sealed|engine|hist_gradient_boosting|engine|ipsi_outcome_last|k1 k 1 (engine|ipsi_outcome_last): windows [3, 12, 19], raw cpu [2.7499, 2.7692, 2.7475], adjusted [2.7464, 2.7419, 2.7478]; median adjusted 2.7464, raw 2.7499
+  sealed cell sealed|engine|hist_gradient_boosting|engine|ipsi_treatment_first|k1 k 1 (engine|ipsi_treatment_first): windows [1, 11, 21], raw cpu [1.6021, 1.5932, 1.5984], adjusted [1.6021, 1.5927, 1.5971]; median adjusted 1.5971, raw 1.5984
+  sealed cell sealed|engine|hist_gradient_boosting|engine|ipsi_treatment_last|k1 k 1 (engine|ipsi_treatment_last): windows [6, 15, 17], raw cpu [2.7625, 2.7379, 2.7511], adjusted [2.7629, 2.7409, 2.7467]; median adjusted 2.7467, raw 2.7511
+  sealed cell sealed|engine|hist_gradient_boosting|engine|longitudinal_censoring|k1 k 1 (engine|longitudinal_censoring): windows [1, 12, 21], raw cpu [2.8105, 2.8912, 2.8102], adjusted [2.8105, 2.8627, 2.808]; median adjusted 2.8105, raw 2.8105
+  sealed cell sealed|engine|hist_gradient_boosting|engine|rare_survival_censoring|k1 k 1 (engine|rare_survival_censoring): windows [6, 10, 23], raw cpu [0.7076, 0.7076, 0.7072], adjusted [0.7076, 0.7074, 0.7051]; median adjusted 0.7074, raw 0.7076
+  sealed cell sealed|engine|hist_gradient_boosting|engine|rare_survival_hazard|k1 k 1 (engine|rare_survival_hazard): windows [0, 12, 21], raw cpu [0.5703, 0.5841, 0.5712], adjusted [0.5739, 0.5784, 0.5707]; median adjusted 0.5739, raw 0.5712
+  sealed cell sealed|engine|lasso|engine|ate_binary_outcome_20k|k1 k 1 (engine|ate_binary_outcome_20k): windows [5, 8, 23], raw cpu [3.194, 3.1843, 3.1905], adjusted [3.1667, 3.1917, 3.1897]; median adjusted 3.1897, raw 3.1905
+  sealed cell sealed|engine|lasso|engine|ate_outcome|k1 k 1 (engine|ate_outcome): windows [6, 14, 17], raw cpu [0.044, 0.0455, 0.0448], adjusted [0.0441, 0.0453, 0.0448]; median adjusted 0.0448, raw 0.0448
+  sealed cell sealed|engine|lasso|engine|ipsi_outcome_last|k1 k 1 (engine|ipsi_outcome_last): windows [1, 12, 16], raw cpu [1.2809, 1.2884, 1.2806], adjusted [1.2813, 1.2863, 1.2866]; median adjusted 1.2863, raw 1.2809
+  sealed cell sealed|engine|lasso|engine|ipsi_treatment_first|k1 k 1 (engine|ipsi_treatment_first): windows [5, 12, 20], raw cpu [0.7571, 0.7586, 0.7607], adjusted [0.7506, 0.7573, 0.7693]; median adjusted 0.7573, raw 0.7586
+  sealed cell sealed|engine|lasso|engine|ipsi_treatment_last|k1 k 1 (engine|ipsi_treatment_last): windows [2, 12, 18], raw cpu [1.1947, 1.2, 1.192], adjusted [1.1951, 1.1981, 1.1923]; median adjusted 1.1951, raw 1.1947
+  sealed cell sealed|engine|lasso|engine|longitudinal_censoring|k1 k 1 (engine|longitudinal_censoring): windows [5, 11, 17], raw cpu [1.3412, 1.339, 1.3363], adjusted [1.3298, 1.3318, 1.3363]; median adjusted 1.3318, raw 1.3390
+  sealed cell sealed|engine|lasso|engine|rare_survival_censoring|k1 k 1 (engine|rare_survival_censoring): windows [3, 14, 23], raw cpu [0.3605, 0.3581, 0.3527], adjusted [0.3584, 0.3569, 0.3526]; median adjusted 0.3569, raw 0.3581
+  sealed cell sealed|engine|lasso|engine|rare_survival_hazard|k1 k 1 (engine|rare_survival_hazard): windows [2, 15, 18], raw cpu [0.4885, 0.4812, 0.4801], adjusted [0.4887, 0.4828, 0.4802]; median adjusted 0.4828, raw 0.4812
+  sealed cell sealed|engine|random_forest|engine|ate_binary_outcome_20k|k1 k 1 (engine|ate_binary_outcome_20k): windows [4, 14, 18], raw cpu [26.8666, 27.0333, 27.1758], adjusted [26.8999, 26.9286, 27.1879]; median adjusted 26.9286, raw 27.0333
+  sealed cell sealed|engine|random_forest|engine|ate_outcome|k1 k 1 (engine|ate_outcome): windows [5, 14, 23], raw cpu [24.4897, 24.4871, 24.4974], adjusted [24.4598, 24.3923, 24.488]; median adjusted 24.4598, raw 24.4897
+  sealed cell sealed|engine|random_forest|engine|ipsi_outcome_last|k1 k 1 (engine|ipsi_outcome_last): windows [1, 10, 17], raw cpu [9.8348, 9.8383, 9.8425], adjusted [9.8368, 9.8342, 9.8258]; median adjusted 9.8342, raw 9.8383
+  sealed cell sealed|engine|random_forest|engine|ipsi_treatment_first|k1 k 1 (engine|ipsi_treatment_first): windows [2, 15, 18], raw cpu [8.2888, 8.3025, 8.2918], adjusted [8.3029, 8.3256, 8.2955]; median adjusted 8.3029, raw 8.2918
+  sealed cell sealed|engine|random_forest|engine|ipsi_treatment_last|k1 k 1 (engine|ipsi_treatment_last): windows [4, 14, 18], raw cpu [10.2422, 10.2295, 10.2713], adjusted [10.2549, 10.1898, 10.2759]; median adjusted 10.2549, raw 10.2422
+  sealed cell sealed|engine|random_forest|engine|longitudinal_censoring|k1 k 1 (engine|longitudinal_censoring): windows [5, 8, 21], raw cpu [13.1843, 13.1961, 13.1828], adjusted [13.1682, 13.1916, 13.1051]; median adjusted 13.1682, raw 13.1843
+  sealed cell sealed|engine|random_forest|engine|rare_survival_censoring|k1 k 1 (engine|rare_survival_censoring): windows [2, 15, 21], raw cpu [3.8723, 3.8634, 3.8603], adjusted [3.8789, 3.8741, 3.8376]; median adjusted 3.8741, raw 3.8634
+  sealed cell sealed|engine|random_forest|engine|rare_survival_hazard|k1 k 1 (engine|rare_survival_hazard): windows [4, 11, 18], raw cpu [1.1018, 1.1051, 1.1034], adjusted [1.1032, 1.1037, 1.1039]; median adjusted 1.1037, raw 1.1034
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n1400|s60-30-10-80|pi0.4|L200|k1 k 1 (classification|sealed|n1400|s60-30-10-80|pi0.4|L200): windows [1, 11, 18], raw cpu [3.2971, 3.5794, 3.2986], adjusted [3.2971, 3.5784, 3.2882]; median adjusted 3.2971, raw 3.2986
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n15000|s20-20-0-140|pi0.25|L-|k1 k 1 (classification|sealed|n15000|s20-20-0-140|pi0.25|L-): windows [2, 14, 17], raw cpu [12.0823, 12.1205, 12.2308], adjusted [12.1098, 12.1183, 12.2111]; median adjusted 12.1183, raw 12.1205
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n15000|s20-4-0-0|pi0.03|L-|k1 k 1 (classification|sealed|n15000|s20-4-0-0|pi0.03|L-): windows [1, 13, 19], raw cpu [0.5459, 0.5449, 0.5498], adjusted [0.5459, 0.5449, 0.5499]; median adjusted 0.5459, raw 0.5459
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n18000|s0-0-60-0|pi0.5|L64|k1 k 1 (classification|sealed|n18000|s0-0-60-0|pi0.5|L64): windows [2, 13, 20], raw cpu [0.9172, 0.9276, 0.915], adjusted [0.9193, 0.9277, 0.9169]; median adjusted 0.9193, raw 0.9172
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n22000|s100-100-10-40|pi0.5|L200|k1 k 1 (classification|sealed|n22000|s100-100-10-40|pi0.5|L200): windows [6, 12, 18], raw cpu [9.5471, 9.648, 9.7165], adjusted [9.5484, 9.5529, 9.6862]; median adjusted 9.5529, raw 9.6480
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n2500|s0-0-60-0|pi0.5|L128|k1 k 1 (classification|sealed|n2500|s0-0-60-0|pi0.5|L128): windows [7, 13, 17], raw cpu [0.3779, 0.3755, 0.3775], adjusted [0.377, 0.3755, 0.3769]; median adjusted 0.3769, raw 0.3775
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n3500|s0-0-0-60|pi0.15|L-|k1 k 1 (classification|sealed|n3500|s0-0-0-60|pi0.15|L-): windows [4, 14, 16], raw cpu [2.694, 2.7084, 2.6917], adjusted [2.6909, 2.7079, 2.6926]; median adjusted 2.6926, raw 2.6940
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n3500|s200-40-0-10|pi0.08|L-|k1 k 1 (classification|sealed|n3500|s200-40-0-10|pi0.08|L-): windows [1, 14, 21], raw cpu [1.7166, 1.7217, 1.7246], adjusted [1.7166, 1.7214, 1.7233]; median adjusted 1.7214, raw 1.7217
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n45000|s0-50-0-200|pi0.35|L-|k1 k 1 (classification|sealed|n45000|s0-50-0-200|pi0.35|L-): windows [7, 12, 18], raw cpu [36.4875, 36.9418, 36.6507], adjusted [36.406, 36.5778, 36.5361]; median adjusted 36.5361, raw 36.6507
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n45000|s30-10-0-20|pi0.1|L-|k1 k 1 (classification|sealed|n45000|s30-10-0-20|pi0.1|L-): windows [6, 11, 23], raw cpu [6.0369, 6.0338, 6.0482], adjusted [6.0377, 6.0322, 6.0305]; median adjusted 6.0322, raw 6.0369
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n5000|s10-10-10-10|pi0.025|L64|k1 k 1 (classification|sealed|n5000|s10-10-10-10|pi0.025|L64): windows [7, 15, 21], raw cpu [0.7936, 0.7926, 0.7909], adjusted [0.7919, 0.7935, 0.7902]; median adjusted 0.7919, raw 0.7926
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n70000|s0-12-0-12|pi0.2|L-|k1 k 1 (classification|sealed|n70000|s0-12-0-12|pi0.2|L-): windows [2, 12, 23], raw cpu [4.0978, 4.217, 4.1941], adjusted [4.1072, 4.1755, 4.1818]; median adjusted 4.1755, raw 4.1941
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n70000|s120-30-10-20|pi0.06|L100|k1 k 1 (classification|sealed|n70000|s120-30-10-20|pi0.06|L100): windows [2, 12, 19], raw cpu [18.0631, 17.9788, 17.9979], adjusted [18.1042, 17.8016, 17.9998]; median adjusted 17.9998, raw 17.9979
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n7000|s5-5-20-10|pi0.5|L128|k1 k 1 (classification|sealed|n7000|s5-5-20-10|pi0.5|L128): windows [2, 14, 17], raw cpu [0.9393, 0.9482, 0.9488], adjusted [0.9415, 0.9481, 0.9473]; median adjusted 0.9473, raw 0.9482
+  sealed cell sealed|sealed|hist_gradient_boosting|classification|sealed|n700|s8-8-0-8|pi0.3|L-|k1 k 1 (classification|sealed|n700|s8-8-0-8|pi0.3|L-): windows [3, 8, 17], raw cpu [0.3945, 0.3985, 0.3907], adjusted [0.394, 0.3986, 0.39]; median adjusted 0.3940, raw 0.3945
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n1400|s60-30-10-80|pi-|L200|k1 k 1 (regression|sealed|n1400|s60-30-10-80|pi-|L200): windows [3, 8, 16], raw cpu [3.369, 3.298, 3.36], adjusted [3.3647, 3.2991, 3.3611]; median adjusted 3.3611, raw 3.3600
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n15000|s20-20-0-140|pi-|L-|k1 k 1 (regression|sealed|n15000|s20-20-0-140|pi-|L-): windows [3, 15, 20], raw cpu [12.4315, 12.2794, 12.3515], adjusted [12.4156, 12.2928, 12.3772]; median adjusted 12.3772, raw 12.3515
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n15000|s20-4-0-0|pi-|L-|k1 k 1 (regression|sealed|n15000|s20-4-0-0|pi-|L-): windows [2, 13, 21], raw cpu [0.6114, 0.6108, 0.612], adjusted [0.6128, 0.6108, 0.6115]; median adjusted 0.6115, raw 0.6114
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n18000|s0-0-60-0|pi-|L64|k1 k 1 (regression|sealed|n18000|s0-0-60-0|pi-|L64): windows [4, 11, 17], raw cpu [0.9395, 0.9416, 0.9385], adjusted [0.9384, 0.9413, 0.937]; median adjusted 0.9384, raw 0.9395
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n22000|s100-100-10-40|pi-|L200|k1 k 1 (regression|sealed|n22000|s100-100-10-40|pi-|L200): windows [5, 11, 20], raw cpu [9.5662, 9.5296, 9.771], adjusted [9.5837, 9.5271, 9.7914]; median adjusted 9.5837, raw 9.5662
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n2500|s0-0-60-0|pi-|L128|k1 k 1 (regression|sealed|n2500|s0-0-60-0|pi-|L128): windows [3, 11, 23], raw cpu [0.3927, 0.3926, 0.4001], adjusted [0.3922, 0.3925, 0.3989]; median adjusted 0.3925, raw 0.3927
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n3500|s0-0-0-60|pi-|L-|k1 k 1 (regression|sealed|n3500|s0-0-0-60|pi-|L-): windows [3, 12, 17], raw cpu [2.7356, 2.7444, 2.6761], adjusted [2.7321, 2.7173, 2.6718]; median adjusted 2.7173, raw 2.7356
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n3500|s200-40-0-10|pi-|L-|k1 k 1 (regression|sealed|n3500|s200-40-0-10|pi-|L-): windows [5, 13, 17], raw cpu [1.8074, 1.8376, 1.8458], adjusted [1.8107, 1.8378, 1.8428]; median adjusted 1.8378, raw 1.8376
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n45000|s0-50-0-200|pi-|L-|k1 k 1 (regression|sealed|n45000|s0-50-0-200|pi-|L-): windows [6, 12, 16], raw cpu [36.7326, 36.9959, 36.8335], adjusted [36.7375, 36.6314, 36.8453]; median adjusted 36.7375, raw 36.8335
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n45000|s30-10-0-20|pi-|L-|k1 k 1 (regression|sealed|n45000|s30-10-0-20|pi-|L-): windows [1, 13, 17], raw cpu [6.1786, 6.1642, 6.1704], adjusted [6.1786, 6.1649, 6.1604]; median adjusted 6.1649, raw 6.1704
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n5000|s10-10-10-10|pi-|L64|k1 k 1 (regression|sealed|n5000|s10-10-10-10|pi-|L64): windows [3, 13, 17], raw cpu [0.8266, 0.8241, 0.8165], adjusted [0.8255, 0.8242, 0.8152]; median adjusted 0.8242, raw 0.8241
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n500|s0-50-0-200|pi-|L-|k1 k 1 (regression|sealed|n500|s0-50-0-200|pi-|L-): windows [7, 12, 16], raw cpu [6.4688, 6.6177, 6.5557], adjusted [6.4544, 6.5525, 6.5578]; median adjusted 6.5525, raw 6.5557
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n560|s0-71-0-284|pi-|L-|k1 k 1 (regression|sealed|n560|s0-71-0-284|pi-|L-): windows [5, 15, 18], raw cpu [9.2573, 9.3659, 9.4306], adjusted [9.2742, 9.3761, 9.4011]; median adjusted 9.3761, raw 9.3659
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n70000|s0-12-0-12|pi-|L-|k1 k 1 (regression|sealed|n70000|s0-12-0-12|pi-|L-): windows [3, 14, 16], raw cpu [4.1755, 4.1909, 4.1793], adjusted [4.1701, 4.1901, 4.1806]; median adjusted 4.1806, raw 4.1793
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n70000|s120-30-10-20|pi-|L100|k1 k 1 (regression|sealed|n70000|s120-30-10-20|pi-|L100): windows [1, 14, 21], raw cpu [19.511, 19.3201, 19.7255], adjusted [19.511, 19.3166, 19.7101]; median adjusted 19.5110, raw 19.5110
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n7000|s5-5-20-10|pi-|L128|k1 k 1 (regression|sealed|n7000|s5-5-20-10|pi-|L128): windows [1, 15, 23], raw cpu [0.9677, 0.9612, 0.9686], adjusted [0.9677, 0.9622, 0.9658]; median adjusted 0.9658, raw 0.9677
+  sealed cell sealed|sealed|hist_gradient_boosting|regression|sealed|n700|s8-8-0-8|pi-|L-|k1 k 1 (regression|sealed|n700|s8-8-0-8|pi-|L-): windows [2, 13, 23], raw cpu [0.3881, 0.389, 0.3984], adjusted [0.389, 0.3891, 0.3972]; median adjusted 0.3891, raw 0.3890
+  sealed cell sealed|sealed|lasso|classification|sealed|n1400|s60-30-10-80|pi0.4|L200|k1 k 1 (classification|sealed|n1400|s60-30-10-80|pi0.4|L200): windows [5, 11, 21], raw cpu [1.0961, 1.0844, 1.0881], adjusted [1.0867, 1.0786, 1.0801]; median adjusted 1.0801, raw 1.0881
+  sealed cell sealed|sealed|lasso|classification|sealed|n15000|s20-20-0-140|pi0.25|L-|k1 k 1 (classification|sealed|n15000|s20-20-0-140|pi0.25|L-): windows [3, 9, 17], raw cpu [8.6553, 8.5183, 8.3946], adjusted [8.6045, 8.496, 8.3946]; median adjusted 8.4960, raw 8.5183
+  sealed cell sealed|sealed|lasso|classification|sealed|n15000|s20-4-0-0|pi0.03|L-|k1 k 1 (classification|sealed|n15000|s20-4-0-0|pi0.03|L-): windows [7, 9, 17], raw cpu [1.0597, 1.0617, 1.0585], adjusted [1.0613, 1.0589, 1.0585]; median adjusted 1.0589, raw 1.0597
+  sealed cell sealed|sealed|lasso|classification|sealed|n18000|s0-0-60-0|pi0.5|L64|k1 k 1 (classification|sealed|n18000|s0-0-60-0|pi0.5|L64): windows [3, 11, 18], raw cpu [3.3201, 3.3237, 3.2927], adjusted [3.3006, 3.3059, 3.2936]; median adjusted 3.3006, raw 3.3201
+  sealed cell sealed|sealed|lasso|classification|sealed|n22000|s100-100-10-40|pi0.5|L200|k1 k 1 (classification|sealed|n22000|s100-100-10-40|pi0.5|L200): windows [4, 15, 17], raw cpu [17.031, 16.9665, 16.9425], adjusted [17.0114, 17.0223, 16.9425]; median adjusted 17.0114, raw 16.9665
+  sealed cell sealed|sealed|lasso|classification|sealed|n2500|s0-0-60-0|pi0.5|L128|k1 k 1 (classification|sealed|n2500|s0-0-60-0|pi0.5|L128): windows [2, 14, 23], raw cpu [0.5551, 0.5542, 0.5597], adjusted [0.5553, 0.5524, 0.5596]; median adjusted 0.5553, raw 0.5551
+  sealed cell sealed|sealed|lasso|classification|sealed|n3500|s0-0-0-60|pi0.15|L-|k1 k 1 (classification|sealed|n3500|s0-0-0-60|pi0.15|L-): windows [4, 14, 17], raw cpu [0.6552, 0.6604, 0.6498], adjusted [0.6544, 0.6583, 0.6498]; median adjusted 0.6544, raw 0.6552
+  sealed cell sealed|sealed|lasso|classification|sealed|n3500|s200-40-0-10|pi0.08|L-|k1 k 1 (classification|sealed|n3500|s200-40-0-10|pi0.08|L-): windows [6, 14, 21], raw cpu [7.7796, 7.8893, 7.9494], adjusted [7.7988, 7.8638, 7.8911]; median adjusted 7.8638, raw 7.8893
+  sealed cell sealed|sealed|lasso|classification|sealed|n45000|s0-50-0-200|pi0.35|L-|k1 k 1 (classification|sealed|n45000|s0-50-0-200|pi0.35|L-): windows [5, 14, 17], raw cpu [30.2237, 29.853, 29.5004], adjusted [29.9658, 29.7565, 29.5004]; median adjusted 29.7565, raw 29.8530
+  sealed cell sealed|sealed|lasso|classification|sealed|n45000|s30-10-0-20|pi0.1|L-|k1 k 1 (classification|sealed|n45000|s30-10-0-20|pi0.1|L-): windows [1, 11, 21], raw cpu [8.2801, 8.2862, 8.3636], adjusted [8.2825, 8.2417, 8.3023]; median adjusted 8.2825, raw 8.2862
+  sealed cell sealed|sealed|lasso|classification|sealed|n5000|s10-10-10-10|pi0.025|L64|k1 k 1 (classification|sealed|n5000|s10-10-10-10|pi0.025|L64): windows [2, 10, 21], raw cpu [0.8211, 0.8185, 0.822], adjusted [0.8214, 0.82, 0.816]; median adjusted 0.8200, raw 0.8211
+  sealed cell sealed|sealed|lasso|classification|sealed|n70000|s0-12-0-12|pi0.2|L-|k1 k 1 (classification|sealed|n70000|s0-12-0-12|pi0.2|L-): windows [3, 8, 23], raw cpu [5.5118, 5.6234, 5.4897], adjusted [5.4794, 5.6365, 5.4884]; median adjusted 5.4884, raw 5.5118
+  sealed cell sealed|sealed|lasso|classification|sealed|n70000|s120-30-10-20|pi0.06|L100|k1 k 1 (classification|sealed|n70000|s120-30-10-20|pi0.06|L100): windows [1, 15, 16], raw cpu [36.7318, 36.1444, 36.835], adjusted [36.7426, 36.2631, 37.0066]; median adjusted 36.7426, raw 36.7318
+  sealed cell sealed|sealed|lasso|classification|sealed|n7000|s5-5-20-10|pi0.5|L128|k1 k 1 (classification|sealed|n7000|s5-5-20-10|pi0.5|L128): windows [3, 10, 18], raw cpu [0.9399, 0.943, 0.9422], adjusted [0.9344, 0.9447, 0.9424]; median adjusted 0.9424, raw 0.9422
+  sealed cell sealed|sealed|lasso|classification|sealed|n700|s8-8-0-8|pi0.3|L-|k1 k 1 (classification|sealed|n700|s8-8-0-8|pi0.3|L-): windows [3, 12, 17], raw cpu [0.1244, 0.1229, 0.1223], adjusted [0.1237, 0.1227, 0.1223]; median adjusted 0.1227, raw 0.1229
+  sealed cell sealed|sealed|lasso|regression|sealed|n1400|s60-30-10-80|pi-|L200|k1 k 1 (regression|sealed|n1400|s60-30-10-80|pi-|L200): windows [7, 10, 21], raw cpu [0.0566, 0.0573, 0.0571], adjusted [0.0566, 0.0574, 0.0567]; median adjusted 0.0567, raw 0.0571
+  sealed cell sealed|sealed|lasso|regression|sealed|n15000|s20-20-0-140|pi-|L-|k1 k 1 (regression|sealed|n15000|s20-20-0-140|pi-|L-): windows [1, 12, 23], raw cpu [0.2132, 0.2152, 0.217], adjusted [0.2133, 0.2148, 0.2169]; median adjusted 0.2148, raw 0.2152
+  sealed cell sealed|sealed|lasso|regression|sealed|n15000|s20-4-0-0|pi-|L-|k1 k 1 (regression|sealed|n15000|s20-4-0-0|pi-|L-): windows [4, 15, 19], raw cpu [0.0487, 0.0503, 0.0491], adjusted [0.0487, 0.0505, 0.0494]; median adjusted 0.0494, raw 0.0491
+  sealed cell sealed|sealed|lasso|regression|sealed|n18000|s0-0-60-0|pi-|L64|k1 k 1 (regression|sealed|n18000|s0-0-60-0|pi-|L64): windows [3, 12, 23], raw cpu [0.0853, 0.0836, 0.0857], adjusted [0.0848, 0.0834, 0.0857]; median adjusted 0.0848, raw 0.0853
+  sealed cell sealed|sealed|lasso|regression|sealed|n22000|s100-100-10-40|pi-|L200|k1 k 1 (regression|sealed|n22000|s100-100-10-40|pi-|L200): windows [1, 10, 16], raw cpu [0.5422, 0.5069, 0.511], adjusted [0.5423, 0.5078, 0.5134]; median adjusted 0.5134, raw 0.5110
+  sealed cell sealed|sealed|lasso|regression|sealed|n2500|s0-0-60-0|pi-|L128|k1 k 1 (regression|sealed|n2500|s0-0-60-0|pi-|L128): windows [3, 15, 21], raw cpu [0.0375, 0.0372, 0.0366], adjusted [0.0372, 0.0374, 0.0364]; median adjusted 0.0372, raw 0.0372
+  sealed cell sealed|sealed|lasso|regression|sealed|n3500|s0-0-0-60|pi-|L-|k1 k 1 (regression|sealed|n3500|s0-0-0-60|pi-|L-): windows [2, 12, 19], raw cpu [0.0405, 0.0402, 0.0404], adjusted [0.0405, 0.0401, 0.0407]; median adjusted 0.0405, raw 0.0404
+  sealed cell sealed|sealed|lasso|regression|sealed|n3500|s200-40-0-10|pi-|L-|k1 k 1 (regression|sealed|n3500|s200-40-0-10|pi-|L-): windows [7, 13, 24], raw cpu [0.1076, 0.1098, 0.1071], adjusted [0.1077, 0.1095, 0.1068]; median adjusted 0.1077, raw 0.1076
+  sealed cell sealed|sealed|lasso|regression|sealed|n45000|s0-50-0-200|pi-|L-|k1 k 1 (regression|sealed|n45000|s0-50-0-200|pi-|L-): windows [7, 8, 21], raw cpu [0.9671, 0.9665, 0.9966], adjusted [0.9685, 0.9687, 0.9893]; median adjusted 0.9687, raw 0.9671
+  sealed cell sealed|sealed|lasso|regression|sealed|n45000|s30-10-0-20|pi-|L-|k1 k 1 (regression|sealed|n45000|s30-10-0-20|pi-|L-): windows [6, 12, 19], raw cpu [0.2471, 0.2463, 0.244], adjusted [0.2477, 0.2459, 0.2454]; median adjusted 0.2459, raw 0.2463
+  sealed cell sealed|sealed|lasso|regression|sealed|n5000|s10-10-10-10|pi-|L64|k1 k 1 (regression|sealed|n5000|s10-10-10-10|pi-|L64): windows [5, 12, 21], raw cpu [0.0395, 0.0404, 0.04], adjusted [0.0391, 0.0403, 0.0397]; median adjusted 0.0397, raw 0.0400
+  sealed cell sealed|sealed|lasso|regression|sealed|n500|s0-50-0-200|pi-|L-|k1 k 1 (regression|sealed|n500|s0-50-0-200|pi-|L-): windows [1, 15, 18], raw cpu [0.1069, 0.1074, 0.1145], adjusted [0.1069, 0.1077, 0.1145]; median adjusted 0.1077, raw 0.1074
+  sealed cell sealed|sealed|lasso|regression|sealed|n560|s0-71-0-284|pi-|L-|k1 k 1 (regression|sealed|n560|s0-71-0-284|pi-|L-): windows [3, 8, 17], raw cpu [0.3046, 0.2904, 0.3065], adjusted [0.3028, 0.291, 0.3065]; median adjusted 0.3028, raw 0.3046
+  sealed cell sealed|sealed|lasso|regression|sealed|n70000|s0-12-0-12|pi-|L-|k1 k 1 (regression|sealed|n70000|s0-12-0-12|pi-|L-): windows [6, 12, 22], raw cpu [0.1839, 0.1879, 0.244], adjusted [0.1844, 0.1876, 0.243]; median adjusted 0.1876, raw 0.1879
+  sealed cell sealed|sealed|lasso|regression|sealed|n70000|s120-30-10-20|pi-|L100|k1 k 1 (regression|sealed|n70000|s120-30-10-20|pi-|L100): windows [0, 11, 18], raw cpu [1.0559, 1.0395, 1.0353], adjusted [1.0581, 1.034, 1.0356]; median adjusted 1.0356, raw 1.0395
+  sealed cell sealed|sealed|lasso|regression|sealed|n7000|s5-5-20-10|pi-|L128|k1 k 1 (regression|sealed|n7000|s5-5-20-10|pi-|L128): windows [1, 15, 16], raw cpu [0.0432, 0.044, 0.0437], adjusted [0.0432, 0.0441, 0.0439]; median adjusted 0.0439, raw 0.0437
+  sealed cell sealed|sealed|lasso|regression|sealed|n700|s8-8-0-8|pi-|L-|k1 k 1 (regression|sealed|n700|s8-8-0-8|pi-|L-): windows [4, 12, 23], raw cpu [0.0296, 0.0296, 0.0296], adjusted [0.0295, 0.0295, 0.0296]; median adjusted 0.0295, raw 0.0296
+  sealed cell sealed|sealed|random_forest|classification|sealed|n1400|s60-30-10-80|pi0.4|L200|k1 k 1 (classification|sealed|n1400|s60-30-10-80|pi0.4|L200): windows [6, 11, 19], raw cpu [1.3797, 1.3713, 1.3806], adjusted [1.3817, 1.3696, 1.3788]; median adjusted 1.3788, raw 1.3797
+  sealed cell sealed|sealed|random_forest|classification|sealed|n15000|s20-20-0-140|pi0.25|L-|k1 k 1 (classification|sealed|n15000|s20-20-0-140|pi0.25|L-): windows [6, 11, 23], raw cpu [33.9896, 34.1301, 34.5058], adjusted [34.0395, 34.0869, 34.4926]; median adjusted 34.0869, raw 34.1301
+  sealed cell sealed|sealed|random_forest|classification|sealed|n15000|s20-4-0-0|pi0.03|L-|k1 k 1 (classification|sealed|n15000|s20-4-0-0|pi0.03|L-): windows [1, 11, 18], raw cpu [2.5906, 2.5728, 2.5579], adjusted [2.5912, 2.5695, 2.5591]; median adjusted 2.5695, raw 2.5728
+  sealed cell sealed|sealed|random_forest|classification|sealed|n18000|s0-0-60-0|pi0.5|L64|k1 k 1 (classification|sealed|n18000|s0-0-60-0|pi0.5|L64): windows [6, 15, 23], raw cpu [14.4289, 14.3617, 14.4237], adjusted [14.4501, 14.4016, 14.4182]; median adjusted 14.4182, raw 14.4237
+  sealed cell sealed|sealed|random_forest|classification|sealed|n22000|s100-100-10-40|pi0.5|L200|k1 k 1 (classification|sealed|n22000|s100-100-10-40|pi0.5|L200): windows [2, 14, 16], raw cpu [24.8318, 24.8077, 24.7733], adjusted [24.8741, 24.7116, 24.8404]; median adjusted 24.8404, raw 24.8077
+  sealed cell sealed|sealed|random_forest|classification|sealed|n2500|s0-0-60-0|pi0.5|L128|k1 k 1 (classification|sealed|n2500|s0-0-60-0|pi0.5|L128): windows [3, 14, 17], raw cpu [1.8884, 1.8896, 1.8851], adjusted [1.8884, 1.8823, 1.8819]; median adjusted 1.8823, raw 1.8884
+  sealed cell sealed|sealed|random_forest|classification|sealed|n3500|s0-0-0-60|pi0.15|L-|k1 k 1 (classification|sealed|n3500|s0-0-0-60|pi0.15|L-): windows [7, 12, 23], raw cpu [4.2919, 4.2815, 4.2756], adjusted [4.2929, 4.2765, 4.2739]; median adjusted 4.2765, raw 4.2815
+  sealed cell sealed|sealed|random_forest|classification|sealed|n3500|s200-40-0-10|pi0.08|L-|k1 k 1 (classification|sealed|n3500|s200-40-0-10|pi0.08|L-): windows [5, 11, 21], raw cpu [1.6134, 1.6149, 1.6192], adjusted [1.6114, 1.6128, 1.6097]; median adjusted 1.6114, raw 1.6149
+  sealed cell sealed|sealed|random_forest|classification|sealed|n45000|s0-50-0-200|pi0.35|L-|k1 k 1 (classification|sealed|n45000|s0-50-0-200|pi0.35|L-): windows [7, 14, 19], raw cpu [153.4306, 153.4475, 153.209], adjusted [153.4669, 152.8532, 153.0113]; median adjusted 153.0113, raw 153.4306
+  sealed cell sealed|sealed|random_forest|classification|sealed|n45000|s30-10-0-20|pi0.1|L-|k1 k 1 (classification|sealed|n45000|s30-10-0-20|pi0.1|L-): windows [3, 13, 23], raw cpu [33.8516, 33.7422, 33.5968], adjusted [33.8505, 33.7422, 33.5839]; median adjusted 33.7422, raw 33.7422
+  sealed cell sealed|sealed|random_forest|classification|sealed|n5000|s10-10-10-10|pi0.025|L64|k1 k 1 (classification|sealed|n5000|s10-10-10-10|pi0.025|L64): windows [5, 12, 17], raw cpu [2.3949, 2.3923, 2.39], adjusted [2.392, 2.3895, 2.3859]; median adjusted 2.3895, raw 2.3923
+  sealed cell sealed|sealed|random_forest|classification|sealed|n70000|s0-12-0-12|pi0.2|L-|k1 k 1 (classification|sealed|n70000|s0-12-0-12|pi0.2|L-): windows [4, 13, 23], raw cpu [48.8538, 49.1248, 48.6924], adjusted [48.9144, 49.1248, 48.6738]; median adjusted 48.9144, raw 48.8538
+  sealed cell sealed|sealed|random_forest|classification|sealed|n70000|s120-30-10-20|pi0.06|L100|k1 k 1 (classification|sealed|n70000|s120-30-10-20|pi0.06|L100): windows [1, 11, 21], raw cpu [62.6043, 62.8385, 62.8352], adjusted [62.6172, 62.7589, 62.4649]; median adjusted 62.6172, raw 62.8352
+  sealed cell sealed|sealed|random_forest|classification|sealed|n7000|s5-5-20-10|pi0.5|L128|k1 k 1 (classification|sealed|n7000|s5-5-20-10|pi0.5|L128): windows [3, 9, 17], raw cpu [4.4502, 4.4886, 4.464], adjusted [4.45, 4.4928, 4.4564]; median adjusted 4.4564, raw 4.4640
+  sealed cell sealed|sealed|random_forest|classification|sealed|n700|s8-8-0-8|pi0.3|L-|k1 k 1 (classification|sealed|n700|s8-8-0-8|pi0.3|L-): windows [6, 12, 18], raw cpu [0.3733, 0.3748, 0.3739], adjusted [0.3739, 0.3744, 0.3741]; median adjusted 0.3741, raw 0.3739
+  sealed cell sealed|sealed|random_forest|regression|sealed|n1400|s60-30-10-80|pi-|L200|k1 k 1 (regression|sealed|n1400|s60-30-10-80|pi-|L200): windows [4, 8, 16], raw cpu [10.1168, 10.1272, 10.1038], adjusted [10.1294, 10.1238, 10.1311]; median adjusted 10.1294, raw 10.1168
+  sealed cell sealed|sealed|random_forest|regression|sealed|n15000|s20-20-0-140|pi-|L-|k1 k 1 (regression|sealed|n15000|s20-20-0-140|pi-|L-): windows [1, 8, 16], raw cpu [275.4945, 275.9366, 276.0518], adjusted [275.5514, 275.8426, 276.7997]; median adjusted 275.8426, raw 275.9366
+  sealed cell sealed|sealed|random_forest|regression|sealed|n15000|s20-4-0-0|pi-|L-|k1 k 1 (regression|sealed|n15000|s20-4-0-0|pi-|L-): windows [7, 15, 17], raw cpu [7.7408, 7.7014, 7.735], adjusted [7.7427, 7.7228, 7.7219]; median adjusted 7.7228, raw 7.7350
+  sealed cell sealed|sealed|random_forest|regression|sealed|n18000|s0-0-60-0|pi-|L64|k1 k 1 (regression|sealed|n18000|s0-0-60-0|pi-|L64): windows [7, 12, 18], raw cpu [89.3071, 89.3751, 89.2884], adjusted [89.3283, 89.2706, 89.328]; median adjusted 89.3280, raw 89.3071
+  sealed cell sealed|sealed|random_forest|regression|sealed|n22000|s100-100-10-40|pi-|L200|k1 k 1 (regression|sealed|n22000|s100-100-10-40|pi-|L200): windows [4, 10, 18], raw cpu [328.8488, 331.7232, 329.2369], adjusted [329.2568, 331.5874, 329.3833]; median adjusted 329.3833, raw 329.2369
+  sealed cell sealed|sealed|random_forest|regression|sealed|n2500|s0-0-60-0|pi-|L128|k1 k 1 (regression|sealed|n2500|s0-0-60-0|pi-|L128): windows [5, 11, 16], raw cpu [9.9933, 10.005, 9.9908], adjusted [9.9811, 9.9923, 10.0179]; median adjusted 9.9923, raw 9.9933
+  sealed cell sealed|sealed|random_forest|regression|sealed|n3500|s0-0-0-60|pi-|L-|k1 k 1 (regression|sealed|n3500|s0-0-0-60|pi-|L-): windows [5, 9, 17], raw cpu [18.0478, 18.0644, 18.0465], adjusted [18.0258, 18.081, 18.016]; median adjusted 18.0258, raw 18.0478
+  sealed cell sealed|sealed|random_forest|regression|sealed|n3500|s200-40-0-10|pi-|L-|k1 k 1 (regression|sealed|n3500|s200-40-0-10|pi-|L-): windows [5, 14, 18], raw cpu [18.5642, 18.5472, 18.5338], adjusted [18.5415, 18.4753, 18.5421]; median adjusted 18.5415, raw 18.5472
+  sealed cell sealed|sealed|random_forest|regression|sealed|n45000|s0-50-0-200|pi-|L-|k1 k 1 (regression|sealed|n45000|s0-50-0-200|pi-|L-): windows [0, 13, 20], raw cpu [1503.1914, 1501.4147, 1560.3095], adjusted [1510.4417, 1501.4147, 1561.65]; median adjusted 1510.4417, raw 1503.1914
+  sealed cell sealed|sealed|random_forest|regression|sealed|n45000|s30-10-0-20|pi-|L-|k1 k 1 (regression|sealed|n45000|s30-10-0-20|pi-|L-): windows [2, 11, 22], raw cpu [191.2462, 191.3326, 192.301], adjusted [191.5713, 191.0904, 192.7084]; median adjusted 191.5713, raw 191.3326
+  sealed cell sealed|sealed|random_forest|regression|sealed|n5000|s10-10-10-10|pi-|L64|k1 k 1 (regression|sealed|n5000|s10-10-10-10|pi-|L64): windows [0, 14, 18], raw cpu [11.8903, 11.854, 11.8615], adjusted [11.9476, 11.8081, 11.8668]; median adjusted 11.8668, raw 11.8615
+  sealed cell sealed|sealed|random_forest|regression|sealed|n500|s0-50-0-200|pi-|L-|k1 k 1 (regression|sealed|n500|s0-50-0-200|pi-|L-): windows [7, 14, 24], raw cpu [5.0945, 5.095, 5.0973], adjusted [5.0957, 5.0753, 5.0861]; median adjusted 5.0861, raw 5.0950
+  sealed cell sealed|sealed|random_forest|regression|sealed|n560|s0-71-0-284|pi-|L-|k1 k 1 (regression|sealed|n560|s0-71-0-284|pi-|L-): windows [1, 13, 24], raw cpu [8.0174, 8.0197, 8.0114], adjusted [8.0191, 8.0197, 7.994]; median adjusted 8.0191, raw 8.0174
+  sealed cell sealed|sealed|random_forest|regression|sealed|n70000|s0-12-0-12|pi-|L-|k1 k 1 (regression|sealed|n70000|s0-12-0-12|pi-|L-): windows [7, 8, 18], raw cpu [189.0419, 189.2684, 189.0315], adjusted [189.0866, 189.204, 189.1156]; median adjusted 189.1156, raw 189.0419
+  sealed cell sealed|sealed|random_forest|regression|sealed|n70000|s120-30-10-20|pi-|L100|k1 k 1 (regression|sealed|n70000|s120-30-10-20|pi-|L100): windows [5, 11, 22], raw cpu [660.4784, 659.3163, 653.5058], adjusted [659.6729, 658.4817, 654.8901]; median adjusted 658.4817, raw 659.3163
+  sealed cell sealed|sealed|random_forest|regression|sealed|n7000|s5-5-20-10|pi-|L128|k1 k 1 (regression|sealed|n7000|s5-5-20-10|pi-|L128): windows [4, 15, 23], raw cpu [21.4541, 21.5473, 21.5202], adjusted [21.4808, 21.6072, 21.5119]; median adjusted 21.5119, raw 21.5202
+  sealed cell sealed|sealed|random_forest|regression|sealed|n700|s8-8-0-8|pi-|L-|k1 k 1 (regression|sealed|n700|s8-8-0-8|pi-|L-): windows [7, 11, 23], raw cpu [0.6695, 0.6708, 0.6705], adjusted [0.6696, 0.67, 0.6702]; median adjusted 0.6700, raw 0.6705
+  sealed cell sealed|threadcheck|hist_gradient_boosting|classification|sealed|n15000|s20-20-0-140|pi0.25|L-|k2 k 2 (classification|sealed|n15000|s20-20-0-140|pi0.25|L-): windows [0, 13, 17], raw cpu [15.6543, 15.7548, 15.7513], adjusted [15.752, 15.7567, 15.7259]; median adjusted 15.7520, raw 15.7513
+  sealed cell sealed|threadcheck|hist_gradient_boosting|classification|sealed|n15000|s20-20-0-140|pi0.25|L-|k4 k 4 (classification|sealed|n15000|s20-20-0-140|pi0.25|L-): windows [2, 15, 19], raw cpu [21.0149, 21.2646, 21.1399], adjusted [21.0628, 21.2879, 21.1421]; median adjusted 21.1421, raw 21.1399
+  sealed cell sealed|threadcheck|hist_gradient_boosting|classification|sealed|n3500|s0-0-0-60|pi0.15|L-|k2 k 2 (classification|sealed|n3500|s0-0-0-60|pi0.15|L-): windows [1, 12, 16], raw cpu [4.1816, 4.157, 4.179], adjusted [4.1816, 4.1161, 4.1803]; median adjusted 4.1803, raw 4.1790
+  sealed cell sealed|threadcheck|hist_gradient_boosting|classification|sealed|n3500|s0-0-0-60|pi0.15|L-|k4 k 4 (classification|sealed|n3500|s0-0-0-60|pi0.15|L-): windows [3, 13, 21], raw cpu [6.7823, 6.7943, 6.7261], adjusted [6.7736, 6.7951, 6.7209]; median adjusted 6.7736, raw 6.7823
+  sealed cell sealed|threadcheck|hist_gradient_boosting|classification|sealed|n45000|s30-10-0-20|pi0.1|L-|k2 k 2 (classification|sealed|n45000|s30-10-0-20|pi0.1|L-): windows [7, 12, 21], raw cpu [7.6013, 7.6348, 7.6363], adjusted [7.5843, 7.5596, 7.6304]; median adjusted 7.5843, raw 7.6348
+  sealed cell sealed|threadcheck|hist_gradient_boosting|classification|sealed|n45000|s30-10-0-20|pi0.1|L-|k4 k 4 (classification|sealed|n45000|s30-10-0-20|pi0.1|L-): windows [4, 10, 16], raw cpu [8.711, 8.7001, 8.7272], adjusted [8.7009, 8.6968, 8.73]; median adjusted 8.7009, raw 8.7110
+  sealed cell sealed|threadcheck|hist_gradient_boosting|classification|sealed|n700|s8-8-0-8|pi0.3|L-|k2 k 2 (classification|sealed|n700|s8-8-0-8|pi0.3|L-): windows [1, 15, 23], raw cpu [0.7233, 0.7228, 0.7292], adjusted [0.7233, 0.7236, 0.7271]; median adjusted 0.7236, raw 0.7233
+  sealed cell sealed|threadcheck|hist_gradient_boosting|classification|sealed|n700|s8-8-0-8|pi0.3|L-|k4 k 4 (classification|sealed|n700|s8-8-0-8|pi0.3|L-): windows [6, 15, 24], raw cpu [1.2734, 1.2801, 1.2849], adjusted [1.2735, 1.2815, 1.2828]; median adjusted 1.2815, raw 1.2801
+  sealed cell sealed|threadcheck|hist_gradient_boosting|engine|ate_outcome|k2 k 2 (engine|ate_outcome): windows [7, 14, 20], raw cpu [4.368, 4.3705, 4.404], adjusted [4.3583, 4.3697, 4.4132]; median adjusted 4.3697, raw 4.3705
+  sealed cell sealed|threadcheck|hist_gradient_boosting|engine|ate_outcome|k4 k 4 (engine|ate_outcome): windows [7, 11, 23], raw cpu [6.9927, 7.018, 6.9843], adjusted [6.9771, 7.0161, 6.9638]; median adjusted 6.9771, raw 6.9927
+  sealed cell sealed|threadcheck|hist_gradient_boosting|engine|ipsi_outcome_last|k2 k 2 (engine|ipsi_outcome_last): windows [5, 13, 17], raw cpu [3.8247, 3.8081, 3.7927], adjusted [3.8317, 3.8085, 3.7866]; median adjusted 3.8085, raw 3.8081
+  sealed cell sealed|threadcheck|hist_gradient_boosting|engine|ipsi_outcome_last|k4 k 4 (engine|ipsi_outcome_last): windows [4, 14, 21], raw cpu [5.7141, 5.6743, 5.6958], adjusted [5.7074, 5.6733, 5.6914]; median adjusted 5.6914, raw 5.6958
+  sealed cell sealed|threadcheck|hist_gradient_boosting|engine|ipsi_treatment_first|k2 k 2 (engine|ipsi_treatment_first): windows [7, 13, 22], raw cpu [2.2394, 2.2379, 2.2437], adjusted [2.2344, 2.2381, 2.2504]; median adjusted 2.2381, raw 2.2394
+  sealed cell sealed|threadcheck|hist_gradient_boosting|engine|ipsi_treatment_first|k4 k 4 (engine|ipsi_treatment_first): windows [6, 11, 17], raw cpu [3.3649, 3.41, 3.3816], adjusted [3.3654, 3.4091, 3.3761]; median adjusted 3.3761, raw 3.3816
+  sealed cell sealed|threadcheck|hist_gradient_boosting|regression|sealed|n15000|s20-20-0-140|pi-|L-|k2 k 2 (regression|sealed|n15000|s20-20-0-140|pi-|L-): windows [7, 13, 23], raw cpu [15.9181, 15.8822, 16.0623], adjusted [15.8825, 15.884, 16.0152]; median adjusted 15.8840, raw 15.9181
+  sealed cell sealed|threadcheck|hist_gradient_boosting|regression|sealed|n15000|s20-20-0-140|pi-|L-|k4 k 4 (regression|sealed|n15000|s20-20-0-140|pi-|L-): windows [6, 13, 17], raw cpu [21.3734, 21.4929, 21.318], adjusted [21.3763, 21.4954, 21.2836]; median adjusted 21.3763, raw 21.3734
+  sealed cell sealed|threadcheck|hist_gradient_boosting|regression|sealed|n3500|s0-0-0-60|pi-|L-|k2 k 2 (regression|sealed|n3500|s0-0-0-60|pi-|L-): windows [1, 13, 17], raw cpu [4.2057, 4.1795, 4.1513], adjusted [4.2057, 4.18, 4.1446]; median adjusted 4.1800, raw 4.1795
+  sealed cell sealed|threadcheck|hist_gradient_boosting|regression|sealed|n3500|s0-0-0-60|pi-|L-|k4 k 4 (regression|sealed|n3500|s0-0-0-60|pi-|L-): windows [1, 11, 22], raw cpu [6.7947, 6.8061, 6.8359], adjusted [6.7947, 6.8043, 6.8565]; median adjusted 6.8043, raw 6.8061
+  sealed cell sealed|threadcheck|hist_gradient_boosting|regression|sealed|n45000|s30-10-0-20|pi-|L-|k2 k 2 (regression|sealed|n45000|s30-10-0-20|pi-|L-): windows [2, 8, 17], raw cpu [7.8636, 7.9008, 7.8215], adjusted [7.8815, 7.9035, 7.8089]; median adjusted 7.8815, raw 7.8636
+  sealed cell sealed|threadcheck|hist_gradient_boosting|regression|sealed|n45000|s30-10-0-20|pi-|L-|k4 k 4 (regression|sealed|n45000|s30-10-0-20|pi-|L-): windows [6, 13, 21], raw cpu [8.9238, 8.9639, 9.0279], adjusted [8.925, 8.9649, 9.0208]; median adjusted 8.9649, raw 8.9639
+  sealed cell sealed|threadcheck|hist_gradient_boosting|regression|sealed|n700|s8-8-0-8|pi-|L-|k2 k 2 (regression|sealed|n700|s8-8-0-8|pi-|L-): windows [7, 12, 16], raw cpu [0.742, 0.7327, 0.7343], adjusted [0.7403, 0.7255, 0.7345]; median adjusted 0.7345, raw 0.7343
+  sealed cell sealed|threadcheck|hist_gradient_boosting|regression|sealed|n700|s8-8-0-8|pi-|L-|k4 k 4 (regression|sealed|n700|s8-8-0-8|pi-|L-): windows [3, 14, 16], raw cpu [1.2859, 1.273, 1.2867], adjusted [1.2842, 1.2728, 1.2871]; median adjusted 1.2842, raw 1.2859
+  sealed cell sealed|threadcheck|lasso|classification|sealed|n15000|s20-20-0-140|pi0.25|L-|k4 k 4 (classification|sealed|n15000|s20-20-0-140|pi0.25|L-): windows [7, 10, 17], raw cpu [10.3922, 10.138, 10.3672], adjusted [10.4075, 10.1564, 10.3672]; median adjusted 10.3672, raw 10.3672
+  sealed cell sealed|threadcheck|lasso|classification|sealed|n700|s8-8-0-8|pi0.3|L-|k4 k 4 (classification|sealed|n700|s8-8-0-8|pi0.3|L-): windows [3, 12, 16], raw cpu [0.1315, 0.1321, 0.1309], adjusted [0.1307, 0.1318, 0.1316]; median adjusted 0.1316, raw 0.1315
+  sealed cell sealed|threadcheck|lasso|regression|sealed|n15000|s20-20-0-140|pi-|L-|k4 k 4 (regression|sealed|n15000|s20-20-0-140|pi-|L-): windows [7, 9, 21], raw cpu [1.0759, 1.3464, 0.9906], adjusted [1.0775, 1.3428, 0.9833]; median adjusted 1.0775, raw 1.0759
+  sealed cell sealed|threadcheck|lasso|regression|sealed|n700|s8-8-0-8|pi-|L-|k4 k 4 (regression|sealed|n700|s8-8-0-8|pi-|L-): windows [7, 14, 20], raw cpu [0.0541, 0.0529, 0.0551], adjusted [0.0541, 0.0527, 0.0557]; median adjusted 0.0541, raw 0.0541
+  sealed cell sealed|threadcheck|random_forest|classification|sealed|n15000|s20-20-0-140|pi0.25|L-|k4 k 4 (classification|sealed|n15000|s20-20-0-140|pi0.25|L-): windows [5, 9, 18], raw cpu [34.3432, 34.013, 33.8479], adjusted [34.3013, 34.0443, 33.8629]; median adjusted 34.0443, raw 34.0130
+  sealed cell sealed|threadcheck|random_forest|classification|sealed|n700|s8-8-0-8|pi0.3|L-|k4 k 4 (classification|sealed|n700|s8-8-0-8|pi0.3|L-): windows [7, 13, 18], raw cpu [0.528, 0.525, 0.5231], adjusted [0.5282, 0.525, 0.5233]; median adjusted 0.5250, raw 0.5250
+  sealed cell sealed|threadcheck|random_forest|regression|sealed|n15000|s20-20-0-140|pi-|L-|k4 k 4 (regression|sealed|n15000|s20-20-0-140|pi-|L-): windows [6, 14, 21], raw cpu [275.219, 274.762, 275.777], adjusted [275.6232, 273.6978, 274.1518]; median adjusted 274.1518, raw 275.2190
+  sealed cell sealed|threadcheck|random_forest|regression|sealed|n700|s8-8-0-8|pi-|L-|k4 k 4 (regression|sealed|n700|s8-8-0-8|pi-|L-): windows [3, 12, 18], raw cpu [0.7349, 0.7385, 0.736], adjusted [0.7349, 0.7376, 0.7363]; median adjusted 0.7363, raw 0.7360
+== hist_gradient_boosting|classification: 22 gated, 0 outside 1.5x; PRICED
+  engine engine|ate_binary_outcome_20k: measured 5.533s; predicted 5.591s ratio 1.011 (raw 1.009) PASS
+  engine engine|ipsi_outcome_last: measured 2.746s; predicted 2.833s ratio 1.032 (raw 1.030) PASS
+  engine engine|ipsi_treatment_first: measured 1.597s; predicted 1.658s ratio 1.038 (raw 1.037) PASS
+  engine engine|ipsi_treatment_last: measured 2.747s; predicted 2.852s ratio 1.038 (raw 1.037) PASS
+  engine engine|longitudinal_censoring: measured 2.810s; predicted 2.864s ratio 1.019 (raw 1.019) PASS
+  engine engine|rare_survival_censoring: measured 0.707s; predicted 0.727s ratio 1.028 (raw 1.027) PASS
+  engine engine|rare_survival_hazard: measured 0.574s; predicted 0.559s ratio 0.974 (raw 0.979) PASS
+  sealed classification|sealed|n1400|s60-30-10-80|pi0.4|L200: measured 3.297s; predicted 3.273s ratio 0.993 (raw 0.992) PASS
+  sealed classification|sealed|n15000|s20-20-0-140|pi0.25|L-: measured 12.118s; predicted 11.988s ratio 0.989 (raw 0.989) PASS
+  sealed classification|sealed|n15000|s20-4-0-0|pi0.03|L-: measured 0.546s; predicted 0.576s ratio 1.055 (raw 1.055) PASS
+  sealed classification|sealed|n18000|s0-0-60-0|pi0.5|L64: measured 0.919s; predicted 0.947s ratio 1.030 (raw 1.033) PASS
+  sealed classification|sealed|n22000|s100-100-10-40|pi0.5|L200: measured 9.553s; predicted 8.676s ratio 0.908 (raw 0.899) PASS
+  sealed classification|sealed|n2500|s0-0-60-0|pi0.5|L128: measured 0.377s; predicted 0.300s ratio 0.797 (raw 0.795) PASS
+  sealed classification|sealed|n3500|s0-0-0-60|pi0.15|L-: measured 2.693s; predicted 2.704s ratio 1.004 (raw 1.004) PASS
+  sealed classification|sealed|n3500|s200-40-0-10|pi0.08|L-: measured 1.721s; predicted 1.705s ratio 0.990 (raw 0.990) PASS
+  sealed classification|sealed|n45000|s0-50-0-200|pi0.35|L-: measured 36.536s; predicted 37.159s ratio 1.017 (raw 1.014) PASS
+  sealed classification|sealed|n45000|s30-10-0-20|pi0.1|L-: measured 6.032s; predicted 5.739s ratio 0.951 (raw 0.951) PASS
+  sealed classification|sealed|n5000|s10-10-10-10|pi0.025|L64: measured 0.792s; predicted 0.762s ratio 0.962 (raw 0.961) PASS
+  sealed classification|sealed|n70000|s0-12-0-12|pi0.2|L-: measured 4.175s; predicted 4.028s ratio 0.965 (raw 0.960) PASS
+  sealed classification|sealed|n70000|s120-30-10-20|pi0.06|L100: measured 18.000s; predicted 17.350s ratio 0.964 (raw 0.964) PASS
+  sealed classification|sealed|n7000|s5-5-20-10|pi0.5|L128: measured 0.947s; predicted 0.868s ratio 0.916 (raw 0.915) PASS
+  sealed classification|sealed|n700|s8-8-0-8|pi0.3|L-: measured 0.394s; predicted 0.404s ratio 1.025 (raw 1.024) PASS
+  threads k=2: classification|sealed|n15000|s20-20-0-140|pi0.25|L- cpu 0.996 wall 1.173, classification|sealed|n3500|s0-0-0-60|pi0.15|L- cpu 1.031 wall 0.963, classification|sealed|n45000|s30-10-0-20|pi0.1|L- cpu 0.864 wall 1.303, classification|sealed|n700|s8-8-0-8|pi0.3|L- cpu 1.023 wall 0.890, engine|ipsi_outcome_last cpu 1.068 wall 1.129, engine|ipsi_treatment_first cpu 1.071 wall 1.139 -> PRICED
+  threads k=4: classification|sealed|n15000|s20-20-0-140|pi0.25|L- cpu 1.007 wall 1.188, classification|sealed|n3500|s0-0-0-60|pi0.15|L- cpu 1.015 wall 0.875, classification|sealed|n45000|s30-10-0-20|pi0.1|L- cpu 0.880 wall 1.736, classification|sealed|n700|s8-8-0-8|pi0.3|L- cpu 1.015 wall 0.831, engine|ipsi_outcome_last cpu 1.055 wall 1.054, engine|ipsi_treatment_first cpu 1.056 wall 1.068 -> no threaded price
+== random_forest|classification: 22 gated, 1 outside 1.5x; SHIPS UNPRICED
+  engine engine|ate_binary_outcome_20k: measured 26.929s; predicted 29.549s ratio 1.097 (raw 1.093) PASS
+  engine engine|ipsi_outcome_last: measured 9.834s; predicted 9.337s ratio 0.949 (raw 0.949) PASS
+  engine engine|ipsi_treatment_first: measured 8.303s; predicted 7.305s ratio 0.880 (raw 0.881) PASS
+  engine engine|ipsi_treatment_last: measured 10.255s; predicted 9.662s ratio 0.942 (raw 0.943) PASS
+  engine engine|longitudinal_censoring: measured 13.168s; predicted 9.608s ratio 0.730 (raw 0.729) PASS
+  engine engine|rare_survival_censoring: measured 3.874s; predicted 3.511s ratio 0.906 (raw 0.909) PASS
+  engine engine|rare_survival_hazard: measured 1.104s; predicted 1.489s ratio 1.349 (raw 1.350) PASS
+  sealed classification|sealed|n1400|s60-30-10-80|pi0.4|L200: measured 1.379s; predicted 1.434s ratio 1.040 (raw 1.039) PASS
+  sealed classification|sealed|n15000|s20-20-0-140|pi0.25|L-: measured 34.087s; predicted 35.903s ratio 1.053 (raw 1.052) PASS
+  sealed classification|sealed|n15000|s20-4-0-0|pi0.03|L-: measured 2.570s; predicted 2.510s ratio 0.977 (raw 0.976) PASS
+  sealed classification|sealed|n18000|s0-0-60-0|pi0.5|L64: measured 14.418s; predicted 29.706s ratio 2.060 (raw 2.060) FAIL
+  sealed classification|sealed|n22000|s100-100-10-40|pi0.5|L200: measured 24.840s; predicted 28.685s ratio 1.155 (raw 1.156) PASS
+  sealed classification|sealed|n2500|s0-0-60-0|pi0.5|L128: measured 1.882s; predicted 2.544s ratio 1.352 (raw 1.347) PASS
+  sealed classification|sealed|n3500|s0-0-0-60|pi0.15|L-: measured 4.277s; predicted 3.804s ratio 0.890 (raw 0.888) PASS
+  sealed classification|sealed|n3500|s200-40-0-10|pi0.08|L-: measured 1.611s; predicted 1.610s ratio 0.999 (raw 0.997) PASS
+  sealed classification|sealed|n45000|s0-50-0-200|pi0.35|L-: measured 153.011s; predicted 185.156s ratio 1.210 (raw 1.207) PASS
+  sealed classification|sealed|n45000|s30-10-0-20|pi0.1|L-: measured 33.742s; predicted 40.515s ratio 1.201 (raw 1.201) PASS
+  sealed classification|sealed|n5000|s10-10-10-10|pi0.025|L64: measured 2.389s; predicted 3.007s ratio 1.259 (raw 1.257) PASS
+  sealed classification|sealed|n70000|s0-12-0-12|pi0.2|L-: measured 48.914s; predicted 62.130s ratio 1.270 (raw 1.272) PASS
+  sealed classification|sealed|n70000|s120-30-10-20|pi0.06|L100: measured 62.617s; predicted 81.420s ratio 1.300 (raw 1.296) PASS
+  sealed classification|sealed|n7000|s5-5-20-10|pi0.5|L128: measured 4.456s; predicted 5.835s ratio 1.309 (raw 1.307) PASS
+  sealed classification|sealed|n700|s8-8-0-8|pi0.3|L-: measured 0.374s; predicted 0.364s ratio 0.973 (raw 0.974) PASS
+  threads k=4: classification|sealed|n15000|s20-20-0-140|pi0.25|L- cpu 1.055 wall 1.044, classification|sealed|n700|s8-8-0-8|pi0.3|L- cpu 0.694 wall 1.013 -> PRICED
+== lasso|classification: 18 gated, 0 outside 1.5x; PRICED
+  bracket classification|bracket|n2400|s110-0-0-30|pi0.0972|L-: measured 1.408s; bracket for another v0 (v 1.34): reported
+  bracket classification|bracket|n2400|s110-0-0-30|pi0.1458|L-: measured 1.066s; bracket for another v0 (v 1.95): reported
+  bracket classification|bracket|n2400|s110-0-0-30|pi0.175|L-: measured 1.076s; bracket for another v0 (v 2.34): reported
+  bracket classification|bracket|n2400|s110-0-0-30|pi0.2625|L-: measured 1.032s; bracket for another v0 (v 3.51): reported
+  bracket classification|bracket|n3600|s110-0-0-30|pi0.1296|L-: measured 1.630s; below-v0 bracket (v 2.72): witness (d)
+  bracket classification|bracket|n3600|s110-0-0-30|pi0.1944|L-: measured 1.542s; bracket for another v0 (v 4.15): reported
+  bracket classification|bracket|n3600|s110-0-0-30|pi0.2333|L-: measured 1.633s; predicted 1.523s ratio 0.933 (raw 0.935) PASS
+  bracket classification|bracket|n3600|s110-0-0-30|pi0.35|L-: measured 1.612s; bracket for another v0 (v 7.09): reported
+  bracket classification|bracket|n6500|s110-0-0-30|pi0.1795|L-: measured 2.643s; bracket for another v0 (v 6.50): reported
+  bracket classification|bracket|n6500|s110-0-0-30|pi0.3231|L-: measured 2.716s; bracket for another v0 (v 11.73): reported
+  engine engine|ate_binary_outcome_20k: measured 3.190s; predicted 3.333s ratio 1.045 (raw 1.045) PASS
+  engine engine|ipsi_outcome_last: measured 1.286s; predicted 1.412s ratio 1.097 (raw 1.102) PASS
+  engine engine|ipsi_treatment_first: measured 0.757s; predicted 0.903s ratio 1.192 (raw 1.190) PASS
+  engine engine|ipsi_treatment_last: measured 1.195s; predicted 1.418s ratio 1.187 (raw 1.187) PASS
+  engine engine|longitudinal_censoring: measured 1.332s; below v0 (v 2.96): sanity check
+  engine engine|rare_survival_censoring: measured 0.357s; predicted 0.446s ratio 1.249 (raw 1.245) PASS
+  engine engine|rare_survival_hazard: measured 0.483s; below v0 (v 1.12): sanity check
+  sealed classification|sealed|n1400|s60-30-10-80|pi0.4|L200: measured 1.080s; below v0 (v 2.53): sanity check
+  sealed classification|sealed|n15000|s20-20-0-140|pi0.25|L-: measured 8.496s; predicted 7.862s ratio 0.925 (raw 0.923) PASS
+  sealed classification|sealed|n15000|s20-4-0-0|pi0.03|L-: measured 1.059s; predicted 1.209s ratio 1.142 (raw 1.141) PASS
+  sealed classification|sealed|n18000|s0-0-60-0|pi0.5|L64: measured 3.301s; predicted 3.281s ratio 0.994 (raw 0.988) PASS
+  sealed classification|sealed|n22000|s100-100-10-40|pi0.5|L200: measured 17.011s; predicted 15.881s ratio 0.934 (raw 0.936) PASS
+  sealed classification|sealed|n2500|s0-0-60-0|pi0.5|L128: measured 0.555s; predicted 0.507s ratio 0.913 (raw 0.913) PASS
+  sealed classification|sealed|n3500|s0-0-0-60|pi0.15|L-: measured 0.654s; predicted 0.686s ratio 1.048 (raw 1.047) PASS
+  sealed classification|sealed|n3500|s200-40-0-10|pi0.08|L-: measured 7.864s; below v0 (v 0.87): sanity check
+  sealed classification|sealed|n45000|s0-50-0-200|pi0.35|L-: measured 29.757s; predicted 32.422s ratio 1.090 (raw 1.086) PASS
+  sealed classification|sealed|n45000|s30-10-0-20|pi0.1|L-: measured 8.283s; predicted 8.114s ratio 0.980 (raw 0.979) PASS
+  sealed classification|sealed|n5000|s10-10-10-10|pi0.025|L64: measured 0.820s; below v0 (v 2.36): sanity check
+  sealed classification|sealed|n70000|s0-12-0-12|pi0.2|L-: measured 5.488s; predicted 5.425s ratio 0.988 (raw 0.984) PASS
+  sealed classification|sealed|n70000|s120-30-10-20|pi0.06|L100: measured 36.743s; predicted 36.470s ratio 0.993 (raw 0.993) PASS
+  sealed classification|sealed|n7000|s5-5-20-10|pi0.5|L128: measured 0.942s; predicted 0.914s ratio 0.970 (raw 0.971) PASS
+  sealed classification|sealed|n700|s8-8-0-8|pi0.3|L-: measured 0.123s; predicted 0.113s ratio 0.922 (raw 0.921) PASS
+  threads k=4: classification|sealed|n15000|s20-20-0-140|pi0.25|L- cpu 0.863 wall 0.942, classification|sealed|n700|s8-8-0-8|pi0.3|L- cpu 0.882 wall 0.502 -> no threaded price
+witness (d): LC1 fits the below-v0 bracket within 1.5x: the 'unpredictable' claim is withdrawn; refusal text says 'outside the validated domain'
+== hist_gradient_boosting|regression: 18 gated, 0 outside 1.5x; PRICED
+  engine engine|ate_outcome: measured 2.905s; predicted 2.911s ratio 1.002 (raw 1.002) PASS
+  sealed regression|sealed|n1400|s60-30-10-80|pi-|L200: measured 3.361s; predicted 3.258s ratio 0.969 (raw 0.970) PASS
+  sealed regression|sealed|n15000|s20-20-0-140|pi-|L-: measured 12.377s; predicted 12.201s ratio 0.986 (raw 0.988) PASS
+  sealed regression|sealed|n15000|s20-4-0-0|pi-|L-: measured 0.612s; predicted 0.607s ratio 0.992 (raw 0.992) PASS
+  sealed regression|sealed|n18000|s0-0-60-0|pi-|L64: measured 0.938s; predicted 1.003s ratio 1.069 (raw 1.067) PASS
+  sealed regression|sealed|n22000|s100-100-10-40|pi-|L200: measured 9.584s; predicted 9.156s ratio 0.955 (raw 0.957) PASS
+  sealed regression|sealed|n2500|s0-0-60-0|pi-|L128: measured 0.392s; predicted 0.304s ratio 0.775 (raw 0.775) PASS
+  sealed regression|sealed|n3500|s0-0-0-60|pi-|L-: measured 2.717s; predicted 2.701s ratio 0.994 (raw 0.987) PASS
+  sealed regression|sealed|n3500|s200-40-0-10|pi-|L-: measured 1.838s; predicted 1.776s ratio 0.966 (raw 0.966) PASS
+  sealed regression|sealed|n45000|s0-50-0-200|pi-|L-: measured 36.738s; predicted 38.147s ratio 1.038 (raw 1.036) PASS
+  sealed regression|sealed|n45000|s30-10-0-20|pi-|L-: measured 6.165s; predicted 5.996s ratio 0.973 (raw 0.972) PASS
+  sealed regression|sealed|n5000|s10-10-10-10|pi-|L64: measured 0.824s; predicted 0.771s ratio 0.935 (raw 0.936) PASS
+  sealed regression|sealed|n500|s0-50-0-200|pi-|L-: measured 6.553s; predicted 6.836s ratio 1.043 (raw 1.043) PASS
+  sealed regression|sealed|n560|s0-71-0-284|pi-|L-: measured 9.376s; predicted 9.726s ratio 1.037 (raw 1.038) PASS
+  sealed regression|sealed|n70000|s0-12-0-12|pi-|L-: measured 4.181s; predicted 4.126s ratio 0.987 (raw 0.987) PASS
+  sealed regression|sealed|n70000|s120-30-10-20|pi-|L100: measured 19.511s; predicted 18.672s ratio 0.957 (raw 0.957) PASS
+  sealed regression|sealed|n7000|s5-5-20-10|pi-|L128: measured 0.966s; predicted 0.881s ratio 0.912 (raw 0.910) PASS
+  sealed regression|sealed|n700|s8-8-0-8|pi-|L-: measured 0.389s; predicted 0.401s ratio 1.030 (raw 1.030) PASS
+  threads k=2: engine|ate_outcome cpu 1.040 wall 1.002, regression|sealed|n15000|s20-20-0-140|pi-|L- cpu 1.005 wall 1.185, regression|sealed|n3500|s0-0-0-60|pi-|L- cpu 1.036 wall 0.970, regression|sealed|n45000|s30-10-0-20|pi-|L- cpu 0.869 wall 1.321, regression|sealed|n700|s8-8-0-8|pi-|L- cpu 1.008 wall 0.884 -> PRICED
+  threads k=4: engine|ate_outcome cpu 1.020 wall 0.911, regression|sealed|n15000|s20-20-0-140|pi-|L- cpu 1.010 wall 1.206, regression|sealed|n3500|s0-0-0-60|pi-|L- cpu 1.015 wall 0.871, regression|sealed|n45000|s30-10-0-20|pi-|L- cpu 0.890 wall 1.774, regression|sealed|n700|s8-8-0-8|pi-|L- cpu 1.017 wall 0.824 -> no threaded price
+== random_forest|regression: 18 gated, 1 outside 1.5x; SHIPS UNPRICED
+  engine engine|ate_outcome: measured 24.460s; predicted 23.263s ratio 0.951 (raw 0.950) PASS
+  sealed regression|sealed|n1400|s60-30-10-80|pi-|L200: measured 10.129s; predicted 10.119s ratio 0.999 (raw 1.000) PASS
+  sealed regression|sealed|n15000|s20-20-0-140|pi-|L-: measured 275.843s; predicted 269.086s ratio 0.976 (raw 0.975) PASS
+  sealed regression|sealed|n15000|s20-4-0-0|pi-|L-: measured 7.723s; predicted 7.337s ratio 0.950 (raw 0.949) PASS
+  sealed regression|sealed|n18000|s0-0-60-0|pi-|L64: measured 89.328s; predicted 135.487s ratio 1.517 (raw 1.517) FAIL
+  sealed regression|sealed|n22000|s100-100-10-40|pi-|L200: measured 329.383s; predicted 292.861s ratio 0.889 (raw 0.890) PASS
+  sealed regression|sealed|n2500|s0-0-60-0|pi-|L128: measured 9.992s; predicted 11.049s ratio 1.106 (raw 1.106) PASS
+  sealed regression|sealed|n3500|s0-0-0-60|pi-|L-: measured 18.026s; predicted 16.886s ratio 0.937 (raw 0.936) PASS
+  sealed regression|sealed|n3500|s200-40-0-10|pi-|L-: measured 18.542s; predicted 16.109s ratio 0.869 (raw 0.869) PASS
+  sealed regression|sealed|n45000|s0-50-0-200|pi-|L-: measured 1510.442s; predicted 1585.701s ratio 1.050 (raw 1.055) PASS
+  sealed regression|sealed|n45000|s30-10-0-20|pi-|L-: measured 191.571s; predicted 194.694s ratio 1.016 (raw 1.018) PASS
+  sealed regression|sealed|n5000|s10-10-10-10|pi-|L64: measured 11.867s; predicted 11.557s ratio 0.974 (raw 0.974) PASS
+  sealed regression|sealed|n500|s0-50-0-200|pi-|L-: measured 5.086s; predicted 5.487s ratio 1.079 (raw 1.077) PASS
+  sealed regression|sealed|n560|s0-71-0-284|pi-|L-: measured 8.019s; predicted 8.878s ratio 1.107 (raw 1.107) PASS
+  sealed regression|sealed|n70000|s0-12-0-12|pi-|L-: measured 189.116s; predicted 206.689s ratio 1.093 (raw 1.093) PASS
+  sealed regression|sealed|n70000|s120-30-10-20|pi-|L100: measured 658.482s; predicted 668.430s ratio 1.015 (raw 1.014) PASS
+  sealed regression|sealed|n7000|s5-5-20-10|pi-|L128: measured 21.512s; predicted 22.351s ratio 1.039 (raw 1.039) PASS
+  sealed regression|sealed|n700|s8-8-0-8|pi-|L-: measured 0.670s; predicted 0.671s ratio 1.001 (raw 1.000) PASS
+  threads k=4: regression|sealed|n15000|s20-20-0-140|pi-|L- cpu 0.982 wall 0.976, regression|sealed|n700|s8-8-0-8|pi-|L- cpu 0.911 wall 1.880 -> no threaded price
+== lasso|regression: 18 gated, 1 outside 1.5x; SHIPS UNPRICED
+  engine engine|ate_outcome: measured 0.045s; predicted 0.046s ratio 1.034 (raw 1.034) PASS
+  sealed regression|sealed|n1400|s60-30-10-80|pi-|L200: measured 0.057s; predicted 0.055s ratio 0.976 (raw 0.969) PASS
+  sealed regression|sealed|n15000|s20-20-0-140|pi-|L-: measured 0.215s; predicted 0.222s ratio 1.031 (raw 1.029) PASS
+  sealed regression|sealed|n15000|s20-4-0-0|pi-|L-: measured 0.049s; predicted 0.058s ratio 1.182 (raw 1.189) PASS
+  sealed regression|sealed|n18000|s0-0-60-0|pi-|L64: measured 0.085s; predicted 0.100s ratio 1.184 (raw 1.177) PASS
+  sealed regression|sealed|n22000|s100-100-10-40|pi-|L200: measured 0.513s; predicted 0.456s ratio 0.888 (raw 0.893) PASS
+  sealed regression|sealed|n2500|s0-0-60-0|pi-|L128: measured 0.037s; predicted 0.038s ratio 1.019 (raw 1.020) PASS
+  sealed regression|sealed|n3500|s0-0-0-60|pi-|L-: measured 0.040s; predicted 0.042s ratio 1.037 (raw 1.038) PASS
+  sealed regression|sealed|n3500|s200-40-0-10|pi-|L-: measured 0.108s; predicted 0.109s ratio 1.009 (raw 1.011) PASS
+  sealed regression|sealed|n45000|s0-50-0-200|pi-|L-: measured 0.969s; predicted 0.893s ratio 0.922 (raw 0.924) PASS
+  sealed regression|sealed|n45000|s30-10-0-20|pi-|L-: measured 0.246s; predicted 0.209s ratio 0.851 (raw 0.850) PASS
+  sealed regression|sealed|n5000|s10-10-10-10|pi-|L64: measured 0.040s; predicted 0.042s ratio 1.059 (raw 1.051) PASS
+  sealed regression|sealed|n500|s0-50-0-200|pi-|L-: measured 0.108s; predicted 0.140s ratio 1.301 (raw 1.306) PASS
+  sealed regression|sealed|n560|s0-71-0-284|pi-|L-: measured 0.303s; predicted 0.498s ratio 1.644 (raw 1.634) FAIL
+  sealed regression|sealed|n70000|s0-12-0-12|pi-|L-: measured 0.188s; predicted 0.172s ratio 0.917 (raw 0.916) PASS
+  sealed regression|sealed|n70000|s120-30-10-20|pi-|L100: measured 1.036s; predicted 0.914s ratio 0.883 (raw 0.879) PASS
+  sealed regression|sealed|n7000|s5-5-20-10|pi-|L128: measured 0.044s; predicted 0.048s ratio 1.090 (raw 1.095) PASS
+  sealed regression|sealed|n700|s8-8-0-8|pi-|L-: measured 0.030s; predicted 0.029s ratio 0.975 (raw 0.973) PASS
+  threads k=4: regression|sealed|n15000|s20-20-0-140|pi-|L- cpu 0.629 wall 0.991, regression|sealed|n700|s8-8-0-8|pi-|L- cpu 8.968 wall 1.910 -> no threaded price
+witness (a) hist_gradient_boosting|classification: fails as required
+witness (a) hist_gradient_boosting|regression: fails as required
+witness (b) hist_gradient_boosting|classification: fails as required
+witness (b) hist_gradient_boosting|regression: fails as required
+witness (b) random_forest|classification: fails as required
+witness (b) random_forest|regression: fails as required
+witness (b) lasso|classification: cannot fail here (claim withdrawn)
+witness (b) lasso|regression: cannot fail here (claim withdrawn)
+witness (c) hist_gradient_boosting|classification: not applicable (component absent)
+witness (c) random_forest|classification: not applicable (component absent)
+witness (e-dense) hist_gradient_boosting|classification: fails as required
+witness (e-dense) hist_gradient_boosting|regression: fails as required
+witness (e-coded) hist_gradient_boosting|classification: cannot fail here (claim withdrawn)
+witness (e-coded) hist_gradient_boosting|regression: cannot fail here (claim withdrawn)
+witness (e-coded) random_forest|classification: fails as required
+witness (e-coded) random_forest|regression: uninformative (claim withdrawn)
+witness (f) hist_gradient_boosting|classification: fails as required
+witness (f) hist_gradient_boosting|regression: fails as required
+witness (g) lasso|regression: uninformative (claim withdrawn)
+witness (h) lasso|regression: fails as required
