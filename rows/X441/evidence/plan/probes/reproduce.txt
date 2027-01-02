@@ -1,0 +1,4 @@
+0 0 0.041462250034549696 (0.030343979874980324, 0.05641731448595967) 0.060200000000000004 influence_curve Support(label='experimental', reason='No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on missing (outcome). Binary inference appl OutcomeTailWarning
+26 0 0.032336573949311644 (0.02254521421460755, 0.04617940800779649) 0.060200000000000004 influence_curve Support(label='experimental', reason='No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on missing (outcome). Binary inference appl OutcomeTailWarning
+35 0 0.04250380445858989 (0.03101903764236156, 0.057986330344457084) 0.060200000000000004 influence_curve Support(label='experimental', reason='No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on missing (outcome). Binary inference appl OutcomeTailWarning
+[169 183  16] [169 153  16] 52.091368517
