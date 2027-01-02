@@ -13,7 +13,8 @@ Stop on any timed change. Update PIN in p02d_calibrate.py only and review the pi
 The fitter imports that pin. Verify HEAD resolves to PIN and the imported package comes from that checkout.
 
 Budget: 9.54 h of measuring is expected, about 11 VM-hours and USD 4 to 5 with setup, the idle check
-and a top-up. The harness projects after block one (stop above 18 h) and stops at a run clock of 20 h.
+and a top-up. The harness projects after block one (stop above 18 h) and checks the 20 h run
+clock between operations. In top-up it cuts the remaining work and closes the window.
 The operator deletes the VM automatically at 24 VM-hours from creation, 96 core-hours, about USD 10.
 These are the limits plan A2 section 5 retains. A tighter deletion time would throw a complete run away
 for a few per cent of overshoot, which attempt 4 had. Do not extend past them for a partial result.
@@ -21,19 +22,24 @@ for a few per cent of overshoot, which attempt 4 had. Do not extend past them fo
 ## Operator
 
 Use plans root, PY the locked interpreter, LIB the library root. Include the external review
-harness and witness sources (`external-review/library-audit-2026-12-06/harness` and
-`evidence/X137/x157-evidence/ipsi_route.py` under it), probes, evidence/plan-a2, attempt4-development-designs.jsonl and
+harness and both routes under `external-review/library-audit-2026-12-06/` — `harness/`,
+`evidence/X137/x157-evidence/ipsi_route.py` and `evidence/X168/probes/survival_route.py`.
+Include probes/*.py, probes/p02d_vm_checkpoint.sh, evidence/plan-a2, probes/attempt4-development-designs.jsonl and
 only grid.jsonl from p02c-records. Exclude all former blind data and former final results.
 Use a private empty snapshot destination with create-only access as in brief-calibrate-google.md.
 Keep test overrides and all thread limit variables unset in every shell.
 
+    set -euo pipefail
     export PYTHONPATH="$LIB/src:$LIB"
     D=rows/X138/probes
     P=$D/p02d_calibrate.py
     OUT=$D/p02d-records
     X=$D/p02d-designs
     unset OMP_NUM_THREADS OPENBLAS_NUM_THREADS MKL_NUM_THREADS VECLIB_MAXIMUM_THREADS NUMEXPR_NUM_THREADS BLIS_NUM_THREADS P02C_TEST_BOOT_ID P02C_TEST_CPU_MODEL
-    test ! -e "$OUT" && test ! -e "$X" || exit 1
+    test ! -e "$OUT" && test ! -e "$X" && test ! -e "$D/p02d-attempt-1" || exit 1
+    pin=$("$PY" -c 'import sys; sys.path.insert(0,sys.argv[1]); import p02d_calibrate as p; print(p.PIN)' "$D")
+    test "$(git -C "$LIB" rev-parse HEAD)" = "$(git -C "$LIB" rev-parse --verify "$pin^{commit}")"
+    test "$("$PY" -c 'import cleverly; print(cleverly.__file__)')" -ef "$LIB/src/cleverly/__init__.py"
     { git rev-parse HEAD; git -C "$LIB" rev-parse HEAD; LC_ALL=C lscpu; } > ~/p02d-machine.txt
     "$PY" "$P" designs --designs "$X"
     "$PY" "$P" queue --designs "$X" --out "$OUT"
@@ -72,9 +78,14 @@ trusted analysis host with the same environment and verified digests.
 Check completion, state, exclusions, top-up, counts and opaque digest. From plans root use a fresh
 results directory and the same variables. Stop on any failure.
 
-READER is a second cleverly-tmle checkout at the reviewed cost-form revision (the four-class forest of
-`codex/x138-forms`, on top of PIN). PIN itself has the older three-class form, so `--tmle "$LIB/src"`
-fails the round trip. PYTHONPATH stays on LIB. Only `_cost.py` and its tests may differ between the two.
+Use a clean READER checkout of the reviewed four-class forest. It also differs from
+f0ab4206ab in the cost check, planning, tests and docs. Keep PYTHONPATH on LIB.
+The round trip imports the reader package in a fresh process.
+
+    set -euo pipefail
+    test "$(git -C "$READER" rev-parse HEAD)" = f4205a46d1ee2539e4cb8023e4284b6c0a06382c
+    git -C "$READER" diff --exit-code HEAD -- src
+    test ! -e p03d-1
 
     F=$D/p03d_fit.py
     "$PY" "$F" --records "$OUT" --out p03d-1 --tmle "$READER/src"

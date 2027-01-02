@@ -1490,6 +1490,11 @@ def tmle_namespace(src: str | None, log: list[str]) -> dict | None:
     except Exception as exc:  # noqa: BLE001 -- reported; the reference round trip still runs
         log.append(f"tmle _cost not importable from {src}: {exc}")
         return None
+    finally:
+        sys.path.pop(0)
+    expected = Path(src) / "cleverly/learners/_cost.py"
+    if Path(mod.__file__).resolve() != expected.resolve():
+        raise SystemExit(f"expected {expected}, imported {mod.__file__}")
     missing = [n for n in REFERENCE if not hasattr(mod, n)]
     if missing:
         log.append(
