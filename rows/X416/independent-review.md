@@ -58,3 +58,14 @@ One repair run by the builder on M1 to M4 and the minors, then I read only the r
 - **m2.** A sealed shard is no longer written to. A temporary file planted there by hand is still refused, which is right.
 
 **Left before the merge:** X405 ([PR 1404](https://github.com/esbraun/cleverly-tmle/pull/1404)) merges first. The builder then joins main, removes X405's copy of the pair arithmetic and uses `binary_pairs` in both. That touches X405's verdicts, so I read the join. The pull request opens on the joined commit, with `full-ci`, so that CI runs once.
+
+## Reading of the join with X405
+
+2027-01-02, `codex/x416` at `016fb3ab`, main `fc3b85b9` merged into `2ec9914f`. **Clear: 0 findings.** Git merged every file without a conflict, and one commit follows, which makes X405's two places use `binary_pairs`.
+
+- **X405's loss clause** before and after, on 1,500 random counts of my own (up to 2,000 fits, none to all withheld, no hit to all hits, up to 5 losses): 5,272 candidates, all the same, labels and slacks included.
+- **The choice of v = 0** is right there: its floor does not depend on v, and its shown ceiling is largest when every lost fit is shown and hits.
+- The static tier passes in a full checkout (12,519). That covers the two ledger tests that the builder's checkout could not run.
+- `ruff`, `mypy` and `docs_impact` pass. Main has since gained X419, which touches no file of this change.
+
+Pull request: [1415](https://github.com/esbraun/cleverly-tmle/pull/1415), with `full-ci`.

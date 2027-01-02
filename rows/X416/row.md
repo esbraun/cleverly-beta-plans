@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Give sharded studies one tested runner](scope.md)
-status: built and reviewed, repair cleared; waits for X405 to merge, then for the join
+status: join cleared; PR 1415 open, merges when its full run is green
 owner: local builds (build)
-next: join main after X405 (PR 1404), use one pair helper in both, a reading of the join, then the pull request with full-ci
+next: merge PR 1415, then close the row
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: join main after X405 (PR 1404), use one pair helper in both, a reading of 
 - 2027-01-01: [Independent review of the build](independent-review.md): 0 blockers, 4 majors, 5 minors. A loss after an interruption makes the run unreadable, only the machine type that ran the fits can merge, five wrong versions of the code pass the tests, and the guide text is missing.
 - 2027-01-01: All nine findings of the review are repaired on codex/x416 at 2ec9914f. The text for guide/studies.md waits on plans branch codex/x416-repair-report (5959fc9c) and lands when the change merges.
 - 2027-01-01: [Second reading](independent-review.md): the repair at 2ec9914f is clear. The pull request waits for X405 and the join of the two pair helpers.
+- 2027-01-02: The join with X405 at 016fb3ab is clear. Opened cleverly-tmle PR 1415 with full-ci.
