@@ -1,0 +1,5 @@
+28 notebooks
+docs/examples/dose-response.ipynb 29 support-reading Check each window with fewer than 60 effective rows. At 30% off, the narrower window has 34.2
+docs/examples/dose-response.ipynb 29 support-reading Read `caution_counts` for the exact counts and `assumptions` for the conditions the interval needs.
+docs/examples/point-treatment-tmle.ipynb 39 who-gains-reading on, is 71 of 3,000 for the ATC. With so few, the standard error is itself uncertain, so the
+docs/examples/schedules-and-intensity.ipynb 18 estimate-reading measures the interval with so few rows. Each interval is
