@@ -1,6 +1,6 @@
 # Does the allowance fall short with unequal groups?
 
-Independent reviewer, 2027-01-02. Question from the second plan of X430 (`rows/X430/plan-report-2.md` at `efedd1ab`): with true treatment chances and groups of 4 and 27 people, the allowance is 14.43 and a risk of .55 could move the sum by 16.5, with a chance of .041 to see no event. **Answer: the amount stays. One paragraph in the docs says when it can fall short.**
+Independent reviewer, 2027-01-02. Question from the second plan of X430 (its second report, at `efedd1ab`): with true treatment chances and groups of 4 and 27 people, the allowance is 14.43 and a risk of .55 could move the sum by 16.5, with a chance of .041 to see no event. **Answer: the amount stays. One paragraph in the docs says when it can fall short.**
 
 **What the three cases are.** The argument is right, for one assignment of treatment. In all three, 2 or 3 people follow a plan that applies to 26 or 27, where 6.5 or 6.75 are expected. So few occur with chance .026 (2 of 26) and .067 (3 of 27), before the chance of .04 to .09 to see no event. The full allowance counts the weights of the followers, 8 or 12, and not the people they stand for. Any bound built on observed weights does this, and so does the estimate. Over the assignments the weights are right on average. The limit of 2.5% was never promised for each assignment.
 
