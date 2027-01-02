@@ -1,8 +1,8 @@
 ---
 title: [Give a yes/no mean a wider interval when a treatment level shows one outcome value](scope.md)
-status: study passed and registered on the branch; waits for X385 to merge; statistical
+status: merged in cleverly-tmle PR 1423; statistical
 owner: local builds (build)
-next: after PR 1392 merges, merge main into claude/project-thread-98a72d and open the PR with [this body](pr-body.md)
+next: none
 ---
 
 ## Log
@@ -20,3 +20,6 @@ next: after PR 1392 merges, merge main into claude/project-thread-98a72d and ope
 - 2027-01-02: the study stopped at cell 1, index 1331, with 14,198 of 16,032 draws done and no gate read. All nine treated followers had no event and every untreated person above the cutoff had one, so the targeting step has no finite solution and the library rightly withholds the interval. That is .0007 of the samples ([count](independent-review/withheld.py)), so 2,000 draws meet it three times in four. The design review missed it. In 17a05105 such a sample counts as a miss at length 1. Laws, seeds, gates and counts stay.
 - 2027-01-02: reading of 17a05105: 1 major, 1 minor. A miss is the right count, but the driver took every withheld interval for one. 5a5e1d21 takes only the separated sample of cell 1, allows at most six, and stops on any other. Joint power .979.
 - 2027-01-02: the second study run passes every gate ([readings](evidence/study/read.log)). The interval covers .985 to 1.000 in the six laws, at 1.2 to 3.5 times the ordinary length. The reviewer's own merge gives the same numbers. Registered in 8bdcfb2e with the X385 branch merged in; the documentation builds.
+- 2027-01-02: CI on PR 1423 found two faults that the targeted tests had missed. A result with the new `bytes` field had no exact key in the assessment cache, so its answers were not reused; f5c1ebb8 adds the key (read: clear). A test on main broke with scikit-learn 1.10; d8ead7d7 spells the test learners through the library's helper.
+- 2027-01-02: main joined after PRs 1421, 1424 and 1422, each in the same functions. The same 59 of 480 estimates move after each join.
+- 2027-01-02: merged as fb065b9a (cleverly-tmle PR 1423), every check green. Event curves follow in X431.
