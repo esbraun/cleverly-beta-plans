@@ -1,8 +1,0 @@
-.......                                                                  [100%]
-================================ lean checkout =================================
-15328 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
-7 passed, 114 deselected in 15.84s
-
-real	0m23.655s
-user	0m21.980s
-sys	0m1.623s
