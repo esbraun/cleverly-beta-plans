@@ -1,7 +1,0 @@
-12.86s call     tests/unit/test_longitudinal_incidence_total.py::test_t4_options[1.0-True]
-11.68s call     tests/unit/test_longitudinal_incidence_total.py::test_t4_options[0.0-True]
-9.70s call     tests/unit/test_longitudinal_incidence_total.py::test_t4_options[0.0-False]
-9.14s call     tests/unit/test_longitudinal_incidence_total.py::test_t4_stored_and_replayed[2]
-8.80s call     tests/unit/test_longitudinal_incidence_total.py::test_t4_options[1.0-False]
-8.30s call     tests/unit/test_rule_widened_interval.py::TestTheDefaultRule::test_a_default_rule_fit_reports_the_plain_interval_exactly[tmle]
-802 passed, 140 warnings in 240.17s (0:04:00)
