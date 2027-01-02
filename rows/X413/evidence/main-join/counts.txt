@@ -1,0 +1,4 @@
+400 False True [('ate', 'few_events', 'arm 1', 9), ('ey1', 'few_events', 'arm 1', 9)]
+400 True True [('ate', 'few_clusters', 'ate', 16.0), ('ate', 'few_events', 'arm 1', 9), ('ey0', 'few_clusters', 'ey0', 16.0), ('ey1', 'few_clusters', 'ey1', 16.0), ('ey1', 'few_events', 'arm 1', 9)]
+40 False True [('ate', 'few_events', 'arm 1', 9), ('ate', 'few_rows', 'ate arm', 20.0), ('ey0', 'few_rows', 'ey0 arm', 20.0), ('ey1', 'few_events', 'arm 1', 9), ('ey1', 'few_rows', 'ey1 arm', 20.0)]
+40 True True [('ate', 'few_clusters', 'ate', 10.0), ('ate', 'few_events', 'arm 1', 9), ('ate', 'few_rows', 'ate arm', 20.0), ('ey0', 'few_clusters', 'ey0', 10.0), ('ey0', 'few_rows', 'ey0 arm', 20.0), ('ey1', 'few_clusters', 'ey1', 10.0), ('ey1', 'few_events', 'arm 1', 9), ('ey1', 'few_rows', 'ey1 arm', 20.0)]
