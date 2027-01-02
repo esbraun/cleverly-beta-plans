@@ -31,4 +31,4 @@ and of the library's cost forms (`codex/x138-forms` f4205a46) against `plan-a2.m
 The classification forest was 1.44 times off on the spent rare survival hazard design, close to the limit of 1.5. A fresh one is among the
 tests, so this pair can still miss. That is a result, not a reason to change the form now.
 
-The pin in `p02d_calibrate.py` moves to the merge commit of the library change before launch.
+The pin stays f0ab4206ab, so the run need not wait for the library change to merge. Main has the same timed code (2027-01-02).
