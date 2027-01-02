@@ -1,0 +1,5 @@
+Original run, summary recovered from terminal output.
+FAILED tests/unit/test_tilted_attributable.py::test_two_successes
+FAILED tests/unit/test_missingness_tilt_targeted.py::TestGammaZeroIsTheFit::test_off_zero_every_target_carries_an_interval[natural course]
+FAILED tests/unit/test_policy_ratio_interval.py::test_tilt_by_gamma
+3 failed, 9 passed, 171 deselected, 2 warnings in 5.04s

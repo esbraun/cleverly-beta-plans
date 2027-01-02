@@ -1,0 +1,45 @@
+src/cleverly/inference/_hidden.py ['_ratio_inputs', 'hidden_variance', 'observed_variance', 'withhold_tilt']
+src/cleverly/inference/influence.py ['ParameterEstimate', 'ParameterEstimate._tilt_factor', 'ParameterEstimate._withheld_tilt', '_PolicyInterval', '_PolicyInterval.mapped', '_PolicyInterval.mixture', '_PolicyInterval.pooled', 'median_estimates']
+src/cleverly/inference/results.py ['attributable']
+src/cleverly/sensitivity/_objects.py ['MissingnessTilt', 'MissingnessTilt.build']
+src/cleverly/sensitivity/_summaries.py ['tilt_summary']
+src/cleverly/sensitivity/_tilt_targeting.py ['targeted_tilt_estimates', 'targeted_tilt_estimates.report', 'targeted_tilt_estimates.report.finish']
+src/cleverly/sensitivity/missingness.py ['_tilt_payload', 'missingness_tilt']
+tests/docs_map.py []
+tests/studies/x399.py ['declared', 'design', 'design.random_gate', 'draw', 'draw.capture', 'draw.capture.alt', 'ix', 'legacy', 'legacy_hide', 'line', 'lr', 'merge', 'run', 'score', 'score.digest']
+tests/tiers.py []
+tests/unit/test_missingness_tilt_targeted.py ['TestGammaZeroIsTheFit.test_off_zero_every_target_carries_an_interval', 'TestGammaZeroIsTheFit.test_off_zero_every_target_carries_an_interval_unless_withheld']
+tests/unit/test_policy_ratio_interval.py ['test_exact_change', 'test_exact_change.reaches', 'test_fraction_cancellation', 'test_fraction_weighted_credit', 'test_natural_credit', 'test_natural_raw_order', 'test_repeated_tilt_median', 'test_stratum_variance_weights', 'test_tilt_by_gamma', 'test_two_values_are_shown', 'test_withholding']
+tests/unit/test_tilted_attributable.py ['_enumerate', '_risk', 'fit', 'test_conditional_oracle', 'test_conditional_oracle.exact_only', 'test_conditional_oracle.known', 'test_options_and_reconstruction', 'test_review_examples', 'test_saved_splits_and_plot', 'test_shown_width', 'test_tilt_guard', 'test_two_successes', 'test_whole_prefixes', 'widths']
+tests/unit/test_x399_design.py ['test_coverage_and_controls', 'test_legacy_threshold']
+codex/x385-ratios-pairs ce2f794c437d5161e86fa11613e6a4a1d5b3ec0d f53face3e2e2b3bfe2810f4562e5e466f2764da6
+docs/technical-reference/inference.md
+docs/technical-reference/policy-ratio-interval.md
+src/cleverly/inference/_hidden.py
+common ['hidden_variance']
+src/cleverly/inference/influence.py
+common ['ParameterEstimate', 'median_estimates']
+src/cleverly/inference/results.py
+common []
+tests/canonical/recorded-before.md
+tests/docs_map.py
+common []
+tests/tiers.py
+common []
+tests/unit/test_policy_ratio_interval.py
+common []
+codex/x413-part3 37bf3f39495111f39481dcde69477b9e26373ddd 584db51158ca43ac5843ada03417cfbe4732752c
+docs/technical-reference/inference.md
+src/cleverly/inference/_hidden.py
+common ['hidden_variance']
+src/cleverly/inference/influence.py
+common ['ParameterEstimate', 'median_estimates']
+src/cleverly/inference/results.py
+common []
+tests/canonical/recorded-before.md
+tests/docs_map.py
+common []
+tests/tiers.py
+common []
+tests/unit/test_policy_ratio_interval.py
+common []
