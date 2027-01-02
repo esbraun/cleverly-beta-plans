@@ -65,3 +65,11 @@ No demonstrated movers. probes/studies.py reproduced 253 registrations, 4,260 su
 - bounds recorded 199 passes. Last result was 199 passed, 76 warnings in 71.78s (0:01:11).
 - two recorded 53 passes. Last result was 53 passed in 42.35s.
 - git -C tmle add -A -N and git -C tmle diff --binary against BASE produced the final patch. No commit or push.
+
+## After the join with pull request 1413
+
+The library branch holds the head of that request (X421 and X422). One more commit takes the two marks of this row out of the shared battery, with the edit that `evidence/build/battery.diff` proposed.
+
+**Why a penalty of 0.75 on both sides is a fair test.** The fitted penalty is the setting times a rate that falls with the number of training rows. The battery compares a sample of 320 training rows with the same sample plus 48 rows of weight 0. Before this row the rate counted all 368, so equal settings gave different penalties. The old test hid that with a factor of sqrt(368/320) on one side. Now the rate counts the 320 rows with weight in both samples, so equal settings give equal penalties. The factor would make the two sides differ. The value 0.75 is the one that the battery used before for the sample without extra rows. Before this change, equal settings fail (ATE gap -0.000764585).
+
+The battery with four neighbouring test files ends with 369 passed and 1 expected failure, the rounding limit of X410.
