@@ -1,0 +1,9 @@
+8918 passed, 1 warning in 98.86s (0:01:38)
+test_documentation_links.py
+test_caution_display.py::test_groups_preserve_measurements
+test_caution_display.py::test_sweep_caution_block[vector_policy]
+test_plotting_curves.py::TestLevelMeans
+test_structural_nested_mean.py::test_check_model_statistic_on_exact_law_l
+test_point_memory_guard.py
+test_structural_memory_guard.py
+cacheck recorded only the deliberate invalid object in the printer refusal test.

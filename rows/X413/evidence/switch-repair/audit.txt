@@ -1,0 +1,5 @@
+253 fits attempted 21 refused
+warning wording: categorical_mtp
+All refusals equal; warnings equal except the reviewed wording above
+All blocks within 25 lines, no internal names matching review patterns
+813 813 entries; 0 differences []

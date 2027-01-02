@@ -1,0 +1,4 @@
+2 files reformatted, 1 file left unchanged
+Success: no issues found in 422 source files
+All checks passed!
+45 files already formatted
