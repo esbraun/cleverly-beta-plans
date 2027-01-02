@@ -1,0 +1,8 @@
+Reviewed 05638906 vs BASE 12affa5ef
+X396/X384 policy credit, merges and pooled interval-reference correction, then X424 fraction.
+_hidden observed_variance 519 -> 723, callers 485/487 -> 689/691
+_ratio_inputs 227, _risk_moves 238, _moved_means 282, _ratio_reach 292, _qualifying_cuts 330
+results attributable 1121 -> 1137, influence policy 2403, median 6433 -> 6531
+_tilt_targeting 780, missingness 598, objects 420, summaries 1558 unchanged
+test_policy_ratio_interval natural credit 505, exact 533, sweep 672, mixed 968, median 1090
+Reproduction and counts unchanged.
