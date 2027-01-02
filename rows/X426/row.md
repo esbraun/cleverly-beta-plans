@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in ratios of two means with missing outcomes](scope.md)
-status: built and reviewed, clear; its study runs again on Google; statistical
+status: built and reviewed, study read, clear; statistical
 owner: local builds (build)
-next: read the [study](runner-brief-mar.md), then the pull request, after X399
+next: results pages from the [reading](study-reading.md), then the pull request, after X399
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: read the [study](runner-brief-mar.md), then the pull request, after X399
 - 2027-01-02: [reading of the repair](independent-repair-review.md): clear. Study handed over on b97d6ed5.
 - 2027-01-02: The [study stopped](study-stop.md) on a check that was too strict, without a verdict. The check is repaired and every cell is drawn again.
 - 2027-01-02: The repaired study driver (5c391905) is clear: a draw without an interval keeps its row and counts against the gate. 1,088 smoke draws give the old fields byte for byte. Everything is drawn again.
+- 2027-01-02: [Study read](study-reading.md): every gate clears. The treated risk in `small12`, reported without a gate, covers 89.6%; the documentation says so, and [X441](../X441/scope.md) is opened for it.
