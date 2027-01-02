@@ -1,0 +1,28 @@
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 35%]
+........................................................................ [ 43%]
+........................................................................ [ 50%]
+........................................................................ [ 57%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+................................................................F....... [ 79%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+.................................................................        [100%]
+=================================== FAILURES ===================================
+________________ test_pooled_refusal_reads_all_followers[1-SDR] ________________
+tests/unit/test_positive_weight_nodes.py:288: in test_pooled_refusal_reads_all_followers
+    assert list(r.estimates.values())[1].inference == (
+E   AssertionError: assert 'constant_node_plugin' == 'influence_curve'
+E     
+E     - influence_curve
+E     + constant_node_plugin
+================================ lean checkout =================================
+15327 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+=========================== short test summary info ============================
+SKIPPED [1] tests/unit/test_longitudinal_memory_guard_joint.py:35: could not import 'torch': No module named 'torch'
+FAILED tests/unit/test_positive_weight_nodes.py::test_pooled_refusal_reads_all_followers[1-SDR]
+1 failed, 1000 passed, 1 skipped, 273 warnings in 406.09s (0:06:46)

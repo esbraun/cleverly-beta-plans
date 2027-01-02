@@ -1,0 +1,31 @@
+....................                                                     [100%]
+================================ lean checkout =================================
+15327 committed study files are not on disk, such as tests/canonical/adaptive_iptw/property-replicates.parquet. A failure that comes from one is not a defect, and a pass of a test that reads study artifacts is not a verdict. To bring one study back: git sparse-checkout add 'tests/canonical/<study>/**'
+20 passed, 118 deselected in 22.99s
+tests 362
+plain PASS 5 [('ate', 0.065696308), ('ey1', 0.112448655), ('ey0', 0.0), ('ey_obs', 0.0), ('rr', 2.187191169), ('or', 2.91273328)]
+shuffle PASS 5 [('ate', 0.065696308), ('ey1', 0.112448655), ('ey0', 0.0), ('ey_obs', 0.0), ('rr', 2.187191169), ('or', 2.91273328)]
+weight PASS 5 [('ate', 0.065322263), ('ey1', 0.112761271), ('ey0', 0.0), ('ey_obs', 0.0), ('rr', 2.167574154), ('or', 2.905822234)]
+scale PASS 5 [('ate', 0.065322263), ('ey1', 0.112761271), ('ey0', 0.0), ('ey_obs', 0.0), ('rr', 2.167574154), ('or', 2.905822234)]
+cluster PASS 5 [('ate', 0.06569468), ('ey1', 0.06569468), ('ey0', 0.0), ('ey_obs', 0.0), ('rr', 2.173435134), ('or', 2.895111405)]
+strata PASS 15 [('ate', 0.065696112), ('ate[S=0]', 0.069514112), ('ate[S=1]', 0.06191607), ('ey1', 0.1131974), ('ey1[S=0]', 0.128018413), ('ey1[S=1]', 0.098952728)]
+multi PASS 9 [('ate[1.0 vs 0.0]', 0.0), ('ate[2.0 vs 0.0]', 0.0), ('ey[0.0]', 0.0), ('ey[1.0]', 0.0), ('ey[2.0]', 0.0), ('rr[1.0 vs 0.0]', 0.0)]
+regime PASS 5 [('ey_regime[always 0]', 0.0), ('ey_regime[known]', 0.228244635), ('ey_regime[coin]', 0.016424077), ('ate_regime[known vs always 0]', 0.065731864), ('ate_regime[coin vs always 0]', 0.016424077)]
+missingA PASS 5 [('ate', 0.065693812), ('ey1', 0.092047922), ('ey0', 0.0), ('rr', 1.984497045), ('or', 2.593823487)]
+stack PASS 5 [('ate', 0.065696021), ('ey1', 0.065696021), ('ey0', 0.0), ('ey_obs', 0.0), ('rr', 1.628862932), ('or', 2.032731537)]
+fold PASS 3 [('ate', 0.065696021), ('ey1', 0.065696021), ('ey0', 0.0)]
+calibrated PASS 5 [('ate', 0.065696061), ('ey1', 0.065696061), ('ey0', 0.0), ('rr', 1.628656696), ('or', 2.032492025)]
+repeat PASS 15 [('ate', 0.0), ('ey1', 0.0), ('ey0', 0.0), ('ey_obs', 0.0), ('rr', 0.0), ('or', 0.0)]
+boot PASS 5 [('ate', 0.065696308), ('ey1', 0.112448655), ('ey0', 0.0), ('ey_obs', 0.0), ('rr', 2.187191169), ('or', 2.91273328)]
+bands PASS 5 [('ate', 0.065696308), ('ey1', 0.112448655), ('ey0', 0.0), ('ey_obs', 0.0), ('rr', 2.187191169), ('or', 2.91273328)]
+routes 868
+weighted 5 1 PASS
+weighted cluster 5 1 PASS
+weighted strata 15 1 PASS
+weighted cluster missing 5 1 PASS
+weighted cluster repeat 5 3 PASS
+weighted strata repeat 15 3 PASS
+combined 512
+0.0 [('ate', 0.06566211076007472), ('ey1', 0.1193167135405307), ('ey0', 0.0), ('rr', 2.4424889176685314), ('or', 3.249762177924839)]
+1.0 [('ate', 0.06565935071301451), ('ey1', 0.10552752348588948), ('ey0', 0.0), ('rr', 2.29508765595294), ('or', 3.022243025645341)]
+cde 30

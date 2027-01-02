@@ -1,0 +1,20 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/development/pull-requests.md` | routed: tests/tiers.py (CI) | waived: The new study maps to the existing sensitivity area. The review procedure is unchanged. |  |
+| `docs/development/testing-strategy.md` | routed: tests/tiers.py (CI) | waived: The declaration test uses the existing once tier within its current budget. |  |
+| `docs/technical-reference/inference.md` | routed: src/cleverly/inference/_hidden.py (inference statuses and intervals); src/cleverly/inference/influence.py (inference statuses and intervals); src/cleverly/inference/results.py (inference statuses and intervals) | ok | tests/unit/test_inference_status_registry.py, tests/unit/test_riesz_assessment.py, tests/unit/test_riesz_direct.py, tests/unit/test_riesz_exact.py, tests/unit/test_riesz_longitudinal.py, tests/unit/test_riesz_mar.py, tests/unit/test_riesz_nested.py, tests/unit/test_riesz_parity.py, tests/unit/test_riesz_persistence.py, tests/unit/test_riesz_refusals.py, tests/unit/test_riesz_streamed.py, tests/unit/test_riesz_support.py, tests/unit/test_riesz_targeting.py |
+| `docs/user-guide/results-assessment.md` | routed: src/cleverly/inference/results.py (result objects, saving and provenance) | waived: The fit and its saved public fields keep their meaning. The sensitivity table is documented in the sensitivity guide. |  |
+| `docs/user-guide/sensitivity.md` | routed: src/cleverly/sensitivity/_objects.py (sensitivity analyses); src/cleverly/sensitivity/_summaries.py (sensitivity analyses); src/cleverly/sensitivity/_tilt_targeting.py (sensitivity analyses); src/cleverly/sensitivity/missingness.py (sensitivity analyses); tests/studies/x399.md (sensitivity analyses); tests/studies/x399.py (sensitivity analyses) | ok |  |
+
+Also worth a look (never fails):
+- `docs/api/results-assessment.md`: src/cleverly/inference/results.py (result objects, saving and provenance)
+- `docs/api/sensitivity-validation.md`: src/cleverly/sensitivity/_objects.py (sensitivity analyses); src/cleverly/sensitivity/_summaries.py (sensitivity analyses); src/cleverly/sensitivity/_tilt_targeting.py (sensitivity analyses); src/cleverly/sensitivity/missingness.py (sensitivity analyses); tests/studies/x399.md (sensitivity analyses); tests/studies/x399.py (sensitivity analyses)
+- `docs/technical-reference/policy-ratio-interval.md`: src/cleverly/inference/_hidden.py (inference statuses and intervals); src/cleverly/inference/influence.py (inference statuses and intervals); src/cleverly/inference/results.py (inference statuses and intervals)
+- `docs/technical-reference/validation-methods.md`: src/cleverly/sensitivity/_objects.py (sensitivity analyses); src/cleverly/sensitivity/_summaries.py (sensitivity analyses); src/cleverly/sensitivity/_tilt_targeting.py (sensitivity analyses); src/cleverly/sensitivity/missingness.py (sensitivity analyses); tests/studies/x399.md (sensitivity analyses); tests/studies/x399.py (sensitivity analyses)
+- `docs/user-guide/inference.md`: src/cleverly/inference/_hidden.py (inference statuses and intervals); src/cleverly/inference/influence.py (inference statuses and intervals); src/cleverly/inference/results.py (inference statuses and intervals)
+- `docs/user-guide/reading-output.md`: src/cleverly/inference/results.py (result objects, saving and provenance)
+
+
+PASS

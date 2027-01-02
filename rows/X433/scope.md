@@ -14,3 +14,5 @@ Found on 2027-01-02 by the review of X424's study (cleverly-tmle PR 1414).
 - leave PAR and samples with an outcome in every group unchanged;
 - a confirming study with the criterion on the samples without an outcome, and not only on all samples together;
 - the price in width, reported for those samples apart.
+
+**Out of scope.** The corner with two responders who disagree, one with the outcome and one without: 1 of 20 covered with five folds. The reserve acts only on groups without any outcome. This corner needs a rule for responders who disagree, the open limit that also stopped [X425](../../archive/closed/2027-01-01-X425.md).

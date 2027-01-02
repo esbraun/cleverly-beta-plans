@@ -1,0 +1,33 @@
+longitudinal-repeated-crossfit 36
+projection-thin-cells 52
+outcome-floor-targeting 2
+replicate-thin-projections 16
+working-model-few-events 4
+eliminated-competing-events 0
+mtp-density-tails 7
+mtp-boundaries 30
+mtp-pricing 33
+mtp-pricing-censored 11
+mtp-tuning 1
+mtp-tuning-extensions 1
+mtp-policy-variance 57
+longitudinal-sdr 68
+longitudinal-incremental 20
+longitudinal-incremental-dropout 3
+categorical-incremental 10
+longitudinal-repeated-outcome 0
+longitudinal-repeated-ipsi 94
+longitudinal-repeated-sdr 0
+long-horizon-ltmle 7
+long-horizon-categorical-ltmle 0
+long-horizon-sdr 208
+few-cluster-point-estimands 22820
+in-sample-design-width-longitudinal 15
+cumulative-bound-omission 2
+msm-cumulative-bound 43
+band-t-reference 7
+band-t-reference-held-out 0
+band-t-reference-stochastic 0
+candidates 30 terminal cells 21 [('projection-thin-cells', 'rows_sdr__V__corrected'), ('projection-thin-cells', 'rows_sdr__V__first_order'), ('projection-thin-cells', 'rows_sdr__d_V__corrected'), ('projection-thin-cells', 'rows_sdr__d_V__first_order'), ('working-model-few-events', 'ipsi_dose__V__kept'), ('working-model-few-events', 'ipsi_dose__V__today'), ('working-model-few-events', 'sdr_dose__V__kept'), ('working-model-few-events', 'sdr_dose__V__today'), ('longitudinal-sdr', 'msm_identity__correctly_specified'), ('longitudinal-sdr', 'msm_identity__noise_control'), ('longitudinal-sdr', 'msm_identity__shrunken_se_control'), ('longitudinal-sdr', 'msm_logit__correctly_specified'), ('longitudinal-sdr', 'msm_logit__noise_control'), ('longitudinal-sdr', 'msm_logit__shrunken_se_control'), ('longitudinal-incremental-dropout', 'msm_log_delta__correctly_specified'), ('longitudinal-incremental-dropout', 'msm_log_delta__noise_control'), ('longitudinal-incremental-dropout', 'msm_log_delta__shrunken_se_control'), ('msm-cumulative-bound', 'C3__bounded'), ('msm-cumulative-bound', 'C3__open'), ('msm-cumulative-bound', 'S3__bounded'), ('msm-cumulative-bound', 'S3__open')]
+studies, primary and property rows 253 [4260, 421129]
+joint sources ['tests/long_horizon_design.py', 'tests/studies/_design_width_longitudinal_law.py', 'tests/studies/_msm_cumulative_bound_law.py', 'tests/studies/canonical_long_horizon_sdr.py', 'tests/studies/few_cluster_point_estimands.py', 'tests/studies/few_cluster_point_laws.py', 'tests/studies/long_horizon_common.py', 'tests/studies/long_horizon_primary.py', 'tests/studies/longitudinal_incremental_common.py', 'tests/studies/longitudinal_incremental_dropout_properties.py', 'tests/studies/longitudinal_repeated_crossfit.py', 'tests/studies/longitudinal_sdr_properties.py', 'tests/studies/projection_thin_cells_law.py', 'tests/studies/working_model_few_events.py', 'tests/studies/working_model_few_events_law.py']

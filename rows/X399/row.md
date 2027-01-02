@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Report the tilted bounds that are withheld with few responders](scope.md)
-status: plan rev 4 cleared, builds after X424; statistical
-owner: local builds (plan)
-next: build [rev 4](plan.md) after X424, with multi_tree as a reported cell of the study
+status: built, waiting for independent review; statistical
+owner: local builds (build)
+next: independent review of branch codex/x399 at 77aa2aa2; then its [study](runner-brief-tilt.md) on Google
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: build [rev 4](plan.md) after X424, with multi_tree as a reported cell of t
 - 2027-01-01: [reading of rev 3](independent-plan-review-rev3.md): the misses come from removing the initial prediction in place of the targeted one. The corrected formula covers 77 of 77 restored PAF intervals in `ref_p2`.
 - 2027-01-01: [Plan rev 4](plan.md) gives back both the PAR and the PAF with the rule of X424 rev 3: in ref_p2 the PAF covers 299 of 300 (main 273) and all 58 intervals given back.
 - 2027-01-01: Plan rev 4 and its study design are cleared, 0 blockers, 0 majors, 3 minors.
+- 2027-01-02: [Built](build-report.md), branch codex/x399 at 77aa2aa2, joined with cleverly-tmle PR 1414.

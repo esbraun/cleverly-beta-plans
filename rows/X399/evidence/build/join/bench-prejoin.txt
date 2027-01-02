@@ -1,0 +1,10 @@
+rows, events, missing 100000 9 9926
+peak before MiB 242.11328125
+fit wall CPU peak MiB 20.045368137999958 20.009931778 328.28515625
+tilt wall CPU cumulative peak MiB 11.673622597999838 11.661529086999998 337.22265625
+total wall CPU 31.718990735999796 31.671460864999997
+points -8.898438191051703e-06 -0.08908646223854966
+ gamma estimand       psi  std_err  ci_lower  ci_upper  is_mar  gamma[0]  gamma[1]      interval_status
+   2.0      par -0.000015 0.000165 -0.000427  0.000347   False       2.0       2.0 targeted_descriptive
+   2.0      paf -0.090307 0.998218 -2.460175  2.074696   False       2.0       2.0 targeted_descriptive
+warnings ['OutcomeTailWarning']
