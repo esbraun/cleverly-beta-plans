@@ -1,0 +1,60 @@
+(('Question', 'effect of each treatment time on Y under the blip model, and the plan means it implies'), ('Outcome', 'Y (binary), at the end'), ('Treatment', 'A1, A2'), ('Adjusted for', 'W1, W2; later: L2'), ('Method', 'linear structural nested mean model (SNMM)'), ('Rows', '300'), ('Time points', '2'), ('Out-of-fold predictions', '2 folds, median of 11 splits'), ('Outcome model', 'generalized linear model'), ('Treatment model', 'generalized linear model'))
+                       Structural blip estimates (SNMM)
+==============================================================================
+Question:      effect of each           Rows:                              300
+               treatment time on Y      Time points:                         2
+               under the blip model,    Out-of-fold predictions:      2 folds,
+               and the plan means it                              median of 11
+               implies                                                  splits
+Outcome:       Y (binary), at the end   Outcome model:      generalized linear
+Treatment:     A1, A2                                                    model
+Adjusted for:  W1, W2; later: L2        Treatment model:    generalized linear
+Method:        linear structural                                         model
+               nested mean model
+               (SNMM)
+==============================================================================
+                        estimate  std. error            95% CI  p-value     df
+------------------------------------------------------------------------------
+blip[A1:1.0:intercept]     0.292       0.054    [0.186, 0.398]  <0.0001   250+
+blip[A2:1.0:intercept]     0.249       0.058    [0.134, 0.364]  <0.0001   250+
+ey_reference               0.300       0.046    [0.208, 0.391]  <0.0001  172.4
+ey_regimen[always]         0.845       0.034    [0.778, 0.912]  <0.0001  102.2
+ey_regimen[never]          0.300       0.046    [0.208, 0.391]  <0.0001  172.4
+ate_regimen[never vs      -0.544       0.063  [-0.667, -0.420]  <0.0001  175.3
+always]
+==============================================================================
+What each row estimates
+                               meaning
+------------------------------------------------------------------------------
+blip[A1:1.0:intercept]         effect on Y of A1 = 1.0 instead of 0.0 at time
+                               1, with later treatments at their reference,
+                               for a unit whose other blip features are zero
+blip[A2:1.0:intercept]         effect on Y of A2 = 1.0 instead of 0.0 at time
+                               2, with later treatments at their reference,
+                               for a unit whose other blip features are zero
+ey_reference                   mean Y if every unit had the reference level of
+                               every treatment
+ey_regimen[always]             mean Y if every unit followed plan always, read
+                               from the blip model
+ey_regimen[never]              mean Y if every unit followed plan never, read
+                               from the blip model
+ate_regimen[never vs always]   mean Y under plan never minus that mean under
+                               plan always, read from the blip model
+==============================================================================
+Blip features at each time point
+time   treatment   levels            features
+------------------------------------------------------------------------------
+1      A1          1.0 against 0.0   intercept
+2      A2          1.0 against 0.0   intercept
+==============================================================================
+Notes:
+[1] The interval of blip[A1:1.0:intercept], blip[A2:1.0:intercept],
+    ey_reference, ey_regimen[always], ey_regimen[never], ate_regimen[never vs
+    always] is built from a t distribution whose degrees of freedom fall as
+    fewer rows carry the estimate's uncertainty (the df column shows them
+    below 250), so it is wider than a normal interval where events are few.
+[2] The intervals hold under the linear structural nested mean model with the
+    blip features declared at each time point. A blip that depends on an
+    undeclared earlier treatment or covariate makes the coefficients, and the
+    plan means read from them, biased. result.check_model() compares the plan
+    contrasts with LTMLE.

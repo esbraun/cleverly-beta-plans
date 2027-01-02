@@ -64,3 +64,13 @@ The last focused run passed 48 tests and the metadata and regression selection p
 ## Join repair at b43614473
 
 The repair is in f27a859c62. See join-repair-report.md and evidence/join-repair/results.txt. The summary contracts, regression selection, sweep and small comparison passed. Missing study files block five checks in the lean checkout. The reader inventory lists the remaining files beyond the 150-file limit. The unresolved odds-tilt reproducer is in evidence/join-repair/policy.py.
+Sat Jan  2 11:58:48 UTC 2027 Step 0. Six first-parent merges. X438 absent. Next inspect unresolved join. e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  patch-0.diff 0 bytes
+Sat Jan  2 11:59:07 UTC 2027 Step 1. AUTO fails compilation at sensitivity conflict. Next resolve seven files. e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  patch-1.diff 0 bytes
+Sat Jan  2 11:59:19 UTC 2027 Step 2. Resolved conflicts in merge. Next check implicit interactions. f9ad4dfbf3a61823525905f1a53b0cdee4d7fd953f1ed791b8d897b40d522c48  patch-2.diff 10668 bytes
+Sat Jan  2 12:02:27 UTC 2027 Step 3. Reproduced stale X399 warning assertion. Repaired and verified. Next compare three trees. c608c5f5f366f1e318ec8a4698810ca1262fd19b4fb8be5d18c7d6f3a6544883  patch-3.diff 11805 bytes
+Sat Jan  2 12:02:36 UTC 2027 Step 4. Sixteen fits agreed with MAIN numerically and BASE in text. Next options and replays. c608c5f5f366f1e318ec8a4698810ca1262fd19b4fb8be5d18c7d6f3a6544883  patch-4.diff 11805 bytes
+Sat Jan  2 12:04:35 UTC 2027 Step 5. 252 option tests and 17 path checks passed. Zero-weight additions preserved counts. Next confirm study scope. c608c5f5f366f1e318ec8a4698810ca1262fd19b4fb8be5d18c7d6f3a6544883  patch-5.diff 11805 bytes
+Sat Jan  2 12:04:44 UTC 2027 Step 6. No study or changed registered cell in the resolutions. Next audit docs, waivers and frozen output. c608c5f5f366f1e318ec8a4698810ca1262fd19b4fb8be5d18c7d6f3a6544883  patch-6.diff 11805 bytes
+Sat Jan  2 12:05:42 UTC 2027 Step 7. Six docs reconciled. Impact passes with four documented waivers. All 28 outputs frozen. Next finish static and targeted checks. c608c5f5f366f1e318ec8a4698810ca1262fd19b4fb8be5d18c7d6f3a6544883  patch-7.diff 11805 bytes
+Sat Jan  2 12:07:54 UTC 2027 Step 8. Checks finished under the local budget. Two missing artifact failures. Next write report and hashes. 1630f8fa0db82be61c045f208f165ead79ad2fa58617810b526eee4507e81a68  patch-8.diff 14383 bytes
+Sat Jan  2 12:09:11 UTC 2027 Report complete. Next retain originals for retrieval.
