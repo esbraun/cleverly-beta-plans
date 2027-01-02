@@ -7,3 +7,23 @@
 2027-01-02 01:27:21 UTC Step 6. Smoke 13.122 CPU s. Synthetic 600-block merge passed. Google gates pending. Next docs and ledger. 99772076b7d62c94bb0bd182f0564d05c57ade6c121544cfa8fae316f38f48af 50067 bytes
 2027-01-02 01:28:54 UTC Step 7. Technical pages, ledger, release text, map and tier prepared. Next static, targeted tests, tools and conflict analysis. 751a8034f2f916359a212df0616511c4ea2c2a5f871b85daad637f73186bcc9d 66407 bytes
 2027-01-02 01:43:27 UTC Step 8. Final regression 201 passed. Report and evidence ready. Next independent review before declaration and Google. a36d0f01eefa26a0d847e50cdd5cd0a3233c416bb7cbf1aea020fd8839c6c4ca 68365 bytes
+2027-01-02T02:28:40Z Step 0. Verified parents, common ancestor and lean imports. X424 and X426 precede X428. Incoming X399 and X426 repair overlap. Next run incoming witnesses on BASE.
+2027-01-02T02:29:07Z Step 1. Four incoming witnesses red on BASE. Next resolve merge and rerun.
+2027-01-02T02:29:56Z Step 2. Resolved five conflicts. All four red cases pass. Next mutations and join tests.
+2027-01-02T02:31:03Z Step 3. All 22 mutations killed and restored. 18 cluster tests passed including grouped PAR and paired targets. Next compare route bytes.
+2027-01-02T02:31:34Z Step 4. Both parity outputs byte-identical across all three trees. Next weighted, stratified, clustered and repeated comparisons.
+2027-01-02T02:32:47Z Step 5. 20 designs per tree, 224 estimates and 420 sweep rows matched owners. Both route scripts passed. Next smoke only.
+2027-01-02T02:34:03Z Step 6. All three smoke modes and eight design tests passed. Modules and criteria unchanged. Next docs, tiers and budget.
+2027-01-02T02:34:47Z Step 7. Docs impact passed. Both sections retained, release note updated. Offline HTML lacks myst_nb in dev. Next static and selected regression.
+2027-01-02T02:38:22Z Step 8 ongoing. Replaced keyword dictionary after mypy error. Merge 661e052e6. Rerun tools and required tests, compare static failures.
+2027-01-02T02:44:29Z Final mypy, ruff, mutations, docs impact and matrix green. First required 252 passed, near 405 passed. Two static failures reproduced on BASE. Final required replay underway.
+2027-01-02T02:46:42Z Step 8. Final nine files 252 passed, near 405 passed. Static two missing-data failures reproduced on BASE. Tree 18c69928f42e7ae9f154b1581dab05af97df9b4a. Next independent review and later patch retrieval.
+2027-01-02T02:47:55Z Repair 0. Joined HEAD and report verified. Named ref unavailable twice, fetched review by supplied SHA. Next derive and check exact rule.
+2027-01-02T02:50:09Z Repair 1. Grouped PAR uses signed exact changes only on empty cuts with the shared noise formula. Recorded independent derivation and pre-build trial. Next verify folds and ownership.
+2027-01-02T02:50:37Z Repair 2. Matched 20 grouped readings within 4.03e-15, two independent readings unchanged. Unequal folds and signed cancellation passed. Next small12 declaration.
+2027-01-02T02:51:30Z Repair 3. 17 cells, 680 files, 136000 readings. Conditional power 0.9950642459. 68 smoke fits and four synthetic tests passed. Next mutations.
+2027-01-02T02:52:35Z Repair 4. Both new mutants red and restored. Kept extrap slope-floor equality, added active PAR witness, unequal folds and responder control. Next documentation.
+2027-01-02T02:52:57Z Repair 5. Documented signed PAR and fixed curves, named independent review widths. Brief uses smoke including design. Next tilt check.
+2027-01-02T02:53:48Z Repair 6. All 40 clustered nonzero PAR/PAF limits and statuses identical to join. Zero restored, no release note. Next final checks.
+2027-01-02T02:56:24Z Repair step 7 in progress. Two commits after BASE. Ruff and mypy clean, all 24 mutations caught. Required tests and static running.
+2027-01-02T02:59:19Z Repair 7. Repair 6b84911f8 complete. 253 required passed. Both static failures reproduced on BASE. Docs impact passed. Tree 8b9a29bcca69bda8fcc7b2b35ba706320c5b7fa4. Next independent review before Google.

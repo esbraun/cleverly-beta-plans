@@ -1,0 +1,12 @@
+rows [224, 420]
+BASE paf reported True 16
+BASE paf zero True 10
+BASE par reported True 16
+BASE par zero True 10
+side ate reported False 1
+side ate reported True 1
+side ey1 reported False 15
+side ey1 reported True 1
+side ey1 zero False 10
+side paf tilt False 20
+side par tilt False 20
