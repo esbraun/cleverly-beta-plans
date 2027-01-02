@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: all three parts built and joined (codex/x413-part3, 08388378), waiting for independent review; waits for X385; statistical
+status: counts joined and reviewed (c3d7e472); the switch and the docs, steps 4 and 5 of the plan, are to be built; waits for X385; statistical
 owner: cloud thread "Plan named cautions for results"
-next: independent review of branch codex/x413-part3 at 08388378 and the whole suite on that commit; `caution_counts` runs on Google by its [brief](runner-brief.md); [what is left for Google](runner-brief-remaining.md)
+next: build steps 4 and 5 on c3d7e472 by the list in the [review of the join](build-review-3.md); `caution_counts` runs on Google by its [brief](runner-brief.md); the [checks left for Google](runner-brief-remaining.md) run once, after the switch
 ---
 
 ## Log
@@ -26,3 +26,4 @@ next: independent review of branch codex/x413-part3 at 08388378 and the whole su
 - 2027-01-01: the exported status is settled: every shown interval exports `influence_curve`, and what the eight old names said is in the cautions. A blip projection with few rows carries no caution yet. Both go into the join ([answers 7 and 8](build-answers-3.md)).
 - 2027-01-01: Part 3 is joined with the repaired parts 1 and 2 at 37bf3f39 ([report](build-report-4.md)). Three tests failed once at 67% of a run and could not be named, so the whole suite runs again on the last commit.
 - 2027-01-02: The joined build is at 08388378 with the head of cleverly-tmle PR 1392 and X427 ([report](build-report-5.md)). Eight of 653 replayed contrasts differ from its base, and all eight equal X385.
+- 2027-01-02: [Review of the join](build-review-3.md): the counts are right. Two faults repaired in c3d7e472: the caution on a score's slope changed with the unit of the score, and a yes/no dose curve got a false tail count. A user still reads the old label, because steps 4 and 5 are not built.

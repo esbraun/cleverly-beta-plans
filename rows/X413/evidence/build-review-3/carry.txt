@@ -1,0 +1,9 @@
+NO CAUTION riesz:direct-rr rr sparse_arm_plugin ['poor_overlap not checked. No expected count exists.', 'few_rows not checked for rr arm.']
+NO CAUTION riesz:direct-saturated ate sparse_arm_plugin ['poor_overlap not checked. No expected count exists.', 'few_rows not checked for ate arm.']
+NO CAUTION riesz:direct-appendix-tuning ate sparse_arm_plugin ['poor_overlap not checked. No expected count exists.', 'few_rows not checked for ate arm.']
+shown 361 with one of the eight 97
+NO CAUTION riesz:direct-ate ate sparse_arm_plugin ['poor_overlap not checked. No expected count exists.', 'few_rows not checked for ate arm.']
+NO CAUTION riesz:direct-or or sparse_arm_plugin ['poor_overlap not checked. No expected count exists.', 'few_rows not checked for or arm.']
+NO CAUTION riesz:direct-mar ate sparse_arm_plugin ['poor_overlap not checked. No expected count exists.', 'few_rows not checked for ate arm.']
+NO CAUTION riesz:direct-repeats ate sparse_arm_plugin ['poor_overlap not checked. No expected count exists.', 'few_rows not checked for ate arm.']
+shown 338 with one of the eight 92
