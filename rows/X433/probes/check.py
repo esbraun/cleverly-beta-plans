@@ -1,77 +1,102 @@
-import csv
-import sys
-import time
-import warnings
+import inspect, sys, time, warnings
 from dataclasses import replace
-from pathlib import Path
 from unittest.mock import patch
-
 import numpy as np
 import pandas as pd
-import cleverly
-from cleverly.inference import _hidden as h
+from scipy.special import expit, logit
+from cleverly.inference import _hidden as h, results
+from cleverly.sensitivity import _tilt_targeting as t
+from cleverly.sensitivity.missingness import _tilt_targets
 from tests.studies.x424 import TMLE, ix, lr
 
-def count():
-    root = Path(cleverly.__file__).parents[2] / "tests/canonical/x424"
-    rows = list(csv.reader((root / "agreement.csv").open()))[3:]
-    row, = [x for x in rows if x[:2] == ["6", "empty"]]
-    assert row[2:4] + row[5:7] == ["1480", "1333", "0", "147"]
-    print(row, sum(int(x[3]) for x in rows if x[0] == "6"))
+# Borrow only the grouped noise setup. Resume the row path before credit.
+src=inspect.getsource(h.observed_variance)
+src=src.replace("    bound = 0.0","    units = grouped = None\n    bound = 0.0")
+src=src.replace("if par_noise is not None:\n                    #","if par_noise is not None and natural.tilt is None:\n                    #")
+src=src.replace("distance = np.sqrt(np.maximum(0.0, squared))","""v0=np.isnan(args[0][2][block])
+                            take=np.repeat(v0,1+v0.astype(int)) & np.isfinite(squared)
+                            distance[take]=np.maximum(distance[take],np.sqrt(np.maximum(0,squared[take])))""")
+ns=vars(h).copy()
+exec("from __future__ import annotations\n"+src,ns)
+reserve=ns["observed_variance"]
 
-def one(j, i):
-    rng = np.random.default_rng([433928671, j, i, 53, 16])
-    w, a = rng.binomial(1, .5, (2, 2000))
-    if j in (0,1):
-        w = rng.binomial(1,.10,400)
-        a = rng.binomial(1,.25,400)
-    cell = (w == 1) & (a == 1)
-    r = rng.binomial(1, np.where(cell, [.7,.1][j] if j<2 else .002, .9))
-    y = rng.binomial(1, np.array([[.08,.20],[.12,.16]] if j<2 else [[.01,.30],[.05,.01]])[a,w])
-    data = pd.DataFrame(dict(W=w,A=a,R=r,Y=np.where(r,y,np.nan)))
+def sample(j,i,root):
+    rng=np.random.default_rng([root,j+1,i,84,39])
+    p=[.5,.5,.012,.012,.5,.012,.008,.012,.1][j]
+    n=400 if j==8 else 2000
+    w=rng.binomial(1,p,n)
+    a=rng.binomial(1,.25 if j==8 else .5,n)
+    focal=a*w==1
+    r=rng.binomial(1,np.where(focal,.7 if j==8 else .002 if p==.5 else .02,.9))
+    q=np.where(focal,.9,.05)
+    g=-1 if j==2 else 0
+    def M(x,y):
+        return y*x+(1-y)*expit(logit(x)+g)
+    B=M(.05,.9)
+    O=B+p*.5*(M(.9,.02)-B)
+    if p==.5:
+        q=np.array([[.01,.30],[.05,.01]])[a,w]
+        B,O=.155,.0925
+    if j==8:
+        q=np.array([[.08,.20],[.12,.16]])[a,w]
+        B,O=.092,.1
+    y=rng.binomial(1,q)
+    d=pd.DataFrame(dict(W=w,A=a,R=r,Y=np.where(r,y,np.nan)))
+    return d,r[focal].sum(),(r*y)[focal].sum(),B,O
+
+def fit(j,d):
+    return TMLE(outcome_learner=ix(),treatment_learner=lr(),missingness_learner=ix(),
+                cross_fit=j not in (1,3,5,6),n_folds=5,simultaneous=False,random_state=71,
+                estimands=("par","paf","ey0","ey_obs")).fit(d,outcome="Y",treatment="A",delta="R",
+                                              covariates=["W"]).single()
+
+def screen(j,i):
+    d,m,events,b,o=sample(j,i,433970121)
     with warnings.catch_warnings(record=True) as ws, patch.object(
-        h, "observed_variance", wraps=h.observed_variance
-    ) as calls:
+        results,"attributable",wraps=results.attributable) as calls:
         warnings.simplefilter("always")
-        fit = TMLE(outcome_learner=ix(), treatment_learner=lr(), missingness_learner=ix(),
-                   cross_fit=j!=4, n_folds=5, simultaneous=False, random_state=71,
-                   estimands=("ey0","ey_obs","par","paf")).fit(
-                       data,outcome="Y",treatment="A",delta="R",covariates=["W"]).single()
-    x = fit["paf"]
-    call = [c for c in calls.call_args_list if c.kwargs.get("ratio")][-1]
-    assert h.observed_variance(*call.args,**call.kwargs)[0] == x._contrast.bound
-    curves = [fit[key].influence_curve/len(w) for key in ("ey0","ey_obs")]
-    z = h.reference_quantile(x.alpha)
-    def raw(b,o):
-        return z*np.linalg.norm(-curves[0]/o + b*curves[1]/o**2)
-    original = h._ratio_reach
-    B,O = fit["ey0"].psi,fit["ey_obs"].psi
-    def run(mode):
-        def noise(b,o):
-            if b.ndim==1:
-                return raw(B,O)
-            if mode=="truth":
-                return raw(.092,.1) if j<2 else raw(.155,.0925)
-            if mode=="fixed":
-                return raw(B,O)
-            return np.array([raw(bi,oi) for bi,oi in zip(b,o)])
-        with patch.object(h,"_ratio_reach",lambda *a: original(*a,noise=noise)):
-            bound = h.observed_variance(*call.args,**call.kwargs)[0]
-        return replace(x,_contrast=replace(x._contrast,bound=bound)).ci
-    intervals = [x.ci] + [run(m) for m in ("move","truth","fixed")]
-    target = .08 if j<2 else 1-.155/.0925
-    if i<2 or (not r[cell].sum() and x.ci[0]>target):
-        print(j,i,r[cell].sum(),x.psi,intervals,x.inference,x.support.label,sorted({v.category.__name__ for v in ws}))
-    return [j,i,r[cell].sum(),*[int(l<=target<=u) for l,u in intervals],
-            *[u-l for l,u in intervals]]
+        f=fit(j,d)
+        values=f
+        if j==2:
+            with patch.object(t,"arm_mean_curves",wraps=t.arm_mean_curves) as u,patch.object(
+                    t,"natural_course_curve",wraps=t.natural_course_curve) as v:
+                values,_=t.targeted_tilt_estimates(f,f.repeats[0],list(_tilt_targets(f).values()),-1.,{0:1.,1:1.})
+            I=t.arm_mean_curves(*u.call_args.args)[1][:,0]
+            N=t.natural_course_curve(*v.call_args.args)[1]
+        else:
+            I=f.fluctuations["mean"].targeted.arms[0]
+            N=f.fluctuations["natural_course"].targeted.observed
+            pair=tuple(f[k].influence_curve/len(d) for k in ("ey0","ey_obs"))
+    for name,truth in (("par",o-b),("paf",1-b/o)):
+        x=values[name]
+        frac=name=="paf"
+        c=next(c for c in reversed(calls.call_args_list) if (c.args[0].scale=="fraction")==frac)
+        _,arm,nat,B,O=c.args
+        n=len(d)
+        if j!=2:
+            F,D=I,N
+            curves=pair
+        else:
+            F,D=c.kwargs["surfaces"]
+            curves=(I/n,N/n)
+        slopes=(-1/O,B/O**2) if frac else (-1.,1.)
+        opts=dict(ratio=((n,B,O,F,D),),grouped=(np.arange(n),curves),
+                  fraction=frac,response_pair=c.kwargs.get("response_pair"))
+        bound=reserve(arm,nat,x.alpha,slopes,**opts)
+        assert bound+1e-12>=x._contrast.bound
+        y=replace(x,_contrast=replace(x._contrast,bound=bound))
+        l,u=x.ci
+        L,U=y.ci
+        if i==0 or (m==0 and not l<=truth<=u and L<=truth<=U):
+            print(j,i,name,m,x.support.label,x.psi,l,u,L,U,sorted({a.category.__name__ for a in ws}))
+        yield [name,m,int(l<=truth<=u),int(L<=truth<=U),u-l,U-L,int(U-L>u-l)]
 
-if __name__ == "__main__":
-    count()
+if __name__=="__main__":
     start=time.process_time()
     for j in map(int,sys.argv[2:]):
-        d=pd.DataFrame([one(j,i) for i in range(int(sys.argv[1]))],
-                       columns="j i m base move truth fixed wb wm wt wf".split())
-        for sel in (d,d[d.m==0],d[d.m>0]):
-            print(j,len(sel),sel.iloc[:,3:7].sum().tolist(),sum(sel.wm>sel.wb),
-                  sel.iloc[:,7:].median().tolist(),sel.iloc[:,7:].mean().tolist())
+        data=pd.DataFrame([x for i in range(int(sys.argv[1])) for x in screen(j,i)],
+                          columns="name m old new w v wider".split())
+        for key,s in data.groupby("name"):
+            for d in (s,s[s.m==0]):
+                print("sum",j,key,len(d),d.old.sum(),d.new.sum(),d.wider.sum(),d.w.median(),d.v.median(),flush=True)
         print("cpu",time.process_time()-start,flush=True)
