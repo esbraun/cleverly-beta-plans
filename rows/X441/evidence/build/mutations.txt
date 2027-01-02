@@ -1,0 +1,9 @@
+killed + ndtr((-shift -> - ndtr((-shift
+killed - np.square(baseline) -> + np.square(baseline)
+killed max(free, best -> max(free-credit, best
+killed moved[valid] *= -> moved[valid] += 0 *
+killed F = x.fitted -> F = prediction
+killed mass > 0 -> mass >= 0
+killed rows = x.reshape -> rows = abs(x).reshape
+killed _cluster_credit(curve, units) -> _cluster_credit(curve, np.arange(len(curve)))
+src/cleverly/inference/_hidden.py: OK
