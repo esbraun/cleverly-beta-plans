@@ -1,0 +1,26 @@
+_design_width_longitudinal_law.py tilts 2
+455 Incremental(ODDS)
+455 Incremental(1.0)
+check 450 DynamicRegimen(name, (_policy(share, name),) * visits)
+check 459 DynamicRegimen(TREATED, (moved,) * visits)
+check 460 DynamicRegimen(UNTREATED, (natural,) * visits)
+canonical_parametric_gformula.py tilts 3
+215 Incremental(2.0, name='odds x2')
+226 Incremental(2.0, name='odds x2')
+422 Incremental(2.0, name='odds x2')
+check 192 DynamicRegimen('rule', tuple((_z_rule(t) for t in (1, 2, 3))), rule_kind='known')
+check 194 DynamicRegimen('rule', (_rule(1), _level_rule(2), _level_rule(3)), rule_kind='known')
+check 214 DynamicRegimen('rule', tuple((_rule(t) for t in (1, 2, 3))), rule_kind='known')
+check 221 DynamicRegimen('policy_b', tuple((_policy(t) for t in (1, 2, 3))))
+check 232 DynamicRegimen('rule_dose', tuple((_rule_dose(t) for t in (1, 2, 3))), rule_kind='known')
+refuter_calibration_longitudinal.py tilts 2
+535 Incremental(2.0, name=IPSI_PLAN)
+535 Incremental(1.0, name=IPSI_REFERENCE)
+support_cases.py tilts 5
+762 Incremental(2.0)
+762 Incremental(0.5)
+884 Incremental(2.0)
+884 Incremental(0.5)
+1067 Incremental(2.0)
+nested tilt candidates []
+registered cells with a mixed g-formula regimen 0

@@ -1,0 +1,45 @@
+RUN 84 drtmle+missing_treatment+id
+VERDICT drtmle+missing_treatment+id [('score_equations', 'passed'), ('support', 'completed'), ('nuisance_models', 'deferred'), ('support', 'completed'), ('nuisance_models', 'deferred'), ('score_equations', 'passed'), ('corrections', 'passed'), ('truncation_curve', 'deferred'), ('refute', 'deferred'), ('learners', 'deferred'), ('omitted_confounding', 'unavailable'), ('robustness_value', 'unavailable'), ('elements', 'unavailable'), ('benchmark', 'unavailable'), ('simulated_confounding', 'unavailable'), ('contour', 'unavailable'), ('evalue', 'unavailable'), ('missingness', 'deferred'), ('tipping_gamma', 'deferred'), ('marginal_bounds', 'unavailable')]
+BITS drtmle+missing_treatment+id ate 75ffacfb7441ab5b9318da823599fa58b4eabdafc35dbc0a283fa7b03839cdbd
+COUNTED drtmle+missing_treatment+id ate
+BITS drtmle+missing_treatment+id ey1 8a275fd55b954f159bb1ad60681069dd45b824a5dbc1fd1ce8def7c983b7c768
+COUNTED drtmle+missing_treatment+id ey1
+BITS drtmle+missing_treatment+id ey0 31c91f97c4a4d9a07d0c39a7f0457a8ca485fcb2690709d4791eb5381ea20918
+COUNTED drtmle+missing_treatment+id ey0
+RUN 103 natural_course_study
+VERDICT natural_course_study [('score_equations', 'passed'), ('support', 'not_applicable'), ('nuisance_models', 'not_applicable'), ('support', 'not_applicable'), ('nuisance_models', 'not_applicable'), ('score_equations', 'passed'), ('corrections', 'not_applicable'), ('truncation_curve', 'not_applicable'), ('refute', 'deferred'), ('learners', 'not_applicable'), ('omitted_confounding', 'unavailable'), ('robustness_value', 'unavailable'), ('elements', 'unavailable'), ('benchmark', 'unavailable'), ('simulated_confounding', 'unavailable'), ('contour', 'unavailable'), ('evalue', 'not_applicable'), ('missingness', 'not_applicable'), ('tipping_gamma', 'not_applicable'), ('marginal_bounds', 'unavailable')]
+BITS natural_course_study ey_obs 0e2074441a96ed3befa847cefbbc7b591ccabbcebd56ddb65be8b772d881482f
+RUN 107 reconfigured_ctmle_clustered
+VERDICT reconfigured_ctmle_clustered [('score_equations', 'passed'), ('support', 'completed'), ('nuisance_models', 'deferred'), ('support', 'completed'), ('nuisance_models', 'deferred'), ('score_equations', 'passed'), ('corrections', 'not_applicable'), ('truncation_curve', 'deferred'), ('refute', 'unavailable'), ('learners', 'unavailable'), ('omitted_confounding', 'unavailable'), ('robustness_value', 'unavailable'), ('elements', 'unavailable'), ('benchmark', 'unavailable'), ('simulated_confounding', 'unavailable'), ('contour', 'unavailable'), ('evalue', 'unavailable'), ('missingness', 'not_applicable'), ('tipping_gamma', 'not_applicable'), ('marginal_bounds', 'unavailable')]
+RUN 109 ltmle+adaptive_nuisance
+VERDICT ltmle+adaptive_nuisance [('score_equations', 'passed'), ('support', 'completed'), ('nuisance_models', 'completed'), ('support', 'completed'), ('nuisance_models', 'completed'), ('score_equations', 'passed'), ('corrections', 'not_applicable'), ('truncation_curve', 'deferred'), ('refute', 'deferred'), ('learners', 'deferred'), ('omitted_confounding', 'unavailable'), ('robustness_value', 'unavailable'), ('elements', 'unavailable'), ('benchmark', 'unavailable'), ('simulated_confounding', 'unavailable'), ('contour', 'unavailable'), ('evalue', 'unavailable'), ('missingness', 'unavailable'), ('tipping_gamma', 'unavailable'), ('marginal_bounds', 'unavailable')]
+BITS ltmle+adaptive_nuisance ey_regimen[always] 2c0e91d6b93d18f323f09a3b3c2f43043259d42a6ed60e185958ba750f8fc489
+COUNTED ltmle+adaptive_nuisance ey_regimen[always]
+BITS ltmle+adaptive_nuisance ey_regimen[never] 7ddb942b9daced83a6a54658ad7ce6a5080a2534325d616aa28973433ab24740
+COUNTED ltmle+adaptive_nuisance ey_regimen[never]
+BITS ltmle+adaptive_nuisance ate_regimen[always vs never] c418788d2bf1233a32faf067ea3db0f11ef0e1a99b18f92588c97fffecb5ab30
+COUNTED ltmle+adaptive_nuisance ate_regimen[always vs never]
+RUN 114 ltmle_jackknife
+VERDICT ltmle_jackknife [('score_equations', 'passed'), ('support', 'completed'), ('nuisance_models', 'completed'), ('support', 'completed'), ('nuisance_models', 'completed'), ('score_equations', 'passed'), ('corrections', 'not_applicable'), ('truncation_curve', 'unavailable'), ('refute', 'deferred'), ('learners', 'deferred'), ('omitted_confounding', 'unavailable'), ('robustness_value', 'unavailable'), ('elements', 'unavailable'), ('benchmark', 'unavailable'), ('simulated_confounding', 'unavailable'), ('contour', 'unavailable'), ('evalue', 'unavailable'), ('missingness', 'unavailable'), ('tipping_gamma', 'unavailable'), ('marginal_bounds', 'unavailable')]
+BITS ltmle_jackknife ey_regimen[always] 7b6d8ea989e0137d2cf2aeb88ddccca983bdc3390a506d55958655d9b67ba385
+COUNTED ltmle_jackknife ey_regimen[always]
+BITS ltmle_jackknife ey_regimen[never] fc96b1dc5047b3c384d239e678b0f9725c8c085f193252fb3b3a67845cdcdc07
+COUNTED ltmle_jackknife ey_regimen[never]
+BITS ltmle_jackknife ate_regimen[never vs always] b0a23f5459ed0cb2bb63c7f7d0816a98ea2c35a3703fa6b7f1c27ae2062425e9
+COUNTED ltmle_jackknife ate_regimen[never vs always]
+RUN 115 ltmle_jackknife_cross_fitted
+VERDICT ltmle_jackknife_cross_fitted [('score_equations', 'passed'), ('support', 'completed'), ('nuisance_models', 'completed'), ('support', 'completed'), ('nuisance_models', 'completed'), ('score_equations', 'passed'), ('corrections', 'not_applicable'), ('truncation_curve', 'unavailable'), ('refute', 'deferred'), ('learners', 'deferred'), ('omitted_confounding', 'unavailable'), ('robustness_value', 'unavailable'), ('elements', 'unavailable'), ('benchmark', 'unavailable'), ('simulated_confounding', 'unavailable'), ('contour', 'unavailable'), ('evalue', 'unavailable'), ('missingness', 'unavailable'), ('tipping_gamma', 'unavailable'), ('marginal_bounds', 'unavailable')]
+BITS ltmle_jackknife_cross_fitted ey_regimen[always] 7c480238b38cda149ed399779359ed2b184aa33913458c4d4b76bb931f7c3947
+COUNTED ltmle_jackknife_cross_fitted ey_regimen[always]
+BITS ltmle_jackknife_cross_fitted ey_regimen[never] 3d23cca7772b19ed6d04229f1d64fd66fdadb8b85754e23b3697f5079cbf57b2
+COUNTED ltmle_jackknife_cross_fitted ey_regimen[never]
+BITS ltmle_jackknife_cross_fitted ate_regimen[never vs always] 7ffccab42d638e050a9a58fc8f5c3e3e77804de4ce2e2527c317a23307d3f007
+COUNTED ltmle_jackknife_cross_fitted ate_regimen[never vs always]
+RUN 165 floor_mixed_ltmle
+VERDICT floor_mixed_ltmle [('score_equations', 'passed'), ('support', 'completed'), ('nuisance_models', 'completed'), ('support', 'completed'), ('nuisance_models', 'completed'), ('score_equations', 'passed'), ('corrections', 'not_applicable'), ('truncation_curve', 'deferred'), ('refute', 'deferred'), ('learners', 'deferred'), ('omitted_confounding', 'unavailable'), ('robustness_value', 'unavailable'), ('elements', 'unavailable'), ('benchmark', 'unavailable'), ('simulated_confounding', 'unavailable'), ('contour', 'unavailable'), ('evalue', 'unavailable'), ('missingness', 'unavailable'), ('tipping_gamma', 'unavailable'), ('marginal_bounds', 'unavailable')]
+BITS floor_mixed_ltmle ey_regimen[always] 43cd0e586009cf4faef6a0c5d46b8c814358e49618386ee1ba4836924b8b88f2
+COUNTED floor_mixed_ltmle ey_regimen[always]
+BITS floor_mixed_ltmle ey_regimen[never] 9aba1002fd6259a926b8d23b8ee17104e7d6c3501622800a11826cd652823f02
+COUNTED floor_mixed_ltmle ey_regimen[never]
+BITS floor_mixed_ltmle ate_regimen[never vs always] 70a34cd4e029e23963e3a5cde46594dc93e99f637558a2b4e09cb9126656fdf6
+COUNTED floor_mixed_ltmle ate_regimen[never vs always]

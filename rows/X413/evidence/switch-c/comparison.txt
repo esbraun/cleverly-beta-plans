@@ -1,0 +1,29 @@
+collaborative-tmle source only, raw outputs and untouched cells identical, model calls unchanged: crossfit,derivative
+conditional-effects source only, raw outputs and untouched cells identical, model calls unchanged: estimate,score,projection,held-out,learned-rule,trial
+cross-fitting source only, raw outputs and untouched cells identical, model calls unchanged: team-bootstrap
+discharge-to-readmission source only, raw outputs and untouched cells identical, model calls unchanged: team-estimate,failure-mode,restricted
+dose-response source only, raw outputs and untouched cells identical, model calls unchanged: support
+exact-event-times source only, raw outputs and untouched cells identical, model calls unchanged: estimate,restricted,bootstrap
+interventions source only, raw outputs and untouched cells identical, model calls unchanged: regime-fit
+learner-choice source only, raw outputs and untouched cells identical, model calls unchanged: 
+longitudinal-survival source only, raw outputs and untouched cells identical, model calls unchanged: contrasts,failure-mode,bootstrap,crossfit,rule
+model-based-over-time source only, raw outputs and untouched cells identical, model calls unchanged: gformula-plans,failure-mode,snmm,compare,targeted,bootstrap
+msm-projections source only, raw outputs and untouched cells identical, model calls unchanged: modifier,logit,over-time
+plots source only, raw outputs and untouched cells identical, model calls unchanged: bootstrap,exact-curve,exact-models
+point-treatment-tmle source only, raw outputs and untouched cells identical, model calls unchanged: 
+population-impact source only, raw outputs and untouched cells identical, model calls unchanged: estimates
+randomized-pilot source only, raw outputs and untouched cells identical, model calls unchanged: att-atc,comparison
+ranking-exposures source only, raw outputs and untouched cells identical, model calls unchanged: 
+sampling-weights source only, raw outputs and untouched cells identical, model calls unchanged: failure-mode,strata,missing-offer,two-decisions
+schedules-and-intensity source only, raw outputs and untouched cells identical, model calls unchanged: estimate,dose-estimate,failure-mode,levels,odds-grid,all-high,cross-fit
+separable-effects source only, raw outputs and untouched cells identical, model calls unchanged: effects,sensitivity,order,monthly,cross-fit
+sequential-offers source only, raw outputs and untouched cells identical, model calls unchanged: 
+sequential-pricing source only, raw outputs and untouched cells identical, model calls unchanged: ltmle,revenue,support
+subgroup-effects source only, raw outputs and untouched cells identical, model calls unchanged: estimate,by-age,direct,strata,ratio
+survey-nonresponse source only, raw outputs and untouched cells identical, model calls unchanged: 
+treatment-rules source only, raw outputs and untouched cells identical, model calls unchanged: lottery,compare,optimal,effect-curve,rule-options
+trial-with-external-data source only, raw outputs and untouched cells identical, model calls unchanged: estimate
+twins-causal-inference source only, raw outputs and untouched cells identical, model calls unchanged: dose
+two-decision-rules source only, raw outputs and untouched cells identical, model calls unchanged: truth-check
+weekly-outcomes source only, raw outputs and untouched cells identical, model calls unchanged: ipsi,means,sdr
+72 changed code cells

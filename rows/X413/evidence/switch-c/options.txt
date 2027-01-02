@@ -1,0 +1,24 @@
+collaborative-tmle weights=data
+cross-fitting cluster=team-clusters repeats=repeated-folds n_bootstrap=team-bootstrap
+discharge-to-readmission weights=assessment,balance cluster=failure-mode,team-estimate,team-identify
+dose-response weight=estimate,weights
+exact-event-times n_bootstrap=bootstrap
+learner-choice weights=weights
+longitudinal-survival weights=assessment,balance n_bootstrap=bootstrap
+model-based-over-time n_bootstrap=bootstrap
+msm-projections load=assessment weights=share-weight
+plots weights=balance,exact-models,visit-weights missingness=survey-data n_bootstrap=bootstrap weight=exact-models
+point-treatment-tmle repeats=estimate save=keep load=keep
+population-impact missingness=identify
+sampling-weights weights=association,identify,missing-offer,strata,two-decisions strata=strata
+schedules-and-intensity weight=association weights=dose-estimate
+separable-effects weights=assessment
+sequential-offers weights=balance
+sequential-pricing weights=balance
+subgroup-effects strata=strata
+survey-nonresponse missingness=identify
+treatment-rules repeats=rule-options strata=rule-options
+trial-with-external-data missingness=options
+twins-causal-inference weights=load-data,model-figures,protocol,richer-treatment weight=gestational-age
+two-decision-rules weights=balance
+weekly-outcomes weights=balance

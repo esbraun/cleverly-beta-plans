@@ -1,0 +1,5 @@
+All checks passed!
+67 files already formatted
+24 failed, 285 passed, 93 deselected in 6.38s
+29 failed, 71 passed, 8650 deselected in 1.45s
+sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')

@@ -1,0 +1,52 @@
+NUM ordinary ate 9dd216e4fbad06afbf12060fb18da325ac578726904c686d21a248998b3daf59
+NUM ordinary att af93a523bb18d9a35a2b9302b9b5dc833c366470cc32c81537198c0f155d567c
+NUM ordinary atc bdf0471b385e9ab71653451e0439be88ffe9726c30a2dd5bc64d263e50a94ef7
+NUM ordinary ey1 bb211eda402ad31a953ce10d89ecc9fb29ad5e7494013b90c03606ff36ddcd8a
+NUM ordinary ey0 ba432bbf0ffe386fb22931ab70415a5aae281dda2ca4cea864a5611847534c93
+NUM msm msm[(intercept)] 66778f7ef20ca14ebd3f4c7e53643760209cfe317b0d3dd3ac61b2798705229b
+NUM msm msm[a] 25b194ca7d528998e8bb846158a4d8ac47478caabc26e1c9ba3249e303731720
+NUM learned_rule+level ey_learned_rule[learned rule] 4ec884045306aea52b16b83e8450adc5ed9efc853ffcfb6348cf11434cdb9d49
+NUM clustered+adaptive_nuisance ate 62accb3dfedfe2948d0bb2e1a02049d27637dc6465ee55f4cc7d221a3eb477cf
+NUM clustered+adaptive_nuisance ey1 bfd75efeb678a0e545ec95861f3574994e101ff6163f7be62e9c9ed861f40aae
+NUM clustered+adaptive_nuisance ey0 9bcaee7d5ead2399b3291a50a9197d680428b0c0f1d137243e8ca3993f4460b3
+NUM ltmle_jackknife ey_regimen[always] 0063ca785c80fc52edce1ceb207e2df58bb5778b9b14632ff72d4792076baf7a
+NUM ltmle_jackknife ey_regimen[never] 03fa779581f1d21ba2c5428ba298fc8c0815bb36afd1b2ee3259d8f1054e4d05
+NUM ltmle_jackknife ate_regimen[never vs always] e2d66bcf6898adf11e904a1a0d1bc33d2a9fba2f9aed422e07f94610d94d87f3
+NUM ltmle_mtp_censored ey_regimen[natural_prices] 96d3ea0e57b4500bbb3718767b54ebede1c3e8ed6cbf16971b1d1828cb850d80
+NUM ltmle_mtp_censored ey_regimen[price_up] ad65724e2eff8d1a7cf01a1d419d3b9c29848df863d72e8cb35f82aa2edac70c
+NUM ltmle_mtp_censored ate_regimen[price_up vs natural_prices] bb70f2491e17088fe004648ef7fc901b8a7df4107da29c88ea6a781324b2738d
+NUM rr_tilt ey_rr_tilt[natural course] 3ef7a67f1a653101f4fbc6c8002a75b07738ab17079e911de4671c4e6e6c306d
+NUM rr_tilt ey_rr_tilt[rr 0.5] c63e2898592559d88e068d6aaa2d3fb709e02cbbca251af7d507fdef11920c45
+NUM rr_tilt ate_rr_tilt[rr 0.5 vs natural course] e8fe592e85670e6cf142cd4181d7bb572c63ecaff5cc992d3a4e4ffec15501fb
+NUM competing cif_regimen[always, relapse @ t=1] 5645e504087d00a1914a6caabf8b4dcbb225c222ffb0176fc882721cb8bd1d81
+NUM competing cif_regimen[always, relapse @ t=2] c0d229b67dd5d3bde478447fcee0a3ee8c54b5e15abfc3b700aa9482e92e9657
+NUM competing cif_regimen[always, death @ t=1] 8740040c9c0ab6fdc9e582e1523a44a5bb5aee4ae70ed1cf1eeb2c6456ade90c
+NUM competing cif_regimen[always, death @ t=2] 135b83768e735faebdaddee66e3569982bb16393d3a30464f1b78d6bcc90161b
+NUM competing cif_regimen[never, relapse @ t=1] 41849198e59aba68c8459f995a739b020922d5963c7b3d871069fe0405dc441d
+NUM competing cif_regimen[never, relapse @ t=2] 584ca523b186d390d132b05f9b5079cfc9b6635aee55f8d96ecc0f69c558f1d2
+NUM competing cif_regimen[never, death @ t=1] a294901389d9074356771cbc5d7fe651a4e5f52c7eebf1c5d339d03d6b0f026d
+NUM competing cif_regimen[never, death @ t=2] 246c88c02ee5800e67c3c4e26d0983f92ea26aa5fba7eb1c6d5327a5f0622c5a
+NUM competing ate_regimen[always vs never, relapse @ t=1] 90093f00689a98cf8935950bbe3dc46aa98622f0d58257724a8c557d5250de8d
+NUM competing ate_regimen[always vs never, relapse @ t=2] e8347c5f92a20bc580ef06b480594afc21ce488b5682bf8329f6ad807a08d4de
+NUM competing ate_regimen[always vs never, death @ t=1] 39622e400058402b8fbf583d0e9ed4704a503017ea27484ec8cda9ad613e79b9
+NUM competing ate_regimen[always vs never, death @ t=2] ad36716cf5593bdb171a5774c4be3c3fe238ce03b132d39ed48f067f9702556f
+NUM mtp/band/density ey_policy[natural course] ed7591850f0a23b6d11d69048cf95bd8982a77bd8ac54c4db730037408c76760
+NUM mtp/band/density ey_policy[inside] 0e4b1c8b48e1c8734d81ccc3e992261fd6d5e3b5fb9e4178f62dba77a3417818
+NUM mtp/band/density ate_policy[inside vs natural course] fcb75371c366898bc4d77c3657f3adc17f12895a3fa2a2ed23287ec523de89ce
+NUM continuous_survival+bootstrap cif_regimen[0, 1 @ t=1] dfbc64d0b1f7ad636dc2b8533b9bac148d5ed8315594717e4e8b39dfd364b615
+NUM continuous_survival+bootstrap cif_regimen[0, 1 @ t=1.5] 2334d32cec261e1a0848689bd4c883961fb266085c55d62416787e8580529400
+NUM continuous_survival+bootstrap cif_regimen[0, 2 @ t=1] 2ac1eb2097a8b0201844ad16d0e9b4c846a356f3d38126914d2d0bbb1c191fe5
+NUM continuous_survival+bootstrap cif_regimen[0, 2 @ t=1.5] dd2b5c4c2b3c764dc778e259ffbd913af5f4d42e5c2a537d425e9bf2ddca21a1
+NUM continuous_survival+bootstrap cif_regimen[1, 1 @ t=1] f92fdad198a5f1087bf271b5d5e0bca48e44c0d66ad55bf874d3d6d0014ce94d
+NUM continuous_survival+bootstrap cif_regimen[1, 1 @ t=1.5] ea9e85866e693892207b0483957d79058efa69a4c578b02cbd60213cc37a68a2
+NUM continuous_survival+bootstrap cif_regimen[1, 2 @ t=1] 30f491be86dcd83ba2aaf99d2ea246cbdfba792daf6091c5d8d70aea1bbd4a87
+NUM continuous_survival+bootstrap cif_regimen[1, 2 @ t=1.5] 695ad6ee723c16176e9be7735a19ab5255acdce53b699c0d12e0689f532a8219
+NUM continuous_survival+bootstrap ate_regimen[1 vs 0, 1 @ t=1] 4addbe7ebc4c704920dcab67a6bca7d3cb832c024e8bea59006acfdf822f7aa1
+NUM continuous_survival+bootstrap rr_regimen[1 vs 0, 1 @ t=1] 3886818639acca1fcdde566ec7d8850c398e4b4f94d1e183816811ec9ba44a71
+NUM continuous_survival+bootstrap ate_regimen[1 vs 0, 1 @ t=1.5] 28f963296306408b9986e8e3173af3d809c8335a160239775f279b36579a4d33
+NUM continuous_survival+bootstrap rr_regimen[1 vs 0, 1 @ t=1.5] ba114cf5b15b464e20ffc66f81fea2236564b997e356916ce799d83316ddc5cd
+NUM continuous_survival+bootstrap ate_regimen[1 vs 0, 2 @ t=1] 9d6946601d0adb181632b8bb63b159fbff0ec5fb58987780bfb3185784697b55
+NUM continuous_survival+bootstrap rr_regimen[1 vs 0, 2 @ t=1] f99daf7ab5c7c93a2b059acfdcadae283d9a6bd39db40cd7fb9ff61dc09a46b2
+NUM continuous_survival+bootstrap ate_regimen[1 vs 0, 2 @ t=1.5] c0b7f8573349fb2b9b23f5ec69b7d0f32793e93ebede97da0cb5aa5ac30bbc89
+NUM continuous_survival+bootstrap rr_regimen[1 vs 0, 2 @ t=1.5] e5c60112629b96ff8309c8df72216e9acdf1e5153641a94a6e91815fffb25ea0
+NUM riesz:analytic-regimen ey_regimen[d] 0212b7c89a0e5bc08029afebc1654758cc6adba5cddb8d67b41fc74b2f64da67
