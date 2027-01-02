@@ -1,0 +1,28 @@
+weighted fit influence_curve influence_curve True
+weighted load influence_curve influence_curve True
+weighted retarget influence_curve influence_curve True
+cluster fit constant_arm_cell_plugin constant_arm_cell_plugin False
+cluster load constant_arm_cell_plugin constant_arm_cell_plugin False
+cluster retarget constant_arm_cell_plugin constant_arm_cell_plugin False
+missing fit influence_curve influence_curve True
+missing load influence_curve influence_curve True
+missing retarget influence_curve influence_curve True
+strata fit influence_curve influence_curve True
+fit0 constant_arm_cell_plugin constant_arm_cell_plugin False
+fit1 constant_arm_cell_plugin constant_arm_cell_plugin False
+strata load influence_curve influence_curve True
+load0 constant_arm_cell_plugin constant_arm_cell_plugin False
+load1 constant_arm_cell_plugin constant_arm_cell_plugin False
+strata retarget influence_curve influence_curve True
+retarget0 constant_arm_cell_plugin constant_arm_cell_plugin False
+retarget1 constant_arm_cell_plugin constant_arm_cell_plugin False
+repeats fit constant_arm_cell_plugin constant_arm_cell_plugin False
+repeats load constant_arm_cell_plugin constant_arm_cell_plugin False
+repeats retarget influence_curve influence_curve True
+panel fit influence_curve influence_curve True
+panel load influence_curve influence_curve True
+panel replay influence_curve influence_curve True
+bootstrap (0.11531169907381471, 0.19759128908086562)
+hazard fit influence_curve influence_curve True
+hazard load influence_curve influence_curve True
+hazard replay influence_curve influence_curve True
