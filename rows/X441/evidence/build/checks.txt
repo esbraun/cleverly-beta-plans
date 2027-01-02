@@ -1,0 +1,50 @@
+Run from each checkout with its own src and root on PYTHONPATH. Numerical threads one.
+uv sync --project tmle --python 3.13 --locked --extra dev --no-install-project
+python -m pytest -q tests/unit/test_policy_ratio_interval.py -k 'empty_radius or empty_risk_mirror' (BASE with tests only)
+python mutate.py (in memory, mutations.txt)
+python parity.py (each checkout to separate stdout, compare.py reads both)
+python smoke.py then python read_smoke.py OUTPUT (local unregistered driver only, run once)
+python census.py (metadata only)
+python tilt.py (pre-MAR comparison)
+ruff check .
+All checks passed!
+ruff format --check .
+4177 files already formatted
+mypy
+Success: no issues found in 418 source files
+python -m tests.docs_impact --base BASE --worktree --body-file pr-body.md
+PASS
+CLEVERLY_TEST_TIER=static python -m pytest -q --disable-warnings --tb=short tests/unit
+FAILED tests/unit/test_few_cluster_reference_sites.py::TestNoSecondNormalQuantile::test_only_the_allowed_modules_read_a_quantile
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+3 failed, 12506 passed, 1 skipped in 677.42s (0:11:17)
+BASE three quantile tests and two failed ledger cases
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 3 passed in 73.96s (0:01:13)
+python -m pytest -q --disable-warnings --tb=short (files in modules.txt)
+FAILED tests/unit/test_missingness_tilt_targeted.py::test_a_stratified_tilt_reaches_the_fits_curve_as_gamma_vanishes
+FAILED tests/unit/test_study_shards.py::test_identity_rr - FileNotFoundError:...
+FAILED tests/unit/test_study_shards.py::test_identity_thin - FileNotFoundErro...
+FAILED tests/unit/test_policy_ratio_interval_design.py::test_committed_verdicts
+4 failed, 2892 passed, 1 skipped, 911 warnings in 1783.20s (0:29:43)
+BASE three missing-file tests from target
+FAILED tests/unit/test_study_shards.py::test_identity_rr - FileNotFoundError:...
+FAILED tests/unit/test_study_shards.py::test_identity_thin - FileNotFoundErro...
+FAILED tests/unit/test_policy_ratio_interval_design.py::test_committed_verdicts
+3 failed in 2.58s
+BASE stratified continuity test
+1 passed in 1.25s
+python -m pytest -q tests/unit/test_missingness_tilt_targeted.py
+70 passed, 1 warning in 24.96s
+python -m pytest -q tests/unit/test_x441_design.py
+4 passed, 2 warnings in 12.58s
+python -m pytest -q tests/unit/test_{few_cluster_reference_sites,missingness_tilt_interval_registry,missingness_tilt_part_g}.py
+100 passed in 66.70s (0:01:06)
+python docs.py (offline build)
+sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')
+python -m pytest -q tests/unit/test_capability_row_sweep.py (part of wider invocation)
+First 346 cases ended in passing dots, including all 253 ordinary routing cases. Stopped during the optional general mutation matrix. No full verdict for that matrix.
+python -m pytest -q tests/unit/test_{recorded_before,bootstrap_floor_note,attributable_mar_capabilities,x441_design}.py tests/unit/test_capability_row_sweep.py::test_a_floor_fit_bounds_the_ate_and_refuses_an_arm_mean
+687 passed, 13 warnings in 52.32s
