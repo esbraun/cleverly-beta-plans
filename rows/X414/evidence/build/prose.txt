@@ -1,0 +1,1027 @@
+docs/roadmap.md:554  paragraph-length  8 sentences: The owner holds the truth rows of the price...
+
+122 sentence(s) over 30 words.
+   122  longest 109w at line 1658  docs/roadmap.md
+    line 1658, 109w: The tested moment is the source's definition with the indicator of a finite partition of t
+    line 2655, 82w: An in-sample fit on the $t$ tier with a data-adaptive nuisance learner keeps the experimen
+    line 1669, 81w: **Definition of done.** For each part: every refused composition has a test of its refusal
+    line 3002, 74w: Acceptance: a registered study that measures coverage below the floor for the construction
+    line 1076, 70w: The value of the optimal rule, part (f), now ships (the value of the optimal rule). , or o
+  Split one only where it carries more than one idea.
+
+31 sentence(s) over 30 words.
+    31  longest  56w at line 133   docs/technical-reference/evidence.md
+    line 133, 56w: Its controls are an IID variance that ignores the design, Fay and JKn variances with the w
+    line 480, 56w: Support rows to cite , and for a cross-fitted point fit with the direct representer on the
+    line 502, 56w: The options , and have no registered study. has the registered study patience on the cross
+    line 675, 56w: The finite law of states each functional longhand: for the interventional blocks with a co
+    line 315, 51w: Its acceptance chain starts at the bivariate remainder representation of Benkeser, Carone,
+  Split one only where it carries more than one idea.
+docs/technical-reference/inference.md:214  paragraph-length  15 sentences: For group $g$ take the largest reach $R_g$....
+docs/technical-reference/inference.md:264  paragraph-length  9 sentences: Multiply the absolute difference by the obse...
+docs/technical-reference/inference.md:279  paragraph-length  7 sentences: The large-sample argument requires uniformly...
+docs/technical-reference/inference.md:306  paragraph-length  7 sentences: For a mean over splits, check $(\operatornam...
+docs/technical-reference/inference.md:502  paragraph-length  7 sentences: The rule applied to all but five intervals o...
+docs/technical-reference/inference.md:558  paragraph-length  8 sentences: On both asymmetric intervals the test invert...
+docs/technical-reference/inference.md:687  paragraph-length  7 sentences: On a point-treatment TMLE-family fit the con...
+docs/technical-reference/inference.md:3152  paragraph-length  7 sentences: , or on a study, replaces the cluster
+
+251 sentence(s) over 30 words.
+   251  longest  80w at line 810   docs/technical-reference/inference.md
+    line 810, 80w: A contrast combines its arms by their residual shares: $m = 1 + \sum_a s_a (m_a - 1)$ with
+    line 880, 74w: **Gated:** calibration and coverage on supported fits, pooled coverage in the bands just a
+    line 1996, 65w: The share is that of the arm whose rows carry the weight: for the ATT of $a$ against $r$ i
+    line 2631, 64w: Several choices are conventions with no theorem behind them: comparing $\lfloor K+0.5\rflo
+    line 792, 63w: For an arm with clever covariate $h_i$ (such as $1/\hat g_a(W_i)$) and observation weights
+  Split one only where it carries more than one idea.
+docs/technical-reference/longitudinal-tmle.md:941  paragraph-length  8 sentences: The construction is a reduction to the end-o...
+docs/technical-reference/longitudinal-tmle.md:1191  paragraph-length  8 sentences: Where a node held one value, SE counts its s...
+docs/technical-reference/longitudinal-tmle.md:1741  paragraph-length  8 sentences: An unpooled single-event hazard can keep an...
+docs/technical-reference/longitudinal-tmle.md:1764  paragraph-length  7 sentences: A policy leaves a categorical visit unchange...
+docs/technical-reference/longitudinal-tmle.md:1776  paragraph-length  7 sentences: Separate fitted lines for two groups are che...
+docs/technical-reference/longitudinal-tmle.md:1832  paragraph-length  8 sentences: With no event among $m$ independent units, t...
+docs/technical-reference/longitudinal-tmle.md:1908  paragraph-length  8 sentences: - The weights are fitted. A treatment model...
+docs/technical-reference/longitudinal-tmle.md:1929  paragraph-length  11 sentences: The registered study [ ](method-evidence/bo...
+docs/technical-reference/longitudinal-tmle.md:1953  paragraph-length  7 sentences: The supplement is a bound, so it costs width...
+docs/technical-reference/longitudinal-tmle.md:2291  paragraph-length  7 sentences: An excluded target keeps the plug-in and its...
+docs/technical-reference/longitudinal-tmle.md:2426  paragraph-length  9 sentences: and read a TMLE, SDR, IPSI or Riesz-TMLE fit...
+docs/technical-reference/longitudinal-tmle.md:2942  paragraph-length  7 sentences: To see the identity behind this approximatio...
+docs/technical-reference/longitudinal-tmle.md:2961  paragraph-length  7 sentences: The new interval contains the curve interval...
+
+378 sentence(s) over 30 words.
+   378  longest 128w at line 4909  docs/technical-reference/longitudinal-tmle.md
+    line 4909, 128w: The guard covers with every outcome form and every survival model (the iterated mean, and 
+    line 5276, 99w: A held-out run ( , 32 cells off that grid: other node, regimen, network, fold and worker c
+    line 5501, 98w: Because the largest reading without the band is 3.50, the refusal states: "At one worker i
+    line 5548, 92w: Over the 34 traced and 45 resident default-library cells the constants were fitted to (500
+    line 5120, 88w: The refit ( , whose last output line the points are) solves a linear program per family an
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  42w at line 3     docs/technical-reference/method-evidence/adaptive-iptw-regime-missing-crossfit.md
+    line 3, 42w: The key is the composite indicator $\Delta_A \Delta 1\{A = d(W)\}$ for the rule, and one c
+    line 34, 32w: computes the predicted bias of every cell, the untargeted displacement and its control's s
+  Split one only where it carries more than one idea.
+
+4 sentence(s) over 30 words.
+     4  longest  43w at line 51    docs/technical-reference/method-evidence/adaptive-iptw-repeats.md
+    line 51, 43w: The rule returned R = 6,400 at stage 1, with a duplicate check of 0.9936 and no diagnosis,
+    line 3, 37w: A paired probe of one draw of both versions moves the standard errors by less than 0.05 pe
+    line 51, 37w: Its frames read the gate's four single-draw fits beside the four repeated fits on 4,000 fr
+    line 20, 33w: Under a known complete-data mechanism each draw is asymptotically linear with the same inf
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/adaptive-iptw.md:3  paragraph-length  10 sentences: **Recorded before** X151's F5 and F18, the...
+
+2 sentence(s) over 30 words.
+     2  longest  39w at line 3     docs/technical-reference/method-evidence/adaptive-iptw.md
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.991 
+    line 235, 34w: This run sizes the bias and calibration families family-wise (Fix-7 part E): 1,200 draws f
+  Split one only where it carries more than one idea.
+
+5 sentence(s) over 30 words.
+     5  longest  68w at line 11    docs/technical-reference/method-evidence/blip-projection.md
+    line 11, 68w: A paired probe of 100 committed draws of each cell that the screen marked, at both version
+    line 267, 42w: At n = 4,000, with about 80% of units retained at node 1, the joint Wald coverage was 0.93
+    line 18, 37w: A paired probe of the committed draws at both versions (15,006 intervals) moves the median
+    line 272, 37w: At n = 4,000, with about 1,700 units at risk at node 3 over 64 saturated history cells, th
+    line 28, 31w: The run also predates the exact leverage correction of a structural nested mean and a coun
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  38w at line 3     docs/technical-reference/method-evidence/c-tmle-candidate-sequences.md
+    line 3, 38w: **Recorded before** the outcome floor that targeting resolves from the outcome (X337). 308
+    line 202, 33w: <!-- generated: result --> 3 of 4 primary checks passed. 8 of 11 scored property checks pa
+  Split one only where it carries more than one idea.
+
+6 sentence(s) over 30 words.
+     6  longest  94w at line 9     docs/technical-reference/method-evidence/canonical-dr-tmle.md
+    line 9, 94w: A paired probe of 250 committed draws of each cell that the screen marked, at both version
+    line 3, 37w: A paired probe of two draws of both versions moves the standard errors by less than 0.15 p
+    line 17, 35w: The truth and acceptance rules do not come from the R implementation: treatment-specific m
+    line 355, 33w: <!-- generated: result --> 18 of 18 primary checks passed. 19 of 22 scored property checks
+    line 316, 32w: SciPy moved from 1.17.1 to 1.18.0, and Python moved from 3.11.13 to 3.13.7, on that run. r
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/canonical-point-treatment-tmle.md:3  paragraph-length  7 sentences: **Recorded before** X151's F5 and F18, the s...
+
+2 sentence(s) over 30 words.
+     2  longest  47w at line 11    docs/technical-reference/method-evidence/canonical-point-treatment-tmle.md
+    line 11, 47w: A paired screen of the first nine draws of each cell at both versions moves each estimate 
+    line 3, 39w: A paired probe of 20 draws of both versions moves the standard errors by factors of 1.004 
+  Split one only where it carries more than one idea.
+
+8 sentence(s) over 30 words.
+     8  longest  58w at line 340   docs/technical-reference/method-evidence/case-control-known-prevalence.md
+    line 340, 58w: Measured on one logistic population (prevalence 0.10, a binary treatment, two covariates, 
+    line 336, 48w: Design I's interval is conservative for the mean under no treatment and the risk ratio, wi
+    line 10, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 52, 43w: The calibration count was sized at target from a 2,000-draw pilot per design ( ), which co
+    line 3, 34w: A paired probe of 200 draws moves the mean standard error of a clustered cell by factors o
+  Split one only where it carries more than one idea.
+
+5 sentence(s) over 30 words.
+     5  longest  43w at line 9     docs/technical-reference/method-evidence/clustered-arm-reference.md
+    line 9, 43w: The recorded run also predates the outcome floor that targeting resolves from the outcome 
+    line 190, 37w: The rule that this one replaced reads 1.118 to 1.227 on the same fits of the three by-clus
+    line 234, 33w: **The label is common on these laws.** It sits on 25% to 36% of the ATE and ATT fits of th
+    line 59, 32w: The verdicts are in . holds the lost samples, the coverage and width by cluster count, and
+    line 16, 31w: The interval multiplies each arm's own part of the variance by a factor between 1 and 2 an
+  Split one only where it carries more than one idea.
+
+12 sentence(s) over 30 words.
+    12  longest  70w at line 3     docs/technical-reference/method-evidence/clustered-few-cluster-tmle.md
+    line 3, 70w: A paired probe of 260 committed draws of each cell that the screen marked, at both version
+    line 190, 66w: It takes the equal $1/V$ average of one ratio estimate per validation fold, each over 2, 4
+    line 202, 53w: The first run compared the IID SE with the empirical SD, and its four cross-fitted DR-TMLE
+    line 224, 40w: Its intervals were too wide, and the IID control of cross-fitted DR-TMLE at 10 equal clust
+    line 313, 39w: The separate study few-cluster-adaptive-learners measured stacked TMLE with the default le
+  Split one only where it carries more than one idea.
+
+7 sentence(s) over 30 words.
+     7  longest  52w at line 321   docs/technical-reference/method-evidence/clustered-in-sample-tmle.md
+    line 321, 52w: An outcome model holds at most 1 column per 50 clusters when treatment shares differ betwe
+    line 3, 39w: A paired probe of 20 draws of both versions moves the standard errors by factors of 0.959 
+    line 222, 38w: Each control needs two clauses: the 99% upper end of the paired ratio, mean IID SE over me
+    line 222, 37w: At 100 clusters each positive also answers to the calibration band of the unequal-size stu
+    line 302, 37w: At 40 and 60 clusters the lowest normal-reference coverage of clustered-in-sample-tmle is 
+  Split one only where it carries more than one idea.
+
+6 sentence(s) over 30 words.
+     6  longest  42w at line 18    docs/technical-reference/method-evidence/clustered-point-treatment-cv-tmle.md
+    line 18, 42w: It is a sample statistic rather than a population one, so it needs its condition: 0.319 at
+    line 3, 39w: A paired probe of 20 draws of both versions moves the standard errors by factors of 0.989 
+    line 46, 39w: The partition therefore depends on nothing a draw varies, so all 800 primary and 2,400 pro
+    line 60, 34w: Wang, Park, Small and Li (2024), *Journal of the American Statistical Association* 119(548
+    line 71, 34w: It treats clusters as the independent units, and it needs four conditions: clusters indepe
+  Split one only where it carries more than one idea.
+
+7 sentence(s) over 30 words.
+     7  longest  52w at line 308   docs/technical-reference/method-evidence/clustered-site-composition.md
+    line 308, 52w: For in-sample fits, where a tenth of the clusters respond to treatment, the interval of th
+    line 312, 44w: For stacked fits, where a tenth of the clusters respond to treatment, the interval of the 
+    line 316, 39w: For the separate equal-size comparison, where a tenth of the clusters respond to treatment
+    line 233, 37w: A simulation of the same laws from cluster totals, with a cluster-robust SE computed by ha
+    line 241, 36w: The estimator, its label and its interval stay as they are, and the readings are stated li
+  Split one only where it carries more than one idea.
+
+4 sentence(s) over 30 words.
+     4  longest  59w at line 92    docs/technical-reference/method-evidence/clustered-unequal-cv-tmle.md
+    line 92, 59w: The pair is re-measured on a fresh stream at 4,000 replications. sizes that count without 
+    line 3, 38w: **Recorded before** the outcome floor that targeting resolves from the outcome (X337). 317
+    line 12, 37w: It keeps the propensity and the main terms of , removes the arm-by-latent term, and adds $
+    line 92, 34w: The same fits publish a reported arm, , with the same point and standard error and the nor
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  48w at line 274   docs/technical-reference/method-evidence/composite-tmle-targets.md
+    line 274, 48w: A pilot of 2,400 draws a setting, on a seed of its own, put the probability that every gat
+    line 340, 38w: **Which labels the study supports.** On a binary outcome, in sample, with both the treatme
+    line 248, 32w: The interval cells and the bias cells of one fit setting read the same 10,000 draws of a l
+  Split one only where it carries more than one idea.
+
+5 sentence(s) over 30 words.
+     5  longest  46w at line 139   docs/technical-reference/method-evidence/conditional-projection.md
+    line 139, 46w: Each of the 33 calibration positives has an SE-ratio interval inside 0.93 to 1.07 and a co
+    line 3, 37w: A paired probe of the committed draws at both versions (9,872 intervals) moves the median 
+    line 12, 35w: The target is the coefficient vector $\beta_0$ of the least-squares projection of the CATE
+    line 230, 32w: The interval covers the coefficients of the least-squares projection of the CATE on the ba
+    line 150, 31w: The row-level SE controls read SE ratios of 0.78 and 0.78, and the heterogeneity test reje
+  Split one only where it carries more than one idea.
+
+4 sentence(s) over 30 words.
+     4  longest  47w at line 9     docs/technical-reference/method-evidence/continuous-modified-treatment-policies.md
+    line 9, 47w: A paired screen of the first six draws of each cell at both versions moves an estimate by 
+    line 3, 36w: The recomputed truths differ from the committed ones by at most 1.4e-5, 0.3% of a standard
+    line 145, 33w: At 320 intact core bins, the primary study checked pointwise Wald intervals for three mean
+    line 54, 31w: Rerun on those rows, design CD reads , because the binned and analytic fits no longer diff
+  Split one only where it carries more than one idea.
+
+1 sentence(s) over 30 words.
+     1  longest  38w at line 3     docs/technical-reference/method-evidence/controlled-direct-effect-tmle.md
+    line 3, 38w: **Recorded before** the outcome floor that targeting resolves from the outcome (X337). 306
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/cross-fitted-end-of-study-longitudinal-tmle.md:3  paragraph-length  8 sentences: **Recorded before** the range-logit, MOVER a...
+
+5 sentence(s) over 30 words.
+     5  longest  70w at line 13    docs/technical-reference/method-evidence/cross-fitted-end-of-study-longitudinal-tmle.md
+    line 13, 70w: A paired probe of 300 committed draws of each cell that the screen marked, at both version
+    line 61, 42w: An earlier version let each side estimate the mechanism its own way, and the result measur
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 56, 33w: Both implementations receive the mechanism from the law rather than estimating it. has no 
+    line 61, 31w: A shrunken clever covariate under-targets and understates the influence curve: that earlie
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  47w at line 12    docs/technical-reference/method-evidence/cross-fitted-point-treatment-survival.md
+    line 12, 47w: A paired screen of the first ten draws of each cell at both versions moves each estimate b
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+
+4 sentence(s) over 30 words.
+     4  longest  47w at line 3     docs/technical-reference/method-evidence/cross-fitted-weighted-end-of-study-longitudinal-tmle.md
+    line 3, 47w: A paired screen of the first five draws of each cell at both versions moves an estimate by
+    line 158, 38w: With the Hájek standard error, covers 0.9300, 0.94125 and 0.9400 of draws for the three pl
+    line 48, 36w: The comparator's standard error is not the one reports. 's native standard error is , the 
+    line 169, 31w: On this study's iid baseline-selection law, the fixed known weights define a tilted empiri
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  36w at line 77    docs/technical-reference/method-evidence/ctmle-derivative.md
+    line 77, 36w: On the row covered 741 of 800 fits, one fewer than under the identity interval, and the lo
+    line 77, 32w: One fit at the boundary of both intervals decided the cell, at an SE ratio of 0.93, so tha
+  Split one only where it carries more than one idea.
+
+10 sentence(s) over 30 words.
+    10  longest  52w at line 45    docs/technical-reference/method-evidence/deep-ltmle-stack.md
+    line 45, 52w: The law, the learners, the margins, the budgets and the seeds were fixed before the run. r
+    line 185, 51w: The row licenses the point estimate and the Wald interval of the always and never risks an
+    line 72, 45w: A red bias row reads when 's bias row at that target passes and the paired interval lies w
+    line 292, 45w: The estimate carries a learner-remainder bias of about 0.15 to 0.22 empirical SDs on the a
+    line 151, 43w: Every row passes: the SE ratio reads 0.998 to 1.007, coverage 0.948 to 0.952, and the bias
+  Split one only where it carries more than one idea.
+
+4 sentence(s) over 30 words.
+     4  longest  70w at line 13    docs/technical-reference/method-evidence/dr-tmle-one-inconsistent-nuisance.md
+    line 13, 70w: A paired probe of 300 committed draws of each cell that the screen marked, at both version
+    line 79, 39w: A red C cell is finite-sample only when its SE-ratio interval contains the planning ratio 
+    line 7, 37w: A paired probe of two draws of both versions moves the standard errors by less than 0.1 pe
+    line 125, 33w: <!-- generated: result --> 3 of 3 primary checks passed. 19 of 19 scored property checks p
+  Split one only where it carries more than one idea.
+
+7 sentence(s) over 30 words.
+     7  longest  68w at line 12    docs/technical-reference/method-evidence/eliminated-competing-events.md
+    line 12, 68w: A paired probe of 300 committed draws of each cell that the screen marked, at both version
+    line 140, 38w: At n = 4,000 the time-varying scenarios read coverage 0.915 to 0.940 at $t = 2$ with one f
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 23, 35w: One replicate of every phase on both versions moves the multiplier of an interval by at mo
+    line 127, 35w: The two controls also take a wrong prevented-cause factor, and their exact-law limits sit 
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  40w at line 3     docs/technical-reference/method-evidence/few-cluster-cross-fitted-longitudinal-tmle.md
+    line 3, 40w: **Recorded before** the outcome floor that targeting resolves from the outcome (X337). 1,5
+    line 12, 32w: The targeting pools every follower, so the fold count does not enter the degrees of freedo
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/few-cluster-longitudinal-msm.md:3  paragraph-length  8 sentences: **Recorded before** the leverage correction...
+docs/technical-reference/method-evidence/few-cluster-longitudinal-msm.md:155  paragraph-length  9 sentences: The study read one working model. Under the...
+
+25 sentence(s) over 30 words.
+    25  longest  51w at line 240   docs/technical-reference/method-evidence/few-cluster-longitudinal-msm.md
+    line 240, 51w: They do not say that a fit that runs has a poor interval below them.** The other six keys 
+    line 252, 44w: At the count that decides each of the 90 floors, coverage among the fits that ran is clear
+    line 293, 44w: where $m$ is the link, $s_d$ is the mean treatment level of a static plan over its nodes a
+    line 240, 41w: On 90 of the 96 keys of the survival and competing-risks designs, every red cell that deci
+    line 314, 40w: In a diagnostic of 1,200 draws of at 6 clusters, in sample, the two coefficients of an ind
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/few-cluster-point-estimands.md:258  paragraph-length  7 sentences: Six later changes move the coefficients, the...
+
+23 sentence(s) over 30 words.
+    23  longest  62w at line 39    docs/technical-reference/method-evidence/few-cluster-point-estimands.md
+    line 39, 62w: This study sets the clustered interval floor of every other estimate a point-treatment fit
+    line 532, 57w: They are a GLM with a singular information matrix or a fitted probability at separation (2
+    line 317, 51w: The laws are binary-outcome laws with an equal-size and an unequal-size version of each ro
+    line 151, 50w: The stacked ATE covers 0.897 to 0.912 there at 6 clusters, where two of its four fits fail
+    line 17, 45w: The outcome floor that targeting resolves from the outcome (X337) moves many fits, and a f
+  Split one only where it carries more than one idea.
+
+4 sentence(s) over 30 words.
+     4  longest  47w at line 10    docs/technical-reference/method-evidence/fold-evaluated-point-treatment-cv-tmle.md
+    line 10, 47w: A paired screen of the first eight draws of each cell at both versions moves an estimate b
+    line 3, 39w: A paired probe of 20 draws of both versions moves the standard errors by factors of 0.988 
+    line 48, 31w: Inferring the scale from every observed outcome would make each fold's training prediction
+    line 73, 31w: Each law is a bounded twin of the Gaussian law the ordinary point-treatment row samples, a
+  Split one only where it carries more than one idea.
+
+13 sentence(s) over 30 words.
+    13  longest  50w at line 64    docs/technical-reference/method-evidence/fold-evaluated-strata.md
+    line 64, 50w: Three deliberate mutations fail it: the whole-sample share in place of the fold's, no shar
+    line 16, 48w: Each stratum estimate is the $1/V$ average of the stratum plug-ins of the validation folds
+    line 606, 43w: With fewer, the Wald interval misses on the side of the rarer value: with about 6 such row
+    line 10, 41w: The recorded run also predates the outcome floor that targeting resolves from the outcome 
+    line 3, 39w: A paired probe of 25 draws of both versions moves the standard errors by factors of 0.977 
+  Split one only where it carries more than one idea.
+
+4 sentence(s) over 30 words.
+     4  longest  47w at line 10    docs/technical-reference/method-evidence/fold-targeted-point-treatment-cv-tmle.md
+    line 10, 47w: A paired screen of the first eight draws of each cell at both versions moves each estimate
+    line 3, 39w: A paired probe of 20 draws of both versions moves the standard errors by factors of 0.968 
+    line 16, 31w: Both implementations target and evaluate inside each validation fold. averages fold plug-i
+    line 68, 31w: Each law is a bounded twin of the Gaussian law the ordinary point-treatment row samples, a
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  47w at line 3     docs/technical-reference/method-evidence/full-refit-bootstrap-and-derived-contrasts.md
+    line 3, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 113, 36w: The study scored no risk level or risk difference of the four-decision fits with a Wald in
+  Split one only where it carries more than one idea.
+
+14 sentence(s) over 30 words.
+    14  longest  49w at line 250   docs/technical-reference/method-evidence/hazard-msm.md
+    line 250, 49w: A Wald standard-error shortfall on the law is shared by the two fits and small: the 200-dr
+    line 73, 48w: Every efficiency bound is the exact standard deviation of $D^*_\beta = M^{-1}\sum_c \varph
+    line 216, 43w: On the wrong hazard learner's plug-in death coefficient of $a W_1$ lies 4.6 efficiency sta
+    line 208, 42w: The calibration count is the arm-pooled SE-ratio rule of : each cell passes with probabili
+    line 231, 42w: They measure how far the hazard fit and the iterated-mean fit of the same working model si
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/hazard-mtp.md:3  paragraph-length  7 sentences: **Recorded before** the row-block [ ](../nui...
+
+20 sentence(s) over 30 words.
+    20  longest  40w at line 266   docs/technical-reference/method-evidence/hazard-mtp.md
+    line 266, 40w: The wrong hazard learner's plug-in contrast has an exact limit 3.5 efficiency standard err
+    line 266, 39w: With both nuisances wrong the exact limit lies 3.4 efficiency standard errors from the tru
+    line 380, 38w: The primary rows read coverage 0.941 to 0.959 over 2,400 draws, the calibration cells SE r
+    line 18, 37w: They read a stream of their own that no earlier run drew, and on 4,400 draws each the cont
+    line 59, 37w: Every efficiency bound is the exact standard deviation of the efficient influence function
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/hazard-multinode.md:3  paragraph-length  8 sentences: **Recorded before** the range-logit, MOVER a...
+docs/technical-reference/method-evidence/hazard-multinode.md:462  paragraph-length  7 sentences: Finite laws with W1 binary and W2 on four le...
+
+26 sentence(s) over 30 words.
+    26  longest  61w at line 16    docs/technical-reference/method-evidence/hazard-multinode.md
+    line 16, 61w: A paired probe of 175 committed draws of each cell that the screen marked, at both version
+    line 324, 53w: Each fit set and the node-only fit set take the declared rule from the wrong-learner pilot
+    line 370, 52w: In the committed pilot of 200 draws per fit label, the standard deviation of the paired di
+    line 75, 51w: The design test sums the expected held fits over every fit set and pilot label at its own 
+    line 46, 49w: For a regimen $r$ with node probabilities $q_{r,k}(a \mid \bar a_{k-1}, W)$ the target is 
+  Split one only where it carries more than one idea.
+
+29 sentence(s) over 30 words.
+    29  longest  69w at line 702   docs/technical-reference/method-evidence/hazard-time-varying-multinode.md
+    line 702, 69w: Every smoke fit must converge with every node score at most $10^{-10}$, hold no cell and t
+    line 685, 57w: Evidence covers one finite law: three nodes, W1 binary and W2 on four levels, one scalar b
+    line 45, 53w: The regimens are always treating, never treating, a rule (treat when $W_1 = 1$ at node 1 a
+    line 483, 48w: An exact simulation of the law (40,000 multinomial samples of n = 2,000 from the support, 
+    line 552, 48w: The fits of never and of the policy predict at cells that their followers rarely reach, su
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/hazard-time-varying.md:3  paragraph-length  9 sentences: **Recorded before** the range-logit, MOVER a...
+
+26 sentence(s) over 30 words.
+    26  longest  68w at line 13    docs/technical-reference/method-evidence/hazard-time-varying.md
+    line 13, 68w: A paired probe of 100 committed draws of each cell that the screen marked, at both version
+    line 357, 51w: The pilot's standardized biases of the targeted contrast, with one standard error added, a
+    line 118, 44w: A cell whose events are absent from a draw is held by the shipped fit: when no unit of one
+    line 340, 43w: The plug-in limit is also computed from the law by an independent logistic fit on the at-r
+    line 38, 41w: For a regimen $d$ and cause $j$ the target is $\psi_d(t, j) = E\,Q_1(W, d(A); t, j)$, the 
+  Split one only where it carries more than one idea.
+
+13 sentence(s) over 30 words.
+    13  longest  58w at line 221   docs/technical-reference/method-evidence/isotonic-binding.md
+    line 221, 58w: On the isotonic-binding law (two nodes, a continuous baseline covariate, a strictly increa
+    line 28, 51w: On a two-horizon iterated-mean fit the difference of the two levels is $D = P_n[H_1\, dY] 
+    line 12, 47w: A paired screen of the first six draws of each cell at both versions moves an estimate by 
+    line 221, 42w: On the larger-move law (treatment slope 2.0) the moves reached 0.994 SE and the coverage d
+    line 28, 38w: Here the horizon-1 node-1 regression is a logistic outcome learner and the horizon-2 one i
+  Split one only where it carries more than one idea.
+
+11 sentence(s) over 30 words.
+    11  longest  62w at line 46    docs/technical-reference/method-evidence/known-mechanism-sample-weights.md
+    line 46, 62w: $L_0 \sim N(0, 1)$, $A_1 \sim \operatorname{Bernoulli}(\operatorname{expit}(0.4 L_0))$ (de
+    line 10, 47w: A paired screen of the first six draws of each cell at both versions moves each estimate b
+    line 16, 44w: The fit estimates the mechanism of the weight-tilted law as $\hat g_w(a\mid W) \propto g_0
+    line 121, 42w: Its interval over-covers on LW, because the curve omits the term for estimating $\hat g_w$
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.979 
+  Split one only where it carries more than one idea.
+
+6 sentence(s) over 30 words.
+     6  longest  55w at line 10    docs/technical-reference/method-evidence/known-score-att.md
+    line 10, 55w: With $g_0$ known, the ATT is the plug-in $P_n\{g_0(1 \mid W)\tau^*(W)\}/P_n g_0(1 \mid W)$
+    line 33, 48w: The control declares the constant mechanism 0.49 on law S, so its exact bias is the ATE mi
+    line 96, 45w: The calibration cells read the efficiency bound of each form: the reported and the empiric
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.993 
+    line 10, 37w: At a consistent outcome regression the variance falls below that of the shipped arm-mean f
+  Split one only where it carries more than one idea.
+
+1 sentence(s) over 30 words.
+     1  longest  36w at line 3     docs/technical-reference/method-evidence/learned-rule-cvtmle-boundary.md
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  47w at line 12    docs/technical-reference/method-evidence/learned-rule-cvtmle.md
+    line 12, 47w: A paired screen of the first ten draws of each cell at both versions moves each estimate b
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 82, 36w: That declaration fixed the laws, the learners, the budgets, the seeds, the truth rule, the
+  Split one only where it carries more than one idea.
+
+12 sentence(s) over 30 words.
+    12  longest  57w at line 24    docs/technical-reference/method-evidence/learned-rule-intermediate.md
+    line 24, 57w: At each level every fold learns the plug-in rule $d^z_v(w) = \arg\max_a \bar Q_v(a, z, w)$
+    line 64, 52w: The law, the learners, the budgets, the seeds and the support-row conditions were fixed be
+    line 155, 49w: The curve without $\mathbb 1\{Z = z\}/q$ reads SE ratios of 0.591 and 0.731 at the learned
+    line 155, 47w: With the outcome learner that leaves out $W_1$, the untargeted plug-in is biased by +0.099
+    line 89, 44w: The necessity learner's untargeted plug-in is biased at its limit by the confounding throu
+  Split one only where it carries more than one idea.
+
+1 sentence(s) over 30 words.
+     1  longest  39w at line 3     docs/technical-reference/method-evidence/learned-weighted-point-treatment-tmle.md
+    line 3, 39w: A paired probe of 25 draws of both versions moves the standard errors by factors of 0.999 
+  Split one only where it carries more than one idea.
+
+6 sentence(s) over 30 words.
+     6  longest  69w at line 22    docs/technical-reference/method-evidence/long-horizon-categorical-longitudinal-tmle.md
+    line 22, 69w: A paired probe of 300 committed draws of each cell that the screen marked, at both version
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 306, 35w: The separate parity record repeats G1 at a small $n$ on 500 replications of , for the TMLE
+    line 237, 32w: The 99% interval of the bias is then too wide to fit inside the margin, and the Clopper-Pe
+    line 550, 32w: The cross-fitted bootstrap interval is experimental: the full-refit bootstrap reads an SE 
+  Split one only where it carries more than one idea.
+
+6 sentence(s) over 30 words.
+     6  longest  37w at line 23    docs/technical-reference/method-evidence/long-horizon-longitudinal-tmle.md
+    line 23, 37w: A paired probe of the committed draws at both versions (236 intervals) moves the median st
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 185, 35w: The smallest root-mean-square move is $5.7 \times 10^{-3}$, above the declared $10^{-4}$ w
+    line 234, 35w: The separate parity record repeats both gates at a small $n$ on 500 replications of (G-P $
+    line 167, 32w: The 99% interval of the bias is then too wide to fit inside the margin, and the Clopper-Pe
+  Split one only where it carries more than one idea.
+
+4 sentence(s) over 30 words.
+     4  longest  36w at line 3     docs/technical-reference/method-evidence/long-horizon-sequentially-doubly-robust-estimation.md
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 690, 33w: Where the Wald interval is not gated, the BCa interval at B = 199 is gated instead, at n =
+    line 305, 32w: The 99% interval of the bias is then too wide to fit inside the margin, and the Clopper-Pe
+    line 3, 31w: **Recorded before** two changes: the estimator now withholds inference for an LTMLE or SDR
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  37w at line 16    docs/technical-reference/method-evidence/longitudinal-incremental-interventions-dropout.md
+    line 16, 37w: A paired probe of the committed draws at both versions (15 intervals) moves the median sta
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+
+5 sentence(s) over 30 words.
+     5  longest  46w at line 335   docs/technical-reference/method-evidence/longitudinal-modified-treatment-policies.md
+    line 335, 46w: The policies studied shift the dose by 0.5 under a cap at both decisions, keep the first d
+    line 340, 46w: The policies studied shift the dose by 0.5 under a cap at both decisions, keep the first d
+    line 176, 37w: A first run at a fixed 80 bins found that a binned density ratio is not consistent at a fi
+    line 3, 34w: One replicate of every phase on both versions moves the multiplier of an interval by at mo
+    line 208, 34w: At larger sizes the reported ratio reads 1.019 at n = 8,000, 1.005 at n = 32,000 and 1.003
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/missing-outcome-attributable-effects-tmle.md:3  paragraph-length  9 sentences: **Recorded before** X151's F5 and F18, the s...
+
+3 sentence(s) over 30 words.
+     3  longest  39w at line 3     docs/technical-reference/method-evidence/missing-outcome-attributable-effects-tmle.md
+    line 3, 39w: A paired probe of 20 draws of both versions moves the standard errors by factors of 0.527 
+    line 3, 34w: A paired probe of 200 draws moves the mean standard error of a clustered cell by factors o
+    line 297, 34w: The clustered cell measures 100 equal clusters of 20 rows, so row covers equal clusters on
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  37w at line 9     docs/technical-reference/method-evidence/mtp-boundaries.md
+    line 9, 37w: The policies bind at that support, change their Jacobian with the dose, have two inverse b
+    line 216, 36w: The Jacobian pair reads a dose-blind outcome model, because a factor that is monotone in t
+  Split one only where it carries more than one idea.
+
+7 sentence(s) over 30 words.
+     7  longest  41w at line 166   docs/technical-reference/method-evidence/mtp-policy-variance.md
+    line 166, 41w: Its standard error comes from $\max(\hat\sigma^2_{IC}, \hat\sigma^2_{pw})$, where $\hat\si
+    line 213, 41w: A screen chose that depth before any gated cell ran, on 400 draws of each of 16 held-out c
+    line 188, 39w: The tail-size rule of reads a Wald interval only at n of at least $2 n_\kappa$, with $n_\k
+    line 376, 34w: A lower end below 0.93 reads red and too narrow, a lower end above 1.25 reads red and too 
+    line 247, 33w: The study reads each row against the n = 5,000 Wald control of the same estimator and quan
+  Split one only where it carries more than one idea.
+
+6 sentence(s) over 30 words.
+     6  longest  50w at line 28    docs/technical-reference/method-evidence/mtp-pricing-censored.md
+    line 28, 50w: The joint ratio of node $t$ is then the policy's treatment ratio times $1\{C_t = 1\} / P(C
+    line 41, 42w: Per-node retention is at least 0.58 on the support (its minimum is 0.587), and about 14% o
+    line 156, 35w: A red primary row or calibration positive is a defect suspect unless its 99% SE-ratio inte
+    line 10, 34w: This study validates censoring at the nodes of a longitudinal modified treatment policy on
+    line 74, 34w: On this law the primary outcome learners nearly correct for the dropout on their own, so a
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  38w at line 78    docs/technical-reference/method-evidence/mtp-pricing.md
+    line 78, 38w: The three-node rows are below it at 5,000 (twice the tail size is at most 5,324); their 5,
+    line 166, 36w: The two level rows are red for , which reports the identity interval, and pass for on the 
+    line 61, 33w: It read the four rows below the coverage that the exact ratio supports: coverage 0.903 to 
+  Split one only where it carries more than one idea.
+
+10 sentence(s) over 30 words.
+    10  longest  51w at line 90    docs/technical-reference/method-evidence/mtp-tuning-extensions.md
+    line 90, 51w: At that pilot size the arm-pooled rule cannot size seven cells even when every pilot ratio
+    line 3, 47w: A paired screen of the first seven draws of each cell at both versions moves an estimate b
+    line 41, 41w: The quadrature writes $D_\Psi = D_\Phi(\theta_0) + \sum_t \partial_t\Phi' \mathrm{IF}_t$ l
+    line 111, 38w: A 240-fit probe reads its fitted atom term about 4% above the law's value, which puts the 
+    line 111, 34w: When both match the probe within two Monte Carlo SEs and coverage is consistent with 0.95 
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  47w at line 3     docs/technical-reference/method-evidence/mtp-tuning.md
+    line 3, 47w: A paired screen of the first eight draws of each cell at both versions moves an estimate b
+    line 35, 34w: The baseline $W$ is a truncated normal, the first dose $A_1$ is normal given $W$, the cova
+    line 170, 31w: The tuned policies studied shift the dose by one at both decisions, with each cap a quanti
+  Split one only where it carries more than one idea.
+
+1 sentence(s) over 30 words.
+     1  longest  37w at line 3     docs/technical-reference/method-evidence/multi-arm-dr-tmle-foldwise.md
+    line 3, 37w: A paired probe of two draws of both versions moves the standard errors by less than 0.05 p
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/multi-arm-dr-tmle.md:216  paragraph-length  7 sentences: RM18 design BD re-read three of the four fai...
+
+5 sentence(s) over 30 words.
+     5  longest  68w at line 9     docs/technical-reference/method-evidence/multi-arm-dr-tmle.md
+    line 9, 68w: A paired probe of 300 committed draws of each cell that the screen marked, at both version
+    line 3, 37w: A paired probe of two draws of both versions moves the standard errors by less than 0.15 p
+    line 216, 36w: RM18 design BD re-read three of the four failures on fresh draws, under a declaration writ
+    line 16, 33w: That isolates the reduced regressions, corrections, targeting, and inference from nuisance
+    line 162, 33w: <!-- generated: result --> 18 of 18 primary checks passed. 18 of 22 scored property checks
+  Split one only where it carries more than one idea.
+
+6 sentence(s) over 30 words.
+     6  longest  66w at line 220   docs/technical-reference/method-evidence/observational-missing-data-dr-tmle.md
+    line 220, 66w: When the default band moved from the Rademacher multiplier on the identity scale, a target
+    line 9, 41w: The recorded run also predates the outcome floor that targeting resolves from the outcome 
+    line 42, 40w: The runner passes the oracle outcome regressions and the oracle composite mechanism, so sk
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.999 
+    line 16, 37w: A paired probe of the committed draws at both versions (200 intervals) moves the median st
+  Split one only where it carries more than one idea.
+
+8 sentence(s) over 30 words.
+     8  longest  56w at line 38    docs/technical-reference/method-evidence/option-markov-order.md
+    line 38, 56w: The exact limits are weighted fits on a quadrature form of each law, so their bias is in u
+    line 38, 48w: Both laws draw $W \sim U(0, 1)$ and four nodes of binary $L_t$, $A_t$ and retention $C_t$,
+    line 12, 47w: A paired screen of the first nine draws of each cell at both versions moves an estimate by
+    line 85, 37w: The necessity control fits order 0 on LF1, which drops $L_{t-1}$ from the treatment mechan
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+
+9 sentence(s) over 30 words.
+     9  longest  52w at line 28    docs/technical-reference/method-evidence/option-outcome-by-arm.md
+    line 28, 52w: The evidence that each arm's regression reads only its own rows is the exact-law witness i
+    line 93, 43w: The double-robustness pair fits one intercept per arm for the outcome: with the correct tr
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.996 
+    line 182, 36w: **No measured benefit.** The pooled fit is reported beside the per-arm fit and is unbiased
+    line 10, 35w: One replicate of every phase on both versions moves the multiplier of an interval by at mo
+  Split one only where it carries more than one idea.
+
+9 sentence(s) over 30 words.
+     9  longest  47w at line 3     docs/technical-reference/method-evidence/option-patience.md
+    line 3, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 186, 41w: **The greedy path keeps the greedy estimator's bias.** On LC3, where the outcome regressio
+    line 200, 37w: The counter stopped the greedy path early on 85% of LC1 draws, with the point estimate unb
+    line 93, 35w: With patience 2, 71% of the ordered fits stop before $W_1$, those fits miss by 3.32 whole-
+    line 11, 34w: This study validates the point estimate of , which stops the cross-validated scoring of th
+  Split one only where it carries more than one idea.
+
+13 sentence(s) over 30 words.
+    13  longest  62w at line 170   docs/technical-reference/method-evidence/option-ratio-trim-hazard.md
+    line 170, 62w: The count comes from the declared rule at the planning bias of 0.05 SD, and a 1,000-draw p
+    line 153, 51w: **The plug-in diagnostic.** The trimmed fits' plug-in standard error is 0.38 to 0.43 of th
+    line 258, 42w: The trim removes the double robustness on the trimmed share: with hazards that ignore W th
+    line 142, 38w: With hazards that drop $W$, the trimmed always-treat fits miss by 3.09 to 3.10 SD, on thei
+    line 9, 37w: This study validates the point estimate of , which caps every per-node factor $e_{r,s}(a) 
+  Split one only where it carries more than one idea.
+
+16 sentence(s) over 30 words.
+    16  longest  76w at line 41    docs/technical-reference/method-evidence/option-ratio-trim.md
+    line 41, 76w: Law LE draws $W \sim U(0, 1)$, $A_1 \sim \operatorname{Bernoulli}(\operatorname{expit}(-3 
+    line 56, 66w: The exact limits are weighted fits on a quadrature form of the law at the law's trim quant
+    line 97, 48w: With the outcome regression that drops $W$, the trimmed fits miss by 1.90 and 2.43 SDs, ag
+    line 12, 47w: A paired screen of the first seven draws of each cell at both versions moves each estimate
+    line 210, 44w: The trim removes the double robustness on the trimmed share: with an outcome regression th
+  Split one only where it carries more than one idea.
+
+6 sentence(s) over 30 words.
+     6  longest  47w at line 198   docs/technical-reference/method-evidence/option-stopping-ltmle.md
+    line 198, 47w: On the Newton walk the rule leaves a residual of at most 1.3e-7 SE, and no draw reaches 0.
+    line 96, 44w: On L3 the per-node Newton walk lands at the default fit: the largest residual is $1.3 \tim
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 184, 34w: **The L3 cells measure the default estimator.** The per-node Newton walk lands at the rela
+    line 40, 32w: The package now builds the interval of an unclustered risk of a binary outcome on the logi
+  Split one only where it carries more than one idea.
+
+8 sentence(s) over 30 words.
+     8  longest  51w at line 254   docs/technical-reference/method-evidence/option-stopping-point.md
+    line 254, 51w: On the continuous law, on the Newton walk the rule leaves a residual of at most 0.0014 SE,
+    line 247, 50w: On the binary law, on the Newton walk the rule leaves a residual of at most 1e-10 SE, and 
+    line 10, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 132, 46w: On the Newton walk the rule never binds: the largest residual is $10^{-10}$ SE on the bina
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 1.001 
+  Split one only where it carries more than one idea.
+
+7 sentence(s) over 30 words.
+     7  longest  62w at line 213   docs/technical-reference/method-evidence/option-treatment-adjustment.md
+    line 213, 62w: When treatment also depends on a left-out covariate, the estimate keeps the term the restr
+    line 43, 57w: The exact limits of the LDB fits are the targeted limits on a quadrature grid, with the SD
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.918 
+    line 90, 39w: The slope of the log absolute bias on log n is -0.252, against -1/4 for the constructed er
+    line 85, 36w: The double-robustness pair fits an intercept-only outcome regression: with the declared me
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  47w at line 12    docs/technical-reference/method-evidence/ordinary-categorical-longitudinal-tmle.md
+    line 12, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/ordinary-end-of-study-longitudinal-tmle.md:3  paragraph-length  8 sentences: **Recorded before** the range-logit, MOVER a...
+
+5 sentence(s) over 30 words.
+     5  longest  43w at line 13    docs/technical-reference/method-evidence/ordinary-end-of-study-longitudinal-tmle.md
+    line 13, 43w: The recorded run also predates the outcome floor that targeting resolves from the outcome 
+    line 234, 37w: Only the static one is registered as a cell, because a type-I cell needs a nonzero-effect 
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 119, 36w: The family reads the default band of the calibration fits: 10,000 Mammen multiplier draws 
+    line 119, 31w: The band rows are those of the band-finite-sample rerun, which re-measured the committed f
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  41w at line 22    docs/technical-reference/method-evidence/ordinary-missing-outcome-natural-course-tmle.md
+    line 22, 41w: Díaz, Carone and van der Laan (2016), Section 2 and Equations (1)–(5) give the estimator c
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  51w at line 153   docs/technical-reference/method-evidence/ordinary-multi-arm-tmle.md
+    line 153, 51w: The interval of the medium against high contrasts and of the low against high risk ratio i
+    line 13, 36w: Four of the nine estimates now fail the SE-ratio screen: their SE ratios are 1.119 to 1.12
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  47w at line 3     docs/technical-reference/method-evidence/ordinary-weighted-end-of-study-longitudinal-tmle.md
+    line 3, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 123, 33w: At the 1,200 replicates first registered, that control was discriminated with a probabilit
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  41w at line 15    docs/technical-reference/method-evidence/outcome-adaptive-per-arm-c-tmle-parametric-crossfit.md
+    line 15, 41w: The recorded run also predates the outcome floor that targeting resolves from the outcome 
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.979 
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/outcome-adaptive-per-arm-c-tmle-parametric-extensions.md:3  paragraph-length  7 sentences: **Recorded before** X151's F5 and F18, the s...
+
+2 sentence(s) over 30 words.
+     2  longest  47w at line 18    docs/technical-reference/method-evidence/outcome-adaptive-per-arm-c-tmle-parametric-extensions.md
+    line 18, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 3, 39w: A paired probe of 25 draws of both versions moves the standard errors by factors of 0.993 
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  47w at line 3     docs/technical-reference/method-evidence/outcome-adaptive-per-arm-c-tmle-parametric.md
+    line 3, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 342, 41w: The arm-0 mean's interval on the U-shaped law with the cubic basis is conservative where t
+    line 231, 33w: <!-- generated: result --> 5 of 5 primary checks passed. 40 of 41 scored property checks p
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/outcome-floor-targeting.md:14  paragraph-length  7 sentences: **Recorded before.** The recorded run predat...
+
+6 sentence(s) over 30 words.
+     6  longest  45w at line 14    docs/technical-reference/method-evidence/outcome-floor-targeting.md
+    line 14, 45w: The risk of the untreated arm at the last visit has a ratio of the mean standard error to 
+    line 332, 41w: **It fades with more events.** At 80,000 rows, with about 78 events, the published fit cov
+    line 328, 39w: **The cost of targeting shrinks as the sample grows.** Beside the one-step estimate, the p
+    line 341, 38w: It counts events by the observation weights and not by the inverse probability weights, so
+    line 336, 37w: Two passing intervals of the same cell sit on the same side of nominal: the untreated risk
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  47w at line 3     docs/technical-reference/method-evidence/point-mtp-tuning.md
+    line 3, 47w: A paired screen of the first five draws of each cell at both versions moves an estimate by
+    line 192, 34w: Measured at n = 2,000 on one point law with a Beta outcome, the oracle density on 320 bins
+    line 125, 32w: The fitted cell has no fold-map control: the pilot read coverage 0.946 to 0.953 for a cont
+  Split one only where it carries more than one idea.
+
+10 sentence(s) over 30 words.
+    10  longest  69w at line 286   docs/technical-reference/method-evidence/point-shift-learned-density.md
+    line 286, 69w: Measured at n = 3,000 on one law (shift_dgp, a normal dose with a quadratic outcome) for a
+    line 41, 62w: The 3,200-draw sizing pilot ( ) gave SE ratios of 1.010 to 1.046 and a spread constant up 
+    line 9, 47w: A paired screen of the first 25 draws of each cell at both versions moves an estimate by a
+    line 149, 44w: For the shift its mean SD over the draws is 1.0925 in sample, against 1.3109 for the true 
+    line 14, 41w: Three arms fit every draw with the same random state: the interventions example's in-sampl
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/point-survival-curve.md:3  paragraph-length  9 sentences: **Recorded before** the range-logit, MOVER a...
+
+5 sentence(s) over 30 words.
+     5  longest  41w at line 82    docs/technical-reference/method-evidence/point-survival-curve.md
+    line 82, 41w: The mean ratio of the standard error to the one falls from 0.9998 at visit 1 to between 0.
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 241, 36w: The second term is zero when the regressions are saturated cell means and the treatment an
+    line 17, 35w: One replicate of every phase on both versions moves the multiplier of an interval by at mo
+    line 221, 31w: The band rows are those of the band-finite-sample rerun, which re-measured the committed f
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/point-treatment-survival-policies.md:3  paragraph-length  9 sentences: **Recorded before** the range-logit, MOVER a...
+
+1 sentence(s) over 30 words.
+     1  longest  36w at line 3     docs/technical-reference/method-evidence/point-treatment-survival-policies.md
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+
+8 sentence(s) over 30 words.
+     8  longest  49w at line 336   docs/technical-reference/method-evidence/point-treatment-survival.md
+    line 336, 49w: For the visit-3 Wald risk difference between arms 2 and 0 in either direction (third and f
+    line 12, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 70, 42w: In a call with both arms, 1.1.1's mean method builds the observed data's clever covariates
+    line 70, 41w: The first registered run made that call: its arm-1 standard errors ran 1 to 5 percent belo
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+
+8 sentence(s) over 30 words.
+     8  longest  53w at line 131   docs/technical-reference/method-evidence/projection-compositions.md
+    line 131, 53w: Each of the 42 calibration positives has an SE-ratio interval inside 0.93 to 1.07 and a co
+    line 249, 43w: The study measures the pointwise intervals of the coefficients of the projection on Linear
+    line 151, 40w: Three gated rows pass with 99% SE-ratio intervals that lie wholly below 1: the intercept (
+    line 11, 39w: This study validates four compositions of the projection TMLE of a conditional contrast, t
+    line 254, 38w: The in-sample composite and the in-sample log ratio read SE ratios up to 2.4% below 1 at n
+  Split one only where it carries more than one idea.
+
+13 sentence(s) over 30 words.
+    13  longest  66w at line 127   docs/technical-reference/method-evidence/projection-evidence.md
+    line 127, 66w: The controls are displaced by -0.73 and 0.67 SD when the contrast is averaged over the $Z 
+    line 251, 61w: The study measures the pointwise Wald intervals of the coefficients of the projection of t
+    line 267, 47w: The study measures the pointwise Wald intervals of the coefficients of the projection on L
+    line 11, 42w: The target is the coefficient vector of the least-squares projection of the CATE, or of th
+    line 114, 42w: Each of the 14 calibration positives has an SE-ratio interval inside 0.93 to 1.07 and a co
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/projection-methods.md:187  paragraph-length  7 sentences: Under the constructed slow mechanism the bia...
+docs/technical-reference/method-evidence/projection-methods.md:222  paragraph-length  9 sentences: The third run was declared and ran at commit...
+docs/technical-reference/method-evidence/projection-methods.md:252  paragraph-length  7 sentences: This section is the history of the first two...
+
+16 sentence(s) over 30 words.
+    16  longest  46w at line 139   docs/technical-reference/method-evidence/projection-methods.md
+    line 139, 46w: With the mechanism declared and a wrong outcome regression, the intercept on law P reads a
+    line 490, 41w: The interval is withheld (generated_design_plugin): condition (v) of Benkeser, Cai and van
+    line 144, 40w: On law two, with a continuous outcome and three terms, the intercept, the $V$ slope and th
+    line 58, 39w: The law, groups, learners, budgets, controls and seeds were fixed before each run, in the 
+    line 474, 39w: The study measures the bias of the point estimate of the projection on Linear(['W1']) fitt
+  Split one only where it carries more than one idea.
+
+5 sentence(s) over 30 words.
+     5  longest  43w at line 20    docs/technical-reference/method-evidence/projection-thin-cells.md
+    line 20, 43w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 72, 35w: They read 12 thin rows, nuisance models fitted in sample with 24 to 200 thin rows, an esti
+    line 571, 34w: The study projection-thin-cells measures one at five folds on a feature that is 1 on 30 of
+    line 361, 32w: The four gated joint tests reject 4.9% to 5.2% of the time at 5%, where the first-order ch
+    line 90, 31w: The verdicts are in . holds what the kept fits leave out, by reason. holds the rows or clu
+  Split one only where it carries more than one idea.
+
+4 sentence(s) over 30 words.
+     4  longest  39w at line 3     docs/technical-reference/method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.md
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.999 
+    line 16, 35w: Díaz and van der Laan (2017, page 25) reject that composite construction for this problem.
+    line 98, 35w: The grid also tests root-n contraction, interval calibration with its two controls, the si
+    line 104, 33w: <!-- generated: result --> 18 of 18 primary checks passed. 22 of 22 scored property checks
+  Split one only where it carries more than one idea.
+
+1 sentence(s) over 30 words.
+     1  longest  31w at line 93    docs/technical-reference/method-evidence/red-cells.md
+    line 93, 31w: The other six rows cover three case-control checks in design I for the untreated mean and 
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/repeated-cross-fitted-longitudinal.md:3  paragraph-length  12 sentences: **Recorded before** the range-logit, MOVER...
+
+3 sentence(s) over 30 words.
+     3  longest  47w at line 17    docs/technical-reference/method-evidence/repeated-cross-fitted-longitudinal.md
+    line 17, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 23, 38w: A paired probe of the committed draws at both versions (1,200 intervals) moves the median 
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/repeated-cross-fitting.md:3  paragraph-length  7 sentences: **Recorded before** X151's F5 and F18, the s...
+
+4 sentence(s) over 30 words.
+     4  longest  47w at line 11    docs/technical-reference/method-evidence/repeated-cross-fitting.md
+    line 11, 47w: A paired screen of the first seven draws of each cell at both versions moves each estimate
+    line 3, 39w: A paired probe of 20 draws of both versions moves the standard errors by factors of 0.986 
+    line 17, 32w: This study validates 's repeated stacked CV-TMLE report: five-fold nuisance fitting, one p
+    line 79, 31w: Each law is a bounded twin of the Gaussian law the ordinary point-treatment row samples, a
+  Split one only where it carries more than one idea.
+
+1 sentence(s) over 30 words.
+     1  longest  36w at line 3     docs/technical-reference/method-evidence/repeated-outcome-ipsi.md
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  68w at line 12    docs/technical-reference/method-evidence/repeated-outcome-longitudinal-tmle.md
+    line 12, 68w: A paired probe of 300 committed draws of each cell that the screen marked, at both version
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 118, 33w: In each cell the root-mean-square difference from R must stay below 1% of R's root-mean-sq
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/repeated-outcome-sdr.md:12  paragraph-length  7 sentences: This study validates with . A repeat
+docs/technical-reference/method-evidence/repeated-outcome-sdr.md:327  paragraph-length  7 sentences: The in-sample cells use $n$ = 32,000. At $n$...
+
+3 sentence(s) over 30 words.
+     3  longest  55w at line 327   docs/technical-reference/method-evidence/repeated-outcome-sdr.md
+    line 327, 55w: The ratio of is 0.857, 0.907, 0.944, 0.966 and 0.984 at $n$ = 2,000, 4,000, 8,000, 16,000 
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 318, 31w: There is no mixed-pattern family. and differ by at most 0.34 empirical standard deviations
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/replicate-weight-ltmle.md:218  paragraph-length  8 sentences: One two-stage survey law with two binary tre...
+
+10 sentence(s) over 30 words.
+    10  longest  51w at line 218   docs/technical-reference/method-evidence/replicate-weight-ltmle.md
+    line 218, 51w: One two-stage survey law with two binary treatment nodes, a binary time-varying covariate 
+    line 101, 41w: The (R) BRR arm withheld 95 of 5,600 draws, inside the allowance of 106 that S1's rule giv
+    line 218, 41w: At two PSUs per stratum linearized JKn equals linearized BRR exactly, so JKn with three or
+    line 113, 40w: **Finite-sample red.** A red G0 row is finite-sample only when its interval meets $[c_4(31
+    line 30, 35w: There are 31 strata of two PSUs, and each PSU samples 40 rows with replacement, with proba
+  Split one only where it carries more than one idea.
+
+5 sentence(s) over 30 words.
+     5  longest  47w at line 10    docs/technical-reference/method-evidence/replicate-weight-tmle.md
+    line 10, 47w: A paired screen of the first five draws of each cell at both versions moves an estimate by
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.947 
+    line 162, 35w: **Finite-sample red.** A red G0 row is finite-sample only when its interval meets the arm'
+    line 57, 32w: A pilot measured each positive arm's centre, with the oracle as a control variate, and siz
+    line 149, 31w: The mutation controls are arithmetic witnesses of the named swaps (Fay read with BRR's con
+  Split one only where it carries more than one idea.
+
+8 sentence(s) over 30 words.
+     8  longest  52w at line 11    docs/technical-reference/method-evidence/riesz-direct.md
+    line 11, 52w: It gates the bias of the ATE and of a smooth modified-treatment-policy mean at every rung 
+    line 39, 51w: Calibration is read on the control-variate leg, as in : the SE ratio is the mean reported 
+    line 3, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 239, 45w: Rows to of cite this study: with and for the arm means, ATE, RR and OR of a binary outcome
+    line 173, 34w: Its control-variate SE ratio sits below 1, from 0.949 on DL-mar to 0.987 on DL-mtp, and ri
+  Split one only where it carries more than one idea.
+
+6 sentence(s) over 30 words.
+     6  longest  47w at line 37    docs/technical-reference/method-evidence/riesz-point.md
+    line 37, 47w: The SE ratio is the mean reported SE over the empirical SD after subtracting the oracle te
+    line 11, 40w: Each arm misspecifies one half of the union model, so the study reads the estimator's doub
+    line 322, 40w: The direct fit's control-variate SE ratio sits near 0.98 at n = 2,000, below the analytic 
+    line 3, 39w: A paired probe of one draw of both versions moves the standard errors by factors of 0.999 
+    line 44, 31w: A red calibration row is a finite-sample red only when the 99% interval of its SE ratio co
+  Split one only where it carries more than one idea.
+
+7 sentence(s) over 30 words.
+     7  longest  70w at line 325   docs/technical-reference/method-evidence/riesz-regimen.md
+    line 325, 70w: Measured on one censored two-node law with a binary outcome and treatment, one baseline an
+    line 3, 68w: A paired probe of 300 committed draws of each cell that the screen marked, at both version
+    line 297, 43w: Rows and of cite this study for the cross-fitted, unweighted, unclustered censored two-nod
+    line 37, 38w: Node 1's curve term holds 25% to 29% of each estimand's efficient variance, so a missing n
+    line 236, 36w: D-Qwrong's cells are reported: with a sieve representer and a wrong outcome regression the
+  Split one only where it carries more than one idea.
+
+1 sentence(s) over 30 words.
+     1  longest  31w at line 166   docs/technical-reference/method-evidence/selector-based-multi-arm-c-tmle.md
+    line 166, 31w: The numbers are the ones the committed artifacts carry: the two accessors call the same bo
+  Split one only where it carries more than one idea.
+
+1 sentence(s) over 30 words.
+     1  longest  42w at line 187   docs/technical-reference/method-evidence/selector-based-point-treatment-c-tmle.md
+    line 187, 42w: On a law where the outcome regression omits a confounder and the selected treatment model 
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/separable-effects.md:3  paragraph-length  9 sentences: **Recorded before** the range-logit, MOVER a...
+
+6 sentence(s) over 30 words.
+     6  longest  54w at line 44    docs/technical-reference/method-evidence/separable-effects.md
+    line 44, 54w: The declared readings in name such fits defect suspects; after the run, found each one's r
+    line 162, 50w: The first three run the factor-wise engine on one target with the exact treatment and cens
+    line 44, 47w: In 64 of them a fold's cell held no event of a cause (or only such events), so that cell's
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 13, 34w: This study validates in with regimens beside static arms: the risk of relapse and of death
+  Split one only where it carries more than one idea.
+
+1 sentence(s) over 30 words.
+     1  longest  36w at line 3     docs/technical-reference/method-evidence/sequential-baselines.md
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+
+9 sentence(s) over 30 words.
+     9  longest  47w at line 15    docs/technical-reference/method-evidence/sequentially-doubly-robust-estimation.md
+    line 15, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 323, 45w: The shipped default band (identity scale, Rademacher multiplier, 2,000 draws) covers 0.931
+    line 302, 39w: At 4,800 the 99% interval clears the floor of 0.90, but its upper end, 0.947, is below 0.9
+    line 3, 37w: A paired probe of the committed draws at both versions (400 intervals) moves the median st
+    line 296, 37w: An empty or one-row cell is absent from the training folds of its held-out row, so the cel
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/snmm-clustered-thin.md:359  paragraph-length  9 sentences: An estimate that fewer than 40 clusters deci...
+
+3 sentence(s) over 30 words.
+     3  longest  37w at line 9     docs/technical-reference/method-evidence/snmm-clustered-thin.md
+    line 9, 37w: A paired probe of 200 committed fits of each cell moves the root-mean-square standard erro
+    line 226, 32w: Fewer than 0.4% of the fits in any gated cell have fewer than 3.8, so the range from 3 to 
+    line 58, 31w: The verdicts are in . holds what the kept fits leave out, by reason. holds the count of de
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  35w at line 311   docs/technical-reference/method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.md
+    line 311, 35w: For each law the 0.005 tolerance exceeds the observed absolute offset of the mean critical
+    line 292, 32w: On all four laws the measured 99% upper endpoint for joint coverage of the pointwise inter
+    line 430, 32w: The study excludes repeated splits, stratified or supplied folds, fold targeting or evalua
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/stacked-point-treatment-cv-tmle.md:3  paragraph-length  7 sentences: **Recorded before** X151's F5 and F18, the s...
+
+4 sentence(s) over 30 words.
+     4  longest  47w at line 11    docs/technical-reference/method-evidence/stacked-point-treatment-cv-tmle.md
+    line 11, 47w: A paired screen of the first six draws of each cell at both versions moves an estimate by 
+    line 45, 45w: The continuous law draws a proportion, so 0 to 1 is the law's own support. refuses a cross
+    line 3, 39w: A paired probe of 20 draws of both versions moves the standard errors by factors of 0.988 
+    line 120, 31w: Each law is a bounded twin of the Gaussian law the ordinary point-treatment row samples, a
+  Split one only where it carries more than one idea.
+
+7 sentence(s) over 30 words.
+     7  longest  70w at line 9     docs/technical-reference/method-evidence/stratified-dr-tmle-foldwise.md
+    line 9, 70w: A paired probe of 100 committed draws of each cell that the screen marked, at both version
+    line 219, 56w: The smallest-stratum treated mean ey[1][V=2] (about 400 rows) covers 0.93975 (99% interval
+    line 224, 45w: The treatment_correct bias is a finite-sample limit: the marginal ATE reads 0.40, 0.27 and
+    line 3, 39w: A paired probe of two draws of both versions moves the standard errors by factors of 0.995
+    line 62, 36w: The rate rows of the marginal ATE and of are gated: the 99% interval of the slope of log |
+  Split one only where it carries more than one idea.
+
+5 sentence(s) over 30 words.
+     5  longest  68w at line 9     docs/technical-reference/method-evidence/stratified-dr-tmle.md
+    line 9, 68w: A paired probe of 100 committed draws of each cell that the screen marked, at both version
+    line 245, 48w: Under the foldwise default the marginal ATE bias reads 0.40, 0.27 and 0.20 SD at n = 2,000
+    line 237, 40w: In stratum 2 the calibration intervals were 0.9372 to 0.9626 for coverage, 0.9592 to 1.043
+    line 124, 33w: <!-- generated: result --> 17 of 18 primary checks passed. 23 of 28 scored property checks
+    line 157, 31w: Its bias is 0.56 of its spread at n = 2,000 (99% interval 0.43 to 0.69), and 0.43 at n = 8
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/stratified-incremental-msm.md:3  paragraph-length  9 sentences: **Recorded before** the [few-row correction]...
+
+13 sentence(s) over 30 words.
+    13  longest  53w at line 415   docs/technical-reference/method-evidence/stratified-incremental-msm.md
+    line 415, 53w: The n = 8,000 cells gate at 4,000 replications and every one passes on both links: the ide
+    line 13, 47w: A paired screen of the first five draws of each cell at both versions moves each estimate 
+    line 562, 44w: For the identity dose model, with the treatment model right and the outcome model wrong (n
+    line 553, 38w: For the logit dose model, with the treatment model right and the outcome model wrong (n = 
+    line 3, 37w: A paired probe of the committed draws at both versions (19,584 intervals) moves the median
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  37w at line 12    docs/technical-reference/method-evidence/stratified-msm-identity.md
+    line 12, 37w: A paired probe of the committed draws at both versions (1,800 intervals) moves the median 
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+    line 35, 35w: The comparator is R at commit . has no stratified MSM, so the runner calls once per stratu
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/stratified-point-treatment-tmle.md:3  paragraph-length  8 sentences: **Recorded before** X151's F5 and F18, the s...
+
+4 sentence(s) over 30 words.
+     4  longest  56w at line 3     docs/technical-reference/method-evidence/stratified-point-treatment-tmle.md
+    line 3, 56w: A paired probe of 20 draws of both versions moves the standard errors by factors of 0.958 
+    line 12, 41w: The recorded run also predates the outcome floor that targeting resolves from the outcome 
+    line 340, 33w: The default band over the 24 parameters covers 0.9350 jointly (99% interval 0.9209 to 0.94
+    line 49, 32w: The second stage is and gives the three stratum ATEs. drops the marginal parameter, becaus
+  Split one only where it carries more than one idea.
+
+11 sentence(s) over 30 words.
+    11  longest  44w at line 642   docs/technical-reference/method-evidence/structural-nested-mean-repeated.md
+    line 642, 44w: Calibration replicate $r$ of law here is replicate $r$ of the same law in , and so for eve
+    line 664, 42w: Every cell failed the band as declared, so the calibration rule detects a collapsed split 
+    line 673, 41w: The rows of the measured values give the count, that probability and the one at one grain 
+    line 673, 38w: The rule takes each cell's committed ten-fold SE ratio plus the paired pilot shift, and ch
+    line 3, 37w: On these dense laws it raises the variance by under 0.5% at n = 2,000 and by up to 1.3% at
+  Split one only where it carries more than one idea.
+
+9 sentence(s) over 30 words.
+     9  longest  47w at line 22    docs/technical-reference/method-evidence/structural-nested-mean.md
+    line 22, 47w: **The exact leverage correction and the deciding rows (X327).** A paired probe of 8 commit
+    line 639, 45w: On a two-node law with lognormal weights of log SD 0.5 and 34 decisive rows, two such esti
+    line 13, 43w: **The leverage correction of the standard errors.** On these laws it raises the variance b
+    line 620, 37w: On independent, equally weighted rows with a Gaussian outcome and GLM learners, such estim
+    line 169, 36w: Two pieces of evidence attribute it to the transposed categorical SE blocks of EconML: the
+  Split one only where it carries more than one idea.
+
+7 sentence(s) over 30 words.
+     7  longest  48w at line 168   docs/technical-reference/method-evidence/survival-ctmle.md
+    line 168, 48w: The standardized bias of the risk of arm 1 and of the risk difference stays within 0.075 o
+    line 15, 44w: For each arm of a binary baseline treatment, the estimator selects a main-term logistic tr
+    line 173, 38w: The laws of Stitelman and van der Laan (2010), Sections 12 to 14: five clipped correlated 
+    line 107, 36w: In scenario 2 its standardized bias for the risk difference reads -0.98 at OR 10 and -0.57
+    line 90, 33w: Censoring is about 4.7% per interval, so the selection adds $A$ to the censoring model in 
+  Split one only where it carries more than one idea.
+docs/technical-reference/method-evidence/survival-dr-tmle.md:3  paragraph-length  9 sentences: **Recorded before** the range-logit, MOVER a...
+
+9 sentence(s) over 30 words.
+     9  longest  68w at line 13    docs/technical-reference/method-evidence/survival-dr-tmle.md
+    line 13, 68w: A paired probe of 280 committed draws of each cell that the screen marked, at both version
+    line 127, 50w: They are descriptive, not controls, and no predicted drift term was computed for them. dra
+    line 99, 49w: The robustness cells read the risk of arm 1 at $t = 5$ on the observational law at n = 16,
+    line 42, 44w: The event fires at $t = 1, \dots, 5$ with hazard $\operatorname{expit}(-2 + 0.5 A - W_1 + 
+    line 50, 42w: With both mechanisms declared the remainder is exactly zero for any hazard model while the
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  61w at line 12    docs/technical-reference/method-evidence/survival-node-bounds.md
+    line 12, 61w: A paired probe of 300 committed draws of each cell that the screen marked, at both version
+    line 3, 36w: A MOVER contrast interval is built from those level intervals and is asymptotically the Wa
+  Split one only where it carries more than one idea.
+
+19 sentence(s) over 30 words.
+    19  longest  65w at line 330   docs/technical-reference/method-evidence/two-phase-tmle.md
+    line 330, 65w: Measured at a cohort of n = 4,000 on one case-cohort law (prevalence 0.15, every case samp
+    line 173, 54w: The three sampling routes give nearly the same interval on both families: the fitted $\pi$
+    line 65, 52w: R 0.4.0, on the declared image in , refits the 1,200 shift draws of this study at n = 4,00
+    line 314, 52w: Cases oversampled, phase-two share 0.30, smallest sampling probability about 0.04) for the
+    line 187, 49w: The reweighted arm under the fitted logistic $\pi$ on the shift family reads 1.5065, its i
+  Split one only where it carries more than one idea.
+
+3 sentence(s) over 30 words.
+     3  longest  55w at line 28    docs/technical-reference/method-evidence/validation-grid.md
+    line 28, 55w: requires one row per registered validation study and one study per row, requires every lin
+    line 21, 40w: *Accuracy vs known truth* tests each implementation against the law on its own, which is w
+    line 293, 31w: The section "Comparators that are declared and have not run" of how to read these studies 
+  Split one only where it carries more than one idea.
+
+2 sentence(s) over 30 words.
+     2  longest  39w at line 3     docs/technical-reference/method-evidence/weighted-point-treatment-tmle.md
+    line 3, 39w: A paired probe of 20 draws of both versions moves the standard errors by factors of 0.734 
+    line 69, 38w: R 2.1.1 reports about 1.8% less than the bound for the marginal log odds ratio, so this st
+  Split one only where it carries more than one idea.
+docs/user-guide/longitudinal.md:268  paragraph-length  7 sentences: Most registered evidence for and covers two...
+
+16 sentence(s) over 30 words.
+    16  longest  51w at line 287   docs/user-guide/longitudinal.md
+    line 287, 51w: Before it fits any model, , , , the drift-corrected survival fit or the collaborative surv
+    line 491, 46w: When a model fitted to the same data produced the weights, such as a nonresponse model, al
+    line 62, 45w: The parametric g-formula refuses a time-varying column of three or more levels from node 2
+    line 281, 42w: Every $L_t$ block accumulates into the history design, so a long panel adds columns at eac
+    line 459, 42w: Its justification holds only for models with a fixed set of coefficients, so it accepts on
+  Split one only where it carries more than one idea.

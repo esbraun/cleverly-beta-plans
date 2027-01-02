@@ -1,0 +1,20 @@
+src/cleverly/_design_width.py:1364:def design_width(
+src/cleverly/_design_width.py:1578:def design_width_passage(reason: str) -> str | None:
+src/cleverly/_design_width.py:1609:def design_width_reason(classification: Classification, kind: Kind) -> str | None:
+src/cleverly/sensitivity/_summaries.py:1518:def _tilt_evidence_lines(tilt: MissingnessTilt) -> list[str]:
+src/cleverly/longitudinal/estimator.py:7814:def _with_score_verdict(
+src/cleverly/longitudinal/estimator.py:17579:def _fitted_replay_matches(
+src/cleverly/longitudinal/estimator.py:18443:def _level_findings(
+src/cleverly/sensitivity/evalue.py:1393:def _limit_reading(
+src/cleverly/sensitivity/marginal.py:1656:def _limit_readings(
+src/cleverly/sensitivity/missingness.py:725:def _tilt_evidence(result: TMLEResult, target: _TiltTarget, *, directed: bool) -> _TiltEvidence:
+src/cleverly/sensitivity/omitted_variable.py:1845:def _limit_reading(
+src/cleverly/inference/influence.py:6878:def median_estimates(
+src/cleverly/interventions/learned.py:1881:def _split_support(parts: Sequence[ParameterEstimate]) -> Support | None:
+src/cleverly/validation/_interpretation.py:462:def fit_configuration(result: TMLEResult, estimand: str) -> FitConfiguration:
+src/cleverly/validation/_interpretation.py:744:def _longitudinal_configuration(result: Any, estimand: str) -> FitConfiguration:
+src/cleverly/validation/_interpretation.py:872:def continuous_survival_configuration(result: Any, estimand: str) -> FitConfiguration:
+src/cleverly/validation/_interpretation.py:4635:def cap_tilt(reading: Resolution, support: Any, gamma: float) -> Resolution:
+src/cleverly/validation/_interpretation.py:4820:def studied_tilts(
+src/cleverly/validation/_interpretation.py:4981:def limit_causes(
+src/cleverly/survival/_memory.py:1266:def design_width(library: Any, covariates: int) -> int:

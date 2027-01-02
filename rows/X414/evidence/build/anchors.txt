@@ -1,0 +1,4 @@
+kinds 253
+True 8 ['estimated_weight_plugin', 'few_cluster_plugin', 'unmeasured_estimand_plugin', 'few_cluster_estimand_plugin', 'low_dose_support_plugin', 'sparse_arm_plugin', 'concentrated_psu_plugin', 'working_model_projection']
+False 20 ['working_mechanism_plugin', 'generated_design_plugin', 'estimated_mechanism_plugin', 'reduced_regression_plugin', 'unseen_history_plugin', 'trimmed_ratio_plugin', 'truncated_cumulative_plugin', 'adaptive_baseline_plugin', 'no_cluster_variance_plugin', 'few_deciding_units_plugin', 'constant_node_plugin', 'stack_failure_plugin', 'jackknife_refit_plugin', 'replicate_refit_plugin', 'replicate_refit_floor_plugin', 'constant_arm_cell_plugin', 'separated_score_plugin', 'out_of_range_plugin', 'riesz_fixed_dictionary_plugin', 'riesz_score_unsolved']
+point 117
