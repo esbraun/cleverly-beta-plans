@@ -1,0 +1,15 @@
+1e-150 rmst normalized endpoint error 1.3877787807814457e-17
+1e-150 rmtl normalized endpoint error 1.3877787807814457e-17
+1e-110 rmst normalized endpoint error 2.7755575615628914e-17
+1e-110 rmtl normalized endpoint error 2.7755575615628914e-17
+1e-90 rmst normalized endpoint error 2.7755575615628914e-17
+1e-90 rmtl normalized endpoint error 2.7755575615628914e-17
+1e-75 rmst normalized endpoint error 1.3877787807814457e-17
+1e-75 rmtl normalized endpoint error 1.3877787807814457e-17
+0.5 rmst normalized endpoint error 0.0
+0.5 rmtl normalized endpoint error 0.0
+1.0 rmst normalized endpoint error 0.0
+1.0 rmtl normalized endpoint error 0.0
+2.0 rmst normalized endpoint error 0.0
+2.0 rmtl normalized endpoint error 0.0
+passed, CPU seconds 1.9102875800000003

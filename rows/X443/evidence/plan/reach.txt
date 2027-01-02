@@ -1,0 +1,64 @@
+False 0.2 ['DataWarning', 'SparseInfluenceWarning']
+arms [(True, 'influence_curve'), (True, 'influence_curve')]
+direct (-0.03551523798252319, 'influence_curve', 'experimental', (-0.04535278595315531, -0.025800875646542817), 'constant_node_plugin', 1.0) False
+identity (-0.03551523798252319, 'influence_curve', 'experimental', (-0.045207618741495405, -0.02582285722355098), None, 1.0) True
+offset (-0.03551523798252319, 'influence_curve', 'experimental', (-0.04535278595315531, -0.025800875646542817), 'constant_node_plugin', 1.0) False
+constant (-0.03551523798252319, 'influence_curve', 'experimental', (-0.04535278595315531, -0.025800875646542817), 'constant_node_plugin', 1.0) False
+unequal (-0.03551523798252319, 'influence_curve', 'experimental', (-0.04535278595315531, -0.025800875646542817), 'constant_node_plugin', 1.0) False
+near (-0.035515236446198736, 'constant_node_plugin', 'experimental', '-', None, 1.0) False
+tangent (-0.03551523798252319, 'influence_curve', 'experimental', (-0.04535278595315531, -0.025800875646542817), 'constant_node_plugin', 1.0) False
+derived warnings []
+False 0.3 ['DataWarning', 'SparseInfluenceWarning']
+arms [(True, 'influence_curve'), (True, 'influence_curve')]
+direct (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0) False
+identity (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03148899763255747, -0.015864653010806112), None, 1.0) True
+offset (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0) False
+constant (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0) False
+unequal (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0) False
+near (-0.023676823903741442, 'constant_node_plugin', 'experimental', '-', None, 1.0) False
+tangent (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0) False
+derived warnings []
+False 0.4 ['DataWarning', 'SparseInfluenceWarning']
+arms [(True, 'influence_curve'), (True, 'influence_curve')]
+direct (-0.011838412660839473, 'influence_curve', 'experimental', (-0.018642197360227146, -0.005119824855914728), 'constant_node_plugin', 1.0) False
+identity (-0.011838412660839473, 'influence_curve', 'experimental', (-0.01854179770205084, -0.005135027619628108), None, 1.0) True
+offset (-0.011838412660839473, 'influence_curve', 'experimental', (-0.018642197360227146, -0.005119824855914728), 'constant_node_plugin', 1.0) False
+constant (-0.011838412660839473, 'influence_curve', 'experimental', (-0.018642197360227146, -0.005119824855914728), 'constant_node_plugin', 1.0) False
+unequal (-0.011838412660839473, 'influence_curve', 'experimental', (-0.018642197360227146, -0.005119824855914728), 'constant_node_plugin', 1.0) False
+near (-0.01183841136128326, 'constant_node_plugin', 'experimental', '-', None, 1.0) False
+tangent (-0.011838412660839473, 'influence_curve', 'experimental', (-0.018642197360227146, -0.005119824855914728), 'constant_node_plugin', 1.0) False
+derived warnings []
+True 0.2 ['SparseInfluenceWarning']
+arms [(False, 'influence_curve'), (False, 'influence_curve')]
+direct (-0.0004875345697692157, 'influence_curve', 'experimental', (-0.010652574361730508, 0.009677737027758619), None, 1.0) True
+identity (-0.0004875345697692157, 'influence_curve', 'experimental', (-0.010639491393081634, 0.009664422253543203), None, 1.0) True
+offset (-0.0004875340697692157, 'influence_curve', 'experimental', (-0.010652573861730784, 0.009677737527758894), None, 1.0) True
+constant (-0.0004875340697692157, 'influence_curve', 'experimental', (-0.010652573861720343, 0.009677737527748453), None, 1.0) True
+unequal (-0.00048753455206992935, 'influence_curve', 'experimental', (-0.010652574342999684, 0.009677737044584956), None, 1.0) True
+near (-0.0004875327998407064, 'influence_curve', 'experimental', (-0.010639489521082537, 0.009664423921401124), None, 1.0) True
+tangent (-0.0004875345697692157, 'influence_curve', 'experimental', (-0.010652574361730508, 0.009677737027758619), None, 1.0) True
+derived warnings []
+True 0.3 []
+arms [(False, 'influence_curve'), (False, 'influence_curve')]
+direct (-0.0003250230465231818, 'influence_curve', 'experimental', (-0.007101716241164042, 0.006451824685162045), None, 1.0) True
+identity (-0.0003250230465231818, 'influence_curve', 'experimental', (-0.007092994262064793, 0.006442948169018429), None, 1.0) True
+offset (-0.0003250225465231818, 'influence_curve', 'experimental', (-0.007101715741164042, 0.006451825185162045), None, 1.0) True
+constant (-0.0003250225465231818, 'influence_curve', 'experimental', (-0.007101715741157265, 0.006451825185155267), None, 1.0) True
+unequal (-0.0003250230288401466, 'influence_curve', 'experimental', (-0.007101716222791692, 0.006451824702314363), None, 1.0) True
+near (-0.0003250212782197892, 'influence_curve', 'experimental', (-0.007092992425550581, 0.006442949869111003), None, 1.0) True
+tangent (-0.0003250230465231818, 'influence_curve', 'experimental', (-0.007101716241164042, 0.006451824685162045), None, 1.0) True
+derived warnings []
+True 0.4 []
+arms [(False, 'influence_curve'), (False, 'influence_curve')]
+direct (-0.00016251152327037555, 'influence_curve', 'experimental', (-0.0035508581205908056, 0.003225912342572243), None, 1.0) True
+identity (-0.00016251152327037555, 'influence_curve', 'experimental', (-0.0035464971310411805, 0.0032214740845004294), None, 1.0) True
+offset (-0.00016251102327037554, 'influence_curve', 'experimental', (-0.0035508576205908055, 0.0032259128425722434), None, 1.0) True
+constant (-0.00016251102327037554, 'influence_curve', 'experimental', (-0.0035508576205874175, 0.003225912842568855), None, 1.0) True
+unequal (-0.0001625115056035915, 'influence_curve', 'experimental', (-0.003550858102576931, 0.0032259123600505406), None, 1.0) True
+near (-0.00016250975659209965, 'influence_curve', 'experimental', (-0.00354649533001186, 0.0032214758168276608), None, 1.0) True
+tangent (-0.00016251152327037555, 'influence_curve', 'experimental', (-0.0035508581205908056, 0.003225912342572243), None, 1.0) True
+derived warnings []
+ate_regimen[mix vs fixed @ t=1] (-0.15000000000000008, 'influence_curve', 'experimental', (-0.2004643777758868, -0.10290476649663687), 'constant_node_plugin', 1.0) 2 ['risk_regimen[mix @ t=1]', 'risk_regimen[fixed @ t=1]']
+ate_regimen[mix vs fixed @ t=2] (-0.1333333333333333, 'influence_curve', 'experimental', (-0.19747975285592417, -0.06873930443859892), None, 1.0) 0 ['risk_regimen[mix @ t=2]', 'risk_regimen[fixed @ t=2]']
+rmst_regimen[mix vs fixed @ t=2] (1.5000000000000008e-151, 'constant_node_plugin', 'experimental', '-', 'constant_node_plugin', 1e-150) 2 ['risk_regimen[fixed @ t=1]', 'risk_regimen[mix @ t=1]']
+rmtl_regimen[mix vs fixed @ t=2] (-1.5000000000000008e-151, 'constant_node_plugin', 'experimental', '-', 'constant_node_plugin', 1e-150) 2 ['risk_regimen[mix @ t=1]', 'risk_regimen[fixed @ t=1]']

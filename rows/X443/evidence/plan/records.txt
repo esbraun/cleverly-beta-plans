@@ -1,0 +1,12 @@
+1.0 ate_regimen[mix vs fixed @ t=1] influence_curve constant_node_plugin 1.0 None 0.0005088726513569937 -0.01627357626959914 157.12404121794373 False 5.9642242143548074e-05
+1.0 rmst_regimen[mix vs fixed @ t=2] influence_curve constant_node_plugin 1.0 None 0.0005088726513569937 0.01627357626959914 157.12404121794373 False 5.9642242143548074e-05
+1.0 rmtl_regimen[mix vs fixed @ t=2] influence_curve constant_node_plugin 1.0 None 0.0005088726513569937 -0.01627357626959914 157.12404121794373 False 5.9642242143548074e-05
+1e-75 ate_regimen[mix vs fixed @ t=1] influence_curve constant_node_plugin 1.0 None 0.0005088726513569937 -0.01627357626959914 157.12404121794373 False 5.9642242143548074e-05
+1e-75 rmst_regimen[mix vs fixed @ t=2] influence_curve constant_node_plugin 1e-75 0.0005088726513569937 5.088726513569936e-154 0.016273576269599136 157.12404121794367 False 5.964224214354807e-155
+1e-75 rmtl_regimen[mix vs fixed @ t=2] influence_curve constant_node_plugin 1e-75 0.0005088726513569937 5.088726513569936e-154 -0.016273576269599136 157.12404121794367 False 5.964224214354807e-155
+1e-110 ate_regimen[mix vs fixed @ t=1] influence_curve constant_node_plugin 1.0 None 0.0005088726513569937 -0.01627357626959914 157.12404121794373 False 5.9642242143548074e-05
+1e-110 rmst_regimen[mix vs fixed @ t=2] constant_node_plugin constant_node_plugin 1e-110 0.0005088726513569937 5.088726513569938e-224 nan inf False 0.0
+1e-110 rmtl_regimen[mix vs fixed @ t=2] constant_node_plugin constant_node_plugin 1e-110 0.0005088726513569937 5.088726513569938e-224 nan inf False 0.0
+1e-150 ate_regimen[mix vs fixed @ t=1] influence_curve constant_node_plugin 1.0 None 0.0005088726513569937 -0.01627357626959914 157.12404121794373 False 5.9642242143548074e-05
+1e-150 rmst_regimen[mix vs fixed @ t=2] constant_node_plugin constant_node_plugin 1e-150 0.0005088726513569937 5.088726513569937e-304 nan inf False 0.0
+1e-150 rmtl_regimen[mix vs fixed @ t=2] constant_node_plugin constant_node_plugin 1e-150 0.0005088726513569937 5.088726513569937e-304 nan inf False 0.0
