@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in the clustered PAR and PAF](scope.md)
-status: clear, study waits for its run; statistical
+status: built and reviewed, clear; its study is with the Google launcher; statistical
 owner: local builds (build)
 next: [study](runner-brief-x428.md) on Google from codex/x428 at 38ab556d
 ---

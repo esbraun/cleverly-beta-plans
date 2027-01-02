@@ -1,4 +1,0 @@
-[0.5 0.5] no ratio move (0.41513851921858075, 0.41513851921858075)
-[1. 0.] no ratio move (0.0, 0.0)
-joint rejection 0.06765676567656767
-overflow and nonfinite changes rejected
