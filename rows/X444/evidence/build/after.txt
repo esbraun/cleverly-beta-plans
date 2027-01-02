@@ -1,0 +1,5 @@
+gap (gap,half) |n 1000 truth 0.4523 mean 0.4510 SD 0.0613 SE 0.0528 df 6.0 | covered now 919 wald df6 919 wald df22 875
+
+real	0m50.218s
+user	0m48.737s
+sys	0m1.394s
