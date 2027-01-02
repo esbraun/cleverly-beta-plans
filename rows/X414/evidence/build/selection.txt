@@ -1,0 +1,203 @@
+wider registry and guard tests/unit/test_adaptive_iptw_regime_missing_crossfit_design.py
+wider registry and guard tests/unit/test_adaptive_iptw_repeats.py
+wider registry and guard tests/unit/test_adaptive_iptw_support.py
+wider registry and guard tests/unit/test_adaptive_nuisance_support.py
+wider registry and guard tests/unit/test_arm_leverage.py
+wider registry and guard tests/unit/test_arm_leverage_compositions.py
+wider registry and guard tests/unit/test_band_cell_mapping.py
+wider registry and guard tests/unit/test_band_defaults.py
+wider registry and guard tests/unit/test_band_exports.py
+wider registry and guard tests/unit/test_band_reference.py
+wider registry and guard tests/unit/test_band_scale.py
+record or pending tests/unit/test_band_t_reference_design.py
+wider registry and guard tests/unit/test_baseline_memory_guard.py
+wider registry and guard tests/unit/test_binary_band_family.py
+wider registry and guard tests/unit/test_blip_memory_guard.py
+wider registry and guard tests/unit/test_bootstrap_floor_note.py
+wider registry and guard tests/unit/test_bootstrap_intervals.py
+wider registry and guard tests/unit/test_bootstrap_percentile_support.py
+record or pending tests/unit/test_boundary_node_study_design.py
+wider registry and guard tests/unit/test_case_control_known_prevalence_design.py
+wider registry and guard tests/unit/test_categorical_incremental_design.py
+wider registry and guard tests/unit/test_categorical_ipsi_declaration.py
+wider registry and guard tests/unit/test_caution_sites.py
+wider registry and guard tests/unit/test_cautions.py
+wider registry and guard tests/unit/test_cluster_interval_floors.py
+wider registry and guard tests/unit/test_cluster_jackknife_fitted.py
+wider registry and guard tests/unit/test_cluster_limits.py
+wider registry and guard tests/unit/test_cluster_population.py
+wider registry and guard tests/unit/test_cluster_status.py
+wider registry and guard tests/unit/test_clustered_cross_fitted_ltmle.py
+record or pending tests/unit/test_clustered_in_sample_design.py
+record or pending tests/unit/test_clustered_site_composition_design.py
+wider registry and guard tests/unit/test_constant_arm_any_outcome.py
+wider registry and guard tests/unit/test_continuous_longitudinal.py
+record or pending tests/unit/test_continuous_longitudinal_design.py
+record or pending tests/unit/test_continuous_survival_causes.py
+record or pending tests/unit/test_continuous_survival_concrete.py
+record or pending tests/unit/test_continuous_survival_functionals.py
+wider registry and guard tests/unit/test_ctmle_derivative_support.py
+record or pending tests/unit/test_ctmle_oat_per_arm_strata_missing_study_design.py
+record or pending tests/unit/test_ctmle_oat_per_arm_study_design.py
+record or pending tests/unit/test_ctmle_sequence_replay.py
+record or pending tests/unit/test_ctmle_sequences_design.py
+wider registry and guard tests/unit/test_density_reconstruction.py
+record or pending tests/unit/test_descriptive_paired_role.py
+wider registry and guard tests/unit/test_design_width.py
+wider registry and guard tests/unit/test_design_width_longitudinal.py
+wider registry and guard tests/unit/test_design_width_longitudinal_sites.py
+wider registry and guard tests/unit/test_design_width_studies.py
+record or pending tests/unit/test_docs_impact.py
+record or pending tests/unit/test_docs_map.py
+wider registry and guard tests/unit/test_dose_response.py
+wider registry and guard tests/unit/test_dose_response_tiles.py
+wider registry and guard tests/unit/test_drtmle_flexible.py
+record or pending tests/unit/test_drtmle_foldwise_fix6_results.py
+wider registry and guard tests/unit/test_estimand_floor_snapshot.py
+wider registry and guard tests/unit/test_estimand_floors.py
+record or pending tests/unit/test_failure_accounting.py
+record or pending tests/unit/test_few_cluster_adaptive_design.py
+wider registry and guard tests/unit/test_few_cluster_arm_means_ltmle_design.py
+record or pending tests/unit/test_few_cluster_floor_design.py
+record or pending tests/unit/test_few_cluster_fold_variance_design.py
+record or pending tests/unit/test_few_cluster_longitudinal_committed_record.py
+record or pending tests/unit/test_few_cluster_longitudinal_record.py
+record or pending tests/unit/test_few_cluster_point_estimands_design.py
+record or pending tests/unit/test_few_cluster_point_estimands_record.py
+wider registry and guard tests/unit/test_few_cluster_reference.py
+wider registry and guard tests/unit/test_fold_targeted_support.py
+wider registry and guard tests/unit/test_full_refit_bootstrap_cell_design.py
+wider registry and guard tests/unit/test_g14_width.py
+wider registry and guard tests/unit/test_gformula_rule_support.py
+wider registry and guard tests/unit/test_hazard_mtp_study_design.py
+wider registry and guard tests/unit/test_hazard_multinode_study_design.py
+wider registry and guard tests/unit/test_hazard_time_varying.py
+wider registry and guard tests/unit/test_hazard_time_varying_multinode_study_design.py
+wider registry and guard tests/unit/test_hazard_time_varying_study_design.py
+wider registry and guard tests/unit/test_hidden_flag.py
+wider registry and guard tests/unit/test_in_sample_design_width_clusters_design.py
+wider registry and guard tests/unit/test_in_sample_design_width_design.py
+wider registry and guard tests/unit/test_in_sample_design_width_events_design.py
+wider registry and guard tests/unit/test_in_sample_donsker_gate.py
+wider registry and guard tests/unit/test_incremental_tilt_range_support.py
+wider registry and guard tests/unit/test_inference_status_registry.py
+record or pending tests/unit/test_isotonic_binding_design.py
+wider registry and guard tests/unit/test_joint_stack.py
+wider registry and guard tests/unit/test_known_mechanism_weights.py
+wider registry and guard tests/unit/test_known_node_support_keys.py
+wider registry and guard tests/unit/test_learned_regimen_ltmle_design.py
+wider registry and guard tests/unit/test_learned_rule_arms_harness.py
+wider registry and guard tests/unit/test_learned_rule_compositions.py
+wider registry and guard tests/unit/test_learned_rule_contrast_study.py
+wider registry and guard tests/unit/test_learned_rule_ep.py
+wider registry and guard tests/unit/test_learned_rule_fold_covariance_readers.py
+wider registry and guard tests/unit/test_learned_rule_in_sample_design.py
+wider registry and guard tests/unit/test_learned_rule_in_sample_harness.py
+wider registry and guard tests/unit/test_learned_rule_intermediate.py
+wider registry and guard tests/unit/test_learned_rule_intermediate_design.py
+wider registry and guard tests/unit/test_learned_rule_optimal.py
+wider registry and guard tests/unit/test_learned_rule_optimal_compositions_design.py
+wider registry and guard tests/unit/test_learned_rule_optimal_value_design.py
+wider registry and guard tests/unit/test_learned_rule_ovb_limits_design.py
+wider registry and guard tests/unit/test_learner_assessment_dose.py
+record or pending tests/unit/test_learner_assessment_families.py
+wider registry and guard tests/unit/test_learner_reading.py
+record or pending tests/unit/test_long_horizon_design.py
+wider registry and guard tests/unit/test_long_horizon_support.py
+wider registry and guard tests/unit/test_longitudinal_bounds.py
+wider registry and guard tests/unit/test_longitudinal_cluster_status.py
+wider registry and guard tests/unit/test_longitudinal_memory_guard.py
+wider registry and guard tests/unit/test_longitudinal_memory_guard_drift.py
+wider registry and guard tests/unit/test_longitudinal_memory_guard_joint.py
+wider registry and guard tests/unit/test_longitudinal_memory_guard_pooled.py
+wider registry and guard tests/unit/test_longitudinal_repeats.py
+wider registry and guard tests/unit/test_longitudinal_score_label.py
+record or pending tests/unit/test_longitudinal_sdr_design.py
+wider registry and guard tests/unit/test_ltmle_bootstrap.py
+wider registry and guard tests/unit/test_measured_target_inventory.py
+wider registry and guard tests/unit/test_measured_targets.py
+record or pending tests/unit/test_method_evidence.py
+wider registry and guard tests/unit/test_missing_axis_reason.py
+wider registry and guard tests/unit/test_missingness_tilt_interval_registry.py
+wider registry and guard tests/unit/test_oat_repeated_stack.py
+wider registry and guard tests/unit/test_observed_law_natural_course.py
+record or pending tests/unit/test_omitted_variable_bound_harness.py
+wider registry and guard tests/unit/test_optimal_rule_regret.py
+wider registry and guard tests/unit/test_option_adjustment_witness.py
+wider registry and guard tests/unit/test_option_outcome_by_arm_witness.py
+wider registry and guard tests/unit/test_option_patience_witness.py
+record or pending tests/unit/test_option_ratio_trim_hazard_design.py
+wider registry and guard tests/unit/test_option_support.py
+wider registry and guard tests/unit/test_outcome_floor_fits.py
+wider registry and guard tests/unit/test_outcome_floor_witnesses.py
+wider registry and guard tests/unit/test_outcome_tail.py
+wider registry and guard tests/unit/test_outcome_tail_grid.py
+wider registry and guard tests/unit/test_planned_fits_parity.py
+wider registry and guard tests/unit/test_plotting_core.py
+wider registry and guard tests/unit/test_plotting_curves.py
+wider registry and guard tests/unit/test_plotting_diagnostics.py
+wider registry and guard tests/unit/test_plotting_zipper.py
+wider registry and guard tests/unit/test_point_callback_kinds.py
+wider registry and guard tests/unit/test_point_contrast_support.py
+wider registry and guard tests/unit/test_point_density_learner_support.py
+wider registry and guard tests/unit/test_point_measured_targets.py
+wider registry and guard tests/unit/test_point_memory_guard.py
+wider registry and guard tests/unit/test_point_ratio_evidence.py
+wider registry and guard tests/unit/test_point_ratio_routes.py
+wider registry and guard tests/unit/test_point_shift_learned_density_design.py
+wider registry and guard tests/unit/test_point_tuned_cap_support.py
+wider registry and guard tests/unit/test_policy_map_label.py
+wider registry and guard tests/unit/test_policy_ratio_interval.py
+wider registry and guard tests/unit/test_projection_band_support.py
+wider registry and guard tests/unit/test_projection_deciding_outputs.py
+wider registry and guard tests/unit/test_rank_exposures_max_t.py
+record or pending tests/unit/test_recorded_before.py
+record or pending tests/unit/test_red_cell_ledger.py
+wider registry and guard tests/unit/test_refit_configuration_preflight.py
+wider registry and guard tests/unit/test_refusal_codes.py
+wider registry and guard tests/unit/test_replicate_weights.py
+wider registry and guard tests/unit/test_replicate_weights_longitudinal.py
+record or pending tests/unit/test_reruns_pending.py
+wider registry and guard tests/unit/test_restricted_mean_estimand.py
+wider registry and guard tests/unit/test_riesz_direct.py
+wider registry and guard tests/unit/test_riesz_memory_guard.py
+wider registry and guard tests/unit/test_riesz_support.py
+record or pending tests/unit/test_rm18_boundary_diagnostic.py
+record or pending tests/unit/test_rm19_one_sided_increment_diagnostic.py
+wider registry and guard tests/unit/test_score_assessment_tmle.py
+wider registry and guard tests/unit/test_score_label.py
+record or pending tests/unit/test_sensitivity_limit_causes.py
+record or pending tests/unit/test_sensitivity_limit_coverage_design.py
+wider registry and guard tests/unit/test_separable_effects_law.py
+wider registry and guard tests/unit/test_simulation_summary.py
+wider registry and guard tests/unit/test_sparse_arm_support.py
+wider registry and guard tests/unit/test_structural_deciding_clusters.py
+wider registry and guard tests/unit/test_structural_memory_guard.py
+wider registry and guard tests/unit/test_structural_nested_mean_design.py
+wider registry and guard tests/unit/test_structural_nested_mean_repeated_design.py
+wider registry and guard tests/unit/test_structural_support.py
+wider registry and guard tests/unit/test_summary_contract.py
+wider registry and guard tests/unit/test_support_classify_cache.py
+record or pending tests/unit/test_support_dispositions.py
+wider registry and guard tests/unit/test_support_fold_axis.py
+wider registry and guard tests/unit/test_support_key.py
+wider registry and guard tests/unit/test_support_label.py
+wider registry and guard tests/unit/test_support_reason_text.py
+wider registry and guard tests/unit/test_support_registry_layout.py
+wider registry and guard tests/unit/test_support_review_fixes.py
+wider registry and guard tests/unit/test_support_row_citations.py
+wider registry and guard tests/unit/test_support_rows.py
+wider registry and guard tests/unit/test_support_same_numbers.py
+wider registry and guard tests/unit/test_support_scope_sources.py
+wider registry and guard tests/unit/test_support_surfaces.py
+wider registry and guard tests/unit/test_survival_ctmle_memory_guard.py
+wider registry and guard tests/unit/test_sweep_coverage.py
+wider registry and guard tests/unit/test_targeting_curves.py
+record or pending tests/unit/test_targeting_curves_design.py
+wider registry and guard tests/unit/test_truncation_label.py
+wider registry and guard tests/unit/test_tuned_support_keys.py
+wider registry and guard tests/unit/test_two_phase_tmle_design.py
+wider registry and guard tests/unit/test_two_phase_weight_label.py
+record or pending tests/unit/test_verdict_settings.py
+record or pending tests/unit/test_x26_red_cells_reading.py
+wider registry and guard tests/unit/test_x59_long_horizon_reference.py

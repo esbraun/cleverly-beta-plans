@@ -1,0 +1,101 @@
+near
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 8922 passed in 82.20s (0:01:22)
+static
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 10409 passed in 178.82s (0:02:58)
+floors
+SKIPPED [1] tests/unit/test_reruns_pending.py:125: got empty parameter set for (entry)
+SKIPPED [1] tests/unit/test_reruns_pending.py:134: got empty parameter set for (entry)
+SKIPPED [1] tests/unit/test_reruns_pending.py:159: got empty parameter set for (entry)
+FAILED tests/unit/test_few_cluster_longitudinal_committed_record.py::test_the_magnitude_bounds_are_the_pilots
+1 failed, 669 passed, 3 skipped in 29.42s
+finaltests
+SKIPPED [1] tests/unit/test_reruns_pending.py:125: got empty parameter set for (entry)
+SKIPPED [1] tests/unit/test_reruns_pending.py:134: got empty parameter set for (entry)
+SKIPPED [1] tests/unit/test_reruns_pending.py:159: got empty parameter set for (entry)
+715 passed, 3 skipped in 60.75s (0:01:00)
+static2
+SKIPPED [1] tests/unit/test_reruns_pending.py:125: got empty parameter set for (entry)
+SKIPPED [1] tests/unit/test_reruns_pending.py:134: got empty parameter set for (entry)
+SKIPPED [1] tests/unit/test_reruns_pending.py:159: got empty parameter set for (entry)
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 10409 passed, 3 skipped in 170.29s (0:02:50)
+smoke
+08388378bc1e77a50b638f26d8c688e3fdde2d0a
+src/cleverly/__init__.py
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+caught variance
+caught refusal
+caught warning
+caught licence
+caught verdict
+caught five changes through capture
+completed 1
+
+real	0m8.181s
+user	0m7.066s
+sys	0m1.108s
+6d3cafaa2574f6a12f9617c65525720fbaf4076a
+src/cleverly/__init__.py
+caught variance
+caught refusal
+caught warning
+caught licence
+caught verdict
+caught five changes through capture
+completed 1
+
+real	0m6.129s
+user	0m5.730s
+sys	0m0.392s
+src/cleverly/__init__.py
+caught variance
+caught refusal
+caught warning
+caught licence
+caught verdict
+caught five changes through capture
+cases 1 refusals 0 changed 0
+types
+Success: no issues found in 421 source files
+types2
+Success: no issues found in 421 source files
+lint
+All checks passed!
+format
+3230 files already formatted
+sphinx
+sphinx.errors.ExtensionError: Could not import extension myst_nb (exception: No module named 'myst_nb')
+642 passed, 10 deselected in 67.54s (0:01:07)
