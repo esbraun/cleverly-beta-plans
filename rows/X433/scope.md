@@ -11,7 +11,7 @@ Found on 2027-01-02 by the review of X424's study (cleverly-tmle PR 1414).
 **The work.** After X428 merges, plan the same reserve for unclustered PAF intervals:
 
 - take X428's `noise` argument as it is, if the argument for it holds without clusters;
-- leave PAR and samples with an outcome in every group unchanged;
+- leave samples with an outcome in every group unchanged;
 - a confirming study with the criterion on the samples without an outcome, and not only on all samples together;
 - the price in width, reported for those samples apart.
 
