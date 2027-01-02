@@ -1,0 +1,10 @@
+tasks 88000 children 736000
+1 11000 11000 92000
+2 11000 11000 92000
+3 11000 11000 92000
+4 11000 11000 92000
+5 11000 11000 92000
+6 11000 11000 92000
+7 11000 11000 92000
+8 11000 11000 92000
+{'0/ey1': 'delivered_floor', '0/old_ey1': 'worst_upper', '1/ey1': 'delivered_floor', '2/ey1': 'delivered_floor', '3/ey1': 'delivered_floor', '4/ey1': 'delivered_floor'}
