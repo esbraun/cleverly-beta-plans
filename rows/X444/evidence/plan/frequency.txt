@@ -1,9 +1,0 @@
-example 0.5924822870598455 (0.4693954591014992, 0.7155691150181919) 22 24.0 8.0
-site IPSI Counter({(True, True, 'influence_curve', 'experimental', ()): 30})
-example 0.5904805018147647 (0.4608989517636585, 0.7200620518658709) 22 24.0 8.0
-site LTMLE Counter({(True, True, 'unmeasured_estimand_plugin', 'experimental', ()): 30})
-example 0.6511413782775812 (0.574086445759922, 0.7281963107952405) 22 24.0 24.0
-person IPSI Counter({(False, True, 'influence_curve', 'experimental', ()): 30})
-example 0.6391650114475372 (0.56351270402555, 0.7148173188695245) 22 24.0 24.0
-person LTMLE Counter({(False, True, 'unmeasured_estimand_plugin', 'experimental', ()): 30})
-CPU seconds 2.924473956

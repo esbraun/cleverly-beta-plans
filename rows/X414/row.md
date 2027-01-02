@@ -1,9 +1,9 @@
 ---
 priority: S1.3
 title: [Remove the support registry, its floors and their tests](scope.md)
-status: steps 1 and 2 of the build cleared; the rest waits for X413; statistical
-owner: local builds (build)
-next: after X413 merges, step 3 on, with the four wordings of the reading of step 1
+status: step 3 on is being built on X413's head; statistical
+owner: cloud thread, cleverly-tmle branch claude/project-thread-qamh5h (build)
+next: step 3 with the four wordings of the reading of step 1; no pull request before cleverly-tmle PR 1431 merges
 ---
 
 ## Log
@@ -20,3 +20,4 @@ next: after X413 merges, step 3 on, with the four wordings of the reading of ste
 - 2027-01-02: Step 1 repaired: all 419 paragraphs read against their page, 14,790 words down to 11,991. 25 entries hold a number that could not be confirmed.
 - 2027-01-02: [Reading of the repaired evidence pages](reading-repair-1.md): cleared. All 25 open numbers stand in the studies, and the committed table decides against the plan's one interval. Four wordings go in with step 3.
 - 2027-01-02: from X413: the advice about too many columns reads `support.reason`, and `tests/canonical/level_means/study.py` in cleverly-tmle reads `support.label`. Both need another source before `support` goes.
+- 2027-01-02: step 3 on claimed. The branch starts from X413's head f861bb2e with the cleared steps 1 and 2 (fd6fbc4f) joined in.

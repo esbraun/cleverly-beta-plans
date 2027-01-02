@@ -1,4 +1,0 @@
-1e-150 influence_curve 5.088726513569937e-304 5.964224214354808e-305 [-0.20046438 -0.10290477]
-1e-155 constant_node_plugin 5.0887265135e-314 0.0 -
-1e-159 constant_node_plugin 5.1e-322 0.0 -
-1e-160 constant_node_plugin 5e-324 0.0 -

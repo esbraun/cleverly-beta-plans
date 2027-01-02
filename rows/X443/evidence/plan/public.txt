@@ -1,9 +1,0 @@
-0.3 9 (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0) (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0) False False
-0.3 2 (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0) (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03148899763256528, -0.0158646530107983), None, 1.0) True True
-0.3 9 (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0) (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03148899763256528, -0.0158646530107983), None, 1.0) True True
-raw 2 constant_node_plugin derived [(None, False, False), (None, False, False)]
-near-linear (-0.023676825191466272, 'constant_node_plugin', 'experimental', '-', None, 1.0) True 0 (-0.02367682532168179, 'influence_curve', 'experimental', (-0.03160600410388566, -0.01584693560251161), 'constant_node_plugin', 1.0)
-0.5 9 (0.0, 'constant_node_plugin', 'experimental', '-', None, 1.0) (0.0, 'constant_node_plugin', 'experimental', '-', None, 1.0) False False
-0.5 2 (0.0, 'constant_node_plugin', 'experimental', '-', None, 1.0) (0.0, 'influence_curve', 'experimental', (-0.006757088808411355, 0.006757088808411355), None, 1.0) True True
-0.5 9 (0.0, 'constant_node_plugin', 'experimental', '-', None, 1.0) (0.0, 'influence_curve', 'experimental', (-0.006757088808411355, 0.006757088808411355), None, 1.0) True True
-raw 0 None derived [(None, False, False), (None, False, False)]

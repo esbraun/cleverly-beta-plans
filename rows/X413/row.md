@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: pull request 1431 in CI; statistical
+status: cleverly-tmle PR 1431 open, full checks running; statistical
 owner: local builds (build)
-next: merge cleverly-tmle PR 1431 on green, after PRs 1423, 1425 and 1430, then close
+next: merge 1431 after PRs 1423, 1425 and 1430, then close the row
 ---
 
 ## Log
@@ -15,7 +15,6 @@ next: merge cleverly-tmle PR 1431 on green, after PRs 1423, 1425 and 1430, then 
 - 2026-12-31: second round of the review: 1 blocker, 6 majors, all confirmed (order of the rows changed a mark; a large thin group was never marked; a table outside its tolerance; evidence for another mark; higher cluster floors not cleared; a wrong clustered mark could pass; silent samples near a tied edge). The finer count is dropped. Rev 3 takes the two plain counts of the owner's rule, keeps every longitudinal cluster floor (X418) and adds nothing to `experimental`.
 - 2027-01-01: [part 2](build-report-2.md) is built: readings are collected on every route, and 265 replayed cases do not change. The study of the counts is written, its design waits for review, and no registered key was drawn.
 - 2027-01-01: part 2 [reviewed](build-review-2.md): 1 blocker (`TMLE` reads the calibrated chances, so the overlap count is silent on the laws it is for), 6 majors, 3 minors. The four questions are answered there. The study's design is cleared with two changes, and runs after the repair.
-- 2027-01-01: left by X396 and X384, now closed: their screen has 4,000 fits at four thin laws (i = 0 to 999) whose coverage without a caution was never read, because no frozen count existed. They cover .966 to .975 over all fits. The draws are in `git show 1f657493ecfa308da78c513fe89e5940a8a5b6b6:rows/X396/evidence/screen/draws.tar.gz`, and `tests/studies/policy_difference_interval.py` in cleverly-tmle fits them again. Declared gate: coverage of the silent fits at .90 or more, on at least 200 of them. Read it once the counts are final.
 - 2027-01-01: All ten findings on the second part are repaired on codex/x413-repair at d78172a3 and wait for their second reading. A replay of 265 cases found no change, and the counts cost 1.28% (limit 2%).
 - 2027-01-01: [second reading](build-review-2b.md) of the repair: all ten findings are repaired and the study is cleared at d78172a3. One new minor goes into part 3: the default `AdaptiveIPTW` counts its own targeting as the bias of a limit. Of part 2's findings, 1 blocker, 6 majors and 3 minors were confirmed, and it took one repair run.
 - 2027-01-01: part 3 is [built](build-report-3.md) (codex/x413-part3, 4faa773c): 830 replayed fits show no changed number. It is being joined with the repair, and its six questions are with the reviewer.
@@ -37,3 +36,5 @@ next: merge cleverly-tmle PR 1431 on green, after PRs 1423, 1425 and 1430, then 
 - 2027-01-02: Joined with cleverly-tmle PRs 1422, 1423 and 1424 (f32ca9d0). All 813 numbers equal PR 1423's head. An allowance for missing outcomes alone gives no caution, tested with a mutation. A mean that X387 restores carries `few_events`; a coefficient that X401 withholds carries none. None of the six notebooks that the joined repairs could move did.
 - 2027-01-02: `caution_counts` is committed with its evidence page, and a test recomputes every gate. The [first 100 samples per law](evidence/counts/replay100.txt) on the final code: the caution fires on the same intervals in all 11,100 readings. In the law `rule` 52 samples now show an interval that was withheld. All 52 cover and carry a caution.
 - 2027-01-02: [Last readings](last-join-reading.md): eleven faults in the cautions, none in a number, all repaired and read. PR 1431 is open at f861bb2e.
+- 2027-01-02: the whole suite on 35cd5d74: 101,083 passed, [99 failed](evidence/join-runs/suite-failures.md), all outdated tests and notebooks, corrected. An independent reading of the join found cautions that appeared or vanished wrongly on contrasts taken after a fit; three repairs, all read and clear, no number moved.
+- 2027-01-02: cleverly-tmle PR 1431 open at f861bb2e, built on PRs 1423, 1425 and 1430.

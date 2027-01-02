@@ -3,7 +3,7 @@ order: 119
 title: Built-in learner kernels and default-stack cost at wide p (scaling review 2026-12-03)
 status: in progress (part A: attempt 4 done, 3 of 6 pairs priced, both forests and the linear lasso missed the sealed gate; `rows/X138/calibration-result.md`); closes X163-F10 only once the forests are priced or the statement names a cheaper option; part B (kernels) after
 owner: thread "Calibrate the cost model [X138]"
-next: merge cleverly-tmle #1429 (prices for 3 of 6 pairs); move the pin in `probes/p02d_calibrate.py` to its merge commit and run `rows/X138/runner-brief-p02d.md` on Google ([review](review-harness.md)); handoff `rows/X138/progress.md`
+next: run `rows/X138/runner-brief-p02d.md` on Google at pin f0ab4206ab ([review](review-harness.md)); merge cleverly-tmle #1429 after #1431 (prices for 3 of 6 pairs); then fit, freeze and open the new sealed file once; handoff `rows/X138/progress.md`
 fix: 9f | X163-F10 | major: LTMLE with its default learners does not finish in 5 h at 100k x 100, and nothing states the cost before the fit ([finding](../../external-review/library-audit-2026-12-06/findings/X163-F10.md)). Owner: X138 | cost statement before the fit naming a cheaper option (or a cheaper validated default), longitudinal guide cost note, merged | none
 scaling: S3 | X138 Built-in learner kernels and default-stack cost | GLM Gram-Schmidt and alias checks, screener, L1 path, candidate-major SuperLearner gathers, no cost gate; default forests about 900-1,700 CPU-h | the learners every route calls
 ---
