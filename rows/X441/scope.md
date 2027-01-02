@@ -1,6 +1,6 @@
 # X441: cover the risk of one arm when nobody in a small high-risk group responds
 
-Found on 2027-01-02 by the [reading of X426's study](../X426/study-reading.md).
+Found on 2027-01-02 by the [reading of X426's study](https://github.com/esbraun/cleverly-beta-plans/blob/23e2755a48d46bc4c1157c71108b81ca8fac2773/rows/X426/study-reading.md).
 
 **What happens.** In `small12` (2,000 people, 1.2% in a group whose treated risk is .9 against .05 elsewhere, and
 2% of whose treated outcomes are seen) the 95% interval of the treated risk covers 14,336 of 16,000 (89.6%). When

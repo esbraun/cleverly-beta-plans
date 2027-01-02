@@ -1,6 +1,0 @@
-fixture 79228162514264337593543950771 0x10000000000000000000001b3
-261 manifests 638 distinct integer seed or root fields 2027191701
-879 study source files; no matching key
-max scalar configured replicates 14800
-tests/studies/ovb_limit_plain_properties.py 191 return (stream_seed(STUDY, stream, cell) << 20) + replicate
-tests/studies/evidence/seeds.py 47 return ((i + 1) << 32) | named_seed(root, "sample", family, label, i)

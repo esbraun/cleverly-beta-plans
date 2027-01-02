@@ -1,3 +1,0 @@
-E   FileNotFoundError: [Errno 2] No such file or directory: 'tmle/tests/canonical/x399/rows.parquet'
-FAILED tests/unit/test_x399_design.py::test_committed_results - FileNotFoundE...
-1 failed, 599 passed, 2 deselected, 657 warnings in 111.99s (0:01:51)

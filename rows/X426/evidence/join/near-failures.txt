@@ -1,4 +1,0 @@
-tests/unit/test_x334_design.py::test_ladder_survivors_and_adverse_fills[spread-empirical_sd-multinode_contrast]
-tests/unit/test_x334_design.py::test_ladder_survivors_and_adverse_fills[spread-empirical_sd-multinode_policy]
-tests/unit/test_x334_design.py::test_ladder_survivors_and_adverse_fills[reported-reported_se-multinode_contrast]
-tests/unit/test_x334_design.py::test_ladder_survivors_and_adverse_fills[reported-reported_se-multinode_policy]
