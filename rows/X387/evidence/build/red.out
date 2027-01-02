@@ -1,0 +1,18 @@
+FAILED tests/unit/test_level_loading.py::test_fallback[False-1] - AssertionEr...
+FAILED tests/unit/test_level_loading.py::test_fallback[False-5] - AssertionEr...
+FAILED tests/unit/test_level_mean.py::test_seven[raw] - assert False
+FAILED tests/unit/test_level_mean.py::test_seven[flip] - assert False
+FAILED tests/unit/test_level_mean.py::test_seven[reverse] - assert False
+FAILED tests/unit/test_level_mean.py::test_seven[zero] - assert False
+FAILED tests/unit/test_level_mean.py::test_seven[rescale] - assert False
+FAILED tests/unit/test_level_mean.py::test_seven[heavy] - assert False
+FAILED tests/unit/test_level_mean.py::test_point - assert False
+FAILED tests/unit/test_level_mean.py::test_counts[800-1-0.02] - assert False
+FAILED tests/unit/test_level_mean.py::test_counts[1000-5-0.4] - assert False
+FAILED tests/unit/test_level_mean.py::test_counts[10000-1-0.2] - assert False
+FAILED tests/unit/test_level_mean.py::test_retention - assert False
+FAILED tests/unit/test_level_mean.py::test_budget[x0-0.05-0.08-0.05904555-0.06735089]
+FAILED tests/unit/test_level_mean.py::test_budget[x1-0.001-0.07-0.06845081-0.06845081]
+FAILED tests/unit/test_level_mean.py::test_budget[x2-0.05-0.01-0.18525-0.18525]
+FAILED tests/unit/test_level_mean.py::test_budget[x3-0.05-0.1-0.1683772233983162-0.1683772233983162]
+17 failed, 4 passed, 19 warnings in 4.94s
