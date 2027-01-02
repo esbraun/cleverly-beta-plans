@@ -1,0 +1,8 @@
+08388378
+score times 0.1 by the formula [1.001 1.079] library [0.017, 0.018]
+score times 1.0 by the formula [1.001 1.079] library [0.171, 0.184]
+score times 10.0 by the formula [1.001 1.079] library [1.709, 1.843]
+c3d7e472
+score times 0.1 by the formula [1.001 1.079] library [1.001, 1.079]
+score times 1.0 by the formula [1.001 1.079] library [1.001, 1.079]
+score times 10.0 by the formula [1.001 1.079] library [1.001, 1.079]

@@ -1,0 +1,13 @@
+(600, -3.5, 2.0) events in window 11.0 shown 250 cover 0.976 of 250 | heavy reading fires 0.970 of 203 | silent without it 0.976 of 250 | silent with it 1.000 of 47
+(600, -3.5, 2.5) events in window 13.0 shown 250 cover 0.988 of 250 | heavy reading fires 0.978 of 137 | silent without it 0.988 of 250 | silent with it 1.000 of 113
+(600, -3.5, 3.5) events in window 12.0 shown 250 cover 0.952 of 250 | heavy reading fires 0.944 of 213 | silent without it 0.952 of 250 | silent with it 1.000 of 37
+(1000, -5.3, 2.0) events in window 3.0 shown 232 cover 0.948 of 232 | heavy reading fires 0.948 of 232 | silent without it 0.948 of 232 | silent with it -
+(1000, -5.3, 2.5) events in window 4.0 shown 232 cover 0.974 of 232 | heavy reading fires 0.974 of 232 | silent without it 0.974 of 232 | silent with it -
+(1000, -5.3, 3.5) events in window 3.0 shown 232 cover 0.957 of 232 | heavy reading fires 0.957 of 232 | silent without it 0.957 of 232 | silent with it -
+(1000, -5.3, 'DataError') 18
+(1000, -4.6, 2.0) events in window 6.0 shown 250 cover 0.972 of 250 | heavy reading fires 0.980 of 248 | silent without it 0.972 of 250 | silent with it 0.000 of 2
+(1000, -4.6, 2.5) events in window 7.0 shown 250 cover 0.972 of 250 | heavy reading fires 0.979 of 241 | silent without it 0.972 of 250 | silent with it 0.778 of 9
+(1000, -4.6, 3.5) events in window 6.0 shown 250 cover 0.952 of 250 | heavy reading fires 0.952 of 250 | silent without it 0.952 of 249 | silent with it -
+(3000, -5.3, 2.0) events in window 10.0 shown 250 cover 0.984 of 250 | heavy reading fires 0.982 of 227 | silent without it 0.984 of 250 | silent with it 1.000 of 23
+(3000, -5.3, 2.5) events in window 11.0 shown 250 cover 1.000 of 250 | heavy reading fires 1.000 of 181 | silent without it 1.000 of 250 | silent with it 1.000 of 69
+(3000, -5.3, 3.5) events in window 10.0 shown 250 cover 0.984 of 250 | heavy reading fires 0.991 of 233 | silent without it 0.984 of 250 | silent with it 0.882 of 17
