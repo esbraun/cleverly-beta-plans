@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in the clustered PAR and PAF](scope.md)
-status: built and reviewed, clear; its study is with the Google launcher; statistical
+status: built and reviewed, study read, clear; statistical
 owner: local builds (build)
-next: [study](runner-brief-x428.md) on Google from codex/x428 at 38ab556d
+next: results pages from the [reading](study-reading.md), then the pull request, after X426
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: [study](runner-brief-x428.md) on Google from codex/x428 at 38ab556d
 - 2027-01-02: [Repaired](repair-report.md) and [joined](join-report.md) with X426 at 5e7669c0. The PAR of an empty group pays the noise of its sample too; cells 15 and 16 are in.
 - 2027-01-02: [Reading of the repair and the join](independent-join-review.md): clear. Before the study, cell 15 goes to 12,000 fits and the control in cell 13 reads only fits without a responder.
 - 2027-01-02: Design and driver are read and clear at 38ab556d: 35 verdict rows, and a draw without an interval counts against its gate. The brief has the final counts.
+- 2027-01-02: [Study read](study-reading.md): all 31 deciding checks clear, no interval missing. Coverage stays low (68%) when a small group shows both outcomes and its rows share treatment and response; the documentation must say so.
