@@ -73,7 +73,7 @@ Operator merges exactly 0.gz through 99.gz once on verified downloads
     set -o pipefail
     gzip -dc "$O"/*.gz | python "$B/gate.py" merge >"$O.report"
 
-Require exit zero, 2412 rows and one decision. Publish all parts, timings,
+Require exit zero, 2412 rows, three counts of targets and one decision. Publish all parts, timings,
 pins, declaration, report and every failed target in the results review.
 Follow section 5. No tuning or automatic shipping.
 Scratch: O, log, report, temporary archives, downloads and private snapshots.

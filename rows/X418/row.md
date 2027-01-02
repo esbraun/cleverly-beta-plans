@@ -13,3 +13,4 @@ next: the study (9.3 CPU-hours, [brief](runner-brief-coverage.md)) once X413's j
 - 2027-01-01: a plan that recommends closing was [reviewed](independent-plan-review.md): do not close. One line at 20 effective clusters does as well as the 628 floors, in 6,380 simulated fits. The plan is to be amended with one confirming study, and X414 deletes the table.
 - 2027-01-02: [Plan rev 2](plan.md) withdraws the closing: one line on the raw effective clusters, proposed at 20; a study picks the smallest of 20, 30 and 40 that passes.
 - 2027-01-02: [second reading](reading-rev2.md): cleared. The gate lost a step at 1,000 draws, a target without any interval is not judged, and competing risks cover 0.931 or more in 1,212 fresh samples.
+- 2027-01-02: the changes of the second reading were read independently and repaired: the gate allows fewer misses for small counts, and targets not judged or sparse are counted and read.
