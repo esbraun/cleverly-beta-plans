@@ -1,0 +1,10 @@
+24 8 3000 2725 2821 width ratio 1.1799 mean sd se 0.60292 0.06102 0.05560 CPU cumulative 0.191
+24 4 3000 2479 2907 width ratio 2.0747 mean sd se 0.60446 0.08447 0.06985 CPU cumulative 0.284
+24 12 3000 2791 2835 width ratio 1.0744 mean sd se 0.60353 0.04873 0.04726 CPU cumulative 0.534
+24 20 3000 2825 2832 width ratio 1.0130 mean sd se 0.60401 0.03853 0.03759 CPU cumulative 0.981
+60 10 3000 2684 2809 width ratio 1.1766 mean sd se 0.60314 0.05527 0.05003 CPU cumulative 1.189
+60 30 3000 2814 2850 width ratio 1.0451 mean sd se 0.60293 0.03131 0.03073 CPU cumulative 1.918
+60 50 3000 2837 2837 width ratio 1.0000 mean sd se 0.60414 0.02396 0.02401 CPU cumulative 3.231
+240 40 3000 2829 2829 width ratio 1.0000 mean sd se 0.60323 0.02677 0.02660 CPU cumulative 4.174
+240 120 3000 2834 2834 width ratio 1.0000 mean sd se 0.60390 0.01553 0.01556 CPU cumulative 7.668
+240 200 3000 2842 2842 width ratio 1.0000 mean sd se 0.60365 0.01215 0.01208 CPU cumulative 13.200
