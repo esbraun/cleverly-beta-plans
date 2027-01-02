@@ -1,6 +1,6 @@
 # X438: a restricted mean survival difference is withheld while the same difference in time lost is shown
 
-Found on 2027-01-02 by the readings of cleverly-tmle PR 1392 ([X385](../X385/scope.md)).
+Found on 2027-01-02 by the readings of cleverly-tmle PR 1392 ([X385](https://github.com/esbraun/cleverly-beta-plans/blob/8b4b913bf86e798d9122b8eaa03c108be2819f0e/rows/X385/scope.md)).
 
 **What happens.** When one plan's followers in a group all share one outcome, X385's check shows the difference of two risks only if it can pair them and allow for the hidden variance. A difference in restricted mean time lost is such a pair and gets its interval. The difference in restricted mean survival time, which is the same number with the opposite sign, is withheld, at every time spacing. To a user these are one fact with two signs.
 

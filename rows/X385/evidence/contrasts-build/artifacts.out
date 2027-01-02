@@ -1,6 +1,0 @@
-hazard-time-varying-multinode replicates 50400
-hazard-time-varying-multinode property-replicates 362400
-hazard-time-varying-multinode 13 groups 45600 draws 408000 details 220 supplement readings matched
-mtp-policy-variance replicates 39600
-mtp-policy-variance property-replicates 318400
-mtp-policy-variance 29 groups 82400 draws 35600 details 36 supplement readings matched

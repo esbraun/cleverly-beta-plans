@@ -17,3 +17,4 @@ next: pull request from claude/project-thread-0cqvqd (910388d7) once PR 1392 is 
 - 2027-01-02: [Built](build-report.md), branch codex/x401 at 457edcfb. 49 paired fits: no estimate changed, 28 newly withheld.
 - 2027-01-02: [independent review](independent-review.md) of 457edcfb: 0 blockers, 0 majors, 2 minors, repaired at b403ec48: a note that was false at an early visit, and no test of the second withholding under replicate weights. The 3,000-panel check ran in the review (105 exposed, none shown), so its Google run is dropped.
 - 2027-01-02: independent reading of b403ec48: 1 major and 2 minors, in wording and one test, repaired at 910388d7. The IPSI note named everyone at risk where it meant people still following the plan. No status or number changes.
+- 2027-01-02: this row's pull request also carries the release paragraph of X439 (rows/X439/evidence/build/handoff.md, cleverly-tmle PR 1418), which was left out to save a CI run.

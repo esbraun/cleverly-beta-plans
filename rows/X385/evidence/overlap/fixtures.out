@@ -1,6 +1,0 @@
-point True constant_arm_cell_plugin 0.0 False [True, True] ['constant_arm_cell_plugin', 'influence_curve', 'constant_arm_cell_plugin']
-point False influence_curve 3.861758050627105e-06 True [True, True] ['influence_curve', 'influence_curve', 'influence_curve']
-weighted True constant_arm_cell_plugin 0.0 False [True, True] ['constant_arm_cell_plugin', 'influence_curve', 'constant_arm_cell_plugin']
-weighted False influence_curve 5.483801407336743e-06 True [True, True] ['influence_curve', 'influence_curve', 'influence_curve']
-long True constant_node_plugin 0.0 False [True, False] ['constant_node_plugin', 'influence_curve', 'constant_node_plugin']
-long False influence_curve 3.5265203341899818e-06 True [True, False] ['influence_curve', 'influence_curve', 'influence_curve']

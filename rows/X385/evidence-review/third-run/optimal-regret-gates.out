@@ -1,9 +1,0 @@
-non_exceptional ey_optimal_rule[learned rule]  [(400, 0, 23)] before True misses True left out True closed
-regret_coverage covariates_2__value positive [(400, 0, 92)] before True misses True left out True closed
-regret_coverage covariates_20__value positive [(400, 0, 92)] before True misses True left out True closed
-regret_coverage covariates_30__value positive [(400, 0, 92)] before True misses True left out True closed
-regret_coverage covariates_20_5_folds__value positive [(400, 0, 92)] before True misses True left out True closed
-regret_coverage covariates_10_500_rows__value positive [(400, 0, 92)] before True misses True left out True closed
-regret_large_sample covariates_40_10000_rows__value positive [(400, 0, 92)] before True misses True left out True closed
-allowance_necessity covariates_20__value__no_allowance control [(400, 0, 92)] before True misses True left out True closed
-allowance_necessity covariates_20__value__wrong_side control [(400, 0, 92)] before True misses True left out True closed

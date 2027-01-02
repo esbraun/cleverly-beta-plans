@@ -1,9 +1,0 @@
-lib/src/cleverly/__init__.py
-[('survival_crossfit__simultaneous_band', 1.8999887368317252, 2.584002174849096, 1), ('survival_crossfit__pointwise_joint_control', 1.8999887368317252, 1.959963984540054, 1)]
-AssertionError the survival_crossfit band covers ['ate_regimen[always vs never @ [(2, None, 2, 0.0, 0.0, 41)]
-{}
-crit 2.584002174849096 10 pointwise (1.8999887368317252, True)
-band covers its members True
-{'risk_regimen[treat then continue if l2 positive @ t=2]': ('constant_node_plugin', (0.268, 0.3297), False), 'ate_regimen[treat then continue if l2 positive vs never @ t=2]': ('constant_node_plugin', (-0.2087, -0.106), False)}
-crit 2.5585566248581326 8 pointwise (1.8999887368317252, True)
-band covers its members True

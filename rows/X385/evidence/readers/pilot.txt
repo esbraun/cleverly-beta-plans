@@ -1,8 +1,0 @@
-repeated_folds_1 0 []
-repeated_folds_1 1 [('ey_regimen[treat then treat after an outcome @ t=2]', 'constant_node_plugin'), ('ey_regimen[treat then treat after an outcome @ t=3]', 'constant_node_plugin'), ('ate_regimen[treat then treat after an outcome vs never @ t=2]', 'constant_node_plugin'), ('ate_regimen[treat then treat after an outcome vs never @ t=3]', 'constant_node_plugin')]
-repeated_folds_5 0 []
-repeated_folds_5 1 []
-thin 0 constant_node_plugin
-thin 1 influence_curve
-thin 2 influence_curve
-thin 3 influence_curve

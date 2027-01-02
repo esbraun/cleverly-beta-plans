@@ -1,3 +1,0 @@
-cleverly/__init__.py
-5193 caught 216 assert (estimate.plugin_std_error if draw == 33467 else estimate.std_error) == pytest.approx(
-33467 caught 222 assert ClusterReference(result.data.cluster).with_deciding(result.estimates).reference_df(

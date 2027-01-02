@@ -1,0 +1,13 @@
+src/cleverly/estimators/tmle.py:3324: PositivityWarning: 100.0% of units have an estimated treatment probability outside the truncation bounds [0.05061, 0.9494] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+  return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+src/cleverly/estimators/tmle.py:3324: PositivityWarning: 99.3% of units have an estimated treatment probability outside the truncation bounds [0.05061, 0.9494] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+  return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+{'cross_fit': False}
+0.02810387929553766 [('poor_overlap', 'arm 1', 4.01031585220197), ('limits_bind', 'arm 1', 2.166491979534702), ('few_events', 'arm 1', 2), ('few_rows', 'ate arm', 8.0)]
+0.02810387929553766 [('poor_overlap', 'arm 1', 4.01031585220197), ('limits_bind', 'arm 1', 2.166491979534702), ('few_events', 'arm 1', 2), ('few_rows', 'ate arm', 8.0)]
+{'n_folds': 5}
+0.03338528137641912 [('poor_overlap', 'arm 1', 4.041895189057677), ('limits_bind', 'arm 1', 1.902071129208145), ('few_events', 'arm 1', 2), ('few_rows', 'ate arm', 8.0)]
+0.03338528137641912 [('poor_overlap', 'arm 1', 4.041895189057677), ('limits_bind', 'arm 1', 1.902071129208145), ('few_events', 'arm 1', 2), ('few_rows', 'ate arm', 8.0)]
+{'treated': 0.5, 'cross_fit': False}
+0.003296244387180181 [('few_rows', 'ate arm', 142.7711831725628)]
+0.003296244387180181 [('few_rows', 'ate arm', 142.7711831725628)]

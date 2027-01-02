@@ -1,0 +1,8 @@
+('ltmle', 'ey_regimen[price_down]', 'se_pw_d5') 400 ratio 1.07863 coverage 0.9675
+('ltmle', 'ey_regimen[price_down]', 'se_pw_d3') 400 ratio 1.16048 coverage 0.985
+('ltmle', 'ate_regimen[price_down vs natural_prices]', 'se_pw_d5') 400 ratio 1.0851 coverage 0.965
+('ltmle', 'ate_regimen[price_down vs natural_prices]', 'se_pw_d3') 400 ratio 1.16097 coverage 0.975
+('sdr', 'ey_regimen[price_down]', 'se_pw_d5') 400 ratio 1.0811 coverage 0.9725
+('sdr', 'ey_regimen[price_down]', 'se_pw_d3') 400 ratio 1.16242 coverage 0.9875
+('sdr', 'ate_regimen[price_down vs natural_prices]', 'se_pw_d5') 400 ratio 1.08718 coverage 0.965
+('sdr', 'ate_regimen[price_down vs natural_prices]', 'se_pw_d3') 400 ratio 1.16246 coverage 0.975

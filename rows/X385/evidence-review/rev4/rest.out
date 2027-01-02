@@ -1,7 +1,0 @@
-weight 1e8: low flagged 0 slope flagged 10 of 10
-identity slope reads [True, False, True]
-log slope reads [True, True, True]
-logit slope reads [True, True, True]
-two slopes, centre 0.0 blocks 2 reads [True, False, True, True, False, True]
-two slopes, centre 0.3 blocks 2 reads [True, False, True, True, False, True]
-known groups recovered under random recoding 300 of 300

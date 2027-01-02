@@ -1,2 +1,0 @@
-exit 0
-Success: no issues found in 415 source files

@@ -60,3 +60,7 @@ The final compact comparison headE against baseB matched all 265 cases. auditE h
 ## Handoff
 
 The last focused run passed 48 tests and the metadata and regression selection passed 90. Ruff, format and mypy passed on the 32 files. The plans checker had no errors and five archive warnings. The 125-line report and evidence are in place. No commit, push or documentation switch. The report lists the remaining checks and open design points. See runner-brief.md and runner-brief-replay.md for the Google work.
+
+## Join repair at b43614473
+
+The repair is in f27a859c62. See join-repair-report.md and evidence/join-repair/results.txt. The summary contracts, regression selection, sweep and small comparison passed. Missing study files block five checks in the lean checkout. The reader inventory lists the remaining files beyond the 150-file limit. The unresolved odds-tilt reproducer is in evidence/join-repair/policy.py.

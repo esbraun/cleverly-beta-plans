@@ -1,7 +1,0 @@
-tmle rule hit False returned False H 5.518166202776956e-06 direct influence_curve later influence_curve later H 0.00014267019771615225 later CI (0.17261346397469668, 0.22477022034743385)
-tmle rule hit True returned True H 8.196916199218417e-06 direct constant_arm_cell_plugin later constant_arm_cell_plugin later H 0.0 later CI withheld
-tmle coin hit False returned False H 1.379541550694239e-06 direct influence_curve later influence_curve later H 0.00014267019771615222 later CI (0.0863274210647293, 0.11235760696802388)
-tmle coin hit True returned True H 2.0492290498046043e-06 direct constant_arm_cell_plugin later constant_arm_cell_plugin later H 0.0 later CI withheld
-tmle long hit False returned False H 6.240963022494549e-06 direct influence_curve later influence_curve later H 0.00016135784890103692 later CI (0.1726891756304683, 0.22481021109268207)
-tmle long hit True returned True H 9.008280461465318e-06 direct constant_node_plugin later constant_node_plugin later H 0.0 later CI withheld
-transform statuses agree

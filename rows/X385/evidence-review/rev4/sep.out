@@ -1,8 +1,0 @@
-law | flat draws | R 10% 50% 90% | shown at R<=1.05: share, coverage | at 1.1 | at 1.2 | today
-a tenth treated | 0.4401 | 1.1 1.109 1.122 | 0.000, nan | 0.107, 0.844 | 1.000, 0.948 | 0.948
-half treated | 0.0476 | 1.178 1.198 1.227 | 0.000, nan | 0.000, nan | 0.531, 0.997 | 0.833
-sparse, risk .5 | 0.0625 | 2.148 2.481 3.164 | 0.000, nan | 0.000, nan | 0.000, nan | 0.091
-sparse, risk .3 | 0.1176 | 1.571 1.675 1.83 | 0.000, nan | 0.000, nan | 0.000, nan | 0.598
-sparse, background .1 | 0.0625 | 1.548 1.575 1.606 | 0.000, nan | 0.000, nan | 0.000, nan | 0.365
-overlap stress | 0.0156 | 3.796 3.798 3.807 | 0.000, nan | 0.000, nan | 0.000, nan | 0.0
-one row of weight 40 | 0.3354 | 11.426 11.433 11.462 | 0.000, nan | 0.000, nan | 0.000, nan | 0.0

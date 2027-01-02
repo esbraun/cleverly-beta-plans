@@ -1,4 +1,0 @@
-(1, 0) row [1] early, level, floor, proposed, base [39.        39.        38.7648473 39.        77.7648473]
-(0, 1) row [1] early, level, floor, proposed, base [39.        39.        38.7648473 39.        77.7648473]
-ate_regimen[x vs z] point -0.045454545 truth 0.175 base [-0.46234275  0.31798046] proposed [-0.26827619  0.14879701]
-ate_regimen[z vs x] point 0.045454545 truth -0.175 base [-0.31798046  0.46234275] proposed [-0.14879701  0.26827619]
