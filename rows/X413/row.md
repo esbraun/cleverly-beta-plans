@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: the switch is built and joined, waiting for independent review; waits for X385; statistical
+status: the switch is reviewed, one repair run on texts and four lost findings; waits for X385; statistical
 owner: local builds (build)
-next: independent review of the switch, branch codex/x413-switch at b37aa71d; the 28 notebooks run on Google on that commit
+next: repair the findings of [the review](switch-review.md) on codex/x413-switch, then a second reading, the notebooks and the full suite
 ---
 
 ## Log
@@ -29,3 +29,4 @@ next: independent review of the switch, branch codex/x413-switch at b37aa71d; th
 - 2027-01-02: [Review of the join](build-review-3.md): the counts are right. Two faults repaired in c3d7e472: the caution on a score's slope changed with the unit of the score, and a yes/no dose curve got a false tail count. A user still reads the old label, because steps 4 and 5 are not built.
 - 2027-01-02: [Result of `caution_counts`](counts-result.md): `poor_overlap` passes for one visit, several visits and clusters. The open reading of X396 and X384 passes too. A crash of panel fits that mix an odds tilt and a policy is repaired in 38d874ad.
 - 2027-01-02: The switch (steps 4 and 5) is built in four parts ([a](switch-a-report.md), [b](switch-b-report.md), [c](switch-c-report.md), [d](switch-d-report.md)) and [joined](join-repair-report.md) with X385 and main.
+- 2027-01-02: the switch (b37aa71d) is [reviewed](switch-review.md). All 813 compared numbers are equal. Four blockers: groups named by an inner number, four places that lose a finding, three untrue texts and one caution without ground, and far too long notes for curves.

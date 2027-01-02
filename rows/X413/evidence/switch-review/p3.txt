@@ -1,0 +1,76 @@
+Warnings:
+[1] The outcome model has too many columns for the rows, clusters or events it
+    was both fitted and evaluated on, so use caution with the interval of
+    ate[low vs high], ate[placebo vs high], ey[high], ey[low], ey[placebo],
+    rr[low vs high], rr[placebo vs high], or[low vs high] and or[placebo vs
+    high]. Cross-fit (cross_fit=True), or adjust for fewer covariates chosen
+    before looking at the outcomes.
+[2] cleverly limited the estimated treatment probabilities to [0.0417, 0.958]
+    for 69 of 400 rows (the means and the average effect). Each limit caps the
+    weight of the rows it moves. That steadies the estimate, and it can move
+    the estimate if the true probabilities lie outside the limits.
+    result.diagnostics.truncation_curve() shows the estimate under other
+    limits.
+Notes:
+[3] † Read the caution for this interval.
+    ate[low vs high], ate[placebo vs high], ey[high] and 4 more: arm 0 has 6
+    non-events (this note appears below 10). With so few, the intervals can be
+    too narrow. Check the counts of events and non-events.
+    result.check_interval("ate[low vs high]")
+    ate[low vs high], ate[placebo vs high], ey[high] and 6 more: the models
+    were fitted and evaluated on the same rows. The interval can be too
+    narrow. Try cross-fitting. result.check_interval("ate[placebo vs high]")
+    ate[low vs high], ate[placebo vs high], ey[high] and 6 more: the smaller
+    arm has about 10 effective rows (this note appears below 160). Their
+    intervals can be too narrow. Merge rare levels or choose a population with
+    more of them, if that answers your question.
+    result.check_interval("ey[high]")
+    ate[low vs high], ate[placebo vs high], ey[high] and 5 more: About 44
+    people (11.0%) were so unlikely to get arm 0 that only one person is
+    expected to get it among them. If the effect differs there, this interval
+    can miss. About 19 people (4.7%) were so unlikely to get arm 1 that only
+    one person is expected to get it among them. If the effect differs there,
+    this interval can miss. Compare with an estimate for the people who could
+    get either treatment. result.check_interval("ey[low]")
+    ate[low vs high], ate[placebo vs high], ey[high] and 4 more: the limits on
+    the treatment chances for arm 0 could shift these estimates by up to about
+    3.5 standard errors. Compare estimates across limits.
+    result.check_interval("rr[low vs high]")
+[4] The std. error of rr[low vs high], rr[placebo vs high], or[low vs high],
+    or[placebo vs high] is on the log scale, where the interval is computed
+    before it is turned back to the scale of the estimate.
+[5] The interval of ey[high], ey[low], ey[placebo] is built on the log-odds
+    scale and turned back, so it stays inside the possible range of a
+    proportion and need not be centred on the estimate.
+[6] For rr[low vs high], rr[placebo vs high], few rows of one arm without the
+    outcome can skew the log risk ratio. The interval widens one side and the
+    test inverts it.
+[7] The interval of ate[low vs high], ate[placebo vs high], ey[high], ey[low],
+    ey[placebo], rr[low vs high], rr[placebo vs high], or[low vs high],
+    or[placebo vs high] is built from a t distribution whose degrees of
+    freedom fall as fewer rows carry the estimate's uncertainty (the df column
+    shows them below 250), so it is wider than a normal interval where events
+    are few.
+[8] The interval of ate[low vs high], ate[placebo vs high], a difference of
+    two proportions, is built from the two proportions' log-odds intervals, so
+    it need not be centred on the estimate. The p-value is the level at which
+    the interval would just reach the null value.
+[9] † Read the caution for this interval.
+    The bands target 95% joint coverage across 9 rows. Use them when you read
+    several rows together.
+    band: arm 0 has 6 non-events (this note appears below 10). With so few,
+    the interval can be too narrow. Check the counts of events and non-events.
+    band: the models were fitted and evaluated on the same rows. The interval
+    can be too narrow. Try cross-fitting.
+    band: the smaller arm has about 10 effective rows (this note appears below
+    160). Its interval can be too narrow. Merge rare levels or choose a
+    population with more of them, if that answers your question.
+    band: 11.0% of the target population were so unlikely to get arm 0 that
+    only one person is expected to get it among them. If the effect differs
+    there, this interval can miss. 4.7% of the target population were so
+    unlikely to get arm 1 that only one person is expected to get it among
+    them. If the effect differs there, this interval can miss. Compare with an
+    estimate for the people who could get either treatment.
+    band: the limits on the treatment chances for arm 0 could shift this
+    estimate by up to about 3.5 standard errors. Compare estimates across
+    limits.
