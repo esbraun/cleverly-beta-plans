@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in ratios of two means with missing outcomes](scope.md)
-status: built and reviewed, clear; its study is drawn again after a [stop](study-stop.md); statistical
+status: built and reviewed, clear; its study runs again on Google; statistical
 owner: local builds (build)
 next: read the [study](runner-brief-mar.md), then the pull request, after X399
 ---
@@ -18,3 +18,4 @@ next: read the [study](runner-brief-mar.md), then the pull request, after X399
 - 2027-01-02: [Repaired](build-report-2.md) at b97d6ed5 and joined with X399. An empty group now pays the noise of its sample on top of the move, and the study has cells 14 and 15.
 - 2027-01-02: [reading of the repair](independent-repair-review.md): clear. Study handed over on b97d6ed5.
 - 2027-01-02: The [study stopped](study-stop.md) on a check that was too strict, without a verdict. The check is repaired and every cell is drawn again.
+- 2027-01-02: The repaired study driver (5c391905) is clear: a draw without an interval keeps its row and counts against the gate. 1,088 smoke draws give the old fields byte for byte. Everything is drawn again.
