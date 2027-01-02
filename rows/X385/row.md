@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: built and reviewed, cleverly-tmle PR 1392; the merge with X404 needs three repairs; statistical
+status: done, cleverly-tmle PR 1392 merged (902f7b9c); statistical
 owner: local builds (build)
-next: repair how a stored pair is read at another time spacing, one reading, full CI, merge; then X387, X413 and X420
+next: none; X387, X413, X417 and X420 follow, and X438 mirrors the survival difference
 ---
 
 ## Log
@@ -24,5 +24,7 @@ next: repair how a stored pair is read at another time spacing, one reading, ful
 - 2027-01-01: the [last commit](ratios-pairs-note-report.md) is built (ce2f794c): a median with one restored split passes its limit on, and the page names where the interval is wider than needed. No amount moved in 1,956 pairs.
 - 2027-01-01: the third replay is complete and [read](evidence-review/third-run/README.md): all 16 exact gates of `learned-rule-fold-covariance` hold over shown intervals, six turn with hidden ones as misses. An independent reading of the merged head found that a moved end point of a restored ratio lost its skew (major, in `interval_reference`). The repair a7106c68 is reviewed and in.
 - 2027-01-02: [unequal groups](evidence-review/unequal-groups/README.md), a question from X430: the allowance can fall short for one assignment in which few people follow a plan for many. In 10,800 fresh samples the regained intervals cover .992, and .967 or more in each setting. The amount stays, one docs paragraph is added.
-- 2027-01-02: the first replay is [read](evidence-review/first-run/README.md) and the reviewer lifts the hold. One verdict turns: `learned-regimen-fold-covariance` loses 2.2% of its intervals at 500 rows, over its limit of 2%. 37 open gates close, 16 of the 28 open gates of that study are counted in full, three are nearly counted, and nine stay open without a sign of a turn. Two independent readings of the ledger rows and study readers are answered.
+- 2027-01-02: the first replay is [read](evidence-review/first-run/README.md) and the reviewer lifts the hold. One verdict turns: `learned-regimen-fold-covariance` loses 2.2% of its intervals at 500 rows, over its limit of 2%. 37 open gates close, 22 of the 28 open gates of that study are counted in full, and six stay open without a sign of a turn. Two independent readings of the ledger rows and study readers are answered.
 - 2027-01-02: The last readings: the [counts](last-reading/reading-counts.md) are right and four notes need words; the [merge with X404](last-reading/reading-merge-x404.md) has one major: a stored pair asked for at a second time spacing can lose or withhold its interval.
+- 2027-01-02: the three repairs of stored pairs are built, read twice by independent readers and clear; each pair is now compared with the current risks.
+- 2027-01-02: cleverly-tmle PR 1392 is merged (902f7b9c) after a green full CI run.
