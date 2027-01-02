@@ -1,0 +1,2 @@
+50400 output rows, D contains BASE, other six outputs unchanged
+UTF-8, LF, size below 1 MB
