@@ -1,1 +1,0 @@
-Mixed adaptive regression on BASE failed as expected (DID NOT RAISE)

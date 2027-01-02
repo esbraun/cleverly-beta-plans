@@ -1,7 +1,0 @@
-median None False influence_curve False (0.8483890975940068, 0.9594051437368847)
-For a pooled median, call transform_estimate on each split before median_estimates.
-median True False split_hidden_variance False (0.4001271333140147, 0.6365868736680517)
-For a pooled median, call transform_estimate on each split before median_estimates.
-median True True split_hidden_variance True (0.4001271333140147, 0.6365868736680517)
-For a pooled median, call transform_estimate on each split before median_estimates.
-This estimate already has a transform, so call transform_estimate on the original untransformed estimate.
