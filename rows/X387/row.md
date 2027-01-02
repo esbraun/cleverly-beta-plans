@@ -1,8 +1,8 @@
 ---
 title: [Give a yes/no mean a wider interval when a treatment level shows one outcome value](scope.md)
-status: build clear; the study stopped on a withheld interval, and its repair waits for a reading; statistical
+status: build clear; second run of the study started; statistical
 owner: local builds (build)
-next: the reading of 17a05105, then the second run of level_means, then the PR after X385 merges
+next: read the second run of level_means, then the PR after X385 merges
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: the reading of 17a05105, then the second run of level_means, then the PR a
 - 2027-01-02: [independent review of the build](independent-review.md): 0 blockers, 1 major, 0 minors. A restored one-visit mean had lost the correction and the caution for a sparse arm; repaired in a4184d40, which waits for a reading. No registered cell moves.
 - 2027-01-02: reading of a4184d40: clear for the study, 2 minors, repaired by the builder in 0c344834. The reviewer read that commit: clear, 71 tests pass and 480 estimates equal those of a4184d40.
 - 2027-01-02: the study stopped at cell 1, index 1331, with 14,198 of 16,032 draws done and no gate read. All nine treated followers had no event and every untreated person above the cutoff had one, so the targeting step has no finite solution and the library rightly withholds the interval. That is .0007 of the samples ([count](independent-review/withheld.py)), so 2,000 draws meet it three times in four. The design review missed it. In 17a05105 such a sample counts as a miss at length 1. Laws, seeds, gates and counts stay.
+- 2027-01-02: reading of 17a05105: 1 major, 1 minor. A miss is the right count, but the driver took every withheld interval for one. 5a5e1d21 takes only the separated sample of cell 1, allows at most six, and stops on any other. Joint power .979.
