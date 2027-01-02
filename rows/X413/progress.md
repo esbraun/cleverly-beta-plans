@@ -22,3 +22,8 @@ One dated entry per step, newest last.
 - 2026-12-31: `atoms` left `experimental`, because the review proved the tie rule there. `tied_edge` stays.
 - 2026-12-31: second round checked. The finer count failed again, so it is dropped for the two plain counts of the rule, which hold on 63 laws of one visit and 43 of several, the reviewer's among them. X418 opened for the cluster floors.
 - 2026-12-31: text comparison answered in `independent-plan-review-check.md`.
+
+## Moved from the row's log
+
+- 2026-12-31: text comparison done, its points corrected. The screens ran again with each count exactly as the plan defines it. No conclusion moved. `heavy_tail` names no check command, after X412's rev 2.
+- 2026-12-31: X338 asked for two cautions on limits. A shown interval with a reach of 0.65 or more gets `limits_bind`, now said for longitudinal fits and coefficients. Few followers under a limit gets no caution of its own and is listed as a known limit.
