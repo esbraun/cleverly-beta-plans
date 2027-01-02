@@ -1,0 +1,32 @@
+fixed (1,1) curve |n 250 SD 0.0642 SE 0.0603 df 6.0 covered 239
+fixed (1,1) curve |n 250 SD 0.0666 SE 0.0606 df 6.0 covered 237
+fixed (1,1) curve |n 250 SD 0.0686 SE 0.0610 df 6.0 covered 233
+fixed (1,1) curve |n 250 SD 0.0694 SE 0.0607 df 6.0 covered 230
+fixed (1,1) jackknife |n 250 SD 0.0642 SE 0.0673 df 6.0 covered 243
+fixed (1,1) jackknife |n 250 SD 0.0666 SE 0.0677 df 6.0 covered 243
+fixed (1,1) jackknife |n 250 SD 0.0686 SE 0.0682 df 6.0 covered 238
+fixed (1,1) jackknife |n 250 SD 0.0694 SE 0.0680 df 6.0 covered 235
+gap (gap,half) curve |n 250 SD 0.0570 SE 0.0529 df 6.0 covered 237
+gap (gap,half) curve |n 250 SD 0.0587 SE 0.0530 df 6.0 covered 237
+gap (gap,half) curve |n 250 SD 0.0615 SE 0.0535 df 6.0 covered 228
+gap (gap,half) curve |n 250 SD 0.0637 SE 0.0525 df 6.0 covered 225
+gap (gap,half) jackknife |n 250 SD 0.0570 SE 0.0685 df 6.0 covered 243
+gap (gap,half) jackknife |n 250 SD 0.0587 SE 0.0685 df 6.0 covered 247
+gap (gap,half) jackknife |n 250 SD 0.0615 SE 0.0693 df 6.0 covered 241
+gap (gap,half) jackknife |n 250 SD 0.0637 SE 0.0676 df 6.0 covered 237
+gap then fixed (gap,1) curve |n 250 SD 0.0649 SE 0.0593 df 6.0 covered 238
+gap then fixed (gap,1) curve |n 250 SD 0.0676 SE 0.0600 df 6.0 covered 234
+gap then fixed (gap,1) curve |n 250 SD 0.0739 SE 0.0610 df 6.0 covered 228
+gap then fixed (gap,1) curve |n 250 SD 0.0749 SE 0.0594 df 6.0 covered 224
+gap then fixed (gap,1) jackknife |n 250 SD 0.0649 SE 0.0782 df 6.0 covered 243
+gap then fixed (gap,1) jackknife |n 250 SD 0.0676 SE 0.0788 df 6.0 covered 244
+gap then fixed (gap,1) jackknife |n 250 SD 0.0739 SE 0.0801 df 6.0 covered 242
+gap then fixed (gap,1) jackknife |n 250 SD 0.0749 SE 0.0777 df 6.0 covered 241
+mixed (1,half) curve |n 250 SD 0.0582 SE 0.0571 df 6.0 covered 237
+mixed (1,half) curve |n 250 SD 0.0588 SE 0.0569 df 6.0 covered 241
+mixed (1,half) curve |n 250 SD 0.0618 SE 0.0575 df 6.0 covered 235
+mixed (1,half) curve |n 250 SD 0.0626 SE 0.0564 df 6.0 covered 235
+mixed (1,half) jackknife |n 250 SD 0.0582 SE 0.0631 df 6.0 covered 243
+mixed (1,half) jackknife |n 250 SD 0.0588 SE 0.0628 df 6.0 covered 243
+mixed (1,half) jackknife |n 250 SD 0.0618 SE 0.0636 df 6.0 covered 239
+mixed (1,half) jackknife |n 250 SD 0.0626 SE 0.0623 df 6.0 covered 241
