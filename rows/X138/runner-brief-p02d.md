@@ -2,7 +2,8 @@
 
 place: Google
 
-pin: f0ab4206ab until the cost change is merged, then the merge commit
+pin: f0ab4206ab. The run does not wait for cleverly-tmle #1429 to merge, because the timed code is the same:
+`src/cleverly/learners` without `_cost.py`, and `uv.lock`, do not differ between this pin and main 2027-01-02
 
 One on-demand c3d-standard-8, four physical cores, one shard. No concurrent work.
 The operator records the reviewed plans revision and library revision and uses clean locked

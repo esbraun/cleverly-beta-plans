@@ -132,3 +132,4 @@ One dated entry per step, newest last.
 - 2027-01-01: moved from the laptop to Google on Eric's word; plan rev 7.3, new brief, launcher flag `--timing`; the laptop and old cloud briefs and queue/87 deleted.
 - 2027-01-01: independent review of the Google run: 6 majors, 3 minors; repaired, read and merged.
 - 2027-01-02: cleverly-tmle #1429 opened (prices for boosting and logistic lasso). Programs for the second run reviewed and repaired (`review-harness.md`); cost forms wait on tmle branch `codex/x138-forms` for the PR that adds new prices.
+- 2027-01-02: CI on cleverly-tmle #1429 found that the cost check broke fits of a vector treatment with a continuous part; fixed on the branch. It merges after #1431 and needs `learner-choice.ipynb` run again. The second timing run starts without waiting for it.
