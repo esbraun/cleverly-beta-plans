@@ -1,5 +1,4 @@
 """Readers of a g-formula fit whose plans hold a tilt and no policy."""
-import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "X439", "review"))
 from three import *
 import traceback
 dd=d.iloc[:1500]

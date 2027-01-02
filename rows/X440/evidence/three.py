@@ -2,7 +2,6 @@
 import warnings, sys
 from itertools import product
 import numpy as np, pandas as pd
-sys.path.insert(0,'/home/user/x439')
 from cleverly.interventions import Incremental, Stochastic
 from cleverly.learners import GLM
 from cleverly.longitudinal import LTMLE, DynamicRegimen, ParametricGFormula
