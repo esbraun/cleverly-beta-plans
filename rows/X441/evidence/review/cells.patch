@@ -1,0 +1,37 @@
+--- tests/studies/mar_hidden.py	2027-01-02 05:26:39.000000000 +0000
++++ mhv.py	2027-01-02 08:35:38.629396536 +0000
+@@ -141,6 +141,7 @@
+ 
+ def one(j, i, smoke):
+     law, cl = cells[j]
++    cl = cl or bool(__import__('os').environ.get('CL'))
+     rng = np.random.default_rng([42682137 if smoke else 42682139, j + 1, i, 38, 17])
+     p, g = (0.5, 0.5) if law == 2 else (0.25, 0.4)
+     Q = np.array(
+@@ -160,7 +161,7 @@
+     n = 500 if j == 12 else 2000
+     cov = ["W"]
+     if law == 6:
+-        p, g = 0.012, 0.5
++        p, g = float(__import__('os').environ.get('PW','.012')), 0.5
+         Q = np.array([[0.05, 0.05], [0.05, 0.9]])
+     if law < 4 or law == 6:
+         w = rng.binomial(1, p, n)
+@@ -194,6 +195,8 @@
+     if j == 12:
+         d = d.iloc[np.repeat(np.arange(n), 4)].reset_index(drop=True)
+     d["Z"] = np.arange(2000) // 4
++    if __import__('os').environ.get('REV'):
++        d['Y'] = 1 - d['Y']; b, u, o = 1-b, 1-u, 1-o; y = 1 - y
+     truth = [u / b, b / o, u * (1 - b) / (b * (1 - u)), b, u, u - b]
+ 
+     def fit(mode):
+@@ -206,7 +209,7 @@
+                             outcome_learner=ix(),
+                             treatment_learner=lr(),
+                             missingness_learner=lr() if j == 13 else ix(),
+-                            cross_fit=j == 8,
++                            cross_fit=j == 8 or bool(__import__('os').environ.get('CF')),
+                             n_folds=5,
+                             random_state=71,
+                             simultaneous=False,
