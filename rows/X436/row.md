@@ -1,9 +1,9 @@
 ---
-priority: S3
+priority: S2
 title: [Keep rows of weight 0 out of the last longitudinal counts and ratios](scope.md)
-status: plan rev 2 and build waiting for independent review; statistical
+status: plan rev 2 and build reviewed, 1 major; waits for its repair; statistical
 owner: local builds (build)
-next: independent review of plan rev 2 and branch codex/x436 at ce325945; merges after PR 1413
+next: repair the build by [its review](independent-build-review.md); merges after PR 1413
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: independent review of plan rev 2 and branch codex/x436 at ce325945; merges
 - 2027-01-02: [independent review](independent-plan-review.md): 0 blockers, 2 majors, 2 minors. Both decisions stand. The build should be much smaller: the count of rows with weight is enough for the SE, and splits, families and level names stay as they are. A treatment arm held only by rows of weight 0 gets an estimate with a supported interval today; that is [X437](../X437/scope.md).
 - 2027-01-02: claimed for the amendment and the build.
 - 2027-01-02: [Plan rev 2](plan.md) and [build](build-report.md). Open: whether a clustered fit with positive weights only should use the same centring mass in its withheld SE.
+- 2027-01-02: [review of plan rev 2 and the build](independent-build-review.md): 0 blockers, 1 major, 3 minors. A joint policy that needs a treatment combination no row holds gets a narrow, supported interval on main, so the row is S2 now and its check refuses that too.
