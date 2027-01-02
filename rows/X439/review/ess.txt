@@ -1,0 +1,29 @@
+   regimen  time node_kind  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound
+0      PTT     1    policy        1500          0.525933    1.172889  1460.119387              0.0                        0.0
+1      PTT     2      tilt        1500          0.722879    1.749329  1249.272936              0.0                        NaN
+2      PTT     3      tilt        1500          0.266160    2.880167  1066.892703              0.0                        NaN
+3      TPT     1      tilt        1500          0.706304    1.563286  1270.397852              0.0                        NaN
+4      TPT     2    policy        1500          0.525933    3.347098  1017.976791              0.0                        0.0
+5      TPT     3      tilt        1500          0.266160    5.115359   896.577976              0.0                        NaN
+6      TTP     1      tilt        1500          0.706304    1.563286  1270.397852              0.0                        NaN
+7      TTP     2      tilt        1500          0.319016    2.685356  1059.690082              0.0                        NaN
+8      TTP     3    policy        1500          0.525933    6.502219   772.788522              0.0                        0.0
+9      T0P     1      tilt        1500          0.706304    1.563286  1270.397852              0.0                        NaN
+10     T0P     2     label         713          0.000000    5.149382   497.486959              0.0                        0.0
+11     T0P     3    policy         713          0.530154   11.839721   367.146688              0.0                        0.0
+   regimen  time node_kind  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound  unseen_history_share   epsilon  converged
+0      PTT     1    policy        1500          0.525933    1.172889  1460.119387              0.0                        0.0                   0.0 -0.000283       True
+1      PTT     2      tilt        1500          0.722879    1.749329  1249.272936              0.0                        NaN                   0.0 -0.002311       True
+2      PTT     3      tilt        1500          0.266160    2.880167  1066.892703              0.0                        NaN                   0.0  0.015225       True
+3      TPT     1      tilt        1500          0.706304    1.563286  1270.397852              0.0                        NaN                   0.0  0.000063       True
+4      TPT     2    policy        1500          0.525933    3.347098  1017.976791              0.0                        0.0                   0.0 -0.000290       True
+5      TPT     3      tilt        1500          0.266160    5.115359   896.577976              0.0                        NaN                   0.0 -0.014602       True
+6      TTP     1      tilt        1500          0.706304    1.563286  1270.397852              0.0                        NaN                   0.0  0.000104       True
+7      TTP     2      tilt        1500          0.319016    2.685356  1059.690082              0.0                        NaN                   0.0  0.000918       True
+8      TTP     3    policy        1500          0.525933    6.502219   772.788522              0.0                        0.0                   0.0  0.014016       True
+9      T0P     1      tilt        1500          0.706304    1.563286  1270.397852              0.0                        NaN                   0.0  0.000090       True
+10     T0P     2     label         713          0.000000    5.149382   497.486959              0.0                        0.0                   0.0  0.002838       True
+11     T0P     3    policy         713          0.530154   11.839721   367.146688              0.0                        0.0                   0.0  0.011099       True
+subset RefutationResult(ey_regimen[TPT], 1 test, no pass or fail)
+placebo_treatment ValueError unknown refutation test 'placebo_treatment'; choose from ['placebo', 'random_common_cause', 'subset', 'negative_control_outcome', 'dummy_outcome', 'simulated_outcome', 'bootstrap_measurement_error', '
+random_common_cause RefutationResult(ey_regimen[TPT], 1 test, no pass or fail)
