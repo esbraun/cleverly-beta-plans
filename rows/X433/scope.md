@@ -16,3 +16,4 @@ Found on 2027-01-02 by the review of X424's study (cleverly-tmle PR 1414).
 - the price in width, reported for those samples apart.
 
 **Out of scope.** The corner with two responders who disagree, one with the outcome and one without: 1 of 20 covered with five folds. The reserve acts only on groups without any outcome. This corner needs a rule for responders who disagree, the open limit that also stopped [X425](../../archive/closed/2027-01-01-X425.md).
+- decide also for tilted estimates: [X399's build review](../X399/independent-build-review.md) found 107 of 115 covered at tilt -1 in a law with one very small group.
