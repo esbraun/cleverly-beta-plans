@@ -1,0 +1,19 @@
+F                                                                                                                                                                                                                                                                                                                                                                                                        [100%]
+=================================================================================================================================================================================================== FAILURES ===================================================================================================================================================================================================
+__________________________________________________________________________________________________________________________________________________________________ TestTheRecords.test_the_summary_names_the_method_and_the_missing_interval ___________________________________________________________________________________________________________________________________________________________________
+
+self = <tests.unit.test_ep_contract.TestTheRecords object at 0x7ff8ec1183b0>, cv_fit = EffectCurveResult(cate, terms=3, rows=400, method=ep)
+
+    def test_the_summary_names_the_method_and_the_missing_interval(
+        self, cv_fit: EffectCurveResult
+    ) -> None:
+        text = " ".join(str(cv_fit.summary()).split())
+        assert "EP learner" in text
+        assert "interval" in text
+>       assert "published theory does not cover a sieve size chosen by cross-validation" in text
+E       assert 'published theory does not cover a sieve size chosen by cross-validation' in "Conditional effect curve ============================================================================== Question: how... EP learner's source proves rates, not a limit law for the curve. For intervals, declare model= and fit method='tmle'."
+
+tests/unit/test_ep_contract.py:339: AssertionError
+=========================================================================================================================================================================================== short test summary info ============================================================================================================================================================================================
+FAILED tests/unit/test_ep_contract.py::TestTheRecords::test_the_summary_names_the_method_and_the_missing_interval - assert 'published theory does not cover a sieve size chosen by cross-validation' in "Conditional effect curve ============================================================================== Question: how... EP learner's source proves rates, not a limit law for the curve. For interv...
+1 failed in 0.50s

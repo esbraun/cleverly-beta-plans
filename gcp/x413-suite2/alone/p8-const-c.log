@@ -1,0 +1,27 @@
+F                                                                                                                                                                                                                                                                                                                                                                                                        [100%]
+=================================================================================================================================================================================================== FAILURES ===================================================================================================================================================================================================
+________________________________________________________________________________________________________________________________________________________________ TestPerArmInSample.test_an_unreported_estimand_on_the_constant_arm_is_withheld ________________________________________________________________________________________________________________________________________________________________
+
+self = <tests.unit.test_constant_target_in_fold.TestPerArmInSample object at 0x7f51bf30a7a0>
+
+    @pytest.mark.filterwarnings("ignore::cleverly.exceptions.ConvergenceWarning")
+    def test_an_unreported_estimand_on_the_constant_arm_is_withheld(self) -> None:
+        estimator = TMLE(
+            outcome_learner=LogisticRegression(),
+            treatment_learner=LogisticRegression(),
+            cross_fit=False,
+            outcome_by_arm=True,
+            estimands=["ey0"],
+        )
+        result = estimator.fit(self._frame(), outcome="Y", treatment="A").single()
+        assert "ate" not in result.estimates
+>       with pytest.raises(CapabilityError, match="constant_arm_cell_plugin"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'constant_arm_cell_plugin'
+E         Actual message: "the bound's interval is built from the influence curve of ate, and that estimate withholds its interval. An estimate reports no confidence interval, no p-value and no standard error when a treatment arm it reads holds a single observed outcome value within its stratum (equal within numerical tolerance), for example a fixed cost. The arm's term of the influence curve is then close to zero although the true outcome variance there can be positive, so the plug-in standard error leaves that arm's variance out, and no degrees-of-freedom rule can detect it. On the registered boundary law such intervals covered in none of 191 samples. A mean under a regime, a learned rule, a tilt or a policy of a discrete treatment checks each arm on the rows where its density or ratio is nonzero. The observed course reads none. A working-model or projection coefficient reads every arm, and on a model saturated over its arm-by-modifier cells also each cell it is a function of; a pooled model's coefficient is checked on the whole rows only. A contrast or ratio that reads such an estimate takes this status too unless a direct risk difference accounts for all variance hidden within a varying arm. The fit reports no simultaneous band. The plug-in standard error remains as a diagnostic under plugin_std_error. F41 in docs/roadmap.md holds the route that reopens it. If the control cost is fixed by design, subtract it from both limits of the treated mean's interval, if available, for the average effect. With complete outcomes and equal weights the treated part of ATT is then the sample mean among the treated. A constant observed in the sample alone does not suffice."
+
+tests/unit/test_constant_target_in_fold.py:350: AssertionError
+=========================================================================================================================================================================================== short test summary info ============================================================================================================================================================================================
+FAILED tests/unit/test_constant_target_in_fold.py::TestPerArmInSample::test_an_unreported_estimand_on_the_constant_arm_is_withheld - AssertionError: Regex pattern did not match.
+1 failed in 0.32s

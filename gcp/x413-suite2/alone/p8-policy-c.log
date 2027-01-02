@@ -1,0 +1,22 @@
+F                                                                                                                                                                                                                                                                                                                                                                                                        [100%]
+=================================================================================================================================================================================================== FAILURES ===================================================================================================================================================================================================
+_______________________________________________________________________________________________________________________________________________________________________________ test_the_warning_text_follows_the_option[False] ________________________________________________________________________________________________________________________________________________________________________________
+
+policy = False
+
+    @pytest.mark.parametrize("policy", [False, True])
+    def test_the_warning_text_follows_the_option(policy: bool) -> None:
+        report = option_fit().diagnostics.influence()
+        rows = tuple(dataclasses.replace(row, variance_rel_sd=0.5) for row in report.rows)
+        flagged = dataclasses.replace(report, rows=rows)
+        with pytest.warns(SparseInfluenceWarning) as caught:
+            warn_sparse_influence(flagged, cross_fitted=False, policy_variance=policy)
+        text = str(caught[0].message)
+        assert ("larger of the influence-curve and policy-weighted variances" in text) is policy
+>       assert ("BCa" in text) is not policy
+E       assert ('BCa' in "5 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_reg...strap_interval='bca') on a method object) for an interval that reads the skew, and see result.diagnostics.influence().") is not False
+
+tests/unit/test_policy_variance.py:401: AssertionError
+=========================================================================================================================================================================================== short test summary info ============================================================================================================================================================================================
+FAILED tests/unit/test_policy_variance.py::test_the_warning_text_follows_the_option[False] - assert ('BCa' in "5 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_reg...strap_interval='bca') on a method object) for an interval that reads the skew, and see result.diagnostics.influence().") is not False
+1 failed in 2.63s

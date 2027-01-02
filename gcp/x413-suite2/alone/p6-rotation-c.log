@@ -1,0 +1,136 @@
+F                                                                                                                                                                                                                                                                                                                                                                                                        [100%]
+=================================================================================================================================================================================================== FAILURES ===================================================================================================================================================================================================
+_____________________________________________________________________________________________________________________________________________________________________________________________ test_inner_rotation ______________________________________________________________________________________________________________________________________________________________________________________________
+
+    def test_inner_rotation():
+        from cleverly.longitudinal._omission import _projection_omission
+    
+        w = np.array([0.0, 1.0, 2.0, 1.0])
+        data = SimpleNamespace(n=4, weights=w, at_risk=lambda a, t: np.ones(4, bool))
+        mech = SimpleNamespace(ratio_trims={})
+        plan = SimpleNamespace(
+            label="x",
+            fold_average=False,
+            is_mtp_node=lambda t: False,
+            is_tilt_node=lambda t: False,
+            is_policy_node=lambda t: False,
+            cumulative_numerator=lambda d: None,
+        )
+        raw = np.array([0.0, 0.1, 0.4, 0.4])
+        bounded = np.full(4, 0.4)
+        step = SimpleNamespace(
+            time=1,
+            trained_on=np.ones(4, bool),
+            clever=1 / bounded,
+            pseudo_outcome=np.array([0.0, 0.5, 0.25, 0.1]),
+            targeted=np.zeros(4),
+        )
+        cell = SimpleNamespace(
+            regimen=plan,
+            at_risk_levels=(),
+            hazard=None,
+            ratio_trim=None,
+            assignment=raw[:, None],
+            cumulative_unbounded=raw[:, None],
+            cumulative=bounded[:, None],
+            steps=[step],
+            horizon=1,
+            omitted_curve_scaled=np.array([0.0, 3.75, 0.0, 0.0]),
+        )
+        x = np.ones((4, 1, 1))
+        a = np.array([2.0, 1.0, 3.0, 1.0])[:, None, None]
+        baseline = np.array([1.0, 2.0, -1.0, 2.0])
+        u = step.pseudo_outcome * 5
+        d = w * a[:, 0, 0] / 2 * (baseline + u)
+    
+        def compute(raw_prefix):
+            return _projection_omission(
+                data,
+                [cell],
+                {"x": plan},
+                mech,
+                (0.4, 1.0),
+                x,
+                a,
+                np.array([[2.0]]),
+                0,
+                2.0,
+                d,
+                (np.array(raw_prefix, dtype=float), np.ones(4)),
+                baseline[:, None],
+                u[:, None],
+            )
+    
+>       o, error = compute([0, 0.5, 1, 1])
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_coefficient_bound.py:702: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_coefficient_bound.py:685: in compute
+    return _projection_omission(
+src/cleverly/longitudinal/_omission.py:384: in _projection_omission
+    error += scale * omission_error(
+src/cleverly/longitudinal/_omission.py:121: in omission_error
+    mass = clipped_mass(data, fit, plan, mechanism, bounds, masses=masses, denominator=denominator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = namespace(n=4, weights=array([0., 1., 2., 1.]), at_risk=<function test_inner_rotation.<locals>.<lambda> at 0x7f866f6ce8e0>), fit = namespace(regimen=namespace(label='x', fold_average=False, is_mtp_node=<function test_inner_rotation.<locals>.<lambda>....5 , 0.25, 0.1 ]), targeted=array([0., 0., 0., 0.]))], horizon=1, omitted_curve_scaled=array([0.  , 3.75, 0.  , 0.  ]))
+plan = namespace(label='x', fold_average=False, is_mtp_node=<function test_inner_rotation.<locals>.<lambda> at 0x7f866f6ce840...>.<lambda> at 0x7f866f6cea20>, cumulative_numerator=<function test_inner_rotation.<locals>.<lambda> at 0x7f866f6ceac0>), mechanism = namespace(ratio_trims={}), bounds = (0.4, 1.0), masses = array([0. , 0.5, 3. , 0.5]), denominator = None
+
+    def clipped_mass(
+        data: LongitudinalData,
+        fit: RegimenFit,
+        plan: Plan,
+        mechanism: Mechanism,
+        bounds: tuple[float, float],
+        *,
+        masses: FloatArray | None = None,
+        denominator: int | None = None,
+    ) -> FloatArray | None:
+        r"""The clipped share of the population at each node, weighted by the bounded weight before.
+    
+        The mean over all rows of :math:`w\,\omega_{t-1} h_t`, on the rows at risk at :math:`t` that
+        followed the plan until :math:`t - 1`.  :math:`\omega_{t-1}` is the bounded weight at the
+        node before.  :math:`h_t = (1 - g_t / g_{b,t})_+` at a static or rule node, at the plan's
+        arm, whether or not the row took it.  At a stochastic policy node it is the mean of the same
+        over the arms, by the policy's density.
+    
+        Parameters
+        ----------
+        data : LongitudinalData
+            The fitted container.
+        fit : RegimenFit
+            The fit.
+        plan : Plan
+            Its plan.
+        mechanism : Mechanism
+            The draw's mechanism.
+        bounds : tuple of float
+            The cumulative bounds.
+    
+        masses : ndarray or None
+            Effective masses without normalization. Defaults to the observation weights.
+        denominator : int or None
+            Population size, including rows outside a subpanel. Defaults to the panel size.
+    
+        Returns
+        -------
+        FloatArray or None
+            One mass per node up to the horizon.  ``None`` for a target that is a fold average, for
+            a plan that reads, up to the horizon, a continuous dose, a modified treatment policy, an
+            odds tilt, a trimmed ratio, or a policy whose retention nothing predicts at each arm, and
+            when the upper bound clips a row at risk.
+        """
+        if plan.fold_average or fit.ratio_trim is not None or plan.label in mechanism.ratio_trims:
+            return None
+        # The numerator of a policy node is the plan's whole product, and an odds tilt has no density
+        # before the mechanism is attached, so a plan with both is left out before it is asked.
+>       if plan.has_tilt and plan.has_policy:
+           ^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'has_tilt'
+
+src/cleverly/longitudinal/_omission.py:187: AttributeError
+=========================================================================================================================================================================================== short test summary info ============================================================================================================================================================================================
+FAILED tests/unit/test_coefficient_bound.py::test_inner_rotation - AttributeError: 'types.SimpleNamespace' object has no attribute 'has_tilt'
+1 failed in 0.29s

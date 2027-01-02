@@ -1,0 +1,30 @@
+F                                                                                                                                                                                                                                                                                                                                                                                                        [100%]
+=================================================================================================================================================================================================== FAILURES ===================================================================================================================================================================================================
+_________________________________________________________________________________________________________________________________________________________________________ test_the_support_row_warns_below_the_floor_and_never_passes __________________________________________________________________________________________________________________________________________________________________________
+
+binary = DoseResponseResult(pairs=3, bandwidths=1, doses=3)
+
+    def test_the_support_row_warns_below_the_floor_and_never_passes(binary: Any) -> None:
+        """Completed when no pair is below the floor, a warning naming the count when some are.
+    
+        The floor sits between the pairs' Kish sizes, which a fit with any floor reproduces, so
+        the same pairs are read both ways.
+        """
+        clear = binary.validate()["support"]
+        assert clear.status is AssessmentStatus.COMPLETED
+        assert "0 of 3 pair(s) below the floor" in clear.detail
+        kish = sorted(pair.kish for pair in binary.pair_support)
+        floor = 0.5 * (kish[0] + kish[-1])
+        split = _fit(_curve(floor), _binary())
+        below = sum(pair.below_floor for pair in split.pair_support)
+        assert 0 < below < 3
+        item = split.validate()["support"]
+        assert item.status is AssessmentStatus.WARNING
+>       assert f"{below} pair(s) carry the experimental low_dose_support_plugin" in item.detail
+E       AssertionError: assert '2 pair(s) carry the experimental low_dose_support_plugin' in 'minimum Kish effective size 31.4 against the floor 115.532; 2 of 3 pair(s) below the floor; smallest fitted density 0.000228; quadrature-doubling shift 1.82e-15 standard errors; 2 pair(s) have few rows in the dose window'
+E        +  where 'minimum Kish effective size 31.4 against the floor 115.532; 2 of 3 pair(s) below the floor; smallest fitted density 0.000228; quadrature-doubling shift 1.82e-15 standard errors; 2 pair(s) have few rows in the dose window' = AssessmentItem(support, needs attention).detail
+
+tests/unit/test_dose_response_assessment.py:155: AssertionError
+=========================================================================================================================================================================================== short test summary info ============================================================================================================================================================================================
+FAILED tests/unit/test_dose_response_assessment.py::test_the_support_row_warns_below_the_floor_and_never_passes - AssertionError: assert '2 pair(s) carry the experimental low_dose_support_plugin' in 'minimum Kish effective size 31.4 against the floor 115.532; 2 of 3 pair(s) below the floor; smallest fitted density 0.000228; quadrature-doubling shift 1.82e-15 standard errors; 2 pair(s) have few ...
+1 failed in 0.60s

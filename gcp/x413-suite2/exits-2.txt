@@ -1,0 +1,3 @@
+part 2 n=8 exit 1 seconds 4278 lowest free MB 8824 | === 13 failed, 12448 passed, 403 skipped, 717 warnings in 4273.15s (1:11:13) ===
+part 6 n=8 exit 1 seconds 4429 lowest free MB 9766 | === 13 failed, 13605 passed, 514 skipped, 754 warnings in 4424.97s (1:13:44) ===
+alone: nothing run automatically

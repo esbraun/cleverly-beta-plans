@@ -1,0 +1,8 @@
+.                                                                                                                                                                                                                                                                                                                                                                                                        [100%]
+=============================================================================================================================================================================================== warnings summary ===============================================================================================================================================================================================
+tests/unit/test_constant_target_in_fold.py::TestPerArmInSample::test_an_unreported_estimand_on_the_constant_arm_is_withheld
+  <redacted-vm-home>/n/src/cleverly/estimators/tmle.py:3283: OutcomeTailWarning: Binary inference applies only if the population outcome can take only 0 and 1. Observed zeros and ones cannot rule out unseen costs. If other values are possible, do not rely on this interval or its support label.
+    return resolved._fit_prepared(prepared)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.26s

@@ -1,0 +1,33 @@
+F                                                                                                                                                                                                                                                                                                                                                                                                        [100%]
+=================================================================================================================================================================================================== FAILURES ===================================================================================================================================================================================================
+_________________________________________________________________________________________________________________________________________________________ test_every_example_target_shows_the_reader_how_to_use_it[cleverly.IdentifiedEffect.estimate] _________________________________________________________________________________________________________________________________________________________
+
+name = 'cleverly.IdentifiedEffect.estimate'
+
+    @pytest.mark.parametrize("name", EXAMPLE_TARGETS)
+    def test_every_example_target_shows_the_reader_how_to_use_it(name: str) -> None:
+        """A task-spine object or method carries an example and a route to its neighbours.
+    
+        ``Examples`` answers "how do I call this", and ``See Also`` answers "what do I reach
+        for instead".  Both entries of a See Also pair need a description, because a bare
+        name tells a reader where to click and not why they would.
+        """
+        docstring = inspect.getdoc(_resolve(name)) or ""
+        assert re.search(SECTION.format(name="Examples"), docstring, re.MULTILINE), (
+            f"{name} is on the task spine and has no Examples section"
+        )
+>       assert re.search(SECTION.format(name="See Also"), docstring, re.MULTILINE), (
+            f"{name} is on the task spine and has no See Also section"
+        )
+E       AssertionError: cleverly.IdentifiedEffect.estimate is on the task spine and has no See Also section
+E       assert None
+E        +  where None = <function search at 0x7fa2af498d60>('^See Also\n-{4,}$', "Estimate the identified functional.\n\nParameters\n----------\nmethod : str, EstimationMethod or None\n    Named meth...ssion(max_iter=1000),\n...     cross_fit=False,\n...     random_state=0,\n... )\n>>> sorted(result.estimates)\n['ate']", re.MULTILINE)
+E        +    where <function search at 0x7fa2af498d60> = re.search
+E        +    and   '^See Also\n-{4,}$' = <built-in method format of str object at 0x7fa26ebb2770>(name='See Also')
+E        +      where <built-in method format of str object at 0x7fa26ebb2770> = '^{name}\n-{{4,}}$'.format
+E        +    and   re.MULTILINE = re.MULTILINE
+
+tests/unit/test_documentation_api.py:450: AssertionError
+=========================================================================================================================================================================================== short test summary info ============================================================================================================================================================================================
+FAILED tests/unit/test_documentation_api.py::test_every_example_target_shows_the_reader_how_to_use_it[cleverly.IdentifiedEffect.estimate] - AssertionError: cleverly.IdentifiedEffect.estimate is on the task spine and has no See Also section
+1 failed in 1.01s

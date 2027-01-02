@@ -1,0 +1,54 @@
++ a=1768
++ one c 35cd5d74f6738d6162fedbe45761313dc4147e55 --detach
++ set -eu
++ b=1769
++ git clone -q --filter=blob:none --no-checkout https://github.com/esbraun/cleverly-tmle <redacted-vm-home>/c
++ wait 1768
++ one n b325bfca559e06fb0c0ce079793ad0a9c9b8022a --detach
++ set -eu
++ git clone -q --filter=blob:none --no-checkout https://github.com/esbraun/cleverly-tmle <redacted-vm-home>/n
++ cd <redacted-vm-home>/c
++ git config gc.auto 0
++ git config maintenance.auto false
++ git sparse-checkout disable
++ git checkout -q --detach 35cd5d74f6738d6162fedbe45761313dc4147e55
++ cd <redacted-vm-home>/n
++ git config gc.auto 0
++ git config maintenance.auto false
++ git sparse-checkout disable
++ git checkout -q --detach b325bfca559e06fb0c0ce079793ad0a9c9b8022a
+++ git rev-parse HEAD
++ test b325bfca559e06fb0c0ce079793ad0a9c9b8022a = b325bfca559e06fb0c0ce079793ad0a9c9b8022a
++ uv sync -q --python 3.13 --locked --extra dev --extra docs
+++ git status --porcelain
++ test -z ''
++ .venv/bin/python -c 'import cleverly; print('\''CLEVERLY'\'', cleverly.__file__)'
+CLEVERLY <redacted-vm-home>/n/src/cleverly/__init__.py
+++ git rev-parse HEAD
+++ git config core.sparseCheckout
+++ git ls-files
+++ wc -l
++ echo 'OK n b325bfca559e06fb0c0ce079793ad0a9c9b8022a sparse=false files=23103'
+OK n b325bfca559e06fb0c0ce079793ad0a9c9b8022a sparse=false files=23103
+++ git rev-parse HEAD
++ test 35cd5d74f6738d6162fedbe45761313dc4147e55 = 35cd5d74f6738d6162fedbe45761313dc4147e55
++ uv sync -q --python 3.13 --locked --extra dev --extra docs
+++ git status --porcelain
++ test -z ''
++ .venv/bin/python -c 'import cleverly; print('\''CLEVERLY'\'', cleverly.__file__)'
+CLEVERLY <redacted-vm-home>/c/src/cleverly/__init__.py
+++ git rev-parse HEAD
+++ git config core.sparseCheckout
+++ git ls-files
+++ wc -l
++ echo 'OK c 35cd5d74f6738d6162fedbe45761313dc4147e55 sparse=false files=23115'
+OK c 35cd5d74f6738d6162fedbe45761313dc4147e55 sparse=false files=23115
++ wait 1769
++ mkdir -p <redacted-vm-home>/m
++ cd <redacted-vm-home>/c
++ uv pip freeze
++ df -h /
++ tail -1
+/dev/nvme0n1p1   40G   26G   13G  68% /
++ echo SETUP_DONE
+SETUP_DONE
