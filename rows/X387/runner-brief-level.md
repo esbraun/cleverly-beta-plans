@@ -2,9 +2,10 @@
 PRIORITY: fix study
 Place: Google. Design review is clear. Wait for independent build review,
 a pushed declaration and release authorization. Do not run the study on the parent.
-Before release fill HEAD_PIN and BRANCH from the reviewed pushed declaration,
-and RUN from the assigned private snapshot prefix. No placeholders at launch.
+Before release fill RUN from the assigned private snapshot prefix. No placeholders at launch.
 
+HEAD_PIN=a4184d40058b4d0327e32ab7bd9e2f840d9d38ca
+BRANCH=claude/project-thread-98a72d
 BASE_PIN=3433b5da7c470b6b4ce4ec959a94ca4052edcc85
 PARENT is a clean detached worktree there, sharing the locked interpreter.
 Use absolute paths for both worktrees and scratch variables.
