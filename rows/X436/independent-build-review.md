@@ -49,3 +49,7 @@ The reviewer reads the repair commit only. No study reruns: no registered design
 **Minor.** The refusal says that a combination is missing but not which one, or which policy asks for it. The sampled refutation names both. Do the same here, for example "policy 'both' needs (A=1, B=1)". Take it along with X442, in the same pull request.
 
 1,529 tests of the changed modules and their neighbours pass with X436 and X442 joined, with the one expected failure of X410.
+
+## Final reading
+
+At `d8e3f25c`, joined with X442: clear, no findings. CI then failed two tests that held the old variance factor or had no weights. Both were repaired, and the repair was read and found right.

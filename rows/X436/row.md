@@ -15,5 +15,5 @@ next: independent review of codex/x442 at d8e3f25c, then one pull request with X
 - 2027-01-02: [Plan rev 2](plan.md) and [build](build-report.md). Open: whether a clustered fit with positive weights only should use the same centring mass in its withheld SE.
 - 2027-01-02: [review of plan rev 2 and the build](independent-build-review.md): 0 blockers, 1 major, 3 minors. A joint policy that needs a treatment combination no row holds gets a narrow, supported interval on main, so the row is S2 now and its check refuses that too.
 - 2027-01-02: [Repaired](build-report.md): a treatment combination that no eligible row with weight holds is refused, whether rows of weight 0 hold it or nobody does.
-- 2027-01-02: [the repair was read](independent-build-review.md): pass, 1 minor. Goes into one pull request with [X442](../X442/row.md).
+- 2027-01-02: [the repair was read](independent-build-review.md): pass, 1 minor. Goes into one pull request with X442.
 - 2027-01-02: [Addition and join](build-report.md): the refusal names the missing arm or combination. Repaired on the way: the sampled refutation stopped at a mixed visit with two or more splits, and DR-TMLE with a missing treatment refused its default targets. Repair rev 3 is in [its own report](build-report-rev3.md).
