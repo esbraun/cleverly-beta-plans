@@ -29,8 +29,8 @@ The work continues on `claude/project-thread-90gych`, head `f0ab4206`.
    that it covers the priced fits alone.
 
 The commit 3b3fa9ad and the test change after it need an independent reading before the merge.
-4. **Minor, fixed in dd5d8352: one CatBoost, LightGBM or XGBoost learner in any slot switched the check off.** The plan only asks such a learner for
-   its parameters, so it runs none of the user's own code. The check now stays on. A user's own function or class still switches it off.
+4. **Minor, fixed in dd5d8352: one CatBoost, LightGBM or XGBoost learner in any slot switched the check off.** That first fix went by the package name and
+   could run a user's objective or generator (`reading-last-commits.md`). Since 279d5b56 only the packages' own classes pass, and only when all they store is plain.
 
 Second reading, head 45fd03fd (main merged in): finding 2 is met by skipping the plan where it would run the user's code. The 22 tests pass with the prices in place,
 and so do the cost tests and the static tier.

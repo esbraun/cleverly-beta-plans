@@ -1,4 +1,4 @@
-VERDICT: clear once the three repairs below have been read; 0 blockers, 3 majors (fixed), 0 minors
+VERDICT: clear, 0 blockers, 3 majors (fixed). The second reading (`reading-last-commits.md`) found 1 blocker and 2 majors more, all fixed
 
 Independent review of the second timing run's programs (`probes/p02d_calibrate.py`, `p03d_fit.py`, `runner-brief-p02d.md`, 85572aa6)
 and of the library's cost forms (`codex/x138-forms` f4205a46) against `plan-a2.md` rev 2.
