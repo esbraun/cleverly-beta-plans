@@ -9,5 +9,5 @@ next: merge PR 1413 when every job is green, then close
 ## Log
 
 - 2027-01-02: X437 opened from the review of X436's plan.
-- 2027-01-02: [Planned](plan.md) and [built](build-report.md) in one go, branch codex/x437 at 223f77da.
+- 2027-01-02: [Planned](plan.md) and [built](build-report.md) on PR 1413. To judge: a learned policy counts as needing every arm, and the subset refuter drops a failed draw.
 - 2027-01-02: [independent review](independent-review.md) of both: clear, 0 blockers, 0 majors, 1 minor. Goes out in PR 1413.
