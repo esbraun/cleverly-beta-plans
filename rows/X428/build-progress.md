@@ -1,0 +1,9 @@
+2027-01-02 01:14:57 UTC Step 0. X424 and X426 merged, PR 1401 endpoint accounting retained. See anchors.txt. Next red tests. e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 bytes
+2027-01-02 01:15:48 UTC Step 1. Four expected failures. Next grouped inference. 251ff16b78fa204d7843405a2c7d355fe9d7f63071b1478a8777ec2c0fbf1f48 3453 bytes
+2027-01-02 01:17:29 UTC Step 2. Implemented grouped counts, credit, blocked reach, fold and stratum propagation. Four green. Next mutation and exact checks. 9bc930633206f87ae99e6f00adee352c52cf076a2686d45b9a5338b5624577ce 19950 bytes
+2027-01-02 01:20:10 UTC Step 3. 11 passed, five mutations killed and removed. Corrected whole-tie prefix indexing. Next compare outputs. 0629767a9e71c8e955abc59bda191bca6220d3ced6daf574eb5545f9864caea5 26382 bytes
+2027-01-02 01:22:15 UTC Step 4. Paired outputs identical in both comparisons. Next grouped routes, replays and benchmark. 0629767a9e71c8e955abc59bda191bca6220d3ced6daf574eb5545f9864caea5 26382 bytes
+2027-01-02 01:24:57 UTC Step 5. 23 passed. Restored zero tilt split record, benchmark and route checks saved. Next study declaration. df2952f9931b1f9dbee1178edecf4382c8454328294c619d9668d619dd6fc46f 29257 bytes
+2027-01-02 01:27:21 UTC Step 6. Smoke 13.122 CPU s. Synthetic 600-block merge passed. Google gates pending. Next docs and ledger. 99772076b7d62c94bb0bd182f0564d05c57ade6c121544cfa8fae316f38f48af 50067 bytes
+2027-01-02 01:28:54 UTC Step 7. Technical pages, ledger, release text, map and tier prepared. Next static, targeted tests, tools and conflict analysis. 751a8034f2f916359a212df0616511c4ea2c2a5f871b85daad637f73186bcc9d 66407 bytes
+2027-01-02 01:43:27 UTC Step 8. Final regression 201 passed. Report and evidence ready. Next independent review before declaration and Google. a36d0f01eefa26a0d847e50cdd5cd0a3233c416bb7cbf1aea020fd8839c6c4ca 68365 bytes

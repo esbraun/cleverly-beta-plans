@@ -1,0 +1,34 @@
+conditional mixed example 2974 2774
+0.9999999317273459 0.9999999999962423 0.9950970068785473 0.9950643824368491
+     j target     n  hits     lower     upper  reporting  clear
+0    0    paf  4000  3724  0.920030  0.940929      False   True
+1    0    par  4000  3724  0.920030  0.940929      False   True
+2    1    paf  4000  3724  0.920030  0.940929      False   True
+3    1    par  4000  3724  0.920030  0.940929      False   True
+4    2    paf  4000  3724  0.920030  0.940929      False   True
+5    2    par  4000  3724  0.920030  0.940929      False   True
+6    3    paf  4000  3724  0.920030  0.940929      False   True
+7    3    par  4000  3724  0.920030  0.940929      False   True
+8    4    paf  2974  2774  0.920044  0.944047      False   True
+9    4    par  2974  2774  0.920044  0.944047      False   True
+10   5    paf  4000  3724  0.920030  0.940929      False   True
+11   5    par  4000  3724  0.920030  0.940929      False   True
+12   6    paf  4000  3724  0.920030  0.940929      False   True
+13   6    par  4000  3724  0.920030  0.940929      False   True
+14   7    paf  4000  3723  0.919763  0.940696      False   True
+15   7    par  4000  3723  0.919763  0.940696      False   True
+16   8    paf  4000  3723  0.919763  0.940696      False   True
+17   8    par  4000  3723  0.919763  0.940696      False   True
+18   9    paf  4000  3723  0.919763  0.940696      False   True
+19   9    par  4000  3723  0.919763  0.940696      False   True
+20  10    paf  2974  2773  0.919681  0.943739      False   True
+21  10    par  2974  2773  0.919681  0.943739      False   True
+22  11    paf  4000  3723  0.919763  0.940696      False   True
+23  11    par  4000  3723  0.919763  0.940696      False   True
+24  12    paf  4000  3723  0.919763  0.940696      False   True
+25  12    par  4000  3723  0.919763  0.940696      False   True
+26  13    paf  4000  3723  0.919763  0.940696      False   True
+27  13    par  4000  3723  0.919763  0.940696       True   True
+28  14    paf  4000  3723  0.919763  0.940696       True   True
+29  14    par  4000  3723  0.919763  0.940696       True   True
+Synthetic merge passed

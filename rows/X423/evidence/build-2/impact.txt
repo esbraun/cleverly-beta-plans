@@ -1,0 +1,19 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/technical-reference/longitudinal-tmle.md` | routed: src/cleverly/longitudinal/hazard.py (survival over time) | ok | tests/unit/test_point_memory_guard.py |
+| `docs/technical-reference/point-treatment-tmle.md` | routed: src/cleverly/fluctuation/_basis.py (targeting step); src/cleverly/fluctuation/iterative.py (targeting step); src/cleverly/fluctuation/one_step.py (targeting step) | ok | tests/unit/test_point_memory_guard.py |
+| `docs/user-guide/survival-competing-events.md` | routed: src/cleverly/longitudinal/hazard.py (survival over time) | waived: The competing event examples use the default rule and the estimands stay the same. |  |
+| `docs/user-guide/survival-fitting.md` | routed: src/cleverly/longitudinal/hazard.py (survival over time) | waived: The fitting instructions and default examples are unchanged. The technical reference gives the declared metric. |  |
+| `docs/user-guide/survival.md` | routed: src/cleverly/longitudinal/hazard.py (survival over time) | waived: The overview gives no numerical stopping rule or weight normalization. |  |
+
+Also worth a look (never fails):
+- `docs/api/results-assessment.md`: src/cleverly/fluctuation/_basis.py (targeting step); src/cleverly/fluctuation/iterative.py (targeting step); src/cleverly/fluctuation/one_step.py (targeting step)
+- `docs/examples/discharge-to-readmission.ipynb`: src/cleverly/longitudinal/hazard.py (survival over time)
+- `docs/examples/longitudinal-survival.ipynb`: src/cleverly/longitudinal/hazard.py (survival over time)
+- `docs/examples/separable-effects.ipynb`: src/cleverly/longitudinal/hazard.py (survival over time)
+- `docs/user-guide/settings.md`: src/cleverly/fluctuation/_basis.py (targeting step); src/cleverly/fluctuation/iterative.py (targeting step); src/cleverly/fluctuation/one_step.py (targeting step)
+
+
+PASS
