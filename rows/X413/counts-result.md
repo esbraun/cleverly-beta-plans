@@ -10,7 +10,7 @@ Recounted here from the samples by a second script: shown, silent and covering i
 | quiet, 15 sound laws | the caution fires in at most 1.0% of samples, and 10% was allowed |
 | unread counts | none |
 
-**What a user sees.** In the 21 laws built on thin data, the means that those data decide cover 0.37 to 0.91, and the caution marks 14 to 100% of their shown intervals. What it leaves unmarked covers 0.95 or more, with one exception: law G1, where 562 of 10,000 samples stay silent and cover 0.888 for the mean and 0.895 for the difference. Each of them carries `limits_bind`, so no one reads that interval without a warning. Over all laws but F16, 224,759 intervals have no caution of any kind, and they cover 0.952. The lowest estimate among them is 0.939.
+**What a user sees.** In the 21 laws built on thin data, the means that those data decide cover 0.37 to 0.91, and the caution marks 14 to 100% of their shown intervals. What it leaves unmarked covers 0.95 or more, with one exception: law G1, where 562 of 10,000 samples stay silent and cover 0.888 for the mean and 0.895 for the difference. 558 of them carry `limits_bind` and the other 4 `few_rows`, so no one reads that interval without a warning. Over all laws but F16, 224,759 intervals have no caution of any kind, and they cover 0.952. The lowest estimate among them is 0.939.
 
 **The known limit stays.** F16, a group that no model knows about, covers 0.01 without any caution. The documentation of the switch says so in one sentence: cautions read the data and the models, and a group that both miss is invisible to them.
 
