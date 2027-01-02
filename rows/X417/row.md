@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Read the rows of a working-model coefficient the same way when a link is near rounding](scope.md)
-status: built, waiting for independent review; statistical
+status: build reviewed and clear, waits for X385; statistical
 owner: local builds (build)
-next: independent review of branch codex/x417 at 5a454fbb; merges after X385
+next: after PR 1392 merges, merge main into codex/x417, open the pull request and merge it once CI is green
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: independent review of branch codex/x417 at 5a454fbb; merges after X385
 - 2027-01-01: [The build stopped](build-report.md), no library change. At 1e-6 a coefficient standardized to a population share of 1 in 2 million no longer reads its rare group, and shows an interval that it withholds at 1e-9. The single-precision failure at 1e-9 is real too. One constant cannot serve both.
 - 2027-01-02: [new rule](rule.md): parts are joined above 1e-6, rows are read above 1e-9 as today. A prototype serves both failures, and it can only withhold more than today.
 - 2027-01-02: [Built](build-report-2.md) with two cutoffs and one rounding scale over all scored rows that a coefficient reads, because a smaller part can have a smaller tolerance and then shows an interval that is withheld today.
+- 2027-01-02: [independent review of the build](review-build.md) at 5a454fbb: clear, 0 findings. The shared rounding scale is the better choice. The 60 registered cells need no run: their parts are the same up to a cutoff of 1e-3.
