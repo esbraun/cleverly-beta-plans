@@ -1,0 +1,9 @@
+tests/unit/test_red_cell_ledger.py:596: in test_a_gated_study_hook_reports_nothing
+tests/unit/test_red_cell_ledger.py:578: in _extra
+E   FileNotFoundError: [Errno 2] No such file or directory: 'tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+tests/unit/test_red_cell_ledger.py:604: in test_a_failed_probe_row_is_reported
+tests/unit/test_red_cell_ledger.py:578: in _extra
+E   FileNotFoundError: [Errno 2] No such file or directory: 'tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed in 57.66s
