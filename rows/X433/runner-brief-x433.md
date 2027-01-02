@@ -47,3 +47,25 @@ Registration owner checks 42 files per shard then on clean D runs
 Require 336 blocks, 67200 readings and all 18 gates. Save failures, stop
 on red. Register only declared outputs. Delete VM and disk on receipt,
 scratch and cloud copies after verified commit.
+
+## Decision and handoff
+
+Independent review of build and declaration precedes assignment. The
+smoke uses 433970124 alone and never authorizes registration. At its
+tilted empty PAF rate 302/323 the gate fails with probability .178.
+Keep 4,800 per cell. Flag this risk for review. At .95 the probability
+is below .000001. Preflight used 554.3 CPU seconds for 2,800 fits,
+projecting 1.85 CPU hours before overhead.
+
+Require all 16 production lower bounds to reach .92 overall and with
+no focal response. Require the empty PAF in cell 4 and empty PAR in
+cell 5 to fall below .92. Empty denominators fail. Cell 6 reports only.
+Check activity across each whole cell by target. An idle fit contributes
+its readings. Save manifest.json, rows.parquet, summary.csv and run log.
+Report tails and widths by response group and silent subsets. Unknown
+cautions never count as silent.
+
+Red production stops the claim. A red control stops discrimination.
+Diagnose before interpretation and confirm suspected shortfalls with
+at least 3,000 fresh disjoint draws under separate authorization.
+Repair defects and redeclare. No top-ups or tuning.
