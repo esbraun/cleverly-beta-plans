@@ -1,0 +1,4 @@
+tmle/src/cleverly/__init__.py
+FAIL as required T7 scored moves test_course 1 True
+FAIL as required T5 inherit derived
+FAIL as required T10 learned test_learned

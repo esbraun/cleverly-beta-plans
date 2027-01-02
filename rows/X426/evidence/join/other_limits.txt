@@ -1,0 +1,183 @@
+X385 route constant target lo_equal lo_moved hi_equal hi_moved (including plugin limits for withheld)
+rule_False_ey_regime[always_0] 1 0 1 0
+rule_False_ey_regime[r] 1 0 1 0
+rule_False_difference 1 0 1 0
+rule_False_rr['ey_regime[always_0]',_'ey_regime[r]'] 1 0 1 0
+rule_False_rr['ey_regime[r]',_'ey_regime[always_0]'] 1 0 1 0
+rule_False_or['ey_regime[always_0]',_'ey_regime[r]'] 1 0 1 0
+rule_False_or['ey_regime[r]',_'ey_regime[always_0]'] 1 0 1 0
+rule_True_ey_regime[always_0] 1 0 1 0
+rule_True_ey_regime[r] 1 0 1 0
+rule_True_difference 1 0 1 0
+rule_True_rr['ey_regime[always_0]',_'ey_regime[r]'] 1 0 1 0
+rule_True_rr['ey_regime[r]',_'ey_regime[always_0]'] 1 0 1 0
+rule_True_or['ey_regime[always_0]',_'ey_regime[r]'] 1 0 1 0
+rule_True_or['ey_regime[r]',_'ey_regime[always_0]'] 1 0 1 0
+coin_False_ey_regime[always_0] 1 0 1 0
+coin_False_ey_regime[r] 1 0 1 0
+coin_False_difference 1 0 1 0
+coin_False_rr['ey_regime[always_0]',_'ey_regime[r]'] 1 0 1 0
+coin_False_rr['ey_regime[r]',_'ey_regime[always_0]'] 1 0 1 0
+coin_False_or['ey_regime[always_0]',_'ey_regime[r]'] 1 0 1 0
+coin_False_or['ey_regime[r]',_'ey_regime[always_0]'] 1 0 1 0
+coin_True_ey_regime[always_0] 1 0 1 0
+coin_True_ey_regime[r] 1 0 1 0
+coin_True_difference 1 0 1 0
+coin_True_rr['ey_regime[always_0]',_'ey_regime[r]'] 1 0 1 0
+coin_True_rr['ey_regime[r]',_'ey_regime[always_0]'] 1 0 1 0
+coin_True_or['ey_regime[always_0]',_'ey_regime[r]'] 1 0 1 0
+coin_True_or['ey_regime[r]',_'ey_regime[always_0]'] 1 0 1 0
+long_False_ey_regimen[never] 1 0 1 0
+long_False_ey_regimen[r] 1 0 1 0
+long_False_difference 1 0 1 0
+long_False_rr['ey_regimen[never]',_'ey_regimen[r]'] 1 0 1 0
+long_False_rr['ey_regimen[r]',_'ey_regimen[never]'] 1 0 1 0
+long_False_or['ey_regimen[never]',_'ey_regimen[r]'] 1 0 1 0
+long_False_or['ey_regimen[r]',_'ey_regimen[never]'] 1 0 1 0
+long_True_ey_regimen[never] 1 0 1 0
+long_True_ey_regimen[r] 1 0 1 0
+long_True_difference 1 0 1 0
+long_True_rr['ey_regimen[never]',_'ey_regimen[r]'] 1 0 1 0
+long_True_rr['ey_regimen[r]',_'ey_regimen[never]'] 1 0 1 0
+long_True_or['ey_regimen[never]',_'ey_regimen[r]'] 1 0 1 0
+long_True_or['ey_regimen[r]',_'ey_regimen[never]'] 1 0 1 0
+X399 route gamma target lo_equal lo_moved hi_equal hi_moved reason
+sparse -1 par 1 0 1 0 same
+sparse -1 paf 1 0 1 0 same
+sparse 0 par 1 0 1 0 same
+sparse 0 paf 1 0 1 0 same
+sparse 2 par 1 0 1 0 same
+sparse 2 paf 1 0 1 0 same
+regime -1 ey_regime[rule] 1 0 1 0 same
+regime -1 ey_regime[ref] 0 1 0 1 X426_fit_diagnostic
+regime 0 ey_regime[rule] 1 0 1 0 same
+regime 0 ey_regime[ref] 0 1 0 1 X426_zero
+regime 2 ey_regime[rule] 1 0 1 0 same
+regime 2 ey_regime[ref] 0 1 0 1 X426_fit_diagnostic
+ordinary -1 ate 1 0 1 0 same
+ordinary -1 att 1 0 1 0 same
+ordinary -1 ey1 1 0 1 0 same
+ordinary -1 ey0 1 0 1 0 same
+ordinary -1 rr 1 0 1 0 same
+ordinary -1 or 1 0 1 0 same
+ordinary 0 ate 0 1 0 1 X426_zero
+ordinary 0 att 1 0 1 0 same
+ordinary 0 ey1 1 0 1 0 same
+ordinary 0 ey0 0 1 0 1 X426_zero
+ordinary 0 rr 0 1 0 1 X426_zero
+ordinary 0 or 0 1 0 1 X426_zero
+ordinary 2 ate 1 0 1 0 same
+ordinary 2 att 1 0 1 0 same
+ordinary 2 ey1 1 0 1 0 same
+ordinary 2 ey0 1 0 1 0 same
+ordinary 2 rr 1 0 1 0 same
+ordinary 2 or 1 0 1 0 same
+fold -1 ate 1 0 1 0 same
+fold -1 att 1 0 1 0 same
+fold -1 ey1 1 0 1 0 same
+fold -1 ey0 1 0 1 0 same
+fold 0 ate 0 1 0 1 X426_zero
+fold 0 att 1 0 1 0 same
+fold 0 ey1 1 0 1 0 same
+fold 0 ey0 0 1 0 1 X426_zero
+fold 2 ate 1 0 1 0 same
+fold 2 att 1 0 1 0 same
+fold 2 ey1 1 0 1 0 same
+fold 2 ey0 1 0 1 0 same
+ctmle -1 ate 1 0 1 0 same
+ctmle -1 ey1 1 0 1 0 same
+ctmle -1 ey0 1 0 1 0 same
+ctmle 0 ate 1 0 1 0 same
+ctmle 0 ey1 1 0 1 0 same
+ctmle 0 ey0 1 0 1 0 same
+ctmle 2 ate 1 0 1 0 same
+ctmle 2 ey1 1 0 1 0 same
+ctmle 2 ey0 1 0 1 0 same
+drtmle -1 ate 0 1 0 1 X426_fit_diagnostic
+drtmle -1 ey1 1 0 1 0 same
+drtmle -1 ey0 0 1 0 1 X426_fit_diagnostic
+drtmle 0 ate 0 1 0 1 X426_zero
+drtmle 0 ey1 1 0 1 0 same
+drtmle 0 ey0 0 1 0 1 X426_zero
+drtmle 2 ate 0 1 0 1 X426_fit_diagnostic
+drtmle 2 ey1 1 0 1 0 same
+drtmle 2 ey0 0 1 0 1 X426_fit_diagnostic
+brr -1 par 1 0 1 0 same
+brr -1 paf 1 0 1 0 same
+brr 0 par 1 0 1 0 same
+brr 0 paf 1 0 1 0 same
+brr 2 par 1 0 1 0 same
+brr 2 paf 1 0 1 0 same
+plain -1 ey0 1 0 1 0 same
+plain -1 ey_obs 1 0 1 0 same
+plain -1 par 1 0 1 0 same
+plain -1 paf 1 0 1 0 same
+plain 0 ey0 1 0 1 0 same
+plain 0 ey_obs 1 0 1 0 same
+plain 0 par 1 0 1 0 same
+plain 0 paf 1 0 1 0 same
+plain 2 ey0 1 0 1 0 same
+plain 2 ey_obs 1 0 1 0 same
+plain 2 par 1 0 1 0 same
+plain 2 paf 1 0 1 0 same
+cluster -1 ey0 1 0 1 0 same
+cluster -1 ey_obs 1 0 1 0 same
+cluster -1 par 1 0 1 0 same
+cluster -1 paf 1 0 1 0 same
+cluster 0 ey0 1 0 1 0 same
+cluster 0 ey_obs 1 0 1 0 same
+cluster 0 par 1 0 1 0 same
+cluster 0 paf 1 0 1 0 same
+cluster 2 ey0 1 0 1 0 same
+cluster 2 ey_obs 1 0 1 0 same
+cluster 2 par 1 0 1 0 same
+cluster 2 paf 1 0 1 0 same
+weight -1 ey0 1 0 1 0 same
+weight -1 ey_obs 1 0 1 0 same
+weight -1 par 1 0 1 0 same
+weight -1 paf 1 0 1 0 same
+weight 0 ey0 1 0 1 0 same
+weight 0 ey_obs 1 0 1 0 same
+weight 0 par 1 0 1 0 same
+weight 0 paf 1 0 1 0 same
+weight 2 ey0 1 0 1 0 same
+weight 2 ey_obs 1 0 1 0 same
+weight 2 par 1 0 1 0 same
+weight 2 paf 1 0 1 0 same
+strata -1 ey0 1 0 1 0 same
+strata -1 ey_obs 1 0 1 0 same
+strata -1 par 1 0 1 0 same
+strata -1 paf 1 0 1 0 same
+strata 0 ey0 1 0 1 0 same
+strata 0 ey_obs 1 0 1 0 same
+strata 0 par 1 0 1 0 same
+strata 0 paf 1 0 1 0 same
+strata 2 ey0 1 0 1 0 same
+strata 2 ey_obs 1 0 1 0 same
+strata 2 par 1 0 1 0 same
+strata 2 paf 1 0 1 0 same
+stack -1 ey0 1 0 1 0 same
+stack -1 ey_obs 1 0 1 0 same
+stack -1 par 1 0 1 0 same
+stack -1 paf 1 0 1 0 same
+stack 0 ey0 1 0 1 0 same
+stack 0 ey_obs 1 0 1 0 same
+stack 0 par 1 0 1 0 same
+stack 0 paf 1 0 1 0 same
+stack 2 ey0 1 0 1 0 same
+stack 2 ey_obs 1 0 1 0 same
+stack 2 par 1 0 1 0 same
+stack 2 paf 1 0 1 0 same
+repeat -1 ey0 1 0 1 0 same
+repeat -1 ey_obs 1 0 1 0 same
+repeat -1 par 1 0 1 0 same
+repeat -1 paf 1 0 1 0 same
+repeat 0 ey0 1 0 1 0 same
+repeat 0 ey_obs 1 0 1 0 same
+repeat 0 par 1 0 1 0 same
+repeat 0 paf 1 0 1 0 same
+repeat 2 ey0 1 0 1 0 same
+repeat 2 ey_obs 1 0 1 0 same
+repeat 2 par 1 0 1 0 same
+repeat 2 paf 1 0 1 0 same
+{'same': 123, 'PAR_PAF': 48, 'X426_fit_diagnostic': 6, 'X426_zero': 9}

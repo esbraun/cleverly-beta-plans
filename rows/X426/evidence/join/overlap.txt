@@ -1,0 +1,5 @@
+restored first False median fields identical, transform and ratio (True, True) to (False, False)
+restored first True median fields identical, transform and ratio (True, True) to (False, False)
+test_mixed_adaptive_median caught at assert transform_estimate(e, Transform.log()).inference == restored[name]._level_loss
+current, union, maximum 5.79029121 4.875 2.925
+test_early_group_and_last_level_overlap caught at assert 8 * reference_quantile(0.05) * np.sqrt(amount) >= 5 * 0.975

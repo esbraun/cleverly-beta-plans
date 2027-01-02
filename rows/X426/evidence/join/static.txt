@@ -1,0 +1,8 @@
+E   AssertionError: ctmle-derivative.md:162 has a **Recorded before** note that no row of recorded-before.md lists
+E   FileNotFoundError: [Errno 2] No such file or directory: 'tmle/tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'tmle/tests/canonical/continuous_time_longitudinal/longitudinal-rows.csv.gz'
+SKIPPED [1] tests/unit/test_lean_checkout.py:74: a lean checkout cannot measure the files it leaves out
+FAILED tests/unit/test_recorded_before.py::test_no_method_evidence_page_has_a_note_without_a_row
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+3 failed, 12473 passed, 1 skipped, 4 deselected in 112.10s (0:01:52)
