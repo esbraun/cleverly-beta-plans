@@ -1,0 +1,25 @@
+b/docs/api/results-assessment.md +Read `psi` in the units of `scale` and `plugin_spread` in the units of `spread_scale`.
+b/docs/architecture-invariants.md +| a longitudinal parameter, or a point-treatment projection coefficient, under `repeats` above 1 | `with_precedent_status` over the draws, then `median_estimates`. Each draw's estimate of a name takes `precedent_status` of that name's draws, so a `constant_node_plugin` in one draw reaches the report. `median_derived`, `median_covariance` and `median_bands` apply the same stamp before they combine draws. The median takes the smallest count of deciding units over the draws, and the support record of the draw that has it. Private estimates keep their own statuses. Public split points carry no status or interval |
+b/docs/technical-reference/collaborative-tmle.md +On a repeated fit, `result.repeats[r].diagnostics` gives each estimand's `source_status`,
+b/docs/technical-reference/collaborative-tmle.md +uncorrected adaptive-propensity curve. Read both raw spreads on `spread_scale`. The status
+b/docs/technical-reference/longitudinal-tmle.md +private estimates keep their own statuses. Public split points carry neither a status nor an interval.
+b/docs/technical-reference/method-evidence/missingness-tilt.md +The run also predates the interval for the tilted attributable risk that accounts for shared observations. Point estimates stand. That version could withhold a limit. The 8,400 affected fits were refitted, with a withheld limit counted as a miss. One of 25,200 limits is withheld and the three coverage values lie between 0.954 and 0.957. No verdict changes, so the result stands.
+b/docs/technical-reference/point-treatment-tmle.md +rows with positive observation weight. A supported shift can trigger it, and a shift outside
+b/docs/technical-reference/validation-methods.md +interval is one that the earlier rule withheld.
+b/docs/technical-reference/validation-methods.md +18,700 of the 48,000 PAR estimates, has the status `targeted_descriptive`.
+b/docs/technical-reference/validation-methods.md +In these rows every miss in `few` and `extrap` lies above the truth. In `extrap` the earlier rule withheld all 47
+b/src/cleverly/estimators/_nuisance.py +    source_status: str
+b/src/cleverly/estimators/_nuisance.py +            item.status,
+b/src/cleverly/estimators/targeting.py +            unsupported |= np.any(
+b/src/cleverly/estimators/tmle.py +            supported = held & positive
+b/src/cleverly/estimators/tmle.py +                    labels = np.unique(draw.assignment[supported])
+b/src/cleverly/estimators/tmle.py +            if not np.any(supported) and reads(arm, everyone):
+b/src/cleverly/estimators/tmle.py +                    if np.any(scope & held) and not np.any(scope & supported) and reads(arm, scope):
+b/src/cleverly/inference/results.py +    plugin_spread: float
+b/src/cleverly/inference/results.py +            e.plugin_std_error,
+b/src/cleverly/interventions/policy.py +    """Whether a policy can send a supported source level to this arm."""
+b/src/cleverly/riesz/diagnostics.py +        targeted_plugin = targeted_plugin[positive]
+b/src/cleverly/riesz/engine.py +                    targeted_plugin,
+b/src/cleverly/riesz/longitudinal.py +            targeted_plugin,
+b/src/cleverly/sensitivity/_objects.py +    can be very wide when few people respond. Its status describes the evidence
+b/src/cleverly/study.py +                # An unavailable default configuration does not rule out other methods.
