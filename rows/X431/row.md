@@ -1,12 +1,13 @@
 ---
 priority: S3
 title: [Pay for treatment levels where everyone had the event on an event curve](scope.md)
-status: plan stopped, closing recommended, waiting for independent review; statistical
+status: plan to be written; the stop was not confirmed; statistical
 owner: local builds (plan)
-next: independent reading of [the stopped plan](plan-report.md); close if it agrees
+next: plan the rule of X387 on event curves, from [the reading](independent-reading.md)
 ---
 
 ## Log
 
 - 2027-01-01: X431 opened by the independent plan review of X387.
 - 2027-01-02: [Plan stopped](plan-report.md): no rule covers. When all treated people at risk had the event, the estimate itself lies too high (.063 at visit 3 in the example), and an allowance for variance does not repair that.
+- 2027-01-02: [independent reading](independent-reading.md): do not close. The stopped plan tried only the score part of X387's allowance. With the part from the follower count, 1,078 of 1,078 trial intervals cover.
