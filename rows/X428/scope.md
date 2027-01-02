@@ -1,10 +1,10 @@
 # X428: the clustered PAR and PAF when few responders decide a group
 
-Opened on 2027-01-01 from the [second reading of X424's plan](../X424/independent-plan-review-rev2.md).
+Opened on 2027-01-01 from the [second reading of X424's plan](https://github.com/esbraun/cleverly-beta-plans/blob/92424c8d4b9485fd06262dce9357f92331706a6f/rows/X424/independent-plan-review-rev2.md).
 
 **What is wrong.** On independent rows the interval of `par` and `paf` adds a variance for outcomes that few responders may have hidden. With cluster ids the code skips it (`inference/results.py:1133`), and nothing takes its place.
 
-**Size**, on cleverly-tmle `ab7b9df6` ([clustered.py](../X424/independent-plan-review/clustered.py), n 2,000, missing outcomes, ids for groups of four independent rows, 300 fits per law):
+**Size**, on cleverly-tmle `ab7b9df6` ([clustered.py](https://github.com/esbraun/cleverly-beta-plans/blob/92424c8d4b9485fd06262dce9357f92331706a6f/rows/X424/independent-plan-review/clustered.py), n 2,000, missing outcomes, ids for groups of four independent rows, 300 fits per law):
 
 | law | label | fits | PAR covers, no ids | PAR, ids | PAF, no ids | PAF, ids |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
