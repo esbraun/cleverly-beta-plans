@@ -1,6 +1,6 @@
 PRIORITY: fix study
 # X418 confirmation
-Place: Google. HOLD until independent review and declaration approval.
+Place: Google. The design is reviewed. HOLD until the reviewer sends the two pins.
 
 One 8-vCPU Spot VM, shard 1 of 1, 100 deterministic parts. About 9.27
 CPU-hours plus imports, allow 4 hours to delivery and 6 hours before expiry.
@@ -9,9 +9,8 @@ Only the assigned operator may add --launch after checking hold, fleet,
 ledger, budget and private settings. Wait for ready.txt. Use guide/study-vm.md.
 
 The smoke pin is codex/x413-repair d78172a3804af42e3e56025da46c99f4b563520c.
-Do not launch on that pin. Require the reviewed declaration to supply the
-pushed post-X413 pre-deletion library and plans branches and exact SHAs,
-unavailable at planning. Verify clean HEADs equal upstream and those SHAs.
+Do not launch on that pin. The reviewer sends the pins once the joined build
+of X413 is cleared, merged or not. The library must still hold the 628 floors. Verify clean HEADs equal upstream and those SHAs.
 Confirm both scripts match the declaration and the counts still exist.
 Ensure the declaration reserves the stream. Lean checkout, no canonical
 inputs or sparse additions. From the library root use locked Python 3.13
@@ -74,7 +73,7 @@ Operator merges exactly 0.gz through 99.gz once on verified downloads
     set -o pipefail
     gzip -dc "$O"/*.gz | python "$B/gate.py" merge >"$O.report"
 
-Require exit zero, 2412 rows and one decision. Publish all parts, timings,
+Require exit zero, 2412 rows, three counts of targets and one decision. Publish all parts, timings,
 pins, declaration, report and every failed target in the results review.
 Follow section 5. No tuning or automatic shipping.
 Scratch: O, log, report, temporary archives, downloads and private snapshots.

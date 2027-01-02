@@ -1,0 +1,40 @@
+dev.py 1000 draws asked, stopped by time at:
+1594
+(5, 'ltmle_cross_fitted', 20) rows unmarked 1754 of 3509 cover 0.940
+(5, 'ltmle_in_sample', 30) rows unmarked 2865 of 3520 cover 0.947
+(8, 'ltmle_cross_fitted', 30) rows unmarked 1979 of 3509 cover 0.944
+(20, 'ltmle_in_sample', 20) rows unmarked 2862 of 13686 cover 0.930
+(20, 'ltmle_in_sample', 30) rows unmarked 5720 of 13894 cover 0.943
+targets 61 lowest:
+0.899 of 159 unmarked, 318 draws, unmarked misses 0.050 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[always, relapse @ t=1]')
+0.899 of 159 unmarked, 318 draws, unmarked misses 0.050 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[first, relapse @ t=1]')
+0.899 of 159 unmarked, 318 draws, unmarked misses 0.050 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[never, relapse @ t=1]')
+0.899 of 159 unmarked, 318 draws, unmarked misses 0.050 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[rule, relapse @ t=1]')
+0.912 of 159 unmarked, 318 draws, unmarked misses 0.044 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[always, death @ t=1]')
+0.912 of 159 unmarked, 318 draws, unmarked misses 0.044 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[first, death @ t=1]')
+0.912 of 159 unmarked, 318 draws, unmarked misses 0.044 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[rule, death @ t=1]')
+0.912 of 160 unmarked, 319 draws, unmarked misses 0.044 of draws (5, 'ltmle_cross_fitted', 20, 'ey_regimen[never]')
+0.921 of 318 unmarked, 318 draws, unmarked misses 0.079 of draws (20, 'ltmle_in_sample', 30, 'cif_regimen[always, death @ t=1]')
+0.921 of 318 unmarked, 318 draws, unmarked misses 0.079 of draws (20, 'ltmle_in_sample', 30, 'cif_regimen[first, death @ t=1]')
+0.921 of 318 unmarked, 318 draws, unmarked misses 0.079 of draws (20, 'ltmle_in_sample', 30, 'cif_regimen[rule, death @ t=1]')
+0.924 of 289 unmarked, 319 draws, unmarked misses 0.069 of draws (8, 'ltmle_cross_fitted', 30, 'ey_regimen[adverse]')
+0.925 of 159 unmarked, 318 draws, unmarked misses 0.038 of draws (20, 'ltmle_in_sample', 20, 'ate_regimen[adverse vs never, relapse @ t=1]')
+0.925 of 159 unmarked, 318 draws, unmarked misses 0.038 of draws (20, 'ltmle_in_sample', 20, 'ate_regimen[always vs never, relapse @ t=1]')
+
+dev2.py: competing risks in sample, 20 equal clusters, fresh draws, stopped by time
+(20, 'ltmle_in_sample', 20) rows unmarked 21784 of 52182 cover 0.943
+targets 18 lowest:
+0.931 of 1210 unmarked, 1212 draws, unmarked misses 0.068 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[never, death @ t=1]')
+0.932 of 1210 unmarked, 1212 draws, unmarked misses 0.068 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[always, death @ t=1]')
+0.932 of 1210 unmarked, 1212 draws, unmarked misses 0.068 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[first, death @ t=1]')
+0.932 of 1210 unmarked, 1212 draws, unmarked misses 0.068 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[rule, death @ t=1]')
+0.932 of 1212 unmarked, 1212 draws, unmarked misses 0.068 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[adverse, death @ t=1]')
+0.940 of 1210 unmarked, 1212 draws, unmarked misses 0.060 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[always, relapse @ t=1]')
+0.940 of 1210 unmarked, 1212 draws, unmarked misses 0.060 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[first, relapse @ t=1]')
+0.940 of 1210 unmarked, 1212 draws, unmarked misses 0.060 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[rule, relapse @ t=1]')
+0.943 of 1210 unmarked, 1212 draws, unmarked misses 0.057 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[never, relapse @ t=1]')
+0.946 of 1210 unmarked, 1212 draws, unmarked misses 0.054 of draws (20, 'ltmle_in_sample', 20, 'ate_regimen[adverse vs never, death @ t=1]')
+0.946 of 1212 unmarked, 1212 draws, unmarked misses 0.054 of draws (20, 'ltmle_in_sample', 20, 'cif_regimen[adverse, relapse @ t=1]')
+0.948 of 1210 unmarked, 1212 draws, unmarked misses 0.052 of draws (20, 'ltmle_in_sample', 20, 'ate_regimen[always vs never, death @ t=1]')
+0.948 of 1210 unmarked, 1212 draws, unmarked misses 0.052 of draws (20, 'ltmle_in_sample', 20, 'ate_regimen[first vs never, death @ t=1]')
+0.948 of 1210 unmarked, 1212 draws, unmarked misses 0.052 of draws (20, 'ltmle_in_sample', 20, 'ate_regimen[rule vs never, death @ t=1]')

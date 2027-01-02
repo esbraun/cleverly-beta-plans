@@ -149,7 +149,8 @@ inclusive comparison and dropped split record. Each must fail its test.
 ## 5. One confirming study
 
 Commit and review the declaration before drawing. No existing committed
-summary pairs both overlap counts with silent coverage. Use the merged
+summary pairs both overlap counts with silent coverage. This plan, the three
+scripts and the two pins are the declaration. Use the reviewed
 X413 readers before X414 deletes metadata. No learner gate. No external
 comparator. Use exact law truths from tests/studies/few_cluster_longitudinal_designs.py:489-509
 and few_cluster_longitudinal_msm.py:164-201. The fitted algorithm stays fixed.
@@ -172,30 +173,37 @@ on the same rows. Silent means finite shown interval with no other caution
 and K >= L. Keep df marks. A missing overlap note does not become a caution.
 Report lost, withheld, shown, hits, silent, silent misses and verdict for
 each line. A missing effective count on a shown row, broken accounting or
-unexpected error stops the study. No shown interval fails that target.
+unexpected error stops the study.
 
-For n silent and m silent misses, n >= 1000 requires the one-sided exact
-95% lower coverage limit at least .87, beta quantile .05 with shapes n-m
-and m+1, zero for no hits. Below 1000 require m <= 80 (.04 of requests).
-This second gate bounds joint loss only. Call conditional coverage inconclusive.
-At 999,1000,2000 the last passing m is 80,112,234. Preserve this discontinuity.
+For n silent and m silent misses a target passes if m <= min(80, 16 + n // 10)
+(at most .04 of its 2000 requests) or if the one-sided exact 95% lower coverage limit is at least .87,
+beta quantile .05 with shapes n-m and m+1, zero for no hits. The first part
+bounds joint loss only. Call conditional coverage inconclusive when n < 1000.
+At 200,500,640,999,1000,2000 the last passing m is 36,66,80,112,112,234.
+A target without any silent interval at a line has nothing to judge there.
+Report it as not judged, never as a failure or a pass. Under 200 silent
+intervals it is judged and called sparse. The report counts the targets not
+judged, sparse and judged at each line, among designs with that many clusters. The reviewer reads both lists by name
+before a line is accepted, and says for each what hides it (withheld, lost or
+marked for another reason). A target that another caution marks in nearly every
+draw needs no cluster line. A target that is mostly withheld or lost is named on
+the evidence page as not studied.
 
-probes/gate.py size checks both sides of each boundary and rejects 150 misses
-in 999 or 1000, nominal substitution, dropped df and hidden overlap marks.
+probes/gate.py size checks both sides of each boundary and rejects 80 misses
+in 200, 150 in 999 or 1000, nominal substitution, dropped df and hidden overlap marks.
 These fixed controls have deterministic power one against their mutations.
 At true .85 the conditional gate rejects with probability .999708 at 1000
 and .999988 at 2000. At .90 it passes with .904592 and .994130 respectively.
 
-Sizing assumes independent draws, each size law at least .95 conditionally
-covered when silent per candidate and at least .01 chance of showing.
+Sizing assumes independent draws and each size law at least .95 conditionally
+covered when silent per candidate.
 Conditional on the silent indicators, misses are dominated by Binomial(n,.05).
-The maximum failure chance through 999 is .000019791 at 999 and from
-1000 to 2000 at most 2.66e-15 by enumeration. Add .99^2000 for no show.
-Union bound over all three readings and 804 targets gives at least .95226
+The largest failure chance over every n from 1 to 2000 is 7.5e-11.
+At coverage .94 it is 2.1e-7 and at .93 it is 5.9e-5 per target. A union
+bound over 804 targets gives one line at least .9998 at .94 and .953 at .93
 joint pass probability, without independence across targets. This is a
-design calculation, not a forecast. At .94 the short branch can fail with
-probability .00428 per target. Ten smoke targets had no show in six draws.
-Check availability in review. No SE calibration claim.
+design calculation, not a forecast. Ten smoke targets had no show in six draws.
+The review's 80 draws showed each of them at least twice. No SE calibration claim.
 
 Select the smallest candidate passing every target. Thus failure at 20
 with a clean 30 selects 30, failure at both requires a clean 40. Evaluate
@@ -257,9 +265,12 @@ limit validation to simulated routes. No X418 roadmap entry at BASE.
 
 ## 8. Order and owners
 
-X413 merges first, retaining every floor and its panel bootstrap convention.
-Recheck X385 positive-mass and X396 repeated-variance joins before freezing
-the study revision. Challenge this amendment and review the declaration and
+X413 retains every floor and its panel bootstrap convention. The study runs on
+X413's joined build once its review has cleared it, merged or not. Recheck the
+X385 positive-mass and X396 repeated-variance joins before freezing that
+revision. If a later commit changes an interval or another caution of these
+panels before X413 merges, the reviewer decides on a fresh run. X414's cut
+waits for both, X413's merge and the accepted result. Challenge this amendment and review the declaration and
 runner brief before launch. Keep the result and independent reading together.
 
 X414 finding 3 supersedes its plan:34. Other cleanup can proceed. Only after
