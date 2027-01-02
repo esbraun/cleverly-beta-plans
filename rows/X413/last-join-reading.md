@@ -7,12 +7,24 @@ The repairs are in the library branch `codex/x413-texts`.
 | `888600cb85` | the long texts |
 | `4a4ef54be6` | the four majors and three minors of the last join |
 | `b3e2845d9b` | a fifth fault, found while testing the repair |
+| `b00451381a` | four findings of the reading of `b3e2845d9b` |
 
 The fifth fault: with two or more splits the report counts the rows of an arm or a plan after pooling, and no single split holds that `few_rows` finding. `contrast()`, `ratio()` and the restricted means, computed in each split, lost it. They now read it from the reported means. No figure moves.
 
 Two checks asked for before the merge. A restored ratio keeps the counts of both means in either order. A longitudinal fit always reports its means, so finding 2 has no route there.
 
-Near tests at `b3e2845d9b`: 7,337 passed. The 143 failures and 16 errors are all absent study files of a lean checkout.
+The reading of `b3e2845d9b` found 0 blockers, 2 majors and 2 minors. All are repaired in `b00451381a`.
+
+- Major: any finding read after pooling passed to the contrast, so a `few_events` of one split in three went past the half rule. Only row counts pass now.
+- Major, older: a withheld point-treatment mean got no arm count, so its contrasts had none either.
+- Minor, older: a restored difference could show one count twice, by the order of its inputs.
+- Minor: the longitudinal test accepted a wrong count.
+
+No figure changed: 1,068 records are equal to the byte with the commit before.
+
+Near tests at `b00451381a`: 5,186 passed, 2 failed on absent study files. Static tests: 12,549 passed, 15 failed on absent files of a lean checkout.
+
+One thing is left as it is. A contrast that names a mean and gives it slope zero still inherits the findings of that mean.
 
 ## The last join, read at `380891defd`
 
