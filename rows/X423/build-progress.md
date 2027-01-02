@@ -1,14 +1,18 @@
-Fri Jan  1 22:29:19 UTC 2027 — Started. Next clone and refresh anchors.
-Fri Jan  1 22:51:50 UTC 2027
-Recovering artifacts after the original terminal disconnected during step 8.
-Fri Jan  1 22:53:51 UTC 2027 step 0 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 Recovered rev 2. Next red cases.
-Fri Jan  1 22:54:01 UTC 2027 step 1 8837 bytes 30ed6163f41479aeaf45558214f70e15b22ba0c27a61475562ea38baad19469f Recovered 12 BASE failures. Next source changes.
-Fri Jan  1 22:54:03 UTC 2027 step 2 44023 bytes 59c4b65ac06ad4f7ff9c4ac73c47d3e764c8e39eef15330a4773b8f0be659f48 Recovered source changes. Next controls.
-Fri Jan  1 22:55:08 UTC 2027 step 3 54855 bytes af3b74860d58cf004c4706bcbc28d705a90f02bfe79c6a36d8052b9054b115c1 Recovered controls, 24 prior mutations. Next restore positive-route evidence.
-Fri Jan  1 22:56:14 UTC 2027 step 4 54855 bytes af3b74860d58cf004c4706bcbc28d705a90f02bfe79c6a36d8052b9054b115c1 Recovered positive route checkpoint. Next second paths.
-Fri Jan  1 22:56:15 UTC 2027 step 5 54855 bytes af3b74860d58cf004c4706bcbc28d705a90f02bfe79c6a36d8052b9054b115c1 Recovered second path checkpoint. Next inventory.
-Fri Jan  1 22:56:15 UTC 2027 step 6 54855 bytes af3b74860d58cf004c4706bcbc28d705a90f02bfe79c6a36d8052b9054b115c1 Recovered audit checkpoint. Next documentation.
-Fri Jan  1 22:56:28 UTC 2027 step 7 75052 bytes 7291e14433aa3b548ecf771d72a190522db1171b259ff5fd8bcea259e449531b Recovered docs. Next finish static, types and near tests.
-Fri Jan  1 23:06:50 UTC 2027 step 8 underway. Static 12412 passed, one lean skip and two absent study inputs. Types and Ruff passed. All 37 digests, 24 mutations and 13 replay checks reproduced. Next finish nearby modules and compare failures.
-Fri Jan  1 23:15:44 UTC 2027 step 8 repair. A shared arm-column mutation had two anchors. BASE passed. Consolidated the condition and left the test intact. First 12 modules passed 725 cases. Next clean rerun of the remaining seven, final static and related tests.
-Fri Jan  1 23:29:32 UTC 2027 step 8 75554 bytes 0d8ef99396c674b36b148c1e0447db23f3824f8fe8467c0418435c93f1519374 Verification complete. 41 of 43 selected modules finished. Two partial modules listed in runner-brief-unit.md. Next independent review and remaining checks on Google.
+2027-01-02 UTC. Recovered times before step 8 are approximate from shell output.
+01:06:45 Started, pinned both lean worktrees. Next audit.
+01:11:10 Step 0 BASE matches X423 review, four repair anchors verified. Next tests.
+01:12:08 Step 1 BASE 16 red, four arm checks green. Next code.
+01:12:50 Step 2 Both walks and hazard metric fixed. 20 passed. Next mutations.
+01:13:31 Step 3 Nine mutants detected and removed. Next bytes.
+01:15:00 Step 4 53 equal outputs with fixed provenance clock. Next replay.
+01:16:10 Step 5 58 supported replay cases passed. Next registration check.
+01:17:03 Step 6 Five matches unchanged. No study. Next docs.
+01:18:26 Step 7 References and release note updated. Docs impact passed. Next static and runtime.
+01:21:25 Shell isolation lost access to first copy. Restore pinned files, verify hashes, rerun checks.
+01:23:17 UTC restored patch hashes for steps 0-7 match. Next regenerate evidence and finish step 8.
+2027-01-02T01:26:39Z 53 byte and warning pairs identical again. Step 8 running.
+2027-01-02T01:32:56Z Step 8 refreshed reported-curve mutation anchor. Rerun this node separately after collection.
+2027-01-02T01:33:58Z Static 12414 passed, 1 skip, 2 missing longitudinal rows on both trees. Mypy 418 and Ruff clean. Running 22 nearest files and guards.
+2027-01-02T01:38:55Z Step 8 refreshed mutation anchor passes both variants. Original reported case passed on BASE. Derivative pairs also identical. Remaining guards, hazard and four-file exit run.
+2027-01-02T01:40:15Z All 204 direct hazard tests and 516 selected guard cases passed. Final four requested files running. Next preserve final output and hashes.
+2027-01-02T01:44:16Z Step 8 complete. Final 326 passed and X410 xfailed. Report and hashes ready. Next retain both trees and this shell for retrieval.
