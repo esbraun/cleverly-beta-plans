@@ -1,0 +1,21 @@
+tracked modules 882 available manifests 264 with module index 257
+tests/studies/_learned_rule_fold_covariance_law.py 688 result.contrast(difference, [VALUE, name]) 2
+tests/studies/_learner_assessment_longitudinal_cells.py 437 result.contrast(lambda v: float(v[0] - v[1]), ['ey_regimen[always]', 'ey_regimen[never]']) 1
+tests/studies/canonical_mtp_policy_variance.py 469 law_b.contrast(self.plan) 4
+tests/studies/continuous_survival_early_interval.py 247 ContinuousSurvivalTMLE(times, restricted_horizons=times, arms=base.ARMS, reference=base.REFERENCE, causes=base.CAUSES, cross_fit=True, n_folds=N_FOLDS, learner_folds 1
+tests/studies/continuous_survival_functionals.py 167 ContinuousSurvivalTMLE(law.TIMES, restricted_horizons=(TAU,) if restricted else (), arms=law.ARMS, reference=law.REFERENCE, causes=law.CAUSES, cross_fit=True, n_fold 1
+tests/studies/correlated_contrast_interval.py 495 x334_gates.contrast(cell, rows, requested, STUDY) 3
+tests/studies/cumulative_bound_omission.py 405 result.contrast(lambda value: value[0] - value[1], [names['always'], names['never']], name='contrast') 2
+tests/studies/full_refit_bootstrap_properties.py 324 result.rmst('always', RMST_HORIZON, versus=versus) 1
+tests/studies/full_refit_bootstrap_properties.py 329 result.rmst('always', RMST_HORIZON) 1
+tests/studies/learner_assessment_longitudinal.py 544 result.contrast(lambda v: float(v[0] - v[1]), ['ey_regimen[always]', 'ey_regimen[never]']) 1
+tests/studies/long_horizon_primary.py 240 result.contrast(lambda values: float(values[0] - values[1]), [mean_name(first), mean_name(second)], name=contrast_name(first, second), gradient=lambda values: np.arr 5
+tests/studies/msm_cumulative_bound.py 804 plans.contrast(lambda v: v[0] - v[1], [left, right], gradient=lambda v: np.array([1.0, -1.0])) 1
+tests/studies/mtp_boundaries_properties.py 443 common.contrast(plan) 4
+tests/studies/mtp_boundaries_properties.py 360 common.contrast(self.plan) 4
+tests/studies/point_survival_properties.py 313 result.rmst('arm1', 5, versus='arm0') 6
+tests/studies/working_model_few_events_law.py 486 result.contrast(lambda value: float(value[0] - value[1]), group, gradient=lambda value: np.array([1.0, -1.0])) 1
+tests/studies/x334_gates.py 438 contrast(spec.label, frames[0][-1], spec.count, record) 3
+tests/studies/x334_gates.py 720 contrast(spec.label, block, spec.count, record) 3
+Counter({'contrast': 13, 'rmst': 3, 'restricted_horizons': 2}) linked manifests 25
+After call review: 0 identified affected studies. CPU seconds 9.017253623

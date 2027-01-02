@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Reserve sampling noise for groups without responders in the PAR and PAF of independent rows](scope.md)
-status: joined with X428, join waiting for independent review; statistical
+status: join read and clear, results pages in correction; statistical
 owner: local builds (build)
-next: read the [join](join-main-report.md) at 28ede929, above all which rule acts first where X385, X426, X428 and X433 meet, then results pages and the pull request after X428
+next: correct the [results pages](results-pages-reading.md), then the pull request after X428
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: read the [join](join-main-report.md) at 28ede929, above all which rule act
 - 2027-01-02: [Build reviewed](independent-build-review.md): clear, no change to the library. Cell 2 keeps 4,800 fits, because 2,948 more smoke fits cover .959 on the empty ones. The driver now keeps a draw without an interval and counts it against its gate (a0147fe7).
 - 2027-01-02: [Study read](study-reading.md): all 18 gates clear, no interval missing.
 - 2027-01-02: [Joined](join-main-report.md) with X428 and main: 19,200 smoke limits equal before and after, 18 gates come out again, 63 mutations caught. The evidence files of the join were lost, so the reviewer checks the order of the rules with fits of their own.
+- 2027-01-02: The join at 28ede929 is read and clear: in 21 own fits every interval carries exactly one allowance. The [reading of the pages](results-pages-reading.md) confirms every number and asks for one sentence and a stricter scoring test.
