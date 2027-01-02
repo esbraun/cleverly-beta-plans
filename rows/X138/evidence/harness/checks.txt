@@ -1,0 +1,20 @@
+pytest -q tests/unit/test_{cost_forms,planned_fits_cost,cost_warning}.py
+87 passed, 60 warnings in 71.57s (0:01:11)
+CLEVERLY_TEST_TIER=static pytest -q tests/unit
+SKIPPED [1] tests/unit/test_lean_checkout.py:74: a lean checkout cannot measure the files it leaves out
+FAILED tests/unit/test_lean_checkout.py::test_an_unanswered_question_is_refused
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+3 failed, 12476 passed, 1 skipped in 213.17s (0:03:33)
+tmle external temporary directory rerun
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 1 passed in 18.66s
+base external temporary directory rerun
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 1 passed in 18.66s
+ruff check . / ruff format --check . / mypy
+All checks passed!
+4165 files already formatted
+Success: no issues found in 418 source files

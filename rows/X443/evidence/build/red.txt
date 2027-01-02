@@ -1,0 +1,68 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________ test_tiny_spacing_preserves_the_level_interval[1e-90] _____________
+tests/unit/test_level_bound.py:648: in test_tiny_spacing_preserves_the_level_interval
+    check(result["rmst_regimen[mix vs fixed @ t=2]"], -1, d)
+tests/unit/test_level_bound.py:631: in check
+    np.testing.assert_allclose(
+E   AssertionError: 
+E   Not equal to tolerance rtol=2e-12, atol=1e-14
+E   
+E   inf location mismatch:
+E    ACTUAL: array([-1.500000e-01,  2.384355e-02,  5.964224e-05, -1.627358e-02,
+E                    inf, -2.001016e-01, -1.032675e-01])
+E    DESIRED: array([-1.500000e-01,  2.384355e-02,  5.964224e-05, -1.627358e-02,
+E           1.571240e+02, -2.004644e-01, -1.029048e-01])
+____________ test_tiny_spacing_preserves_the_level_interval[1e-150] ____________
+tests/unit/test_level_bound.py:645: in test_tiny_spacing_preserves_the_level_interval
+    fresh = at(d)
+            ^^^^^
+tests/unit/test_level_bound.py:614: in at
+    return engine(2 * d, bootstrap).fit(replace(unit.data, time_grid=(d, 2 * d)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_settled.py:337: in wrapper
+    return method(own, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_warnings.py:424: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_keeping.py:259: in fit
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/learners/_threads.py:552: in carried
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/_cost_check.py:441: in wrapper
+    return fit(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10450: in fit
+    return state.estimator._fit_preflighted(state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:10918: in _fit_preflighted
+    result = self._with_restricted(result)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/longitudinal/estimator.py:13272: in _with_restricted
+    estimate = result._linear(
+src/cleverly/longitudinal/estimator.py:3767: in _linear
+    derived = linear_functional(
+src/cleverly/inference/results.py:3330: in linear_functional
+    return smooth_contrast(
+src/cleverly/inference/results.py:1454: in smooth_contrast
+    estimate = make_estimate(
+src/cleverly/inference/influence.py:6392: in make_estimate
+    return ParameterEstimate(
+<string>:75: in __init__
+    ???
+src/cleverly/inference/influence.py:3047: in __post_init__
+    object.__setattr__(self, "acceleration", self._acceleration())
+                                             ^^^^^^^^^^^^^^^^^^^^
+src/cleverly/inference/influence.py:3452: in _acceleration
+    return curve_acceleration(curve, rows=rows, centered=centered)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cleverly/inference/influence.py:1929: in curve_acceleration
+    return float(np.sum(values**3) / (6.0 * second**1.5))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeWarning: invalid value encountered in scalar divide
+FAILED tests/unit/test_level_bound.py::test_tiny_spacing_preserves_the_level_interval[1e-90]
+FAILED tests/unit/test_level_bound.py::test_tiny_spacing_preserves_the_level_interval[1e-150]
+2 failed, 79 deselected, 6 warnings in 3.99s

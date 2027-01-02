@@ -1,0 +1,13 @@
+Start Sat Jan  2 13:28:56 UTC 2027. Next: clone.
+- 2027-01-02T13:32:22Z Step 0. BASE verified. Mask at 3426, signed matching at 1582. Review adopted. Next red tests.
+- 2027-01-02T13:33:02Z Step 1. Both tiny spacings red on unmodified source. Next scale local curve.
+- 2027-01-02T13:33:11Z Step 2. Applied guarded binary shift only to local moment inputs. Next guard and mutation checks.
+- 2027-01-02T13:34:51Z Step 3. Both mutations killed, 3 passed restored. Existing controls running in controls.log. Next BASE comparison.
+- 2027-01-02T13:35:35Z Step 4. 554 records and warning lists matched. 53 controls passed. Next option checks.
+- 2027-01-02T13:37:35Z Step 5. Point and panel options checked. 352 more records matched BASE. Repeated panel refuses bootstrap as designed. Next study disposition.
+- 2027-01-02T13:37:40Z Step 6. No study, screen, registered draw or runner brief per reviewed §5. No identified registered cell moves. Next documentation.
+- 2027-01-02T13:38:25Z Step 7. Inference guidance and next release updated. Impact PASS. Offline docs build running. Next static, lint, types, route and memory tests.
+- 2027-01-02T13:39:23Z Step 8 running. See static.log, types.log, docs2.log and routes.log. Excluded registered family test. Next check failures against BASE.
+- 2027-01-02T13:42:33Z Ruff and mypy passed. Static tier and route checks in progress. Next verify summaries.
+- 2027-01-02T13:49:22Z 12477 static passes. Two ledger failures reproduced on BASE. Next compare offline Sphinx references and finish routes.
+- 2027-01-02T13:52:57Z Step 8. 1278 route passes. Static missing rows and 623 offline references matched BASE. Report complete. Next retain shell and artifacts for retrieval.
