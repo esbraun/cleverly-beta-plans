@@ -30,3 +30,12 @@ The battery now uses .75 on both sides, where it used .75 times $\sqrt{368/320}$
 - Ordered C-TMLE first seemed to pick another candidate after the rows were added. The cause is its inner split, which is drawn again for another number of rows. With matched inner folds it picks the same candidate on 6 samples under each of three rules ([ctmle_folds.py](independent-review/ctmle_folds.py)). The plan excludes changed splits.
 - The three longitudinal contexts always cover the whole panel, so their share needs no repair.
 - 863 tests of the changed modules and the invariance battery pass, and 12,509 of the static tier. The one expected failure left is X410's.
+
+## Second repair, read on 2027-01-02 at `ef9b5955`
+
+**Verdict: clear.** 0 blockers, 0 majors, 0 minors. This closes the reading of the repair above, which found two older faults.
+
+- **Step length of a joint rule.** The information matrix of a fold scales with the same factor as its score, so the unit direction scales with the inverse of its square root. The build divides by exactly that, for the one-step and the bounded walk. With it, the working model targeted inside each fold now moves by 1e-12 standard errors or less, and takes the same number of steps. "What is left" above was therefore wrong to call .003 the resolution of the walk.
+- **The first metric of a hazard walk.** The second moments and the test for unit weights now read the positive rows with weights of mean one over them. Only the metric reads the shortened curves; the stored curves keep every row.
+- **The looser tolerance of one test** (1e-4 relative, for the remaining ratio after 100 steps) is right. The ratio at the last step is what remains after many steps, and the same case holds the threshold to 1e-7 and the estimate to 1e-6 standard errors.
+- Joined with X429 and X432, 1,249 tests of the changed modules pass, and 12,514 of the static tier. The one expected failure is X410's.
