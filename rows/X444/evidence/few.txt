@@ -1,8 +1,0 @@
-IPSI: 150 samples, truth 0.6037, mean 0.6017, SD 0.0547, mean SE 0.0573, df 22.0, shown 150, covered 141
-LTMLE: 150 samples, truth 0.6037, mean 0.6019, SD 0.0543, mean SE 0.0573, df 22.0, shown 150, covered 141
-IPSI: 150 samples, truth 0.6037, mean 0.6036, SD 0.0643, mean SE 0.0574, df 22.0, shown 150, covered 134
-LTMLE: 150 samples, truth 0.6037, mean 0.6038, SD 0.0642, mean SE 0.0572, df 22.0, shown 150, covered 133
-IPSI: 150 samples, truth 0.6037, mean 0.6031, SD 0.0636, mean SE 0.0546, df 22.0, shown 150, covered 135
-LTMLE: 150 samples, truth 0.6037, mean 0.6034, SD 0.0629, mean SE 0.0541, df 22.0, shown 150, covered 134
-IPSI: 150 samples, truth 0.6037, mean 0.6035, SD 0.0645, mean SE 0.0557, df 22.0, shown 150, covered 135
-LTMLE: 150 samples, truth 0.6037, mean 0.6041, SD 0.0637, mean SE 0.0552, df 22.0, shown 150, covered 135
