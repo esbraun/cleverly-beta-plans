@@ -1,0 +1,39 @@
+registered 253
+ctmle_derivative reporting 2 3600 0 0
+tmle_mar gated 21 33200 2 2
+  binary_mar_observational/ey0 binary_mar_observational/ey1 ate__correctly_specified ate__noise_control ate__shrunken_se_control both_correct mechanisms_correct observation_wrong outcome_correct treatment_wrong ate__complete_case_control ate__declared alternative n_2000 n_500 n_8000 empirical_sd reported_se ate__targeted ate__untargeted sharp_null
+tmle_mar_arm_indexed_cvtmle reporting 53 84000 5 9
+tmle_mar_attributable gated 20 32000 10 10
+  binary_mar_attributable/ey0 binary_mar_attributable_clustered/ey0 binary_mar_attributable_cvtmle/ey0 binary_mar_attributable_weighted/ey0 three_arm_mar_attributable/ey[high] three_arm_mar_attributable/ey[low] three_arm_mar_attributable/ey[mid] three_arm_mar_attributable_cvtmle/ey[high] three_arm_mar_attributable_cvtmle/ey[low] three_arm_mar_attributable_cvtmle/ey[mid] attributable_binary__pointwise_joint_control attributable_binary__simultaneous_band attributable_binary_cvtmle__pointwise_joint_control attributable_binary_cvtmle__simultaneous_band attributable_clustered__pointwise_joint_control attributable_clustered__simultaneous_band attributable_three_arm__pointwise_joint_control attributable_three_arm__simultaneous_band attributable_weighted__pointwise_joint_control attributable_weighted__simultaneous_band
+tmle_cde gated 40 150400 4 4
+  binary_cde_z0_mar/ey0 binary_cde_z0_mar/ey1 binary_cde_z1_mar/ey0 binary_cde_z1_mar/ey1 z0__all_correct z0__intermediate_wrong z0__mechanisms_correct z0__observation_wrong z0__outcome_correct z0__treatment_wrong z1__all_correct z1__intermediate_wrong z1__mechanisms_correct z1__observation_wrong z1__outcome_correct z1__treatment_wrong z0__correctly_specified z0__noise_control z0__shrunken_se_control z1__correctly_specified z1__noise_control z1__shrunken_se_control z0__alternative z1__alternative z0__n_2000 z0__n_500 z0__n_8000 z1__n_2000 z1__n_500 z1__n_8000 z0__empirical_sd z0__reported_se z1__empirical_sd z1__reported_se z0__targeted z0__untargeted z1__targeted z1__untargeted z0__sharp_null z1__sharp_null
+drtmle_mar gated 16 25200 2 2
+  binary_mar_randomized/ey0 binary_mar_randomized/ey1 both_correct both_wrong observation_drift outcome_drift five_reduction_cycle__closed_score five_reduction_cycle__initial_score_control ate__correctly_specified ate__noise_control ate__shrunken_se_control n_2000 n_500 n_8000 empirical_sd reported_se
+drtmle_mar_multi_arm reporting 25 36400 3 3
+drtmle_composite reporting 46 59600 7 7
+composite_tmle_targets reporting 167 1554400 5 25
+small_sample_wald reporting 2 4000 0 0
+in_sample_design_width gated 5 100000 0 2
+  missing_2k__ey0 missing_2k__ey1 missing_2k missing_2k__correctly_specified missing_2k
+drtmle_one_wrong reporting 3 3000 0 2
+drtmle_oat_per_arm_strata_missing reporting 39 34400 5 7
+default_bands reporting 4 9600 0 0
+X426 96 16000
+0 ['ey0', 'ey1']
+1 ['ey0', 'ey1']
+2 ['ey0', 'ey1']
+3 ['ey0', 'ey1']
+4 ['ey0', 'ey1']
+5 []
+6 []
+7 []
+8 ['ey0', 'ey1']
+9 ['ey0', 'ey1']
+10 ['ey0', 'ey1']
+11 ['ey0', 'ey1']
+12 ['ey0', 'ey1']
+13 ['ey0', 'ey1']
+14 ['ey0', 'ey1']
+15 ['ey0', 'ey1']
+X428 34 PAR PAF only
+X433 14 4800 ('par', 'paf')
