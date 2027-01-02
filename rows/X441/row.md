@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Cover the risk of one arm when nobody in a small high-risk group responds](scope.md)
-status: built, review clear, study handed over; statistical
+status: built, study read, clear; statistical
 owner: local builds (build)
-next: run the study on codex/x441 at 9bad9410, then read it
+next: pull request after cleverly-tmle PR 1424, with the results pages
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: run the study on codex/x441 at 9bad9410, then read it
 - 2027-01-02: Built on the join of X433. Eight mutations are caught, and 274 compared records show no unintended difference.
 - 2027-01-02: [Build report](build-report.md): on main with X426, X428 and X433. 636 nearest tests pass. The study has 88,000 fits, about 11 CPU-hours.
 - 2027-01-02: [Independent review of build and study](independent-build-review.md): clear, no findings. The study was handed over on 9bad9410.
+- 2027-01-02: [Reading of the study](study-reading.md): all six decisions clear. The treated risk covers 94.0% to 96.9% in the five cells, and the old rule 89.4% in the first.
