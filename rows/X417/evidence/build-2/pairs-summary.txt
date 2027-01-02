@@ -1,5 +1,0 @@
-new withholding ['single_precision_lines', []] msm_regimen[a]
-new withholding ['single_precision_lines', []] msm_regimen[ag]
-new withholding ['single_precision_lines', []] msm_regimen[ax]
-new withholding ['single_precision_lines', []] msm_regimen[agx]
-Counter({'identical': 188, 'pairs': 44, 'identical fits': 43, 'newly withheld': 4, 'warning changes': 1})

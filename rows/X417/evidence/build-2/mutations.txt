@@ -1,6 +1,0 @@
-single_precision_lines failed as expected
-single_precision_lines passed after restoration
-rare_claims failed as expected
-rare_claims passed after restoration
-part_scale failed as expected
-part_scale passed after restoration
