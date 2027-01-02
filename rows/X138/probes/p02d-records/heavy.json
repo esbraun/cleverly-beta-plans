@@ -1,0 +1,324 @@
+{
+ "heavy_s": 60.0,
+ "estimate": "attempt 4 grid and A2 development",
+ "heavy_grid": [
+  {
+   "cell": "grid|90k|random_forest|regression|continuous|n90000|s0-0-0-106|pi-|L-|k1",
+   "est_s": 1758.4,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|continuous|n30000|s0-0-0-355|pi-|L-|k1",
+   "est_s": 1577.9,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|regression|mixed|n90000|s285-0-0-70|pi-|L-|k1",
+   "est_s": 1521.4,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|regression|coded|n90000|s0-106-0-0|pi-|L-|k1",
+   "est_s": 588.1,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|classification|continuous|n90000|s0-0-0-355|pi0.5|L-|k1",
+   "est_s": 568.7,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|coded|n30000|s0-355-0-0|pi-|L-|k1",
+   "est_s": 566.9,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|prev|random_forest|classification|continuous|n90000|s0-0-0-106|pi0.02|L-|k1",
+   "est_s": 475.6,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|continuous|n30000|s0-0-0-106|pi-|L-|k1",
+   "est_s": 461.0,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|regression|mixed|n90000|s85-0-0-21|pi-|L-|k1",
+   "est_s": 435.9,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|prev|random_forest|classification|continuous|n90000|s0-0-0-106|pi0.05|L-|k1",
+   "est_s": 409.4,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|mixed|n30000|s285-0-0-70|pi-|L-|k1",
+   "est_s": 400.7,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|continuous|n10000|s0-0-0-355|pi-|L-|k1",
+   "est_s": 399.4,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|interior|random_forest|regression|q0.75|n10000|s89-0-0-266|pi-|L-|k1",
+   "est_s": 320.5,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|classification|continuous|n90000|s0-0-0-106|pi0.5|L-|k1",
+   "est_s": 279.7,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|mid|random_forest|regression|mid|n90000|s0-0-24-0|pi-|L64|k1",
+   "est_s": 241.0,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|interior|random_forest|regression|q0.5|n10000|s177-0-0-178|pi-|L-|k1",
+   "est_s": 235.9,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|interior|random_forest|regression|thirds|n10000|s118-118-0-119|pi-|L-|k1",
+   "est_s": 217.7,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|regression|continuous|n90000|s0-0-0-12|pi-|L-|k1",
+   "est_s": 204.1,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|binary|n30000|s355-0-0-0|pi-|L-|k1",
+   "est_s": 199.8,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|regression|binary|n90000|s106-0-0-0|pi-|L-|k1",
+   "est_s": 189.5,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|coded|n30000|s0-106-0-0|pi-|L-|k1",
+   "est_s": 170.7,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|continuous|n5000|s0-0-0-355|pi-|L-|k1",
+   "est_s": 168.7,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|coded|n10000|s0-355-0-0|pi-|L-|k1",
+   "est_s": 162.5,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|mid|random_forest|regression|mid|n21000|s0-0-80-0|pi-|L192|k1",
+   "est_s": 154.9,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|mid|random_forest|regression|mid|n21000|s0-0-80-0|pi-|L48|k1",
+   "est_s": 154.9,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|interior|random_forest|regression|q0.25|n10000|s266-0-0-89|pi-|L-|k1",
+   "est_s": 151.7,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|classification|continuous|n30000|s0-0-0-355|pi0.5|L-|k1",
+   "est_s": 147.3,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|classification|mixed|n90000|s285-0-0-70|pi0.5|L-|k1",
+   "est_s": 143.1,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|classification|coded|n90000|s0-355-0-0|pi0.5|L-|k1",
+   "est_s": 130.5,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|prev|random_forest|classification|continuous|n30000|s0-0-0-106|pi0.02|L-|k1",
+   "est_s": 128.4,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|continuous|n10000|s0-0-0-106|pi-|L-|k1",
+   "est_s": 119.2,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|mixed|n30000|s85-0-0-21|pi-|L-|k1",
+   "est_s": 115.5,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|regression|mixed|n90000|s6-0-0-6|pi-|L-|k1",
+   "est_s": 115.1,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|prev|random_forest|classification|continuous|n30000|s0-0-0-106|pi0.05|L-|k1",
+   "est_s": 107.1,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|mixed|n10000|s285-0-0-70|pi-|L-|k1",
+   "est_s": 102.2,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|interior|random_forest|regression|q0.75|n10000|s26-0-0-80|pi-|L-|k1",
+   "est_s": 97.0,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|mid|random_forest|regression|mid|n10000|s0-0-106-0|pi-|L200|k1",
+   "est_s": 96.2,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|mid|random_forest|regression|mid|n10000|s0-0-106-0|pi-|L64|k1",
+   "est_s": 80.5,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|classification|continuous|n90000|s0-0-0-12|pi0.5|L-|k1",
+   "est_s": 75.4,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|classification|continuous|n30000|s0-0-0-106|pi0.5|L-|k1",
+   "est_s": 74.5,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|classification|mixed|n90000|s85-0-0-21|pi0.5|L-|k1",
+   "est_s": 73.2,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|core|random_forest|regression|coded|n5000|s0-355-0-0|pi-|L-|k1",
+   "est_s": 72.9,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|90k|random_forest|classification|coded|n90000|s0-106-0-0|pi0.5|L-|k1",
+   "est_s": 70.2,
+   "block": 2,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|prev|random_forest|classification|coded|n90000|s0-106-0-0|pi0.05|L-|k1",
+   "est_s": 66.5,
+   "block": 1,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|mid|random_forest|classification|mid|n90000|s0-0-24-0|pi0.5|L64|k1",
+   "est_s": 63.1,
+   "block": 3,
+   "trim_item": null
+  },
+  {
+   "cell": "grid|prev|random_forest|classification|coded|n90000|s0-106-0-0|pi0.02|L-|k1",
+   "est_s": 56.7,
+   "block": 3,
+   "trim_item": null
+  }
+ ],
+ "heavy_sealed_file": [
+  {
+   "cell": "sealed|sealed|random_forest|regression|sealed|n15301|s16-20-12-112|pi-|L200|k1",
+   "est_s": 238.3,
+   "measured": 3
+  },
+  {
+   "cell": "sealed|sealed|random_forest|regression|sealed|n18401|s0-0-48-0|pi-|L128|k1",
+   "est_s": 80.7,
+   "measured": 3
+  },
+  {
+   "cell": "sealed|sealed|random_forest|regression|sealed|n18401|s0-0-48-0|pi-|L255|k1",
+   "est_s": 80.7,
+   "measured": 3
+  },
+  {
+   "cell": "sealed|sealed|random_forest|regression|sealed|n18401|s0-0-48-0|pi-|L33|k1",
+   "est_s": 80.7,
+   "measured": 3
+  },
+  {
+   "cell": "sealed|sealed|random_forest|regression|sealed|n27001|s40-40-16-24|pi-|L64|k1",
+   "est_s": 202.0,
+   "measured": 3
+  },
+  {
+   "cell": "sealed|sealed|random_forest|regression|sealed|n42001|s0-10-0-32|pi-|L-|k1",
+   "est_s": 221.6,
+   "measured": 3
+  },
+  {
+   "cell": "sealed|sealed|random_forest|regression|sealed|n60001|s0-0-24-0|pi-|L96|k1",
+   "est_s": 153.6,
+   "measured": 3
+  },
+  {
+   "cell": "sealed|threadcheck|random_forest|regression|sealed|n15301|s16-20-12-112|pi-|L200|k4",
+   "est_s": 238.3,
+   "measured": 3
+  }
+ ]
+}
