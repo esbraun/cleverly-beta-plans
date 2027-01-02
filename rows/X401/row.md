@@ -3,7 +3,7 @@ priority: S2
 title: [Withhold the interval of a working-model coefficient that reads a visit without an event](scope.md)
 status: built, reviewed and repaired; statistical
 owner: local builds (build)
-next: join cleverly-tmle main once X417 (PR 1420) is merged, then open the pull request from claude/project-thread-0cqvqd
+next: merge cleverly-tmle PR 1422 when its full CI run is green, then close
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: join cleverly-tmle main once X417 (PR 1420) is merged, then open the pull 
 - 2027-01-02: independent reading of b403ec48: 1 major and 2 minors, in wording and one test, repaired at 910388d7. The IPSI note named everyone at risk where it meant people still following the plan. No status or number changes.
 - 2027-01-02: this row's pull request also carries the release paragraph of X439 (cleverly-tmle PR 1418), already on the branch, which was left out to save a CI run.
 - 2027-01-02: joined with main 902f7b9c (X385) at 97714186: one conflict, in `smooth_contrast`. An independent reading of the join is clear, with one minor: no test guarded that line. Added at d0b9abc6.
+- 2027-01-02: cleverly-tmle PR 1422 opened at 6a0156fb, joined with main 23fa09e1 (X417, X439, X403).

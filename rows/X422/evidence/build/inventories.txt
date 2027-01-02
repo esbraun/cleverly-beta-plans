@@ -1,6 +1,0 @@
-     12 term not in glossary: 'meta-estimator' [ref.term]
-     76 term not in glossary: 'numpy:array_like' [ref.term]
-      3 term not in glossary: 'python:iterable' [ref.term]
-    250 term not in glossary: 'python:sequence' [ref.term]
-     12 undefined label: 'metadata_routing' [ref.ref]
-    273 undefined label: 'python:bltin-boolean-values' [ref.ref]

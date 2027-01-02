@@ -16,7 +16,7 @@ The plan's table says that an excluded arm "replaced ate with multi-arm keys". I
 
 The same happens with five folds. `CTMLE` gives the same number under a withheld status. No row with weight has the arm, so the number is the outcome model's guess. The ratio and the difference with arm 0 are shown too. `LTMLE` already refuses this case, with a clear message.
 
-It is worse than S3 and must not wait for this row, so it is now [X437](../X437/scope.md). Take it out of this plan. Its repair is a refusal that names the arm. The plan's own repair (give the excluded rows the code of another arm and drop the arm) would change what the user asked for, and it stores codes that are not the data's.
+It is worse than S3 and must not wait for this row, so it is now X437. Take it out of this plan. Its repair is a refusal that names the arm. The plan's own repair (give the excluded rows the code of another arm and drop the arm) would change what the user asked for, and it stores codes that are not the data's.
 
 ## Major 2. The build is far larger than the fault
 

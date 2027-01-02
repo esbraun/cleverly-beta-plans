@@ -1,7 +1,0 @@
-Selected probe results transcribed from the first shell
-TMLE CTMLE DRTMLE AdaptiveIPTW RieszTMLE binary ey1 reference strata outer0 outer1 nested all refused
-No row with positive weight has treatment arm 2.0 in the sample. Delete the zero-weight rows of that arm or give them positive weight.
-S=0 named on stratum failure
-ey0 .51196 influence_curve
-ey_obs .51196 influence_curve
-delta existing DataError retained

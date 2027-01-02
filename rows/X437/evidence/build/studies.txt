@@ -1,5 +1,0 @@
-Transcribed totals from the first shell, no study executed
-Counter({'properties': 421129, 'summary': 4260, 'absent': 260, 'studies': 253, 'replicates': 253, 'weights': 204, 'treatment_probabilities': 61, 'two-phase-tmle_properties': 18, 'replicate-weight-tmle_properties': 8, 'JointPolicy': 7, 'two-phase-tmle_summary': 6, 'two-phase-tmle-small_summary': 6, 'replicate-thin-projections_properties': 4, 'replicate_variance': 3, 'ReplicateDesign': 3, 'ratio_trim': 2, 'replicate-weight-ltmle_properties': 2, 'phase_two': 2, 'sample_limit': 1})
-Candidate expressions 113
-No ordinary design assigning a whole arm zero observation weight identified.
-Five registrations with internal zero weights. No per-draw verification.
