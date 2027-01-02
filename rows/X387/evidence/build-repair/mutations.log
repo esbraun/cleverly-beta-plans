@@ -1,0 +1,37 @@
+leverage reset
+test_point_keeps_arm_correction("small", mp)
+1
+    assert held.leverage is None
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+support reset
+test_point_keeps_arm_correction("small", mp)
+1
+    assert held.support == e._level_source.support
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+private guard
+test_private_mean_leverage()
+1
+    assert not held._restore_mean().supplies_inference
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+expected record
+test_restored_correction("removed", True)
+1
+    assert invalid.inference == "constant_arm_cell_plugin"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+scaling
+test_unscaled_saved_correction()
+1
+    assert not loads(dumps(result))[e.name].supplies_inference
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+variance
+test_restored_correction("variance", False)
+1
+    assert invalid.inference == "constant_arm_cell_plugin"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+6 isolated failures, source restored
