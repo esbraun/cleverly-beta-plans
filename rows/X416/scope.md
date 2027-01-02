@@ -24,7 +24,7 @@ checkpoint each replicate, and resume under the driver's key, and `failures.py` 
    the run.
 
 **Decide in the plan.** How a withheld interval is read: the declaration of each study says so, because a miss is not always the cautious side. In a control that must fail, a miss helps it to
-([X405, review](../X405/independent-plan-review.md)). Whether the postponed driver sources at plans commit `334bd59841c1` serve as a start.
+(X405's plan review at plans commit `5530f39638f3`). Whether the postponed driver sources at plans commit `334bd59841c1` serve as a start.
 
 **Acceptance.** Each fault above has a test that fails on the old behaviour: missing coverage, a dropped, repeated and foreign shard, a foreign checkpoint, an interrupted save, a failed fit. Two finished studies give the same rows and
 verdicts through the new parts, byte for byte. New studies use them, and [the studies guide](../../guide/studies.md) says so.
