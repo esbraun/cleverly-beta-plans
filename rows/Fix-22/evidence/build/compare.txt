@@ -1,4 +1,0 @@
-ten both draw and standard error matrices match BASE
-large both draw and standard error matrices match BASE
-weight both draw and standard error matrices match BASE
-cluster both draw and standard error matrices match BASE
