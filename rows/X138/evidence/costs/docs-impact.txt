@@ -1,0 +1,20 @@
+## Docs impact
+
+| target | why | status | guarded in part by |
+| --- | --- | --- | --- |
+| `docs/technical-reference/nuisance-learners.md` | routed: src/cleverly/learners/_cost.py (nuisance learners) | ok |  |
+| `docs/user-guide/methods-learners.md` | routed: src/cleverly/_planned_fits.py (planned fits, timing and parallel jobs); src/cleverly/learners/_cost.py (nuisance learners); src/cleverly/validation/_learner_cost.py (learner assessment) | ok | tests/unit/test_documentation_capability_map.py, tests/unit/test_documentation_settings.py |
+| `docs/user-guide/refutation.md` | routed: src/cleverly/validation/_learner_cost.py (learner assessment) | waived: Refutation repeats a fitted analysis without a fresh learner-time warning. Its tests and counts are unchanged. The learner checks and their cost statement are covered in methods-learners.md. |  |
+| `docs/user-guide/run-time-and-memory.md` | routed: src/cleverly/_planned_fits.py (planned fits, timing and parallel jobs) | ok | tests/unit/test_interval_check.py, tests/unit/test_interval_screen.py, tests/unit/test_point_memory_guard.py |
+
+Also worth a look (never fails):
+- `docs/api/learners.md`: src/cleverly/learners/_cost.py (nuisance learners)
+- `docs/api/sensitivity-validation.md`: src/cleverly/validation/_learner_cost.py (learner assessment)
+- `docs/examples/learner-choice.ipynb`: src/cleverly/learners/_cost.py (nuisance learners)
+- `docs/technical-reference/validation-methods.md`: src/cleverly/validation/_learner_cost.py (learner assessment)
+- `docs/user-guide/reading-output.md`: src/cleverly/_summary/_setup.py (printed summaries)
+- `docs/user-guide/results-assessment.md`: src/cleverly/_summary/_setup.py (printed summaries)
+- `docs/user-guide/settings.md`: src/cleverly/_planned_fits.py (planned fits, timing and parallel jobs); src/cleverly/learners/_cost.py (nuisance learners)
+
+
+PASS

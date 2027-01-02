@@ -1,0 +1,52 @@
+
+27 sentence(s) over 30 words.
+    27  longest  61w at line 70    docs/examples/learner-choice.ipynb
+    line 70, 61w: With five outer folds (five groups of patients, each predicted by models trained on the ot
+    line 270, 54w: The weights are averages over the five outer folds, so here they count the folds: the outc
+    line 148, 50w: That is the only protection: once the screen drops a confounder, the estimate is right onl
+    line 57, 47w: The answer is causal under the four conditions listed: one meaning of an offer, no effect 
+    line 225, 46w: The overfit gap refits once with in-sample predictions, and the swaps refit with a main-te
+  Split one only where it carries more than one idea.
+docs/user-guide/run-time-and-memory.md:171  paragraph-length  8 sentences: - **Distinct times, for treatments over time...
+
+26 sentence(s) over 30 words.
+    26  longest  86w at line 337   docs/user-guide/run-time-and-memory.md
+    line 337, 86w: Seven kinds of fit check their memory before they train anything: a single treatment fitte
+    line 171, 74w: Times recorded to the day keep that number bounded by the follow-up in days; times recorde
+    line 203, 62w: Two settings share out the cores, and both are yours. sets how many model fits run at the 
+    line 378, 59w: A single-treatment fit refuses the keyword where it runs no check: collaborative TMLE, DR-
+    line 209, 51w: To run several fits at once, give each a share, for example `n_jobs=4, threads_per_fit=1 t
+  Split one only where it carries more than one idea.
+docs/user-guide/longitudinal-estimators.md:37  paragraph-length  7 sentences: Use to count candidate fits before you start...
+docs/user-guide/longitudinal-estimators.md:107  paragraph-length  7 sentences: Separate fitted lines for two groups are che...
+docs/user-guide/longitudinal-estimators.md:329  paragraph-length  7 sentences: The summary's column describes each estimate...
+docs/user-guide/longitudinal-estimators.md:717  paragraph-length  9 sentences: For a working model or a blip, check each co...
+
+20 sentence(s) over 30 words.
+    20  longest  57w at line 449   docs/user-guide/longitudinal-estimators.md
+    line 449, 57w: When a fold's training rows cannot identify a blip, or a model fitted inside the estimate 
+    line 562, 51w: A cross-fitted fit of a yes/no outcome at the end of study, with censoring after or before
+    line 554, 46w: On an outcome measured at each time, a node reports one set of coefficients per time point
+    line 562, 46w: A coefficient whose feature few people share gets a wider interval, or none when fewer tha
+    line 693, 45w: A pooled hazard fit on 100,000 people, 20 time points and 100 covariates allocated about 1
+  Split one only where it carries more than one idea.
+docs/user-guide/methods-learners.md:739  paragraph-length  7 sentences: prints each check with what it measured, wha...
+docs/user-guide/methods-learners.md:1438  unlinked-claim  A longitudinal fit refuses a point-only control such as i...
+
+83 sentence(s) over 30 words.
+    83  longest  80w at line 311   docs/user-guide/methods-learners.md
+    line 311, 80w: Let the data choose the treatment and censoring models says when it helps, what the study 
+    line 1034, 58w: On one core, with five folds and five time points, the chain took about 1 second with a qu
+    line 762, 57w: The first four run by default, on a dose fit the density and balance checks too, and the h
+    line 844, 57w: The history test asks whether each yes-or-no or categorical treatment, censoring or compet
+    line 1021, 55w: The defaults follow the published Deep LTMLE network with two exceptions, each measured in
+  Split one only where it carries more than one idea.
+
+65 sentence(s) over 30 words.
+    65  longest  97w at line 683   docs/technical-reference/nuisance-learners.md
+    line 683, 97w: It is a condition of the estimator's theorem (the Donsker class of an in-sample fit, read 
+    line 440, 69w: Fits that only select run under an explicit not-kept frame: a learned rule's inner cross-f
+    line 782, 69w: The pricing rows , and and the hazard row fit a correctly specified density with finitely 
+    line 568, 68w: Before the first check, every refitting check is priced from the refit preview of the esti
+    line 517, 64w: X130 Part D reaches a mediation fit (static or incremental), a continuous-time survival fi
+  Split one only where it carries more than one idea.

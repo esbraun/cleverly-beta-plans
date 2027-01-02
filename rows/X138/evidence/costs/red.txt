@@ -1,0 +1,7 @@
+FAILED tests/unit/test_cost_forms.py::test_calibrated_boosting[classification-1000-shape0-0.380603763-0.69240436472-0.41678726000009353]
+FAILED tests/unit/test_cost_forms.py::test_calibrated_boosting[regression-20000-shape1-2.628275933-3.39585785005-2.759518709002549]
+FAILED tests/unit/test_cost_forms.py::test_calibrated_lasso - AssertionError:...
+FAILED tests/unit/test_cost_forms.py::test_calibration_miss[random_forest-classification]
+FAILED tests/unit/test_cost_forms.py::test_calibration_miss[random_forest-regression]
+FAILED tests/unit/test_cost_forms.py::test_calibration_miss[lasso-regression]
+6 failed, 1 passed, 19 deselected in 1.31s

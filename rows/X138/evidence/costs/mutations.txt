@@ -1,0 +1,24 @@
+('hist_gradient_boosting', 'classification') swap classes failed
+restored PASS
+('hist_gradient_boosting', 'classification') zero delta failed
+restored PASS
+('hist_gradient_boosting', 'classification') price four threads failed
+restored PASS
+('random_forest', 'classification') price forest failed
+restored PASS
+('hist_gradient_boosting', 'regression') swap classes failed
+restored PASS
+('hist_gradient_boosting', 'regression') zero delta failed
+restored PASS
+('hist_gradient_boosting', 'regression') price four threads failed
+restored PASS
+('random_forest', 'regression') price forest failed
+restored PASS
+('lasso', 'regression') price regression failed
+restored PASS
+('lasso', 'classification') drop width failed
+restored PASS
+('lasso', 'classification') bypass domain failed
+restored PASS
+('lasso', 'classification') add factor failed
+restored PASS

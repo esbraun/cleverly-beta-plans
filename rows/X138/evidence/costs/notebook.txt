@@ -1,0 +1,49 @@
+default candidates: ['hist_gradient_boosting', 'random_forest', 'lasso']
+model fits:     10
+candidate fits: 180
+                              Planned model fits
+==============================================================================
+Model fits:      10                     Folds:  the ones the fit uses (seeded)
+Candidate fits:  180                    Default CPU:  estimated lower bound of
+Count:           exact                                     under 1 core-minute
+==============================================================================
+Fits by model
+model                   fits   candidate fits   what and how often
+------------------------------------------------------------------------------
+treatment_learner          5               90   treatment mechanism, per fold
+                                                and repeat
+outcome_learner            5               90   outcome regression, per fold
+                                                and repeat
+==============================================================================
+Learners
+model               learner
+------------------------------------------------------------------------------
+treatment_learner   super learner (default library)
+outcome_learner     super learner (default library)
+==============================================================================
+Fits by candidate
+candidate                    fits   own CV folds
+------------------------------------------------------------------------------
+hist_gradient_boosting         60              -
+random_forest                  60              -
+lasso                          60              5
+==============================================================================
+
+What the time estimate covers
+-----------------------------
+Only priced fits count. The full run can take longer than the high estimate.
+The figures allow for model error and assumed differences between machines.
+At threads_per_fit=None boosting uses OpenMP threads. The forest and the lasso
+  each use one thread.
+Histogram gradient boosting is about 87% of the estimate.
+Random forest (classification) is not priced on 30 candidate fits: the model
+  predicted more than 1.5 times the measured CPU time on a test design.
+Random forest (regression) is not priced on 30 candidate fits: the model
+  predicted more than 1.5 times the measured CPU time on a test design.
+Lasso (regression) is not priced on 30 candidate fits: the model predicted
+  more than 1.5 times the measured CPU time on a test design.
+The missing forest can take most of the time. A smaller library without it can
+  save time but may change the estimate.
+Predictions and learners you supply outside the default library are excluded.
+  Time a representative fit before budgeting the full run.
+

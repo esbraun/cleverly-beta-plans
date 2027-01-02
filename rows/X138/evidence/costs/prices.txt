@@ -1,0 +1,9 @@
+canonical 13eb712f8ca084bdb047545756a0bacb88c537aa9e439090cce6c463ac754a81 file 430ac6f8908e2266b75095ad77cfb5a0800a75f46a815739a6fedf5f048a5871
+All six emitted literals match frozen text.
+Shipped literals match after exclusions.
+('hist_gradient_boosting', 'classification') 1000 0.380603763 0.69240436472 0.41678726000009353
+('hist_gradient_boosting', 'classification') 20000 2.5896608325 3.3465783164999996 2.713718536502549
+('lasso', 'classification') 1000 0.130442574
+('lasso', 'classification') 20000 1.93368385
+('hist_gradient_boosting', 'regression') 1000 0.3781556111 0.69323803923 0.41643475410009356
+('hist_gradient_boosting', 'regression') 20000 2.628275933 3.3958578500499996 2.759518709002549

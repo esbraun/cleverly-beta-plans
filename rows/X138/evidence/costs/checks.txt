@@ -1,0 +1,22 @@
+red
+6 failed, 1 passed, 19 deselected in 1.31s
+green
+2 failed, 91 passed, 60 warnings in 124.13s (0:02:04)
+fixed
+28 passed in 1.87s
+basefail
+2 passed in 1.71s
+static
+2969 passed in 96.60s (0:01:36)
+near
+1 failed, 92 passed, 1 skipped, 1 deselected in 59.86s
+readerbase
+1 passed in 1.41s
+reader
+1 passed in 1.55s
+mypy
+Interrupted
+format
+3491 files already formatted
+ruff
+All checks passed!
