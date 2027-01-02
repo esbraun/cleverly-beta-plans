@@ -1,10 +1,10 @@
-# X445 | Stopped at the nonlinear check
-Rev 1, 2027-01-02
+# X445 | Linear contrasts ready for challenge
+Rev 2, 2027-01-02
 
-BASE a2dc501abef8f87f34d7620c4644ff532b283faa. No build. Both proposed rules fail a requested check.
-Keep the fitted paths and the omission sentence pending an owner decision.
-My choice for a revised scope is combined replay for the local linear allowance only.
-Disclose the linearization limit and direct risk ratios to ratio(), including when users want log limits.
+A working decision, open to the review, lifts the stop for affine callbacks only. At c0932d07df49366159c14ce32351dbcba28a47f3
+use combined replay per split, retaining fitted level, shape and PAR rules. Keep X441 for
+nonlinear callbacks with a note about finite movement. No library change.
+Earlier screens below used a2dc501abef8f87f34d7620c4644ff532b283faa.
 
 ## Reproduction and frequency
 
@@ -101,25 +101,17 @@ Hardest three inputs from attack.py and log.py:
    average those two separate levels. Width falls from 2.072894 to .905076.
    These are deterministic relabelings for stress checks only.
 
-## Decision and limits
+## Updated decision and limits
 
-The narrowed option would keep the point and interval and repair the tangent only.
-Alternatively require finite moves of the actual function, which needs an owner decision
-about domains, extra callback evaluations and undefined slopes. Do not infer the function
-from its gradient. No new option or caution. Until decided, leave BASE intact.
+The new 40-fit comparison found a BASE iid PAR limit gap .00509239 and CV difference
+gap .149959. Replay closed PAR to 6e-15. Matching fitted CV identity limits closed
+the latter to 3e-16. Generic level replay lost up to .605217, so retain the fitted rule.
+Saved, retargeted and bootstrap mean SE .005421 to .007725. The trial retains four
+arm findings on law 2 and adds no hidden-variance caution. Zero-slope findings need
+a separate X413 decision. See plan.md for tests and the remaining probe dependency.
 
-The point fit already saves surfaces, unit IDs and policy records (estimators/tmle.py:12782-12806,
-13771-13810,13904-13916,14519-14520 under src/cleverly). The example serializes to 59736 bytes.
-Replay needs no extra saved arrays. One-step targeting and DRTMLE both produced records.
-Longitudinal and survival callers of smooth_contrast have no such point surfaces.
-Preserve the omission reason on unsupported routes. On X413 b00451381a results.py:1154-1178
-and influence.py:3380-3389 distinguish _missing_drop from policy loss. A complete MAR payment
-would clear only the corresponding _DROPPED_REASON in _inherited_flag and reset _missing_drop,
-without creating hidden-variance cautions or erasing policy reasons.
-
-Pilot CPU 46.94+9.41+8.29 seconds (.018 hours). No study launched. Stop at step 5
-precedes the committed-row audit, confirmation design and plan. No rerun verdict.
-No full checks of refits, constant outcomes, band delivery, transformed callbacks or
-merged cautions. No external source used. The scripts are numerical probes, not production
-implementations. In particular they assume the binary laws, finite positive raw chances
-and no additional node supplement in the comparison. No test of a new interval has shipped.
+No moving cell found in 253 registrations. Earlier pilot .018 CPU-h. New smoke
+11.746 CPU seconds. Reserve .6 CPU-h on Google after review. No registered draws,
+production implementation or full merged-suite verification. The numerical probes
+use positive raw chances and no additional node supplement. The nonlinear failure
+remains, including for the tangent oracle. Do not extend the coverage claim to it.
