@@ -1,8 +1,0 @@
-{'known': True} {'n_bootstrap': 3, 'n_jobs': 1} replay rows 3
-{'known': True} {'n_folds': 5, 'repeats': 3} replay rows 3
-{'mixed': True} {'n_bootstrap': 3, 'n_jobs': 1} replay rows 1
-{'mixed': True} {'n_folds': 5, 'repeats': 3} replay rows 1
-{'engine': <class 'cleverly.longitudinal.estimator.SDR'>} {'n_bootstrap': 3, 'n_jobs': 1} replay rows 3
-{'engine': <class 'cleverly.longitudinal.estimator.SDR'>} {'n_folds': 5, 'repeats': 3} replay rows 3
-{'cluster': True} {'n_bootstrap': 3, 'n_jobs': 1} replay rows 3
-{'cluster': True} {'n_folds': 5, 'repeats': 3} replay rows 3

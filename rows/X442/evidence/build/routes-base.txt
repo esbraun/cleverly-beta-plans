@@ -1,8 +1,0 @@
-plain DataError No positive-weight row in arm 1. Its targeting score is unidentified.
-strata DataError No positive-weight row in arm 1. Its targeting score is unidentified.
-cluster DataError No positive-weight row in arm 1. Its targeting score is unidentified.
-weight DataError No positive-weight row in arm 1. Its targeting score is unidentified.
-repeat DataError No positive-weight row in arm 1. Its targeting score is unidentified.
-strata cluster weight repeat DataError No positive-weight row in arm 1. Its targeting score is unidentified.
-missing ZeroDivisionError Weights sum to zero, can't be normalized
-missing strata cluster weight repeat CapabilityError the published missing-outcome DR-TMLE theorem uses Donsker conditions and does not establish its cross-validated extension. F21 in docs/roadmap.md tracks this. Pass cross_fit=False (CrossFitting(enabl
