@@ -1,0 +1,19 @@
+_cost_check.py 4/cost_checked 378/_cost.COSTS 391/warning_text 393/warning_text 416/cost_checked 480/cost_checked_call
+_planned_fits.py 396/total_suppressed 561/total_suppressed 1072/_size_into 1154/_size_into 1213/fit_seconds 1235/fit_seconds 1238/fit_seconds 1241/fit_seconds
+_summary/_setup.py 1440/cost_lines 1442/cost_lines
+estimators/atmle_result.py 24/cost_checked_call 1143/design_shape 1145/design_shape 1155/cost_checked_call
+estimators/dose_response.py 30/cost_checked 1758/cost_checked
+estimators/ep.py 53/cost_checked 1842/cost_checked
+estimators/mediation.py 58/cost_checked 1227/cost_checked
+estimators/tmle.py 98/cost_checked 3083/cost_checked 3287/cost_checked
+exposure_ranking.py 23/cost_checked_call 1423/cost_checked_call
+learners/_cost.py 101/design_shape 628/fit_seconds 753/total_suppressed 834/cost_lines 858/total_suppressed 864/total_suppressed 890/total_suppressed 966/warning_text 1001/total_suppressed 1006/cost_lines
+longitudinal/blip.py 75/cost_checked 1432/cost_checked
+longitudinal/data.py 4267/design_shape 4275/design_shape 4277/design_shape 4278/design_shape
+longitudinal/estimator.py 92/cost_checked 10295/cost_checked 15595/cost_checked
+longitudinal/structural.py 44/cost_checked 2262/cost_checked
+study.py 7537/def planned_fits 9321/def planned_fits
+survival/engine.py 31/cost_checked 1037/cost_checked 1123/cost_checked
+survival/longitudinal.py 45/cost_checked 869/cost_checked 975/def planned_fits 1072/cost_checked
+validation/_learner_assessment.py 3030/price_checks
+validation/_learner_cost.py 3/price_checks 41/price_checks 217/price_checks 289/price_checks 384/_cost.COSTS 386/total_suppressed 390/cost_lines 420/total_suppressed
