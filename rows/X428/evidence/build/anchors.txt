@@ -1,0 +1,27 @@
+6773ab0c4033af661fb6f0f34569ded9004494f3
+40cd1970c Hidden variance of a tilted regime mean when few respond (X426)
+b41286958 Sum over folds with care, and work through the cuts in blocks (X424)
+1896c2c55 Compute the exact PAF change over arrays (X424)
+12affa5ef Cover the exact change of the PAF when few responders share one outcome (X424)
+84d2ff98d Keep a bounded projection walk's last state when it passes (X374)
+c285abc5d Refuse components at an end point whose pooled variance already holds the additions
+9a72b6c88 Count the hidden variance once at a moved end point of a user's contrast
+src/cleverly/inference/_hidden.py:253:def _ratio_inputs(
+src/cleverly/inference/_hidden.py:285:def _risk_moves(
+src/cleverly/inference/_hidden.py:340:def _moved_means(
+src/cleverly/inference/_hidden.py:368:def _ratio_reach(
+src/cleverly/inference/_hidden.py:404:def _qualifying_cuts(
+src/cleverly/inference/_hidden.py:809:def observed_variance(
+src/cleverly/inference/_hidden.py:915:def _cluster_credit(amount: FloatArray, units: IntArray) -> float:
+src/cleverly/estimators/iptw.py:2228:                        _contrast=estimate._contrast,
+src/cleverly/inference/results.py:1137:def attributable(
+src/cleverly/estimators/two_phase.py:1489:        _contrast=estimate._contrast,
+src/cleverly/inference/influence.py:1354:def restamp_cluster_reference(
+src/cleverly/inference/influence.py:2404:class _PolicyInterval:
+src/cleverly/inference/influence.py:3126:    def _apply_bound(self, bound: float) -> None:
+src/cleverly/inference/influence.py:3687:    def _plugin_std_error(self) -> float:
+src/cleverly/inference/influence.py:6369:def median_estimates(
+src/cleverly/estimators/tmle.py:12787:                    _contrast=estimate._contrast,
+src/cleverly/estimators/tmle.py:13460:def _mar_surfaces(
+src/cleverly/estimators/tmle.py:13502:def _with_arm_components(
+src/cleverly/estimators/tmle.py:14090:            _contrast=_PolicyInterval.pooled(parts, alpha, variance),

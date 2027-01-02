@@ -1,9 +1,9 @@
 ---
 priority: S1.3
 title: [Remove the support registry, its floors and their tests](scope.md)
-status: plan cleared, free to build after X413; statistical
-owner: none
-next: build after X413 merges, [plan](plan.md) section 8; its last part after X418
+status: steps 1 and 2 of the build done early; the rest waits for X413; statistical
+owner: local builds (build)
+next: after X413 merges, go on with step 3 of the [plan](plan.md), section 8; its last part after X418
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: build after X413 merges, [plan](plan.md) section 8; its last part after X4
 - 2027-01-02: [Plan rev 2](plan.md) deletes the floors table and reads the one line at 20 clusters. 23 of 1,152 readings still differ between the rule with and without cautions.
 - 2027-01-02: [second reading](reading-rev2.md): cleared. The 23 readings that differ all warn of poor overlap. Bounds of a target that the fit did not report now carry the cluster caution.
 - 2027-01-02: the cluster caution of an unreported target reads the effective count of its own rows, with the same counter as a reported one.
+- 2027-01-02: Steps 1 and 2 (evidence pages, historical floors with X54) were built early on 08388378. Step 3 on waits until X413 has changed what users read.

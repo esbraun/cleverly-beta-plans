@@ -1,0 +1,3 @@
+selected 68
+deferred 575
+candidates 613
