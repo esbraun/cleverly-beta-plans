@@ -1,26 +1,13 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: built with its floors, cleverly-tmle PR 1392 (draft); its contrast rule is built and reviewed; waits for the replays; statistical
+status: built and reviewed with its floors and ledger rows, cleverly-tmle PR 1392; the replays are read; in its full CI run; statistical
 owner: local builds (build), cleverly-tmle branch codex/x385
-hold: waits for the last study of the first replay and its reading
-next: the end of the first replay, its reading, then one full CI run of PR 1392 and the merge
+next: merge PR 1392 when its CI run is green, then close; X387, X413 and X420 follow
 ---
 
 ## Log
 
-- 2026-12-29: X385 opened, split from X345 after the independent challenge of its plan rev 6.
-- 2026-12-31: [review of the overlap with X334](evidence-review/x334-overlap/README.md): 1 major in the plan. With the bound of X334, now on main, differences of a yes/no outcome cover .96 to .99 where the means cover .36 to .71, so they should keep their interval. The plan needs a revision for contrasts. The replays run on.
-- 2026-12-31: the [plan revision for contrasts](plan.md#revision-of-2027-01-01-pairs-and-event-curves) is [approved](evidence-review/x334-overlap/revision-review.md), 3 minors for the build. A yes/no difference keeps its interval when the bound of X334 is fully in it.
-- 2026-12-31: the contrast rule is [built](contrasts-build-report.md) at 88afc139: 1,952 of 1,953 candidate draws equal the earlier interval, the last stays withheld, and 16 mutations are caught.
-- 2026-12-31: the [contrast build](contrasts-build-report.md) is [reviewed](evidence-review/contrasts-build/README.md): 0 blockers, 0 majors, 1 minor, repaired. PR 1392 at `949bff4d269c` holds everything but the reading of the replays.
-- 2026-12-31: the first replay stopped `learned-rule-fold-covariance` at draw 350, which an [older check hides on both sides](evidence-review/withheld-draws/README.md). A [third run](replay/runner-brief.md#the-third-run) takes it, after the first run's queue ends.
-- 2026-12-31: the driver of the third run was read independently (1 major, 2 minors) and [repaired](evidence-review/withheld-draws/README.md). The reading also found a rounding fault in the package, fixed at `ea5f5ec6bfba`.
-- 2027-01-01: the third run stopped both studies in the pair stage. Their [reading](evidence-review/third-run/README.md): every gate of `learned-rule-optimal-regret` holds, and `learned-rule-fold-covariance` waits for its remaining draws.
-- 2027-01-01: [first reading of the first run](evidence-review/first-run/README.md): all 110 gates of 14 studies hold. Nine study readers still need the repair.
-- 2026-12-31: the [reading](scale-reading.md) of `ea5f5ec6`, which gives a constant arm main's rounding scale back: clear.
-- 2027-01-01: main with X352 is merged at `ed1d27b30308`. The rule would hide ratio intervals that X352 corrects and that cover .984 ([finding](evidence-review/x352-overlap/README.md)).
-- 2027-01-01: the second replay run is read ([reading](evidence-review/second-run/README.md)). One gate of `few-cluster-floor-cross-fitted-ltmle` turns when hidden intervals count as misses (923 of 1,000); those shown cover .933. All others hold.
 - 2027-01-01: the first replay run stopped `thin-node-supplement`. The rule hides most event-curve intervals that X353 widened, and they cover .95 or more ([finding](evidence-review/x353-overlap/README.md)).
 - 2027-01-01: the independent [reading of the second and third run](second-run-reading.md): third run clear; second run not clear (2 majors): the build hides 11 of 989 shown intervals at 10 clusters, ten of them covering, so the sentence that no user loses one is wrong, and the amended extra sample is a sensitivity reading, not a pass.
 - 2027-01-01: the independent [reading of the merge with X352](merge-352-reading.md): 1 major. A difference that the rule gives back, transformed afterwards, shows an interval that should be withheld, also before the merge. The fix is being built on codex/x385-transform-loss.
@@ -37,3 +24,4 @@ next: the end of the first replay, its reading, then one full CI run of PR 1392 
 - 2027-01-01: the [last commit](ratios-pairs-note-report.md) is built (ce2f794c): a median with one restored split passes its limit on, and the page names where the interval is wider than needed. No amount moved in 1,956 pairs.
 - 2027-01-01: the third replay is complete and [read](evidence-review/third-run/README.md): all 16 exact gates of `learned-rule-fold-covariance` hold over shown intervals, six turn with hidden ones as misses. An independent reading of the merged head found that a moved end point of a restored ratio lost its skew (major, in `interval_reference`). The repair a7106c68 is reviewed and in.
 - 2027-01-02: [unequal groups](evidence-review/unequal-groups/README.md), a question from X430: the allowance can fall short for one assignment in which few people follow a plan for many. In 10,800 fresh samples the regained intervals cover .992, and .967 or more in each setting. The amount stays, one docs paragraph is added.
+- 2027-01-02: the first replay is [read](evidence-review/first-run/README.md) and the reviewer lifts the hold. One verdict turns: `learned-regimen-fold-covariance` loses 2.2% of its intervals at 500 rows, over its limit of 2%. 37 open gates close, 16 of the 28 open gates of that study are counted in full, three are nearly counted, and nine stay open without a sign of a turn. Two independent readings of the ledger rows and study readers are answered.

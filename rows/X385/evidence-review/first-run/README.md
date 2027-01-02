@@ -1,12 +1,53 @@
-# The first run: what its checks read
+# The first run: what it found
 
-By the independent reviewer, 2027-01-01, before the last stream (`longitudinal-repeated-crossfit`, 2,000 draws) ended. Driver `1baf1cba`, BASE `edd7cb45`, built package `ed1d27b3`. The driver's own `extend` and `final` still have to run. They will stop `learned-rule-in-sample` and `learned-rule-strata`, which this page explains.
+By the independent reviewer, 2027-01-02. Driver `1baf1cba`, BASE `edd7cb45`. The [return](../../evidence/first-run/return-summary.md) and the state of [every gate](../../evidence/first-run/extended.jsonl.gz) are kept. The raw shards (44 MB) are not.
 
-The scripts name the run's folder and two scratch files by paths of the review container. Change those to repeat them.
+**The three runs together read 56 studies once each.** They took 155.96, 80.34 and 42.3 CPU-hours.
 
-## Result
+## The first run
 
-**Every gate that the finished streams can decide holds.** [exact.py](exact.py) reads all 110 gates of 14 studies with the driver's `Study.read` and the flagged draws of every registered draw ([output](exact.out)). 106 hold in both readings. Four do not, and for all four the reason is that the driver counts a whole draw as lost when the rule hides any estimate in it. The built package shows which estimate it is.
+| state of a gate | gates |
+| --- | ---: |
+| holds in both readings | 664 |
+| reads numbers that the rule does not touch | 434 |
+| only reported | 201 |
+| paired control | 12 |
+| red | 14 |
+| open at the sampled reading | 65 |
+
+- **Red: none is new.** All 14 already failed on the committed rows.
+- **Open: 37 close here**, the 28 of `learned-regimen-fold-covariance` are in a section below.
+- **Stopped: 10 studies, all read.** Five in the [second run](../second-run/README.md), two in the [third](../third-run/README.md), `thin-node-supplement` with [every registered draw](../event-draws/README.md), and `learned-rule-in-sample` and `learned-rule-strata` below.
+
+### Why the 37 open gates hold
+
+The sampled reading assumed that 0 flags in 400 draws can hide 1.1% of lost draws, and the worst ones. The rule can be counted without a fit:
+
+- **Yes/no and event outcomes, 23 gates.** A hit needs a level where no row differs from the rest. [margin.py](margin.py) measures the fewest differing rows over all levels that a coefficient reads. In 40 draws a cell the mean is 20 to 80 and the least is 10. With a mean of 20 the chance of 0 is about 2 in a billion, and the largest of these cells has 60,000 draws.
+- **Continuous outcomes, 14 gates.** Two rows never agree, so a hit needs a level with one row. The committed rows of `projection-thin-cells` count the thin followers of each plan. The rows of `replicate-thin-projections` do not, so its 160,000 samples were drawn again. [few.py](few.py) fitted every draw with two or fewer: 17 of 60,000 in `rows_ltmle` lose the interval, 3 of 200,000 in `packed_ltmle`, and none in `ltmle_jkn`, where the fewest is 6. The dense cells have 34 or more. With the worst 17 and 3 as misses, and left out, every gate holds ([read_thin.py](read_thin.py)).
+
+### The 28 open gates of `learned-regimen-fold-covariance`
+
+[flags.py](flags.py) fits a recorded sample again and keeps the status of its interval, with the covariance between folds left out, which is four times faster. On 930 samples of the screens the status was the same as in the full fit. [read.py](read.py) reads the gates with the study's own `summarize` ([output](fold-cov.out)).
+
+| setting | samples | lost | of them covered | missing share (limit 2%) | coverage shown | coverage, lost as misses | SE ratio shown |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- |
+| `U8` (500 rows) | 8,000 | 178 | 169 | **2.2%** | .9604 to .9711 | .9376 to .9509 | not gated |
+| `U3` | 8,000 | 98 | 85 | 1.2% | .9403 to .9534 | .9281 to .9424 | .996 to 1.036 |
+| `O2` | 12,000 | 147 | 124 | 1.2% | .9333 to .9447 | .9214 to .9336 | .973 to 1.006 |
+| `N2`, a control | 2,000 | 20 | 17 | 1.0% | gate on the SE ratio | | 1.553 to 1.685 |
+| `U1` | 8,000 | 76 | 67 | 1.0% | .9362 to .9497 | .9268 to .9412 | .986 to 1.027 |
+| `O3` | 11,000 | 93 | 83 | 0.8% | .9373 to .9488 | .9290 to .9412 | .993 to 1.029 |
+| `U2` | 8,000 | 54 | 42 | 0.7% | .9450 to .9575 | .9382 to .9515 | 1.007 to 1.051 |
+
+- **One verdict turns: `U8`.** The study allows 2% of attempts without an interval and the check hides 2.2%. The committed run stays, with a line in the ledger and a note on its page that a new run would show it red. It is no reason to change the rule: the hidden intervals come from samples where everyone at a level has the same outcome, and the limit is a limit on how often a user gets no interval. That is the known price at 500 rows.
+- All other gates of these seven settings hold in both readings.
+- **`U6`** (three nodes, 3,200 rows; gates on missing intervals, coverage and SE ratio): 13,603 of its 20,000 samples are fitted so far and 1.2% lose the interval. For the limit of 2% to fail, more than 3.5% of the rest would have to. Its numbers are added here when the count ends.
+- **Open, without a sign of a turn: the SE-ratio gates of `P1`, `P2`, `U4`, `U5`, `U7`, `U9`, `O1` and `R1`, and the coverage gate of `R1`.** In the screens 0 or 1 of 400 samples lose the interval, and 8 in `R1`, whose verdict is red anyway. The settings read in full, with up to 2.2% lost, moved an end of the SE-ratio interval by at most .006 in the coverage settings. In the worst case `O1` still holds with 1.03% of its samples lost, and a screen with 0 of 400 allows 1.14% ([kmax.py](kmax.py)). The full count of all eight costs about 200,000 fits. `O1`, `U4`, `U5`, `U7` and `P1` are being counted.
+
+### `learned-rule-in-sample` and `learned-rule-strata`
+
+**Every gate that the extension streams decide holds.** [exact.py](exact.py) reads all 110 gates of 14 studies with the driver's `Study.read` and the flagged draws of every registered draw ([output](exact.out)). 106 hold in both readings. Four do not, and for all four the reason is that the driver counts a whole draw as lost when the rule hides any estimate in it. The built package shows which estimate it is.
 
 | gate | driver | on the built package |
 | --- | --- | --- |
@@ -15,10 +56,10 @@ The scripts name the run's folder and two scratch files by paths of the review c
 
 [strata_cells.py](strata_cells.py) refits the 828 flagged property draws of `learned-rule-strata` on the built package. [strata_read.py](strata_read.py) reads all its property gates with the hidden estimates: all hold in both readings.
 
-## Study readers that still need the repair
+The nine study readers named in an earlier version of this page are repaired in PR 1392.
 
-[readers.py](readers.py) runs one withheld draw of each kind through the study code of the built package. Nine studies still raise, so their next full run stops on such a draw. The build must repair them:
+### The clustered studies, with the exact samples
 
-`learned-regimen-ltmle`, `learned-rule-compositions`, `learned-rule-cvtmle`, `learned-rule-cvtmle-boundary`, `learned-rule-ep`, `learned-rule-fold-covariance`, `learned-rule-optimal-compositions`, `learned-rule-optimal-regret`, `longitudinal-repeated-outcome`.
+[lost17.py](lost17.py) fits the 17 marked samples of the second run again on the built package. In `few-cluster-arm-means-cross-fitted-ltmle` 16 of 1,000 samples lose two intervals: the mean under `treat then continue if l2 positive` (7 of the 16 had covered) and its difference from `never` (14 had covered). As misses 929 and 927 of 1,000 cover, with lower 99% limits .9055 and .9032 over the floor of .90. With the worst 16 as misses the mean would fail, so the exact samples were needed. In `few-cluster-cross-fitted-ltmle` one sample loses the same two intervals and all gates hold.
 
-The others with a withheld draw record it: `learned-rule-in-sample`, `learned-rule-optimal-value`, `learned-rule-ovb-limits`, `learned-rule-strata` and the three clustered studies. The repair is the one of those studies: keep the estimate and `plugin_std_error`, and write the interval as withheld, not covering. Two of the nine (`learned-rule-fold-covariance`, `learned-rule-optimal-regret`) also meet an older status, `separated_score_plugin`. The same repair covers it. No committed file changes.
+The counts behind every ledger row, with the marked samples, are in `tests/diagnostics/x385_constant_level/samples.csv` of cleverly-tmle. The raw shards are not kept.
