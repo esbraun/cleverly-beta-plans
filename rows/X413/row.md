@@ -1,9 +1,9 @@
 ---
 priority: S1.2
 title: [Replace the support label by named cautions](scope.md)
-status: the switch is joined with main and read, clear; old tests are being corrected, notebooks and full suite run; statistical
+status: join read and clear, old tests repaired, last reading and the full suite running; statistical
 owner: local builds (build)
-next: the builder's correction of 25 tests, [the notebooks and the full suite](runner-brief-join.md), then the pull request
+next: read 35cd5d74..082ae397, results of the 28 notebooks and the whole suite on Google, then one join with main and the pull request
 ---
 
 ## Log
@@ -35,3 +35,4 @@ next: the builder's correction of 25 tests, [the notebooks and the full suite](r
 - 2027-01-02: [Second reading of the switch](switch-review-2.md): all 813 numbers equal, the four blockers repaired. A † without a note and ten outdated tests are left.
 - 2027-01-02: Repair at b85c8522 read and clear. The [join with main](main-join-report.md) equals main in every number over 16 fits. 25 tests outside the near ones still hold old texts.
 - 2027-01-02: [Third repair and join with main](main-join-review.md) read, both clear. All 813 numbers equal main. Two notes now say what they mean: a share instead of a head count, and recorded outcomes instead of treatment.
+- 2027-01-02: The join at 35cd5d74 is read and clear. The 25 old tests are [repaired](main-join-repair-report.md) at 082ae397. No finding was lost.
