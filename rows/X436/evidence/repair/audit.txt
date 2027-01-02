@@ -1,0 +1,176 @@
+notebook docs/examples/schedules-and-intensity.ipynb
+test tests/longitudinal_mtp.py
+  208 treatment [['F1', 'D1'], ['F2', 'D2']]
+  208 continuous_treatment ['D1', 'D2']
+study tests/studies/canonical_hazard_mtp.py
+study tests/studies/vector_mtp_common.py
+test tests/unit/_capability_sweep_support.py
+  2158 continuous_treatment ['D']
+  3072 treatment ['A1', 'A2', 'A3']
+  3190 treatment [['F1', 'D1'], ['F2', 'D2']]
+  3190 continuous_treatment ['D1', 'D2']
+test tests/unit/test_band_placebo.py
+  196 continuous_treatment PANEL_SUPPORTS if supports is None else supports
+  444 continuous_treatment supports
+  713 continuous_treatment {'A1': Support(0.0, law.upper)}
+  735 continuous_treatment {'A1': Support(0.0, law.upper), 'A2': Support(0.0, law.upper)}
+  765 continuous_treatment supports
+  924 continuous_treatment {'A1': band, 'A2': band}
+  1006 continuous_treatment {'A1': Support(0.0, lambda h: 1.0 + 0.0 * np.asarray(h['W'], dtype=float)), 'A2': Support(0.0, lambda h: 1.0 + 2.0 
+  369 continuous_treatment ['D1', 'D2']
+  789 continuous_treatment ['D1', 'D2']
+test tests/unit/test_cluster_jackknife_fitted.py
+  619 treatment ['A1', ['V1', 'D'] if mixed else 'D']
+  619 continuous_treatment ['D']
+test tests/unit/test_counterfactual_row_designs.py
+  79 continuous_treatment ['D']
+test tests/unit/test_density_bins_consistency.py
+  304 continuous_treatment ['A', 'B']
+  322 continuous_treatment ['A']
+  363 continuous_treatment ['A', 'B']
+test tests/unit/test_density_ratio_vector.py
+test tests/unit/test_density_reconstruction.py
+  1555 continuous_treatment {'A': None}
+  1640 continuous_treatment {'A': None}
+  1180 continuous_treatment {'A': _support('U')}
+  1228 continuous_treatment {'A': _support('U')}
+  1478 continuous_treatment ['A']
+test tests/unit/test_fitted_policy.py
+  68 continuous_treatment ['A1', 'A2']
+  731 treatment ['A', ['B', 'D']]
+  731 continuous_treatment ['D']
+  832 continuous_treatment ['D']
+  927 continuous_treatment ['D']
+  1069 continuous_treatment ['A2']
+  1493 continuous_treatment [name]
+  783 continuous_treatment ['D']
+  978 continuous_treatment ['A']
+  1648 treatment ['A1', 'A2', 'D']
+  1648 continuous_treatment ['D']
+  1410 treatment ['A1', 'A2', 'A3']
+test tests/unit/test_hazard_mtp.py
+  684 treatment np.asarray(branch[:, 1:2], dtype=float)
+  187 treatment [['F', 'A']] if reading in ('mixed', 'doses') else 'A'
+  664 treatment np.repeat(shifted[:, None], 2, axis=1)
+test tests/unit/test_learner_assessment_dose.py
+  186 continuous_treatment ['D']
+  364 continuous_treatment ['D']
+  416 treatment Pipeline([('scale', StandardScaler()), ('logit', LogisticRegression(max_iter=2000))])
+test tests/unit/test_learner_assessment_longitudinal.py
+  53 treatment ['A1', 'A2', 'A3']
+  439 treatment ['A1', 'A2', 'A3']
+  1074 treatment [['F1', 'D1'], [*flags, 'D2']]
+  1074 continuous_treatment ['D1', 'D2']
+test tests/unit/test_longitudinal_mixed_node.py
+  260 treatment ['F1', 'D1', 'F2', 'D2']
+  260 continuous_treatment ['D1', 'D2']
+  420 treatment (('F1', 'D1'), ('F2', 'D2'))
+  420 continuous_treatment ('D1', 'D2')
+  430 treatment (('F1', 'D1'), ('F2', 'D2'))
+  430 continuous_treatment ('D1',)
+  490 continuous_treatment ['D']
+  664 treatment ['F1', ['F2', 'D2']]
+  664 continuous_treatment ['D2']
+  516 continuous_treatment True
+  721 treatment [['F1', 'D1', 'E1'], ['F2', 'D2']]
+  721 continuous_treatment ['D1', 'E1', 'D2']
+test tests/unit/test_model_columns.py
+  683 continuous_treatment ['A']
+test tests/unit/test_mtp_component_atoms.py
+  591 treatment ['F', 'D1', 'D2']
+  591 continuous_treatment ['D1', 'D2']
+test tests/unit/test_mtp_joint_tuning.py
+  49 treatment [['F', 'A', 'B']]
+  49 continuous_treatment ['A', 'B']
+test tests/unit/test_mtp_tuned_components.py
+  57 treatment ['A1', ['F2', 'A2']]
+  57 continuous_treatment ['A1', 'A2']
+test tests/unit/test_mtp_vector_support.py
+  77 continuous_treatment ['D']
+  136 continuous_treatment ['D']
+  224 treatment [['F1', 'D1'], ['F2', 'D2']]
+  258 treatment [['F1', 'D1'], ['F2', 'D2']]
+  264 continuous_treatment PANEL_SUPPORT
+  398 treatment [['F1', 'D1'], ['F2', 'D2']]
+  398 continuous_treatment ['D1', 'D2']
+  423 continuous_treatment ['D']
+  241 continuous_treatment PANEL_SUPPORT
+  243 continuous_treatment PANEL_SUPPORT
+  246 continuous_treatment ['D1', 'D2']
+  252 continuous_treatment PANEL_SUPPORT
+  254 continuous_treatment PANEL_SUPPORT
+  311 continuous_treatment ['D']
+  330 treatment [['F1', 'D1'], ['F2', 'D2']]
+  330 continuous_treatment continuous
+  168 continuous_treatment ['D']
+  296 continuous_treatment continuous
+test tests/unit/test_outcome_by_arm.py
+  935 continuous_treatment ['D']
+test tests/unit/test_outcome_screen.py
+  391 continuous_treatment ['D']
+test tests/unit/test_planned_fits.py
+  227 continuous_treatment ['D']
+test tests/unit/test_point_tuned_components.py
+  56 treatment ['F', 'A', 'B']
+  56 continuous_treatment ['A', 'B']
+test tests/unit/test_point_vector_treatment.py
+  152 continuous_treatment ['D']
+  695 continuous_treatment ['D']
+  1160 continuous_treatment ['D']
+  1173 continuous_treatment ['D']
+  1212 continuous_treatment ['D']
+test tests/unit/test_policy_map_label.py
+test tests/unit/test_policy_weight_range.py
+  81 continuous_treatment ['A', 'B']
+  99 continuous_treatment ['A']
+  240 continuous_treatment ['A']
+  320 continuous_treatment ['A']
+  258 continuous_treatment ['A']
+test tests/unit/test_pooled_hazard.py
+  394 continuous_treatment ['D']
+  559 continuous_treatment ['A1', 'A2']
+test tests/unit/test_positive_observations.py
+  131 treatment ['A', 'B', 'D']
+  131 continuous_treatment ['D']
+test tests/unit/test_riesz_refusals.py
+  243 continuous_treatment ('A1', 'A2')
+  264 treatment ['A1', 'A2', 'A3']
+  490 continuous_treatment ('D',)
+test tests/unit/test_two_phase.py
+  453 continuous_treatment ['D']
+test tests/unit/test_unseen_history_share.py
+  83 treatment ['A1', 'A2', 'A3'][:horizon]
+  411 treatment ['A1', 'A2', 'A3']
+  401 treatment ['A1', 'A2', 'A3']
+  1002 treatment [['F1', 'D1'], 'A2']
+  1002 continuous_treatment ['D1']
+  1162 treatment ['A1', 'D', 'A3']
+  1162 continuous_treatment ['D']
+test tests/unit/test_vector_component_randomizer.py
+test tests/unit/test_vector_density_route.py
+  313 treatment ['F', 'D1', 'D2']
+  314 treatment [['F', 'D1', 'D2']]
+  314 continuous_treatment ['D1', 'D2']
+  325 continuous_treatment ['D1', 'D2']
+  640 continuous_treatment ['D']
+  876 continuous_treatment ['D1', 'D2']
+  686 continuous_treatment ['D']
+test tests/unit/test_vector_study_spine.py
+  76 treatment (('F1', 'D1'), ('F2', 'D2'))
+  76 continuous_treatment ('D1', 'D2')
+  147 continuous_treatment ['D']
+  182 continuous_treatment ['D']
+  231 continuous_treatment ['D']
+  197 continuous_treatment ['W']
+  199 continuous_treatment ['D']
+  215 continuous_treatment ['D']
+  188 continuous_treatment ['D']
+  307 continuous_treatment ['D']
+test tests/unit/test_weight_calibration_longitudinal.py
+  822 continuous_treatment (['D', 'E'] if 'E' in treatment else ['D']) if dose else []
+direct constructors by file Counter({'test': 34, 'study': 2, 'notebook': 1})
+registered dependency hazard-mtp ['tests/studies/canonical_hazard_mtp.py']
+registered dependency vector-mtp ['tests/studies/vector_mtp_common.py']
+253 registrations checked
+Mixed designs have one flag per node, including ordered doses. Categorical law is all discrete. No missing joint category in a registered design.
+Reviewed absent required combinations in committed inputs: tests 1 (test_missing_before_sample, zero weight, already refused), studies 0, examples 0, notebooks 0. Newly refused 0.

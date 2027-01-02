@@ -1,125 +1,114 @@
-# X436 build
+# X436 repair, rev 3
 
 ## Open questions
 
-1. Should the withheld cluster repair also move positive-only fits with unequal cluster mass?
-   The instruction to keep them identical to BASE conflicts with a universal deletion comparison.
-   In `evidence/build/questions.py` the same unpadded curve gives SE 0.01428157 on BASE arithmetic
-   and 0.01431734 with centring mass. The patch leaves positive-only fits alone. It passes mass
-   with excluded rows. Unequal-mass deletion equality remains unresolved. Equal-mass pairs pass.
-2. What should a low-level joint call on unrelated fits with different counts report?
-   A shared count is defined for a jointly fitted vector. One count per fit cannot recover an
-   intersection. The initial first-input approach changed with order, as shown in
-   `questions-initial.txt`. I left mixed counts on BASE arithmetic, with no domain matching.
-   This does not establish valid cross-fit inference. Fit-level contrasts use the common count.
+None. The review resolves both questions. Supply centring mass for weighted withheld
+longitudinal estimates even when every weight is positive. For separate fits with
+different positive counts, retain the stored-length covariance convention. This
+does not establish the validity of inference across unrelated fits.
 
-## Scope and departures
+## Scope and decisions
 
-Rev 2 follows the independent review on BASE 327146d171eed9694d2605e7eac592d2d1067ce6.
-No study, rerun, random study key, new threshold, split, level, outcome family, multiplier or label change.
-The network restriction prevented checking the cited page number. The documentation paraphrases the review.
-The original terminal connection ended during checks. I reconstructed the checkpoints and environment in a replacement shell.
-Patches 0 and 1 reproduced exactly. Patch 2 was regenerated with a non-mutating eligibility intersection.
-The sample test uses the first draw satisfying the existing probe's loss condition, 74360506.
-The initial candidate 74360502 held the required pair.
+BASE ce32594540c99a11e161130fe237d02cbb90d106. The previous workspace was absent.
+Recreated the lean checkouts at the requested commits and used a separate BASE tree.
+No push, study run, registered draw, label, threshold, law or partition change.
 
-## Anchors and implementation
+I used the requirement in 2e74b848, extending its implementation for early point
+preflight, ownership, prior plan support, resamples and integer coding.
+The proposed set of tuples alone would check some point fits after learning began
+and would read assignments outside a fitted longitudinal policy's validation fold.
 
-Paths below are relative to the library, with source paths relative to `src/cleverly`.
-`evidence/build/anchors.txt` records the merged history and refreshed lines.
-X421 and X422 changed density and calibration readers, X423 changed scores and fold scaling,
-X429 adaptive IPTW, X432 positive-row trimming, X437 arm support. The latter refusal stays.
-X423 also changed the shared invariance suite. No split, density grid or score repair was reapplied.
+- Eligible positive rows supply the categories. Demand reads only positive-probability
+  branches at eligible positive rows. The public Randomizer already rejects probability
+  zero. Internal inactive branches impose no requirement. A dose shift alone preserves
+  the categorical cell. This check says nothing about dose support.
+- One holder suffices. A combination held only in a different history, stratum or
+  training fold remains a conditional overlap question in a pooled fit. A separate
+  subset refit checks its own rows. No combination across visits is required.
+- At a mixed visit, prior rules and stochastic policies restrict demand by plan support.
+  The current visit does not require agreement. Earlier modified treatments follow
+  the existing Plan.support convention. The observed holders are all at-risk rows
+  with weight. Learned maps are checked once available, on their own validation rows.
+  The point vector API already refuses whole-vector FittedPolicy. Point tuned maps
+  tune only a dose and categorical maps read natural values.
+- A single categorical component uses the same check. Labels absent from the encoded
+  component already fail the level map. An all-categorical node already checks
+  mappings against its tuple levels.
+- The original fit fails before nuisance learning. A lost combination fails a bootstrap
+  draw under existing handling. Both examples counted 8 failed draws out of 10.
+  A sampled refutation names the lost requested cell before refitting. A retarget
+  reuses the accepted assignments. Saved estimates retained their values and counts.
 
-- `inference/cluster.py:489,1425` uses m positive weights. For u and v equal to full curves divided by N,
-  the covariance is m/(m−1) times (sum uv − sum u sum v/m). The all-positive path keeps its arithmetic.
-  Only included observations estimate the mean. A zero residual still counts.
-- `inference/influence.py:2888,5908,6076,6501` carries the count through construction and split aggregation.
-  `inference/results.py:915,998,1410,1539,1773,2538` carries it through covariance, delta methods,
-  omissions and ratios. `inference/replicate.py:1338,1368` uses the base count for ordinary spread.
-- `targets/base.py:845,891`, `estimators/tmle.py:12947,13702,14193` and `estimators/_strata.py:977`
-  use the common sample for embedded strata. A separately fitted subset counts its own rows.
-  Each split's centered variance enters before the split allowance. Raw second moments stay raw.
-  Aligned curves multiply observation weights, and linear combinations preserve exact zeros.
-  Saved objects retain the count. Each bootstrap draw counts positive occurrences.
-  A survey refit uses the column's positive rows. The outer variance retains the design.
-- `longitudinal/estimator.py:6452,6871,7078,7166,8163` supplies mass for withheld estimates
-  and uses the count in bound diagnostics. Available cluster calculations retain their existing path.
-- `longitudinal/sequential.py:1181,2974,3700` filters overlap and declared followers,
-  and cancels only certified joint identities for each owner on valid support.
-- `validation/longitudinal.py:1009,1126,1161` and `longitudinal/sdr.py:851` restrict summaries.
-  In the paired example the spurious binding shares 0.156 and 0.421 both become zero.
-- `validation/_sampled_refute.py:384,424,466`, `_planned_refits.py:865`, `refute.py:7030`
-  compare retained cells and read saved assignments. `interventions/policy.py:5655` and
-  `longitudinal/regimen.py:2090` catch required cells held exclusively at zero weight at fit time.
-- `docs/technical-reference/inference.md:59` distinguishes this convention from random survey domains.
-  See also the release note at `docs/development/releases.md:9` and sampled refutation guide at
-  `docs/user-guide/refutation.md:584`. New library tests use the default every tier, under the CI cap.
-- Review overlap with X385, X413 and X438 in `make_estimate`, `ParameterEstimate`,
-  `median_estimates`, `_rule_covariance`, `smooth_contrast`, `ratio_contrast`,
-  `influence_variance` and `influence_covariance`. No other branch was merged or tested.
+## Changes
 
-## Tests and mutations
+Paths below are relative to src/cleverly unless stated otherwise.
 
-`tests/unit/test_positive_observations.py` supplies the focused witnesses.
-`evidence/build/mutate.py` replaces live function bodies one at a time and restores each in finally.
-All 13 failed under mutation and passed after restoration.
+- interventions/policy.py:5358,5655–5695,5737 checks the resolved assignments using
+  mixed-radix integer codes. A product exceeding int64 uses arbitrary precision.
+  estimators/tmle.py:13181 checks the point bootstrap fast path.
+- longitudinal/regimen.py:1320,1840 applies the rule to the resolved plan and its owner.
+  validation/_sampled_refute.py:418,454 compares distinct codes with the same prior
+  support and preserves the first requesting policy and label order.
+- longitudinal/estimator.py:7045,7079,7167 uses mass for withheld levels and contrasts.
+  inference/influence.py:1407–1440 already restamps shown results, cumulatively
+  bounded levels and levels withheld for few deciding units. Those latter two can
+  supply a shown contrast. Its component variances are restamped as well.
+- validation/nuisance.py:1835,1886 and estimators/ctmle.py:6557 pass the positive
+  count to both slope sandwiches and the logistic plugin.
+- sensitivity/_tilt_targeting.py:674,768,842 counts the actual rows of each report.
+  longitudinal/structural.py:1836–1847,5373,5383 uses the count for the split check
+  and its rank scale. inference/_projection_leverage.py:1935 fixes _reported.
+- The reader inventory also found targets/builtin.py:954, the reference variance of
+  a learned contrast. Its scale must use the same count as the contrast.
+  Remaining calls in readers.txt are clustered, unweighted, special variance rules
+  or the augmented two-phase cohort. The count of a second pass is not its cohort size.
+  inference/results.py:915 documents the mixed-count fallback. No covariance code changed.
+- docs/development/releases.md, docs/user-guide/data-design.md and the point,
+  longitudinal and scope-and-refusals technical references give the categorical limit.
+  The survey citation page from the original review remains unchecked.
 
-| Test | Mutation caught |
+## Verification
+
+Scripts and concise outputs are in evidence/repair. Run from the library root with
+source and repository on the import path. Use the comparison tree's paths for BASE.
+
+| Witness | Result |
 | --- | --- |
-| test_centering | Count N in variance or covariance, separately. Both fail. The padded variance is 1/3 instead of 7/15. |
-| test_zero_curve | Add 1e−16 to stored entries |
-| test_cluster | Remove withheld centring |
-| test_identity | Suppress declared cancellation |
-| test_moving | Cancel a moving policy |
-| test_declared | Read all followers, raising a spurious refusal |
-| test_counts | Remove overlap, follower or SDR target filters separately |
-| test_required | Skip tuple comparison |
-| test_owned_cells | Keep sampled rows of zero weight |
-| test_missing_before_sample | Disable the fit check |
+| tests/unit/test_required_cells.py:59 | Both ratios at both sites refuse absence and zero-only before a learner. Restoring the exclusion-only condition let learners start at both sites. Removing the weight filter let one start on the padded panel. |
+| :70,79,89,106 | One holder fits. The conditional, random, dose, zero branch, eligibility and ownership controls pass. |
+| tests/unit/test_positive_observations.py:109 | Review's unequal cluster weights pass. Restoring the old mass fails. |
+| :251 | A symmetric padded example repeats the exact public and leverage-adjusted zero-tilt SE. Removing the count fails. |
+| tests/unit/test_calibration_slope_rule.py:292,336 | Two assertions used the full stored row count. Both now use the independent kept-row sandwich. Same tolerance, negative control and public finding. The three related BASE cases passed with the old convention. |
+| paths.py | Pooled strata, folds, conditional history, learned folds, subset, bootstrap, save, retarget, refutation, missing outcomes, clusters and one-component guards exercised. |
+| compare.py | All 54 digests identical, including labels, statuses, warnings and curve bytes. Six shown cluster results including contrast components match. |
+| intervals.py | The only moving entry was the unpadded withheld SE, 0.01350962151 to 0.01354474122. Padded SE 0.01354474371, relative difference 1.84e-7. |
+| benchmark.py | 200,000 rows, two branches, median of five. BASE 0.8321 s, repair 0.0265 s. |
+| audit.py | Static source and registry dependency scan of 253 studies. No new refusal found. |
 
-The strict-trim test keeps a one-step excess. The sampled tests cover unused and required cells,
-inactive branches, ownership and zero-only copies. Seven original focused witnesses failed on BASE.
-Shared `test_estimator_invariances.py` replaces predicted padding and X382 corrections with deletion equality,
-checks exact zeros and aligned IC/N, and adds clustered and multi-arm pairs.
-`test_refute_sampled.py` supplies the result wrapper to the new internal signature.
-`test_cluster_centring_sites.py` removes the obsolete exception for two calls now naming mass.
-`test_weighted_estimand.py` tightens the oracle comparison.
-
-## Comparisons and studies
-
-`unchanged.py` compared 27 routes with positive weights and without weights. All 54 digests matched
-for recorded estimates, supplied intervals, statuses, labels, curves and warnings.
-`paths.py` and `panels.py` exercise missingness, clusters, strata, repeats, bootstrap, serialization,
-retargeting, bound replay and replicate weights. See the corresponding text outputs.
-The static audit found 253 registrations, 4,260 summary rows and 421,129 property rows.
-No registered cell identified as reading a changed SE. BRR, JKn and JK1 consume refitted values
-and eligibility. Two-phase inference uses the cohort. Joint policies and ratio trim had no common
-registration. Sampled refutation uses an unweighted binary treatment. No recorded-before entry.
-260 absent property files and indirect calls limit this static assessment.
+The audit found 34 test or helper files with direct joint constructors, two study
+modules and one notebook. One committed negative fixture already refuses a pair
+held at zero weight. No previously successful test, example, notebook or registered
+design was found to require an absent cell. The schedules notebook shifts doses.
+The vector-mtp and hazard-mtp mixed designs have at most one flag per visit. The
+two-flag categorical design takes the existing discrete route. This is a review of
+declarations and laws, not empirical enumeration of random realizations.
 
 ## Commands and limits
 
-
-- `bash red.sh` from the workspace root with the evidence script path gave 7 failed, 4 deselected.
-- `python mutate.py` gave all restored. `cmp base.txt tmle.txt` exited 0.
-- `python studies.py` ended with refits read point and eligibility, no numerical SE. 44.945 seconds.
-- `ruff check .` gave All checks passed. `ruff format --check .` gave 4151 files already formatted.
-- `mypy` gave Success, no issues found in 418 source files before final count and mass refinements.
-- `CLEVERLY_TEST_TIER=static pytest -q -n 0 tests/unit --tb=short` gave 3 failed, 12436 passed, 1 skipped.
-  Two ledger failures require the absent continuous-time-longitudinal compressed rows.
-  The third was the now removed exception. See the focused rerun below.
-- `nearest.sh` gave 44 passed, 1 skipped, 705 deselected. The joint memory module requires torch.
-- `python -m tests.docs_impact --worktree` initially reported missing pages. Added weight guidance and
-  recorded proposed waivers in docs-waivers.md. Prose reviewed. No final impact rerun or Sphinx build.
-- `git diff --check` exited 0. No push. The uninstalled package and lean artifacts limit verification.
-
-The 966-file search exceeded the cutoff. See candidates.txt for all names, nearest.sh and checks.sh
-for selections. I did not run the full matrix, every memory guard, all interpreter versions,
-all intervention and option combinations or every mutation example in rev 1.
-The exact-zero and deletion evidence covers the exercised routes, not an exhaustive proof.
-The original terminal loss prevents a reliable total CPU measurement. Combined checks may have
-exceeded the approximate local allowance. No study was run.
-
-Final focused rerun of the cluster call inventory and positive observations module gave
-13 passed, 2 warnings in 10.34s. The inventory alone on BASE gave 1 passed in 8.75s.
+- python red.py on BASE gave four learner starts and two failed numerical tests.
+- python mutate.py ended with all restored. python compare.py gave 54 identical digests.
+- bash target.sh gave 131 passed, 1 skipped, 1007 deselected. Torch was unavailable.
+  A broader run was cut for local cost. nearest.sh records its scope. The two
+  calibration failures were repaired and the whole calibration file passed.
+  Excluded tests that reconstruct registered draws. No full suite or documentation site build.
+- python -m tests.docs_impact --base BASE --worktree with docs-waivers.md gave PASS.
+  Ran tests.prose on each changed page. git diff --check was clean.
+- ruff check . gave All checks passed. ruff format --check . gave 4152 files
+  already formatted. mypy src found no issues in 412 source files.
+- CLEVERLY_TEST_TIER=static pytest -q -n 0 tests/unit --tb=short --disable-warnings
+  gave 2 failed, 12439 passed, 1 skipped. Both ledger tests raise FileNotFoundError
+  for continuous_time_longitudinal/longitudinal-rows.csv.gz, absent on both lean
+  trees. The same failures are in evidence/build/static.txt. No artifact fetched.
+- The workspace did not retain the previous shell. The original version of this
+  report is in the plans BASE. Aggregate CPU time across overlapping checks was
+  not metered and may have exceeded the approximate 20-minute allowance.
