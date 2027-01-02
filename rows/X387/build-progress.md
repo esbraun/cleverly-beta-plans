@@ -10,3 +10,9 @@ Sat Jan  2 00:18:34 UTC 2027 | 7 Docs, tier and map updated, no budget exception
 Sat Jan  2 00:32:50 UTC 2027 | 8 ongoing. Static 12435 green, 1 skipped, placement repaired and 23 passed, two absent CSV failures. Shared cases 18 passed, nearest 57 passed. Memory and boundary queue, final type and docs checks pending. Finish report and final patch.
 Sat Jan  2 00:43:11 UTC 2027 | 8 ongoing. Docs impact passed. Boundary cap mutation passed on BASE. Renamed fallback local for unambiguous mutation, 7 passed. Finish boundary and final mypy.
 Sat Jan  2 00:47:23 UTC 2027 | 8 Verification complete. Boundary 394 passed plus the repaired cap case. Mypy 418 clean. Static two absent CSV cases outstanding. Report ready. Next independent review, then Google after authorization.
+Sat Jan  2 02:36:51 UTC 2027 | Repair 1 BASE code with new tests, 7 failed and 5 passed. Next record the correction.
+Sat Jan  2 02:37:18 UTC 2027 | Repair 2 Recorded the correction and checked its identity and scaling. All 42 pass. Next isolated mutations.
+Sat Jan  2 02:38:34 UTC 2027 | Repair 3 Six isolated mutations detected and reversed, 43 passed. Next compare fresh reports.
+Sat Jan  2 02:39:21 UTC 2027 | Repair 4 28 fits, 414 estimates and 82 warnings identical to BASE. Next documentation. Steps 5 and 6 omitted by request.
+Sat Jan  2 02:40:12 UTC 2027 | Repair 7 Reference and release note updated. Docs impact against BASE passed. Next static, focused tests, lint and typing.
+Sat Jan  2 02:44:52 UTC 2027 | Repair 8 43 passed. Static 12436 passed, 1 skipped, 2 missing-file failures same on BASE. Ruff and mypy clean. Report complete. Next independent review.

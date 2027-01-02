@@ -1,8 +1,8 @@
 ---
 title: [Give a yes/no mean a wider interval when a treatment level shows one outcome value](scope.md)
-status: build reviewed; one repair by the reviewer waits for its reading, then the study; statistical
+status: build and repairs reviewed and clear; the study runs; statistical
 owner: local builds (build)
-next: the reading of a4184d40, then the study level_means, then the PR after X385 merges
+next: read the study level_means, then the PR from 0c344834 after X385 merges
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: the reading of a4184d40, then the study level_means, then the PR after X38
 - 2027-01-02: [Built](build-report.md) in two commits, branch codex/x387 at 76cb648d. X413 changes eight of the same functions, so the second to merge needs a join.
 - 2027-01-02: [build](build-report.md) at 76cb648d.
 - 2027-01-02: [independent review of the build](independent-review.md): 0 blockers, 1 major, 0 minors. A restored one-visit mean had lost the correction and the caution for a sparse arm; repaired in a4184d40, which waits for a reading. No registered cell moves.
+- 2027-01-02: reading of a4184d40: clear for the study, 2 minors, repaired by the builder in 0c344834. The reviewer read that commit: clear, 71 tests pass and 480 estimates equal those of a4184d40.
