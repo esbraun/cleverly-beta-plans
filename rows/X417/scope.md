@@ -1,6 +1,6 @@
 # X417: which rows a working-model coefficient reads when a link is near rounding
 
-Opened on 2026-12-31 from two readings of the [X385](../X385/plan.md) build ([first](../X385/evidence-review/basis-rows/report.md), [second](../X385/evidence-review/basis-rows-2/report.md)).
+Opened on 2026-12-31 from two readings of the [X385](https://github.com/esbraun/cleverly-beta-plans/blob/8b4b913bf86e798d9122b8eaa03c108be2819f0e/rows/X385/plan.md) build ([first](https://github.com/esbraun/cleverly-beta-plans/blob/8b4b913bf86e798d9122b8eaa03c108be2819f0e/rows/X385/evidence-review/basis-rows/report.md), [second](https://github.com/esbraun/cleverly-beta-plans/blob/8b4b913bf86e798d9122b8eaa03c108be2819f0e/rows/X385/evidence-review/basis-rows-2/report.md)).
 
 **What the rule does.** X385 withholds the interval of a working-model coefficient when a treatment level that the coefficient reads shows one outcome value. To find the rows it reads, the rule picks basis rows, writes every row in them, and drops coordinates below a limit of about 1e-9 before it solves for the loadings.
 

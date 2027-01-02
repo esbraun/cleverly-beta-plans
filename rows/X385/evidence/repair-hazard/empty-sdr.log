@@ -1,7 +1,0 @@
-cleverly/__init__.py
-LTMLE no observed outcomes: the fluctuation has nothing to fit
-Traceback (most recent call last):
-  File "plans/rows/X385/evidence/repair-hazard/empty.py", line 33, in <module>
-    fit = next(iter(r.fits.values()))
-                    ^
-NameError: name 'r' is not defined

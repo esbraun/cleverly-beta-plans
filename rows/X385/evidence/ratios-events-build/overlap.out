@@ -1,4 +1,0 @@
-loss=False 0.1 rows=8 net=-1.4,3.4 group=0.2 before=1.5788985e-08 paid=1.5317371e-08 full=3.0330396e-06 residual=8.6780401e-08
-loss=False 0.001 rows=8 net=-1.994,3.994 group=0.002 before=1.5788985e-12 paid=1.5252328e-12 full=4.1853942e-06 residual=1.3421659e-07
-loss=False 1e-05 rows=8 net=-1.99994,3.99994 group=2e-05 before=1.5788985e-16 paid=1.5251799e-16 full=4.1978528e-06 residual=1.3474963e-07
-loss=True 0.001 rows=8 net=-1.46081,2.92601 group=0.0014652 before=7.0173269e-13 paid=6.7331154e-13 full=2.2463171e-06 residual=7.1017175e-08

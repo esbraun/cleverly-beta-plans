@@ -1,4 +1,0 @@
-0 few_cluster_estimand_plugin True 0.03243 0.03505 ()
-flat 750 149
-1 jackknife_refit_plugin False 0.03243 0.03384 (6,)
-2 few_cluster_estimand_plugin True 0.03243 0.03505 ()

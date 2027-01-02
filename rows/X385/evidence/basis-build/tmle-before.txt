@@ -1,4 +1,0 @@
-forecast (bytes) 447372367
-traced peak (bytes) 397185118
-forecast (bytes) 447372367
-guard passed

@@ -1,9 +1,0 @@
-rule smooth constant_arm_cell_plugin influence_curve same support False labels experimental experimental
-rule restored first False median influence_curve mean influence_curve
-rule restored first True median influence_curve mean constant_arm_cell_plugin
-coin smooth constant_arm_cell_plugin influence_curve same support False labels experimental experimental
-coin restored first False median influence_curve mean influence_curve
-coin restored first True median influence_curve mean constant_arm_cell_plugin
-long smooth constant_node_plugin influence_curve same support False labels experimental experimental
-long restored first False median influence_curve mean influence_curve
-long restored first True median influence_curve mean constant_node_plugin

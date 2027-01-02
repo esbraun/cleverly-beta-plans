@@ -96,7 +96,7 @@ It does not touch this plan. The last commit, `ce2f794c`, is the one that the pl
 
 ## 4. Event curves where everyone at a level had the event
 
-X385 hides 7% to 24% of the intervals in four thin laws for this reason ([reading](../X385/evidence-review/event-draws/README.md)). **The plan should not cover it, but must say so and name the follow-up row.** It is the same kind of gap, and the repaired rule is a good start. On 250 fresh draws a law, with X353's supplement kept in V and D added for the levels that it does not pay ([events.py](independent-plan-review/events.py)), at the gated visit 3:
+X385 hides 7% to 24% of the intervals in four thin laws for this reason ([reading](https://github.com/esbraun/cleverly-beta-plans/blob/8b4b913bf86e798d9122b8eaa03c108be2819f0e/rows/X385/evidence-review/event-draws/README.md)). **The plan should not cover it, but must say so and name the follow-up row.** It is the same kind of gap, and the repaired rule is a good start. On 250 fresh draws a law, with X353's supplement kept in V and D added for the levels that it does not pay ([events.py](independent-plan-review/events.py)), at the gated visit 3:
 
 | law | hidden | ordinary interval covers, length | with D |
 | --- | ---: | --- | --- |

@@ -29,7 +29,7 @@ In the other 313 samples the three give the same result: 304 shown, 291 cover. S
 
 **Where it does not happen.** A 0/1 group column, or a product formed inside `design` from the fit's own columns, which the fit holds in double precision ([stored.py](review-probes/stored.py)). `ordinary.py` could not find the fault: it forms every term in double precision.
 
-The [plan of X385](../X385/plan.md) names the mechanism ("a rounding residual above τ can join groups and hide a flat level") but gives it no size and no repair.
+The [plan of X385](https://github.com/esbraun/cleverly-beta-plans/blob/8b4b913bf86e798d9122b8eaa03c108be2819f0e/rows/X385/plan.md) names the mechanism ("a rounding residual above τ can join groups and hide a flat level") but gives it no size and no repair.
 
 ## The constructed example is harmless
 

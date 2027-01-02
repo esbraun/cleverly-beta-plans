@@ -1,8 +1,0 @@
-light [(('light', 1, 0, False), 2), (('light', 2, 0, False), 2), (('light', 3, 1, True), 2)]
-rare [(('rare', 1, 0, False), 1), (('rare', 1, 1, True), 1), (('rare', 2, 0, False), 1), (('rare', 2, 1, True), 1), (('rare', 3, 0, False), 1), (('rare', 3, 1, False), 1)]
-rare_mid [(('rare_mid', 1, 0, False), 2), (('rare_mid', 2, 0, False), 2), (('rare_mid', 3, 0, False), 1), (('rare_mid', 3, 1, True), 1)]
-rare_high [(('rare_high', 1, 0, False), 1), (('rare_high', 1, 1, True), 1), (('rare_high', 2, 0, False), 1), (('rare_high', 2, 1, False), 1), (('rare_high', 3, 0, False), 1), (('rare_high', 3, 1, False), 1)]
-rare_low [(('rare_low', 1, 1, True), 2), (('rare_low', 2, 1, True), 2), (('rare_low', 3, 1, True), 2)]
-rare_zero [(('rare_zero', 1, 1, True), 2), (('rare_zero', 2, 1, True), 2), (('rare_zero', 3, 1, True), 2)]
-unequal [(('unequal', 1, 0, False), 1), (('unequal', 1, 1, True), 1), (('unequal', 2, 0, False), 1), (('unequal', 2, 1, False), 1), (('unequal', 3, 1, False), 1), (('unequal', 3, 1, True), 1)]
-swapped [(('swapped', 1, 0, False), 2), (('swapped', 2, 1, True), 2), (('swapped', 3, 1, False), 1), (('swapped', 3, 1, True), 1)]

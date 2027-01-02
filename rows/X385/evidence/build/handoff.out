@@ -1,9 +1,0 @@
-tmle/src/cleverly/__init__.py
-edd7cb45c590c772503660c31868caca9dd77a6e
-eligible 364 measured 6 unverified 358
-missing set() extra set()
-shared 187 Counter({'rule_mean': 51, 'stochastic_mean': 48, 'stochastic_contrast': 44, 'rule_contrast': 44})
-remaining 177 Counter({'contrast_always_never': 44, 'arm_mean_always_never': 44, 'arm_mean_static': 41, 'contrast_static': 40, 'policy_contrast': 4, 'policy_mean': 4})
-six measured entries 912 distinct passing cells
-final floors 628 including 180 model links. Differences []
-PASS

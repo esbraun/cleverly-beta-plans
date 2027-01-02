@@ -1,6 +1,0 @@
-['4', '.5', '.3', '600', '12', 'one'] {('never', 'n'): 12, ('never', 'cover'): 11, ('never', 'added', True): 11, ('never', 'experimental'): 12, ('always', 'n'): 12, ('always', 'cover'): 12, ('always', 'plain', True): 12, ('always', 'experimental'): 12, 'mean cover': 10, ('never', 'added', False): 1}
-['4', '.5', '.3', '600', '12'] {('never', 'n'): 12, ('never', 'cover'): 12, ('never', 'added', True): 12, ('never', 'experimental'): 12, ('always', 'n'): 12, ('always', 'cover'): 12, ('always', 'plain', True): 12, ('always', 'experimental'): 12, 'mean cover': 10}
-['3', '20', '.5', '12'] {"('never', np.True_, 'added')": 12, "('never', 'experimental')": 12, "('always', np.True_, 'plain')": 12, "('always', 'experimental')": 12, "('mean', True)": 2, "('mean', False)": 10}
-low_correlation draws 20 withheld 6 cover 6 truth below 0 Counter({(True, 'experimental'): 4, (True, 'supported'): 2})
-hazard-tim primary multinode 2000 draws 1 with a flagged fit 0
-mtp-policy primary pricing_ltmle_tau3_tail 5600 draws 1 with a flagged fit 0

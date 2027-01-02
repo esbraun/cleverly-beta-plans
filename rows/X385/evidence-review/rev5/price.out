@@ -1,9 +1,0 @@
-studies 127 prim 798393 shared property 7528119
-300 groups 825 fits 416111 in modules without TMLE( 310420
-400 groups 825 fits 492611 in modules without TMLE( 370720
-few_cluster_longitudinal_designs pilot 185.7 ['design', 'sizes', 'clusters', 'fit', 'replicates', 'lost_fits', 'cpu_seconds'] per draw 0.354
-few_cluster_longitudinal_designs property 2053.7 ['fit', 'replicates', 'cpu_seconds', 'design', 'sizes', 'clusters'] per draw 0.325
-few_cluster_point_estimands pilot 44.9 ['law', 'option', 'clusters', 'replicates', 'lost', 'cpu_seconds'] per draw 0.549
-few_cluster_point_estimands property 1227.9 ['law', 'option', 'clusters', 'replicates', 'lost', 'cpu_seconds'] per draw 0.751
-few_cluster_longitudinal_msm pilot 308.9 ['design', 'sizes', 'clusters', 'fit', 'replicates', 'lost_fits', 'cpu_seconds'] per draw 0.214
-few_cluster_longitudinal_msm property 786.3 ['fit', 'replicates', 'cpu_seconds', 'design', 'sizes', 'clusters'] per draw 0.116
