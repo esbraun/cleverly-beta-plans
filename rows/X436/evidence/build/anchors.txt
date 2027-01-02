@@ -1,0 +1,24 @@
+2af5c81c9 Require equal dose-response curves with rows of weight 0 (X421)
+7d97554d4 Leave rows of weight zero out of the treatment density's grid and counts (X421)
+e380d52e6 Say which rows set the ratio trim, and when the calibration check has a cell to read (X432, X422)
+f935e5995 Read a mixed visit's cells from rows with weight in the learner checks (X422)
+092e4c263 Say why the outcome's origin can move adaptive IPTW (X422)
+bdb6e610e Give a step and the first hazard metric the same length with rows of weight zero (X423)
+92f70dc40 Keep the full sample's weight share when each fold is targeted alone (X423)
+8df65f38c Remove the battery's marks for rows of weight zero (X423)
+4776791c0 Fit direct representers and test convergence on rows with weight (X423)
+db9be95a8 Let adaptive IPTW's targeting read its directions on one scale (X429)
+e380d52e6 Say which rows set the ratio trim, and when the calibration check has a cell to read (X432, X422)
+1d0e721da Leave rows of weight zero out of the ratio trim (X432)
+e0071d2bb Read a classifier's dose range from rows with weight (X432)
+223f77da8 Refuse a fit for an arm that only rows of weight 0 hold (X437)
+longitudinal/sequential.py:2974:            rows = masks.following(time)
+inference/cluster.py:429:def influence_variance(
+inference/cluster.py:1374:def influence_covariance(
+inference/influence.py:2448:class ParameterEstimate:
+inference/influence.py:5682:def make_estimate(
+inference/results.py:842:def estimate_covariance(
+validation/_planned_refits.py:865:        check_sample(result.data, rows)
+validation/_sampled_refute.py:394:def check_sample(data: Any, rows: np.ndarray) -> tuple[str, ...]:
+validation/longitudinal.py:1162:        target_min=float(np.min(target)) if target.size else float("nan"),
+validation/refute.py:7030:    departures = check_sample(data, rows)
