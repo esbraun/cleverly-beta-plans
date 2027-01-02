@@ -1,0 +1,80 @@
+[('few_events', 5, True, 'arm 1'), ('few_rows', 35.03371293082037, False, 'ate arm'), ('poor_overlap', 2.52944633197061, False, 'arm 1')]
+TRUNC
+  ate: arm 1 has 5 events (this note appears below 10). With so few, the interval can be too narrow. Check the counts of events and non-events.
+  ate: the smaller arm has about 35 effective rows (this note appears below 160). Its interval can be too narrow. Merge rare levels or choose a population with more of them, if that answers your question.
+  ate: 2.7% of the target population were so unlikely to get arm 1 that only one person is expected to get it among them. If the effect differs there, this interval can miss. Compare with an estimate for the people who could get either treatment.
+  ate: the limits on the treatment chances for arm 1 could shift this estimate by up to about 1.8 standard errors. Compare estimates across limits.
+  Assumptions: The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().
+  This figure shows ate; pass estimand= to draw att, atc, ey1, ey0, rr, or.
+
+[1] † Read the caution for this interval.
+    ate, att, atc and 3 more: arm 1 has 5 non-events (this note appears below
+    10). arm 1 among arm 1 has 5 non-events (this note appears below 10). arm
+    1 among arm 0 has 5 non-events (this note appears below 10). With so few,
+    the intervals can be too narrow. Check the counts of events and
+    non-events. result.check_interval("ate")
+    ate, att, atc and 4 more: the smaller arm has about 24 effective rows
+    (this note appears below 160). Their intervals can be too narrow. Merge
+    rare levels or choose a population with more of them, if that answers your
+    question. result.check_interval("att")
+    ate, atc, ey1 and 2 more: About 11 people (2.7%) were so unlikely to get
+    arm 1 that only one person is expected to get it among them. If the effect
+    differs there, this interval can miss. About 19 people (4.8%) were so
+    unlikely to get arm 1 among arm 0 that only one person is expected to get
+    it among them. If the effect differs there, this interval can miss.
+    Compare with an estimate for the people who could get either treatment.
+    result.check_interval("atc")
+    att: arm 0 among arm 1: about half of the uncertainty of this estimate
+    comes from people so unlikely to get arm 0 among arm 1 that only about 10
+    of them are expected to get it. The interval can miss. Compare with an
+    estimate for the people who could get either treatment.
+    Assumptions: The interval assumes learner fits that converge fast enough
+    (the rate condition); check them with result.assess().
+[2] The std. error of rr, or is on the log scale, where the interval is
+    computed before it is turned back to the scale of the estimate.
+[3] The interval of ey1, ey0 is built on the log-odds scale and turned back,
+    so it stays inside the possible range of a proportion and need not be
+    centred on the estimate.
+[4] The interval of ate, att, atc, ey1, ey0, rr, or is built from a t
+    distribution whose degrees of freedom fall as fewer rows carry the
+    estimate's uncertainty (the df column shows them below 250), so it is
+    wider than a normal interval where events are few.
+[5] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+[6] † Read the caution for this interval.
+    The bands target 95% joint coverage across 7 rows. Use them when you read
+    several rows together.
+    band: arm 1 has 5 non-events (this note appears below 10). arm 1 among arm
+    1 has 5 non-events (this note appears below 10). arm 1 among arm 0 has 5
+    non-events (this note appears below 10). With so few, the interval can be
+    too narrow. Check the counts of events and non-events.
+    band: the smaller arm has about 24 effective rows (this note appears below
+    160). Its interval can be too narrow. Merge rare levels or choose a
+    population with more of them, if that answers your question.
+    band: 2.7% of the target population were so unlikely to get arm 1 that
+    only one person is expected to get it among them. If the effect differs
+    there, this interval can miss. 4.8% of the target population were so
+    unlikely to get arm 1 among arm 0 that only one person is expected to get
+    it among them. If the effect differs there, this interval can miss.
+    Compare with an estimate for the people who could get either treatment.
+    band: arm 0 among arm 1: about half of the uncertainty of this estimate
+    comes from people so unlikely to get arm 0 among arm 1 that only about 10
+    of them are expected to get it. The interval can miss. Compare with an
+    estimate for the people who could get either treatment.
+[7] cleverly limited the estimated treatment probabilities to [0.0417, 0.958]
+    for 1 of 400 rows (the means and the average effect). Each limit caps the
+    weight of the rows it moves. That steadies the estimate, and it can move
+    the estimate if the true probabilities lie outside the limits.
+    result.diagnostics.truncation_curve() shows the estimate under other
+    limits.
+[{'code': 'few_events', 'count': 5, 'line': 10, 'where': 'arm 1', 'share': None}, {'code': 'few_rows', 'count': 35.03371293082037, 'line': 160.0, 'where': 'ate arm', 'share': None}, {'code': 'poor_overlap', 'count': 2.52944633197061, 'line': 1, 'where': 'arm 1', 'share': 0.027449060399162215}]
+MB CapabilityError the bound's interval is built from its influence curve on a fit whose nuisances support one. This calculation is unavailable for this fit. ate, att, atc and 3 more: arm 1 has 5 non-events (this note appears below 10). arm 1 among arm 1 has 5 non-events (this note appears below 10). arm 1 among arm 0 has 5 non-events (this note appears below 10). With so few, the intervals can be too narrow. Check the counts of events and non-events.
+ate, att, atc and 4 more: the smaller arm has about 24 effective rows (this note appears below 160). Their intervals can be too narrow. Merge rare levels or choose a population with more of them, if that answers your question.
+ate, atc, ey1 and 2 more: About 11 people (2.7%) were so unlikely to get arm 1 that only one person is expected to get it among them. If the effect differs there, this interval can miss. About 19 people (4.8%) were so unlikely to get ar
+MB CapabilityError the bound's interval is built from its influence curve on a fit whose nuisances support one. This calculation is unavailable for this fit. ate, att, atc and 3 more: arm 1 has 5 non-events (this note appears below 10). arm 1 among arm 1 has 5 non-events (this note appears below 10). arm 1 among arm 0 has 5 non-events (this note appears below 10). With so few, the intervals can be too narrow. Check the counts of events and non-events.
+ate, att, atc and 4 more: the smaller arm has about 24 effective rows (this note appears below 160). Their intervals can be too narrow. Merge rare levels or choose a population with more of them, if that answers your question.
+ate, atc, ey1 and 2 more: About 11 people (2.7%) were so unlikely to get arm 1 that only one person is expected to get it among them. If the effect differs there, this interval can miss. About 19 people (4.8%) were so unlikely to get ar
+['benchmark', 'capabilities', 'capability', 'contour', 'elements', 'evalue', 'marginal_bounds', 'missingness', 'omitted_confounding', 'robustness_value', 'run_all', 'simulated_confounding', 'tipping_gamma']
+STATUS sparse_arm_plugin {'ate': 'sparse_arm_plugin', 'att': 'sparse_arm_plugin', 'atc': 'sparse_arm_plugin', 'ey1': 'sparse_arm_plugin', 'ey0': 'sparse_arm_plugin', 'rr': 'sparse_arm_plugin', 'or': 'sparse_arm_plugin'}

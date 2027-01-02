@@ -1,0 +1,18 @@
+FOREST
+  survived: arm 0 has 4 non-events (this note appears below 10). arm 1 has 0 non-events (this note appears below 10). With so few, the interval can be too narrow. Check the counts of events and non-events.
+  survived: the models were fitted and evaluated on the same rows. The interval can be too narrow. Try cross-fitting.
+  survived: About 9 people (2.2%) were so unlikely to get arm 0 that only one person is expected to get it among them. If the effect differs there, this interval can miss. About 11 people (2.7%) were so unlikely to get arm 1 that only one person is expected to get it among them. If the effect differs there, this interval can miss. Compare with an estimate for the people who could get either treatment.
+  survived: the limits on the treatment chances for arm 1 could shift this estimate by up to about 1.4e+09 standard errors. Compare estimates across limits.
+  other: the smaller arm has about 35 effective rows (this note appears below 160). Its interval can be too narrow. Merge rare levels or choose a population with more of them, if that answers your question.
+  Assumptions: other: The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().
+  survived: no interval is drawn. One treatment group in this estimate's subgroup shows a single outcome value (for example, the same cost), so we cannot infer that group's spread and no standard error or interval can be estimated. More data in that group, or a coarser question, is needed.
+FOREST list
+  TMLE: ate, TMLE: att, TMLE: atc and 4 more: the smaller arm has about 24 effective rows (this note appears below 160). Their intervals can be too narrow. Merge rare levels or choose a population with more of them, if that answers your question.
+  TMLE: att, TMLE: atc: arm 0 among arm 1: about half of the uncertainty of these estimates comes from people so unlikely to get arm 0 among arm 1 that only about 10 of them are expected to get it. arm 1 among arm 0: about half of the uncertainty of these estimates comes from people so unlikely to get arm 1 among arm 0 that only about 9 of them are expected to get it. The interval can miss. Compare with an estimate for the people who could get either treatment.
+  Assumptions: The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().
+  TMLE: ate, TMLE: att, TMLE: atc, TMLE: ey1, TMLE: rr, TMLE: or: no interval is drawn. One treatment group in this estimate's subgroup shows a single outcome value (for example, the same cost), so we cannot infer that group's spread and no standard error or interval can be estimated. More data in that group, or a coarser question, is needed.
+FOREST unlabelled
+  ate: the smaller arm has about 35 effective rows (this note appears below 160). Its interval can be too narrow. Merge rare levels or choose a population with more of them, if that answers your question.
+  Assumptions: The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().
+  ate: no interval is drawn. One treatment group in this estimate's subgroup shows a single outcome value (for example, the same cost), so we cannot infer that group's spread and no standard error or interval can be estimated. More data in that group, or a coarser question, is needed.
+['bound', 'estimand', 'psi', 'plugin_std_err', 'plugin_interval_lower', 'plugin_interval_upper', 'truncated_fraction', 'is_fitted_bound', 'upper_bound', 'fitted_lower_bound', 'fitted_upper_bound', 'fitted_psi', 'delta_from_fitted', 'scale', 'level', 'cautions', 'caution_counts', 'assumptions', 'std_err', 'ci_lower', 'ci_upper']
