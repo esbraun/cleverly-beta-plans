@@ -1,2 +1,0 @@
-2 passed, 133 deselected in 1.90s
-158 passed, 4 warnings in 12.00s
