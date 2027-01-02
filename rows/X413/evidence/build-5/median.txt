@@ -1,0 +1,4 @@
+0.0006583828740312743 None  ('Variance for unseen outcomes was added.',)
+0.0 True Few outcomes decide this comparison in repeated splits. The median uses each split’s own variance. ('Variance for unseen outcomes was added.',)
+0.0 True  ('Variance for unseen outcomes was added.',)
+0.0 True  ('Variance for unseen outcomes was added.',)
