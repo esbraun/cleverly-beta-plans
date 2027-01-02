@@ -1,16 +1,7 @@
 # X433 progress
 
-## Current state
-
-- State: plan not started.
-- Branches: none.
-- Open PRs: none.
-- Running jobs: none.
-- Open decisions: none.
-- Next step: write the plan.
-
-## Log
-
-One dated entry per step, newest last.
-
-- 2027-01-02: row opened.
+2027-01-02 UTC
+- 03:11 S2 and PAR confirmed. Next mutations.
+- 03:12 All four detected. X424 stands. Next minors.
+- 03:13 Both minors adopted. Next build order.
+- 03:15 Rev 2 complete. Next focused independent reading.
