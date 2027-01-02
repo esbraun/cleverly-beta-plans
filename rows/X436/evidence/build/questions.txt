@@ -1,0 +1,4 @@
+extra 0 trimmed_ratio_plugin mass-free 0.01428156868743131 mass-aware 0.014317338516064806 reported 0.01428156868743131
+extra 80 trimmed_ratio_plugin mass-free 0.014273344113774088 mass-aware 0.014317679539503263 reported 0.014317679539503263
+mixed counts ['a', 'b'] [0.16666667 0.5       ]
+mixed counts ['b', 'a'] [0.5        0.16666667]
