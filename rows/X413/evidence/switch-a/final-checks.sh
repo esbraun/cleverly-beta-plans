@@ -1,0 +1,2 @@
+set -e
+python -m pytest -q --tb=short --disable-warnings tests/unit/test_{summary_contract,summary_and_message_accuracy,design_width,point_memory_guard,longitudinal_memory_guard,longitudinal_mixed_node_sites}.py -k 'note_numbers_come_from_constants or test_every_level_set_read_sits_in_a_reviewed_function or test_the_installed_constants_are_the_calibration_records or TheCrossFittingAdviceNamesItsBounds or TheLongitudinalAdviceNamesItsBounds or exported_rows_and_the_plot_carry_it'

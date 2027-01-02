@@ -1,0 +1,11 @@
+tests/unit/test_plotting_core.py
+tests/unit/test_plotting_curves.py
+tests/unit/test_plotting_diagnostics.py
+tests/unit/test_plotting_targeting.py
+tests/unit/test_plotting_x100_curve.py
+tests/unit/test_setup_summaries.py
+tests/unit/test_adaptive_nuisance_support.py
+tests/unit/test_bootstrap_measurement_error.py
+tests/unit/test_design_width.py
+tests/unit/test_design_width_longitudinal.py
+tests/unit/test_sensitivity_limit_causes.py

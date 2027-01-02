@@ -1,0 +1,7 @@
+tests/unit/test_binary_band_family.py::test_joint_limits_change_on_the_same_folds[added0]
+tests/unit/test_binary_band_family.py::test_joint_limits_change_on_the_same_folds[added1]
+tests/unit/test_binary_band_family.py::test_joint_limits_change_on_the_same_folds[added2]
+tests/unit/test_binary_band_family.py::test_joint_limits_change_on_the_same_folds[added3]
+tests/unit/test_binary_band_family.py::test_joint_limits_change_on_the_same_folds[added4]
+tests/unit/test_binary_band_family.py::test_band_note_keeps_member_details_once_without_changing_the_record
+tests/unit/test_binary_band_family.py::test_other_requirements_still_apply[settings1-95%]

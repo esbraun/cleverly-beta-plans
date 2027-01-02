@@ -1,0 +1,7 @@
+estimate.support.label detected, removed, clean
+frame["support"] detected, removed, clean
+row["bootstrap_support"] detected, removed, clean
+row["support_reason"] detected, removed, clean
+row["support_evidence"] detected, removed, clean
+row["support_limits"] detected, removed, clean
+curve.status detected, removed, clean
