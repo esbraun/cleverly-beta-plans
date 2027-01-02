@@ -1,0 +1,7 @@
+threadpoolctl 3.8.0 torch loaded False
+45645f68 openblas 1 pools, each 2 reads 2 writes
+45645f68 openblas 1 pools, each 2 reads 4 writes
+45645f68 openmp 1 pools, each 2 reads 2 writes
+283c6af0 openblas 1 pools, each 1 reads 2 writes
+283c6af0 openblas 1 pools, each 1 reads 4 writes
+283c6af0 openmp 1 pools, each 1 reads 2 writes

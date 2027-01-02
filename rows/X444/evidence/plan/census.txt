@@ -1,0 +1,51 @@
+manifests 265
+inspect _inverse_weight_longitudinal_laws.py
+inspect _learner_assessment_dose_laws.py
+inspect boundary_node_ltmle.py
+inspect canonical_adaptive_iptw.py
+inspect canonical_full_refit_bootstrap.py
+inspect canonical_structural_nested_mean.py
+inspect cluster_mass_concentration_laws.py
+inspect clustered_crossfit_ltmle.py
+inspect clustered_crossfit_ltmle_properties.py
+inspect clustered_few_cluster_properties.py
+inspect clustered_few_cluster_tmle.py
+inspect clustered_longitudinal_laws.py
+inspect clustered_panel_laws.py
+inspect cumulative_bound_omission.py
+inspect descriptions.py
+inspect few_cluster_adaptive_learners.py
+inspect few_cluster_arm_means_ltmle.py
+inspect few_cluster_crossfit_ltmle.py
+inspect few_cluster_floor_ltmle.py
+inspect few_cluster_floor_tmle.py
+inspect few_cluster_longitudinal_designs.py
+inspect few_cluster_longitudinal_msm.py
+inspect few_cluster_point_laws.py
+inspect full_refit_bootstrap_properties.py
+inspect inverse_weight_calibration_longitudinal.py
+inspect learned_regimen_ltmle.py
+inspect longitudinal_calibration.py
+inspect longitudinal_incremental_dropout_properties.py
+inspect longitudinal_repeated_crossfit.py
+inspect longitudinal_sdr_properties.py
+inspect ltmle_crossfit_properties.py
+inspect point_survival_common.py
+inspect point_survival_curve_properties.py
+inspect point_survival_properties.py
+inspect projection_thin_cells.py
+inspect replicate_thin_projections_law.py
+inspect replicate_weight_ltmle.py
+inspect support_cases.py
+deep_ltmle_stack Counter({'inspect': 6})
+few_cluster_longitudinal_designs Counter({('licensed', 'True', 'pass'): 20362, ('contrast', 'event', 'L2'): 8099, ('contrast', 'event', 'L3'): 4397, ('mean', 'event', 'L2'): 4105, ('mean', 'event', 'L3'): 2263, ('licensed', 'False', 'pass'): 1870, ('contrast', 'end', 'L2'): 1785, ('contrast', 'end', 'L3'): 1403, ('licensed', 'False', 'fail'): 949, ('mean', 'end', 'L2'): 864, ('mean', 'end', 'L3'): 842, 'all shift': 572, ('licensed', 'True', 'fail'): 506, ('licensed', 'True', 'open'): 71})
+few_cluster_point_estimands Counter({'inspect': 8775})
+in_sample_design_width_longitudinal Counter({'inspect': 3})
+inverse_weight_calibration_longitudinal Counter({'inspect': 4})
+long_horizon_categorical_ltmle Counter({'inspect': 51})
+long_horizon_ltmle Counter({'inspect': 44})
+long_horizon_sdr Counter({'inspect': 81})
+longitudinal_sdr Counter({'inspect': 3})
+npcausal_longitudinal_incremental Counter({'inspect': 5})
+parametric_gformula_study Counter({'inspect': 8})
+stochastic_categorical_ltmle Counter({'inspect': 8})
