@@ -26,7 +26,7 @@ Thus all forms have the same conditional route to root-n behaviour. With positiv
 
 ## Decision and unfinished work
 
-I recommend retaining the documented algorithm and explicitly stating the dependence pending an owner decision on extra iterations. Keep X415's known failure and passing scale control (rows/X415/plan.md:240–243). No label work. X413 meets the cap warning at iptw.py:1867 and the recorded convergence flag at :2293 for not_solved, with policy contrast few_rows separate (rows/X413/mapping.md:50).
+I recommend retaining the documented algorithm and explicitly stating the dependence pending an owner decision on extra iterations. Keep X415's known failure and passing scale control (X415's plan, section 8). No label work. X413 meets the cap warning at iptw.py:1867 and the recorded convergence flag at :2293 for not_solved, with policy contrast few_rows separate (rows/X413/mapping.md:50).
 
 I stopped at the second failed rule. No plan, registered study, rerun, Google job or runner brief. The frequency probe took 0.0088 CPU-hours and the attack 0.0019. I did not complete the route attacks, registered-row count, paired study-law RMSE and SE comparison or published-form pilot. No claims about those results. Lean replicate data were absent and X396's plan was absent at the pinned revision. I checked branch logs only for overlap. No commit or push.
 

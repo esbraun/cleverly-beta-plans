@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Keep rows of weight 0 out of the density bin edges](scope.md)
-status: built and reviewed, clear; waits for cleverly-tmle PR 1405; statistical
+status: reviewed, clear; cleverly-tmle PR 1413 open, waits for CI; statistical
 owner: cloud thread "Review shared invariance tests plan [X415]"
-next: when PR 1405 is on main: merge main, delete the battery mark, open the PR
+next: merge PR 1413 when every job is green, then close
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: when PR 1405 is on main: merge main, delete the battery mark, open the PR
 - 2027-01-01: [second reading](independent-plan-review-rev2.md): clear, 0 blockers, 0 majors, 2 minors for the builder. Ready to build.
 - 2027-01-01: [Built](build-report.md) on main 99dbbbdf, branch codex/x421 at 7d97554d. Its mark in the invariance file goes once PR 1405 is on main.
 - 2027-01-01: [build review](independent-review.md) of `7d97554d`: 0 blockers, 1 major (only the dose-response curve had tests that fail without the repair; the reviewer added them), 3 minors. The classifier route has a fault of its own: X432.
+- 2027-01-02: PR 1413 opened on main abd1610f, with X422. The mark in the invariance file is gone. The added tests were read: 2 minors, both fixed.
