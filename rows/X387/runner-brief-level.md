@@ -1,11 +1,11 @@
 # X387 level means
 PRIORITY: fix study
-Place: Google. Blocked until X385 merges, independent challenge, implementation,
-design and finished reviews, and registration of the driver. No run at BASE.
+Place: Google. Design review is clear. Wait for independent build review,
+a pushed declaration and release authorization. Do not run the study on the parent.
 Before release fill HEAD_PIN and BRANCH from the reviewed pushed declaration,
 and RUN from the assigned private snapshot prefix. No placeholders at launch.
 
-BASE_PIN is the reviewed merged X385 baseline immediately before X387.
+BASE_PIN=3433b5da7c470b6b4ce4ec959a94ca4052edcc85
 PARENT is a clean detached worktree there, sharing the locked interpreter.
 Use absolute paths for both worktrees and scratch variables.
 Cells 1-6 gate conditional coverage, 3 also gates width. Controls 7-8
@@ -18,8 +18,9 @@ python tools/study_vm.py x387-level --hours 2
 Use guide/study-vm.md operator steps for readiness, access and deletion.
 In a clean upstream worktree at HEAD_PIN on BRANCH run
 git sparse-checkout add 'tests/canonical/level_means/**'
-and the locked 3.13 dev sync. Install the four reviewed probe modules
-(repro, check, limit, study) as siblings in that study at declaration time.
+and the locked 3.13 dev sync. The declaration contains study.py and README.md.
+Check the declared files against the reviewed pin. No probe installation is needed.
+Use the parent only for the cell 0 comparison. Leave the timing root unused.
 Set ENV_FILE to env.sh outside the tree to export HEAD_PIN, BASE_PIN, PARENT, RUN, O (fresh scratch directory),
 D=tests/canonical/level_means, PYTHONPATH=src:. and OMP_NUM_THREADS,
 OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, VECLIB_MAXIMUM_THREADS and

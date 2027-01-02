@@ -1,0 +1,14 @@
+quadrature test_seven assert allowance(e) == pytest.approx(0.07505764 if heavy else 0.00942118, abs=1e-6) FAILED
+restored PASS
+full mass test_counts assert allowance(e) == pytest.approx(0.065007 if k == 5 else 0.00092673, abs=1e-6) FAILED
+restored PASS
+no mass test_retention assert e.ci[1] == pytest.approx(0.522811, abs=1e-6) FAILED
+restored PASS
+ignore retention test_retention assert e.ci[1] == pytest.approx(0.522811, abs=1e-6) FAILED
+restored PASS
+delete coefficient test_counts assert allowance(e) == pytest.approx(0.065007 if k == 5 else 0.00092673, abs=1e-6) FAILED
+restored PASS
+double weight test_seven assert allowance(e) == pytest.approx(0.07505764 if heavy else 0.00942118, abs=1e-6) FAILED
+restored PASS
+uncapped cap b.test_fallback(mp,1,False) FAILED
+restored PASS
