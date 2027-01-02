@@ -1,6 +1,0 @@
-panel False classifier failed learner started
-panel False density failed learner started
-panel True classifier failed learner started
-panel True density failed learner started
-test_cluster failed on BASE
-test_zero_tilt_count failed on BASE
