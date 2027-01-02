@@ -1,0 +1,31 @@
+All checks passed!
+4169 files already formatted
+Success: no issues found in 412 source files
+unit
+FAILED tests/unit/test_cluster_attributable.py::test_replacement[par] - Attri...
+FAILED tests/unit/test_cluster_attributable.py::test_replacement[paf] - Attri...
+FAILED tests/unit/test_cluster_attributable.py::test_stratum_credit - Attribu...
+FAILED tests/unit/test_level_bound.py::test_a_covered_bound_adds_nothing_at_any_spacing[0.1]
+FAILED tests/unit/test_level_bound.py::test_a_covered_bound_adds_nothing_at_any_spacing[0.5]
+FAILED tests/unit/test_level_bound.py::test_a_covered_bound_adds_nothing_at_any_spacing[0.3333333333333333]
+FAILED tests/unit/test_level_bound.py::test_a_covered_bound_adds_nothing_at_any_spacing[2.0]
+FAILED tests/unit/test_level_bound.py::test_a_covered_bound_adds_nothing_at_any_spacing[30.0]
+FAILED tests/unit/test_level_bound.py::test_a_covered_bound_adds_nothing_at_any_spacing[365.0]
+FAILED tests/unit/test_level_bound.py::test_a_covered_bound_adds_nothing_at_any_spacing[1e-06]
+FAILED tests/unit/test_rule_widened_interval.py::TestTheSmallSampleReference::test_the_mutation_that_adds_the_margin_unscaled_on_the_logit_scale_fails
+FAILED tests/unit/test_rule_widened_interval.py::TestTheWitness::test_the_mutation_that_widens_on_the_reported_scale_fails_the_ratio
+FAILED tests/unit/test_rule_widened_interval.py::TestInheritanceSites::test_the_mutation_that_drops_the_median_inheritance_fails
+FAILED tests/unit/test_x399_design.py::test_committed_results - FileNotFoundE...
+FAILED tests/unit/test_x424_design.py::test_committed_results - FileNotFoundE...
+15 failed, 1168 passed, 3 deselected, 816 warnings in 209.91s (0:03:29)
+repaired
+344 passed, 83 warnings in 25.44s
+base
+3 passed, 1 warning in 0.91s
+rule
+3 passed, 1 warning in 0.63s
+static
+FAILED tests/unit/test_red_cell_ledger.py::test_a_gated_study_hook_reports_nothing[continuous-time-longitudinal]
+FAILED tests/unit/test_red_cell_ledger.py::test_a_failed_probe_row_is_reported[continuous-time-longitudinal]
+2 failed, 12489 passed, 1 skipped, 4 deselected in 127.17s (0:02:07)
+Mutations, matrix, overlap, levels, ratios and tilt reruns matched

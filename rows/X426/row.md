@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Allow for hidden outcomes in ratios of two means with missing outcomes](scope.md)
-status: built and reviewed, study read, pull request 1424 open; statistical
+status: pull request 1424 in CI; statistical
 owner: local builds (build)
-next: merge cleverly-tmle PR 1424 when its checks are green, then close with X435
+next: merge PR 1424 when its checks are green, then close
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: merge cleverly-tmle PR 1424 when its checks are green, then close with X43
 - 2027-01-02: [Study read](study-reading.md): every gate clears. The treated risk in `small12`, reported without a gate, covers 89.6%; the documentation says so, and [X441](../X441/scope.md) is opened for it.
 - 2027-01-02: [Joined](join-report.md) with main, X385 and X399. No limit moved on 640 smoke draws of its laws, and X435 and the study rows are in.
 - 2027-01-02: PR 1424 is open at 78013950 on main with X399 and X403, with the results pages corrected as the independent reading asked.
+- 2027-01-02: Pull request 1424 is open. The [reading of its results pages](results-pages-reading.md) found two gaps in the scoring test and two wrong sentences; all are corrected.

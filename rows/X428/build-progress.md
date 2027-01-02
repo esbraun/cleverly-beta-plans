@@ -27,3 +27,13 @@
 2027-01-02T02:53:48Z Repair 6. All 40 clustered nonzero PAR/PAF limits and statuses identical to join. Zero restored, no release note. Next final checks.
 2027-01-02T02:56:24Z Repair step 7 in progress. Two commits after BASE. Ruff and mypy clean, all 24 mutations caught. Required tests and static running.
 2027-01-02T02:59:19Z Repair 7. Repair 6b84911f8 complete. 253 required passed. Both static failures reproduced on BASE. Docs impact passed. Tree 8b9a29bcca69bda8fcc7b2b35ba706320c5b7fa4. Next independent review before Google.
+Sat Jan  2 09:10:17 UTC 2027 step 0 anchors refreshed, next red check (HEAD still BASE) 10493488 e5dba1961315ad9b1fd45e70b08f67c05750e77cadf7c45b06ec7d99f41d2deb  patch-0.diff
+Correction step 0 resolution empty before merge, 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Sat Jan  2 09:10:40 UTC 2027 step 1 red, next resolve
+Sat Jan  2 09:10:54 UTC 2027 step 2 merged, next mutations 6865 0e9653fa0ce71fdb7fbf6b1a6d303a1c4bb45d3755be4ff89bf00d987873e7a3  patch-2.diff
+Sat Jan  2 09:12:13 UTC 2027 step 3 mutants rejected and restored, next parity 6865 0e9653fa0ce71fdb7fbf6b1a6d303a1c4bb45d3755be4ff89bf00d987873e7a3  patch-3.diff
+Sat Jan  2 09:13:59 UTC 2027 step 4 parity matched, next route expansion and confirmation on unit-scale fix 7091 b81f0c6fd7fdd59d75af4fac8d206991c7a5cebd03d221b922b689a5f92ff713  patch-4.diff
+Sat Jan  2 09:16:36 UTC 2027 step 5 matrix and overlap read, next final smoke 7171 9732c7e5d3256d6b51717fa64e421ef7face811373cd1826d1cf5fc00b9ad164  patch-5.diff
+Sat Jan  2 09:19:57 UTC 2027 step 6 confirmed all smoke limits, next docs 7171 9732c7e5d3256d6b51717fa64e421ef7face811373cd1826d1cf5fc00b9ad164  patch-6.diff
+Sat Jan  2 09:20:16 UTC 2027 step 7 release, map and tier verified, next test reconciliation 7171 9732c7e5d3256d6b51717fa64e421ef7face811373cd1826d1cf5fc00b9ad164  patch-7.diff
+Sat Jan  2 09:20:30 UTC 2027 step 8 checks reconciled, ready for delivery 7171 9732c7e5d3256d6b51717fa64e421ef7face811373cd1826d1cf5fc00b9ad164  patch-8.diff
