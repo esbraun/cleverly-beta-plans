@@ -1,6 +1,0 @@
-ParametricGFormula support IndexError tuple index out of range
-ParametricGFormula run_all IndexError tuple index out of range
-ParametricGFormula assess IndexError tuple index out of range
-ParametricGFormula summary ok
-ParametricGFormula plot ok
-ParametricGFormula influence ok
