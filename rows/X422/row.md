@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Make adaptive IPTW independent of the outcome's origin](scope.md)
-status: built, waiting for independent review
-owner: local builds (build)
-next: independent review of branch codex/x422 at 092e4c26
+status: reviewed, clear; cleverly-tmle PR 1413 open, waits for CI; statistical
+owner: cloud thread "Review shared invariance tests plan [X415]"
+next: merge PR 1413 when every job is green, then close
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: independent review of branch codex/x422 at 092e4c26
 - 2027-01-01: [Plan rev 1](plan.md) after the second turn on centring: keep the method and document how far the outcome's origin moves the result. With a higher round limit centring still failed to solve the score in 8 ordinary fits that the present method solves, among 255 in the two affected designs ([comparison](comparison.md)).
 - 2027-01-01: [independent review](independent-plan-review.md): documenting stands, 0 blockers, 2 majors, 2 minors. The failures that decided against centring come from a solver tolerance ([X429](../X429/scope.md)); centring is left out because it gains no accuracy and needs more rounds. The note must name `form="one_step"`, which does not depend on the origin.
 - 2027-01-01: [Built](build-report.md): docs and a test, no change of method.
+- 2027-01-02: [build review](independent-review.md) of `092e4c26`: clear, 0 blockers, 0 majors, 0 minors. Goes out with X421 in PR 1413.

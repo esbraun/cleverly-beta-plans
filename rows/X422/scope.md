@@ -1,6 +1,6 @@
 # X422: adaptive IPTW depends on the origin of the outcome
 
-Found on 2027-01-01 by the amendment of [X415's plan](../X415/plan.md), at cleverly-tmle `ab7b9df6`.
+Found on 2027-01-01 by the amendment of X415's plan, at cleverly-tmle `ab7b9df6`.
 
 **What happens.** Adding a constant to Y moves the ATE of `AdaptiveIPTW` with an estimated mechanism. Multiplying Y moves nothing. It is not the stopping rule: the gap stays at
 `tol=1e-12`. The mechanism is tilted along Q/g (`src/cleverly/estimators/iptw.py:1615`), and a shift by c turns that direction into Q/g + c/g. The method solves one score, so

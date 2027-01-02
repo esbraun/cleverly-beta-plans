@@ -1,6 +1,0 @@
-All checks passed!
-3471 files already formatted
-Success: no issues found in 418 source files
-real	6m35.041s
-user	6m27.473s
-sys	0m7.226s
